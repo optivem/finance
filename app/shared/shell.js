@@ -11,10 +11,10 @@
   const cyr = (s) => (window.toCyrillic ? window.toCyrillic(s) : s);
 
   const TXT = {
-    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", banner: "Demo: invented data. Nothing here is real, and nothing is filed or posted.",
+    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu",
       groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling" },
       items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", cfo: "CFO dashboard" } },
-    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", banner: "Demo: izmišljeni podaci. Ništa ovde nije stvarno, i ništa se ne podnosi niti knjiži.",
+    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni",
       groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling" },
       items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", cfo: "Dashboard za CFO" } },
   };
@@ -45,10 +45,7 @@
   shell.className = "shell";
   const main = document.createElement("div");
   main.className = "shell-main";
-  const banner = document.createElement("div");
-  banner.className = "shell-banner";
   [...document.body.childNodes].forEach((n) => { if (n.nodeName !== "SCRIPT") main.appendChild(n); });
-  main.insertBefore(banner, main.firstChild);
   const bar = document.createElement("header");
   bar.className = "shell-bar";
   const side = document.createElement("aside");
@@ -65,7 +62,6 @@
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
     bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.langBtns}`;
     side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.langBtns}`;
-    banner.textContent = b.f(b.L.banner);
     document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => x.classList.toggle("on", x.dataset.lang === lang));
   }
   function setOpen(v) {

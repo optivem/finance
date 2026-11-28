@@ -17,7 +17,6 @@ span.shell-item { color: var(--t-muted); opacity: .75; cursor: default; }
 .shell-lang button:last-child { border-radius: 0 10px 10px 0; border-left: 0; }
 .shell-lang button.on { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
 .shell-bar, .shell-scrim { display: none; }
-.shell-banner { text-align: center; font-family: var(--t-font); font-size: 13px; background: var(--t-info-bg); color: var(--t-info); padding: 6px 16px; }
 
 @media (max-width: 820px) {
   .shell { display: block; }

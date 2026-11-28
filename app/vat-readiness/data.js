@@ -4,7 +4,6 @@ const T = {
   sr: {
     appName: "Spremnost PDV prijave",
     appSub: "Poresko savetovanje · demo automatizacije",
-    banner: "Statički demo sa izmišljenim podacima. Nacrt PDV prijave se nikad ne podnosi, služi samo za proveru.",
     steps: ["Klijenti", "SEF i knjige", "AI predlozi", "Nacrt prijave", "Rezultat"],
     s1Title: "1. Spremnost PDV prijave po klijentu",
     s1Lead: "Za novembar 2026. upoređujemo knjigu ulaznih i izlaznih faktura svakog klijenta sa SEF-om. Rok za PDV prijavu je 15.12.2026. Svaka razlika mora biti rešena pre nego što se pripremi prijava.",
@@ -61,7 +60,6 @@ const T = {
   en: {
     appName: "VAT return readiness",
     appSub: "Tax advisory · automation demo",
-    banner: "Static demo with invented data. The draft VAT return is never filed, it is for review only.",
     steps: ["Clients", "SEF vs. ledger", "AI suggestions", "Draft return", "Result"],
     s1Title: "1. VAT return readiness per client",
     s1Lead: "For November 2026 we compare each client's purchase and sales ledger with SEF. The VAT return is due on 15 December 2026. Every difference has to be resolved before the return is prepared.",

@@ -4,7 +4,6 @@ const T = {
   sr: {
     appName: "Ulazne fakture",
     appSub: "Računovodstvena agencija · demo automatizacije",
-    banner: "Statički demo sa izmišljenim podacima. Prikazuje tok, a ne stvarnu obradu.",
     steps: ["Prijem", "AI čitanje", "Provere", "Izuzeci", "Rezultat"],
     s1Title: "1. Prijem faktura za sve klijente",
     s1Lead: "Agencija vodi knjige za više klijenata. Ulazne fakture stižu kroz SEF, mejlom kao PDF i kao skenirani papir. Pre PDV prijave (rok 15.12.2026) sve novembarske fakture moraju biti proknjižene i proverene.",
@@ -61,7 +60,6 @@ const T = {
   en: {
     appName: "Supplier invoices",
     appSub: "Accounting firm · automation demo",
-    banner: "Static demo with invented data. It shows the flow, not real processing.",
     steps: ["Intake", "AI reading", "Checks", "Exceptions", "Result"],
     s1Title: "1. Invoice intake for all clients",
     s1Lead: "The firm keeps the books for several clients. Supplier invoices arrive through SEF (the national e-invoicing system), by email as PDF and as scanned paper. Before the VAT return (due 15 Dec 2026) every November invoice must be posted and checked.",
