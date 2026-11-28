@@ -2,7 +2,7 @@
 
 One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
-The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026): six invented clients, one row each, with supplier invoices, bank reconciliation and VAT readiness per client. A left sidebar (a top bar and drawer on phones) groups the modules by the accountant's month. Modules marked "soon" are planned and are not links yet. Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
+The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026): six invented clients, one row each, with supplier invoices, bank reconciliation and VAT readiness per client. A left sidebar (a top bar and drawer on phones) groups the modules by the accountant's month. Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
 
 ## Structure
 
@@ -12,15 +12,15 @@ The deployable site lives in `app/`; the repo root only holds repo files (`READM
 |---|---|
 | `/` | Workspace dashboard (client x module grid, today list). Reads the modules' `data.js`, so numbers match. |
 | `/supplier-invoices/` | Bookkeeping: an accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, the posting an approval creates, audit log, time saved, CSV export. |
+| `/expense-checks/` | Obligations: November 2026 travel orders (putni nalog) for the six clients: six rules over every line (daily allowance above the limit, mileage above the rate, receipt outside the trip dates, receipt missing, duplicate line, above the client's policy limit) plus an AI flag for private or unclear purchases; an approver returns each flag with a note or accepts it with a reason, time saved per client, findings by rule, decision log, CSV export. Allowance limit and mileage rate are invented. |
 | `/bank-reconciliation/` | Bookkeeping: statements for six clients (with the Excel sheet they replace), then bank statement vs. ERP open items: rule-based matching, AI suggestions with reason and confidence, human approval, manual queue, audit log, CSV export, the same flow mapped to Power Automate. |
 | `/vat-readiness/` | Tax: November 2026 ledger vs. SEF for the same six clients: six difference types, AI suggestions with human approval that change readiness and a draft PPPDV summary with key POPDV boxes (never filed), audit log, CSV export. |
 | `/month-end-close/` | Close: November 2026 close checklist for the six clients by area (bank, suppliers, customers, accruals, fixed assets, VAT, intercompany, reporting) with owners and due working day; bank, supplier and VAT tasks take their status from those modules. AI summary and suggested next action per blocker with reason and confidence, confirm/reject that moves the forecast close day (target WD+5, WD+9 before), decision log, CSV export. |
 | `/journal-entry-testing/` | Review: the finance team's pre-audit check of the November 2026 journal for the six clients: rules flag weekend/holiday postings, round amounts, unusual account pairs, rare manual posters and entries in the last 2 days before close; AI risk score with reason and confidence; keep as finding (note) or clear (reason), coverage and findings by rule, time saved vs. manual sampling, audit log, CSV export. |
 | `/cfo-dashboard/` | Controlling: November 2026 management view for the six clients: revenue, gross margin, EBITDA, cash, DSO/DPO with traffic lights vs. budget and October, 12-month trend (inline SVG) and budget vs. actual by P&L line. AI variance comments (above ±10% and ±500,000 RSD) with the accounts behind them and a confidence, accept/edit/reject into the management pack notes, time saved per client, decision log, CSV export. |
+| `/roles/` | Controlling: invented roles and a per-payment approval limit, shown as a role-by-action matrix (post, approve, VAT, export); a "Try it as" switch kept in the browser that supplier invoices and bank reconciliation read, greying out buttons the role may not use and logging refused attempts; the AI assistant holds no approval right. |
 | `/automation-map/` | Planning: ten finance processes of an invented firm scored 1-5 (hours, errors, rule clarity, data), an impact vs. effort quadrant matrix, a ranked list linking built demos and planned issues, CSV export. |
 | `/shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
-
-Planned modules (shown greyed in the sidebar): expense reports.
 
 ## Screenshots
 
