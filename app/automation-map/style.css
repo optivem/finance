@@ -11,10 +11,8 @@ button { font: inherit; cursor: pointer; }
 main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 32px; }
 h1 { font-size: 24px; margin: 24px 0 4px; }
 h3, h2.as-h3 { font-size: 15px; margin: 0 0 8px; }
-.lead { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
-.muted { color: var(--muted); margin: 2px 0 12px; }
-.small { font-size: 13px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; overflow-x: auto; }
+.muted { margin: 2px 0 12px; }
+.tag { text-decoration: none; }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
@@ -50,14 +48,11 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 8px; }
 td { border-bottom: 1px solid var(--line); padding: 8px; }
 tr:last-child td { border-bottom: 0; }
-.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--bg); color: var(--muted); text-decoration: none; }
 a.tag.built { background: var(--good-bg); color: var(--good); font-weight: 600; }
 a.tag.planned { background: var(--ai-bg); color: var(--accent); }
 td.c-impact, td.c-effort, td.c-quad { white-space: nowrap; }
 a.tag:hover { text-decoration: underline; }
 
-.guard { border-left: 3px solid var(--ai); background: var(--ai-bg); padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; margin-bottom: 16px; }
 .actions { display: flex; justify-content: flex-end; margin-top: 16px; }
 .actions button { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 10px 18px; border-radius: 8px; min-height: 44px; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 16px 32px; }
