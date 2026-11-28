@@ -11,10 +11,10 @@
   const cyr = (s) => (window.toCyrillic ? window.toCyrillic(s) : s);
 
   const TXT = {
-    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu",
+    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", about: "About these topics",
       groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
       items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", roles: "Roles and approval limits", cfo: "CFO dashboard", map: "Automation map" } },
-    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni",
+    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", about: "O ovim temama",
       groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
       items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
@@ -38,9 +38,12 @@
         : `<span class="shell-item" aria-disabled="true">${f(L.items[k])}<em class="shell-soon">${f(L.soon)}</em></span>`).join("")).join("");
     const langBtns = '<div class="shell-lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="sr" lang="sr-Cyrl" aria-label="Српски">SR</button></div>';
     const brand = `<a class="shell-brand" href="${root}"><span class="shell-logo" aria-hidden="true">€</span><span>${f(L.app)}</span></a>`;
-    return { nav, langBtns, brand, L, f };
+    const info = `<button type="button" class="shell-info" data-topics aria-label="${f(L.about)}" title="${f(L.about)}"><i aria-hidden="true">ⓘ</i><span>${f(L.about)}</span></button>`;
+    return { info, nav, langBtns, brand, L, f };
   }
 
+  { const css = document.createElement("link"); css.rel = "stylesheet"; css.href = root + "shared/topics.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = root + "shared/topics.js"; document.head.appendChild(js); }
   if (!document.querySelector("link[rel~=icon]")) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = "data:,"; document.head.appendChild(ic); }
   const shell = document.createElement("div");
   shell.className = "shell";
@@ -61,8 +64,8 @@
   function render() {
     const b = build();
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
-    bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.langBtns}`;
-    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.langBtns}`;
+    bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.info}${b.langBtns}`;
+    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.info}${b.langBtns}`;
     document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => { x.classList.toggle("on", x.dataset.lang === lang); x.setAttribute("aria-pressed", String(x.dataset.lang === lang)); });
   }
   function setOpen(v) {
