@@ -9,6 +9,8 @@
   const fromHash = () => { const m = /^#step-([1-6])$/.exec(location.hash); return m ? +m[1] - 1 : null; };
   if (fromHash() !== null) screen = fromHash();
   const decisions = {}; // id -> "approved" | "rejected"
+  let clearAt = null; // when the AI queue last reached all clear
+  let sampleN = 0;
   const auditLog = []; // newest first: { at, action, id }
   const openPost = new Set();
   let beforeOpen = false;
@@ -44,13 +46,20 @@
 
   function renderAi() {
     const L = t();
-    const hp = highPending();
+    const hp = highPending(), role = Roles.get(), canAny = Roles.check(role, "approve", 0).ok, over = candidates().length - hp.length;
+    const cc = counts();
+    Queue.allClear(document.getElementById("allClear"), { lang, show: cc.pending === 0, n: AI.length, approved: cc.approved, rejected: cc.rejected, at: clearAt, next: { label: L.steps[4], go: 4 }, onSample: loadSample });
     Queue.bulkBar(document.getElementById("bulkBar"), { lang, noun: ["match", "matches", "uparivanja"], total: `${money(hp.reduce((s, a) => s + a.amount, 0))} RSD`, held: heldBack(), onConfirm: bulkApprove,
+      blocked: canAny ? "" : Roles.reason(role, "role", lang), onRefuse: () => { refuse(null, "bulk", "role"); refreshAll(); },
+      note: canAny && over ? `${over} · ${Roles.reason(role, "limit", lang)}` : "",
       items: hp.map((a) => ({ id: a.id, label: tx(a.payer), amount: `${money(a.amount)} RSD` })) });
     document.getElementById("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
       const level = a.conf >= 90 ? "high" : a.conf >= AI_LOW ? "mid" : "low";
       const lines = POSTING[a.id] || [];
+      const ap = Roles.check(role, "approve", a.amount), dc = Roles.check(role, "decide");
+      const blk = (c) => (c.ok ? "" : ' aria-disabled="true"');
+      const bc = (c) => (c.ok ? "" : " blocked");
       const open = openPost.has(a.id);
       const st = d || "pending";
       const post = !open ? "" : `<div class="ai-post"><p class="muted small">${L.postTitle} <span class="tag ${d || ""}">${L.postStatus[st]}</span></p>` + (lines.length
@@ -68,8 +77,9 @@
           <div class="conf ${level}"><span style="width:${a.conf}%"></span></div>
           <small>${L.confidence} ${a.conf}%</small>
           <div class="ai-btns">${d
-            ? `<span class="tag ${d}">${L[d]}</span><button class="link" data-undo="${a.id}">${L.undo}</button>`
-            : `<button class="ok" data-approve="${a.id}">${L.approve}</button><button class="no" data-reject="${a.id}">${L.reject}</button>`}
+            ? `<span class="tag ${d}">${L[d]}</span><button class="link${bc(dc)}" data-undo="${a.id}"${blk(dc)}>${L.undo}</button>`
+            : `<button class="ok${bc(ap)}" data-approve="${a.id}"${blk(ap)}>${L.approve}</button><button class="no${bc(dc)}" data-reject="${a.id}"${blk(dc)}>${L.reject}</button>`}
+          ${!d && !ap.ok ? `<p class="why small">${esc(Roles.reason(role, dc.ok ? ap.why : dc.why, lang))}</p>` : ""}
           </div>
           <button class="link" data-post="${a.id}" aria-expanded="${open}">${open ? L.postHide : L.postShow}</button>
         </div></div>${post}
@@ -100,6 +110,7 @@
     const fmtT = (d) => d.toLocaleTimeString(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
     document.getElementById("auditLog").innerHTML = auditLog.length
       ? auditLog.map((e) => {
+          if (e.sys) return Queue.sysLine(e, lang);
           const a = AI.find((x) => x.id === e.id);
           return `<li><span class="mono">${fmtT(e.at)}</span> <span class="tag ${e.action === "undone" ? "" : e.action}">${L.auditAct[e.action]}</span> <strong>${esc(tx(a[lang].kind))}</strong> · ${esc(tx(a.payer))}, ${money(a.amount)} RSD <small class="muted">${esc(L.auditUser)}</small> <span class="aud-chg">${esc(Queue.change(e.before, e.after, lang))}</span>${e.bulk ? ` <span class="tag">${esc(Queue.str(lang, "bulk"))}</span>` : ""}</li>`;
         }).join("")
@@ -189,10 +200,39 @@
     if (action === "undone") delete decisions[id]; else decisions[id] = action;
     auditLog.unshift({ at: new Date(), action, id, before, after: action === "undone" ? "pending" : action, bulk: !!bulk });
   }
-  function decide(id, action) { apply(id, action, false); renderAi(); renderResult(); renderOverview(); }
-  function bulkApprove(ids) { ids.forEach((id) => { if (!decisions[id]) apply(id, "approved", true); }); renderAi(); renderResult(); renderOverview(); }
+  // Role limits (#27): a refused attempt is logged, nothing is decided.
+  const labelOf = (id) => { const a = AI.find((x) => x.id === id); return a ? a.payer : ""; };
+  function refuse(id, action, why) { auditLog.unshift({ at: new Date(), sys: "refused", role: Roles.get(), action, why, label: id ? labelOf(id) : "" }); }
+  const refreshAll = () => { renderAi(); renderResult(); renderOverview(); };
+  // All clear (#25): the moment the last pending suggestion is decided, one line goes to the audit log.
+  function afterDecide(wasPending) {
+    const c = counts();
+    if (c.pending === 0 && wasPending > 0) { clearAt = new Date(); auditLog.unshift({ at: clearAt, sys: "clear", n: AI.length, approved: c.approved, rejected: c.rejected }); }
+    else if (c.pending > 0) clearAt = null;
+  }
+  function decide(id, action) {
+    const a = AI.find((x) => x.id === id), role = Roles.get();
+    const chk = action === "approved" ? Roles.check(role, "approve", a.amount) : Roles.check(role, "decide");
+    if (!chk.ok) { refuse(id, action === "approved" ? "approve" : action === "rejected" ? "reject" : "undo", chk.why); refreshAll(); return; }
+    const was = counts().pending;
+    apply(id, action, false); afterDecide(was); refreshAll();
+  }
+  function bulkApprove(ids) {
+    if (!Roles.check(Roles.get(), "approve", 0).ok) { refuse(null, "bulk", "role"); refreshAll(); return; }
+    const was = counts().pending;
+    ids.forEach((id) => { if (!decisions[id]) apply(id, "approved", true); });
+    afterDecide(was); refreshAll();
+  }
+  function loadSample() {
+    const n = ++sampleN;
+    AI.push({ id: "s" + n, conf: 88, payer: "Papir Plus d.o.o.", amount: 18600, target: `2026-09${n}1 (18.600,00)`,
+      sr: { kind: "Primer: poziv na broj", reason: "Izmišljena stavka za probu: poziv na broj se razlikuje u jednoj cifri, a iznos se slaže sa jednom otvorenom fakturom." },
+      en: { kind: "Sample: reference", reason: "Invented item to try the queue: the reference differs by one digit and the amount matches exactly one open invoice." } });
+    clearAt = null; render();
+  }
   // Flagged items are never bulk-approvable, even at high confidence.
-  const highPending = () => AI.filter((a) => !decisions[a.id] && !a.flag && Queue.band(a.conf) === "high");
+  const candidates = () => AI.filter((a) => !decisions[a.id] && !a.flag && Queue.band(a.conf) === "high");
+  const highPending = () => { const role = Roles.get(); return Roles.check(role, "approve", 0).ok ? candidates().filter((a) => Roles.check(role, "approve", a.amount).ok) : candidates(); };
   const heldBack = () => AI.filter((a) => !decisions[a.id] && a.flag && Queue.band(a.conf) === "high").length;
 
   function render() {
@@ -221,6 +261,7 @@
       AUTO.slice(0, shown).map((r) => ({ payer: esc(tx(r.payer)), ref: `<span class="mono">${r.ref}</span>`, invoice: r.invoice, amount: money(r.amount), rule: `<span class="tag approved">#${r.rule}</span>` })), "amount");
     document.getElementById("autoMore").textContent = L.shownOf(shown, AUTO.length);
 
+    Roles.bar(document.getElementById("roleBar"), lang, renderAi);
     renderAi();
     table(document.getElementById("tblManual"), ["payer", "amount", "ref", "reason", "owner"],
       MANUAL.map((m) => ({ payer: esc(tx(m.payer)), amount: money(m.amount), ref: esc(tx(m.ref)), reason: esc(tx(m[lang].reason)), owner: `<span class="tag">${esc(tx(m[lang].owner))}</span>` })), "amount");
@@ -236,6 +277,7 @@
     MANUAL.forEach((m) => rows.push(["manual", m.payer, m.amount.toFixed(2), "", "open", "", ""]));
     const stamp = (d) => d.toISOString().replace("T", " ").slice(0, 19);
     auditLog.slice().reverse().forEach((e) => {
+      if (e.sys) { rows.push(["audit_log", "", "", "", Queue.sysText(e, "en"), e.at.toISOString().replace("T", " ").slice(0, 19), T.en.auditUser]); return; }
       const a = AI.find((x) => x.id === e.id);
       rows.push(["audit_log", a.payer, a.amount.toFixed(2), a.target, `${e.action} (${Queue.change(e.before, e.after, "en").replace("→", "->")}${e.bulk ? ", bulk" : ""})`, stamp(e.at), T.en.auditUser]);
     });

@@ -20,13 +20,15 @@
   .fact b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
   .fact small { color: var(--t-muted); }
   .card { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 18px; margin-bottom: 16px; }
-  .today { list-style: none; margin: 0; padding: 0; }
-  .today li { border-bottom: 1px solid var(--t-border); }
-  .today li:last-child { border-bottom: 0; }
-  .today a { display: block; min-height: 40px; padding: 9px 0; color: var(--t-ink); text-decoration: none; }
-  .today a:hover strong { text-decoration: underline; }
-  .today strong { color: var(--t-primary); }
-  .today small { color: var(--t-muted); }
+  .today { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+  .today a { display: flex; gap: 12px; align-items: center; min-height: 64px; padding: 10px 14px; color: var(--t-ink); text-decoration: none; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); }
+  .today a:hover { border-color: var(--t-primary); background: var(--t-primary-subtle); }
+  .today .n { flex: none; min-width: 44px; text-align: center; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t-primary); }
+  .today .t { min-width: 0; overflow-wrap: anywhere; }
+  .today strong { display: block; }
+  .today small { display: block; color: var(--t-muted); }
+  .today-note { margin: 12px 0 0; font-size: 13px; color: var(--t-muted); }
+  .today-note a { color: var(--t-primary); font-weight: 600; display: inline-flex; align-items: center; min-height: 40px; }
   .grid { width: 100%; border-collapse: collapse; }
   .grid th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); font-weight: 600; border-bottom: 1px solid var(--t-border); padding: 6px 8px; }
   .grid td { border-bottom: 1px solid var(--t-border); padding: 6px 8px; vertical-align: middle; }
@@ -59,13 +61,14 @@
   <p class="lead" id="lead"></p>
   <div class="facts" id="facts"></div>
   <div id="insights"></div>
-  <div class="card"><h2 id="todayTitle"></h2><ul class="today" id="today"></ul></div>
+  <div class="card"><h2 id="todayTitle"></h2><ul class="today" id="today"></ul><p class="today-note" id="todayNote"></p></div>
   <div class="card"><h2 id="gridTitle"></h2><table class="grid" id="grid"></table><p class="lead" id="note" style="margin:12px 0 0"></p></div>
 </main>
 <footer>Valentina Jemuović, Optivem</footer>
 
 <script src="shared/cyrillic.js"></script>
 <script src="shared/shell.js"></script>
+<script src="shared/roles.js"></script>
 <script src="shared/insight.js"></script>
 <script>
 (function () {
@@ -74,7 +77,9 @@
   const SRC = { si: "supplier-invoices", br: "bank-reconciliation", vat: "vat-readiness" };
   const TXT = {
     en: { title: "November 2026 workspace", lead: "Where the firm's six clients stand this month.", period: "Period", deadline: "VAT deadline", daysLeft: "days left", clients: "Clients",
-      todayTitle: "Today, 28 Nov 2026", gridTitle: "Clients and modules", client: "Client", si: "Supplier invoices", br: "Bank reconciliation", vat: "VAT readiness",
+      todayTitle: "Needs your attention", attn: { wait: "AI suggestions waiting for approval", vat: "Invoices with a VAT code to confirm", limit: "Payments above the approval limit", unm: "Bank lines nobody has matched",
+        waitSub: "Supplier invoices and bank reconciliation", vatSub: "Amount fits neither 20% nor 10%, or foreign", limitSub: (l) => `Over ${l} RSD: a second approver signs`, unmSub: "Need a person, no AI suggestion",
+        note: "Counts are AI suggestions waiting for a person. Nothing is posted until someone approves.", roles: "Who may approve what: roles and approval limits" }, gridTitle: "Clients and modules", client: "Client", si: "Supplier invoices", br: "Bank reconciliation", vat: "VAT readiness",
       invoices: "invoices", exc: "Exceptions", openItems: "open items", diffs: "Differences", ready: "ready", noStmt: "no statement",
       st: { done: "Reconciled", review: "In review", ready: "Ready to run", waiting: "Waiting for statement" },
       note: "Numbers come from the three modules' own data, before any decision is made in the demos.",
@@ -82,7 +87,9 @@
         bank: (n, w) => `${n} bank items open across statements`, bankSub: (w, d) => `Statements reconciled: ${d}, waiting for the bank: ${w}`,
         vat: (n) => `VAT: ${n} clients not ready`, vatSub: (d) => `Return due in ${d} days, 15 Dec 2026` } },
     sr: { title: "Radni prostor, novembar 2026", lead: "Stanje šest klijenata kancelarije ovog meseca.", period: "Period", deadline: "Rok za PDV", daysLeft: "dana do roka", clients: "Klijenata",
-      todayTitle: "Danas, 28.11.2026", gridTitle: "Klijenti i moduli", client: "Klijent", si: "Ulazne fakture", br: "Usklađivanje izvoda", vat: "Spremnost PDV prijave",
+      todayTitle: "Zahteva vašu pažnju", attn: { wait: "AI predloga čeka odobrenje", vat: "Faktura sa PDV šifrom za potvrdu", limit: "Plaćanja iznad limita odobravanja", unm: "Stavki izvoda bez uparivanja",
+        waitSub: "Ulazne fakture i usklađivanje izvoda", vatSub: "Iznos ne odgovara ni 20% ni 10%, ili inostrana", limitSub: (l) => `Preko ${l} RSD: potpisuje drugi odobravalac`, unmSub: "Potrebna je osoba, bez AI predloga",
+        note: "Brojevi su AI predlozi koji čekaju čoveka. Ništa se ne knjiži dok neko ne odobri.", roles: "Ko sme šta da odobri: uloge i limiti odobravanja" }, gridTitle: "Klijenti i moduli", client: "Klijent", si: "Ulazne fakture", br: "Usklađivanje izvoda", vat: "Spremnost PDV prijave",
       invoices: "faktura", exc: "Izuzeci", openItems: "otvorenih stavki", diffs: "Razlike", ready: "spremno", noStmt: "nema izvoda",
       st: { done: "Usklađeno", review: "U pregledu", ready: "Spremno za pokretanje", waiting: "Čeka izvod" },
       note: "Brojevi dolaze iz podataka sva tri modula, pre bilo koje odluke u demo prikazima.",
@@ -97,7 +104,7 @@
   async function load() {
     const get = async (m, ret) => new Function((await (await fetch(`${m}/data.js`)).text()) + `\nreturn ${ret};`)();
     const [si, br, vat] = await Promise.all([
-      get(SRC.si, "{ CLIENTS, AI, MANUAL }"), get(SRC.br, "{ CLIENTS, AI, MANUAL }"), get(SRC.vat, "{ CLIENTS, DIFFS }"),
+      get(SRC.si, "{ CLIENTS, AI, MANUAL, CHECKED }"), get(SRC.br, "{ CLIENTS, AI, MANUAL }"), get(SRC.vat, "{ CLIENTS, DIFFS }"),
     ]);
     D = si.CLIENTS.map((c, i) => {
       const k = br.CLIENTS[i], diffs = vat.DIFFS.filter((d) => d.client === c.id).length;
@@ -108,6 +115,11 @@
         diffs, ready: Math.floor((matched / (matched + diffs)) * 100) };
     });
     D.siAI = si.AI.length; D.siMan = si.MANUAL.length;
+    // Counts for the attention strip, from the same invented data the demos use.
+    const rate = (r) => [0.2, 0.1].some((x) => Math.abs(r.net * x - r.vat) < 0.5);
+    const rsd = (a) => (a.cur === "EUR" ? a.amount * 117.2 : a.amount);
+    D.attn = { wait: si.AI.length + br.AI.length, vat: si.CHECKED.filter((r) => r.cur || !rate(r)).length,
+      limit: si.AI.concat(br.AI).filter((a) => rsd(a) > window.Roles.LIMIT).length, unm: br.MANUAL.length };
   }
 
   function render() {
@@ -126,11 +138,12 @@
     const done = D.filter((c) => c.bank.status === "done").length, waiting = D.filter((c) => c.bank.status === "waiting").length;
     $("facts").innerHTML = [[L.period, lang === "sr" ? "11.2026" : "Nov 2026"], [L.deadline, lang === "sr" ? "15.12.2026" : "15 Dec 2026"], [L.daysLeft, DAYS], [L.clients, D.length]]
       .map(([k, v]) => `<div class="fact"><b>${v}</b><small>${k}</small></div>`).join("");
+    const A = D.attn, X = L.attn, lim = new Intl.NumberFormat(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { minimumFractionDigits: 2 }).format(window.Roles.LIMIT);
     $("today").innerHTML = [
-      [SRC.si, L.t.ai(D.siAI), L.t.man(D.siMan)],
-      [SRC.br, L.t.bank(open), L.t.bankSub(waiting, done)],
-      [SRC.vat, L.t.vat(stale), L.t.vatSub(DAYS)],
-    ].map(([p, a, b]) => `<li><a href="${p}/"><strong>${a}</strong><br><small>${b}</small></a></li>`).join("");
+      [A.wait, `${SRC.si}/#step-4`, X.wait, X.waitSub], [A.vat, `${SRC.si}/#step-3`, X.vat, X.vatSub],
+      [A.limit, `${SRC.si}/#step-4`, X.limit, X.limitSub(lim)], [A.unm, `${SRC.br}/#step-5`, X.unm, X.unmSub],
+    ].map(([n, p, a, b]) => `<li><a href="${p}"><span class="n">${n}</span><span class="t"><strong>${a}</strong><small>${b}</small></span></a></li>`).join("");
+    $("todayNote").innerHTML = `${esc(X.note)} <a href="roles/">${esc(X.roles)}</a>`;
     const bt = (c) => { const s = c.bank.status; return `<span class="tag ${s === "done" ? "ok" : s === "waiting" ? "bad" : s === "review" ? "warn" : ""}">${L.st[s]}</span>`; };
     $("grid").innerHTML = `<thead><tr><th>${L.client}</th><th>${L.si}</th><th>${L.br}</th><th>${L.vat}</th></tr></thead><tbody>` +
       D.map((c) => `<tr><td class="client" data-label="${L.client}"><strong>${esc(tx(c.name))}</strong><small>${esc(tx(c[lang]))}</small></td>` +

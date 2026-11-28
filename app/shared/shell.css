@@ -78,4 +78,29 @@ table.stack-table .st-more-cell { display: none; }
 @media (max-width: 820px) {
   .bulk-bar { position: sticky; bottom: 8px; z-index: 20; box-shadow: 0 -2px 14px rgba(0, 0, 0, .22); max-height: 70vh; overflow-y: auto; }
 }
+/* Phone landscape: too short for a sticky bar, keep it in the flow. */
+@media (max-height: 500px) {
+  .bulk-bar { position: static; box-shadow: none; max-height: none; }
+}
 /* ===== end #24 / #23 ===== */
+
+/* ===== #25 all-clear card, #27 role bar and blocked buttons ===== */
+.clear-card { background: var(--t-success-bg); border: 1px solid var(--t-success); border-radius: var(--t-radius-card); padding: 14px 16px; margin: 0 0 16px; font-family: var(--t-font); color: var(--t-ink); }
+.clear-card[hidden] { display: none; }
+.clear-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--t-success); }
+.clear-card p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.clear-card .link { font: inherit; background: none; border: 0; color: var(--t-primary); text-decoration: underline; cursor: pointer; min-height: 40px; padding: 0 4px; }
+.clear-card .bulk-btns .no { color: var(--t-ink); border-color: var(--t-ink-2); }
+.sys { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.role-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 10px 14px; margin: 0 0 16px; font-family: var(--t-font); color: var(--t-ink); }
+.role-now { margin: 0; overflow-wrap: anywhere; }
+.role-now a, .role-note a { color: var(--t-primary); font-weight: 600; display: inline-flex; align-items: center; min-height: 40px; }
+.role-sw { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.role-lbl { font-size: 13px; color: var(--t-muted); }
+.role-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.role-btns button { font: inherit; min-height: 40px; padding: 6px 14px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-border); background: transparent; color: var(--t-ink); cursor: pointer; }
+.role-btns button.on { border-color: var(--t-primary); background: var(--t-primary-subtle); color: var(--t-primary); font-weight: 700; }
+button.blocked, .ai-btns button.blocked, .bulk-btns button.blocked { opacity: .55; cursor: not-allowed; background: transparent !important; color: var(--t-ink-2) !important; border: 1px dashed var(--t-ink-2) !important; }
+.why { margin: 6px 0 0; color: var(--t-warn); font-weight: 600; overflow-wrap: anywhere; flex-basis: 100%; }
+.ai-side .why { text-align: left; }
+/* ===== end #25 / #27 ===== */
