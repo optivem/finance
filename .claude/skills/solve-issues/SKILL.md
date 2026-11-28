@@ -1,32 +1,61 @@
 ---
 name: solve-issues
-description: Work through the open GitHub issues of optivem/demo in two phases. `refine` triages, checks what is already built, resolves questions (domain ones without asking), writes decisions to the issues and labels them `ready-to-code`. `code` builds in parallel subagents, pushes to main (which auto-deploys to demo.optivem.com), and closes each shipped issue with a trace comment. Use when the user says "solve the issues", "go through the tickets" or similar.
+description: The issue loop for optivem/demo. It picks up the open GitHub issues, refines them (decisions written to the issues), tells the user to /clear, codes them in subagents with one commit per issue (a push to main is the live deploy), checks the responsiveness of every changed screen, closes shipped issues with a trace comment, and tells the user to /clear again. Use when the user says "solve the issues", "go through the tickets", "pick up tickets" or similar.
 ---
 
 # Solve open GitHub issues
 
-Argument: `refine` (default) or `code`, optionally with issue numbers (`refine #2`, `code 1 2`). With numbers, work only on those issues and leave all others untouched. Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule).
+## The cycle
 
-Labels: `enhancement`, `bug`, `deferred`, `needs-info`, `ready-to-code`, `in-progress`. Skip `deferred` issues, with at most one line saying they were skipped.
+`/solve-issues` (refine) → `/clear` → `/solve-issues code` → `/clear` → repeat.
 
-## Phase 1: `refine`
+- **Pick the phase automatically.** With no argument, refine if any open, non-deferred issue lacks `ready-to-code`/`in-progress`. Otherwise code.
+- **Issue numbers narrow the run:** `refine 2`, `code 1 2`. With numbers, touch only those issues.
+- **End of every phase:** tell the user it's safe to clear, and give the literal next commands: `/clear`, then `/solve-issues code` or `/solve-issues`.
 
-1. **Collect.** Run `gh issue list --state open --limit 100 --json number,title,labels`, then `gh issue view N --json title,body,comments` for each issue.
+Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `enhancement`, `bug`, `deferred`, `needs-info`, `ready-to-code`, `in-progress`. Skip `deferred` issues, with at most one line saying they were skipped.
+
+## Token efficiency (applies throughout)
+
+- **Use the cheapest tool that is good enough:**
+  - Do small edits (1–2 files) directly in the main session, with no agent.
+  - Spawn a subagent only for a whole issue or demo, one agent per demo. Issues on the same demo share an agent; independent demos run in parallel.
+- **Keep the context small:**
+  - Read each file once, then `Edit`; never re-`Write` a file you have already read.
+  - Subagents return a report under 150 words, not their transcript.
+- **Use GitHub sparingly:** one `gh issue list` with `--json` and one `gh issue view` per issue. Write comments and labels in one batch at the end of a phase.
+- **Ask few questions:** decide domain and minor questions yourself, following the recommendation. Ask only about forks that are expensive to reverse.
+
+## Phase 1: refine
+
+1. **Collect.** Run `gh issue list --state open --limit 100 --json number,title,labels,body`, plus `gh issue view N --comments` only where there are comments.
 2. **Already built?** Check `git log -E --grep="#N\b"` and the code. If it is on `main`, it is live, so close it now with a trace comment.
 3. **Triage table:** already done · clear (no question) · needs a decision.
 4. **Decisions:**
-   - Accounting/tax domain questions: decide yourself, following the recommendation.
-   - Non-domain forks (scope, anything public beyond the demo itself): ask one question per message, with the recommendation first and one sentence of why.
-5. **Write up in one batch.** Each issue to build gets a "**Decision:**" comment (the approach in one or two lines, plus the date) and the `ready-to-code` label. If nothing needed a decision, go straight to phase 2 in this session.
+   - Accounting/tax domain questions: decide yourself.
+   - Other forks: ask one question per message, with the recommendation first and one sentence of why.
+5. **Write up in one batch.** Each issue gets a "**Decision:**" comment (the approach in one to three lines, the date, and the responsiveness criteria below) and the `ready-to-code` label.
+6. **Hand off:** "Refined #… . Safe to clear: `/clear`, then `/solve-issues code`." If nothing needed a decision, skip the clear and go straight into phase 2 in this session.
 
-## Phase 2: `code`
+## Phase 2: code
 
-1. Run `gh issue list --label ready-to-code`. Swap the label to `in-progress` on each issue being built.
-2. **Build** in parallel subagents (default isolation, never worktrees). Issues that touch the same demo go to one agent. Each agent:
-   - verifies with Playwright from the scratchpad (installed Chrome; nothing added to the repo) at 360/1280px, light/dark, EN/СР;
-   - checks the CSV keeps its BOM and `;`.
-3. **Commit** per issue via `gh optivem commit --repo demo --paths "..." --yes "<msg> (#N)"`. A push to `main` deploys to demo.optivem.com.
-4. **Close** every shipped issue automatically, then report one table: issue · commit · one-line solution. If it shipped visual changes, ask the user to check them on a phone: a short numbered list of screen · what they should see.
+1. Run `gh issue list --label ready-to-code --json number,title,body`. Swap the label to `in-progress` on each issue being built.
+2. **Build** in subagents (default isolation, never worktrees), grouped per demo as described above. Each agent gets the issue number, its decision, the allowed folder and the checks below. It does not commit.
+3. **Responsiveness gate (mandatory before any commit).** Every new or changed screen and design, plus the index pages that list it, is checked with Playwright from the scratchpad, using the installed Chrome. Nothing Playwright-related goes into the repo.
+   - **Sizes and variants:** 360, 390, 768 and 1280px, phone landscape, light/dark, EN/СР.
+   - **Pass criteria:**
+     - no horizontal page scroll (`scrollWidth <= innerWidth`);
+     - no clipped or overlapping text;
+     - tables stack or scroll inside their card with nothing important hidden;
+     - buttons at least 40px tall;
+     - step nav usable by thumb;
+     - no console errors.
+   - **Screenshots:** the agent looks at the 360px and 768px screenshots itself.
+   - **Behaviour:** decisions update the KPIs and audit log, and the CSV keeps its UTF-8 BOM and `;`.
+   - **On failure:** fix and re-check, up to 2 rounds. If it still fails, record the blocker on the issue (`needs-info` label), leave the work uncommitted, and continue with the other issues.
+4. **Commit after each issue:** `gh optivem commit --repo demo --paths "<changed paths>" [--include-untracked] --yes "<msg> (#N)"`. The push is the deploy (Cloudflare Pages → demo.optivem.com), so everything committed is live.
+5. **Close** each shipped issue right after its commit, with the trace comment.
+6. **Hand off:** one table (issue · commit · one-line solution · responsiveness result). For visual changes, add a short numbered list for the user to check on a real phone (screen · what they should see). Then: "Safe to clear: `/clear`, then `/solve-issues`."
 
 ## Closing: always with a trace comment
 
@@ -38,4 +67,6 @@ Use `gh issue close N --comment "..."` in this shape (English):
 **How it works:**
 - <what a viewer now sees or does, one line each>
 - <how it works underneath, only where it explains the behaviour>
+
+**Responsiveness:** checked at 360/390/768/1280px, landscape, light/dark, EN/СР — pass.
 ```
