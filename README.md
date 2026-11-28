@@ -6,8 +6,47 @@ Demos are grouped by service line (`/accounting/`, later `/tax/`, `/audit/`, `/a
 
 | Demo | What it shows |
 |---|---|
-| [Supplier invoices](accounting/supplier-invoices/) | An accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, VAT-return readiness per client, the posting an approval creates, time saved, CSV export. |
-| [Bank reconciliation](accounting/bank-reconciliation/) | Bank statement vs. ERP open items: rule-based matching, AI suggestions with a reason and confidence, human approval, manual queue, time saved, errors caught, CSV export, and the same flow mapped to Power Automate. |
+| [Supplier invoices](accounting/supplier-invoices/) | An accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, VAT-return readiness per client, the posting an approval creates, audit log, time saved, CSV export. |
+| [Bank reconciliation](accounting/bank-reconciliation/) | Statements for six clients (with the Excel sheet it replaces), then bank statement vs. ERP open items: rule-based matching, AI suggestions with a reason and confidence, human approval with the posting it creates, manual queue, audit log, time saved, errors caught, CSV export, and the same flow mapped to Power Automate. |
+
+## Screenshots
+
+### Supplier invoices
+
+![Intake: November invoices for six clients arrive from SEF, email and scans.](docs/screenshots/supplier-invoices-1-intake.png)
+*1. Intake: November invoices for six clients arrive from SEF, email and scans.*
+
+![AI reading: fields extracted from each invoice with a confidence level per field.](docs/screenshots/supplier-invoices-2-extraction.png)
+*2. AI reading: fields extracted from each invoice with a confidence level per field.*
+
+![Checks: tax ID, VAT maths, duplicates, SEF presence and purchase order are verified by rules.](docs/screenshots/supplier-invoices-3-checks.png)
+*3. Checks: tax ID, VAT maths, duplicates, SEF presence and purchase order are verified by rules.*
+
+![Exceptions: AI suggests a resolution with a reason, the accountant approves or rejects.](docs/screenshots/supplier-invoices-4-suggestions.png)
+*4. Exceptions: AI suggests a resolution with a reason, the accountant approves or rejects.*
+
+![Result: VAT-return readiness per client, time saved, decision log and CSV export.](docs/screenshots/supplier-invoices-5-result.png)
+*5. Result: VAT-return readiness per client, time saved, decision log and CSV export.*
+
+### Bank reconciliation
+
+![Clients: per-client overview of the statement, with an Excel view of the before state.](docs/screenshots/bank-reconciliation-1-overview.png)
+*1. Clients: per-client overview of the statement, with an Excel view of the before state.*
+
+![Import: the bank statement loaded next to the ERP open items.](docs/screenshots/bank-reconciliation-2-statement.png)
+*2. Import: the bank statement loaded next to the ERP open items.*
+
+![Automatic matches: rule-based matching clears most transactions.](docs/screenshots/bank-reconciliation-3-matching.png)
+*3. Automatic matches: rule-based matching clears most transactions.*
+
+![AI suggestions: unclear cases with a reason, confidence and the posting an approval creates.](docs/screenshots/bank-reconciliation-4-suggestions.png)
+*4. AI suggestions: unclear cases with a reason, confidence and the posting an approval creates.*
+
+![Manual handling: cases neither rules nor AI can resolve go to a person.](docs/screenshots/bank-reconciliation-5-manual.png)
+*5. Manual handling: cases neither rules nor AI can resolve go to a person.*
+
+![Result: share automated, time saved, errors caught, decision log and CSV export.](docs/screenshots/bank-reconciliation-6-result.png)
+*6. Result: share automated, time saved, errors caught, decision log and CSV export.*
 
 ## Run locally
 
