@@ -26,6 +26,10 @@
     ["review", [["roles", "roles"], ["je", "journal-entry-testing"]]],
     ["ctrl", [["cfo", "cfo-dashboard"]]],
   ];
+  const FLAG = {
+    en: '<svg class="shell-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>',
+    sr: '<svg class="shell-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false"><rect width="60" height="13.4" fill="#C6363C"/><rect y="13.3" width="60" height="13.4" fill="#0C4076"/><rect y="26.6" width="60" height="13.4" fill="#fff"/><path d="M15 9h12v12a6 6 0 0 1-12 0z" fill="#C6363C" stroke="#EDB92E" stroke-width="1.5"/><path d="M19 13h4v6h-4z" fill="#fff"/></svg>',
+  };
   const seg = location.pathname.split("/").filter(Boolean).filter((s) => s !== "index.html")[0] || "";
 
   function build() {
@@ -35,7 +39,7 @@
       NAV.map(([g, items]) => `<div class="shell-group">${f(L.groups[g])}</div>` + items.map(([k, p]) => p
         ? `<a class="shell-item${seg === p ? " cur" : ""}" href="${root}${p}/"${seg === p ? ' aria-current="page"' : ""}>${f(L.items[k])}</a>`
         : `<span class="shell-item" aria-disabled="true">${f(L.items[k])}<em class="shell-soon">${f(L.soon)}</em></span>`).join("")).join("");
-    const langBtns = '<div class="shell-lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="sr" lang="sr-Cyrl" aria-label="Српски">SR</button></div>';
+    const langBtns = `<div class="shell-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English">${FLAG.en}<span>EN</span></button><button type="button" data-lang="sr" lang="sr-Cyrl" aria-label="Српски">${FLAG.sr}<span>СР</span></button></div>`;
     const brand = `<a class="shell-brand" href="${root}"><span class="shell-logo" aria-hidden="true">€</span><span>${f(L.app)}</span></a>`;
     const info = `<button type="button" class="shell-info" data-topics aria-label="${f(L.about)}" title="${f(L.about)}"><i aria-hidden="true">ⓘ</i><span>${f(L.about)}</span></button>`;
     return { info, nav, langBtns, brand, L, f };
@@ -64,7 +68,7 @@
     const b = build();
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
     bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.info}${b.langBtns}`;
-    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.info}${b.langBtns}`;
+    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>`;
     document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => { x.classList.toggle("on", x.dataset.lang === lang); x.setAttribute("aria-pressed", String(x.dataset.lang === lang)); });
   }
   function setOpen(v) {
@@ -89,6 +93,6 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && shell.classList.contains("open")) setOpen(false); });
   window.addEventListener("resize", () => { if (window.innerWidth > 820) shell.classList.remove("open"); });
 
-  window.Shell = { lang: () => lang };
+  window.Shell = { lang: () => lang, flag: (k) => FLAG[k] };
   render();
 })();
