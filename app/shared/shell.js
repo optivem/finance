@@ -36,7 +36,7 @@
       NAV.map(([g, items]) => `<div class="shell-group">${f(L.groups[g])}</div>` + items.map(([k, p]) => p
         ? `<a class="shell-item${seg === p ? " cur" : ""}" href="${root}${p}/"${seg === p ? ' aria-current="page"' : ""}>${f(L.items[k])}</a>`
         : `<span class="shell-item" aria-disabled="true">${f(L.items[k])}<em class="shell-soon">${f(L.soon)}</em></span>`).join("")).join("");
-    const langBtns = '<div class="shell-lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sr">СР</button></div>';
+    const langBtns = '<div class="shell-lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="sr" lang="sr-Cyrl" aria-label="Српски">SR</button></div>';
     const brand = `<a class="shell-brand" href="${root}"><span class="shell-logo" aria-hidden="true">€</span><span>${f(L.app)}</span></a>`;
     return { nav, langBtns, brand, L, f };
   }
@@ -63,7 +63,7 @@
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
     bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.langBtns}`;
     side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.langBtns}`;
-    document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => x.classList.toggle("on", x.dataset.lang === lang));
+    document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => { x.classList.toggle("on", x.dataset.lang === lang); x.setAttribute("aria-pressed", String(x.dataset.lang === lang)); });
   }
   function setOpen(v) {
     shell.classList.toggle("open", v);
