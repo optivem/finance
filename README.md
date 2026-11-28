@@ -6,13 +6,15 @@ The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026):
 
 ## Structure
 
+The deployable site lives in `app/`; the repo root only holds repo files (`README.md`, `CLAUDE.md`, `wrangler.toml`, `.claude/`, `docs/`). Paths below are site URLs, served from `app/`.
+
 | Path | What it is |
 |---|---|
 | `/` | Workspace dashboard (client x module grid, today list). Reads the modules' `data.js`, so numbers match. |
 | `/supplier-invoices/` | Bookkeeping: an accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, the posting an approval creates, audit log, time saved, CSV export. |
 | `/bank-reconciliation/` | Bookkeeping: statements for six clients (with the Excel sheet they replace), then bank statement vs. ERP open items: rule-based matching, AI suggestions with reason and confidence, human approval, manual queue, audit log, CSV export, the same flow mapped to Power Automate. |
 | `/vat-readiness/` | Tax: November 2026 ledger vs. SEF for the same six clients: six difference types, AI suggestions with human approval that change readiness and a draft PPPDV summary with key POPDV boxes (never filed), audit log, CSV export. |
-| `shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
+| `/shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
 
 Planned modules (shown greyed in the sidebar): expense reports, payroll checks, month-end close tracker, journal entry testing (the finance team's pre-audit check), CFO dashboard.
 
@@ -74,12 +76,12 @@ Planned modules (shown greyed in the sidebar): expense reports, payroll checks, 
 
 ## Run locally
 
-Plain HTML/CSS/JS, no build step. Serve the folder (the dashboard reads the modules' `data.js` with `fetch`, so opening the file directly will not show its numbers):
+Plain HTML/CSS/JS, no build step. Serve the `app/` folder (the dashboard reads the modules' `data.js` with `fetch`, so opening the file directly will not show its numbers):
 
 ```bash
-npx serve .
+npx serve app
 ```
 
 ## Hosting
 
-Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `/`). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
+Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `app`, set in `wrangler.toml` so it is versioned with the code). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
