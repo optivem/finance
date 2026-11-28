@@ -196,7 +196,7 @@
     $("postStatus").textContent = L.postStatus[st];
     $("tblPost").innerHTML =
       `<thead><tr><th>${L.acct}</th><th></th><th class="num">${L.debit}</th><th class="num">${L.credit}</th></tr></thead><tbody>` +
-      POSTING.map((p) => `<tr><td class="mono">${p.acct}</td><td>${esc(tx(p[lang === "sr" ? "sr" : "en"]))}</td><td class="num">${p.d ? money(p.d) : ""}</td><td class="num">${p.c ? money(p.c) : ""}</td></tr>`).join("") +
+      POSTING.map((p) => `<tr><td class="mono" data-label="${L.acct}">${p.acct}</td><td class="pname">${esc(tx(p[lang === "sr" ? "sr" : "en"]))}</td><td class="num" data-label="${L.debit}">${p.d ? money(p.d) : ""}</td><td class="num" data-label="${L.credit}">${p.c ? money(p.c) : ""}</td></tr>`).join("") +
       "</tbody>";
     $("audit").innerHTML = auditLog.length
       ? auditLog.map((e) => {

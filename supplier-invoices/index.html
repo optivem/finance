@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VAT readiness · demo</title>
-<link rel="stylesheet" href="../../shared/theme.css">
+<title>Supplier invoices · demo</title>
+<link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,71 +27,69 @@
 <nav class="steps" id="steps"></nav>
 
 <main>
-  <!-- 1. Clients overview -->
+  <!-- 1. Intake across clients -->
   <section class="screen" data-screen="0">
     <h1 data-i18n="s1Title"></h1>
     <p class="lead" data-i18n="s1Lead"></p>
-    <div class="kpis" id="kpiOverview"></div>
+    <div class="kpis" id="kpiInbox"></div>
     <div class="card">
-      <h3 data-i18n="overviewTitle"></h3>
-      <table id="tblOverview" class="stack"></table>
+      <h3 data-i18n="inboxTitle"></h3>
+      <table id="tblInbox" class="stack"></table>
     </div>
     <div class="actions"><button class="primary" data-go="1" data-i18n="runBtn"></button></div>
   </section>
 
-  <!-- 2. SEF vs ledger -->
+  <!-- 2. AI reading -->
   <section class="screen" data-screen="1">
     <h1 data-i18n="s2Title"></h1>
     <p class="lead" data-i18n="s2Lead"></p>
-    <div class="grid2">
-      <div class="card">
-        <h3 data-i18n="rulesTitle"></h3>
-        <ol class="rules">
-          <li data-i18n="rule1"></li>
-          <li data-i18n="rule2"></li>
-          <li data-i18n="rule3"></li>
-          <li data-i18n="rule4"></li>
-          <li data-i18n="rule5"></li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3 data-i18n="matchTitle"></h3>
-        <div class="bars" id="matchBars"></div>
-      </div>
+    <div class="tabs" role="group">
+      <button data-sample="0" data-i18n="sampleSef"></button>
+      <button data-sample="1" data-i18n="sampleEmail"></button>
+      <button data-sample="2" data-i18n="sampleScan"></button>
     </div>
-    <div class="card">
-      <h3 data-i18n="diffTitle"></h3>
-      <table id="tblDiffs" class="stack"></table>
+    <div class="grid2">
+      <div class="card"><div id="doc" class="doc"></div></div>
+      <div class="card">
+        <h3 data-i18n="fieldsTitle"></h3>
+        <p class="muted small" id="srcNote"></p>
+        <div id="fields" class="fields"></div>
+        <p class="guard small" id="lowNote" data-i18n="lowNote"></p>
+      </div>
     </div>
     <div class="actions"><button data-go="0" data-i18n="back"></button><button class="primary" data-go="2" data-i18n="next"></button></div>
   </section>
 
-  <!-- 3. AI suggestions -->
+  <!-- 3. Checks -->
   <section class="screen" data-screen="2">
     <h1 data-i18n="s3Title"></h1>
     <p class="lead" data-i18n="s3Lead"></p>
-    <div class="guard" data-i18n="guard"></div>
-    <div id="aiList" class="ai-list"></div>
+    <div class="card">
+      <h3 data-i18n="rulesTitle"></h3>
+      <ol class="rules">
+        <li data-i18n="rule1"></li>
+        <li data-i18n="rule2"></li>
+        <li data-i18n="rule3"></li>
+        <li data-i18n="rule4"></li>
+        <li data-i18n="rule5"></li>
+      </ol>
+    </div>
+    <div class="card">
+      <table id="tblChecks" class="stack"></table>
+      <p class="muted small" id="passNote"></p>
+    </div>
     <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
   </section>
 
-  <!-- 4. Draft return -->
+  <!-- 4. Exceptions -->
   <section class="screen" data-screen="3">
     <h1 data-i18n="s4Title"></h1>
     <p class="lead" data-i18n="s4Lead"></p>
-    <div class="draft-banner" role="note" data-i18n="draftBanner"></div>
-    <div class="tabs" id="clientTabs" role="group"></div>
-    <p class="muted small" id="openNote"></p>
-    <div class="grid2">
-      <div class="card">
-        <h3 data-i18n="pppdv"></h3>
-        <table id="tblPppdv"></table>
-      </div>
-      <div class="card">
-        <h3 data-i18n="popdv"></h3>
-        <table id="tblPopdv" class="stack"></table>
-      </div>
-    </div>
+    <div class="guard" data-i18n="guard"></div>
+    <div id="aiList" class="ai-list"></div>
+    <h2 class="sub" data-i18n="manualTitle"></h2>
+    <p class="lead" data-i18n="manualLead"></p>
+    <div class="card"><table id="tblManual" class="stack"></table></div>
     <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" data-go="4" data-i18n="next"></button></div>
   </section>
 
@@ -111,9 +109,16 @@
         <div class="bars" id="ready"></div>
       </div>
     </div>
-    <div class="card">
-      <h3 data-i18n="caughtTitle"></h3>
-      <ul class="caught" id="caught"></ul>
+    <div class="grid2">
+      <div class="card">
+        <h3 data-i18n="postTitle"></h3>
+        <p class="muted small"><span data-i18n="postLead"></span> <span id="postStatus" class="tag"></span></p>
+        <table id="tblPost" class="post"></table>
+      </div>
+      <div class="card">
+        <h3 data-i18n="caughtTitle"></h3>
+        <ul class="caught" id="caught"></ul>
+      </div>
     </div>
     <div class="card">
       <h3 data-i18n="auditTitle"></h3>
@@ -131,12 +136,13 @@
       </div>
     </div>
     <div class="actions"><button data-go="3" data-i18n="back"></button><button class="primary" id="exportBtn" data-i18n="export"></button></div>
+    <p class="next"><a href="../vat-readiness/" data-i18n="nextLink"></a></p>
   </section>
 </main>
 
 <footer><span data-i18n="footer"></span> · <a href="../" data-i18n="allDemos"></a></footer>
 
-<script src="../../shared/cyrillic.js"></script>
+<script src="../shared/cyrillic.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

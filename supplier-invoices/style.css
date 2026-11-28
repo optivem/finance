@@ -1,4 +1,4 @@
-/* Maps this demo's variables onto the shared tokens in ../../shared/theme.css */
+/* Maps this demo's variables onto the shared tokens in ../shared/theme.css */
 :root {
   --bg: var(--t-bg); --panel: var(--t-surface); --ink: var(--t-ink); --muted: var(--t-muted); --line: var(--t-border);
   --accent: var(--t-primary); --accent-ink: var(--t-on-primary); --good: var(--t-success); --good-bg: var(--t-success-bg);
@@ -223,28 +223,19 @@ footer a { color: var(--t-primary); }
   h1 + .lead { padding: 4px 18px 20px; }
 }
 
-/* VAT readiness additions */
-.sub-line { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
-.ok-text { color: var(--good); }
-.tag.warn { background: var(--warn-bg); color: var(--warn); font-weight: 600; }
-.tag.info { background: var(--t-info-bg); color: var(--t-info); }
-.eff { margin-top: 4px !important; color: var(--ink) !important; }
-.low-warn { margin-top: 4px !important; color: var(--warn) !important; font-weight: 600; }
-.draft-banner { border: 2px dashed var(--warn); background: var(--warn-bg); color: var(--warn); font-weight: 600; text-align: center; padding: 10px 14px; border-radius: var(--t-radius-btn); margin-bottom: 16px; }
-.tabs button { min-height: 40px; }
-#tblPppdv tr.total td { font-weight: 700; border-top: 2px solid var(--line); }
-#tblPppdv td:first-child { white-space: normal; }
-#tblDiffs td:first-child { white-space: normal; }
-#ready .bar, #timeBars .bar { grid-template-columns: 150px 1fr 120px; }
-#matchBars .bar { grid-template-columns: 150px 1fr 70px; }
+.next { margin: 16px 0 0; text-align: right; }
+.next a { display: inline-block; min-height: 40px; padding: 10px 0; color: var(--t-primary); font-weight: 600; }
+
+/* Posting tables: stack each line into a card on narrow screens so debit and credit stay visible */
 @media (max-width: 640px) {
-  #ready .bar, #timeBars .bar, #matchBars .bar { grid-template-columns: 1fr; gap: 4px; }
-  #tblPppdv { font-size: 13px; }
-  #tblPppdv th, #tblPppdv td { padding: 6px 4px; }
-  .sub-line { display: inline; margin-left: 6px; }
-  table.stack td .sub-line { display: block; margin-left: 0; }
-}
-.kpi span { font-size: 22px; overflow-wrap: anywhere; }
-@media (max-width: 640px) {
-  table.stack td.num { white-space: normal; flex-wrap: wrap; }
+  table.post thead { display: none; }
+  table.post, table.post tbody, table.post tr, table.post td { display: block; width: 100%; }
+  table.post tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.post tr:last-child { border-bottom: 0; }
+  table.post td { border: 0; padding: 2px 0; }
+  table.post td.mono { font-weight: 700; }
+  table.post td.pname { overflow-wrap: anywhere; }
+  table.post td.num { display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  table.post td.num::before { content: attr(data-label); color: var(--muted); font-size: 13px; text-align: left; font-family: var(--t-font); }
+  table.post td.num:empty::after { content: "\2013"; color: var(--muted); }
 }

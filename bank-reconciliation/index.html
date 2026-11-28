@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bank reconciliation · demo</title>
-<link rel="stylesheet" href="../../shared/theme.css">
+<link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -57,7 +57,7 @@
           <h2 data-i18n="bankTitle"></h2>
           <p class="muted" data-i18n="bankMeta"></p>
         </div>
-        <table id="tblBank"></table>
+        <table id="tblBank" class="stack"></table>
       </div>
       <div class="card">
         <div class="card-head">
@@ -65,7 +65,7 @@
           <h2 data-i18n="erpTitle"></h2>
           <p class="muted" data-i18n="erpMeta"></p>
         </div>
-        <table id="tblErp"></table>
+        <table id="tblErp" class="stack"></table>
       </div>
     </div>
     <div class="actions"><button data-go="0" data-i18n="back"></button><button class="primary" data-go="2" data-i18n="runBtn"></button></div>
@@ -85,7 +85,7 @@
       </ol>
     </div>
     <div class="card">
-      <table id="tblAuto"></table>
+      <table id="tblAuto" class="stack"></table>
       <p class="muted small" id="autoMore"></p>
     </div>
     <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
@@ -104,7 +104,7 @@
   <section class="screen" data-screen="4">
     <h1 data-i18n="s4Title"></h1>
     <p class="lead" data-i18n="s4Lead"></p>
-    <div class="card"><table id="tblManual"></table></div>
+    <div class="card"><table id="tblManual" class="stack"></table></div>
     <div class="actions"><button data-go="3" data-i18n="back"></button><button class="primary" data-go="5" data-i18n="next"></button></div>
   </section>
 
@@ -145,7 +145,7 @@
 
 <footer><span data-i18n="footer"></span> · <a href="../" data-i18n="allDemos"></a></footer>
 
-<script src="../../shared/cyrillic.js"></script>
+<script src="../shared/cyrillic.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

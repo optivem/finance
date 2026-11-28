@@ -1,4 +1,4 @@
-// All data is invented for demonstration purposes. Clients are shared with accounting/supplier-invoices.
+// All data is invented for demonstration purposes. Clients are shared with supplier-invoices.
 
 const T = {
   sr: {

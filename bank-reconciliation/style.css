@@ -1,4 +1,4 @@
-/* Maps this demo's variables onto the shared tokens in ../../shared/theme.css */
+/* Maps this demo's variables onto the shared tokens in ../shared/theme.css */
 :root {
   --bg: var(--t-bg); --panel: var(--t-surface); --ink: var(--t-ink); --muted: var(--t-muted); --line: var(--t-border);
   --accent: var(--t-primary); --accent-ink: var(--t-on-primary); --good: var(--t-success); --good-bg: var(--t-success-bg);
@@ -203,4 +203,18 @@ footer a { color: var(--t-primary); }
 @media (max-width: 640px) {
   h1 { padding: 20px 18px 4px; font-size: 22px; }
   h1 + .lead { padding: 4px 18px 20px; }
+}
+
+/* Posting tables: stack each line into a card on narrow screens so debit and credit stay visible */
+@media (max-width: 640px) {
+  table.post thead { display: none; }
+  table.post, table.post tbody, table.post tr, table.post td { display: block; width: 100%; }
+  table.post tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  table.post tr:last-child { border-bottom: 0; }
+  table.post td { border: 0; padding: 2px 0; }
+  table.post td.mono { font-weight: 700; }
+  table.post td.pname { overflow-wrap: anywhere; }
+  table.post td.num { display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  table.post td.num::before { content: attr(data-label); color: var(--muted); font-size: 13px; text-align: left; font-family: var(--t-font); }
+  table.post td.num:empty::after { content: "\2013"; color: var(--muted); }
 }

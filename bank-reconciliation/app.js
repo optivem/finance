@@ -50,7 +50,7 @@
       const st = d || "pending";
       const post = !open ? "" : `<div class="ai-post"><p class="muted small">${L.postTitle} <span class="tag ${d || ""}">${L.postStatus[st]}</span></p>` + (lines.length
         ? `<table class="post"><thead><tr><th>${L.acct}</th><th></th><th class="num">${L.debit}</th><th class="num">${L.credit}</th></tr></thead><tbody>` +
-          lines.map(([ac, dr, cr]) => `<tr><td class="mono">${ac}</td><td>${esc(tx(ACCT[ac][lang]))}</td><td class="num">${dr ? money(dr) : ""}</td><td class="num">${cr ? money(cr) : ""}</td></tr>`).join("") + "</tbody></table>"
+          lines.map(([ac, dr, cr]) => `<tr><td class="mono" data-label="${L.acct}">${ac}</td><td class="pname">${esc(tx(ACCT[ac][lang]))}</td><td class="num" data-label="${L.debit}">${dr ? money(dr) : ""}</td><td class="num" data-label="${L.credit}">${cr ? money(cr) : ""}</td></tr>`).join("") + "</tbody></table>"
         : `<p>${L.postNone}</p>`) + "</div>";
       return `<article class="ai ${d || ""} ${a.flag ? "flag" : ""}"><div class="ai-row">
         <div class="ai-main">
