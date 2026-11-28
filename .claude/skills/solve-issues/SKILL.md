@@ -39,7 +39,8 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 
 ## Phase 2: code
 
-1. Run `gh issue list --label ready-to-code --json number,title,body`. Swap the label to `in-progress` on each issue being built.
+1. Run `gh issue list --label ready-to-code --json number,title,body`. Swap the label to `in-progress` on each issue being built. Also pick up `in-progress` issues whose last comment is **Paused**: resume from that comment, not from scratch. If the working tree doesn't already have the paused changes (for example on another computer), apply its patch first.
+   - **Pausing:** when the user asks to pause, stop the agent and keep the label `in-progress`. Post a **Paused** comment with what is done, what is left (where to continue) and the uncommitted diff as a patch in a `<details>` block. The paused work is never committed, because a push to `main` deploys it.
 2. **Build** in subagents (default isolation, never worktrees), grouped per demo as described above. Each agent gets the issue number, its decision, the allowed folder and the checks below. It does not commit.
 3. **Responsiveness gate (mandatory before any commit).** Every new or changed screen and design, plus the index pages that list it, is checked with Playwright from the scratchpad, using the installed Chrome. Nothing Playwright-related goes into the repo. On a new computer or a cleared scratchpad, set it up first: `cd <scratchpad>/pw && npm init -y && npm i playwright`, then launch with `chromium.launch({ channel: 'chrome' })`. No browser download is needed.
    - **Sizes and variants:** 360, 390, 768 and 1280px, phone landscape, light/dark, EN/СР.
