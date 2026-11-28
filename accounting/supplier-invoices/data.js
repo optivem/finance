@@ -34,6 +34,7 @@ const T = {
     s4Lead: "Za fakture koje nisu prošle proveru AI predlaže rešenje, navodi razlog i pouzdanost. Ništa se ne knjiži bez odobrenja.",
     guard: "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
     approve: "Odobri", reject: "Odbij", approved: "Odobreno", rejected: "Odbijeno", undo: "Poništi",
+    auditTitle: "Evidencija odluka", auditLead: "Svaka odluka se beleži: vreme, korisnik, klijent i faktura. AI nikad ne knjiži sam.", auditEmpty: "Još nema odluka. Odobrite ili odbijte predlog na prethodnom ekranu.", undone: "Poništeno", auditTime: "Vreme", auditUser: "Korisnik", auditAction: "Odluka",
     confidence: "Pouzdanost", suggestion: "Predlog",
     manualTitle: "Ručna obrada",
     manualLead: "Ovo ni pravila ni AI ne mogu pouzdano da reše. Ide čoveku, sa kontekstom na jednom mestu.",
@@ -90,6 +91,7 @@ const T = {
     s4Lead: "For invoices that failed a check AI suggests a resolution, with the reason and a confidence level. Nothing is posted without approval.",
     guard: "AI only suggests. Every decision is logged: who, when and why.",
     approve: "Approve", reject: "Reject", approved: "Approved", rejected: "Rejected", undo: "Undo",
+    auditTitle: "Audit log", auditLead: "Every decision is recorded: time, user, client and invoice. AI never posts on its own.", auditEmpty: "No decisions yet. Approve or reject a suggestion on the previous screen.", undone: "Undone", auditTime: "Time", auditUser: "User", auditAction: "Decision",
     confidence: "Confidence", suggestion: "Suggestion",
     manualTitle: "Manual handling",
     manualLead: "Neither rules nor AI can resolve these reliably. They go to a person, with the context in one place.",
@@ -114,6 +116,8 @@ const T = {
     cols: { client: "Client", industry: "Industry", invoices: "Invoices", sef: "SEF", email: "PDF", scan: "Scan", supplier: "Supplier", invoice: "Invoice", total: "Total", pib: "Tax ID", vat: "VAT", dup: "Dup.", po: "PO", reason: "Reason", owner: "Assigned to", channel: "Channel" },
   },
 };
+
+const USER = "Ana Petrović"; // invented accountant
 
 const CLIENTS = [
   { id: "c1", name: "Agro Ravnica d.o.o.", sr: "Poljoprivreda", en: "Agriculture", sef: 30, email: 9, scan: 3 },

@@ -7,6 +7,7 @@
   let lang = store.get("demo-lang") === "sr" ? "sr" : "en";
   let screen = 0;
   let sample = 2;
+  const auditLog = []; // newest first: { at, action, id }
   const decisions = {}; // id -> "approved" | "rejected"
 
   // Serbian strings are written in Latin script and shown in Cyrillic.
@@ -110,6 +111,13 @@
     $("passNote").textContent = L.passAll(AUTO, ALL);
   }
 
+  function decide(id, action) {
+    if (action === "undo") delete decisions[id]; else decisions[id] = action;
+    auditLog.unshift({ at: new Date(), action, id });
+    renderAi(); renderResult();
+  }
+  const clock = (d) => d.toLocaleTimeString(loc(), { hour12: false });
+
   function counts() {
     const v = Object.values(decisions);
     const approved = v.filter((d) => d === "approved").length;
@@ -190,6 +198,14 @@
       `<thead><tr><th>${L.acct}</th><th></th><th class="num">${L.debit}</th><th class="num">${L.credit}</th></tr></thead><tbody>` +
       POSTING.map((p) => `<tr><td class="mono">${p.acct}</td><td>${esc(tx(p[lang === "sr" ? "sr" : "en"]))}</td><td class="num">${p.d ? money(p.d) : ""}</td><td class="num">${p.c ? money(p.c) : ""}</td></tr>`).join("") +
       "</tbody>";
+    $("audit").innerHTML = auditLog.length
+      ? auditLog.map((e) => {
+        const a = AI.find((x) => x.id === e.id);
+        const label = e.action === "undo" ? L.undone : L[e.action];
+        return `<li><time class="mono">${clock(e.at)}</time><span class="tag ${e.action === "undo" ? "" : e.action}">${label}</span>` +
+          `<span class="aud-who">${esc(tx(USER))}</span><span class="aud-what"><strong>${esc(tx(client(a.client).name))}</strong> · <span class="mono">${esc(a.invoice)}</span></span></li>`;
+      }).join("")
+      : `<li class="empty muted">${L.auditEmpty}</li>`;
     $("flow").innerHTML = FLOW[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
     $("rai").innerHTML = RAI[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
   }
@@ -216,6 +232,12 @@
     AI.forEach((a) => rows.push([client(a.client).name, a.supplier, a.invoice, a.amount.toFixed(2), cur(a), a.en.kind, a.en.suggestion, decisions[a.id] || "pending"]));
     MANUAL.forEach((m) => rows.push([client(m.client).name, m.supplier, "", m.amount.toFixed(2), "RSD", m.en.reason, "", "open"]));
     CLIENTS.forEach((c) => rows.push([c.name, "", "", "", "", "", `${total(c)} invoices received`, "summary"]));
+    const en = T.en;
+    auditLog.slice().reverse().forEach((e) => {
+      const a = AI.find((x) => x.id === e.id);
+      const stamp = e.at.toISOString().replace("T", " ").slice(0, 19);
+      rows.push([client(a.client).name, a.supplier, a.invoice, "", "", "audit_log", `${e.action === "undo" ? en.undone : en[e.action]} by ${USER}`, stamp]);
+    });
     const csv = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -230,9 +252,9 @@
     if (b.dataset.lang) { lang = b.dataset.lang; store.set("demo-lang", lang); render(); }
     else if (b.dataset.go !== undefined) { screen = +b.dataset.go; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     else if (b.dataset.sample !== undefined) { sample = +b.dataset.sample; renderSample(); }
-    else if (b.dataset.approve) { decisions[b.dataset.approve] = "approved"; renderAi(); renderResult(); }
-    else if (b.dataset.reject) { decisions[b.dataset.reject] = "rejected"; renderAi(); renderResult(); }
-    else if (b.dataset.undo) { delete decisions[b.dataset.undo]; renderAi(); renderResult(); }
+    else if (b.dataset.approve) { decide(b.dataset.approve, "approved"); }
+    else if (b.dataset.reject) { decide(b.dataset.reject, "rejected"); }
+    else if (b.dataset.undo) { decide(b.dataset.undo, "undo"); }
     else if (b.id === "exportBtn") exportCsv();
   });
 
