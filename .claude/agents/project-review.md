@@ -22,7 +22,8 @@ You review the `optivem/finance` repo for improvements to **how it is built and 
 3. **Delivery speed:** anything that makes each new screen or issue slower than it needs to be (no page template, manual steps, repeated issue boilerplate, skill or agent instructions that are out of date with the stack).
 4. **Safety nets:** missing CI, build checks, smoke tests, accessibility checks, console-error checks. Every push to `main` is the live deploy, so these matter.
 5. **Stale docs and config:** README rows or claims that no longer match `app/` or the source tree, outdated `wrangler.toml`, rules in `CLAUDE.md` or `.claude/` that contradict recent issues or Decisions.
-6. **Hygiene:** security headers, license, dependency updates, dead files. Report only when cheap to fix.
+6. **Tech stack, frameworks and libraries:** find what the project builds by hand that a mainstream, well-maintained framework or library already does well, for example dialogs and focus traps, tabs, tables, charts, i18n, CSV export, date and number formatting, routing, forms, or styling with no component library. Check `package.json` (if present) and `<script>`/`<link>` tags for what is already used. For each gap, name the specific mainstream option that fits the stack (static site on Cloudflare Pages), say what it replaces with file evidence (for example "4 screens hand-write focus traps"), and say why it fits better. Also flag libraries that are outdated, unmaintained, duplicated (two libraries for one job) or heavier than needed. Prefer the current industry default over niche picks.
+7. **Hygiene:** security headers, license, dependency updates, dead files. Report only when cheap to fix.
 
 Respect the decisions already recorded on issues, such as the stack chosen in #50. Don't reopen a decided question unless you have new evidence.
 
