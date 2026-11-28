@@ -1,0 +1,10 @@
+# Demo constraints
+
+Every screen and every issue in this repo follows these constraints. Issues link here instead of repeating them.
+
+- **Static:** no backend. The site is built to static files and served by Cloudflare Pages.
+- **Invented data:** all clients, people, amounts and documents are made up. The repo is public, so never name a real employer or client.
+- **Phone first:** works at 360px width with no horizontal scroll and 44px tap targets; also checked at 390, 768 and 1280px, phone landscape, light and dark mode.
+- **Two languages:** English and Serbian (Cyrillic) throughout.
+- **Responsible AI:** AI suggests and flags, a person reviews and decides. Every AI suggestion shows its reason and confidence, and every decision is logged.
+- **Multi-client framing:** an accounting firm handling several invented clients, shown one row or card per client.
