@@ -1,0 +1,250 @@
+{
+  "appName": "Journal entry testing",
+  "back": "Back",
+  "next": "Next",
+  "footer": "Demo with invented data. The finance team's pre-audit check; the audit itself stays independent.",
+  "helpLink": "How to use this demo",
+  "steps": [
+    "Clients",
+    "Rules",
+    "Review flags",
+    "Result"
+  ],
+  "s0Title": "Journal entry testing, November 2026",
+  "s0Lead": "Before the audit, the finance team tests every entry of the November journal against five rules. The AI adds a risk score. A person decides each flag.",
+  "frame": "This is the finance team's own pre-audit check. It does not replace the audit, which stays independent of the finance function.",
+  "clientsTitle": "Journals tested, 28 Nov 2026",
+  "kClients": "Clients",
+  "kEntries": "Entries tested",
+  "kFlags": "Flags raised",
+  "kDecided": "Flags decided",
+  "cCols": {
+    "client": "Client",
+    "entries": "Entries",
+    "flagged": "Flagged",
+    "decided": "Decided",
+    "coverage": "Coverage",
+    "findings": "Findings"
+  },
+  "openBtnShort": "Open",
+  "openBtn": "Start with the first client →",
+  "s1Title": "2. Rules and journal",
+  "s1Lead": "Five plain rules run over every entry of the client's November journal. Nothing is sampled: all entries are tested.",
+  "clientLabel": "Client",
+  "kEntriesC": "Entries",
+  "kValue": "Value tested (RSD)",
+  "kFlaggedE": "Entries flagged",
+  "kFlagsC": "Flags",
+  "rulesTitle": "The five rules",
+  "rule": {
+    "wk": "Weekend or public holiday",
+    "rd": "Round amount",
+    "pr": "Unusual account pair",
+    "rp": "Rare poster, manual entry",
+    "cl": "Last 2 days before close"
+  },
+  "ruleDesc": {
+    "wk": "Posting date is a Saturday, a Sunday or a Serbian public holiday (11 Nov, Armistice Day).",
+    "rd": "The amount is 50,000 RSD or more, is a whole number and ends in 0000.",
+    "pr": "The debit and credit accounts are a pair that this client's normal postings do not use.",
+    "rp": "A manual entry by a user who posted 2 entries or fewer this month.",
+    "cl": "Dated 27 or 28 Nov, the last 2 days before the 30 Nov close cut-off."
+  },
+  "ruleCount": "{{n}} flagged",
+  "popTitle": "Journal entries",
+  "cols": {
+    "doc": "Entry",
+    "text": "Description",
+    "date": "Date",
+    "amount": "Amount (RSD)",
+    "accts": "Debit / credit",
+    "user": "Posted by",
+    "flags": "Flags"
+  },
+  "noFlags": "No flags",
+  "manual": "manual",
+  "auto": "automatic",
+  "showAll": "Show all entries",
+  "showFirst": "Show fewer entries",
+  "shownOf": "Showing {{a}} of {{b}} entries.",
+  "s2Title": "3. Review the flags",
+  "s2Lead": "Each flagged entry shows an AI risk score with a reason. Decide every flag: keep it as a finding with a note, or clear it with a reason.",
+  "guard": "The AI only scores and explains. It never changes or posts an entry. Low-confidence scores are marked: check the source documents.",
+  "hideDone": "Hide decided flags",
+  "showDone": "Show decided flags",
+  "risk": "AI risk score",
+  "confidence": "confidence",
+  "lowConf": "Low confidence: check the source documents before you decide.",
+  "riskReason": "Combined risk: {{list}}.",
+  "why": {
+    "wk": "posted outside working days",
+    "rd": "round amount",
+    "pr": "account pair not seen in normal postings",
+    "rp": "manual entry by a rare poster",
+    "cl": "posted just before close"
+  },
+  "dr": "Dr",
+  "cr": "Cr",
+  "dWeekend": "Posted on a {{day}}, {{date}}.",
+  "dHoliday": "Posted on {{date}}, Armistice Day (public holiday).",
+  "dRound": "{{a}} RSD is a whole round figure.",
+  "dPair": "Debit {{d}} against credit {{c}} does not occur in this client's normal postings.",
+  "dRare_one": "Manual entry by {{u}}, who made {{count}} entry this month.",
+  "dRare_other": "Manual entry by {{u}}, who made {{count}} entries this month.",
+  "dClose": "Dated {{date}}; the close cut-off is 30 Nov.",
+  "days": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "btnFinding": "Keep as finding",
+  "btnClear": "Clear",
+  "noteLabel": "Note for the finding",
+  "notePh": "What is wrong and who follows up",
+  "noteErr": "Write a short note first.",
+  "reasonLabel": "Reason for clearing",
+  "clearReasons": [
+    "Approved in writing by the owner",
+    "Recurring posting on an agreed schedule",
+    "Source document supports the amount",
+    "Weekend or holiday work was planned",
+    "Checked against the source by the accountant"
+  ],
+  "save": "Save decision",
+  "cancel": "Cancel",
+  "undo": "Undo",
+  "tFinding": "Finding",
+  "tClear": "Cleared",
+  "tOpen": "Open",
+  "doneTitle": "All flags decided",
+  "doneText": "Every flag of this client has a decision. Nothing is left to review here.",
+  "doneGo": "See the result",
+  "hasOpen": "{{n}} flags still open for this client.",
+  "s3Title": "4. Result",
+  "s3Lead": "Coverage, findings by rule, time saved compared with manual sampling, and the decision log you can hand to the auditors.",
+  "kTested": "Entries tested",
+  "kTestedV": "Value tested (RSD)",
+  "kFlagsR": "Flags raised",
+  "kDecidedR": "Flags decided",
+  "kFindings": "Findings",
+  "kFindingsV": "Findings value (RSD)",
+  "kOpenR": "Flags still open",
+  "kSaved": "Time saved",
+  "covTitle": "Coverage",
+  "covThis": "This test: all entries",
+  "covManual": "Manual sample: 20 per client",
+  "covNote": "A manual sample of 20 entries per client would have looked at about {{p}}% of the {{n}} entries.",
+  "ruleTitle": "Findings by rule",
+  "rCols": {
+    "rule": "Rule",
+    "flagged": "Flagged",
+    "findings": "Findings",
+    "cleared": "Cleared",
+    "open": "Open"
+  },
+  "timeTitle": "Time compared with manual sampling",
+  "timeManual": "Manual sampling",
+  "timeAuto": "This test",
+  "timeNote": "Manual: 20 entries per client at 8 min each. Here: 5 min setup per client plus 3 min per flag.",
+  "perMonth": "About {{h}} h saved on this month's close.",
+  "raiTitle": "Responsible AI",
+  "rai": [
+    "Rules decide what is flagged. The AI only adds a score and a reason.",
+    "A person decides every flag. Nothing is changed or posted automatically.",
+    "Low-confidence scores are marked and sent to the source documents.",
+    "Only the fields needed for the score are sent to the AI: accounts, amount, date, user.",
+    "Every decision is logged with the time, the user and the note."
+  ],
+  "auditTitle": "Decision log",
+  "auditLead": "Every decision and undo is logged with the time, the user and the note. Newest first. This log can be handed to the auditors.",
+  "auditEmpty": "No decisions yet. Decide a flag in step 3.",
+  "auditAct": {
+    "finding": "Finding",
+    "clear": "Cleared",
+    "undone": "Undone"
+  },
+  "auditUser": "Jovana Ilić (accountant)",
+  "export": "Export decision log (CSV)",
+  "ins": {
+    "coverage": "All {{n}} entries of the six clients, worth {{v}} RSD, were tested. A manual sample would have covered about {{p}}% of them.",
+    "flags": "The rules raised {{f}} flags on {{e}} entries. {{d}} are decided and {{o}} are still open.",
+    "findings": "{{k}} flags were kept as findings, on entries worth {{v}} RSD.",
+    "findingsNone": "No flag has been kept as a finding yet."
+  },
+  "insLabel": {
+    "coverage": "Coverage",
+    "flags": "Flags",
+    "findings": "Findings"
+  },
+  "insBasis": {
+    "entries": "Entries tested",
+    "value": "Value tested (RSD)",
+    "sample": "Manual sample",
+    "flags": "Flags raised",
+    "ent": "Entries flagged",
+    "dec": "Decided",
+    "open": "Open",
+    "find": "Findings",
+    "fv": "Findings value (RSD)"
+  },
+  "help": {
+    "title": "How to use this",
+    "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
+    "open": "Open the demo",
+    "back": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "go": "Go to step",
+    "steps": [
+      {
+        "t": "Pick a client",
+        "d": "The overview shows all six clients with entries, flags and decisions."
+      },
+      {
+        "t": "Look at the rules",
+        "d": "Five rules test every entry of the November journal. Check the entries and their flags."
+      },
+      {
+        "t": "Decide each flag",
+        "d": "Read the AI risk score and reason, then keep the flag as a finding with a note or clear it with a reason."
+      },
+      {
+        "t": "Check the result and export",
+        "d": "See coverage, findings by rule, the time saved and the decision log, then export the CSV."
+      }
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "print": "Print the cheat sheet",
+    "cheat": [
+      "Rules flag, the AI scores, a person decides.",
+      "One entry can carry several flags. Each flag gets its own decision.",
+      "Keep as finding needs a note. Clear needs a reason.",
+      "Low-confidence scores are marked: check the source documents.",
+      "Undo puts the flag back to open and is logged.",
+      "Export CSV: semicolon, UTF-8, opens in Excel.",
+      "This is the finance team's pre-audit check, not the audit."
+    ],
+    "faqTitle": "Common questions",
+    "faq": [
+      {
+        "q": "Does this replace the audit?",
+        "a": "No. It is the finance team's own check before the audit. The audit stays independent of the finance function."
+      },
+      {
+        "q": "What if the AI is not sure?",
+        "a": "Low-confidence scores are marked. Check the source documents before you decide, and do not clear a flag on a hunch."
+      },
+      {
+        "q": "Can the AI change an entry?",
+        "a": "No. It only scores and explains. Entries are never changed or posted here."
+      },
+      {
+        "q": "Where do I see who decided what?",
+        "a": "In step 4, in the decision log. The same data is in the CSV export."
+      }
+    ]
+  }
+}

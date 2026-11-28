@@ -1,0 +1,275 @@
+{
+  "appName": "Provera izveštaja o troškovima",
+  "back": "Nazad",
+  "next": "Dalje",
+  "footer": "Demo sa izmišljenim podacima. Limit za dnevnice i cena kilometra su izmišljeni, nisu zakonski iznosi.",
+  "helpLink": "Kako se koristi ovaj demo",
+  "steps": [
+    "Klijenti",
+    "Pravila",
+    "Pregled",
+    "Rezultat"
+  ],
+  "s0Title": "Provera putnih naloga, novembar 2026",
+  "s0Lead": "Svaki putni nalog se proverava prema šest pravila pre isplate. AI samo označava kupovine koje izgledaju privatno ili nejasno. O svakoj oznaci odlučuje odobravalac.",
+  "frame": "Provere i iznosi su izmišljeni. Limit za dnevnice i cena kilometra su primeri, nisu zakonski iznosi.",
+  "clientsTitle": "Provereni putni nalozi, 28.11.2026",
+  "kClients": "Klijenata",
+  "kOrders": "Putnih naloga",
+  "kFlags": "Podignutih oznaka",
+  "kDecided": "Rešenih oznaka",
+  "cCols": {
+    "client": "Klijent",
+    "orders": "Naloga",
+    "claimed": "Traženo (RSD)",
+    "decided": "Rešeno",
+    "saved": "Ušteda vremena",
+    "flags": "Oznaka"
+  },
+  "openBtnShort": "Otvori",
+  "openBtn": "Počnite sa prvim klijentom →",
+  "s1Title": "2. Pravila i putni nalozi",
+  "s1Lead": "Šest jednostavnih pravila prolazi kroz svaku stavku svakog putnog naloga. Nema uzorka: proveravaju se sve stavke.",
+  "clientLabel": "Klijent",
+  "kOrdersC": "Putnih naloga",
+  "kLines": "Provereno stavki",
+  "kClaimed": "Traženo (RSD)",
+  "kFlagsC": "Oznaka",
+  "rulesTitle": "Šest pravila i AI provera",
+  "rule": {
+    "da": "Dnevnica iznad limita",
+    "km": "Kilometraža iznad cene",
+    "od": "Račun van datuma puta",
+    "mr": "Nedostaje račun",
+    "du": "Duplirana stavka",
+    "pl": "Iznad limita klijenta",
+    "ai": "AI: privatno ili nejasno"
+  },
+  "ruleDesc": {
+    "da": "Tražena dnevnica po danu je iznad neoporezivog limita od {{limit}} RSD (izmišljeno).",
+    "km": "Kilometraža privatnim automobilom traži se po ceni većoj od {{limit}} RSD po km (izmišljena cena).",
+    "od": "Račun je datiran pre početka puta ili posle njegovog završetka.",
+    "mr": "Stavka troška nema priložen račun. Dnevnice i kilometraža ne traže račun.",
+    "du": "Isti zaposleni, dan, vrsta i iznos pojavljuju se dvaput na jednom putnom nalogu.",
+    "pl": "Ovaj klijent dozvoljava do {{hotelCap}} RSD po noćenju i {{mealCap}} RSD po obroku.",
+    "ai": "AI čita opis i predlaže poslovno, privatno ili nejasno. Samo predlaže; odlučuje čovek."
+  },
+  "ruleCount": "označeno: {{n}}",
+  "popTitle": "Putni nalozi",
+  "cols": {
+    "no": "Nalog",
+    "who": "Zaposleni",
+    "trip": "Putovanje",
+    "dates": "Datumi",
+    "allow": "Dnevnice (RSD)",
+    "total": "Traženo (RSD)",
+    "flags": "Oznake"
+  },
+  "noFlags": "Bez oznaka",
+  "nights_one": "{{count}} noć",
+  "nights_few": "{{count}} noći",
+  "nights_other": "{{count}} noći",
+  "s2Title": "3. Pregled oznaka",
+  "s2Lead": "Svaka oznaka pokazuje razlog. Vratite stavku zaposlenom uz napomenu ili je prihvatite uz razlog. Kod AI oznaka pregledajte predlog i potvrdite ga ili odlučite drugačije.",
+  "guard": "AI samo označava i objašnjava. Nikada ne odobrava, ne odbija i ne isplaćuje zahtev. Predlozi niske pouzdanosti su istaknuti: pitajte zaposlenog ili proverite račun.",
+  "hideDone": "Sakrij rešene oznake",
+  "showDone": "Prikaži rešene oznake",
+  "confidence": "pouzdanost",
+  "lowConf": "Niska pouzdanost: proverite račun ili pitajte zaposlenog pre odluke.",
+  "aiSays": "AI predlaže: {{s}}. {{r}}",
+  "sugg": {
+    "business": "poslovno",
+    "private": "privatno",
+    "unclear": "nejasno"
+  },
+  "cat": {
+    "business": "Poslovni trošak",
+    "private": "Privatno, ne refundira se",
+    "query": "Nejasno, pitati zaposlenog"
+  },
+  "aiWhy": {
+    "aiP1": "Artikli iz apoteke retko su poslovni trošak.",
+    "aiP2": "Kućne namirnice ne odgovaraju službenom putu.",
+    "aiP3": "Večera za četvoro na putovanju jedne osobe izgleda privatno.",
+    "aiG": "Poklon može biti za klijenta ili za zaposlenog.",
+    "aiU": "Opis ništa ne govori o svrsi.",
+    "aiB": "Liči na kancelarijski materijal, ali prodavnica nije uobičajena za ovo putovanje."
+  },
+  "dr": {
+    "da": "{{d}} dana po {{r}} RSD dnevno. Neoporezivi limit je {{limit}} RSD.",
+    "km": "{{km}} km po {{r}} RSD po km. Neoporezivi iznos je {{limit}} RSD.",
+    "od": "Račun datiran {{d}}, a putovanje traje od {{a}} do {{b}}.",
+    "mr": "Uz ovu stavku troška nije priložen račun.",
+    "du": "Isti dan, vrsta i iznos kao ranija stavka na ovom nalogu.",
+    "pl": "{{what}}: {{v}} RSD prema limitu klijenta od {{cap}} RSD."
+  },
+  "plHotel": "Noćenje u hotelu",
+  "plMeal": "Obrok",
+  "btnReturn": "Vrati zaposlenom",
+  "btnAccept": "Prihvati uz razlog",
+  "btnConfirm": "Pregledaj i potvrdi",
+  "btnOther": "Odluči drugačije",
+  "noteLabel": "Napomena za zaposlenog",
+  "notePh": "Šta treba ispraviti ili dodati",
+  "noteErr": "Prvo upišite kratku napomenu.",
+  "reasonLabel": "Razlog prihvatanja",
+  "acceptReasons": [
+    "Pismeno odobrio rukovodilac",
+    "Račun je naknadno dostavljen",
+    "Odobren izuzetak od politike klijenta",
+    "Provereno prema rezervaciji, tačno",
+    "Duplikat je bila druga stvarna kupovina"
+  ],
+  "catLabel": "Kategorija",
+  "catPh": "Izaberite kategoriju",
+  "catErr": "Prvo izaberite kategoriju.",
+  "noteDiffLabel": "Napomena (potrebna kada menjate AI predlog)",
+  "noteDiffErr": "Upišite kratku napomenu zašto ste odlučili drugačije.",
+  "save": "Sačuvaj odluku",
+  "cancel": "Odustani",
+  "undo": "Poništi",
+  "tReturned": "Vraćeno",
+  "tAccepted": "Prihvaćeno",
+  "tOpen": "Otvoreno",
+  "tConfirmed": "AI predlog potvrđen",
+  "tChanged": "Odluka drugačija",
+  "tBusiness": "Poslovno",
+  "tPrivate": "Privatno",
+  "tQuery": "Pitati zaposlenog",
+  "doneTitle": "Sve oznake su rešene",
+  "doneText": "Svaka oznaka ovog klijenta ima odluku. Ovde nema ništa više za pregled.",
+  "doneGo": "Pogledaj rezultat",
+  "s3Title": "4. Rezultat",
+  "s3Lead": "Iznosi po klijentu, ušteda vremena po klijentu mesečno, nalazi po pravilu i dnevnik odluka koji možete predati vlasniku ili revizorima.",
+  "kChecked": "Provereno naloga",
+  "kClaimedR": "Traženo (RSD)",
+  "kFlagsR": "Podignutih oznaka",
+  "kDecidedR": "Rešenih oznaka",
+  "kHeld": "Zadržano (RSD)",
+  "kOpenR": "Još otvorenih oznaka",
+  "kSaved": "Ušteda vremena",
+  "kHours": "Sati uštede mesečno",
+  "timeTitle": "Vreme mesečno, svi klijenti",
+  "timeManual": "Ručno",
+  "timeAuto": "Uz ove provere",
+  "timeNote": "Ručno: 12 min po putnom nalogu. Ovde: 1 min po nalogu plus 2,5 min po oznaci.",
+  "perMonth": "Oko {{h}} h uštede mesečno za sve klijente.",
+  "clientTimeTitle": "Ušteda vremena po klijentu mesečno",
+  "tCols": {
+    "client": "Klijent",
+    "orders": "Naloga",
+    "manual": "Ručno (min)",
+    "auto": "Ovde (min)",
+    "saved": "Ušteda (h)"
+  },
+  "ruleTitle": "Nalazi po pravilu",
+  "rCols": {
+    "rule": "Provera",
+    "flagged": "Označeno",
+    "held": "Zadržano",
+    "accepted": "Prihvaćeno",
+    "open": "Otvoreno"
+  },
+  "raiTitle": "Odgovorna upotreba AI",
+  "rai": [
+    "Pravila odlučuju šta se označava. AI samo predlaže privatno, poslovno ili nejasno, uz razlog i pouzdanost.",
+    "Svaku oznaku rešava čovek. Nijedan zahtev se ne odobrava, ne odbija i ne isplaćuje automatski.",
+    "Predlozi niske pouzdanosti su istaknuti i šalju se na račun ili zaposlenom.",
+    "AI-ju se šalju samo opis, iznos i datum stavke. Nema imena ni bankovnih podataka.",
+    "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom."
+  ],
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije je prvo.",
+  "auditEmpty": "Još nema odluka. Odlučite o oznaci u koraku 3.",
+  "auditAct": {
+    "returned": "Vraćeno",
+    "accepted": "Prihvaćeno",
+    "business": "Poslovno",
+    "private": "Privatno",
+    "query": "Pitati zaposlenog",
+    "undone": "Poništeno"
+  },
+  "auditUser": "Jovana Ilić (odobravalac)",
+  "auditHow": {
+    "confirmed": "AI predlog potvrđen",
+    "changed": "odlučio čovek"
+  },
+  "export": "Izvezi dnevnik odluka (CSV)",
+  "ins": {
+    "orders": "Proveren je {{n}} putnih naloga šest klijenata, {{o}} stavki i {{v}} RSD, stavku po stavku.",
+    "flags": "Podignuto je {{f}} oznaka. Rešeno je {{d}}, a otvoreno {{o}}.",
+    "held": "Do sada je zadržano {{v}} RSD zahteva. Oko {{h}} sati mesečno se štedi."
+  },
+  "insLabel": {
+    "orders": "Provereno",
+    "flags": "Oznake",
+    "held": "Zadržano"
+  },
+  "insBasis": {
+    "orders": "Putnih naloga",
+    "lines": "Stavki",
+    "value": "Traženo (RSD)",
+    "flags": "Podignutih oznaka",
+    "dec": "Rešeno",
+    "open": "Otvoreno",
+    "held": "Zadržano (RSD)",
+    "hours": "Sati uštede mesečno"
+  },
+  "help": {
+    "title": "Kako se koristi",
+    "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
+    "open": "Otvori demo",
+    "back": "← Nazad na demo",
+    "stepsTitle": "Koraci",
+    "go": "Idi na korak",
+    "steps": [
+      {
+        "t": "Izaberite klijenta",
+        "d": "Pregled prikazuje svih šest klijenata sa nalozima, oznakama, odlukama i uštedom vremena."
+      },
+      {
+        "t": "Pogledajte pravila",
+        "d": "Šest pravila proverava svaku stavku svakog putnog naloga. Pogledajte svaki nalog i njegove oznake."
+      },
+      {
+        "t": "Odlučite o svakoj oznaci",
+        "d": "Vratite stavku uz napomenu ili je prihvatite uz razlog. Kod AI oznaka pritisnite Pregledaj i potvrdi, ili odlučite drugačije."
+      },
+      {
+        "t": "Proverite rezultat i izvezite",
+        "d": "Pogledajte uštedu vremena po klijentu, nalaze po pravilu i dnevnik odluka, pa izvezite CSV."
+      }
+    ],
+    "cheatTitle": "Podsetnik na jednoj strani",
+    "print": "Štampaj podsetnik",
+    "cheat": [
+      "Pravila označavaju, AI predlaže privatno ili nejasno, osoba odlučuje.",
+      "Jedna stavka može imati više oznaka. Svaka oznaka ima svoju odluku.",
+      "Vraćanje traži napomenu. Prihvatanje traži razlog.",
+      "Promena AI predloga traži napomenu.",
+      "Predlozi niske pouzdanosti su istaknuti: proverite račun.",
+      "Poništi vraća oznaku na otvoreno i beleži se u dnevniku.",
+      "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
+      "Limit za dnevnice i cena kilometra su izmišljeni."
+    ],
+    "faqTitle": "Česta pitanja",
+    "faq": [
+      {
+        "q": "Da li su limiti zakonski?",
+        "a": "Ne. Limit za dnevnice i cena kilometra su izmišljeni za ovaj demo. U stvarnoj upotrebi dolaze iz važećih propisa."
+      },
+      {
+        "q": "Po čemu se razlikuje od ulaznih faktura?",
+        "a": "Ovde su putni nalozi i troškovi koje su zaposleni platili iz svog džepa, a ne fakture dobavljača."
+      },
+      {
+        "q": "Šta ako AI nije siguran?",
+        "a": "Predlozi niske pouzdanosti su istaknuti. Proverite račun ili pitajte zaposlenog i ne potvrđujte po osećaju."
+      },
+      {
+        "q": "Gde vidim ko je šta odlučio?",
+        "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u izvoz CSV."
+      }
+    ]
+  }
+}
