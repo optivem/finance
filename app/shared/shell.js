@@ -19,7 +19,7 @@
       items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Putni nalozi i troškovi", vat: "Spremnost PDV prijave", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
   const NAV = [
-    ["pay", [["si", "supplier-invoices"], ["ex", null]]],
+    ["pay", [["si", "supplier-invoices"], ["ex", "expense-checks"]]],
     ["cash", [["br", "bank-reconciliation"]]],
     ["tax", [["vat", "vat-readiness"]]],
     ["close", [["mc", "month-end-close"], ["je", "journal-entry-testing"]]],
