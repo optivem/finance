@@ -128,7 +128,7 @@ footer a { color: var(--accent); }
 
 /* Supplier invoices additions */
 .sub { font-size: 18px; margin: 28px 0 4px; }
-.lang button { min-width: 44px; min-height: 36px; }
+.lang button { min-width: 44px; min-height: 40px; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--muted); padding: 8px 14px; border-radius: 99px; min-height: 40px; }
 .tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
