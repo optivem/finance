@@ -22,7 +22,7 @@
     ["book", [["si", "supplier-invoices"], ["br", "bank-reconciliation"], ["ex", null]]],
     ["tax", [["vat", "vat-readiness"]]],
     ["plan", [["map", "automation-map"]]],
-    ["close", [["mc", null]]],
+    ["close", [["mc", "month-end-close"]]],
     ["review", [["roles", "roles"], ["je", null]]],
     ["ctrl", [["cfo", null]]],
   ];
