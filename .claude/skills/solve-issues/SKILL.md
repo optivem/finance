@@ -21,6 +21,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
   - Do small edits (1–2 files) directly in the main session, with no agent.
   - Spawn a subagent only for a whole issue or demo, one agent per demo. Independent demos run in parallel.
   - **Bundle related tickets.** When issues touch the same demo or files, depend on each other (one must land before the other), or would each repeat the same work (such as the same responsiveness pass), give them to one agent in one run. Commit them one per issue when the changes separate cleanly; otherwise make one commit that names every issue (`(#1, #2)`) and close each issue with the trace comment.
+  - **Split oversized tickets.** In refine, if one agent can't build an issue without its context getting expensive (for example a new demo plus a redesign of other screens, or many screens that are each sizeable), split it into smaller self-contained issues, each with its own **Decision:**. Link them from the original, and close the original as split. In code, if an agent reports running out of room, split the remainder the same way instead of retrying the whole thing.
 - **Keep the context small:**
   - Read each file once, then `Edit`; never re-`Write` a file you have already read.
   - Subagents return a report under 150 words, not their transcript.
