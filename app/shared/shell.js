@@ -38,7 +38,7 @@
       NAV.map(([g, items]) => `<div class="shell-group">${f(L.groups[g])}</div>` + items.map(([k, p]) => p
         ? `<a class="shell-item${seg === p ? " cur" : ""}" href="${root}${p}/"${seg === p ? ' aria-current="page"' : ""}>${f(L.items[k])}</a>`
         : `<span class="shell-item" aria-disabled="true">${f(L.items[k])}<em class="shell-soon">${f(L.soon)}</em></span>`).join("")).join("");
-    const langBtns = `<div class="shell-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English">${FLAG.en}<span>EN</span></button><button type="button" data-lang="sr" lang="sr-Cyrl" aria-label="Српски">${FLAG.sr}<span>СР</span></button></div>`;
+    const langBtns = `<div class="shell-lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="EN English">${FLAG.en}<span>EN</span></button><button type="button" data-lang="sr" lang="sr-Cyrl" aria-label="SR Српски">${FLAG.sr}<span>SR</span></button></div>`;
     const brand = `<a class="shell-brand" href="${root}"><span class="shell-logo" aria-hidden="true">€</span><span>${f(L.app)}</span></a>`;
     const info = `<button type="button" class="shell-info" data-topics aria-label="${f(L.about)}" title="${f(L.about)}"><i aria-hidden="true">ⓘ</i><span>${f(L.about)}</span></button>`;
     return { info, nav, langBtns, brand, L, f };

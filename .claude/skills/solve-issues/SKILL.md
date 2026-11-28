@@ -28,7 +28,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
   - **Brief agents with pointers, not content.** Give the issue number, the decision text, the allowed folder, the shared files it may read (`app/shared/base.css`, `docs/components.md`) and the gate script path. Don't paste file contents or the whole SKILL into the prompt.
   - **The main session doesn't re-review agent work.** Trust the report and check only `git status --short` / `git diff --stat` before committing. Open a file only when the report names a problem.
   - **Model choice:** use `model: "sonnet"` for mechanical tickets (copy, labels, CSS fixes, one-screen bugs). Keep the default model for new demos, redesigns and domain-heavy work.
-  - **Screenshots cost tokens:** an agent looks at the 360px and 768px screenshots in light/EN only. The other variants (dark, СР, 390, 1280, landscape) are checked by the script's numeric assertions, not by eye, unless an assertion fails.
+  - **Screenshots cost tokens:** an agent looks at the 360px and 768px screenshots in light/EN only. The other variants (dark, SR, 390, 1280, landscape) are checked by the script's numeric assertions, not by eye, unless an assertion fails.
 - **Use GitHub sparingly:** one `gh issue list` with `--json` and one `gh issue view` per issue. Write comments and labels in one batch at the end of a phase.
 
 ## Parallelism (only where it's safe)
@@ -57,7 +57,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 2. **Build** in subagents (default isolation, never worktrees), grouped per demo and parallelised as described above. Each agent gets the issue number, its decision, its allowed paths, its port and the checks below. It does not commit.
    - **Reusable gate script:** keep a single `<scratchpad>/pw/gate.mjs` (args: URL list, port, output folder) that runs every size and variant and prints only failures plus a one-line pass summary. Write it once and reuse it. Agents call it; they don't write their own.
 3. **Responsiveness gate (mandatory before any commit).** Every new or changed screen and design, plus the index pages that list it, is checked with Playwright from the scratchpad, using the installed Chrome. Nothing Playwright-related goes into the repo. On a new computer or a cleared scratchpad, set it up first: `cd <scratchpad>/pw && npm init -y && npm i playwright`, then launch with `chromium.launch({ channel: 'chrome' })`. No browser download is needed.
-   - **Sizes and variants:** 360, 390, 768 and 1280px, phone landscape, light/dark, EN/СР.
+   - **Sizes and variants:** 360, 390, 768 and 1280px, phone landscape, light/dark, EN/SR.
    - **Pass criteria:**
      - no horizontal page scroll (`scrollWidth <= innerWidth`);
      - no clipped or overlapping text;
@@ -84,5 +84,5 @@ Use `gh issue close N --comment "..."` in this shape (English):
 - <what a viewer now sees or does, one line each>
 - <how it works underneath, only where it explains the behaviour>
 
-**Responsiveness:** checked at 360/390/768/1280px, landscape, light/dark, EN/СР — pass.
+**Responsiveness:** checked at 360/390/768/1280px, landscape, light/dark, EN/SR — pass.
 ```
