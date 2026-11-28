@@ -1,6 +1,6 @@
 ---
 name: solve-issues
-description: The issue loop for optivem/demo. It picks up the open GitHub issues, refines them (decisions written to the issues), tells the user to /clear, codes them in subagents with one commit per issue (a push to main is the live deploy), checks the responsiveness of every changed screen, closes shipped issues with a trace comment, and tells the user to /clear again. Use when the user says "solve the issues", "go through the tickets", "pick up tickets" or similar.
+description: The issue loop for optivem/finance. It picks up the open GitHub issues, refines them (decisions written to the issues), tells the user to /clear, codes them in subagents with one commit per issue (a push to main is the live deploy), checks the responsiveness of every changed screen, closes shipped issues with a trace comment, and tells the user to /clear again. Use when the user says "solve the issues", "go through the tickets", "pick up tickets" or similar.
 ---
 
 # Solve open GitHub issues
@@ -54,7 +54,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
    - **Screenshots:** the agent looks at the 360px and 768px screenshots itself.
    - **Behaviour:** decisions update the KPIs and audit log, and the CSV keeps its UTF-8 BOM and `;`.
    - **On failure:** fix and re-check, up to 2 rounds. If it still fails, record the blocker on the issue (`needs-info` label), leave the work uncommitted, and continue with the other issues.
-4. **Commit after each issue:** `gh optivem commit --repo demo --paths "<changed paths>" [--include-untracked] --yes "<msg> (#N)"`. The push is the deploy (Cloudflare Pages → demo.optivem.com), so everything committed is live.
+4. **Commit after each issue:** `gh optivem commit --repo finance --paths "<changed paths>" [--include-untracked] --yes "<msg> (#N)"`. The push is the deploy (Cloudflare Pages → finance.optivem.com), so everything committed is live.
 5. **Close** each shipped issue right after its commit, with the trace comment.
 6. **Progress table after every agent finishes:** each time a subagent reports back (in any phase), show the user a status table: issue · status (done + commit / in progress / waiting on #N / blocked) · estimated time remaining. End with a **Total remaining** line. Base estimates on how long finished agents took in this run (rough ranges like ~10–15 min are fine).
 7. **Hand off:** one table (issue · commit · one-line solution · responsiveness result). For visual changes, add a short numbered list for the user to check on a real phone (screen · what they should see). Then: "Safe to clear: `/clear`, then `/solve-issues`."
@@ -64,7 +64,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 Use `gh issue close N --comment "..."` in this shape (English):
 
 ```
-**Solved** in <short-sha>, live on demo.optivem.com.
+**Solved** in <short-sha>, live on finance.optivem.com.
 
 **How it works:**
 - <what a viewer now sees or does, one line each>

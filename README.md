@@ -1,14 +1,20 @@
-# Demos
+# Finance
 
-Static mockups with invented data, showing how processes can be automated. Live at **https://demo.optivem.com**.
+One application for finance teams: bookkeeping, tax, payroll, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
-Demos are grouped by service line (`/accounting/`, `/tax/`, later `/audit/`, `/advisory/`). Each one is in English with a Serbian (Cyrillic) switch; Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
+The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026): six invented clients, one row each, with supplier invoices, bank reconciliation and VAT readiness per client. A left sidebar (a top bar and drawer on phones) groups the modules by the accountant's month. Modules marked "soon" are planned and are not links yet. Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
 
-| Demo | What it shows |
+## Structure
+
+| Path | What it is |
 |---|---|
-| [Supplier invoices](accounting/supplier-invoices/) | An accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, VAT-return readiness per client, the posting an approval creates, audit log, time saved, CSV export. |
-| [Bank reconciliation](accounting/bank-reconciliation/) | Statements for six clients (with the Excel sheet it replaces), then bank statement vs. ERP open items: rule-based matching, AI suggestions with a reason and confidence, human approval with the posting it creates, manual queue, audit log, time saved, errors caught, CSV export, and the same flow mapped to Power Automate. |
-| [VAT readiness](tax/vat-readiness/) | November 2026 purchase and sales ledger vs. SEF for the same six clients: rule-based matching, six difference types (missing in ledger or SEF, duplicate, amount/VAT mismatch, wrong period, reverse charge for an EUR supplier), AI suggestions with reason and confidence (low confidence flagged for checking), human approval that changes readiness and the draft return, a draft PPPDV summary with key POPDV boxes (never filed), audit log, time saved per client, CSV export. |
+| `/` | Workspace dashboard (client x module grid, today list). Reads the modules' `data.js`, so numbers match. |
+| `/supplier-invoices/` | Bookkeeping: an accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, the posting an approval creates, audit log, time saved, CSV export. |
+| `/bank-reconciliation/` | Bookkeeping: statements for six clients (with the Excel sheet they replace), then bank statement vs. ERP open items: rule-based matching, AI suggestions with reason and confidence, human approval, manual queue, audit log, CSV export, the same flow mapped to Power Automate. |
+| `/vat-readiness/` | Tax: November 2026 ledger vs. SEF for the same six clients: six difference types, AI suggestions with human approval that change readiness and a draft PPPDV summary with key POPDV boxes (never filed), audit log, CSV export. |
+| `shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
+
+Planned modules (shown greyed in the sidebar): expense reports, payroll checks, month-end close tracker, journal entry testing (the finance team's pre-audit check), CFO dashboard.
 
 ## Screenshots
 
@@ -68,7 +74,7 @@ Demos are grouped by service line (`/accounting/`, `/tax/`, later `/audit/`, `/a
 
 ## Run locally
 
-Plain HTML/CSS/JS, no build step. Open `index.html` in a browser, or serve the folder:
+Plain HTML/CSS/JS, no build step. Serve the folder (the dashboard reads the modules' `data.js` with `fetch`, so opening the file directly will not show its numbers):
 
 ```bash
 npx serve .
@@ -76,4 +82,4 @@ npx serve .
 
 ## Hosting
 
-Cloudflare Pages project `optivem-demo` (`optivem-demo.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `/`). `demo.optivem.com` is a `CNAME` to `optivem-demo.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
+Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `/`). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).

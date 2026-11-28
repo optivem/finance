@@ -58,7 +58,6 @@ const T = {
     export: "Izvezi u Excel (CSV)",
     back: "← Nazad", next: "Dalje →",
     footer: "Demo: Valentina Jemuović, Optivem",
-    allDemos: "Računovodstvo",
     cols: { date: "Datum", payer: "Uplatilac", ref: "Poziv na broj", amount: "Iznos", doc: "Br. dokumenta", customer: "Kupac", invoice: "Faktura", due: "Dospeće", rule: "Pravilo", status: "Status", reason: "Razlog", owner: "Dodeljeno" },
     perMonth: (h) => `≈ ${h} h mesečno`,
   },
@@ -119,7 +118,6 @@ const T = {
     export: "Export to Excel (CSV)",
     back: "← Back", next: "Next →",
     footer: "Demo: Valentina Jemuović, Optivem",
-    allDemos: "Accounting",
     cols: { date: "Date", payer: "Payer", ref: "Reference", amount: "Amount", doc: "Doc. no.", customer: "Customer", invoice: "Invoice", due: "Due", rule: "Rule", status: "Status", reason: "Reason", owner: "Assigned to" },
     perMonth: (h) => `≈ ${h} h per month`,
   },
@@ -242,12 +240,12 @@ const MON = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", 
 
 // Invented client companies. Statement 214 is the one the demo opens.
 const CLIENTS = [
-  { id: "k1", name: "Nova Trade d.o.o.", bank: "Banka A", stmt: "214", tx: 42, status: "review", d: 30, m: 11, active: true },
-  { id: "k2", name: "Dunav Logistika d.o.o.", bank: "Banka B", stmt: "118", tx: 67, status: "ready", d: 30, m: 11, open: 0 },
-  { id: "k3", name: "Kafe Centar d.o.o.", bank: "Banka A", stmt: "331", tx: 29, status: "done", d: 27, m: 11, open: 0 },
-  { id: "k4", name: "Moravac Metal a.d.", bank: "Banka C", stmt: "92", tx: 118, status: "review", d: 2, m: 12, open: 14 },
-  { id: "k5", name: "Bio Farma Zapad d.o.o.", bank: "Banka B", stmt: "—", tx: 0, status: "waiting", d: 3, m: 12, open: 0 },
-  { id: "k6", name: "Studio Pixel d.o.o.", bank: "Banka A", stmt: "57", tx: 18, status: "ready", d: 4, m: 12, open: 0 },
+  { id: "k1", name: "Agro Ravnica d.o.o.", bank: "Banka A", stmt: "214", tx: 42, status: "review", d: 30, m: 11, active: true },
+  { id: "k2", name: "Medika Nova d.o.o.", bank: "Banka B", stmt: "118", tx: 67, status: "ready", d: 30, m: 11, open: 0 },
+  { id: "k3", name: "Hotel Obala d.o.o.", bank: "Banka A", stmt: "331", tx: 29, status: "done", d: 27, m: 11, open: 0 },
+  { id: "k4", name: "Solar Istok d.o.o.", bank: "Banka C", stmt: "92", tx: 118, status: "review", d: 2, m: 12, open: 14 },
+  { id: "k5", name: "Gradnja Plus d.o.o.", bank: "Banka B", stmt: "—", tx: 0, status: "waiting", d: 3, m: 12, open: 0 },
+  { id: "k6", name: "Farma Lab d.o.o.", bank: "Banka A", stmt: "57", tx: 18, status: "ready", d: 4, m: 12, open: 0 },
 ];
 
 // Excel sheet "before": row-by-row manual matching with ticks.

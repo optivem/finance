@@ -1,0 +1,95 @@
+// App shell: injects the sidebar (top bar + drawer on phones) around the page content. No build step.
+// Language lives here (localStorage "demo-lang"); modules handle clicks on [data-lang] buttons themselves.
+(function () {
+  const src = document.currentScript && document.currentScript.src;
+  const root = src ? src.replace(/shared\/shell\.js.*$/, "") : "/";
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+  };
+  let lang = store.get("demo-lang") === "sr" ? "sr" : "en";
+  const cyr = (s) => (window.toCyrillic ? window.toCyrillic(s) : s);
+
+  const TXT = {
+    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", banner: "Demo: invented data. Nothing here is real, and nothing is filed or posted.",
+      groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling" },
+      items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", cfo: "CFO dashboard" } },
+    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", banner: "Demo: izmišljeni podaci. Ništa ovde nije stvarno, i ništa se ne podnosi niti knjiži.",
+      groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling" },
+      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", cfo: "Dashboard za CFO" } },
+  };
+  const NAV = [
+    ["book", [["si", "supplier-invoices"], ["br", "bank-reconciliation"], ["ex", null]]],
+    ["tax", [["vat", "vat-readiness"]]],
+    ["pay", [["pc", null]]],
+    ["close", [["mc", null]]],
+    ["review", [["je", null]]],
+    ["ctrl", [["cfo", null]]],
+  ];
+  const seg = location.pathname.split("/").filter(Boolean).filter((s) => s !== "index.html")[0] || "";
+
+  function build() {
+    const L = TXT[lang];
+    const f = lang === "sr" ? cyr : (s) => s;
+    const nav = `<a class="shell-item${seg === "" ? " cur" : ""}" href="${root}"${seg === "" ? ' aria-current="page"' : ""}>${f(L.overview)}</a>` +
+      NAV.map(([g, items]) => `<div class="shell-group">${f(L.groups[g])}</div>` + items.map(([k, p]) => p
+        ? `<a class="shell-item${seg === p ? " cur" : ""}" href="${root}${p}/"${seg === p ? ' aria-current="page"' : ""}>${f(L.items[k])}</a>`
+        : `<span class="shell-item" aria-disabled="true">${f(L.items[k])}<em class="shell-soon">${f(L.soon)}</em></span>`).join("")).join("");
+    const langBtns = '<div class="shell-lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sr">СР</button></div>';
+    const brand = `<a class="shell-brand" href="${root}"><span class="shell-logo" aria-hidden="true">€</span><span>${f(L.app)}</span></a>`;
+    return { nav, langBtns, brand, L, f };
+  }
+
+  if (!document.querySelector("link[rel~=icon]")) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = "data:,"; document.head.appendChild(ic); }
+  const shell = document.createElement("div");
+  shell.className = "shell";
+  const main = document.createElement("div");
+  main.className = "shell-main";
+  const banner = document.createElement("div");
+  banner.className = "shell-banner";
+  [...document.body.childNodes].forEach((n) => { if (n.nodeName !== "SCRIPT") main.appendChild(n); });
+  main.insertBefore(banner, main.firstChild);
+  const bar = document.createElement("header");
+  bar.className = "shell-bar";
+  const side = document.createElement("aside");
+  side.className = "shell-side";
+  side.id = "shellSide";
+  side.setAttribute("aria-label", "Modules");
+  const scrim = document.createElement("div");
+  scrim.className = "shell-scrim";
+  shell.append(bar, side, scrim, main);
+  document.body.insertBefore(shell, document.body.firstChild);
+
+  function render() {
+    const b = build();
+    document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
+    bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.langBtns}`;
+    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>${b.langBtns}`;
+    banner.textContent = b.f(b.L.banner);
+    document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => x.classList.toggle("on", x.dataset.lang === lang));
+  }
+  function setOpen(v) {
+    shell.classList.toggle("open", v);
+    const m = document.getElementById("shellMenu");
+    if (m) m.setAttribute("aria-expanded", String(v));
+    if (v) { const first = side.querySelector("a"); if (first) first.focus(); } else if (m) m.focus();
+  }
+
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!t.closest) return;
+    const lb = t.closest("[data-lang]");
+    if (lb) {
+      lang = lb.dataset.lang === "sr" ? "sr" : "en";
+      store.set("demo-lang", lang);
+      render();
+      document.dispatchEvent(new CustomEvent("shell-lang", { detail: lang }));
+    } else if (t.closest("#shellMenu")) setOpen(!shell.classList.contains("open"));
+    else if (t === scrim || (t.closest("a.shell-item") && shell.classList.contains("open"))) shell.classList.remove("open");
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && shell.classList.contains("open")) setOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 820) shell.classList.remove("open"); });
+
+  window.Shell = { lang: () => lang };
+  render();
+})();
