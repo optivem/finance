@@ -33,7 +33,7 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 3. **Triage table:** already done · clear (no question) · needs a decision.
 4. **Decisions: autonomous.** Decide everything yourself (domain, design, scope), following your recommendation, with no questions to the user. Stop only for something irreversible (see `CLAUDE.md`).
 5. **Write up in one batch.** Each issue gets a "**Decision:**" comment (the approach in one to three lines, the date, and the responsiveness criteria below) and the `ready-to-code` label.
-6. **Hand off:** "Refined #… . Safe to clear: `/clear`, then `/solve-issues code`." If nothing needed a decision, skip the clear and go straight into phase 2 in this session.
+6. **Hand off:** "Refined #… . Safe to clear: `/clear`, then `/solve-issues code`." If no issue needed refining (all were already `ready-to-code`), skip the clear and go straight into phase 2 in this session.
 
 ## Phase 2: code
 
