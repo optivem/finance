@@ -45,7 +45,7 @@
       return `<article class="ai ${d || ""} ${a.flag ? "flag" : ""}">
         <div class="ai-main">
           <div class="ai-kind">${esc(tx(a[lang].kind))}</div>
-          <div class="ai-line"><strong>${esc(tx(a.payer))}</strong> · ${money(a.amount)} RSD → <span class="mono">${esc(a.target)}</span></div>
+          <div class="ai-line"><strong>${esc(tx(a.payer))}</strong> · ${money(a.amount)} RSD → <span class="mono">${esc(tx(a.target))}</span></div>
           <p>${esc(tx(a[lang].reason))}</p>
         </div>
         <div class="ai-side">
@@ -94,6 +94,8 @@
     document.getElementById("steps").innerHTML = L.steps
       .map((s, i) => `<button class="${i === screen ? "on" : i < screen ? "done" : ""}" data-go="${i}"><i>${i + 1}</i>${s}</button>`).join("");
     document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", +el.dataset.screen === screen));
+    const on = document.querySelector("#steps button.on");
+    if (on) { const s = document.getElementById("steps"); s.scrollLeft = on.offsetLeft - (s.clientWidth - on.offsetWidth) / 2; }
 
     table(document.getElementById("tblBank"), ["date", "payer", "ref", "amount"],
       BANK_PREVIEW.map((r) => ({ ...r, payer: esc(tx(r.payer)), amount: money(r.amount) })), "amount");

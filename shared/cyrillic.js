@@ -13,6 +13,8 @@
   };
   function word(w) {
     if (/\d/.test(w) || KEEP.has(w)) return w;
+    // Compounds like "Teams-u": keep each KEEP part Latin, transliterate the rest.
+    if (/[-/]/.test(w)) return w.split(/([-/])/).map((p) => (/^[-/]$/.test(p) ? p : word(p))).join("");
     return w.replace(/Lj|LJ|lj|Nj|NJ|nj|Dž|DŽ|dž|./g, (ch) => DI[ch] || ONE[ch] || ch);
   }
   window.toCyrillic = (s) => String(s).replace(/[A-Za-zČĆŽŠĐčćžšđ0-9]+(?:[-/][A-Za-z0-9]+)*/g, word);
