@@ -6,6 +6,7 @@
 <title>Finance · workspace</title>
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/shell.css">
+<link rel="stylesheet" href="shared/insight.css">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--t-bg); color: var(--t-ink); line-height: 1.5; font-family: var(--t-font); font-size: 15px; }
@@ -57,6 +58,7 @@
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
   <div class="facts" id="facts"></div>
+  <div id="insights"></div>
   <div class="card"><h2 id="todayTitle"></h2><ul class="today" id="today"></ul></div>
   <div class="card"><h2 id="gridTitle"></h2><table class="grid" id="grid"></table><p class="lead" id="note" style="margin:12px 0 0"></p></div>
 </main>
@@ -64,6 +66,7 @@
 
 <script src="shared/cyrillic.js"></script>
 <script src="shared/shell.js"></script>
+<script src="shared/insight.js"></script>
 <script>
 (function () {
   const TODAY = new Date(2026, 10, 28), DEADLINE = new Date(2026, 11, 15);
@@ -136,9 +139,30 @@
         `<td data-label="${L.vat}"><a class="cell" href="${SRC.vat}/"><b>${c.ready}%</b> ${L.ready}<small>${L.diffs}: ${c.diffs}</small></a></td></tr>`).join("") + "</tbody>";
   }
 
+  // Insight lines under the facts row: pre-written sentences, figures taken from the same data as the tiles.
+  let ins = null;
+  function insightItems(lang) {
+    if (!D) return [];
+    const sr = lang === "sr", tx = (s) => (sr ? toCyrillic(s) : s);
+    const stale = D.filter((c) => c.ready < 100).length, diffs = D.reduce((n, c) => n + c.diffs, 0);
+    const open = D.reduce((n, c) => n + c.bankOpen, 0), waiting = D.filter((c) => c.bank.status === "waiting").length;
+    return [
+      { id: "days", label: tx(sr ? "Dana do roka" : "Days left"),
+        text: tx(sr ? `Do roka za PDV prijavu ostalo je ${DAYS} dana, a ${stale} od ${D.length} klijenata još nije spremno, uglavnom zbog ${diffs} nerešenih razlika između SEF-a i knjige.`
+          : `${DAYS} days remain to the VAT deadline and ${stale} of ${D.length} clients are not ready yet, mostly because of ${diffs} unresolved differences between SEF and the ledger.`),
+        basis: [[tx(sr ? "Rok" : "Deadline"), sr ? "15.12.2026" : "15 Dec 2026"], [tx(sr ? "Danas" : "Today"), sr ? "28.11.2026" : "28 Nov 2026"],
+          [tx(sr ? "Klijenti koji nisu spremni" : "Clients not ready"), `${stale} / ${D.length}`], [tx(sr ? "Nerešene razlike" : "Open differences"), diffs]] },
+      { id: "clients", label: tx(sr ? "Klijenata" : "Clients"),
+        text: tx(sr ? `Šest klijenata, isto kao u oktobru; ${open} otvorenih stavki izvoda još čeka usklađivanje, a ${waiting} izvoda kasni kod banke.`
+          : `Six clients, the same as in October; ${open} open bank items still wait for reconciliation and ${waiting} statements are late from the bank.`),
+        basis: [[tx(sr ? "Klijenti u novembru" : "Clients in Nov"), D.length], [tx(sr ? "Klijenti u oktobru" : "Clients in Oct"), 6],
+          [tx(sr ? "Otvorene stavke izvoda" : "Open bank items"), open], [tx(sr ? "Izvodi koji čekaju banku" : "Statements waiting"), waiting]] },
+    ];
+  }
+
   document.addEventListener("shell-lang", render);
   render();
-  load().then(render).catch(() => { $("note").textContent = "Could not load module data (open the site through a web server)."; });
+  load().then(() => { render(); ins = window.Insight.mount($("insights"), insightItems); }).catch(() => { $("note").textContent = "Could not load module data (open the site through a web server)."; });
 })();
 </script>
 </body>

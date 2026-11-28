@@ -30,3 +30,52 @@ span.shell-item { color: var(--t-muted); opacity: .75; cursor: default; }
   .shell.open .shell-scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .45); }
 }
 @media (prefers-reduced-motion: reduce) { .shell-side { transition: none; } }
+
+/* ===== #24 stack-table: rows become cards below 480px (helper: stack-table.js) ===== */
+table.stack-table .st-more-cell { display: none; }
+@media (max-width: 480px) {
+  table.stack-table, table.stack-table tbody { display: block; width: 100%; }
+  table.stack-table thead { display: none; }
+  table.stack-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "party amount" "status date" "more more" "act act"; align-items: center; column-gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--t-border); }
+  table.stack-table tr:last-child { border-bottom: 0; }
+  table.stack-table td { display: block; border: 0; padding: 2px 0; text-align: left; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
+  table.stack-table td::before { content: none; }
+  table.stack-table .st-party { grid-area: party; font-weight: 600; }
+  table.stack-table .st-amount { grid-area: amount; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  table.stack-table .st-status { grid-area: status; justify-self: start; }
+  table.stack-table .st-date { grid-area: date; text-align: right; color: var(--t-muted); font-size: 13px; }
+  table.stack-table .st-more { display: none; }
+  table.stack-table .st-more-cell { display: block; grid-area: more; padding: 4px 0 0; }
+  table.stack-table .st-more-cell summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; font-size: 14px; }
+  table.stack-table .st-more-cell dl { margin: 0 0 4px; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 4px 12px; font-size: 14px; }
+  table.stack-table .st-more-cell dt { color: var(--t-muted); font-size: 13px; }
+  table.stack-table .st-more-cell dd { margin: 0; overflow-wrap: anywhere; }
+  table.stack-table .st-act { grid-area: act; padding-top: 6px; }
+  table.stack-table .st-act:empty { display: none; }
+  table.stack-table .st-act button, table.stack-table .st-act a, table.stack-table td.st-status a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  table.stack-table .sub-line { display: block; margin: 0; font-size: 13px; color: var(--t-muted); font-weight: 400; }
+}
+
+/* ===== #23 confidence bands and bulk bar (helper: queue.js) ===== */
+.band { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+.band i { font-style: normal; font-size: 10px; }
+.band-high { background: var(--t-success-bg); color: var(--t-success); border: 1px solid var(--t-success); }
+.band-med { background: var(--t-info-bg); color: var(--t-info); border: 1px solid var(--t-info); }
+.band-low { background: var(--t-warn-bg); color: var(--t-warn); border: 1px solid var(--t-warn); }
+.bulk-bar { background: var(--t-surface); border: 1px solid var(--t-primary); border-radius: var(--t-radius-card); padding: 12px 16px; margin: 0 0 16px; font-family: var(--t-font); color: var(--t-ink); }
+.bulk-bar[hidden] { display: none; }
+.bulk-text { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bulk-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.bulk-btns button { font: inherit; min-height: 44px; padding: 8px 18px; border-radius: var(--t-radius-btn); cursor: pointer; }
+.bulk-btns .ok { background: var(--t-success); color: var(--t-surface); border: 1px solid var(--t-success); font-weight: 600; }
+.bulk-btns .no { background: transparent; color: var(--t-ink-2); border: 1px solid var(--t-border); }
+.bulk-sum h4 { margin: 0 0 8px; font-size: 15px; }
+.bulk-sum ul { list-style: none; margin: 0 0 8px; padding: 0; max-height: 28vh; overflow-y: auto; }
+.bulk-sum li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--t-border); font-size: 14px; }
+.bulk-sum li b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bulk-held { margin: 8px 0 0; color: var(--t-warn); }
+.aud-chg { font-size: 13px; color: var(--t-ink-2); }
+@media (max-width: 820px) {
+  .bulk-bar { position: sticky; bottom: 8px; z-index: 20; box-shadow: 0 -2px 14px rgba(0, 0, 0, .22); max-height: 70vh; overflow-y: auto; }
+}
+/* ===== end #24 / #23 ===== */

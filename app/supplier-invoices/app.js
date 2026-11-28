@@ -111,10 +111,21 @@
     $("passNote").textContent = L.passAll(AUTO, ALL);
   }
 
-  function decide(id, action) {
+  // One audit line per item: who/when/what plus before -> after. Bulk approvals log every item separately.
+  function apply(id, action, bulk) {
+    const before = decisions[id] || "pending";
     if (action === "undo") delete decisions[id]; else decisions[id] = action;
-    auditLog.unshift({ at: new Date(), action, id });
-    renderAi(); renderResult();
+    auditLog.unshift({ at: new Date(), action, id, before, after: action === "undo" ? "pending" : action, bulk: !!bulk });
+  }
+  function decide(id, action) { apply(id, action, false); renderAi(); renderResult(); }
+  function bulkApprove(ids) { ids.forEach((id) => { if (!decisions[id]) apply(id, "approved", true); }); renderAi(); renderResult(); }
+  // Flagged items (duplicate, missing SEF, any check flag) are never bulk-approvable, even at high confidence.
+  const highPending = () => AI.filter((a) => !decisions[a.id] && !a.flag && Queue.band(a.conf) === "high");
+  const heldBack = () => AI.filter((a) => !decisions[a.id] && a.flag && Queue.band(a.conf) === "high").length;
+  function totalText(list) {
+    const by = {};
+    list.forEach((a) => { by[cur(a)] = (by[cur(a)] || 0) + a.amount; });
+    return Object.keys(by).map((c) => `${money(by[c])} ${c}`).join(" + ");
   }
   const clock = (d) => d.toLocaleTimeString(loc(), { hour12: false });
 
@@ -127,6 +138,9 @@
 
   function renderAi() {
     const L = t();
+    const hp = highPending();
+    Queue.bulkBar($("bulkBar"), { lang, noun: ["suggestion", "suggestions", "predloga"], total: totalText(hp), held: heldBack(), onConfirm: bulkApprove,
+      items: hp.map((a) => ({ id: a.id, label: `${tx(client(a.client).name)} · ${a.invoice}`, amount: `${money(a.amount)} ${cur(a)}` })) });
     $("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
       const level = a.conf >= 90 ? "high" : a.conf >= LOW_CONF ? "mid" : "low";
@@ -139,6 +153,7 @@
           <p>${esc(tx(x.reason))}</p>
         </div>
         <div class="ai-side">
+          ${Queue.chip(a.conf, lang)}
           <div class="conf ${level}"><span style="width:${a.conf}%"></span></div>
           <small>${L.confidence} ${a.conf}%</small>
           <div class="ai-btns">${d
@@ -203,7 +218,8 @@
         const a = AI.find((x) => x.id === e.id);
         const label = e.action === "undo" ? L.undone : L[e.action];
         return `<li><time class="mono">${clock(e.at)}</time><span class="tag ${e.action === "undo" ? "" : e.action}">${label}</span>` +
-          `<span class="aud-who">${esc(tx(USER))}</span><span class="aud-what"><strong>${esc(tx(client(a.client).name))}</strong> · <span class="mono">${esc(a.invoice)}</span></span></li>`;
+          `<span class="aud-who">${esc(tx(USER))}</span><span class="aud-what"><strong>${esc(tx(client(a.client).name))}</strong> · <span class="mono">${esc(a.invoice)}</span></span>` +
+          `<span class="aud-chg">${esc(Queue.change(e.before, e.after, lang))}</span>${e.bulk ? `<span class="tag">${esc(Queue.str(lang, "bulk"))}</span>` : ""}</li>`;
       }).join("")
       : `<li class="empty muted">${L.auditEmpty}</li>`;
     $("flow").innerHTML = FLOW[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
@@ -276,7 +292,7 @@
     auditLog.slice().reverse().forEach((e) => {
       const a = AI.find((x) => x.id === e.id);
       const stamp = e.at.toISOString().replace("T", " ").slice(0, 19);
-      rows.push([client(a.client).name, a.supplier, a.invoice, "", "", "audit_log", `${e.action === "undo" ? en.undone : en[e.action]} by ${USER}`, stamp]);
+      rows.push([client(a.client).name, a.supplier, a.invoice, "", "", "audit_log", `${e.action === "undo" ? en.undone : en[e.action]} by ${USER} (${Queue.change(e.before, e.after, "en").replace("→", "->")}${e.bulk ? ", bulk" : ""})`, stamp]);
     });
     const csv = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
     const a = document.createElement("a");

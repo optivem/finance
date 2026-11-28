@@ -22,7 +22,7 @@
     <div class="kpis" id="kpiClients"></div>
     <div class="card">
       <h3 data-i18n="clientsTitle"></h3>
-      <table id="tblClients" class="stack"></table>
+      <table id="tblClients" class="stack-table" data-stack="party:0,status:4,date:6,act:7"></table>
     </div>
     <div class="actions"><button id="beforeBtn" aria-expanded="false" aria-controls="beforeCard" data-i18n="beforeShow"></button></div>
     <div class="card" id="beforeCard" hidden>
@@ -45,7 +45,7 @@
           <h2 data-i18n="bankTitle"></h2>
           <p class="muted" data-i18n="bankMeta"></p>
         </div>
-        <table id="tblBank" class="stack"></table>
+        <table id="tblBank" class="stack-table" data-stack="party:1,amount:3,date:0"></table>
       </div>
       <div class="card">
         <div class="card-head">
@@ -53,7 +53,7 @@
           <h2 data-i18n="erpTitle"></h2>
           <p class="muted" data-i18n="erpMeta"></p>
         </div>
-        <table id="tblErp" class="stack"></table>
+        <table id="tblErp" class="stack-table" data-stack="party:1,amount:3,date:4"></table>
       </div>
     </div>
     <div class="actions"><button data-go="0" data-i18n="back"></button><button class="primary" data-go="2" data-i18n="runBtn"></button></div>
@@ -73,7 +73,7 @@
       </ol>
     </div>
     <div class="card">
-      <table id="tblAuto" class="stack"></table>
+      <table id="tblAuto" class="stack-table" data-stack="party:0,amount:3,status:4"></table>
       <p class="muted small" id="autoMore"></p>
     </div>
     <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
@@ -85,6 +85,7 @@
     <p class="lead" data-i18n="s3Lead"></p>
     <div class="guard" data-i18n="guard"></div>
     <details class="card panel" id="aiPanel"><summary id="aiSum"></summary><div id="aiBody"></div></details>
+    <div id="bulkBar" hidden></div>
     <div id="aiList" class="ai-list"></div>
     <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" data-go="4" data-i18n="next"></button></div>
   </section>
@@ -93,7 +94,7 @@
   <section class="screen" data-screen="4">
     <h1 data-i18n="s4Title"></h1>
     <p class="lead" data-i18n="s4Lead"></p>
-    <div class="card"><table id="tblManual" class="stack"></table></div>
+    <div class="card"><table id="tblManual" class="stack-table" data-stack="party:0,amount:1,status:4"></table></div>
     <div class="actions"><button data-go="3" data-i18n="back"></button><button class="primary" data-go="5" data-i18n="next"></button></div>
   </section>
 
@@ -139,6 +140,8 @@
 
 <script src="../shared/cyrillic.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/stack-table.js"></script>
+<script src="../shared/queue.js"></script>
 <script src="../shared/privacy.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

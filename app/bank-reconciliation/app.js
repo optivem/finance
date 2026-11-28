@@ -44,6 +44,9 @@
 
   function renderAi() {
     const L = t();
+    const hp = highPending();
+    Queue.bulkBar(document.getElementById("bulkBar"), { lang, noun: ["match", "matches", "uparivanja"], total: `${money(hp.reduce((s, a) => s + a.amount, 0))} RSD`, held: heldBack(), onConfirm: bulkApprove,
+      items: hp.map((a) => ({ id: a.id, label: tx(a.payer), amount: `${money(a.amount)} RSD` })) });
     document.getElementById("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
       const level = a.conf >= 90 ? "high" : a.conf >= AI_LOW ? "mid" : "low";
@@ -61,6 +64,7 @@
           <p>${esc(tx(a[lang].reason))}</p>
         </div>
         <div class="ai-side">
+          ${Queue.chip(a.conf, lang)}
           <div class="conf ${level}"><span style="width:${a.conf}%"></span></div>
           <small>${L.confidence} ${a.conf}%</small>
           <div class="ai-btns">${d
@@ -97,7 +101,7 @@
     document.getElementById("auditLog").innerHTML = auditLog.length
       ? auditLog.map((e) => {
           const a = AI.find((x) => x.id === e.id);
-          return `<li><span class="mono">${fmtT(e.at)}</span> <span class="tag ${e.action === "undone" ? "" : e.action}">${L.auditAct[e.action]}</span> <strong>${esc(tx(a[lang].kind))}</strong> · ${esc(tx(a.payer))}, ${money(a.amount)} RSD <small class="muted">${esc(L.auditUser)}</small></li>`;
+          return `<li><span class="mono">${fmtT(e.at)}</span> <span class="tag ${e.action === "undone" ? "" : e.action}">${L.auditAct[e.action]}</span> <strong>${esc(tx(a[lang].kind))}</strong> · ${esc(tx(a.payer))}, ${money(a.amount)} RSD <small class="muted">${esc(L.auditUser)}</small> <span class="aud-chg">${esc(Queue.change(e.before, e.after, lang))}</span>${e.bulk ? ` <span class="tag">${esc(Queue.str(lang, "bulk"))}</span>` : ""}</li>`;
         }).join("")
       : `<li class="muted">${L.auditEmpty}</li>`;
     document.getElementById("flow").innerHTML = FLOW[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
@@ -179,11 +183,17 @@
     bb.setAttribute("aria-expanded", beforeOpen);
   }
 
-  function decide(id, action) {
+  // One audit line per item: who/when/what plus before -> after. Bulk approvals log every item separately.
+  function apply(id, action, bulk) {
+    const before = decisions[id] || "pending";
     if (action === "undone") delete decisions[id]; else decisions[id] = action;
-    auditLog.unshift({ at: new Date(), action, id });
-    renderAi(); renderResult(); renderOverview();
+    auditLog.unshift({ at: new Date(), action, id, before, after: action === "undone" ? "pending" : action, bulk: !!bulk });
   }
+  function decide(id, action) { apply(id, action, false); renderAi(); renderResult(); renderOverview(); }
+  function bulkApprove(ids) { ids.forEach((id) => { if (!decisions[id]) apply(id, "approved", true); }); renderAi(); renderResult(); renderOverview(); }
+  // Flagged items are never bulk-approvable, even at high confidence.
+  const highPending = () => AI.filter((a) => !decisions[a.id] && !a.flag && Queue.band(a.conf) === "high");
+  const heldBack = () => AI.filter((a) => !decisions[a.id] && a.flag && Queue.band(a.conf) === "high").length;
 
   function render() {
     const L = t();
@@ -227,7 +237,7 @@
     const stamp = (d) => d.toISOString().replace("T", " ").slice(0, 19);
     auditLog.slice().reverse().forEach((e) => {
       const a = AI.find((x) => x.id === e.id);
-      rows.push(["audit_log", a.payer, a.amount.toFixed(2), a.target, e.action, stamp(e.at), T.en.auditUser]);
+      rows.push(["audit_log", a.payer, a.amount.toFixed(2), a.target, `${e.action} (${Queue.change(e.before, e.after, "en").replace("→", "->")}${e.bulk ? ", bulk" : ""})`, stamp(e.at), T.en.auditUser]);
     });
     const csv = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
     const a = document.createElement("a");

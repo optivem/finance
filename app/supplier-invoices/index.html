@@ -22,7 +22,7 @@
     <div class="kpis" id="kpiInbox"></div>
     <div class="card">
       <h3 data-i18n="inboxTitle"></h3>
-      <table id="tblInbox" class="stack"></table>
+      <table id="tblInbox" class="stack-table" data-stack="party:0,amount:5"></table>
     </div>
     <div class="actions"><button class="primary" data-go="1" data-i18n="runBtn"></button></div>
   </section>
@@ -64,7 +64,7 @@
       </ol>
     </div>
     <div class="card">
-      <table id="tblChecks" class="stack"></table>
+      <table id="tblChecks" class="stack-table" data-stack="party:1,amount:3"></table>
       <p class="muted small" id="passNote"></p>
     </div>
     <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
@@ -75,10 +75,11 @@
     <h1 data-i18n="s4Title"></h1>
     <p class="lead" data-i18n="s4Lead"></p>
     <div class="guard" data-i18n="guard"></div>
+    <div id="bulkBar" hidden></div>
     <div id="aiList" class="ai-list"></div>
     <h2 class="sub" data-i18n="manualTitle"></h2>
     <p class="lead" data-i18n="manualLead"></p>
-    <div class="card"><table id="tblManual" class="stack"></table></div>
+    <div class="card"><table id="tblManual" class="stack-table" data-stack="party:1,amount:2,status:3"></table></div>
     <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" data-go="4" data-i18n="next"></button></div>
   </section>
 
@@ -135,6 +136,8 @@
 
 <script src="../shared/cyrillic.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/stack-table.js"></script>
+<script src="../shared/queue.js"></script>
 <script src="../shared/privacy.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

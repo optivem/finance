@@ -76,6 +76,28 @@
       CLIENTS.map((c) => ({ client: `<strong>${esc(tx(c.name))}</strong><small class="sub-line">${esc(tx(lang === "sr" ? c.sr : c.en))}</small>`,
         period: L.period, deadline: L.deadlineVal, ledger: ledN(c), sef: sefN(c), diffs: openOf(c.id).length, ready: readyTag(ready(c)) })),
       ["ledger", "sef", "diffs", "ready"]);
+    if (ins) ins.render(); else ins = window.Insight.mount($("insights"), insightItems);
+  }
+
+  // Insight lines under the KPIs: pre-written sentences, figures from the same data as the tiles.
+  let ins = null;
+  function insightItems(lg) {
+    const sr = lg === "sr", x = (s) => (sr ? toCyrillic(s) : s);
+    const open = DIFFS.filter((d) => decisions[d.id] !== "approved").length;
+    const miss = DIFFS.filter((d) => d.type === "ml").length;
+    const hit = CLIENTS.filter((c) => diffsOf(c.id).length).length;
+    const avg = avgReady();
+    return [
+      { id: "diffs", label: x(sr ? "Razlika" : "Differences"),
+        text: x(sr ? `${DIFFS.length} razlika kod ${hit} klijenata, a ${open} je još otvoreno; među njima je ${miss} faktura iz SEF-a koje nisu knjižene.`
+          : `${DIFFS.length} differences across ${hit} clients, ${open} still open; ${miss} of them are invoices in SEF that were never booked.`),
+        basis: [[x(sr ? "Sve razlike" : "All differences"), DIFFS.length], [x(sr ? "Još otvoreno" : "Still open"), open],
+          [x(sr ? "Nije knjiženo (SEF)" : "In SEF, not booked"), miss], [x(sr ? "Klijenti sa razlikama" : "Clients with differences"), `${hit} / ${CLIENTS.length}`]] },
+      { id: "ready", label: x(sr ? "Prosečna spremnost" : "Average readiness"),
+        text: x(sr ? `Prosečna spremnost je ${avg}%; većina klijenata ima uparene skoro sve fakture, a razlike su koncentrisane kod nekoliko njih.`
+          : `Average readiness is ${avg}%; most clients have nearly every invoice matched, and the differences sit with a few of them.`),
+        basis: CLIENTS.map((c) => [x(c.name), `${ready(c)}%`]).slice(0, 4).concat([[x(sr ? "Prosek" : "Average"), `${avg}%`]]) },
+    ];
   }
 
   const amt = (p) => (p ? `${money(p[0])} / ${money(p[1])}` : `<span class="muted">${t().missing}</span>`);

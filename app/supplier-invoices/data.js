@@ -171,7 +171,7 @@ const CHECKED = [
 // AI suggestions for the exceptions. flag = an error that would otherwise have been posted.
 const AI = [
   {
-    id: "a1", client: "c3", supplier: "Veletrgovina Banat d.o.o.", invoice: "VB-2026-0871", amount: 141600, conf: 88, flag: false,
+    id: "a1", client: "c3", supplier: "Veletrgovina Banat d.o.o.", invoice: "VB-2026-0871", amount: 141600, conf: 93, flag: false,
     sr: { kind: "PDV ne odgovara stopi", suggestion: "Podeli osnovicu: 96.000 po stopi 20% i 24.000 po stopi 10%", reason: "Stavke 3–5 su prehrambeni proizvodi (posebna stopa 10%). Sa podelom se PDV tačno slaže: 19.200 + 2.400 = 21.600." },
     en: { kind: "VAT does not match the rate", suggestion: "Split the net amount: 96,000 at 20% and 24,000 at 10%", reason: "Lines 3–5 are food products (reduced 10% rate). With the split the VAT adds up exactly: 19,200 + 2,400 = 21,600." },
   },

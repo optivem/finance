@@ -30,6 +30,29 @@
     ].map(([l, v, c]) => `<div class="kpi ${c}"><span>${v}</span><small>${l}</small></div>`).join("");
   }
 
+  // Insight lines under the totals: pre-written sentences, figures from the same data as the tiles.
+  let ins = null;
+  function insightItems(lg) {
+    const sr = lg === "sr", x = (s) => (sr ? toCyrillic(s) : s);
+    const built = RANKED.filter((p) => p.status === "built");
+    const all = RANKED.reduce((s, p) => s + p.hrs, 0), cov = built.reduce((s, p) => s + p.hrs, 0);
+    const pct = Math.round((cov / all) * 100), top = RANKED[0];
+    const nm = (p) => (sr ? toCyrillic(p.sr) : p.en);
+    const rest = all - cov;
+    return [
+      { id: "hours", label: x(sr ? "Sati mesečno (svi procesi)" : "Hours per month (all processes)"),
+        text: x(sr ? `Ocenjeni procesi troše ${int(all)} sati mesečno; najviše vremena odlazi na ${nm(RANKED.slice().sort((a, b) => b.hrs - a.hrs)[0])}.`
+          : `The ${RANKED.length} scored processes take ${int(all)} hours a month, and the biggest share goes to ${nm(RANKED.slice().sort((a, b) => b.hrs - a.hrs)[0])}.`),
+        basis: [[x(sr ? "Procesi" : "Processes"), RANKED.length], [x(sr ? "Sati mesečno" : "Hours per month"), int(all)],
+          [x(sr ? "Najviše sati" : "Largest"), `${nm(RANKED.slice().sort((a, b) => b.hrs - a.hrs)[0])}, ${RANKED.slice().sort((a, b) => b.hrs - a.hrs)[0].hrs}`]] },
+      { id: "covered", label: x(sr ? "Sati pokriveno gotovim" : "Hours covered by built"),
+        text: x(sr ? `Gotovi moduli pokrivaju ${int(cov)} sati, ${pct}% ukupnog; najviši po rangu je ${nm(top)}.`
+          : `The built modules cover ${int(cov)} hours, ${pct}% of the total; the top-ranked process is ${nm(top)}.`),
+        basis: [[x(sr ? "Pokriveno" : "Covered"), int(cov)], [x(sr ? "Nije pokriveno" : "Not covered"), int(rest)],
+          [x(sr ? "Gotovi moduli" : "Built modules"), built.length], [x(sr ? "Prvi na listi" : "Rank 1"), nm(top)]] },
+    ];
+  }
+
   // Impact 2..10 maps onto 1.5..11.5 (high at the top), effort 2..10 onto 0.5..10.5 (low on the left), so dots never sit on the frame.
   function matrix() {
     const L = t();
@@ -75,6 +98,7 @@
     document.title = `${L.title.split(":")[0]} · demo`;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = L[el.dataset.i18n]; });
     kpis();
+    if (ins) ins.render(); else ins = window.Insight.mount($("insights"), insightItems);
     matrix();
     ranking();
   }
