@@ -1,0 +1,33 @@
+{
+  "title": "Roles and approval limits",
+  "lead": "Who may do what in the finance demos. The roles and the limit are invented, and the AI assistant has no approval right at all.",
+  "note": "The role you pick is kept in this browser only. Supplier invoices and bank reconciliation read it, so you can see what each role can and cannot do.",
+  "helpSum": "How to read this page",
+  "matrixTitle": "Roles by action",
+  "help": [
+    "Each row is a role, each column an action. A tick means the role may do it; a cross means it may not.",
+    "Approving a payment has a limit per payment. Above it a second approver must also sign.",
+    "Use Try it as, then open a demo: buttons the role may not use are greyed out with the reason beside them, and every refused attempt is written to the audit log.",
+    "The AI assistant only suggests. It never approves, so every suggestion waits for a person."
+  ],
+  "open": "Open supplier invoices",
+  "open2": "Open bank reconciliation",
+  "aiNote": "The AI assistant holds no approval right. It proposes entries and matches; a person with the right role decides.",
+  "footer": "Valentina Jemuović, Optivem",
+  "names": { "owner": "Owner", "accountant": "Accountant", "approver": "Approver", "advisor": "Read-only advisor", "ai": "AI assistant" },
+  "acts": { "post": "Post entry", "approve": "Approve payment", "vat": "Change VAT code", "export": "Export" },
+  "desc": {
+    "owner": "Runs the firm. Can do everything, with no payment limit.",
+    "accountant": "Prepares and posts entries and fixes VAT codes. Cannot release payments; an approver does.",
+    "approver": "Releases payments up to the limit. Above it, a second approver must also sign.",
+    "advisor": "Can look at everything and change nothing.",
+    "ai": "Only suggests. It holds no approval right, so every suggestion waits for a person."
+  },
+  "yes": "Yes",
+  "no": "No",
+  "unlimited": "Yes, no limit",
+  "upTo": "Up to {{limit}} RSD per payment",
+  "second": "above that, a second approver",
+  "role": "Role",
+  "tryAs": "Try it as"
+}

@@ -5,6 +5,4 @@
 export const LEGACY_SCREENS: string[] = [
   "supplier-invoices",
   "bank-reconciliation",
-  "roles",
-  "automation-map",
 ];

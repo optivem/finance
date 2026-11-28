@@ -1,0 +1,33 @@
+{
+  "title": "Uloge i limiti odobravanja",
+  "lead": "Ko sme šta da radi u finansijskim demo prikazima. Uloge i limit su izmišljeni, a AI asistent uopšte nema pravo odobravanja.",
+  "note": "Uloga koju izaberete čuva se samo u ovom pregledaču. Ulazne fakture i usklađivanje izvoda je čitaju, pa vidite šta koja uloga sme, a šta ne.",
+  "helpSum": "Kako se čita ova stranica",
+  "matrixTitle": "Uloge po radnjama",
+  "help": [
+    "Svaki red je uloga, svaka kolona radnja. Kvačica znači da uloga sme, a iks da ne sme.",
+    "Odobravanje plaćanja ima limit po plaćanju. Iznad njega mora da potpiše i drugi odobravalac.",
+    "Izaberite Probajte kao, pa otvorite demo: dugmad koju uloga ne sme da koristi je zasivljena, a razlog je pored nje, i svaki odbijeni pokušaj upisuje se u evidenciju odluka.",
+    "AI asistent samo predlaže. Nikad ne odobrava, pa svaki predlog čeka čoveka."
+  ],
+  "open": "Otvori ulazne fakture",
+  "open2": "Otvori usklađivanje izvoda",
+  "aiNote": "AI asistent nema pravo odobravanja. Predlaže knjiženja i uparivanja, a odlučuje čovek sa odgovarajućom ulogom.",
+  "footer": "Valentina Jemuović, Optivem",
+  "names": { "owner": "Vlasnik", "accountant": "Računovođa", "approver": "Odobravalac", "advisor": "Savetnik (samo pregled)", "ai": "AI asistent" },
+  "acts": { "post": "Knjiženje", "approve": "Odobravanje plaćanja", "vat": "Izmena PDV šifre", "export": "Izvoz" },
+  "desc": {
+    "owner": "Vodi firmu. Sme sve, bez ograničenja po plaćanju.",
+    "accountant": "Priprema i knjiži stavke i ispravlja PDV šifre. Ne sme da pusti plaćanje; to radi odobravalac.",
+    "approver": "Pušta plaćanja do limita. Iznad limita mora da potpiše i drugi odobravalac.",
+    "advisor": "Može sve da pogleda, a ništa da menja.",
+    "ai": "Samo predlaže. Nema pravo odobravanja, pa svaki predlog čeka čoveka."
+  },
+  "yes": "Da",
+  "no": "Ne",
+  "unlimited": "Da, bez limita",
+  "upTo": "Do {{limit}} RSD po plaćanju",
+  "second": "iznad toga, drugi odobravalac",
+  "role": "Uloga",
+  "tryAs": "Probajte kao"
+}
