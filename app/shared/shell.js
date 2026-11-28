@@ -12,17 +12,16 @@
 
   const TXT = {
     en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", about: "About these topics",
-      groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
-      items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", roles: "Roles and approval limits", cfo: "CFO dashboard", map: "Automation map" } },
+      groups: { book: "Bookkeeping", tax: "Tax", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
+      items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", mc: "Month-end close tracker", je: "Journal entry testing", roles: "Roles and approval limits", cfo: "CFO dashboard", map: "Automation map" } },
     sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", about: "O ovim temama",
-      groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
-      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
+      groups: { book: "Knjigovodstvo", tax: "Porezi", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
+      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
   const NAV = [
     ["book", [["si", "supplier-invoices"], ["br", "bank-reconciliation"], ["ex", null]]],
     ["tax", [["vat", "vat-readiness"]]],
     ["plan", [["map", "automation-map"]]],
-    ["pay", [["pc", null]]],
     ["close", [["mc", null]]],
     ["review", [["roles", "roles"], ["je", null]]],
     ["ctrl", [["cfo", null]]],

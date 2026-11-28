@@ -10,7 +10,7 @@ const PROCESSES = [
     en: "Bank reconciliation", sr: "Usklađivanje bankovnih izvoda" },
   { id: "vat", hrs: 50, hours: 3, errors: 5, clarity: 4, data: 4, status: "built", href: "../vat-readiness/",
     en: "VAT readiness", sr: "Spremnost PDV prijave" },
-  { id: "payroll", hrs: 40, hours: 3, errors: 4, clarity: 5, data: 3, status: "planned", href: "https://github.com/optivem/finance/issues/6",
+  { id: "payroll", hrs: 40, hours: 3, errors: 4, clarity: 5, data: 3, status: "idea", href: "",
     en: "Payroll checks", sr: "Provere zarada" },
   { id: "expense", hrs: 60, hours: 3, errors: 3, clarity: 3, data: 4, status: "planned", href: "https://github.com/optivem/finance/issues/5",
     en: "Expense reports", sr: "Izveštaji o troškovima" },
