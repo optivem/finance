@@ -46,6 +46,7 @@
   }
 
   { const css = document.createElement("link"); css.rel = "stylesheet"; css.href = root + "shared/topics.css"; document.head.appendChild(css);
+    const dg = document.createElement("script"); dg.src = root + "shared/diagrams.js"; document.head.appendChild(dg);
     const js = document.createElement("script"); js.src = root + "shared/topics.js"; document.head.appendChild(js); }
   if (!document.querySelector("link[rel~=icon]")) { const ic = document.createElement("link"); ic.rel = "icon"; ic.href = "data:,"; document.head.appendChild(ic); }
   const shell = document.createElement("div");

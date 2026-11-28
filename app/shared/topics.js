@@ -4,8 +4,8 @@
   const src = document.currentScript && document.currentScript.src;
   const root = src ? src.replace(/shared\/topics\.js.*$/, "") : "/";
   const SEC = {
-    en: { what: "What it is", auto: "What gets automated", value: "Value of automating it", ai: "How AI is used", open: "Open the demo", title: "About these topics", close: "Close", menu: "Topics" },
-    sr: { what: "Šta je to", auto: "Šta se automatizuje", value: "Vrednost automatizacije", ai: "Kako se koristi AI", open: "Otvori demo", title: "O ovim temama", close: "Zatvori", menu: "Teme" },
+    en: { what: "What it is", auto: "What gets automated", value: "Value of automating it", ai: "How AI is used", open: "Open the demo", who: "Who does what", title: "About these topics", close: "Close", menu: "Topics" },
+    sr: { what: "Šta je to", auto: "Šta se automatizuje", value: "Vrednost automatizacije", ai: "Kako se koristi AI", open: "Otvori demo", who: "Ko šta radi", title: "O ovim temama", close: "Zatvori", menu: "Teme" },
   };
   const AI_COMMON = {
     en: "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
@@ -53,6 +53,10 @@
         sr: ["Softver: blokira radnju koju uloga ne sme da radi i kaže zašto. Iznad limita traži drugog odobravaoca.", "Čovek: vlasnik određuje uloge i limite."] },
       value: { en: ["In the demo the limit is 200,000 RSD per payment. Checking it takes no time at all and nobody has to remember it.", "Risky payments get a second pair of eyes before the money leaves."],
         sr: ["U demou je limit 200.000 RSD po plaćanju. Provera ne oduzima vreme i niko ne mora da pamti limit.", "Rizična plaćanja dobijaju drugi par očiju pre nego što novac ode."] } },
+    { id: "overview", seg: "", href: "automation-map/",
+      t: { en: "The whole picture", sr: "Celina" },
+      what: { en: ["The demos fit into five areas of a finance office: payables, cash and bank, tax, close and controlling. The diagram shows who uses each one and where AI helps.", "AI is always a helper on the side: it suggests, and a person decides."],
+        sr: ["Demoi se uklapaju u pet oblasti finansijske kancelarije: obaveze prema dobavljačima, novac i banka, porezi, zatvaranje i kontroling. Dijagram pokazuje ko šta koristi i gde AI pomaže.", "AI je uvek pomoćnik sa strane: predlaže, a čovek odlučuje."] } },
     { id: "ai", seg: "", href: "supplier-invoices/",
       t: { en: "How AI is used here", sr: "Kako se ovde koristi AI" },
       what: { en: ["AI is a helper that reads documents and spots patterns. In these demos it reads invoices and scans, proposes a match or a fix, and explains its reason in a sentence.", "It is not a decision maker. It can be wrong, which is why a person stays in charge."],
@@ -90,8 +94,9 @@
       `<div class="tp-body"><nav class="tp-menu" aria-label="${esc(tx(S.menu))}">${TOPICS.map((x) => `<button type="button" data-tp="${x.id}"${x.id === t.id ? ' class="on" aria-current="true"' : ""}>${esc(tx(x.t[l]))}</button>`).join("")}</nav>` +
       `<article class="tp-content" tabindex="-1"><h3>${esc(tx(t.t[l]))}</h3>` +
       `<section><h4>${esc(tx(S.what))}</h4>${ps(t.what[l])}</section>` +
-      `<section><h4>${esc(tx(S.auto))}</h4>${li(t.auto[l])}</section>` +
-      `<section><h4>${esc(tx(S.value))}</h4>${ps(t.value[l])}</section>` +
+      (window.UseCase && window.UseCase.has(t.id) ? `<section><h4>${esc(tx(S.who))}</h4>${window.UseCase.svg(t.id, l, tx)}</section>` : "") +
+      (t.auto ? `<section><h4>${esc(tx(S.auto))}</h4>${li(t.auto[l])}</section>` : "") +
+      (t.value ? `<section><h4>${esc(tx(S.value))}</h4>${ps(t.value[l])}</section>` : "") +
       `<section><h4>${esc(tx(S.ai))}</h4><p>${esc(tx(AI_COMMON[l]))}</p></section>` +
       `<a class="tp-open" href="${root}${t.href}">${esc(tx(S.open))} →</a></article></div>`;
     const on = dlg.querySelector(".tp-menu .on");
@@ -125,6 +130,7 @@
     const b = d.tp ? dlg.querySelector(`[data-tp="${d.tp}"]`) : d.lang ? dlg.querySelector(`.tp-lang [data-lang="${d.lang}"]`) : null;
     if (b) b.focus();
   });
+  document.addEventListener("diagrams-ready", () => { if (dlg && dlg.open) draw(); });
   window.addEventListener("hashchange", fromHash);
   window.Topics = { open: show };
   fromHash();
