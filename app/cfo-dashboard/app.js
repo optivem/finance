@@ -97,8 +97,8 @@
     ].map(([l, v, cls]) => `<div class="kpi ${cls || ""}"><span>${v}</span><small>${l}</small></div>`).join("");
     document.getElementById("clientCards").innerHTML = CLIENTS.map((cl) => {
       const k = kpis(cl), red = k.filter((x) => x.light === "r").length, ps = packState(cl);
-      return `<article class="cl-card"><header><div><h4>${esc(tx(cl.name))}</h4><small>${esc(tx(cl[lang]))}</small></div>` +
-        `<button class="mini" data-open="${cl.id}" aria-label="${esc(L.open + ": " + tx(cl.name))}">${L.open}</button></header>` +
+      return `<article class="cl-card"><div class="cl-head"><div><h4>${esc(tx(cl.name))}</h4><small>${esc(tx(cl[lang]))}</small></div>` +
+        `<button class="mini" data-open="${cl.id}" aria-label="${esc(L.open + ": " + tx(cl.name))}">${L.open}</button></div>` +
         `<p class="cl-state"><span class="tag ${ps.cls}">${ps.txt}</span>${red ? `<span class="tag rejected">${L.offTrack(red)}</span>` : ""}</p>` +
         `<ul class="krs">${k.map(kpiItem).join("")}</ul></article>`;
     }).join("");

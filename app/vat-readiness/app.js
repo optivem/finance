@@ -228,11 +228,11 @@
     const L = t(), N = NEED[lang === "sr" ? "sr" : "en"];
     const list = (arr) => "<ul>" + arr.map((x) => `<li>${esc(tx(x))}</li>`).join("") + "</ul>";
     $("needBody").innerHTML =
-      `<h4>${L.needNeed}</h4><p>${esc(tx(N.need))}</p>` +
-      `<h4>${L.needStories}</h4><ol class="stories">` + N.stories.map((s) =>
+      `<h3 class="sh">${L.needNeed}</h3><p>${esc(tx(N.need))}</p>` +
+      `<h3 class="sh">${L.needStories}</h3><ol class="stories">` + N.stories.map((s) =>
         `<li><b>${esc(tx(s.s))}</b><dl class="gwt"><dt>${L.gGiven}</dt><dd>${esc(tx(s.g))}</dd><dt>${L.gWhen}</dt><dd>${esc(tx(s.w))}</dd><dt>${L.gThen}</dt><dd>${esc(tx(s.t))}</dd></dl></li>`).join("") + "</ol>" +
-      `<div class="grid2 io"><div><h4>${L.needIn}</h4>${list(N.inputs)}</div><div><h4>${L.needOut}</h4>${list(N.outputs)}</div></div>` +
-      `<h4>${L.needLayout}</h4><div class="tblwrap" tabindex="0"><table class="fields-tbl"><thead><tr><th>${L.fldName}</th><th>${L.fldType}</th><th>${L.fldEx}</th></tr></thead><tbody>` +
+      `<div class="grid2 io"><div><h3 class="sh">${L.needIn}</h3>${list(N.inputs)}</div><div><h3 class="sh">${L.needOut}</h3>${list(N.outputs)}</div></div>` +
+      `<h3 class="sh">${L.needLayout}</h3><div class="tblwrap" tabindex="0"><table class="fields-tbl"><thead><tr><th>${L.fldName}</th><th>${L.fldType}</th><th>${L.fldEx}</th></tr></thead><tbody>` +
       NEED.fields.map(([n, ty, ex]) => `<tr><td class="mono">${n}</td><td class="mono">${esc(ty)}</td><td class="mono">${esc(ex)}</td></tr>`).join("") + "</tbody></table></div>" +
       `<p class="replaces"><b>${L.needReplaces}:</b> ${esc(tx(N.replaces))}</p>`;
   }
@@ -242,7 +242,7 @@
     const pct = (n) => new Intl.NumberFormat(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format((n / k.cases) * 100) + "%";
     const row = (label, n, cls) => `<div class="bar"><label>${label}</label><div><span class="${cls}" style="width:${(n / k.cases) * 100}%"></span></div><b>${n} · ${pct(n)}</b></div>`;
     $("aiSetBody").innerHTML =
-      `<h4>${L.promptTitle}</h4><blockquote class="prompt">${esc(tx(S.prompt[lang === "sr" ? "sr" : "en"]))}</blockquote>` +
+      `<h3 class="sh">${L.promptTitle}</h3><blockquote class="prompt">${esc(tx(S.prompt[lang === "sr" ? "sr" : "en"]))}</blockquote>` +
       `<div class="testcard"><span class="tag info">${L.testTitle}</span><p class="muted small">${L.testNote}</p>` +
       `<div class="kpis"><div class="kpi"><span>${k.cases}</span><small>${L.tCases}</small></div><div class="kpi good"><span>${pct(k.correct)}</span><small>${L.tAcc}</small></div></div>` +
       `<div class="bars">${row(L.tCorrect, k.correct, "b-auto")}${row(L.tFP, k.fp, "b-manual")}${row(L.tFN, k.fn, "b-bad")}</div>` +

@@ -13,7 +13,7 @@
   .help-steps li::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-weight: 700; grid-row: span 2; }
   .help-steps strong { align-self: end; }
   .help-steps p { margin: 0; color: var(--muted); font-size: 14px; }
-  .help-steps a, .btnlink { display: flex; align-items: center; min-height: 40px; color: var(--t-primary); font-weight: 600; }
+  .help-steps a { display: flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 600; }
   .cheat { margin: 0; padding-left: 20px; }
   .cheat li { margin: 6px 0; }
   details.faq { border-bottom: 1px solid var(--line); }
@@ -39,16 +39,16 @@
   <h1 id="hTitle"></h1>
   <p class="lead" id="hLead"></p>
   <div class="card noprint">
-    <h3 id="stepsTitle"></h3>
+    <h2 class="as-h3" id="stepsTitle"></h2>
     <ol class="help-steps" id="helpSteps"></ol>
   </div>
   <div class="card" id="cheatCard">
-    <h3 id="cheatTitle"></h3>
+    <h2 class="as-h3" id="cheatTitle"></h2>
     <ul class="cheat" id="cheat"></ul>
     <button class="printbtn noprint" id="printBtn"></button>
   </div>
   <div class="card noprint">
-    <h3 id="faqTitle"></h3>
+    <h2 class="as-h3" id="faqTitle"></h2>
     <div id="faq"></div>
   </div>
   <div class="actions noprint"><a class="btnlink" id="openDemo" href="index.html"></a></div>

@@ -2,6 +2,7 @@
 :root {
   --t-primary: #0b3a6f; --t-primary-hover: #072a52; --t-primary-subtle: #e6eef8; --t-on-primary: #ffffff;
   --t-cta: #c2410c; --t-cta-hover: #9a3412; --t-accent: #ea580c; --t-on-cta: #ffffff;
+  --link: #0b3a6f; --link-hover: #072a52; --cta-bg: #c2410c; --cta-fg: #ffffff; --cta-hover: #9a3412;
   --t-ink: #0f1b2d; --t-ink-2: #334155; --t-muted: #4a5568;
   --t-bg: #f4f6f9; --t-surface: #ffffff; --t-border: #e2e7ee;
   --t-success: #166534; --t-success-bg: #ecfdf5;
@@ -17,6 +18,7 @@
   :root {
     --t-primary: #6ea8f0; --t-primary-hover: #9cc4f6; --t-primary-subtle: #12233a; --t-on-primary: #0b1626;
     --t-cta: #ea580c; --t-cta-hover: #f97316; --t-accent: #f97316; --t-on-cta: #ffffff;
+    --link: #8bb9f5; --link-hover: #b5d3fa; --cta-bg: #c2410c; --cta-fg: #ffffff; --cta-hover: #9a3412;
     --t-ink: #e6edf6; --t-ink-2: #c3cfdd; --t-muted: #9fb0c5;
     --t-bg: #0b1626; --t-surface: #12233a; --t-border: #25395a;
     --t-success: #4ade80; --t-success-bg: #0f2a1c;
@@ -26,3 +28,6 @@
     --t-hero: #0f2f57; --t-hero-ink: #ffffff; --t-hero-sub: #b9cde6; --t-topbar: #06101d;
   }
 }
+/* Links never fall back to the browser default blue (class rules still win). */
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }

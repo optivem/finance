@@ -31,7 +31,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 32px; }
 .screen { display: none; }
 .screen.on { display: block; animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-h1 { font-size: 24px; margin: 24px 0 4px; }
+h1, h2.hero { font-size: 24px; margin: 24px 0 4px; }
 h2 { font-size: 17px; margin: 6px 0 0; }
 h3 { font-size: 15px; margin: 0 0 12px; }
 .lead { color: var(--muted); margin: 0 0 20px; max-width: 760px; }
@@ -177,8 +177,8 @@ body::before { content: ""; display: block; height: 6px; background: var(--t-top
 .steps button.on { background: var(--t-primary-subtle); }
 .steps button.on i { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
 main { padding: 8px 16px 40px; }
-h1 { margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; font-size: 26px; line-height: 1.25; }
-h1 + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
+h1, h2.hero { margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; font-size: 26px; line-height: 1.25; }
+h1 + .lead, h2.hero + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
 .card, .kpi, .ai, .tabs button { box-shadow: none; }
 .card { padding: 20px; }
 .kpi { padding: 16px 18px; }
@@ -193,14 +193,14 @@ h1 + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero)
 .b-ai { background: var(--t-primary); }
 .actions button { border-radius: var(--t-radius-btn); min-height: 44px; border-color: var(--t-primary); color: var(--t-primary); }
 .actions button:hover { background: var(--t-primary-subtle); }
-.actions button.primary { background: var(--t-cta); border-color: var(--t-cta); color: var(--t-on-cta); }
-.actions button.primary:hover { background: var(--t-cta-hover); border-color: var(--t-cta-hover); }
+.actions button.primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); }
+.actions button.primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 #beforeBtn { border-radius: var(--t-radius-btn); }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
 footer a { color: var(--t-primary); }
 @media (max-width: 640px) {
-  h1 { padding: 20px 18px 4px; font-size: 22px; }
-  h1 + .lead { padding: 4px 18px 20px; }
+  h1, h2.hero { padding: 20px 18px 4px; font-size: 22px; }
+  h1 + .lead, h2.hero + .lead { padding: 4px 18px 20px; }
 }
 
 /* Posting tables: stack each line into a card on narrow screens so debit and credit stay visible */

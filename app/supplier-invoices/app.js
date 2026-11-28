@@ -271,17 +271,17 @@
     const li = (x) => `<li>${esc(tx(x))}</li>`;
     $("needSum").textContent = tx(N.title);
     $("needBody").innerHTML =
-      `<p class="need">${esc(tx(N.need))}</p><h4>${esc(tx(N.storiesTitle))}</h4><ol class="stories">` +
+      `<p class="need">${esc(tx(N.need))}</p><h3 class="sh">${esc(tx(N.storiesTitle))}</h3><ol class="stories">` +
       N.stories.map((x) => `<li><strong>${esc(tx(x.who))}</strong><dl class="gwt"><dt>${esc(tx(N.gwt[0]))}</dt><dd>${esc(tx(x.given))}</dd><dt>${esc(tx(N.gwt[1]))}</dt><dd>${esc(tx(x.when))}</dd><dt>${esc(tx(N.gwt[2]))}</dt><dd>${esc(tx(x.then))}</dd></dl></li>`).join("") +
-      `</ol><h4>${esc(tx(N.ioTitle))}</h4><ul class="plain">${li(N.inputs)}${li(N.outputs)}</ul>` +
-      `<h4>${esc(tx(N.layoutTitle))}</h4><div class="scroll-x" tabindex="0"><table class="layout"><thead><tr><th>${esc(tx(N.hField))}</th><th>${esc(tx(N.hType))}</th><th>${esc(tx(N.hExample))}</th></tr></thead><tbody>` +
+      `</ol><h3 class="sh">${esc(tx(N.ioTitle))}</h3><ul class="plain">${li(N.inputs)}${li(N.outputs)}</ul>` +
+      `<h3 class="sh">${esc(tx(N.layoutTitle))}</h3><div class="scroll-x" tabindex="0"><table class="layout"><thead><tr><th>${esc(tx(N.hField))}</th><th>${esc(tx(N.hType))}</th><th>${esc(tx(N.hExample))}</th></tr></thead><tbody>` +
       ERP_LAYOUT.map(([f, ty, ex]) => `<tr><td class="mono">${f}</td><td class="mono">${ty}</td><td class="mono">${ex}</td></tr>`).join("") +
       `</tbody></table></div><p class="muted small">${esc(tx(N.excel))}</p>`;
     $("aiSum").textContent = tx(A.title);
     const acc = (A.correct / A.cases) * 100;
     $("aiBody").innerHTML =
-      `<h4>${esc(tx(A.promptTitle))}</h4><blockquote class="prompt">${esc(tx(A.prompt))}</blockquote>` +
-      `<div class="card testset"><h4>${esc(tx(A.testTitle))} <span class="tag">${esc(tx(A.testTag))}</span></h4><p class="muted small">${esc(tx(A.testNote))}</p>` +
+      `<h3 class="sh">${esc(tx(A.promptTitle))}</h3><blockquote class="prompt">${esc(tx(A.prompt))}</blockquote>` +
+      `<div class="card testset"><h3 class="sh">${esc(tx(A.testTitle))} <span class="tag">${esc(tx(A.testTag))}</span></h3><p class="muted small">${esc(tx(A.testNote))}</p>` +
       `<div class="kpis"><div class="kpi"><span>${int(A.cases)}</span><small>${esc(tx(A.kCases))}</small></div>` +
       `<div class="kpi good"><span>${new Intl.NumberFormat(loc(), { maximumFractionDigits: 1 }).format(acc)}%</span><small>${esc(tx(A.kAcc))}</small></div>` +
       `<div class="kpi warn"><span>${A.fp}</span><small>${esc(tx(A.kFp))}</small></div>` +

@@ -13,14 +13,14 @@
   .help-steps li::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-weight: 700; grid-row: span 2; }
   .help-steps strong { align-self: end; }
   .help-steps p { margin: 0; color: var(--muted); font-size: 14px; }
-  .help-steps a, .btnlink { display: flex; align-items: center; min-height: 40px; color: var(--t-primary); font-weight: 600; }
+  .help-steps a, .btnlink { display: flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
   .cheat { margin: 0; padding-left: 20px; }
   .cheat li { margin: 6px 0; }
   details.faq { border-bottom: 1px solid var(--line); }
   details.faq:last-child { border-bottom: 0; }
   details.faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
   details.faq p { margin: 0 0 12px; color: var(--muted); }
-  .printbtn { border: 1px solid var(--t-primary); background: var(--panel); color: var(--t-primary); padding: 10px 18px; min-height: 44px; border-radius: var(--t-radius-btn); margin-top: 12px; }
+  .printbtn { border: 1px solid var(--t-primary); background: var(--panel); color: var(--t-primary); padding: 10px 18px; min-height: 44px; min-width: 44px; border-radius: var(--t-radius-btn); margin-top: 12px; }
   @media print {
     .shell-bar, .shell-side, .shell-scrim, .noprint, footer, .helpbar { display: none !important; }
     .shell { display: block !important; }
@@ -39,16 +39,16 @@
   <h1 id="hTitle"></h1>
   <p class="lead" id="hLead"></p>
   <div class="card noprint">
-    <h3 id="stepsTitle"></h3>
+    <h2 class="as-h3" id="stepsTitle"></h2>
     <ol class="help-steps" id="helpSteps"></ol>
   </div>
   <div class="card" id="cheatCard">
-    <h3 id="cheatTitle"></h3>
+    <h2 class="as-h3" id="cheatTitle"></h2>
     <ul class="cheat" id="cheat"></ul>
     <button class="printbtn noprint" id="printBtn"></button>
   </div>
   <div class="card noprint">
-    <h3 id="faqTitle"></h3>
+    <h2 class="as-h3" id="faqTitle"></h2>
     <div id="faq"></div>
   </div>
   <div class="actions noprint"><a class="btnlink" id="openDemo" href="index.html"></a></div>
@@ -69,7 +69,7 @@
     document.title = f(L.title) + " · " + f(T[lang].appName);
     const set = (id, v) => { document.getElementById(id).textContent = f(v); };
     set("hTitle", L.title); set("hLead", L.lead); set("stepsTitle", L.stepsTitle); set("cheatTitle", L.cheatTitle);
-    set("faqTitle", L.faqTitle); set("printBtn", L.print); set("backTop", L.back); set("openDemo", L.open); set("foot", T[lang].footer);
+    set("faqTitle", L.faqTitle); set("printBtn", L.print); document.getElementById("printBtn").setAttribute("aria-label", document.getElementById("printBtn").textContent); set("backTop", L.back); set("openDemo", L.open); set("foot", T[lang].footer);
     document.getElementById("helpSteps").innerHTML = L.steps.map((s, i) =>
       `<li><strong>${esc(f(s.t))}</strong><p>${esc(f(s.d))} <a href="index.html#step-${i + 1}">${esc(f(L.go))} ${i + 1} →</a></p></li>`).join("");
     document.getElementById("cheat").innerHTML = L.cheat.map((s) => `<li>${esc(f(s))}</li>`).join("");

@@ -125,10 +125,10 @@
     const li = (arr) => "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>";
     document.getElementById("needSum").textContent = N.title;
     document.getElementById("needBody").innerHTML =
-      `<h4>${N.needLabel}</h4><p>${esc(N.need)}</p><h4>${N.storiesLabel}</h4><ol class="stories">` +
+      `<h3 class="sh">${N.needLabel}</h3><p>${esc(N.need)}</p><h3 class="sh">${N.storiesLabel}</h3><ol class="stories">` +
       N.stories.map((s) => `<li><p>${esc(s.s)}</p><dl class="gwt"><dt>${N.gL}</dt><dd>${esc(s.g)}</dd><dt>${N.wL}</dt><dd>${esc(s.w)}</dd><dt>${N.tL}</dt><dd>${esc(s.t)}</dd></dl></li>`).join("") +
-      `</ol><h4>${N.ioLabel}</h4><div class="grid2 io"><div><strong>${N.inLabel}</strong>${li(N.inputs)}</div><div><strong>${N.outLabel}</strong>${li(N.outputs)}</div></div>` +
-      `<h4>${N.layoutLabel}</h4><div class="tscroll"><table class="fields"><thead><tr><th>${N.cols.field}</th><th>${N.cols.type}</th><th>${N.cols.example}</th></tr></thead><tbody>` +
+      `</ol><h3 class="sh">${N.ioLabel}</h3><div class="grid2 io"><div><strong>${N.inLabel}</strong>${li(N.inputs)}</div><div><strong>${N.outLabel}</strong>${li(N.outputs)}</div></div>` +
+      `<h3 class="sh">${N.layoutLabel}</h3><div class="tscroll"><table class="fields"><thead><tr><th>${N.cols.field}</th><th>${N.cols.type}</th><th>${N.cols.example}</th></tr></thead><tbody>` +
       POST_FIELDS.map(([f, ty, ex]) => `<tr><td class="mono">${f}</td><td>${ty}</td><td class="mono">${esc(ex)}</td></tr>`).join("") +
       `</tbody></table></div><p class="muted small">${esc(N.excel)}</p>`;
 
@@ -136,8 +136,8 @@
     const pct = (n) => (n / X.cases * 100).toFixed(1);
     document.getElementById("aiSum").textContent = A.title;
     document.getElementById("aiBody").innerHTML =
-      `<h4>${A.promptLabel}</h4><blockquote class="prompt">${esc(A.prompt)}</blockquote>` +
-      `<div class="testcard"><span class="tag">${A.testBadge}</span><h4>${A.testTitle}</h4><p class="muted small">${esc(A.testNote)}</p><div class="kpis">` +
+      `<h3 class="sh">${A.promptLabel}</h3><blockquote class="prompt">${esc(A.prompt)}</blockquote>` +
+      `<div class="testcard"><span class="tag">${A.testBadge}</span><h3 class="sh">${A.testTitle}</h3><p class="muted small">${esc(A.testNote)}</p><div class="kpis">` +
       [[A.kCases, X.cases], [A.kAcc, pct(X.correct) + "%", "good"], [A.kCorrect, X.correct, "good"], [A.kFp, X.falsePos, "warn"], [A.kFn, X.falseNeg, "warn"]]
         .map(([l, v, c]) => `<div class="kpi ${c || ""}"><span>${v}</span><small>${l}</small></div>`).join("") +
       `</div><p class="muted small">${X.correct} + ${X.falsePos} + ${X.falseNeg} = ${X.cases}</p><p class="muted small">${A.fpNote}<br>${A.fnNote}</p><p class="thr">${A.thr.replace("{t}", AI_LOW)}</p></div>`;

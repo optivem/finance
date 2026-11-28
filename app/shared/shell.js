@@ -11,10 +11,10 @@
   const cyr = (s) => (window.toCyrillic ? window.toCyrillic(s) : s);
 
   const TXT = {
-    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", about: "About these topics",
+    en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", about: "About these topics", modules: "Modules", stepsLbl: "Steps",
       groups: { book: "Bookkeeping", tax: "Tax", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
       items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", mc: "Month-end close tracker", je: "Journal entry testing", roles: "Roles and approval limits", cfo: "CFO dashboard", map: "Automation map" } },
-    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", about: "O ovim temama",
+    sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", about: "O ovim temama", modules: "Moduli", stepsLbl: "Koraci",
       groups: { book: "Knjigovodstvo", tax: "Porezi", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
       items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
@@ -59,9 +59,11 @@
   const side = document.createElement("aside");
   side.className = "shell-side";
   side.id = "shellSide";
-  side.setAttribute("aria-label", "Modules");
-  const scrim = document.createElement("div");
+    const scrim = document.createElement("div");
   scrim.className = "shell-scrim";
+  // Multi-step demos: the step headings are h2, so the page gets one h1 (the demo name, visually hidden).
+  const title = main.querySelector(".screen") ? document.createElement("h1") : null;
+  if (title) { title.className = "sr-only"; main.insertBefore(title, main.firstChild); }
   shell.append(bar, side, scrim, main);
   document.body.insertBefore(shell, document.body.firstChild);
 
@@ -69,7 +71,10 @@
     const b = build();
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
     bar.innerHTML = `<button class="shell-menu" id="shellMenu" aria-controls="shellSide" aria-expanded="${shell.classList.contains("open")}" aria-label="${b.f(b.L.menu)}">☰</button>${b.brand}${b.info}${b.langBtns}`;
-    side.innerHTML = `${b.brand}<nav class="shell-nav">${b.nav}</nav>`;
+    side.innerHTML = `${b.brand}<nav class="shell-nav" aria-label="${b.f(b.L.modules)}">${b.nav}</nav>`;
+    const steps = document.getElementById("steps");
+    if (steps) steps.setAttribute("aria-label", b.f(b.L.stepsLbl));
+    if (title) { const k = (NAV.flatMap(([, it]) => it).find(([, p]) => p === seg) || [])[0]; if (k) title.textContent = b.f(b.L.items[k]); }
     document.querySelectorAll(".shell-lang [data-lang]").forEach((x) => { x.classList.toggle("on", x.dataset.lang === lang); x.setAttribute("aria-pressed", String(x.dataset.lang === lang)); });
   }
   function setOpen(v) {
@@ -93,6 +98,28 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && shell.classList.contains("open")) setOpen(false); });
   window.addEventListener("resize", () => { if (window.innerWidth > 820) shell.classList.remove("open"); });
+
+  // Step tabs: edge fades only while more tabs are off-screen that way; active tab kept in view (horizontal only, no page jump).
+  const stepsNav = document.getElementById("steps");
+  if (stepsNav) {
+    const fades = () => {
+      const max = stepsNav.scrollWidth - stepsNav.clientWidth;
+      stepsNav.classList.toggle("fade-l", stepsNav.scrollLeft > 2);
+      stepsNav.classList.toggle("fade-r", stepsNav.scrollLeft < max - 2);
+    };
+    const reveal = () => {
+      const on = stepsNav.querySelector("button.on");
+      if (on) {
+        const l = on.offsetLeft - stepsNav.offsetLeft, r = l + on.offsetWidth;
+        if (l < stepsNav.scrollLeft + 28) stepsNav.scrollLeft = Math.max(0, l - 28);
+        else if (r > stepsNav.scrollLeft + stepsNav.clientWidth - 28) stepsNav.scrollLeft = r - stepsNav.clientWidth + 28;
+      }
+      fades();
+    };
+    stepsNav.addEventListener("scroll", fades, { passive: true });
+    window.addEventListener("resize", fades);
+    new MutationObserver(() => { stepsNav.setAttribute("aria-label", lang === "sr" ? cyr(TXT.sr.stepsLbl) : TXT.en.stepsLbl); reveal(); }).observe(stepsNav, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
 
   window.Shell = { lang: () => lang, flag: (k) => FLAG[k] };
   render();

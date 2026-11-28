@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="steps" id="steps"></nav>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
 
 <main>
   <p class="helpbar"><a class="helplink" href="help.html" data-i18n="helpLink"></a></p>
   <!-- 0. Clients overview -->
   <section class="screen" data-screen="0">
-    <h1 data-i18n="s0Title"></h1>
+    <h2 class="hero" data-i18n="s0Title"></h2>
     <p class="lead" data-i18n="s0Lead"></p>
     <details class="card panel" id="needPanel"><summary id="needSum"></summary><div id="needBody"></div></details>
     <div class="kpis" id="kpiClients"></div>
@@ -36,13 +36,13 @@
 
   <!-- 1. Import -->
   <section class="screen" data-screen="1">
-    <h1 data-i18n="s1Title"></h1>
+    <h2 class="hero" data-i18n="s1Title"></h2>
     <p class="lead" data-i18n="s1Lead"></p>
     <div class="grid2">
       <div class="card">
         <div class="card-head">
           <span class="badge" data-i18n="bankBadge"></span>
-          <h2 data-i18n="bankTitle"></h2>
+          <h3 class="as-h2" data-i18n="bankTitle"></h3>
           <p class="muted" data-i18n="bankMeta"></p>
         </div>
         <table id="tblBank" class="stack-table" data-stack="party:1,amount:3,date:0"></table>
@@ -50,7 +50,7 @@
       <div class="card">
         <div class="card-head">
           <span class="badge erp" data-i18n="erpBadge"></span>
-          <h2 data-i18n="erpTitle"></h2>
+          <h3 class="as-h2" data-i18n="erpTitle"></h3>
           <p class="muted" data-i18n="erpMeta"></p>
         </div>
         <table id="tblErp" class="stack-table" data-stack="party:1,amount:3,date:4"></table>
@@ -61,7 +61,7 @@
 
   <!-- 2. Automatic matches -->
   <section class="screen" data-screen="2">
-    <h1 data-i18n="s2Title"></h1>
+    <h2 class="hero" data-i18n="s2Title"></h2>
     <p class="lead" data-i18n="s2Lead"></p>
     <div class="kpis" id="kpiAuto"></div>
     <div class="card">
@@ -81,7 +81,7 @@
 
   <!-- 3. AI suggestions + review -->
   <section class="screen" data-screen="3">
-    <h1 data-i18n="s3Title"></h1>
+    <h2 class="hero" data-i18n="s3Title"></h2>
     <p class="lead" data-i18n="s3Lead"></p>
     <div class="guard" data-i18n="guard"></div>
     <details class="card panel" id="aiPanel"><summary id="aiSum"></summary><div id="aiBody"></div></details>
@@ -94,7 +94,7 @@
 
   <!-- 4. Manual -->
   <section class="screen" data-screen="4">
-    <h1 data-i18n="s4Title"></h1>
+    <h2 class="hero" data-i18n="s4Title"></h2>
     <p class="lead" data-i18n="s4Lead"></p>
     <div class="card"><table id="tblManual" class="stack-table" data-stack="party:0,amount:1,status:4"></table></div>
     <div class="actions"><button data-go="3" data-i18n="back"></button><button class="primary" data-go="5" data-i18n="next"></button></div>
@@ -102,7 +102,7 @@
 
   <!-- 5. Results -->
   <section class="screen" data-screen="5">
-    <h1 data-i18n="s5Title"></h1>
+    <h2 class="hero" data-i18n="s5Title"></h2>
     <p class="lead" data-i18n="s5Lead"></p>
     <div class="kpis" id="kpiResult"></div>
     <div class="grid2">

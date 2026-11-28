@@ -26,7 +26,7 @@
 .ins-edit-l { display: block; margin: 8px 0 4px; font-size: 13px; color: var(--t-muted); }
 .insight textarea { width: 100%; font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 8px; padding: 8px; margin-bottom: 8px; resize: vertical; }
 .ins-log { margin-top: 14px; border-top: 1px solid var(--t-border); padding-top: 10px; }
-.ins-log h4 { margin: 0 0 6px; font-size: 14px; }
+.ins-log :is(h3, h4) { margin: 0 0 6px; font-size: 14px; }
 .ins-log ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .ins-log li { overflow-wrap: anywhere; }
 .ins-log .ins-empty { list-style: none; margin-left: -18px; color: var(--t-muted); }

@@ -28,9 +28,10 @@
     function render() {
       const lg = lang(), U = UI[lg], f = lg === "sr" ? cyr : (s) => s;
       const items = getItems(lg);
-      host.innerHTML = `<h3 class="ins-title">${f(U.title)}</h3><p class="ins-note">${f(U.note)}</p>` +
+      const hl = host.closest(".screen") ? 3 : 2; // under a step heading (h2) or directly under the page h1
+      host.innerHTML = `<h${hl} class="ins-title">${f(U.title)}</h${hl}><p class="ins-note">${f(U.note)}</p>` +
         `<div class="ins-rows">${items.map((it) => row(it, U, f)).join("")}</div>` +
-        `<div class="ins-log"><h4>${f(U.logTitle)}</h4><ul aria-live="polite" id="${uid}-log">${logHtml(items, U, f)}</ul></div>`;
+        `<div class="ins-log"><h${hl + 1}>${f(U.logTitle)}</h${hl + 1}><ul aria-live="polite" id="${uid}-log">${logHtml(items, U, f)}</ul></div>`;
     }
 
     function row(it, U, f) {

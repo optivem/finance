@@ -11,12 +11,12 @@
 </head>
 <body>
 <p class="helplink"><a href="help.html" data-i18n="helpLink"></a></p>
-<nav class="steps" id="steps"></nav>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
 
 <main>
   <!-- 1. Intake across clients -->
   <section class="screen" data-screen="0">
-    <h1 data-i18n="s1Title"></h1>
+    <h2 class="hero" data-i18n="s1Title"></h2>
     <p class="lead" data-i18n="s1Lead"></p>
     <details class="panel" id="needPanel"><summary id="needSum"></summary><div class="panel-body" id="needBody"></div></details>
     <div class="kpis" id="kpiInbox"></div>
@@ -29,7 +29,7 @@
 
   <!-- 2. AI reading -->
   <section class="screen" data-screen="1">
-    <h1 data-i18n="s2Title"></h1>
+    <h2 class="hero" data-i18n="s2Title"></h2>
     <p class="lead" data-i18n="s2Lead"></p>
     <details class="panel" id="aiPanel"><summary id="aiSum"></summary><div class="panel-body" id="aiBody"></div></details>
     <div class="tabs" role="group">
@@ -51,7 +51,7 @@
 
   <!-- 3. Checks -->
   <section class="screen" data-screen="2">
-    <h1 data-i18n="s3Title"></h1>
+    <h2 class="hero" data-i18n="s3Title"></h2>
     <p class="lead" data-i18n="s3Lead"></p>
     <div class="card">
       <h3 data-i18n="rulesTitle"></h3>
@@ -72,14 +72,14 @@
 
   <!-- 4. Exceptions -->
   <section class="screen" data-screen="3">
-    <h1 data-i18n="s4Title"></h1>
+    <h2 class="hero" data-i18n="s4Title"></h2>
     <p class="lead" data-i18n="s4Lead"></p>
     <div class="guard" data-i18n="guard"></div>
     <div id="roleBar"></div>
     <div id="allClear" hidden></div>
     <div id="bulkBar" hidden></div>
     <div id="aiList" class="ai-list"></div>
-    <h2 class="sub" data-i18n="manualTitle"></h2>
+    <h3 class="sub" data-i18n="manualTitle"></h3>
     <p class="lead" data-i18n="manualLead"></p>
     <div class="card"><table id="tblManual" class="stack-table" data-stack="party:1,amount:2,status:3"></table></div>
     <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" data-go="4" data-i18n="next"></button></div>
@@ -87,7 +87,7 @@
 
   <!-- 5. Result -->
   <section class="screen" data-screen="4">
-    <h1 data-i18n="s5Title"></h1>
+    <h2 class="hero" data-i18n="s5Title"></h2>
     <p class="lead" data-i18n="s5Lead"></p>
     <div class="kpis" id="kpiResult"></div>
     <div class="grid2">
