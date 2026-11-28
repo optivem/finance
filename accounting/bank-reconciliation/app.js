@@ -7,6 +7,9 @@
   let lang = store.get("demo-lang") === "sr" ? "sr" : "en";
   let screen = 0;
   const decisions = {}; // id -> "approved" | "rejected"
+  const auditLog = []; // newest first: { at, action, id }
+  const openPost = new Set();
+  let beforeOpen = false;
 
   // Serbian strings are written in Latin script and shown in Cyrillic.
   const cyrDeep = (v) => typeof v === "string" ? toCyrillic(v)
@@ -24,7 +27,7 @@
     const c = t().cols;
     el.innerHTML =
       "<thead><tr>" + cols.map((k) => `<th class="${k === numCol ? "num" : ""}">${c[k]}</th>`).join("") + "</tr></thead>" +
-      "<tbody>" + rows.map((r) => "<tr>" + cols.map((k) => `<td class="${k === numCol ? "num" : ""}">${r[k]}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      "<tbody>" + rows.map((r) => "<tr>" + cols.map((k) => `<td class="${k === numCol ? "num" : ""}" data-label="${c[k]}">${r[k]}</td>`).join("") + "</tr>").join("") + "</tbody>";
   }
 
   function kpis(el, items) {
@@ -42,7 +45,14 @@
     document.getElementById("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
       const level = a.conf >= 90 ? "high" : a.conf >= 75 ? "mid" : "low";
-      return `<article class="ai ${d || ""} ${a.flag ? "flag" : ""}">
+      const lines = POSTING[a.id] || [];
+      const open = openPost.has(a.id);
+      const st = d || "pending";
+      const post = !open ? "" : `<div class="ai-post"><p class="muted small">${L.postTitle} <span class="tag ${d || ""}">${L.postStatus[st]}</span></p>` + (lines.length
+        ? `<table class="post"><thead><tr><th>${L.acct}</th><th></th><th class="num">${L.debit}</th><th class="num">${L.credit}</th></tr></thead><tbody>` +
+          lines.map(([ac, dr, cr]) => `<tr><td class="mono">${ac}</td><td>${esc(tx(ACCT[ac][lang]))}</td><td class="num">${dr ? money(dr) : ""}</td><td class="num">${cr ? money(cr) : ""}</td></tr>`).join("") + "</tbody></table>"
+        : `<p>${L.postNone}</p>`) + "</div>";
+      return `<article class="ai ${d || ""} ${a.flag ? "flag" : ""}"><div class="ai-row">
         <div class="ai-main">
           <div class="ai-kind">${esc(tx(a[lang].kind))}</div>
           <div class="ai-line"><strong>${esc(tx(a.payer))}</strong> · ${money(a.amount)} RSD → <span class="mono">${esc(tx(a.target))}</span></div>
@@ -55,7 +65,8 @@
             ? `<span class="tag ${d}">${L[d]}</span><button class="link" data-undo="${a.id}">${L.undo}</button>`
             : `<button class="ok" data-approve="${a.id}">${L.approve}</button><button class="no" data-reject="${a.id}">${L.reject}</button>`}
           </div>
-        </div>
+          <button class="link" data-post="${a.id}" aria-expanded="${open}">${open ? L.postHide : L.postShow}</button>
+        </div></div>${post}
       </article>`;
     }).join("");
   }
@@ -80,8 +91,51 @@
       `<p class="per-month">${L.perMonth(Math.round(((manualMin - autoMin) * 22) / 60))}</p>`;
     document.getElementById("caught").innerHTML = AI.filter((a) => a.flag)
       .map((a) => `<li><strong>${esc(tx(a[lang].kind))}</strong> — ${esc(tx(a.payer))}, ${money(a.amount)} RSD</li>`).join("");
+    const fmtT = (d) => d.toLocaleTimeString(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    document.getElementById("auditLog").innerHTML = auditLog.length
+      ? auditLog.map((e) => {
+          const a = AI.find((x) => x.id === e.id);
+          return `<li><span class="mono">${fmtT(e.at)}</span> <span class="tag ${e.action === "undone" ? "" : e.action}">${L.auditAct[e.action]}</span> <strong>${esc(tx(a[lang].kind))}</strong> · ${esc(tx(a.payer))}, ${money(a.amount)} RSD <small class="muted">${esc(L.auditUser)}</small></li>`;
+        }).join("")
+      : `<li class="muted">${L.auditEmpty}</li>`;
     document.getElementById("flow").innerHTML = FLOW[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
     document.getElementById("rai").innerHTML = RAI[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
+  }
+
+  function renderOverview() {
+    const L = t();
+    const c = counts();
+    const openActive = c.pending + c.rejected + MANUAL.length;
+    const fmtD = (x) => (lang === "sr" ? `${x.d}.${x.m}.` : `${x.d} ${MON[x.m]}`);
+    const openOf = (x) => (x.active ? openActive : x.open);
+    const withStmt = CLIENTS.filter((x) => x.tx);
+    kpis(document.getElementById("kpiClients"), [
+      [L.kClients, CLIENTS.length], [L.kStatements, withStmt.length],
+      [L.kOpen, CLIENTS.reduce((n, x) => n + openOf(x), 0), "warn"], [L.kDue, fmtD(CLIENTS[0]), "ai"],
+    ]);
+    const k = L.cCols;
+    const cell = (label, v, cls) => `<td class="${cls || ""}" data-label="${label}">${v}</td>`;
+    document.getElementById("tblClients").innerHTML =
+      "<thead><tr>" + ["client", "bank", "stmt", "tx", "status", "open", "due"].map((h) => `<th class="${h === "tx" || h === "open" ? "num" : ""}">${k[h]}</th>`).join("") + "<th></th></tr></thead><tbody>" +
+      CLIENTS.map((x) => {
+        const cls = x.status === "done" ? "approved" : x.status === "waiting" ? "rejected" : "";
+        return "<tr>" + cell(k.client, `<strong>${esc(tx(x.name))}</strong>`) + cell(k.bank, esc(tx(x.bank))) + cell(k.stmt, `<span class="mono">${x.stmt}</span>`) +
+          cell(k.tx, x.tx || "—", "num") + cell(k.status, `<span class="tag ${cls}">${L.st[x.status]}</span>`) + cell(k.open, x.tx ? openOf(x) : "—", "num") +
+          cell(k.due, fmtD(x)) + `<td class="cact">${x.active ? `<button class="mini" data-go="1">${L.openBtnShort}</button>` : ""}</td></tr>`;
+      }).join("") + "</tbody>";
+    document.getElementById("tblSheet").innerHTML =
+      `<thead><tr><th></th>${"ABCDEF".split("").map((x) => `<th>${x}</th>`).join("")}</tr><tr><th>1</th>${L.shCols.map((h) => `<th class="hd">${h}</th>`).join("")}</tr></thead><tbody>` +
+      SHEET.map((r, i) => `<tr class="${r.hot ? "hot" : ""}"><th>${i + 2}</th><td>${r.date}</td><td>${esc(tx(r.payer))}</td><td class="num">${money(r.amount)}</td><td>${esc(r.inv)}</td><td class="tick">${r.tick ? "✓" : ""}</td><td class="note">${esc(tx(r[lang]))}</td></tr>`).join("") + "</tbody>";
+    document.getElementById("beforeCard").hidden = !beforeOpen;
+    const bb = document.getElementById("beforeBtn");
+    bb.textContent = beforeOpen ? L.beforeHide : L.beforeShow;
+    bb.setAttribute("aria-expanded", beforeOpen);
+  }
+
+  function decide(id, action) {
+    if (action === "undone") delete decisions[id]; else decisions[id] = action;
+    auditLog.unshift({ at: new Date(), action, id });
+    renderAi(); renderResult(); renderOverview();
   }
 
   function render() {
@@ -114,13 +168,19 @@
     table(document.getElementById("tblManual"), ["payer", "amount", "ref", "reason", "owner"],
       MANUAL.map((m) => ({ payer: esc(tx(m.payer)), amount: money(m.amount), ref: esc(tx(m.ref)), reason: esc(tx(m[lang].reason)), owner: `<span class="tag">${esc(tx(m[lang].owner))}</span>` })), "amount");
     renderResult();
+    renderOverview();
   }
 
   function exportCsv() {
-    const rows = [["source", "payer", "amount_rsd", "matched_to", "status"]];
-    AUTO.forEach((r) => rows.push(["rule", r.payer, r.amount.toFixed(2), r.invoice, "auto"]));
-    AI.forEach((a) => rows.push(["ai", a.payer, a.amount.toFixed(2), a.target, decisions[a.id] || "pending"]));
-    MANUAL.forEach((m) => rows.push(["manual", m.payer, m.amount.toFixed(2), "", "open"]));
+    const rows = [["source", "payer", "amount_rsd", "matched_to", "status", "decided_at", "decided_by"]];
+    AUTO.forEach((r) => rows.push(["rule", r.payer, r.amount.toFixed(2), r.invoice, "auto", "", ""]));
+    AI.forEach((a) => rows.push(["ai", a.payer, a.amount.toFixed(2), a.target, decisions[a.id] || "pending", "", ""]));
+    MANUAL.forEach((m) => rows.push(["manual", m.payer, m.amount.toFixed(2), "", "open", "", ""]));
+    const stamp = (d) => d.toISOString().replace("T", " ").slice(0, 19);
+    auditLog.slice().reverse().forEach((e) => {
+      const a = AI.find((x) => x.id === e.id);
+      rows.push(["audit_log", a.payer, a.amount.toFixed(2), a.target, e.action, stamp(e.at), T.en.auditUser]);
+    });
     const csv = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -134,9 +194,11 @@
     if (!b) return;
     if (b.dataset.lang) { lang = b.dataset.lang; store.set("demo-lang", lang); render(); }
     else if (b.dataset.go !== undefined) { screen = +b.dataset.go; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-    else if (b.dataset.approve) { decisions[b.dataset.approve] = "approved"; renderAi(); renderResult(); }
-    else if (b.dataset.reject) { decisions[b.dataset.reject] = "rejected"; renderAi(); renderResult(); }
-    else if (b.dataset.undo) { delete decisions[b.dataset.undo]; renderAi(); renderResult(); }
+    else if (b.dataset.approve) decide(b.dataset.approve, "approved");
+    else if (b.dataset.reject) decide(b.dataset.reject, "rejected");
+    else if (b.dataset.undo) decide(b.dataset.undo, "undone");
+    else if (b.dataset.post) { const i = b.dataset.post; if (openPost.has(i)) openPost.delete(i); else openPost.add(i); renderAi(); }
+    else if (b.id === "beforeBtn") { beforeOpen = !beforeOpen; renderOverview(); }
     else if (b.id === "exportBtn") exportCsv();
   });
 
