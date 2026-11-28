@@ -1,0 +1,172 @@
+{
+  "what": "What it is",
+  "auto": "What gets automated",
+  "value": "Value of automating it",
+  "ai": "How AI is used",
+  "open": "Open the demo",
+  "who": "Who does what",
+  "process": "Process",
+  "title": "About these topics",
+  "close": "Close",
+  "menu": "Topics",
+  "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
+  "items": {
+    "supplier-invoices": {
+      "title": "Supplier invoices",
+      "what": [
+        "Every supplier sends invoices, and someone has to read them, check them against the order and enter them in the books. A clerk usually does this by hand.",
+        "It matters because an invoice that is late can cost a discount or a penalty, and one that is wrong can mean paying twice or paying too much."
+      ],
+      "auto": [
+        "Software: reads e-invoices straight from the state system (SEF), reads PDFs and scans, and checks each one against the order and the VAT rate.",
+        "Person: decides the unclear cases, such as an amount that differs from the order, and releases the payment."
+      ],
+      "value": [
+        "Entering an invoice by hand takes about 6 minutes; checking an automatic one takes about half a minute. For a firm with about 120 hours of invoice work a month, most of that time comes back.",
+        "Fewer typing mistakes, and problems such as a wrong quantity show up the day the invoice arrives, not at month-end."
+      ]
+    },
+    "bank-reconciliation": {
+      "title": "Bank reconciliation",
+      "what": [
+        "Each day the bank statement is compared with what the books say: which payment belongs to which invoice. Whoever does it ticks lines off one by one.",
+        "It matters because a missed or double payment stays hidden until someone compares the two, and by then the month may already be closed."
+      ],
+      "auto": [
+        "Software: matches the clear lines by reference and amount, and lists what is left over.",
+        "Person: looks at the leftovers and decides, for example a payment that covers two invoices."
+      ],
+      "value": [
+        "By hand, one statement with 42 lines takes about 2 hours 48 minutes, per client, every day. Automatic matching leaves only the odd lines for a person.",
+        "Unmatched money is flagged the same morning, so errors are caught early and the month-end close is calmer."
+      ]
+    },
+    "vat-readiness": {
+      "title": "VAT readiness (PDV)",
+      "what": [
+        "VAT (PDV in Serbia) is the sales tax the firm collects and pays on. Each month the return must be filed by the 15th, and its figures must match the invoices.",
+        "If the return is late or wrong, the tax office can charge a penalty, and a wrong deduction can be refused."
+      ],
+      "auto": [
+        "Software: compares the books with the return figures, lists each difference, and prepares a draft of the return.",
+        "Person: the accountant decides each difference and files the return."
+      ],
+      "value": [
+        "Doing it by hand takes about 2.5 minutes per invoice. With the differences already found, the time goes to decisions, not searching.",
+        "You see weeks ahead which clients are ready and which are not, instead of finding out on the 14th."
+      ]
+    },
+    "month-end-close": {
+      "title": "Month-end close",
+      "what": [
+        "At the end of each month the books must be closed: every bank line matched, every invoice posted, VAT checked. A tracker shows, per client, which tasks are done and what is stuck.",
+        "It matters because one open blocker delays the whole close, and reports and tax figures wait for it."
+      ],
+      "auto": [
+        "Software: pulls task status from the other demos, lists the open blockers and forecasts the working day the month will close.",
+        "Person: decides how to clear each blocker and confirms the close."
+      ],
+      "value": [
+        "Before automation the close ran to working day 9; the target is working day 5. Blockers are seen on day one, not on the last day.",
+        "The team spends the days on decisions, not on chasing status."
+      ]
+    },
+    "journal-entry-testing": {
+      "title": "Journal entry testing",
+      "what": [
+        "Before the audit, the finance team checks every entry of the journal against a few rules, such as round amounts, weekend postings or missing approval.",
+        "It matters because the auditor will ask about unusual entries, and it is better to find and explain them first. The audit itself stays independent."
+      ],
+      "auto": [
+        "Software: runs the rules on every entry and AI adds a risk score to each flag.",
+        "Person: reviews each flag and approves or rejects any correction."
+      ],
+      "value": [
+        "Testing a sample by hand misses most entries. Testing all of them takes minutes, and the person only looks at the flags.",
+        "Findings arrive before the audit, not during it."
+      ]
+    },
+    "expense-checks": {
+      "title": "Expense report checks",
+      "what": [
+        "Employees travel for work and claim back the costs on a travel order (putni nalog): a daily allowance (dnevnica), mileage for a private car, hotel, meals and receipts. Someone has to check each line before it is paid.",
+        "It matters because an allowance above the tax-free limit, a missing receipt or a private purchase slipped into a claim creates tax and audit problems later. This is about employees' own claims, not about invoices from suppliers."
+      ],
+      "auto": [
+        "Software: checks every line against six rules (allowance limit, mileage rate, receipt dates, missing receipts, duplicates, the client's policy limits). AI only flags purchases that look private or unclear, with a reason and a confidence.",
+        "Person: the approver returns a line, accepts it with a reason, or confirms the AI suggestion. Every decision is logged."
+      ],
+      "value": [
+        "By hand a travel order takes about 12 minutes to check. Here it is about 1 minute plus 2.5 minutes for each flag, so most of the time comes back every month, per client.",
+        "Mistakes are found before the payment, not during the audit."
+      ]
+    },
+    "cfo-dashboard": {
+      "title": "CFO dashboard",
+      "what": [
+        "A monthly management view per client: the main figures against budget and against last month, with a traffic light for each.",
+        "It matters because the owner needs to see in minutes what changed and why, without reading the whole ledger."
+      ],
+      "auto": [
+        "Software: compares the figures and AI drafts a comment for each large variance.",
+        "Person: the accountant accepts, edits or rejects each comment before the pack goes to the owner."
+      ],
+      "value": [
+        "Writing the variance notes by hand is the slow part of the monthly pack. A draft that is only checked saves hours each month.",
+        "Owners see the numbers and the reasons on one page."
+      ]
+    },
+    "automation-map": {
+      "title": "Automation map",
+      "what": [
+        "A short list of every finance routine in the firm, with a rough score for how much time it takes, how often it goes wrong and how ready its data is.",
+        "It matters because the budget is limited. Starting with the wrong process wastes months."
+      ],
+      "auto": [
+        "Software: ranks the processes by benefit against effort.",
+        "Person: chooses which to build first, based on the firm's own priorities."
+      ],
+      "value": [
+        "In the demo, supplier invoices (about 120 hours a month), bank reconciliation (about 80) and VAT (about 50) come first, because they combine many hours with errors and good data.",
+        "You spend money where it returns the most."
+      ]
+    },
+    "roles": {
+      "title": "Roles and approval limits",
+      "what": [
+        "Who in the firm may enter, approve or export what. For example, one person may release payments only up to a set amount.",
+        "It matters because without clear limits one mistake, or one bad actor, can move a lot of money."
+      ],
+      "auto": [
+        "Software: blocks an action the role is not allowed to do, and says why. Above the limit it asks for a second approver.",
+        "Person: the owner decides the roles and the limits."
+      ],
+      "value": [
+        "In the demo the limit is 200,000 RSD per payment. Checking it takes no time at all and nobody has to remember it.",
+        "Risky payments get a second pair of eyes before the money leaves."
+      ]
+    },
+    "overview": {
+      "title": "The whole picture",
+      "what": [
+        "The demos fit into five areas of a finance office: payables, cash and bank, tax, close and controlling. The diagram shows who uses each one and where AI helps.",
+        "AI is always a helper on the side: it suggests, and a person decides."
+      ]
+    },
+    "ai": {
+      "title": "How AI is used here",
+      "what": [
+        "AI is a helper that reads documents and spots patterns. In these demos it reads invoices and scans, proposes a match or a fix, and explains its reason in a sentence.",
+        "It is not a decision maker. It can be wrong, which is why a person stays in charge."
+      ],
+      "auto": [
+        "AI: reads, suggests, gives a confidence level such as 92%, and flags anything under 70% for a closer look.",
+        "Person: approves or rejects. AI never posts, pays or files anything by itself."
+      ],
+      "value": [
+        "It handles the unclear cases that plain rules cannot, so a person reviews a suggestion in about 2 to 3 minutes instead of working it out from scratch in 8.",
+        "Because every decision is logged, the firm can show an auditor who approved what, and why."
+      ]
+    }
+  }
+}

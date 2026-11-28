@@ -1,0 +1,81 @@
+{
+  "app": "Finansije",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "shell": {
+    "overview": "Pregled",
+    "soon": "uskoro",
+    "menu": "Meni",
+    "about": "O ovim temama",
+    "modules": "Moduli",
+    "steps": "Koraci",
+    "language": "Jezik",
+    "close": "Zatvori"
+  },
+  "areas": { "pay": "Obaveze", "cash": "Gotovina i banka", "tax": "Porezi", "close": "Zaključenje", "ctrl": "Kontroling" },
+  "modules": {
+    "supplier-invoices": "Ulazne fakture",
+    "bank-reconciliation": "Usklađivanje izvoda",
+    "expense-checks": "Putni nalozi i troškovi",
+    "vat-readiness": "Spremnost PDV prijave",
+    "month-end-close": "Praćenje zatvaranja meseca",
+    "journal-entry-testing": "Testiranje knjiženja",
+    "roles": "Uloge i limiti odobravanja",
+    "cfo-dashboard": "Dashboard za CFO",
+    "automation-map": "Mapa automatizacije"
+  },
+  "clients": {
+    "c1": { "sector": "Poljoprivreda" },
+    "c2": { "sector": "Zdravstvo" },
+    "c3": { "sector": "Turizam" },
+    "c4": { "sector": "Energetika" },
+    "c5": { "sector": "Građevina" },
+    "c6": { "sector": "Farmacija" }
+  },
+  "strip": {
+    "title": "Rad po klijentima u ovom mesecu",
+    "lead": "Status, sati u odnosu na budžet i ko je zadužen, po klijentu.",
+    "st": { "prog": "U toku", "review": "Na pregledu", "wait": "Čeka klijenta", "done": "Završeno" },
+    "near": "Blizu budžeta",
+    "over": "Preko budžeta za {{h}} ч",
+    "h": "ч",
+    "budget": "budžeta"
+  },
+  "template": {
+    "confidence": "pouzdanost",
+    "band": { "high": "Visoka", "med": "Srednja", "low": "Niska" },
+    "confirm": "Potvrdi",
+    "reject": "Odbij",
+    "undo": "Poništi",
+    "confirmed": "Potvrđeno",
+    "rejected": "Odbijeno",
+    "undone": "Poništeno",
+    "rejectWhy": "Razlog odbijanja",
+    "rejectPick": "Izaberite razlog",
+    "rejectGo": "Odbij predlog",
+    "cancel": "Odustani",
+    "back": "Nazad",
+    "next": "Dalje",
+    "moreDetails": "Više detalja",
+    "clientLabel": "Klijent",
+    "helpLink": "Kako se koristi ovaj demo",
+    "print": "Odštampaj podsetnik"
+  },
+  "insight": {
+    "ai": "AI nacrt",
+    "confirmed": "Potvrđeno",
+    "edited": "Izmenjeno",
+    "basis": "Prikaži osnovu",
+    "confirm": "Potvrdi",
+    "edit": "Izmeni",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "editLabel": "Izmeni rečenicu",
+    "logTitle": "Dnevnik pregleda",
+    "logEmpty": "Još ništa nije potvrđeno.",
+    "logC": "AI nacrt, potvrdio računovođa",
+    "logE": "AI nacrt, izmenio računovođa",
+    "date": "28.11.",
+    "title": "Uvidi jednostavnim jezikom",
+    "note": "Unapred napisano za ovaj demo, nije generisano. Računovođa potvrđuje ili menja svaku rečenicu pre upotrebe."
+  }
+}

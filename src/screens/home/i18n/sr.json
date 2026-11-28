@@ -1,0 +1,13 @@
+{
+  "title": "Radni prostor, novembar 2026",
+  "lead": "Stanje šest klijenata kancelarije ovog meseca.",
+  "period": "Period",
+  "periodValue": "11.2026",
+  "deadline": "Rok za PDV",
+  "deadlineValue": "15.12.2026",
+  "daysLeft": "dana do roka",
+  "clients": "Klijenata",
+  "modulesTitle": "Moduli po poslovnim oblastima",
+  "modulesLead": "Svaki modul prati isti tok: AI predlaže, čovek odlučuje, svaka odluka se beleži.",
+  "open": "Otvori"
+}

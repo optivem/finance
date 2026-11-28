@@ -1,0 +1,81 @@
+{
+  "app": "Finance",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "shell": {
+    "overview": "Overview",
+    "soon": "soon",
+    "menu": "Menu",
+    "about": "About these topics",
+    "modules": "Modules",
+    "steps": "Steps",
+    "language": "Language",
+    "close": "Close"
+  },
+  "areas": { "pay": "Payables", "cash": "Cash & bank", "tax": "Tax", "close": "Close", "ctrl": "Controlling" },
+  "modules": {
+    "supplier-invoices": "Supplier invoices",
+    "bank-reconciliation": "Bank reconciliation",
+    "expense-checks": "Expense reports",
+    "vat-readiness": "VAT readiness",
+    "month-end-close": "Month-end close tracker",
+    "journal-entry-testing": "Journal entry testing",
+    "roles": "Roles and approval limits",
+    "cfo-dashboard": "CFO dashboard",
+    "automation-map": "Automation map"
+  },
+  "clients": {
+    "c1": { "sector": "Agriculture" },
+    "c2": { "sector": "Healthcare" },
+    "c3": { "sector": "Hospitality" },
+    "c4": { "sector": "Energy" },
+    "c5": { "sector": "Construction" },
+    "c6": { "sector": "Pharma" }
+  },
+  "strip": {
+    "title": "Client work this month",
+    "lead": "Status, hours against budget and who is responsible, per client.",
+    "st": { "prog": "In progress", "review": "In review", "wait": "Waiting for client", "done": "Done" },
+    "near": "Near budget",
+    "over": "Over budget by {{h}} h",
+    "h": "h",
+    "budget": "of budget"
+  },
+  "template": {
+    "confidence": "confidence",
+    "band": { "high": "High", "med": "Medium", "low": "Low" },
+    "confirm": "Confirm",
+    "reject": "Reject",
+    "undo": "Undo",
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
+    "undone": "Undone",
+    "rejectWhy": "Reason for rejecting",
+    "rejectPick": "Pick a reason",
+    "rejectGo": "Reject suggestion",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "moreDetails": "More details",
+    "clientLabel": "Client",
+    "helpLink": "How to use this demo",
+    "print": "Print the cheat sheet"
+  },
+  "insight": {
+    "ai": "AI-drafted",
+    "confirmed": "Confirmed",
+    "edited": "Edited",
+    "basis": "Show the basis",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "editLabel": "Edit the sentence",
+    "logTitle": "Review log",
+    "logEmpty": "Nothing confirmed yet.",
+    "logC": "Drafted by AI, confirmed by accountant",
+    "logE": "Drafted by AI, edited by accountant",
+    "date": "28 Nov",
+    "title": "Plain-language insights",
+    "note": "Pre-written for this demo, not generated. An accountant confirms or edits each line before it is used."
+  }
+}

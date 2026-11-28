@@ -1,0 +1,32 @@
+/* Shared design tokens: blue-led modern theme. Pages map their own variables onto these. */
+:root {
+  --t-primary: #0b3a6f; --t-primary-hover: #072a52; --t-primary-subtle: #e6eef8; --t-on-primary: #ffffff;
+  --t-cta: var(--t-primary); --t-cta-hover: var(--t-primary-hover); --t-accent: var(--t-primary); --t-on-cta: var(--t-on-primary);
+  --link: #0b3a6f; --link-hover: #072a52; --cta-bg: var(--t-primary); --cta-fg: var(--t-on-primary); --cta-hover: var(--t-primary-hover);
+  --t-ink: #0f1b2d; --t-ink-2: #334155; --t-muted: #4a5568;
+  --t-bg: #f4f6f9; --t-surface: #ffffff; --t-border: #e2e7ee;
+  --t-success: #166534; --t-success-bg: #ecfdf5;
+  --t-danger: #991b1b; --t-danger-bg: #fef2f2;
+  --t-info: #075985; --t-info-bg: #e0f2fe;
+  --t-warn: #92400e; --t-warn-bg: #fffbeb;
+  --t-hero: #0b3a6f; --t-hero-ink: #ffffff; --t-hero-sub: #cfe0f5; --t-topbar: #0b3a6f;
+  --t-radius-card: 14px; --t-radius-btn: 10px;
+  --t-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--t-font);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --t-primary: #6ea8f0; --t-primary-hover: #9cc4f6; --t-primary-subtle: #12233a; --t-on-primary: #0b1626;
+    --link: #8bb9f5; --link-hover: #b5d3fa; 
+    --t-ink: #e6edf6; --t-ink-2: #c3cfdd; --t-muted: #9fb0c5;
+    --t-bg: #0b1626; --t-surface: #12233a; --t-border: #25395a;
+    --t-success: #4ade80; --t-success-bg: #0f2a1c;
+    --t-danger: #f87171; --t-danger-bg: #3a1717;
+    --t-info: #7dd3fc; --t-info-bg: #0c2a3d;
+    --t-warn: #fbbf24; --t-warn-bg: #33270f;
+    --t-hero: #0f2f57; --t-hero-ink: #ffffff; --t-hero-sub: #b9cde6; --t-topbar: #06101d;
+  }
+}
+/* Links never fall back to the browser default blue (class rules still win). */
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }

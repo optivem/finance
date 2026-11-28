@@ -1,0 +1,54 @@
+/* Month-end close only; the shared page parts live in src/styles/template.css. */
+.pbar { display: inline-block; vertical-align: middle; width: 90px; height: 10px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 99px; overflow: hidden; }
+.pbar > span { display: block; height: 100%; background: var(--t-success); }
+.pnum { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--t-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.okday { color: var(--t-success); }
+.lateday { color: var(--t-warn); }
+.per-month { margin: 4px 0 0; font-weight: 600; color: var(--t-success); }
+
+.legend { margin: 0 0 12px; gap: 6px 16px; font-size: 13px; color: var(--t-muted); }
+.legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.legend .sw.tg { width: 3px; height: 14px; background: var(--t-ink); border-radius: 0; vertical-align: middle; }
+.b-manual { background: var(--t-muted); }
+.b-auto { background: var(--t-success); }
+.bars2 { display: grid; gap: 12px; }
+.crow { display: grid; grid-template-columns: 170px 1fr 56px; gap: 10px; align-items: center; }
+.crow label { font-size: 14px; overflow-wrap: anywhere; }
+.ctrack { position: relative; display: grid; gap: 3px; }
+.cb { display: block; height: 10px; border-radius: 99px; }
+.tmark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--t-ink); z-index: 1; }
+.crow b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .crow { grid-template-columns: 1fr auto; gap: 4px 10px; }
+  .ctrack { grid-column: 1 / -1; grid-row: 2; }
+  .pbar { width: 70px; }
+}
+
+/* Help page */
+.help-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
+.help-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 4px 12px; align-items: start; }
+.help-steps li::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-weight: 700; grid-row: span 2; }
+.help-steps strong { align-self: end; }
+.help-steps p { margin: 0; color: var(--t-muted); font-size: 14px; }
+.help-steps a, .btnlink { display: flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
+.cheat { margin: 0; padding-left: 20px; }
+.cheat li { margin: 6px 0; }
+details.faq { border-bottom: 1px solid var(--t-border); }
+details.faq:last-child { border-bottom: 0; }
+details.faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+details.faq p { margin: 0 0 12px; color: var(--t-muted); }
+.printbtn { border: 1px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); padding: 10px 18px; min-height: 44px; min-width: 44px; border-radius: var(--t-radius-btn); margin-top: 12px; }
+.help-title { margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; font-size: 26px; line-height: 1.25; }
+.help-title + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
+@media (max-width: 640px) { .help-title { padding: 20px 18px 4px; font-size: 22px; } .help-title + .lead { padding: 4px 18px 20px; } }
+@media print {
+  .shell-bar, .shell-side, .shell-scrim, .noprint, footer, .helpbar { display: none !important; }
+  .shell { display: block !important; }
+  .shell-main { margin: 0 !important; padding: 0 !important; }
+  body::before { display: none; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .help-title, .help-title + .lead { background: none !important; color: #000 !important; padding: 0 !important; }
+  .card { border: 0; padding: 0; break-inside: avoid; overflow: visible; }
+  body.print-cheat main > *:not(#cheatCard) { display: none !important; }
+}

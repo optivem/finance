@@ -1,0 +1,288 @@
+{
+  "appName": "Month-end close tracker",
+  "helpLink": "How to use this demo",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "steps": [
+    "Clients",
+    "Checklist",
+    "Blockers and AI suggestions",
+    "Result"
+  ],
+  "s0Title": "November 2026 close by client",
+  "s0Lead": "For each client you see how many tasks are done, which blockers are in the way and on which working day (WD) the month really closes. The target is WD+5, and before automation the close took up to WD+9.",
+  "s0Note": "Status as of 28 Nov 2026. Working days count from 1 Dec (WD+1). Tasks that belong to other demo modules take their status from that module's data.",
+  "kTasks": "Tasks done",
+  "kBlockers": "Open blockers",
+  "kForecast": "Latest client",
+  "kOnTarget": "Clients on target",
+  "ovTitle": "Clients and month-end close",
+  "ovCols": {
+    "client": "Client",
+    "progress": "Progress",
+    "blockers": "Blockers",
+    "forecast": "Forecast close",
+    "before": "Before automation",
+    "status": "Status"
+  },
+  "ovStatus": {
+    "track": "On target",
+    "risk": "Late"
+  },
+  "openBtn": "Open checklist",
+  "nextBtn": "Next",
+  "back": "Back",
+  "s1Title": "Close checklist",
+  "s1Lead": "Tasks are grouped by area. Each has an owner (invented roles), a due working day and a status. Tasks from other modules link to that module.",
+  "clientLabel": "Client",
+  "kBefore": "Before automation",
+  "areas": {
+    "bank": "Bank",
+    "sup": "Suppliers",
+    "cus": "Customers",
+    "acc": "Accruals and deferrals",
+    "fa": "Fixed assets and depreciation",
+    "vat": "VAT",
+    "ic": "Intercompany",
+    "rep": "Reporting"
+  },
+  "cols": {
+    "task": "Task",
+    "owner": "Owner",
+    "due": "Due",
+    "status": "Status",
+    "act": ""
+  },
+  "st": {
+    "done": "Done",
+    "progress": "In progress",
+    "todo": "Waiting",
+    "blocked": "Blocked"
+  },
+  "linkOpen": "Open module",
+  "seeBlocker": "See blocker",
+  "s2Title": "Blockers and AI suggestions, a person decides",
+  "s2Lead": "The AI summarises each blocker and suggests the next step, with a reason and a confidence. Confirming moves the forecast close day, rejecting needs a reason. Every decision goes to the log.",
+  "guard": "The AI posts nothing and sends nothing. It suggests a step, and a person confirms or rejects it.",
+  "noBlockers": "No open blockers for this client.",
+  "allDone": "Every blocker has a decision.",
+  "confidence": "confidence",
+  "lowFlag": "Low confidence: a person must decide, check before confirming.",
+  "taskLabel": "Task",
+  "nextLabel": "Suggested next action",
+  "whyLabel": "Reason",
+  "actions": {
+    "chase": "Chase the client",
+    "reassign": "Reassign the task",
+    "accrual": "Prepare an accrual estimate"
+  },
+  "confirm": "Confirm",
+  "reject": "Reject",
+  "undo": "Undo",
+  "rejectWhy": "Reason for rejecting",
+  "rejectPick": "Pick a reason",
+  "rejectReasons": [
+    "Already handled outside the tool",
+    "Wrong owner or wrong client",
+    "The suggested step is not suitable",
+    "More information is needed first"
+  ],
+  "rejectGo": "Reject suggestion",
+  "cancel": "Cancel",
+  "confirmed": "Confirmed",
+  "rejected": "Rejected",
+  "pending": "Pending",
+  "rejectedNote": "Suggestion rejected: the blocker stays open and the forecast does not change.",
+  "logTitle": "Decision log",
+  "logLead": "Every confirmation, rejection and undo is logged with time, client, blocker, reason and the forecast before and after. Newest first.",
+  "logEmpty": "No decisions yet.",
+  "logAct": {
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
+    "undone": "Undone"
+  },
+  "by": "Ana Petrović",
+  "s3Title": "Result: close days before and after",
+  "s3Lead": "Close before automation (WD+9) against the current forecast per client, with the WD+5 target. The monthly saving is the number of working days earlier per client.",
+  "kDecided": "Blockers decided",
+  "kSaved": "Working days saved",
+  "kAvg": "Average forecast",
+  "chartTitle": "Close day per client",
+  "legBefore": "Before automation",
+  "legNow": "Current forecast",
+  "legTarget": "Target WD+5",
+  "resCols": {
+    "client": "Client",
+    "before": "Before",
+    "now": "Now",
+    "saved": "Saved"
+  },
+  "insTitle": "Summary in one sentence",
+  "insClose": "Close",
+  "insBlock": "Blockers",
+  "insBasis": {
+    "open": "Open blockers",
+    "pending": "Waiting for a decision",
+    "latest": "Latest client",
+    "target": "Target"
+  },
+  "raiTitle": "Responsible AI",
+  "rai": [
+    "The AI does not post or send messages, it only suggests the next step",
+    "Every suggestion has a reason and a confidence",
+    "Suggestions below 70% confidence are flagged",
+    "Rejecting needs a reason, and every decision goes to the log with user and time",
+    "Only the task status, due day and role go to the AI, no personal data"
+  ],
+  "export": "Export decision log (CSV)",
+  "csvHead": [
+    "time",
+    "client",
+    "blocker",
+    "suggestion",
+    "confidence",
+    "decision",
+    "reason",
+    "forecast_before",
+    "forecast_after",
+    "user"
+  ],
+  "help": {
+    "title": "How to use this",
+    "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
+    "open": "Open the demo",
+    "back": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "go": "Go to step",
+    "steps": [
+      {
+        "t": "Look at the clients",
+        "d": "For each client you see progress, open blockers and the forecast close day against the WD+5 target."
+      },
+      {
+        "t": "Open the checklist",
+        "d": "Tasks are grouped by area. Tasks from other modules have a button that opens that module."
+      },
+      {
+        "t": "Decide on the blockers",
+        "d": "Read the summary, reason and confidence, then confirm or reject the suggested step."
+      },
+      {
+        "t": "Check the result and export",
+        "d": "See the close days before and after and the decision log, and export the CSV."
+      }
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "cheat": [
+      "The target is a close by WD+5, and before automation it took up to WD+9.",
+      "The forecast is a base of 4 days plus the days that open blockers add.",
+      "Confirming a suggestion removes the blocker from the forecast, rejecting keeps it.",
+      "Confidence below 70% means a person must check carefully.",
+      "Undo returns the blocker to pending and is logged too.",
+      "CSV export: semicolon, UTF-8, opens in Excel."
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What if I disagree with a suggestion?",
+        "a": "Reject it and pick a reason. The blocker stays open and you resolve it by hand."
+      },
+      {
+        "q": "Does the AI send messages to the client by itself?",
+        "a": "No. The AI only suggests a step, for example chasing the client. A person sends the message."
+      },
+      {
+        "q": "Where do the bank, invoice and VAT statuses come from?",
+        "a": "From the data of the Bank reconciliation, Supplier invoices and VAT readiness modules, so the story is the same."
+      },
+      {
+        "q": "Where can I see who decided what?",
+        "a": "In the decision log on steps 3 and 4. The same data goes into the CSV export."
+      }
+    ],
+    "print": "Print the cheat sheet"
+  },
+  "wd": "WD+{{n}}",
+  "impact": "If you confirm, the forecast close moves from {{from}} to {{to}}.",
+  "impactAfter": "Forecast close for this client: {{day}}.",
+  "forecastChange": "forecast {{from}} → {{to}}",
+  "perMonth": "{{n}} working days earlier in total across six clients this month.",
+  "daysUnit_one": "{{count}} day",
+  "daysUnit_other": "{{count}} days",
+  "insCloseText": "{{onTarget}} of 6 clients are forecast to close by the WD+5 target, and the latest client closes on {{latest}}. That is {{saved}} working days saved against WD+9.",
+  "insBlockText": "There are {{open}} open blockers, and {{pending}} of them still wait for a person to decide.",
+  "tasks": {
+    "b1": "Reconcile the bank statements",
+    "b2": "Book bank fees and interest",
+    "s1": "Book supplier invoices (SEF, email, scans)",
+    "s2": "Compare supplier statements with the ledger",
+    "u1": "Match customer payments to open invoices",
+    "u2": "Review overdue receivables and bad debt",
+    "a1": "Post accrual estimates for missing invoices",
+    "a2": "Release prepaid expenses and deferrals",
+    "f1": "Run the monthly depreciation",
+    "f2": "Record asset additions and disposals",
+    "v1": "VAT readiness: SEF against the ledger",
+    "v2": "Prepare the POPDV draft",
+    "i1": "Confirm intercompany balances",
+    "r1": "Review the trial balance and sign off",
+    "r2": "Send the management report to the client"
+  },
+  "owners": {
+    "accA": "Accountant A",
+    "accB": "Accountant B",
+    "senior": "Senior accountant",
+    "controller": "Controller"
+  },
+  "blockers": {
+    "bank_wait": {
+      "title": "Bank statement not received",
+      "next": "Ask the client to download the statement from e-banking and upload it.",
+      "why": "The bank has not delivered the statement. This is the same client that waits for the statement in bank reconciliation.",
+      "summary": "The November statement from {{bank}} has not arrived, so the reconciliation cannot start."
+    },
+    "bank_open": {
+      "title": "Many open bank items",
+      "next": "Reassign half of the open items to a second accountant.",
+      "why": "This client has the largest statement (118 transactions). Two people clear the open items in one day.",
+      "summary": "{{n}} bank items are still open after matching, more than one person clears by WD+3."
+    },
+    "si_client": {
+      "title": "Invoices wait for the client",
+      "next": "Send the client a reminder with the list of missing items.",
+      "why": "In supplier invoices the item is on the manual list with the client as owner, and the client has not answered yet.",
+      "summary_one": "{{count}} supplier invoice waits for a document or cost centre from the client.",
+      "summary_other": "{{count}} supplier invoices wait for a document or cost centre from the client."
+    },
+    "si_advisor": {
+      "title": "Invoice waits for the tax advisor",
+      "next": "Ask the tax advisor for the opinion by WD+2.",
+      "why": "In supplier invoices the item is on the manual list with the tax advisor as owner. The advisor's usual answer time is two days, so confidence is only medium.",
+      "summary": "One supplier invoice waits for an opinion from the client's tax advisor."
+    },
+    "vat_low": {
+      "title": "VAT differences need a senior accountant",
+      "next": "Reassign the VAT review to the senior accountant.",
+      "why": "In VAT readiness these differences are flagged as low confidence, for example the VAT point or a possible duplicate. The AI cannot settle them alone.",
+      "summary_one": "{{count}} VAT difference has AI confidence below 70% and needs a person to decide before the return.",
+      "summary_other": "{{count}} VAT differences have AI confidence below 70% and need a person to decide before the return."
+    },
+    "accrual": {
+      "title": "Grid usage not yet invoiced",
+      "next": "Prepare a draft accrual of 1,380,000 RSD (October plus 2%). A person posts it.",
+      "why": "The same supplier invoiced 3 to 6 days after month-end in each of the last four months, so the estimate is reliable but not exact.",
+      "summary": "The November grid usage invoice has not arrived. The October invoice was 1,350,000 RSD."
+    },
+    "ic": {
+      "title": "Intercompany balance differs",
+      "next": "Ask the counterparty for its balance confirmation.",
+      "why": "Booking dates differ on both sides. The AI cannot tell which side is wrong, so confidence is low.",
+      "summary": "The balance with a sister company differs by 240,000 RSD. The counterparty has not confirmed its side."
+    },
+    "fa": {
+      "title": "Depreciation run has no owner",
+      "next": "Reassign the depreciation run to Accountant B.",
+      "why": "Accountant B ran the depreciation for another client last month and the asset register is complete in the shared folder.",
+      "summary": "The owner of the depreciation run is on leave until WD+4, and the run is due on WD+5."
+    }
+  }
+}

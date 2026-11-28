@@ -1,0 +1,58 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import { toCyrillic } from "./cyrillic";
+
+export type Lang = "en" | "sr";
+export const LANG_KEY = "demo-lang"; // same localStorage key as the vanilla shell
+
+export const store = {
+  get(k: string): string | null { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k: string, v: string) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+};
+
+// Namespaces are discovered, so adding a screen needs no edit here:
+//   src/locales/<ns>/{en,sr}.json              shared namespaces (common, topics)
+//   src/screens/<screen>/i18n/{en,sr}.json     one namespace per screen, named after its folder
+const resources: Record<string, Record<string, Record<string, unknown>>> = { en: {}, sr: {} };
+const add = (files: Record<string, unknown>, re: RegExp) => {
+  for (const [path, mod] of Object.entries(files)) {
+    const m = re.exec(path);
+    if (m) resources[m[2]][m[1]] = (mod as { default: Record<string, unknown> }).default;
+  }
+};
+add(import.meta.glob("../locales/*/*.json", { eager: true }), /locales\/([^/]+)\/(en|sr)\.json$/);
+add(import.meta.glob("../screens/*/i18n/*.json", { eager: true }), /screens\/([^/]+)\/i18n\/(en|sr)\.json$/);
+
+// Serbian is stored in Latin and shown in Cyrillic, exactly like the vanilla demos.
+i18n.use({
+  type: "postProcessor",
+  name: "cyrillic",
+  process: (value: string, _key: unknown, options: { lng?: string }) => ((options?.lng ?? i18n.language) === "sr" ? toCyrillic(value) : value),
+});
+i18n.use(initReactI18next);
+
+const initial: Lang = store.get(LANG_KEY) === "sr" ? "sr" : "en";
+void i18n.init({
+  resources,
+  lng: initial,
+  fallbackLng: "en",
+  defaultNS: "common",
+  ns: ["common"],
+  interpolation: { escapeValue: false },
+  postProcess: ["cyrillic"],
+  returnNull: false,
+});
+
+const syncDocument = (lng: string) => { document.documentElement.lang = lng === "sr" ? "sr-Cyrl" : "en"; };
+syncDocument(initial);
+i18n.on("languageChanged", syncDocument);
+
+export function setLang(lng: Lang) {
+  store.set(LANG_KEY, lng);
+  void i18n.changeLanguage(lng);
+}
+
+/** Locale for number and date formatting. */
+export const localeOf = (lng: string) => (lng === "sr" ? "sr-Cyrl-RS" : "en-GB");
+
+export default i18n;

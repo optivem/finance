@@ -1,0 +1,20 @@
+/* Tailwind: theme + utilities only (no preflight), so the shared design tokens and base rules keep full control. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./theme.css";
+@import "./shell.css";
+@import "./base.css";
+@import "./client-strip.css";
+@import "./insight.css";
+@import "./topics.css";
+@import "./template.css";
+
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--t-bg); color: var(--t-ink); line-height: 1.5; font-family: var(--t-font); font-size: 15px; }
+body::before { content: ""; display: block; height: 6px; background: var(--t-topbar); }
+button { font: inherit; cursor: pointer; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }
+footer { text-align: center; color: var(--t-muted); font-size: 13px; padding: 24px 16px 32px; }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }

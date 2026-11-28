@@ -1,0 +1,172 @@
+{
+  "what": "Šta je to",
+  "auto": "Šta se automatizuje",
+  "value": "Vrednost automatizacije",
+  "ai": "Kako se koristi AI",
+  "open": "Otvori demo",
+  "who": "Ko šta radi",
+  "process": "Proces",
+  "title": "O ovim temama",
+  "close": "Zatvori",
+  "menu": "Teme",
+  "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u evidenciju izmena.",
+  "items": {
+    "supplier-invoices": {
+      "title": "Ulazne fakture",
+      "what": [
+        "Svaki dobavljač šalje fakture, a neko mora da ih pročita, uporedi sa narudžbinom i unese u knjige. Obično to ručno radi referent.",
+        "Važno je jer faktura koja kasni može da košta popust ili kaznu, a pogrešna faktura može da znači dvostruko plaćanje ili preplatu."
+      ],
+      "auto": [
+        "Softver: čita e-fakture direktno iz državnog sistema (SEF), čita PDF-ove i skenove i proverava svaku prema narudžbini i stopi PDV-a.",
+        "Čovek: odlučuje o nejasnim slučajevima, na primer kada se iznos razlikuje od narudžbine, i pušta plaćanje."
+      ],
+      "value": [
+        "Ručni unos fakture traje oko 6 minuta, a provera automatske oko pola minuta. Kod kancelarije sa oko 120 sati rada na fakturama mesečno, najveći deo tog vremena se vraća.",
+        "Manje grešaka pri kucanju, a problemi poput pogrešne količine se vide istog dana kad faktura stigne, a ne na kraju meseca."
+      ]
+    },
+    "bank-reconciliation": {
+      "title": "Usklađivanje izvoda",
+      "what": [
+        "Svakog dana se bankovni izvod poredi sa onim što piše u knjigama: koja uplata pripada kojoj fakturi. Ko to radi, štriklira stavku po stavku.",
+        "Važno je jer propuštena ili dupla uplata ostaju skrivene dok neko ne uporedi oba spiska, a tada je mesec možda već zatvoren."
+      ],
+      "auto": [
+        "Softver: uparuje jasne stavke po pozivu na broj i iznosu i izlistava ono što ostane.",
+        "Čovek: pregleda ostatak i odlučuje, na primer o uplati koja pokriva dve fakture."
+      ],
+      "value": [
+        "Ručno, jedan izvod sa 42 stavke traje oko 2 sata i 48 minuta, po klijentu, svakog dana. Automatsko uparivanje ostavlja čoveku samo retke stavke.",
+        "Neuparen novac se označi isto jutro, pa se greške hvataju rano, a zatvaranje meseca je mirnije."
+      ]
+    },
+    "vat-readiness": {
+      "title": "Spremnost PDV prijave",
+      "what": [
+        "PDV je porez na promet koji firma obračunava i plaća. Svakog meseca prijava mora da se preda do 15. i njeni iznosi moraju da se slažu sa fakturama.",
+        "Ako je prijava zakasnila ili je pogrešna, poreska uprava može da naplati kaznu, a pogrešan odbitak može da bude odbijen."
+      ],
+      "auto": [
+        "Softver: poredi knjige sa iznosima u prijavi, izlistava svaku razliku i priprema nacrt prijave.",
+        "Čovek: računovođa odlučuje o svakoj razlici i podnosi prijavu."
+      ],
+      "value": [
+        "Ručno je to oko 2,5 minuta po fakturi. Kad su razlike već pronađene, vreme ide na odluke, a ne na traženje.",
+        "Nedeljama unapred se vidi koji klijenti su spremni, a koji nisu, umesto da se to otkrije 14. u mesecu."
+      ]
+    },
+    "month-end-close": {
+      "title": "Zatvaranje meseca",
+      "what": [
+        "Na kraju svakog meseca knjige moraju da se zatvore: svaka stavka izvoda uparena, svaka faktura proknjižena, PDV proveren. Praćenje po klijentu pokazuje koji zadaci su gotovi i šta zastaje.",
+        "Važno je jer jedna otvorena prepreka odlaže celo zatvaranje, a izveštaji i porezi čekaju na njega."
+      ],
+      "auto": [
+        "Softver: preuzima status zadataka iz drugih demoa, izlistava otvorene prepreke i predviđa radni dan zatvaranja meseca.",
+        "Čovek: odlučuje kako se otklanja svaka prepreka i potvrđuje zatvaranje."
+      ],
+      "value": [
+        "Pre automatizacije zatvaranje je trajalo do 9. radnog dana, a cilj je 5. Prepreke se vide prvog dana, a ne poslednjeg.",
+        "Tim troši dane na odluke, a ne na jurenje statusa."
+      ]
+    },
+    "journal-entry-testing": {
+      "title": "Testiranje knjiženja",
+      "what": [
+        "Pre revizije finansijski tim proverava svako knjiženje u dnevniku prema nekoliko pravila, na primer okrugli iznosi, knjiženja vikendom ili odsustvo odobrenja.",
+        "Važno je jer će revizor pitati za neobična knjiženja, a bolje je da ih tim prvi nađe i objasni. Sama revizija ostaje nezavisna."
+      ],
+      "auto": [
+        "Softver: pokreće pravila nad svakim knjiženjem, a AI dodaje ocenu rizika svakoj oznaci.",
+        "Čovek: pregleda svaku oznaku i odobrava ili odbija ispravku."
+      ],
+      "value": [
+        "Ručno testiranje uzorka propušta većinu knjiženja. Testiranje svih traje minute, a čovek gleda samo oznake.",
+        "Nalazi stižu pre revizije, a ne tokom nje."
+      ]
+    },
+    "expense-checks": {
+      "title": "Provera izveštaja o troškovima",
+      "what": [
+        "Zaposleni putuju službeno i traže povraćaj troškova putnim nalogom: dnevnica, kilometraža privatnim automobilom, hotel, obroci i računi. Neko mora da proveri svaku stavku pre isplate.",
+        "Važno je jer dnevnica iznad neoporezivog limita, račun koji nedostaje ili privatna kupovina u zahtevu kasnije prave poreske probleme i probleme u reviziji. Ovde su zahtevi zaposlenih, a ne fakture dobavljača."
+      ],
+      "auto": [
+        "Softver: proverava svaku stavku prema šest pravila (limit dnevnica, cena kilometra, datumi računa, računi koji nedostaju, duplikati, limiti politike klijenta). AI samo označava kupovine koje izgledaju privatno ili nejasno, uz razlog i pouzdanost.",
+        "Čovek: odobravalac vraća stavku, prihvata je uz razlog ili potvrđuje AI predlog. Svaka odluka se beleži."
+      ],
+      "value": [
+        "Ručno provera jednog putnog naloga traje oko 12 minuta. Ovde je to oko 1 minut plus 2,5 minuta po oznaci, pa se većina vremena vraća svakog meseca, po klijentu.",
+        "Greške se hvataju pre isplate, a ne tokom revizije."
+      ]
+    },
+    "cfo-dashboard": {
+      "title": "Dashboard za CFO",
+      "what": [
+        "Mesečni pregled za upravu po klijentu: glavni iznosi prema budžetu i prema prošlom mesecu, sa semaforom za svaki.",
+        "Važno je jer vlasnik želi za nekoliko minuta da vidi šta se promenilo i zašto, bez čitanja cele glavne knjige."
+      ],
+      "auto": [
+        "Softver: poredi iznose, a AI piše nacrt komentara za svako veliko odstupanje.",
+        "Čovek: računovođa prihvata, menja ili odbija svaki komentar pre nego što paket ode vlasniku."
+      ],
+      "value": [
+        "Ručno pisanje beleški o odstupanjima je spori deo mesečnog paketa. Nacrt koji se samo proverava štedi sate svakog meseca.",
+        "Vlasnici vide brojke i razloge na jednoj strani."
+      ]
+    },
+    "automation-map": {
+      "title": "Mapa automatizacije",
+      "what": [
+        "Kratak spisak svih finansijskih rutina u kancelariji, sa okvirnom ocenom koliko vremena troše, koliko često greše i koliko su im podaci spremni.",
+        "Važno je jer je budžet ograničen. Početak sa pogrešnim procesom troši mesece."
+      ],
+      "auto": [
+        "Softver: rangira procese po koristi u odnosu na trud.",
+        "Čovek: bira šta se gradi prvo, prema prioritetima kancelarije."
+      ],
+      "value": [
+        "U demou su ulazne fakture (oko 120 sati mesečno), usklađivanje izvoda (oko 80) i PDV (oko 50) na prvom mestu, jer spajaju mnogo sati, greške i dobre podatke.",
+        "Novac se troši tamo gde se najviše vraća."
+      ]
+    },
+    "roles": {
+      "title": "Uloge i limiti odobravanja",
+      "what": [
+        "Ko u kancelariji sme da unese, odobri ili izveze šta. Na primer, jedna osoba sme da pusti plaćanja samo do određenog iznosa.",
+        "Važno je jer bez jasnih limita jedna greška, ili jedna loša namera, može da pomeri mnogo novca."
+      ],
+      "auto": [
+        "Softver: blokira radnju koju uloga ne sme da radi i kaže zašto. Iznad limita traži drugog odobravaoca.",
+        "Čovek: vlasnik određuje uloge i limite."
+      ],
+      "value": [
+        "U demou je limit 200.000 RSD po plaćanju. Provera ne oduzima vreme i niko ne mora da pamti limit.",
+        "Rizična plaćanja dobijaju drugi par očiju pre nego što novac ode."
+      ]
+    },
+    "overview": {
+      "title": "Celina",
+      "what": [
+        "Demoi se uklapaju u pet oblasti finansijske kancelarije: obaveze prema dobavljačima, novac i banka, porezi, zatvaranje i kontroling. Dijagram pokazuje ko šta koristi i gde AI pomaže.",
+        "AI je uvek pomoćnik sa strane: predlaže, a čovek odlučuje."
+      ]
+    },
+    "ai": {
+      "title": "Kako se ovde koristi AI",
+      "what": [
+        "AI je pomoćnik koji čita dokumenta i uočava obrasce. U ovim demoima čita fakture i skenove, predlaže uparivanje ili ispravku i objašnjava razlog u jednoj rečenici.",
+        "On ne odlučuje. Može da pogreši, zato čovek ostaje odgovoran."
+      ],
+      "auto": [
+        "AI: čita, predlaže, daje nivo pouzdanosti, na primer 92%, i označava sve ispod 70% za pažljiviju proveru.",
+        "Čovek: odobrava ili odbija. AI nikad sam ne knjiži, ne plaća i ne podnosi ništa."
+      ],
+      "value": [
+        "Rešava nejasne slučajeve koje obična pravila ne mogu, pa čovek pregleda predlog za oko 2 do 3 minuta umesto da ga rešava ispočetka za 8.",
+        "Pošto se svaka odluka beleži, kancelarija može da pokaže revizoru ko je šta odobrio i zašto."
+      ]
+    }
+  }
+}

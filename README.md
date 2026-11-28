@@ -2,15 +2,22 @@
 
 One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
-The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026): six invented clients, one row each, with supplier invoices, bank reconciliation and VAT readiness per client. A left sidebar (a top bar and drawer on phones) groups the modules by the accountant's month. Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
+The workspace opens on a home page for November 2026 (VAT deadline 15 Dec 2026): key facts, the six invented clients and the modules grouped by the accountant's month. A left sidebar (a top bar and drawer on phones) holds the same groups. UI text lives in i18n JSON files; Serbian is stored in Latin script and shown in Cyrillic.
 
 ## Structure
 
-The deployable site lives in `app/`; the repo root only holds repo files (`README.md`, `CLAUDE.md`, `wrangler.toml`, `.claude/`, `docs/`). Paths below are site URLs, served from `app/`.
+The site is being moved from hand-written HTML/CSS/JS (`app/`) to **Vite + React + TypeScript + Tailwind + shadcn/ui** (`src/`), one screen at a time (#50). `npm run build` writes the React app to `dist/` and copies the screens not ported yet (listed in `src/registry/legacy-screens.ts`) plus `app/shared/` next to it, so every URL below keeps working during the move.
+
+- `src/registry/modules.ts`: the typed module list behind the home page and sidebar.
+- `src/screens/<screen>/`: a ported screen (`index.tsx`, typed `data.ts`, `i18n/en.json` + `sr.json`); routes and translations are picked up automatically.
+- `scripts/check-i18n.mjs`: fails the build on a missing English or Serbian key.
+- `tests/smoke/` + `.github/workflows/ci.yml`: Playwright smoke test of every linked page (360/1280px, light/dark, EN/SR) on every push to `main`.
+
+Ported so far: home, `/month-end-close/`. Paths below are site URLs.
 
 | Path | What it is |
 |---|---|
-| `/` | Workspace dashboard (client x module grid, today list). Reads the modules' `data.js`, so numbers match. |
+| `/` | Home: November 2026 facts, the six invented clients and the modules by area (React). |
 | `/supplier-invoices/` | Bookkeeping: an accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, the posting an approval creates, audit log, time saved, CSV export. |
 | `/expense-checks/` | Obligations: November 2026 travel orders (putni nalog) for the six clients: six rules over every line (daily allowance above the limit, mileage above the rate, receipt outside the trip dates, receipt missing, duplicate line, above the client's policy limit) plus an AI flag for private or unclear purchases; an approver returns each flag with a note or accepts it with a reason, time saved per client, findings by rule, decision log, CSV export. Allowance limit and mileage rate are invented. |
 | `/bank-reconciliation/` | Bookkeeping: statements for six clients (with the Excel sheet they replace), then bank statement vs. ERP open items: rule-based matching, AI suggestions with reason and confidence, human approval, manual queue, audit log, CSV export, the same flow mapped to Power Automate. |
@@ -20,7 +27,7 @@ The deployable site lives in `app/`; the repo root only holds repo files (`READM
 | `/cfo-dashboard/` | Controlling: November 2026 management view for the six clients: revenue, gross margin, EBITDA, cash, DSO/DPO with traffic lights vs. budget and October, 12-month trend (inline SVG) and budget vs. actual by P&L line. AI variance comments (above ±10% and ±500,000 RSD) with the accounts behind them and a confidence, accept/edit/reject into the management pack notes, time saved per client, decision log, CSV export. |
 | `/roles/` | Controlling: invented roles and a per-payment approval limit, shown as a role-by-action matrix (post, approve, VAT, export); a "Try it as" switch kept in the browser that supplier invoices and bank reconciliation read, greying out buttons the role may not use and logging refused attempts; the AI assistant holds no approval right. |
 | `/automation-map/` | Planning: eleven finance processes of an invented firm scored 1-5 (hours, errors, rule clarity, data), an impact vs. effort quadrant matrix, a ranked list linking built demos and planned issues, CSV export. |
-| `/shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
+| `/shared/` | Vanilla shell for the screens not ported yet: `shell.js` + `shell.css`, `theme.css` (tokens), `cyrillic.js`. |
 
 ## Screenshots
 
@@ -80,12 +87,16 @@ The deployable site lives in `app/`; the repo root only holds repo files (`READM
 
 ## Run locally
 
-Plain HTML/CSS/JS, no build step. Serve the `app/` folder (the dashboard reads the modules' `data.js` with `fetch`, so opening the file directly will not show its numbers):
+Node 22:
 
 ```bash
-npx serve app
+npm ci              # install
+npm run dev         # dev server with hot reload
+npm run build       # i18n check + type check + build to dist/
+npm run preview     # serve the built dist/
+npm run test:smoke  # Playwright smoke tests against dist/ (uses the installed Chrome locally)
 ```
 
 ## Hosting
 
-Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `app`, set in `wrangler.toml` so it is versioned with the code). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
+Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, build command `npm run build`, output directory `dist`, set in `wrangler.toml` so it is versioned with the code). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
