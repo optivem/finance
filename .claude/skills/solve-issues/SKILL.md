@@ -24,16 +24,14 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
   - Read each file once, then `Edit`; never re-`Write` a file you have already read.
   - Subagents return a report under 150 words, not their transcript.
 - **Use GitHub sparingly:** one `gh issue list` with `--json` and one `gh issue view` per issue. Write comments and labels in one batch at the end of a phase.
-- **Ask few questions:** decide domain and minor questions yourself, following the recommendation. Ask only about forks that are expensive to reverse.
+- **No questions:** decide everything yourself, following your recommendation (see `CLAUDE.md`).
 
 ## Phase 1: refine
 
 1. **Collect.** Run `gh issue list --state open --limit 100 --json number,title,labels,body`, plus `gh issue view N --comments` only where there are comments.
 2. **Already built?** Check `git log -E --grep="#N\b"` and the code. If it is on `main`, it is live, so close it now with a trace comment.
 3. **Triage table:** already done · clear (no question) · needs a decision.
-4. **Decisions:**
-   - Accounting/tax domain questions: decide yourself.
-   - Other forks: ask one question per message, with the recommendation first and one sentence of why.
+4. **Decisions: autonomous.** Decide everything yourself (domain, design, scope), following your recommendation, with no questions to the user. Stop only for something irreversible (see `CLAUDE.md`).
 5. **Write up in one batch.** Each issue gets a "**Decision:**" comment (the approach in one to three lines, the date, and the responsiveness criteria below) and the `ready-to-code` label.
 6. **Hand off:** "Refined #… . Safe to clear: `/clear`, then `/solve-issues code`." If nothing needed a decision, skip the clear and go straight into phase 2 in this session.
 
