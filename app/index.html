@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="shared/theme.css">
 <link rel="stylesheet" href="shared/shell.css">
 <link rel="stylesheet" href="shared/insight.css">
+<link rel="stylesheet" href="shared/client-strip.css">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--t-bg); color: var(--t-ink); line-height: 1.5; font-family: var(--t-font); font-size: 15px; }
@@ -62,6 +63,7 @@
   <div class="facts" id="facts"></div>
   <div id="insights"></div>
   <div class="card"><h2 id="todayTitle"></h2><ul class="today" id="today"></ul><p class="today-note" id="todayNote"></p></div>
+  <div class="card"><h2 id="csTitle"></h2><div id="csHome"></div></div>
   <div class="card"><h2 id="gridTitle"></h2><table class="grid" id="grid"></table><p class="lead" id="note" style="margin:12px 0 0"></p></div>
 </main>
 <footer>Valentina Jemuović, Optivem</footer>
@@ -70,6 +72,7 @@
 <script src="shared/shell.js"></script>
 <script src="shared/roles.js"></script>
 <script src="shared/insight.js"></script>
+<script src="shared/client-strip.js"></script>
 <script>
 (function () {
   const TODAY = new Date(2026, 10, 28), DEADLINE = new Date(2026, 11, 15);
@@ -136,6 +139,8 @@
     const stale = D.filter((c) => c.ready < 100).length;
     const open = D.reduce((n, c) => n + c.bankOpen, 0);
     const done = D.filter((c) => c.bank.status === "done").length, waiting = D.filter((c) => c.bank.status === "waiting").length;
+    $("csTitle").textContent = ClientStrip.title(lang);
+    $("csHome").innerHTML = ClientStrip.html(D.map((c, i) => ({ id: "c" + (i + 1), name: tx(c.name) })), lang);
     $("facts").innerHTML = [[L.period, lang === "sr" ? "11.2026" : "Nov 2026"], [L.deadline, lang === "sr" ? "15.12.2026" : "15 Dec 2026"], [L.daysLeft, DAYS], [L.clients, D.length]]
       .map(([k, v]) => `<div class="fact"><b>${v}</b><small>${k}</small></div>`).join("");
     const A = D.attn, X = L.attn, lim = new Intl.NumberFormat(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { minimumFractionDigits: 2 }).format(window.Roles.LIMIT);

@@ -227,7 +227,13 @@
     rejecting = null;
     refresh();
   }
-  const refresh = () => { renderOverview(); renderChecklist(); renderBlockers(); renderLog(); renderResult(); if (ins) ins.render(); };
+  function renderStrips() {
+    const list = CLIENTS.map((c) => ({ id: c.id, name: tx(c.name) }));
+    $("csAllTitle").textContent = ClientStrip.title(lang); $("csOneTitle").textContent = ClientStrip.title(lang);
+    $("csAll").innerHTML = ClientStrip.html(list, lang);
+    $("csOne").innerHTML = ClientStrip.html([list[cur]], lang, { name: false });
+  }
+  const refresh = () => { renderStrips(); renderOverview(); renderChecklist(); renderBlockers(); renderLog(); renderResult(); if (ins) ins.render(); };
 
   function render() {
     const L = t();

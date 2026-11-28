@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="../shared/shell.css">
 <link rel="stylesheet" href="../shared/insight.css">
+<link rel="stylesheet" href="../shared/client-strip.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,6 +20,7 @@
     <h2 class="hero" data-i18n="s0Title"></h2>
     <p class="lead" data-i18n="s0Lead"></p>
     <div class="kpis" id="kpiOverview"></div>
+    <div class="card"><h3 id="csAllTitle"></h3><div id="csAll"></div></div>
     <div class="card">
       <div class="card-top"><h3 data-i18n="ovTitle"></h3><button class="primary" data-go="1" data-i18n="openBtn"></button></div>
       <table id="tblOverview" class="stack-table" data-stack="party:0,status:5,date:3,act:6"></table>
@@ -32,6 +34,7 @@
     <p class="lead" data-i18n="s1Lead"></p>
     <div class="picker"><label for="pick1" data-i18n="clientLabel"></label><select id="pick1" data-pick></select></div>
     <div class="kpis" id="kpiClient"></div>
+    <div class="card"><h3 id="csOneTitle"></h3><div id="csOne"></div></div>
     <div class="card"><h3 id="ah_bank"></h3><table id="tbl_bank" class="stack-table" data-stack="party:0,status:3,date:2,act:4"></table></div>
     <div class="card"><h3 id="ah_sup"></h3><table id="tbl_sup" class="stack-table" data-stack="party:0,status:3,date:2,act:4"></table></div>
     <div class="card"><h3 id="ah_cus"></h3><table id="tbl_cus" class="stack-table" data-stack="party:0,status:3,date:2,act:4"></table></div>
@@ -94,6 +97,7 @@
 <script src="../shared/stack-table.js"></script>
 <script src="../shared/queue.js"></script>
 <script src="../shared/insight.js"></script>
+<script src="../shared/client-strip.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
