@@ -31,59 +31,47 @@ Ported so far: home, `/month-end-close/`. Paths below are site URLs.
 
 ## Screenshots
 
+Generated from the built app (light mode, English) by `npm run screenshots`: every step of every screen at 360px and 1280px is in `docs/screenshots/` as `<screen>-<step>-<width>.png`. Below: step 1 at 360px, linked to the 1280px version.
+
+[Home](docs/screenshots/home-1280.png)
+
+![Home](docs/screenshots/home-360.png)
+
 ### Supplier invoices
 
-![Intake: November invoices for six clients arrive from SEF, email and scans.](docs/screenshots/supplier-invoices-1-intake.png)
-*1. Intake: November invoices for six clients arrive from SEF, email and scans.*
+[![Supplier invoices, step 1](docs/screenshots/supplier-invoices-1-360.png)](docs/screenshots/supplier-invoices-1-1280.png)
 
-![AI reading: fields extracted from each invoice with a confidence level per field.](docs/screenshots/supplier-invoices-2-extraction.png)
-*2. AI reading: fields extracted from each invoice with a confidence level per field.*
+### Expense checks
 
-![Checks: tax ID, VAT maths, duplicates, SEF presence and purchase order are verified by rules.](docs/screenshots/supplier-invoices-3-checks.png)
-*3. Checks: tax ID, VAT maths, duplicates, SEF presence and purchase order are verified by rules.*
-
-![Exceptions: AI suggests a resolution with a reason, the accountant approves or rejects.](docs/screenshots/supplier-invoices-4-suggestions.png)
-*4. Exceptions: AI suggests a resolution with a reason, the accountant approves or rejects.*
-
-![Result: VAT-return readiness per client, time saved, decision log and CSV export.](docs/screenshots/supplier-invoices-5-result.png)
-*5. Result: VAT-return readiness per client, time saved, decision log and CSV export.*
+[![Expense checks, step 1](docs/screenshots/expense-checks-1-360.png)](docs/screenshots/expense-checks-1-1280.png)
 
 ### Bank reconciliation
 
-![Clients: per-client overview of the statement, with an Excel view of the before state.](docs/screenshots/bank-reconciliation-1-overview.png)
-*1. Clients: per-client overview of the statement, with an Excel view of the before state.*
-
-![Import: the bank statement loaded next to the ERP open items.](docs/screenshots/bank-reconciliation-2-statement.png)
-*2. Import: the bank statement loaded next to the ERP open items.*
-
-![Automatic matches: rule-based matching clears most transactions.](docs/screenshots/bank-reconciliation-3-matching.png)
-*3. Automatic matches: rule-based matching clears most transactions.*
-
-![AI suggestions: unclear cases with a reason, confidence and the posting an approval creates.](docs/screenshots/bank-reconciliation-4-suggestions.png)
-*4. AI suggestions: unclear cases with a reason, confidence and the posting an approval creates.*
-
-![Manual handling: cases neither rules nor AI can resolve go to a person.](docs/screenshots/bank-reconciliation-5-manual.png)
-*5. Manual handling: cases neither rules nor AI can resolve go to a person.*
-
-![Result: share automated, time saved, errors caught, decision log and CSV export.](docs/screenshots/bank-reconciliation-6-result.png)
-*6. Result: share automated, time saved, errors caught, decision log and CSV export.*
+[![Bank reconciliation, step 1](docs/screenshots/bank-reconciliation-1-360.png)](docs/screenshots/bank-reconciliation-1-1280.png)
 
 ### VAT readiness
 
-![Clients: VAT period, deadline, differences and readiness per client.](docs/screenshots/vat-readiness-1-overview.png)
-*1. Clients: VAT period, deadline, differences and readiness per client.*
+[![VAT readiness, step 1](docs/screenshots/vat-readiness-1-360.png)](docs/screenshots/vat-readiness-1-1280.png)
 
-![SEF vs. ledger: rule-based matching and the six difference types.](docs/screenshots/vat-readiness-2-matching.png)
-*2. SEF vs. ledger: rule-based matching and the six difference types.*
+### Month-end close
 
-![AI suggestions: reason, confidence and effect on the draft; low confidence flagged for checking.](docs/screenshots/vat-readiness-3-suggestions.png)
-*3. AI suggestions: reason, confidence and effect on the draft; low confidence flagged for checking.*
+[![Month-end close, step 1](docs/screenshots/month-end-close-1-360.png)](docs/screenshots/month-end-close-1-1280.png)
 
-![Draft return: simplified PPPDV summary and key POPDV boxes, marked draft for review, never filed.](docs/screenshots/vat-readiness-4-draft.png)
-*4. Draft return: simplified PPPDV summary and key POPDV boxes, marked draft for review, never filed.*
+### Journal entry testing
 
-![Result: readiness per client, time saved, decision log and CSV export.](docs/screenshots/vat-readiness-5-result.png)
-*5. Result: readiness per client, time saved, decision log and CSV export.*
+[![Journal entry testing, step 1](docs/screenshots/journal-entry-testing-1-360.png)](docs/screenshots/journal-entry-testing-1-1280.png)
+
+### CFO dashboard
+
+[![CFO dashboard, step 1](docs/screenshots/cfo-dashboard-1-360.png)](docs/screenshots/cfo-dashboard-1-1280.png)
+
+### Roles
+
+[![Roles, step 1](docs/screenshots/roles-1-360.png)](docs/screenshots/roles-1-1280.png)
+
+### Automation map
+
+[![Automation map, step 1](docs/screenshots/automation-map-1-360.png)](docs/screenshots/automation-map-1-1280.png)
 
 ## Run locally
 
