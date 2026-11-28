@@ -84,7 +84,9 @@
     const li = (a) => `<ul>${a.map((s) => `<li>${esc(tx(s))}</li>`).join("")}</ul>`;
     const ps = (a) => a.map((s) => `<p>${esc(tx(s))}</p>`).join("");
     dlg.setAttribute("lang", l === "sr" ? "sr-Cyrl" : "en");
-    dlg.innerHTML = `<div class="tp-head"><h2 id="tpTitle">${esc(tx(S.title))}</h2><button type="button" class="tp-close" data-tp-close aria-label="${esc(tx(S.close))}">✕</button></div>` +
+    const lb = (k, txt, aria, hl) => `<button type="button" data-lang="${k}" lang="${hl}" aria-label="${aria}" aria-pressed="${l === k}"${l === k ? ' class="on"' : ""}>${txt}</button>`;
+    const langSw = `<div class="shell-lang tp-lang" role="group" aria-label="Language">${lb("en", "EN", "English", "en")}${lb("sr", "SR", "Српски", "sr-Cyrl")}</div>`;
+    dlg.innerHTML = `<div class="tp-head"><h2 id="tpTitle">${esc(tx(S.title))}</h2><div class="tp-tools">${langSw}<button type="button" class="tp-close" data-tp-close aria-label="${esc(tx(S.close))}">✕</button></div></div>` +
       `<div class="tp-body"><nav class="tp-menu" aria-label="${esc(tx(S.menu))}">${TOPICS.map((x) => `<button type="button" data-tp="${x.id}"${x.id === t.id ? ' class="on" aria-current="true"' : ""}>${esc(tx(x.t[l]))}</button>`).join("")}</nav>` +
       `<article class="tp-content" tabindex="-1"><h3>${esc(tx(t.t[l]))}</h3>` +
       `<section><h4>${esc(tx(S.what))}</h4>${ps(t.what[l])}</section>` +
@@ -118,9 +120,10 @@
   });
   document.addEventListener("shell-lang", () => {
     if (!dlg || !dlg.open) return;
-    const f = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.tp : null;
+    const d = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset : {};
     draw();
-    if (f) { const b = dlg.querySelector(`[data-tp="${f}"]`); if (b) b.focus(); }
+    const b = d.tp ? dlg.querySelector(`[data-tp="${d.tp}"]`) : d.lang ? dlg.querySelector(`.tp-lang [data-lang="${d.lang}"]`) : null;
+    if (b) b.focus();
   });
   window.addEventListener("hashchange", fromHash);
   window.Topics = { open: show };
