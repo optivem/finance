@@ -19,7 +19,8 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 
 - **Use the cheapest tool that is good enough:**
   - Do small edits (1–2 files) directly in the main session, with no agent.
-  - Spawn a subagent only for a whole issue or demo, one agent per demo. Issues on the same demo share an agent; independent demos run in parallel.
+  - Spawn a subagent only for a whole issue or demo, one agent per demo. Independent demos run in parallel.
+  - **Bundle related tickets.** When issues touch the same demo or files, depend on each other (one must land before the other), or would each repeat the same work (such as the same responsiveness pass), give them to one agent in one run. Commit them one per issue when the changes separate cleanly; otherwise make one commit that names every issue (`(#1, #2)`) and close each issue with the trace comment.
 - **Keep the context small:**
   - Read each file once, then `Edit`; never re-`Write` a file you have already read.
   - Subagents return a report under 150 words, not their transcript.
@@ -53,7 +54,8 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
    - **On failure:** fix and re-check, up to 2 rounds. If it still fails, record the blocker on the issue (`needs-info` label), leave the work uncommitted, and continue with the other issues.
 4. **Commit after each issue:** `gh optivem commit --repo demo --paths "<changed paths>" [--include-untracked] --yes "<msg> (#N)"`. The push is the deploy (Cloudflare Pages → demo.optivem.com), so everything committed is live.
 5. **Close** each shipped issue right after its commit, with the trace comment.
-6. **Hand off:** one table (issue · commit · one-line solution · responsiveness result). For visual changes, add a short numbered list for the user to check on a real phone (screen · what they should see). Then: "Safe to clear: `/clear`, then `/solve-issues`."
+6. **Progress table after every agent finishes:** each time a subagent reports back (in any phase), show the user a status table: issue · status (done + commit / in progress / waiting on #N / blocked) · estimated time remaining. End with a **Total remaining** line. Base estimates on how long finished agents took in this run (rough ranges like ~10–15 min are fine).
+7. **Hand off:** one table (issue · commit · one-line solution · responsiveness result). For visual changes, add a short numbered list for the user to check on a real phone (screen · what they should see). Then: "Safe to clear: `/clear`, then `/solve-issues`."
 
 ## Closing: always with a trace comment
 
