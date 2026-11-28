@@ -16,4 +16,4 @@ npx serve .
 
 ## Hosting
 
-Cloudflare Pages, connected to this repo (production branch `main`, no build command, output directory `/`). `demo.optivem.com` is a `CNAME` to the Pages project's `*.pages.dev` address, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
+Cloudflare Pages project `optivem-demo` (`optivem-demo.pages.dev`), connected to this repo (production branch `main`, no build command, output directory `/`). `demo.optivem.com` is a `CNAME` to `optivem-demo.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
