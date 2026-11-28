@@ -12,15 +12,16 @@
 
   const TXT = {
     en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu",
-      groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling" },
-      items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", cfo: "CFO dashboard" } },
+      groups: { book: "Bookkeeping", tax: "Tax", pay: "Payroll", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
+      items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", pc: "Payroll checks", mc: "Month-end close tracker", je: "Journal entry testing", cfo: "CFO dashboard", map: "Automation map" } },
     sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni",
-      groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling" },
-      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", cfo: "Dashboard za CFO" } },
+      groups: { book: "Knjigovodstvo", tax: "Porezi", pay: "Zarade", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
+      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", pc: "Provere zarada", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
   const NAV = [
     ["book", [["si", "supplier-invoices"], ["br", "bank-reconciliation"], ["ex", null]]],
     ["tax", [["vat", "vat-readiness"]]],
+    ["plan", [["map", "automation-map"]]],
     ["pay", [["pc", null]]],
     ["close", [["mc", null]]],
     ["review", [["je", null]]],

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation map · demo</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 data-i18n="title"></h1>
+  <p class="lead" data-i18n="lead"></p>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h3 data-i18n="matrixTitle"></h3>
+    <p class="muted small" data-i18n="matrixLead"></p>
+    <div class="ylab" id="yLab"></div>
+    <div class="matrix" id="matrix" role="img"></div>
+    <div class="xlab" id="xLab"></div>
+    <ol class="legend" id="legend"></ol>
+  </div>
+
+  <div class="card">
+    <h3 data-i18n="rankTitle"></h3>
+    <p class="muted small" id="rankNote"></p>
+    <table id="tblRank" class="stack"></table>
+    <div class="actions"><button class="primary" id="exportBtn" data-i18n="export"></button></div>
+  </div>
+
+  <div class="guard" data-i18n="rai"></div>
+</main>
+
+<footer><span data-i18n="footer"></span></footer>
+
+<script src="../shared/cyrillic.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
