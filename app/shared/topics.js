@@ -53,6 +53,14 @@
         sr: ["Softver: pokreće pravila nad svakim knjiženjem, a AI dodaje ocenu rizika svakoj oznaci.", "Čovek: pregleda svaku oznaku i odobrava ili odbija ispravku."] },
       value: { en: ["Testing a sample by hand misses most entries. Testing all of them takes minutes, and the person only looks at the flags.", "Findings arrive before the audit, not during it."],
         sr: ["Ručno testiranje uzorka propušta većinu knjiženja. Testiranje svih traje minute, a čovek gleda samo oznake.", "Nalazi stižu pre revizije, a ne tokom nje."] } },
+    { id: "expense-checks", seg: "expense-checks", href: "expense-checks/",
+      t: { en: "Expense report checks", sr: "Provera izveštaja o troškovima" },
+      what: { en: ["Employees travel for work and claim back the costs on a travel order (putni nalog): a daily allowance (dnevnica), mileage for a private car, hotel, meals and receipts. Someone has to check each line before it is paid.", "It matters because an allowance above the tax-free limit, a missing receipt or a private purchase slipped into a claim creates tax and audit problems later. This is about employees' own claims, not about invoices from suppliers."],
+        sr: ["Zaposleni putuju službeno i traže povraćaj troškova putnim nalogom: dnevnica, kilometraža privatnim automobilom, hotel, obroci i računi. Neko mora da proveri svaku stavku pre isplate.", "Važno je jer dnevnica iznad neoporezivog limita, račun koji nedostaje ili privatna kupovina u zahtevu kasnije prave poreske probleme i probleme u reviziji. Ovde su zahtevi zaposlenih, a ne fakture dobavljača."] },
+      auto: { en: ["Software: checks every line against six rules (allowance limit, mileage rate, receipt dates, missing receipts, duplicates, the client's policy limits). AI only flags purchases that look private or unclear, with a reason and a confidence.", "Person: the approver returns a line, accepts it with a reason, or confirms the AI suggestion. Every decision is logged."],
+        sr: ["Softver: proverava svaku stavku prema šest pravila (limit dnevnica, cena kilometra, datumi računa, računi koji nedostaju, duplikati, limiti politike klijenta). AI samo označava kupovine koje izgledaju privatno ili nejasno, uz razlog i pouzdanost.", "Čovek: odobravalac vraća stavku, prihvata je uz razlog ili potvrđuje AI predlog. Svaka odluka se beleži."] },
+      value: { en: ["By hand a travel order takes about 12 minutes to check. Here it is about 1 minute plus 2.5 minutes for each flag, so most of the time comes back every month, per client.", "Mistakes are found before the payment, not during the audit."],
+        sr: ["Ručno provera jednog putnog naloga traje oko 12 minuta. Ovde je to oko 1 minut plus 2,5 minuta po oznaci, pa se većina vremena vraća svakog meseca, po klijentu.", "Greške se hvataju pre isplate, a ne tokom revizije."] } },
     { id: "cfo-dashboard", seg: "cfo-dashboard", href: "cfo-dashboard/",
       t: { en: "CFO dashboard", sr: "Dashboard za CFO" },
       what: { en: ["A monthly management view per client: the main figures against budget and against last month, with a traffic light for each.", "It matters because the owner needs to see in minutes what changed and why, without reading the whole ledger."],
@@ -102,11 +110,26 @@
   function build() {
     dlg = document.createElement("dialog");
     dlg.className = "tp-dialog";
+    dlg.setAttribute("role", "dialog");
+    dlg.setAttribute("aria-modal", "true");
     dlg.setAttribute("aria-labelledby", "tpTitle");
+    dlg.addEventListener("keydown", trap);
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); dlg.close(); });
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("close", onClose);
     document.body.appendChild(dlg);
   }
+  // WAI-ARIA modal dialog: Tab / Shift+Tab stay inside, Esc closes, focus returns to the info button, the page behind is inert.
+  const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea, summary';
+  function trap(e) {
+    if (e.key !== "Tab") return;
+    const f = [...dlg.querySelectorAll(FOCUSABLE)].filter((x) => x.offsetParent !== null || x === document.activeElement);
+    if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || !dlg.contains(a))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !dlg.contains(a))) { e.preventDefault(); first.focus(); }
+  }
+  const behind = () => [...document.body.children].filter((n) => n !== dlg && n.nodeName !== "SCRIPT");
   function draw() {
     const l = lang(), S = SEC[l], t = TOPICS.find((x) => x.id === cur) || TOPICS[0];
     const li = (a) => `<ul>${a.map((s) => `<li>${esc(tx(s))}</li>`).join("")}</ul>`;
@@ -131,13 +154,22 @@
     if (!dlg) build();
     cur = TOPICS.some((t) => t.id === id) ? id : forPage();
     draw();
-    if (!dlg.open) { document.documentElement.classList.add("tp-lock"); dlg.showModal(); }
+    if (!dlg.open) {
+      document.documentElement.classList.add("tp-lock");
+      if (!opener || !document.contains(opener)) opener = document.querySelector(".shell-bar .shell-info") || document.querySelector("[data-topics]");
+      behind().forEach((n) => n.setAttribute("inert", ""));
+      dlg.showModal();
+      const first = dlg.querySelector(FOCUSABLE);
+      if (first) first.focus();
+    }
     try { history.replaceState(null, "", "#topics/" + cur); } catch { /* ignore */ }
   }
   function onClose() {
     document.documentElement.classList.remove("tp-lock");
+    behind().forEach((n) => n.removeAttribute("inert"));
     if (/^#topics\//.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch { /* ignore */ } }
-    if (opener && document.contains(opener)) opener.focus();
+    const back = opener && document.contains(opener) ? opener : document.querySelector(".shell-bar .shell-info");
+    if (back) back.focus();
   }
   function fromHash() { const m = /^#topics\/([\w-]+)/.exec(location.hash); if (m) show(m[1]); }
 
