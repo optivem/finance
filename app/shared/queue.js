@@ -3,7 +3,7 @@
 (function () {
   const S = {
     en: { high: "High", med: "Medium", low: "Low", conf: "confidence", pending: "Pending", approved: "Approved", rejected: "Rejected",
-      bulk: "Bulk", review: (n) => `Review and approve ${n}`, confirm: (n) => `Confirm: approve ${n}`, cancel: "Cancel",
+      bulk: "Bulk", review: (n) => `Review and confirm ${n}`, confirm: (n) => `Confirm: approve ${n}`, cancel: "Cancel",
       title: (n, noun, total) => `${n} high-confidence ${n === 1 ? noun[0] : noun[1]}, total ${total}`,
       sumTitle: (n, total) => `You are about to approve ${n} ${n === 1 ? "item" : "items"}, total ${total}.`,
       sumNote: "Only high-confidence items are included. Medium and low items stay for one-by-one review. Each item is logged separately and can be undone.",
@@ -13,7 +13,7 @@
       clearWhen: (t) => `Cleared at ${t}.`, clearNext: "Next", sample: "Load a sample item", sampleNote: "Adds one invented suggestion so you can try the queue again.",
       clearLog: (n, a, r) => `Queue cleared: all ${n} suggestions decided (${a} approved, ${r} rejected).`, cleared: "All clear" },
     sr: { high: "Visoka", med: "Srednja", low: "Niska", conf: "pouzdanost", pending: "Na čekanju", approved: "Odobreno", rejected: "Odbijeno",
-      bulk: "Grupno", review: (n) => `Pregledaj i odobri ${n}`, confirm: (n) => `Potvrdi: odobri ${n}`, cancel: "Odustani",
+      bulk: "Grupno", review: (n) => `Pregledaj i potvrdi ${n}`, confirm: (n) => `Potvrdi: odobri ${n}`, cancel: "Odustani",
       title: (n, noun, total) => `${n} ${noun[2]} visoke pouzdanosti, ukupno ${total}`,
       sumTitle: (n, total) => `Odobravate stavki: ${n}, ukupno ${total}.`,
       sumNote: "Uključene su samo stavke visoke pouzdanosti. Srednje i niske ostaju za pojedinačnu proveru. Svaka stavka se posebno beleži i može se poništiti.",

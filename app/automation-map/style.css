@@ -32,7 +32,7 @@ h3, h2.as-h3 { font-size: 15px; margin: 0 0 8px; }
 .q-win { background: var(--good-bg); border-right-width: 1px; border-bottom-width: 1px; }
 .q-bet { background: var(--ai-bg); border-bottom-width: 1px; }
 .q-fill { background: var(--bg); border-right-width: 1px; }
-.q-not { background: var(--warn-bg); }
+.q-not { background: var(--t-bg); }
 .q-win span, .q-bet span { top: 6px; }
 .q-fill span, .q-not span { bottom: 6px; }
 .q-win span, .q-fill span { left: 8px; }

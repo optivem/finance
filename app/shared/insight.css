@@ -9,7 +9,7 @@
 .ins-head b { min-width: 0; overflow-wrap: anywhere; }
 .ins-chip { font-size: 12px; border-radius: 99px; padding: 2px 10px; background: var(--t-info-bg); color: var(--t-info); white-space: nowrap; }
 .ins-chip.confirmed { background: var(--t-success-bg); color: var(--t-success); }
-.ins-chip.edited { background: var(--t-warn-bg); color: var(--t-warn); }
+.ins-chip.edited { background: var(--t-primary-subtle); color: var(--t-primary); }
 .ins-text { margin: 8px 0; overflow-wrap: anywhere; }
 .ins-basis { margin: 0 0 8px; }
 .ins-basis summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--t-primary); font-size: 14px; }

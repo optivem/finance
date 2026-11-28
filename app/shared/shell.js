@@ -12,19 +12,18 @@
 
   const TXT = {
     en: { app: "Finance", overview: "Overview", soon: "soon", menu: "Menu", about: "About these topics", modules: "Modules", stepsLbl: "Steps",
-      groups: { book: "Bookkeeping", tax: "Tax", close: "Close", review: "Review", ctrl: "Controlling", plan: "Planning" },
+      groups: { pay: "Payables", cash: "Cash & bank", tax: "Tax", close: "Close", ctrl: "Controlling" },
       items: { si: "Supplier invoices", br: "Bank reconciliation", ex: "Expense reports", vat: "VAT readiness", mc: "Month-end close tracker", je: "Journal entry testing", roles: "Roles and approval limits", cfo: "CFO dashboard", map: "Automation map" } },
     sr: { app: "Finansije", overview: "Pregled", soon: "uskoro", menu: "Meni", about: "O ovim temama", modules: "Moduli", stepsLbl: "Koraci",
-      groups: { book: "Knjigovodstvo", tax: "Porezi", close: "Zaključenje", review: "Provera", ctrl: "Kontroling", plan: "Planiranje" },
-      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Izveštaji o troškovima", vat: "Spremnost PDV prijave", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
+      groups: { pay: "Obaveze", cash: "Gotovina i banka", tax: "Porezi", close: "Zaključenje", ctrl: "Kontroling" },
+      items: { si: "Ulazne fakture", br: "Usklađivanje izvoda", ex: "Putni nalozi i troškovi", vat: "Spremnost PDV prijave", mc: "Praćenje zatvaranja meseca", je: "Testiranje knjiženja", roles: "Uloge i limiti odobravanja", cfo: "Dashboard za CFO", map: "Mapa automatizacije" } },
   };
   const NAV = [
-    ["book", [["si", "supplier-invoices"], ["br", "bank-reconciliation"], ["ex", null]]],
+    ["pay", [["si", "supplier-invoices"], ["ex", null]]],
+    ["cash", [["br", "bank-reconciliation"]]],
     ["tax", [["vat", "vat-readiness"]]],
-    ["plan", [["map", "automation-map"]]],
-    ["close", [["mc", "month-end-close"]]],
-    ["review", [["roles", "roles"], ["je", "journal-entry-testing"]]],
-    ["ctrl", [["cfo", "cfo-dashboard"]]],
+    ["close", [["mc", "month-end-close"], ["je", "journal-entry-testing"]]],
+    ["ctrl", [["cfo", "cfo-dashboard"], ["roles", "roles"], ["map", "automation-map"]]],
   ];
   const FLAG = {
     en: '<svg class="shell-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#C8102E" stroke-width="8"/></svg>',

@@ -87,14 +87,14 @@ tr:last-child td { border-bottom: 0; }
 .ai-side small { color: var(--muted); }
 .ai-btns { display: flex; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 10px; }
 .ai-btns .ok { background: var(--good); color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; }
-.ai-btns .no { background: transparent; color: var(--bad); border: 1px solid var(--bad); padding: 5px 12px; border-radius: 6px; }
+.ai-btns .no { background: transparent; color: var(--t-ink-2); border: 1px solid var(--t-muted); padding: 5px 12px; border-radius: 6px; }
 .link { background: none; border: 0; color: var(--accent); text-decoration: underline; font-size: 13px; }
 
 .bars { display: grid; gap: 10px; }
 .bar { display: grid; grid-template-columns: 140px 1fr 90px; gap: 10px; align-items: center; }
 .bar > div { height: 14px; background: var(--bg); border-radius: 99px; overflow: hidden; }
 .bar span { display: block; height: 100%; border-radius: 99px; }
-.b-manual { background: var(--warn); }
+.b-manual { background: var(--t-muted); }
 .b-auto { background: var(--good); }
 .bar b { text-align: right; font-variant-numeric: tabular-nums; }
 .per-month { margin: 4px 0 0; font-weight: 600; color: var(--good); }
@@ -282,7 +282,7 @@ footer a { color: var(--t-primary); }
 .testcard .kpis { margin-top: 10px; }
 .b-bad { background: var(--bad); }
 .testcard .bar { grid-template-columns: 240px 1fr 110px; }
-.thr { margin: 12px 0 0; padding: 8px 12px; background: var(--warn-bg); color: var(--warn); border-radius: var(--t-radius-btn); }
+.thr { margin: 12px 0 0; padding: 8px 12px; background: var(--t-bg); color: var(--t-ink-2); border-radius: var(--t-radius-btn); }
 .impact { display: grid; gap: 12px; margin-top: 8px; }
 .imp { display: grid; grid-template-columns: 240px 140px 1fr; gap: 4px 12px; align-items: center; }
 .imp-g svg { display: block; width: 140px; height: 32px; fill: var(--accent); }

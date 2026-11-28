@@ -18,7 +18,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .matrix-t th, .matrix-t td { text-align: left; padding: 10px; border-bottom: 1px solid var(--t-border); vertical-align: top; }
 .matrix-t thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); }
 .matrix-t tr.cur th, .matrix-t tr.cur td { background: var(--t-primary-subtle); }
-.matrix-t tr.ai th, .matrix-t tr.ai td { background: var(--t-warn-bg); }
+.matrix-t tr.ai th, .matrix-t tr.ai td { background: var(--t-primary-subtle); }
 .matrix-t th small, .matrix-t td small { display: block; font-weight: 400; color: var(--t-muted); }
 .yn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .yn.y { color: var(--t-success); }
@@ -26,7 +26,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .cards { display: none; gap: 12px; }
 .rcard { border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; }
 .rcard.cur { border-color: var(--t-primary); background: var(--t-primary-subtle); }
-.rcard.ai { background: var(--t-warn-bg); }
+.rcard.ai { background: var(--t-primary-subtle); }
 .rcard h3 { margin: 0 0 2px; font-size: 16px; }
 .rcard p { margin: 0 0 8px; color: var(--t-muted); font-size: 14px; }
 .rcard dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 10px; }

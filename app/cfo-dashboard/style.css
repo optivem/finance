@@ -89,14 +89,14 @@ tr:last-child td { border-bottom: 0; }
 .ai-side small { color: var(--muted); }
 .ai-btns { display: flex; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 10px; }
 .ai-btns .ok { background: var(--good); color: #fff; border: 0; padding: 10px 16px; min-height: 40px; border-radius: 6px; }
-.ai-btns .no { background: transparent; color: var(--bad); border: 1px solid var(--bad); padding: 9px 16px; min-height: 40px; border-radius: 6px; }
+.ai-btns .no { background: transparent; color: var(--t-ink-2); border: 1px solid var(--t-muted); padding: 9px 16px; min-height: 40px; border-radius: 6px; }
 .link { background: none; border: 0; color: var(--accent); text-decoration: underline; font-size: 13px; min-height: 40px; padding: 0 8px; }
 
 .bars { display: grid; gap: 10px; }
 .bar { display: grid; grid-template-columns: 140px 1fr 90px; gap: 10px; align-items: center; }
 .bar > div { height: 14px; background: var(--bg); border-radius: 99px; overflow: hidden; }
 .bar span { display: block; height: 100%; border-radius: 99px; }
-.b-manual { background: var(--warn); }
+.b-manual { background: var(--t-muted); }
 .b-auto { background: var(--good); }
 .bar b { text-align: right; font-variant-numeric: tabular-nums; }
 .per-month { margin: 4px 0 0; font-weight: 600; color: var(--good); }
@@ -255,16 +255,16 @@ footer a { color: var(--t-primary); }
 .charts .ax { stroke: var(--line); stroke-width: 1; }
 .charts .tc-bar { fill: var(--t-primary); opacity: .4; }
 .charts .tc-bar.now { opacity: 1; }
-.charts .bud { stroke: var(--t-cta); stroke-width: 2; stroke-dasharray: 3 2; }
-.charts .tc-line { fill: none; stroke: var(--t-cta); stroke-width: 2; stroke-linejoin: round; }
-.charts .tc-dot { fill: var(--t-cta); }
+.charts .bud { stroke: var(--t-primary); stroke-width: 2; stroke-dasharray: 3 2; }
+.charts .tc-line { fill: none; stroke: var(--t-primary); stroke-width: 2; stroke-linejoin: round; }
+.charts .tc-dot { fill: var(--t-primary); }
 .charts text { fill: var(--muted); font-size: 11px; font-family: var(--t-font); }
 .charts text.tv { fill: var(--ink); font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 10px 0 0; }
 .legend i { display: inline-block; vertical-align: middle; margin-right: 4px; }
 .sw-bar { width: 12px; height: 12px; background: var(--t-primary); border-radius: 2px; }
-.sw-line { width: 16px; height: 0; border-top: 2px solid var(--t-cta); }
-.sw-bud { width: 16px; height: 0; border-top: 2px dashed var(--t-cta); }
+.sw-line { width: 16px; height: 0; border-top: 2px solid var(--t-primary); }
+.sw-bud { width: 16px; height: 0; border-top: 2px dashed var(--t-primary); }
 
 tr.hot td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
 @media (max-width: 480px) { table.stack-table tr.hot { box-shadow: inset 3px 0 0 var(--warn); padding-left: 10px; } table.stack-table tr.hot td:first-child { box-shadow: none; } }
