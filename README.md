@@ -1,6 +1,6 @@
 # Finance
 
-One application for finance teams: bookkeeping, tax, payroll, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
+One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
 The workspace opens on a dashboard for November 2026 (VAT deadline 15 Dec 2026): six invented clients, one row each, with supplier invoices, bank reconciliation and VAT readiness per client. A left sidebar (a top bar and drawer on phones) groups the modules by the accountant's month. Modules marked "soon" are planned and are not links yet. Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
 
@@ -17,7 +17,7 @@ The deployable site lives in `app/`; the repo root only holds repo files (`READM
 | `/automation-map/` | Planning: ten finance processes of an invented firm scored 1-5 (hours, errors, rule clarity, data), an impact vs. effort quadrant matrix, a ranked list linking built demos and planned issues, CSV export. |
 | `/shared/` | `shell.js` + `shell.css` (app shell injected on every page, no build step), `theme.css` (tokens), `cyrillic.js`. |
 
-Planned modules (shown greyed in the sidebar): expense reports, payroll checks, month-end close tracker, journal entry testing (the finance team's pre-audit check), CFO dashboard.
+Planned modules (shown greyed in the sidebar): expense reports, month-end close tracker, journal entry testing (the finance team's pre-audit check), CFO dashboard.
 
 ## Screenshots
 
