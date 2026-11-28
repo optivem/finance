@@ -4,12 +4,20 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
   };
 
-  let lang = store.get("demo-lang") === "en" ? "en" : "sr";
+  let lang = store.get("demo-lang") === "sr" ? "sr" : "en";
   let screen = 0;
   const decisions = {}; // id -> "approved" | "rejected"
 
-  const t = () => T[lang];
-  const money = (n) => new Intl.NumberFormat(lang === "sr" ? "sr-Latn-RS" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  // Serbian strings are written in Latin script and shown in Cyrillic.
+  const cyrDeep = (v) => typeof v === "string" ? toCyrillic(v)
+    : Array.isArray(v) ? v.map(cyrDeep)
+    : typeof v === "function" ? (...a) => toCyrillic(v(...a))
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cyrDeep(x)]))
+    : v;
+  const DICT = { en: T.en, sr: cyrDeep(T.sr) };
+  const t = () => DICT[lang];
+  const tx = (s) => (lang === "sr" ? toCyrillic(s) : s);
+  const money = (n) => new Intl.NumberFormat(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   function table(el, cols, rows, numCol) {
@@ -36,9 +44,9 @@
       const level = a.conf >= 90 ? "high" : a.conf >= 75 ? "mid" : "low";
       return `<article class="ai ${d || ""} ${a.flag ? "flag" : ""}">
         <div class="ai-main">
-          <div class="ai-kind">${esc(a[lang].kind)}</div>
-          <div class="ai-line"><strong>${esc(a.payer)}</strong> · ${money(a.amount)} RSD → <span class="mono">${esc(a.target)}</span></div>
-          <p>${esc(a[lang].reason)}</p>
+          <div class="ai-kind">${esc(tx(a[lang].kind))}</div>
+          <div class="ai-line"><strong>${esc(tx(a.payer))}</strong> · ${money(a.amount)} RSD → <span class="mono">${esc(a.target)}</span></div>
+          <p>${esc(tx(a[lang].reason))}</p>
         </div>
         <div class="ai-side">
           <div class="conf ${level}"><span style="width:${a.conf}%"></span></div>
@@ -71,14 +79,15 @@
       `<div class="bar"><label>${L.timeAuto}</label><div><span class="b-auto" style="width:${(autoMin / manualMin) * 100}%"></span></div><b>${fmt(autoMin)}</b></div>` +
       `<p class="per-month">${L.perMonth(Math.round(((manualMin - autoMin) * 22) / 60))}</p>`;
     document.getElementById("caught").innerHTML = AI.filter((a) => a.flag)
-      .map((a) => `<li><strong>${esc(a[lang].kind)}</strong> — ${esc(a.payer)}, ${money(a.amount)} RSD</li>`).join("");
-    document.getElementById("flow").innerHTML = FLOW[lang].map((s) => `<li>${esc(s)}</li>`).join("");
-    document.getElementById("rai").innerHTML = RAI[lang].map((s) => `<li>${esc(s)}</li>`).join("");
+      .map((a) => `<li><strong>${esc(tx(a[lang].kind))}</strong> — ${esc(tx(a.payer))}, ${money(a.amount)} RSD</li>`).join("");
+    document.getElementById("flow").innerHTML = FLOW[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
+    document.getElementById("rai").innerHTML = RAI[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
   }
 
   function render() {
     const L = t();
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
+    document.title = `${L.appName} · demo`;
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = L[el.dataset.i18n]; });
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
 
@@ -87,21 +96,21 @@
     document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", +el.dataset.screen === screen));
 
     table(document.getElementById("tblBank"), ["date", "payer", "ref", "amount"],
-      BANK_PREVIEW.map((r) => ({ ...r, payer: esc(r.payer), amount: money(r.amount) })), "amount");
+      BANK_PREVIEW.map((r) => ({ ...r, payer: esc(tx(r.payer)), amount: money(r.amount) })), "amount");
     table(document.getElementById("tblErp"), ["doc", "customer", "invoice", "amount", "due"],
-      ERP_PREVIEW.map((r) => ({ ...r, doc: `<span class="mono">${r.doc}</span>`, amount: money(r.amount) })), "amount");
+      ERP_PREVIEW.map((r) => ({ ...r, customer: esc(tx(r.customer)), doc: `<span class="mono">${r.doc}</span>`, amount: money(r.amount) })), "amount");
 
     kpis(document.getElementById("kpiAuto"), [
       [L.kTx, 42], [L.kAuto, AUTO.length, "good"], [L.kAi, AI.length, "ai"], [L.kManual, MANUAL.length, "warn"],
     ]);
     const shown = 10;
     table(document.getElementById("tblAuto"), ["payer", "ref", "invoice", "amount", "rule"],
-      AUTO.slice(0, shown).map((r) => ({ payer: esc(r.payer), ref: `<span class="mono">${r.ref}</span>`, invoice: r.invoice, amount: money(r.amount), rule: `<span class="tag approved">#${r.rule}</span>` })), "amount");
+      AUTO.slice(0, shown).map((r) => ({ payer: esc(tx(r.payer)), ref: `<span class="mono">${r.ref}</span>`, invoice: r.invoice, amount: money(r.amount), rule: `<span class="tag approved">#${r.rule}</span>` })), "amount");
     document.getElementById("autoMore").textContent = L.shownOf(shown, AUTO.length);
 
     renderAi();
     table(document.getElementById("tblManual"), ["payer", "amount", "ref", "reason", "owner"],
-      MANUAL.map((m) => ({ payer: esc(m.payer), amount: money(m.amount), ref: esc(m.ref), reason: esc(m[lang].reason), owner: `<span class="tag">${esc(m[lang].owner)}</span>` })), "amount");
+      MANUAL.map((m) => ({ payer: esc(tx(m.payer)), amount: money(m.amount), ref: esc(tx(m.ref)), reason: esc(tx(m[lang].reason)), owner: `<span class="tag">${esc(tx(m[lang].owner))}</span>` })), "amount");
     renderResult();
   }
 
