@@ -1,0 +1,437 @@
+{
+  "appName": "VAT return readiness",
+  "appSub": "Tax advisory · automation demo",
+  "steps": [
+    "Clients",
+    "SEF vs. ledger",
+    "AI suggestions",
+    "Draft return",
+    "Result"
+  ],
+  "s1Title": "1. VAT return readiness per client",
+  "s1Lead": "For November 2026 we compare each client's purchase and sales ledger with SEF. The VAT return is due on 15 December 2026. Every difference has to be resolved before the return is prepared.",
+  "kClients": "Clients",
+  "kDiffs": "Differences",
+  "kReady": "Average readiness",
+  "kDeadline": "Filing deadline",
+  "overviewTitle": "Clients and VAT period",
+  "runBtn": "Compare with SEF →",
+  "s2Title": "2. SEF vs. ledger: matching by rules",
+  "s2Lead": "Rules pair every SEF document with a ledger entry. Whatever does not match becomes a difference of one of six types.",
+  "rulesTitle": "Matching rules",
+  "rule1": "Key: tax ID and invoice number, ignoring spaces and dashes",
+  "rule2": "Amount: net and VAT agree within 0.50 RSD",
+  "rule3": "Period: supply date and invoice date fall in November 2026",
+  "rule4": "Duplicate: the same invoice booked twice",
+  "rule5": "Reverse charge: service from a foreign (EUR) supplier without VAT accounted for",
+  "matchTitle": "Matching per client",
+  "diffTitle": "Differences the rules could not resolve",
+  "matched": "Matched",
+  "differs": "Differences",
+  "s3Title": "3. AI suggestions on the differences",
+  "s3Lead": "For each difference the AI suggests a resolution with a reason and a confidence. The accountant's decision changes the client's readiness and the draft return.",
+  "guard": "The AI posts nothing and files nothing. Suggestions below 70% confidence are flagged for checking. Every decision is logged.",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "undo": "Undo",
+  "confidence": "Confidence",
+  "suggestion": "Suggestion",
+  "check": "Check",
+  "lowWarn": "Confidence below 70%: check the document before deciding.",
+  "effect": "Effect on draft",
+  "effIn": "input VAT",
+  "effOut": "output VAT",
+  "effNone": "no effect on the figures",
+  "and": "and",
+  "s4Title": "4. Draft VAT return per client",
+  "s4Lead": "A simplified PPPDV summary and the key POPDV boxes, calculated from the ledger and the decisions you made.",
+  "draftBanner": "Draft for review, never filed. Box labels are simplified for the demo.",
+  "pppdv": "PPPDV summary (draft)",
+  "popdv": "POPDV key boxes (draft)",
+  "rowOut": "Output VAT",
+  "rowIn": "Input VAT (deduction)",
+  "rowNet": "VAT payable (minus = refund)",
+  "asBooked": "As booked",
+  "draft": "Draft after decisions",
+  "box": "Box",
+  "descr": "Description",
+  "base": "Base",
+  "vat": "VAT",
+  "b32": "Supplies at the standard rate (20%)",
+  "b34": "Supplies at the reduced rate (10%)",
+  "b36": "Total output VAT (3.2 + 3.4 + 3a)",
+  "b3a": "Services from abroad, recipient accounts for VAT",
+  "b8a": "Domestic purchases, standard rate (20%)",
+  "b8g": "Domestic purchases, reduced rate (10%)",
+  "b8e": "Services from abroad, deduction of accounted VAT",
+  "b9": "Total input VAT (8a + 8g + 8e)",
+  "s5Title": "5. Result",
+  "s5Lead": "The effect for the whole firm: each client's readiness, time saved and an audit-ready decision log.",
+  "kDiffsAll": "Differences",
+  "kApproved": "AI suggestions approved",
+  "kOpen": "For manual handling",
+  "kSaved": "Time saved",
+  "kCheck": "Flagged for checking",
+  "timeTitle": "Time per client per month",
+  "timeManual": "Manual comparison",
+  "timeAuto": "With automation",
+  "timeNote": "Demo estimate: 2.5 min per invoice by hand, versus rules, difference review and a draft.",
+  "readyTitle": "Readiness per client",
+  "caughtTitle": "Risks caught before filing",
+  "auditTitle": "Decision log",
+  "auditLead": "Every decision is logged: time, user, client and document. The AI never posts or files on its own.",
+  "auditEmpty": "No decisions yet. Approve or reject a suggestion on the AI suggestions screen.",
+  "undone": "Undone",
+  "flowTitle": "The same flow in Power Automate",
+  "raiTitle": "Responsible AI",
+  "helpLink": "How to use this",
+  "needTitle": "From need to requirement",
+  "needNeed": "Business need",
+  "needStories": "User stories",
+  "gGiven": "Given",
+  "gWhen": "When",
+  "gThen": "Then",
+  "needIn": "Inputs",
+  "needOut": "Outputs",
+  "needLayout": "ERP posting file layout (CSV, UTF-8, separator ;)",
+  "fldName": "Field",
+  "fldType": "Type",
+  "fldEx": "Example",
+  "needReplaces": "Replaces",
+  "aiSetTitle": "How the AI is set up and tested",
+  "promptTitle": "The instruction the AI step receives",
+  "testTitle": "Tested before go-live",
+  "testNote": "Offline test on historical cases, not a live model. The cases are invented.",
+  "tCases": "Cases in the test set",
+  "tAcc": "Accuracy vs. the accountant's decision",
+  "tCorrect": "Correct",
+  "tFP": "False positives (flagged, but fine)",
+  "tFN": "False negatives (missed)",
+  "impactTitle": "Impact since go-live",
+  "impactNote": "June to November 2026, invented figures for the demo.",
+  "impReasons": "Top reasons a person rejects an AI suggestion",
+  "impReason": "Reason",
+  "impCount": "Times",
+  "impFix": "Improvement proposed",
+  "help": {
+    "title": "How to use this demo",
+    "lead": "Six steps from the client overview to the export. Each step opens the matching screen.",
+    "open": "Open screen",
+    "backLink": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "steps": [
+      [
+        "Open the client overview",
+        "See each client, the VAT period, the deadline and how ready the return is."
+      ],
+      [
+        "Run the SEF comparison",
+        "Rules pair every SEF document with a ledger entry. The rest become differences."
+      ],
+      [
+        "Review each AI suggestion",
+        "Read the reason and the confidence, then approve or reject. Items below 70% are flagged."
+      ],
+      [
+        "Check the draft return",
+        "PPPDV and POPDV follow your decisions. The draft is never filed."
+      ],
+      [
+        "Read the result",
+        "See the time saved, the risks caught and the decision log."
+      ],
+      [
+        "Export to Excel",
+        "Use the export button on the result screen. The CSV opens in Excel with the separator ;."
+      ]
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "print": "Print this page",
+    "cheat": [
+      [
+        "Deadline",
+        "The VAT return for November 2026 is due on 15 December 2026."
+      ],
+      [
+        "Confidence",
+        "70% or more: normal. Below 70%: check the document first."
+      ],
+      [
+        "Approve",
+        "Applies the suggestion to the draft and writes a line to the decision log."
+      ],
+      [
+        "Reject",
+        "Leaves the item as booked. It stays open for manual handling."
+      ],
+      [
+        "Undo",
+        "Takes back a decision. The undo is logged too."
+      ],
+      [
+        "Draft",
+        "The return is a draft for review and is never filed from this tool."
+      ],
+      [
+        "Export",
+        "CSV with the differences, the draft figures and the decision log."
+      ]
+    ],
+    "faqTitle": "Questions and answers",
+    "faq": [
+      [
+        "What do I do when the AI is unsure?",
+        "Items below 70% confidence are flagged. Open the document, check the point in the reason (for example the delivery date or the delivery notes), then approve, reject or ask the client. Never approve a flagged item without looking at the document."
+      ],
+      [
+        "How do I undo an approval?",
+        "On the AI suggestions screen, press Undo next to the decision. The draft return and the readiness go back to the booked figures, and the undo is added to the decision log."
+      ],
+      [
+        "Does the AI file the return?",
+        "No. The AI only suggests. The draft is marked as a draft and a person files the return outside this demo."
+      ],
+      [
+        "Where can I see who decided what?",
+        "On the result screen, in the decision log: time, user, client and document. The CSV export contains it too."
+      ],
+      [
+        "Why do I see a difference that I think is fine?",
+        "The rules are strict. Reject the suggestion; the item stays as booked and is counted as open for manual handling."
+      ]
+    ]
+  },
+  "back": "← Back",
+  "next": "Next →",
+  "export": "Export to Excel (CSV)",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "cols": {
+    "client": "Client",
+    "period": "VAT period",
+    "deadline": "Deadline",
+    "ledger": "Ledger documents",
+    "sef": "SEF documents",
+    "diffs": "Differences",
+    "ready": "Readiness",
+    "doc": "Document",
+    "sefAmt": "SEF (net / VAT)",
+    "ledAmt": "Ledger (net / VAT)",
+    "type": "Difference type",
+    "matched": "Matched",
+    "differs": "Differences"
+  },
+  "period": "November 2026",
+  "deadlineVal": "15 Dec 2026",
+  "missing": "none",
+  "types": {
+    "ml": "Missing in ledger",
+    "ms": "Missing in SEF",
+    "dup": "Duplicate",
+    "mm": "Amount / VAT mismatch",
+    "wp": "Wrong period",
+    "rc": "Reverse charge (EUR supplier)"
+  },
+  "openNote": "{{o}} of {{n}} differences for this client are not yet approved. Those items are in the draft as booked.",
+  "openNoteNone": "All differences for this client are resolved by approval.",
+  "perMonth": "About {{h}} h saved per month for the firm, {{avg}} h per client on average.",
+  "tThr": "Below {{n}}% confidence an item goes to a person to check.",
+  "ins": {
+    "diffsLabel": "Differences",
+    "diffsText": "{{all}} differences across {{hit}} clients, {{open}} still open; {{miss}} of them are invoices in SEF that were never booked.",
+    "bAll": "All differences",
+    "bOpen": "Still open",
+    "bMiss": "In SEF, not booked",
+    "bHit": "Clients with differences",
+    "readyLabel": "Average readiness",
+    "readyText": "Average readiness is {{avg}}%; most clients have nearly every invoice matched, and the differences sit with a few of them.",
+    "bAvg": "Average"
+  },
+  "diffs": {
+    "d1": {
+      "suggestion": "Book the invoice in November and deduct the input VAT.",
+      "reason": "Received through SEF on 18 Nov, dated 17 Nov. No ledger entry found for this tax ID and number."
+    },
+    "d2": {
+      "suggestion": "Reverse the second entry and keep the one that matches SEF.",
+      "reason": "Booked twice: once from SEF, once from an email PDF with the number written 'SV 3391'. A partial delivery could also explain two entries, so check the delivery notes."
+    },
+    "d3": {
+      "suggestion": "Move to December; no input VAT deduction in the November return.",
+      "reason": "Invoice dated 3 Dec but booked in November. Goods were delivered on 29 Nov, so the VAT point could be November. Needs a person to decide."
+    },
+    "d4": {
+      "suggestion": "Correct the ledger to the SEF amount: net 1,240,000 and VAT 124,000.",
+      "reason": "Digits transposed when booking (1,420,000 instead of 1,240,000). VAT of 10% matches the SEF document."
+    },
+    "d5": {
+      "suggestion": "Hold the input VAT deduction until the supplier issues the SEF e-invoice.",
+      "reason": "Booked from a PDF but no e-invoice exists in SEF. Input VAT needs an invoice in SEF. Ask the supplier to issue it."
+    },
+    "d6": {
+      "suggestion": "Book reverse charge: output VAT 28,128 RSD and the same amount as input VAT.",
+      "reason": "Hosting service from an EUR supplier (1,200 EUR at 117.20), booked as an expense without VAT. The client owes the output VAT and may deduct it as input VAT, so the payable amount does not change."
+    },
+    "d7": {
+      "suggestion": "Book the sales invoice; output VAT at 10% is added to the return.",
+      "reason": "Accommodation invoice issued through SEF on 24 Nov. Not in the sales ledger."
+    },
+    "d8": {
+      "suggestion": "Correct the ledger VAT to 42,000 (20%).",
+      "reason": "Booked with 10% VAT, but the SEF document shows the standard rate of 20% for this service."
+    },
+    "d9": {
+      "suggestion": "Move to December and remove the 370,000 input VAT from the November return.",
+      "reason": "Invoice dated 1 Dec, booked in November. Delivery on 28 Nov may put the VAT point in November. Large amount, so a person should confirm."
+    },
+    "d10": {
+      "suggestion": "Hold the input VAT deduction until the e-invoice appears in SEF.",
+      "reason": "Booked from a scanned paper invoice. SEF has no matching e-invoice for this supplier and number."
+    },
+    "d11": {
+      "suggestion": "Reverse the second entry.",
+      "reason": "Same supplier, number and amount booked twice, 5 days apart. Two deliveries with identical amounts are possible, so check the delivery notes."
+    },
+    "d12": {
+      "suggestion": "Correct the ledger VAT to 146,000.",
+      "reason": "Booked with 10% VAT instead of 20%. SEF shows 146,000 on a net of 730,000."
+    },
+    "d13": {
+      "suggestion": "Book the invoice in November and deduct the input VAT.",
+      "reason": "In SEF since 26 Nov, with a signed delivery note on file. Not yet in the ledger."
+    },
+    "d14": {
+      "suggestion": "Book reverse charge: output VAT 79,696 RSD and the same amount as input VAT.",
+      "reason": "Equipment calibration service from an EUR supplier (3,400 EUR at 117.20), booked without VAT. Output VAT is owed and deductible, so the payable amount does not change."
+    },
+    "d15": {
+      "suggestion": "Correct the ledger output VAT to 115,000 (10%).",
+      "reason": "Medicines are taxed at 10%, the ledger used 20%. The SEF invoice shows 115,000."
+    },
+    "d16": {
+      "suggestion": "Move to October and check whether the October return needs a correction.",
+      "reason": "Invoice dated 28 Oct but booked in November. Output VAT in the wrong month is a risk. The October return may already be filed."
+    }
+  },
+  "flow": [
+    "Trigger: Recurrence on the 1st working day of the month",
+    "Loop: for each client",
+    "Get the ledger and POPDV data (ERP) and the SEF documents",
+    "Rule checks: tax ID, invoice number, amount and period (Power Automate expressions)",
+    "AI step: explains each anomaly and gives a confidence (Claude)",
+    "Approvals step: the tax accountant approves or rejects (Teams)",
+    "Write the decision to the decision log (SharePoint list)",
+    "Notify the client lead (Teams message)"
+  ],
+  "rai": [
+    "The AI never posts or files a return, it only suggests.",
+    "Every suggestion has a reason and a confidence.",
+    "Below 70% confidence a suggestion is flagged for checking the document.",
+    "Every decision is logged: who, when, what.",
+    "The draft is clearly marked and is never filed from this tool."
+  ],
+  "need": {
+    "need": "Every month accountants compare each client's ledger with SEF by hand; the differences should be found by rules, the AI should suggest a resolution, and an accountant should always make the decision.",
+    "stories": [
+      {
+        "s": "As an accountant I want to see every SEF vs. ledger difference per client.",
+        "g": "a client has invoices in SEF and in the ledger for November",
+        "w": "I run the comparison",
+        "t": "I see the matched documents and a list of differences with their type"
+      },
+      {
+        "s": "As an accountant I want a suggested resolution with a reason and a confidence.",
+        "g": "there is a difference",
+        "w": "I open the AI suggestions",
+        "t": "each suggestion shows a reason, the effect on the draft and a confidence"
+      },
+      {
+        "s": "As an accountant I want low-confidence items checked by a person.",
+        "g": "the confidence is below 70%",
+        "w": "the suggestion is shown",
+        "t": "it is flagged so the document is checked before I decide"
+      },
+      {
+        "s": "As a tax adviser I want a draft return that changes with the decisions.",
+        "g": "I approve a suggestion",
+        "w": "I open the draft return",
+        "t": "the PPPDV and POPDV boxes reflect the approved change, and the draft is never filed"
+      },
+      {
+        "s": "As an auditor I want a log of every decision.",
+        "g": "an accountant approves, rejects or undoes a suggestion",
+        "w": "I open the result",
+        "t": "I see the time, user, client and document"
+      }
+    ],
+    "inputs": [
+      "Purchase and sales ledger per client (ERP export)",
+      "SEF documents for the period",
+      "Master data: tax IDs, VAT rates"
+    ],
+    "outputs": [
+      "List of differences with an AI suggestion",
+      "Draft PPPDV and POPDV",
+      "Posting file for the ERP",
+      "Decision log"
+    ],
+    "replaces": "Replaces the Excel workbook \"VAT control\", sheet \"Differences\", columns A–G: Client, Invoice, SEF amount, Ledger amount, Difference, Note, Status."
+  },
+  "prompt": "You assist a tax accountant who prepares a VAT return in Serbia. You receive one difference between SEF and the client's ledger: both amounts, the supplier, the dates and the difference type. Suggest one resolution in one sentence, give the reason in two sentences at most, and give a confidence from 0 to 100. If the documents do not settle the question, say what to check and give a confidence below 70. Never post, never file, never change a document. The accountant decides.",
+  "impact": {
+    "months": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "metrics": {
+      "hours": "Hours saved per month",
+      "err": "Manual-error rate",
+      "auto": "Share automated",
+      "ovr": "Override rate (a person rejects the AI)"
+    },
+    "reasons": [
+      {
+        "reason": "The delivery date, not the invoice date, decides the VAT period",
+        "fix": "Add the delivery-note date to the AI input"
+      },
+      {
+        "reason": "The supplier writes invoice numbers in a different format",
+        "fix": "Normalise invoice numbers before matching"
+      },
+      {
+        "reason": "The amount is within the rounding tolerance",
+        "fix": "Review the 0.50 RSD tolerance rule with the senior accountant"
+      }
+    ]
+  },
+  "sectors": {
+    "c1": "Agriculture",
+    "c2": "Healthcare",
+    "c3": "Hospitality",
+    "c4": "Energy",
+    "c5": "Construction",
+    "c6": "Pharma"
+  },
+  "privacy": {
+    "title": "Data protection: what the AI sees",
+    "leaves": "What leaves the firm",
+    "leavesText": "Only pseudonymised fields go to the AI step. Source documents, bank files and ledgers stay in the firm's systems.",
+    "masked": "Masked before the AI step",
+    "where": "Where it runs",
+    "whereText": "In the firm's own cloud tenant in the EU. AI inputs are not kept and are not used for training.",
+    "retention": "Retention",
+    "retentionText": "The decision log is kept for the statutory retention period, then deleted.",
+    "access": "Who can see the decision log",
+    "accessText": "The client lead and the reviewer. The client gets an export on request.",
+    "rule": "The AI never posts. Every posting is approved by a person and logged.",
+    "f": {
+      "name": "Names of people and companies → a code",
+      "pib": "Tax IDs (PIB, JMBG) → a code"
+    }
+  }
+}

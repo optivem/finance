@@ -1,0 +1,266 @@
+{
+  "appName": "CFO dashboard",
+  "steps": [
+    "Clients",
+    "Client view",
+    "Variance comments",
+    "Management pack"
+  ],
+  "helpLink": "How to use this",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "guard": "The AI only drafts comments. It never posts and never changes a number: the controller accepts, edits or rejects every comment, and every decision is logged.",
+  "s0Title": "1. November 2026 by client",
+  "s0Lead": "One card per client: the headline figures against budget and against October, with a traffic light for each. Open a client to see the trend and the budget table.",
+  "kClients": "Clients",
+  "kFlagged": "Variances to explain",
+  "kReview": "Comments to review",
+  "kSaved": "Hours saved this month",
+  "clientsTitle": "Clients, November 2026",
+  "kpi": {
+    "rev": "Revenue",
+    "gm": "Gross margin",
+    "ebitda": "EBITDA",
+    "cash": "Cash",
+    "dso": "Days to collect (DSO)",
+    "dpo": "Days to pay (DPO)"
+  },
+  "vsBud": "vs budget",
+  "vsOct": "vs October",
+  "light": {
+    "g": "On track",
+    "a": "Watch",
+    "r": "Off track"
+  },
+  "lightNote": "Traffic light against budget: on track within 3% (1 pp for margin, 2 days for DSO and DPO), watch up to 10% (3 pp, 5 days), off track beyond that. The label is written out, colour is not the only signal.",
+  "open": "Open",
+  "toReview": "{{n}} to review",
+  "noneToExplain": "Nothing to explain",
+  "packReady": "Pack ready",
+  "offTrack": "{{n}} off track",
+  "s1Title": "2. Client view",
+  "s1Lead": "Headline figures, the twelve-month trend and budget against actual by P&L line. Amounts are in RSD.",
+  "pick": "Client",
+  "sector": "Sector",
+  "trendTitle": "Twelve months, December 2025 to November 2026",
+  "trendRev": "Revenue, million RSD",
+  "trendGm": "Gross margin, %",
+  "trendLegend": "Dashed mark: November budget",
+  "trendAlt": "Bar chart of monthly revenue for {{name}}, from {{first}} million RSD in December 2025 to {{last}} million RSD in November 2026.",
+  "gmAlt": "Line chart of gross margin for {{name}}, from {{first}}% to {{last}}%.",
+  "budTitle": "Budget against actual, November 2026",
+  "cols": {
+    "line": "P&L line",
+    "budget": "Budget",
+    "actual": "Actual",
+    "diff": "Variance",
+    "pct": "Variance %",
+    "flag": "Comment"
+  },
+  "lines": {
+    "rev": "Revenue",
+    "cogs": "Cost of goods",
+    "gp": "Gross profit",
+    "staff": "Staff cost",
+    "other": "Other operating cost",
+    "ebitda": "EBITDA"
+  },
+  "fav": "favourable",
+  "unfav": "unfavourable",
+  "flagYes": "AI comment",
+  "flagNo": "Within threshold",
+  "flagCalc": "Calculated",
+  "thrNote": "A variance gets an AI comment only when it is above ±10% and above ±500,000 RSD. Smaller ones are left alone.",
+  "next": "Next",
+  "back": "Back",
+  "s2Title": "3. Variance comments",
+  "s2Lead": "The AI drafted a comment for each variance above the threshold, with the accounts behind it and a confidence. Accept, edit or reject each one.",
+  "s2None": "No variance above the threshold for this client, so there is nothing to comment on.",
+  "accept": "Accept",
+  "edit": "Edit",
+  "reject": "Reject",
+  "undo": "Undo",
+  "save": "Save",
+  "cancel": "Cancel",
+  "editLabel": "Edit the comment",
+  "reason": "Reason",
+  "conf": "Confidence",
+  "lowFlag": "Low confidence: check the accounts before you accept. The AI is not sure of the cause.",
+  "status": {
+    "pending": "To review",
+    "accepted": "Accepted",
+    "edited": "Edited",
+    "rejected": "Rejected"
+  },
+  "left": "Left to the controller: no comment goes into the pack.",
+  "againstBud": "against budget",
+  "ins": {
+    "rev": "{{name}} billed {{v}} RSD in November: {{b}} against budget and {{o}} against October.",
+    "cash": "Cash is {{v}} RSD ({{b}} against budget). Customers pay in {{d}} days; the budget assumed {{db}}."
+  },
+  "s3Title": "4. Management pack and time saved",
+  "s3Lead": "Accepted and edited comments form the management pack notes for each client. Rejected ones are left to the controller. The log and the CSV are audit-ready.",
+  "kDecided": "Comments decided",
+  "kNotes": "Notes in the pack",
+  "kLeft": "Left to controller",
+  "kHours": "Hours saved",
+  "kPct": "Time saved",
+  "packTitle": "Management pack notes, November 2026",
+  "packEmpty": "No accepted comment yet. Decide the comments in step 3.",
+  "packNone": "Nothing above the threshold, no notes needed.",
+  "packTag": {
+    "accepted": "AI draft, accepted",
+    "edited": "AI draft, edited by controller"
+  },
+  "timeTitle": "Time to prepare the monthly pack",
+  "tc": {
+    "client": "Client",
+    "before": "Before",
+    "after": "After",
+    "saved": "Saved",
+    "state": "Pack"
+  },
+  "timeBefore": "Before: spreadsheets and e-mails",
+  "timeAfter": "After: AI draft and review",
+  "timeNote": "Estimate for this demo: fixed review time per client plus 15 minutes per comment and 30 minutes extra for every comment the controller writes by hand.",
+  "flowTitle": "How it works",
+  "flow": [
+    "The ledger figures for the month are compared with budget by P&L line.",
+    "Rule: a variance above ±10% and ±500,000 RSD needs a comment. Nothing else does.",
+    "The AI drafts the comment from the account postings and gives a confidence.",
+    "The controller accepts, edits or rejects. Only then does it enter the pack."
+  ],
+  "raiTitle": "Responsible AI",
+  "rai": [
+    "The AI never posts and never changes a figure. It only writes a sentence.",
+    "Every comment names the accounts behind it, so the controller can check it.",
+    "Low confidence is flagged and is never presented as a fact.",
+    "Every decision is logged with time, user and before and after.",
+    "A rejected comment stays out of the pack: the controller writes it by hand."
+  ],
+  "auditTitle": "Decision log",
+  "auditLead": "Every accept, edit, reject and undo with time, user and status change. Newest first.",
+  "auditEmpty": "No decisions yet. Decide a comment in step 3.",
+  "auditAct": {
+    "accepted": "Accepted",
+    "edited": "Edited",
+    "rejected": "Rejected",
+    "undone": "Undone"
+  },
+  "auditUser": "Jelena Marić (controller)",
+  "export": "Export CSV",
+  "help": {
+    "title": "How to use this",
+    "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
+    "open": "Open the demo",
+    "back": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "go": "Go to step",
+    "steps": [
+      {
+        "t": "Read the overview",
+        "d": "Six clients, each with six headline figures against budget and October, and a traffic light."
+      },
+      {
+        "t": "Open a client",
+        "d": "See the twelve-month trend and the budget table. Variances above the threshold are marked."
+      },
+      {
+        "t": "Decide the AI comments",
+        "d": "Read the reason and the confidence, then accept, edit or reject. You can undo."
+      },
+      {
+        "t": "Check the pack and export",
+        "d": "Accepted comments form the pack notes. See the time saved and the log, and export the CSV."
+      }
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "print": "Print the cheat sheet",
+    "cheat": [
+      "A comment is drafted only above ±10% and ±500,000 RSD.",
+      "The AI drafts, the controller decides, nothing is posted.",
+      "Low confidence is flagged: check the accounts first.",
+      "Accept, Edit and Reject all go to the log with time and user.",
+      "Rejected means the controller writes the note by hand.",
+      "CSV export: semicolon, UTF-8, opens in Excel."
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Why does a client have no comments?",
+        "a": "Its variances are below the threshold. Solar Istok has a 24% overspend on other costs, but it is only 0.45 million RSD, under the 500,000 RSD floor."
+      },
+      {
+        "q": "What if the AI is unsure?",
+        "a": "Do not accept it as is. Check the accounts named in the reason, edit the text or reject it and write the note yourself."
+      },
+      {
+        "q": "Does the AI change any number?",
+        "a": "No. It writes a sentence about figures that already exist in the ledger."
+      },
+      {
+        "q": "Where do I see who decided what?",
+        "a": "In step 4, in the decision log. The same lines are in the CSV."
+      }
+    ]
+  },
+  "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov"
+  ],
+  "sectors": {
+    "c1": "Agriculture",
+    "c2": "Healthcare",
+    "c3": "Hospitality",
+    "c4": "Energy",
+    "c5": "Construction",
+    "c6": "Pharma"
+  },
+  "comments": {
+    "c1-rev": {
+      "text": "Revenue is 9.3 M RSD (15%) above budget. The autumn harvest was delivered two weeks earlier than planned, so grain sales planned for December were invoiced in November.",
+      "reason": "Accounts 6010 Sales of grain (+7.1 M) and 6020 Sales of oilseeds (+2.2 M); five delivery notes dated 17 to 24 November."
+    },
+    "c1-cogs": {
+      "text": "Cost of goods is 6.6 M RSD (16%) above budget, in line with the higher volume sold. Gross margin is 0.7 pp below budget.",
+      "reason": "Accounts 5010 Cost of grain sold (+5.0 M) and 5040 Drying and storage (+1.6 M)."
+    },
+    "c2-staff": {
+      "text": "Staff cost is 1.1 M RSD (11%) above budget: two nurses hired in October now cost a full month, and the new clinic hours bring overtime.",
+      "reason": "Accounts 5200 Salaries (+0.8 M) and 5230 Overtime pay (+0.3 M)."
+    },
+    "c3-rev": {
+      "text": "Revenue is 4.8 M RSD (17%) below budget: occupancy fell to 41% after the season ended, against 52% in the budget.",
+      "reason": "Accounts 6110 Room revenue (-3.9 M) and 6120 Restaurant revenue (-0.9 M)."
+    },
+    "c3-cogs": {
+      "text": "Cost of goods is 1.5 M RSD (14%) below budget. It follows the lower restaurant and minibar sales, so it is not a saving.",
+      "reason": "Accounts 5110 Food and beverage (-1.2 M) and 5120 Laundry and supplies (-0.3 M)."
+    },
+    "c3-other": {
+      "text": "Other operating cost is 0.9 M RSD (15%) above budget. The likely cause is the early heating season, but the invoice is not matched yet.",
+      "reason": "Accounts 5420 Utilities (+0.7 M) and 5470 Maintenance (+0.2 M); the heating invoice is still unmatched."
+    },
+    "c5-rev": {
+      "text": "Revenue is 8.5 M RSD (16%) below budget. Two milestones on the bridge contract moved to December. The AI cannot tell whether the work is late or only the invoice.",
+      "reason": "Account 6210 Construction contracts (-8.5 M); milestone invoices 22 and 23 were not issued."
+    },
+    "c5-other": {
+      "text": "Other operating cost is 1.4 M RSD (40%) above budget because of an equipment repair and a contractual penalty on one site.",
+      "reason": "Accounts 5460 Equipment repairs (+0.9 M) and 5490 Contractual penalties (+0.5 M)."
+    },
+    "c6-cogs": {
+      "text": "Cost of goods is 2.1 M RSD (12%) above budget while revenue is only 3.6% higher: an imported active ingredient became more expensive.",
+      "reason": "Accounts 5020 Raw materials (+1.8 M) and 5030 Packaging (+0.3 M)."
+    }
+  }
+}

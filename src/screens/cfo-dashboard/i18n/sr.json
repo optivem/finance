@@ -1,0 +1,266 @@
+{
+  "appName": "Dashboard za CFO",
+  "steps": [
+    "Klijenti",
+    "Pregled klijenta",
+    "Komentari odstupanja",
+    "Izveštaj za upravu"
+  ],
+  "helpLink": "Kako se koristi",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "guard": "AI samo piše nacrt komentara. Nikad ne knjiži i ne menja nijedan broj: kontroler prihvata, menja ili odbija svaki komentar, a svaka odluka se beleži.",
+  "s0Title": "1. Novembar 2026 po klijentima",
+  "s0Lead": "Jedna kartica po klijentu: glavni pokazatelji prema budžetu i prema oktobru, sa semaforom za svaki. Otvorite klijenta da vidite trend i tabelu budžeta.",
+  "kClients": "Klijenata",
+  "kFlagged": "Odstupanja za objašnjenje",
+  "kReview": "Komentara za pregled",
+  "kSaved": "Ušteđeno sati ovog meseca",
+  "clientsTitle": "Klijenti, novembar 2026",
+  "kpi": {
+    "rev": "Prihodi",
+    "gm": "Bruto marža",
+    "ebitda": "EBITDA",
+    "cash": "Gotovina",
+    "dso": "Dani naplate (DSO)",
+    "dpo": "Dani plaćanja (DPO)"
+  },
+  "vsBud": "prema budžetu",
+  "vsOct": "prema oktobru",
+  "light": {
+    "g": "U planu",
+    "a": "Pratiti",
+    "r": "Van plana"
+  },
+  "lightNote": "Semafor prema budžetu: u planu do 3% (1 p.p. za maržu, 2 dana za DSO i DPO), pratiti do 10% (3 p.p., 5 dana), van plana iznad toga. Oznaka je ispisana rečima, boja nije jedini signal.",
+  "open": "Otvori",
+  "toReview": "Za pregled: {{n}}",
+  "noneToExplain": "Nema šta da se objašnjava",
+  "packReady": "Izveštaj spreman",
+  "offTrack": "Van plana: {{n}}",
+  "s1Title": "2. Pregled klijenta",
+  "s1Lead": "Glavni pokazatelji, trend za dvanaest meseci i budžet prema ostvarenju po stavkama bilansa uspeha. Iznosi su u RSD.",
+  "pick": "Klijent",
+  "sector": "Delatnost",
+  "trendTitle": "Dvanaest meseci, decembar 2025 do novembar 2026",
+  "trendRev": "Prihodi, miliona RSD",
+  "trendGm": "Bruto marža, %",
+  "trendLegend": "Isprekidana crta: budžet za novembar",
+  "trendAlt": "Stubičasti grafikon mesečnih prihoda za {{name}}, od {{first}} miliona RSD u decembru 2025 do {{last}} miliona RSD u novembru 2026.",
+  "gmAlt": "Linijski grafikon bruto marže za {{name}}, od {{first}}% do {{last}}%.",
+  "budTitle": "Budžet prema ostvarenju, novembar 2026",
+  "cols": {
+    "line": "Stavka",
+    "budget": "Budžet",
+    "actual": "Ostvareno",
+    "diff": "Odstupanje",
+    "pct": "Odstupanje %",
+    "flag": "Komentar"
+  },
+  "lines": {
+    "rev": "Prihodi",
+    "cogs": "Nabavna vrednost",
+    "gp": "Bruto dobit",
+    "staff": "Troškovi zaposlenih",
+    "other": "Ostali poslovni troškovi",
+    "ebitda": "EBITDA"
+  },
+  "fav": "povoljno",
+  "unfav": "nepovoljno",
+  "flagYes": "AI komentar",
+  "flagNo": "U okviru praga",
+  "flagCalc": "Izračunato",
+  "thrNote": "AI komentar se piše samo kad je odstupanje veće od ±10% i veće od ±500.000 RSD. Manja se ne diraju.",
+  "next": "Dalje",
+  "back": "Nazad",
+  "s2Title": "3. Komentari odstupanja",
+  "s2Lead": "AI je napisao komentar za svako odstupanje iznad praga, sa kontima iza njega i pouzdanošću. Prihvatite, izmenite ili odbijte svaki.",
+  "s2None": "Nema odstupanja iznad praga za ovog klijenta, pa nema šta da se komentariše.",
+  "accept": "Prihvati",
+  "edit": "Izmeni",
+  "reject": "Odbij",
+  "undo": "Poništi",
+  "save": "Sačuvaj",
+  "cancel": "Odustani",
+  "editLabel": "Izmenite komentar",
+  "reason": "Razlog",
+  "conf": "Pouzdanost",
+  "lowFlag": "Niska pouzdanost: proverite konta pre prihvatanja. AI nije siguran u uzrok.",
+  "status": {
+    "pending": "Za pregled",
+    "accepted": "Prihvaćeno",
+    "edited": "Izmenjeno",
+    "rejected": "Odbijeno"
+  },
+  "left": "Prepušteno kontroleru: nijedan komentar ne ide u izveštaj.",
+  "againstBud": "od budžeta",
+  "ins": {
+    "rev": "{{name}} je u novembru fakturisao {{v}} RSD: {{b}} prema budžetu i {{o}} prema oktobru.",
+    "cash": "Gotovina je {{v}} RSD ({{b}} prema budžetu). Kupci plaćaju za {{d}} dana, a budžet je predviđao {{db}}."
+  },
+  "s3Title": "4. Izveštaj za upravu i ušteda vremena",
+  "s3Lead": "Prihvaćeni i izmenjeni komentari čine beleške u izveštaju za upravu za svakog klijenta. Odbijene piše kontroler. Dnevnik i CSV su spremni za reviziju.",
+  "kDecided": "Odlučenih komentara",
+  "kNotes": "Beleški u izveštaju",
+  "kLeft": "Prepušteno kontroleru",
+  "kHours": "Ušteđeno sati",
+  "kPct": "Ušteda vremena",
+  "packTitle": "Beleške za izveštaj uprave, novembar 2026",
+  "packEmpty": "Još nema prihvaćenog komentara. Odlučite o komentarima u koraku 3.",
+  "packNone": "Ništa iznad praga, beleške nisu potrebne.",
+  "packTag": {
+    "accepted": "AI nacrt, prihvaćen",
+    "edited": "AI nacrt, izmenio kontroler"
+  },
+  "timeTitle": "Vreme za pripremu mesečnog izveštaja",
+  "tc": {
+    "client": "Klijent",
+    "before": "Pre",
+    "after": "Posle",
+    "saved": "Ušteda",
+    "state": "Izveštaj"
+  },
+  "timeBefore": "Pre: tabele i mejlovi",
+  "timeAfter": "Posle: AI nacrt i pregled",
+  "timeNote": "Procena za ovaj demo: stalno vreme pregleda po klijentu plus 15 minuta po komentaru i još 30 minuta za svaki komentar koji kontroler piše ručno.",
+  "flowTitle": "Kako radi",
+  "flow": [
+    "Knjigovodstvene cifre za mesec upoređuju se sa budžetom po stavkama bilansa uspeha.",
+    "Pravilo: odstupanje veće od ±10% i ±500.000 RSD traži komentar. Ništa drugo ne traži.",
+    "AI piše komentar iz knjiženja po kontima i daje pouzdanost.",
+    "Kontroler prihvata, menja ili odbija. Tek tada komentar ulazi u izveštaj."
+  ],
+  "raiTitle": "Odgovorna upotreba AI",
+  "rai": [
+    "AI nikad ne knjiži i ne menja broj. Samo piše rečenicu.",
+    "Svaki komentar navodi konta iza sebe, pa kontroler može da ga proveri.",
+    "Niska pouzdanost je označena i nikad se ne prikazuje kao činjenica.",
+    "Svaka odluka se beleži sa vremenom, korisnikom i stanjem pre i posle.",
+    "Odbijen komentar ne ulazi u izveštaj: kontroler ga piše ručno."
+  ],
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svako prihvatanje, izmena, odbijanje i poništavanje sa vremenom, korisnikom i promenom stanja. Najnovije je prvo.",
+  "auditEmpty": "Još nema odluka. Odlučite o komentaru u koraku 3.",
+  "auditAct": {
+    "accepted": "Prihvaćeno",
+    "edited": "Izmenjeno",
+    "rejected": "Odbijeno",
+    "undone": "Poništeno"
+  },
+  "auditUser": "Jelena Marić (kontroler)",
+  "export": "Izvezi CSV",
+  "help": {
+    "title": "Kako se koristi",
+    "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
+    "open": "Otvori demo",
+    "back": "← Nazad na demo",
+    "stepsTitle": "Koraci",
+    "go": "Idi na korak",
+    "steps": [
+      {
+        "t": "Pročitajte pregled",
+        "d": "Šest klijenata, svaki sa šest glavnih pokazatelja prema budžetu i oktobru, i semaforom."
+      },
+      {
+        "t": "Otvorite klijenta",
+        "d": "Vidite trend za dvanaest meseci i tabelu budžeta. Odstupanja iznad praga su označena."
+      },
+      {
+        "t": "Odlučite o AI komentarima",
+        "d": "Pročitajte razlog i pouzdanost, pa prihvatite, izmenite ili odbijte. Možete poništiti."
+      },
+      {
+        "t": "Proverite izveštaj i izvezite",
+        "d": "Prihvaćeni komentari čine beleške u izveštaju. Pogledajte uštedu vremena i dnevnik, pa izvezite CSV."
+      }
+    ],
+    "cheatTitle": "Podsetnik na jednoj strani",
+    "print": "Štampaj podsetnik",
+    "cheat": [
+      "Komentar se piše samo iznad ±10% i ±500.000 RSD.",
+      "AI piše nacrt, kontroler odlučuje, ništa se ne knjiži.",
+      "Niska pouzdanost je označena: prvo proverite konta.",
+      "Prihvati, Izmeni i Odbij idu u dnevnik sa vremenom i korisnikom.",
+      "Odbijeno znači da belešku ručno piše kontroler.",
+      "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu."
+    ],
+    "faqTitle": "Česta pitanja",
+    "faq": [
+      {
+        "q": "Zašto klijent nema komentara?",
+        "a": "Njegova odstupanja su ispod praga. Solar Istok ima 24% veće ostale troškove, ali je to samo 0,45 miliona RSD, ispod praga od 500.000 RSD."
+      },
+      {
+        "q": "Šta ako AI nije siguran?",
+        "a": "Ne prihvatajte ga takvog. Proverite konta iz razloga, izmenite tekst ili ga odbijte i napišite belešku sami."
+      },
+      {
+        "q": "Da li AI menja neki broj?",
+        "a": "Ne. Piše rečenicu o ciframa koje već postoje u knjigama."
+      },
+      {
+        "q": "Gde vidim ko je šta odlučio?",
+        "a": "U koraku 4, u dnevniku odluka. Iste stavke su u CSV izvozu."
+      }
+    ]
+  },
+  "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "Maj",
+    "Jun",
+    "Jul",
+    "Avg",
+    "Sep",
+    "Okt",
+    "Nov"
+  ],
+  "sectors": {
+    "c1": "Poljoprivreda",
+    "c2": "Zdravstvo",
+    "c3": "Turizam",
+    "c4": "Energetika",
+    "c5": "Građevina",
+    "c6": "Farmacija"
+  },
+  "comments": {
+    "c1-rev": {
+      "text": "Prihodi su 9,3 mil. RSD (15%) iznad budžeta. Jesenja žetva isporučena je dve nedelje ranije od plana, pa je prodaja žita planirana za decembar fakturisana u novembru.",
+      "reason": "Konta 6010 Prodaja žita (+7,1 mil.) i 6020 Prodaja uljarica (+2,2 mil.); pet otpremnica od 17. do 24. novembra."
+    },
+    "c1-cogs": {
+      "text": "Nabavna vrednost je 6,6 mil. RSD (16%) iznad budžeta, u skladu sa većim obimom prodaje. Bruto marža je 0,7 p.p. ispod budžeta.",
+      "reason": "Konta 5010 Nabavna vrednost prodatog žita (+5,0 mil.) i 5040 Sušenje i skladištenje (+1,6 mil.)."
+    },
+    "c2-staff": {
+      "text": "Troškovi zaposlenih su 1,1 mil. RSD (11%) iznad budžeta: dve medicinske sestre zaposlene u oktobru sada koštaju pun mesec, a novo radno vreme ambulante donosi prekovremeni rad.",
+      "reason": "Konta 5200 Zarade (+0,8 mil.) i 5230 Prekovremeni rad (+0,3 mil.)."
+    },
+    "c3-rev": {
+      "text": "Prihodi su 4,8 mil. RSD (17%) ispod budžeta: popunjenost je pala na 41% posle kraja sezone, a budžetom je bilo 52%.",
+      "reason": "Konta 6110 Prihodi od soba (-3,9 mil.) i 6120 Prihodi od restorana (-0,9 mil.)."
+    },
+    "c3-cogs": {
+      "text": "Nabavna vrednost je 1,5 mil. RSD (14%) ispod budžeta. Prati nižu prodaju restorana i minibara, pa nije ušteda.",
+      "reason": "Konta 5110 Hrana i piće (-1,2 mil.) i 5120 Pranje i potrošni materijal (-0,3 mil.)."
+    },
+    "c3-other": {
+      "text": "Ostali poslovni troškovi su 0,9 mil. RSD (15%) iznad budžeta. Verovatan uzrok je ranija sezona grejanja, ali faktura još nije uparena.",
+      "reason": "Konta 5420 Komunalije (+0,7 mil.) i 5470 Održavanje (+0,2 mil.); faktura za grejanje je još neuparena."
+    },
+    "c5-rev": {
+      "text": "Prihodi su 8,5 mil. RSD (16%) ispod budžeta. Dve faze ugovora o mostu pomerene su na decembar. AI ne može da proceni da li kasni posao ili samo faktura.",
+      "reason": "Konto 6210 Građevinski ugovori (-8,5 mil.); fakture za faze 22 i 23 nisu izdate."
+    },
+    "c5-other": {
+      "text": "Ostali poslovni troškovi su 1,4 mil. RSD (40%) iznad budžeta zbog popravke opreme i ugovorne kazne na jednom gradilištu.",
+      "reason": "Konta 5460 Popravke opreme (+0,9 mil.) i 5490 Ugovorne kazne (+0,5 mil.)."
+    },
+    "c6-cogs": {
+      "text": "Nabavna vrednost je 2,1 mil. RSD (12%) iznad budžeta, a prihodi su samo 3,6% veći: uvozna aktivna supstanca je poskupela.",
+      "reason": "Konta 5020 Sirovine (+1,8 mil.) i 5030 Ambalaža (+0,3 mil.)."
+    }
+  }
+}

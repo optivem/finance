@@ -1,0 +1,437 @@
+{
+  "appName": "Spremnost PDV prijave",
+  "appSub": "Poresko savetovanje · demo automatizacije",
+  "steps": [
+    "Klijenti",
+    "SEF i knjige",
+    "AI predlozi",
+    "Nacrt prijave",
+    "Rezultat"
+  ],
+  "s1Title": "1. Spremnost PDV prijave po klijentu",
+  "s1Lead": "Za novembar 2026. upoređujemo knjigu ulaznih i izlaznih faktura svakog klijenta sa SEF-om. Rok za PDV prijavu je 15.12.2026. Svaka razlika mora biti rešena pre nego što se pripremi prijava.",
+  "kClients": "Klijenata",
+  "kDiffs": "Razlika",
+  "kReady": "Prosečna spremnost",
+  "kDeadline": "Rok prijave",
+  "overviewTitle": "Klijenti i PDV period",
+  "runBtn": "Uporedi sa SEF-om →",
+  "s2Title": "2. SEF naspram knjige: uparivanje po pravilima",
+  "s2Lead": "Pravila upare svaku fakturu iz SEF-a sa knjiženjem. Sve što se ne poklopi postaje razlika sa jednim od šest tipova.",
+  "rulesTitle": "Pravila uparivanja",
+  "rule1": "Ključ: PIB i broj fakture, bez razmaka i crtica",
+  "rule2": "Iznos: osnovica i PDV se poklapaju do 0,50 RSD",
+  "rule3": "Period: datum prometa i datum fakture pripadaju novembru 2026.",
+  "rule4": "Duplikat: ista faktura knjižena dva puta",
+  "rule5": "Obrnuto terećenje: usluga stranog dobavljača (EUR) bez obračunatog PDV-a",
+  "matchTitle": "Uparivanje po klijentu",
+  "diffTitle": "Razlike koje pravila nisu mogla da reše",
+  "matched": "Uparene",
+  "differs": "Razlike",
+  "s3Title": "3. AI predlozi za razlike",
+  "s3Lead": "Za svaku razliku AI predlaže rešenje, navodi razlog i pouzdanost. Odluka računovođe menja spremnost klijenta i nacrt prijave.",
+  "guard": "AI ništa ne knjiži i ništa ne podnosi. Predlozi ispod 70% pouzdanosti označeni su za proveru. Svaka odluka se beleži.",
+  "approve": "Odobri",
+  "reject": "Odbij",
+  "approved": "Odobreno",
+  "rejected": "Odbijeno",
+  "undo": "Poništi",
+  "confidence": "Pouzdanost",
+  "suggestion": "Predlog",
+  "check": "Proveriti",
+  "lowWarn": "Pouzdanost ispod 70%: pre odluke proveriti dokument.",
+  "effect": "Efekat na nacrt",
+  "effIn": "ulazni PDV",
+  "effOut": "izlazni PDV",
+  "effNone": "bez efekta na iznose",
+  "and": "i",
+  "s4Title": "4. Nacrt PDV prijave po klijentu",
+  "s4Lead": "Pojednostavljen PPPDV (zbir) i ključna polja POPDV-a, izračunata iz knjige i odluka koje ste doneli.",
+  "draftBanner": "Nacrt za proveru, nikad se ne podnosi. Oznake polja su pojednostavljene za demo.",
+  "pppdv": "PPPDV, zbir (nacrt)",
+  "popdv": "POPDV, ključna polja (nacrt)",
+  "rowOut": "Izlazni PDV",
+  "rowIn": "Ulazni PDV (odbitak)",
+  "rowNet": "PDV za uplatu (minus = povraćaj)",
+  "asBooked": "Prema knjizi",
+  "draft": "Nacrt posle odluka",
+  "box": "Polje",
+  "descr": "Opis",
+  "base": "Osnovica",
+  "vat": "PDV",
+  "b32": "Promet po opštoj stopi (20%)",
+  "b34": "Promet po posebnoj stopi (10%)",
+  "b36": "Ukupno izlazni PDV (3.2 + 3.4 + 3a)",
+  "b3a": "Usluge iz inostranstva, obračun PDV-a primaoca",
+  "b8a": "Nabavke u zemlji, opšta stopa (20%)",
+  "b8g": "Nabavke u zemlji, posebna stopa (10%)",
+  "b8e": "Usluge iz inostranstva, odbitak obračunatog PDV-a",
+  "b9": "Ukupno prethodni PDV (8a + 8g + 8e)",
+  "s5Title": "5. Rezultat",
+  "s5Lead": "Efekat za celu agenciju: spremnost svakog klijenta, ušteđeno vreme i evidencija odluka spremna za reviziju.",
+  "kDiffsAll": "Razlika",
+  "kApproved": "Odobreno AI predloga",
+  "kOpen": "Za ručnu obradu",
+  "kSaved": "Ušteđeno vreme",
+  "kCheck": "Označeno za proveru",
+  "timeTitle": "Vreme po klijentu mesečno",
+  "timeManual": "Ručno poređenje",
+  "timeAuto": "Sa automatizacijom",
+  "timeNote": "Procena u demou: 2,5 min po fakturi ručno, naspram pravila, pregleda razlika i nacrta.",
+  "readyTitle": "Spremnost po klijentu",
+  "caughtTitle": "Rizici uhvaćeni pre prijave",
+  "auditTitle": "Evidencija odluka",
+  "auditLead": "Svaka odluka se beleži: vreme, korisnik, klijent i dokument. AI nikad ne knjiži i ne podnosi sam.",
+  "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog na ekranu AI predloga.",
+  "undone": "Poništeno",
+  "flowTitle": "Isti tok u Power Automate",
+  "raiTitle": "Odgovorna upotreba AI",
+  "helpLink": "Kako se koristi",
+  "needTitle": "Od potrebe do zahteva",
+  "needNeed": "Poslovna potreba",
+  "needStories": "Korisničke priče",
+  "gGiven": "Ako je",
+  "gWhen": "Kada",
+  "gThen": "Onda",
+  "needIn": "Ulazi",
+  "needOut": "Izlazi",
+  "needLayout": "Format datoteke za knjiženje u ERP (CSV, UTF-8, razdvajač ;)",
+  "fldName": "Polje",
+  "fldType": "Tip",
+  "fldEx": "Primer",
+  "needReplaces": "Zamenjuje",
+  "aiSetTitle": "Kako je AI podešen i testiran",
+  "promptTitle": "Uputstvo koje AI korak dobija",
+  "testTitle": "Testirano pre puštanja u rad",
+  "testNote": "Offline test na istorijskim slučajevima, nije živ model. Slučajevi su izmišljeni.",
+  "tCases": "Slučajeva u test skupu",
+  "tAcc": "Tačnost u odnosu na odluku računovođe",
+  "tCorrect": "Tačno",
+  "tFP": "Lažno pozitivni (označeno, a bez problema)",
+  "tFN": "Lažno negativni (propušteno)",
+  "impactTitle": "Efekat od puštanja u rad",
+  "impactNote": "Jun–novembar 2026, izmišljeni podaci za demo.",
+  "impReasons": "Najčešći razlozi odbijanja AI predloga",
+  "impReason": "Razlog",
+  "impCount": "Puta",
+  "impFix": "Predloženo poboljšanje",
+  "help": {
+    "title": "Kako se koristi ovaj demo",
+    "lead": "Šest koraka od pregleda klijenata do izvoza. Svaki korak otvara odgovarajući ekran.",
+    "open": "Otvori ekran",
+    "backLink": "← Nazad na demo",
+    "stepsTitle": "Koraci",
+    "steps": [
+      [
+        "Otvorite pregled klijenata",
+        "Vidite svakog klijenta, PDV period, rok i koliko je prijava spremna."
+      ],
+      [
+        "Pokrenite poređenje sa SEF-om",
+        "Pravila upare svaki dokument iz SEF-a sa knjiženjem. Ostalo postaje razlika."
+      ],
+      [
+        "Pregledajte svaki AI predlog",
+        "Pročitajte razlog i pouzdanost, pa odobrite ili odbijte. Stavke ispod 70% su označene."
+      ],
+      [
+        "Proverite nacrt prijave",
+        "PPPDV i POPDV prate vaše odluke. Nacrt se nikad ne podnosi."
+      ],
+      [
+        "Pročitajte rezultat",
+        "Vidite ušteđeno vreme, uhvaćene rizike i evidenciju odluka."
+      ],
+      [
+        "Izvezite u Excel",
+        "Koristite dugme za izvoz na ekranu rezultata. CSV se otvara u Excelu sa razdvajačem ;."
+      ]
+    ],
+    "cheatTitle": "Podsetnik na jednoj strani",
+    "print": "Štampaj ovu stranu",
+    "cheat": [
+      [
+        "Rok",
+        "PDV prijava za novembar 2026. dospeva 15.12.2026."
+      ],
+      [
+        "Pouzdanost",
+        "70% ili više: uobičajeno. Ispod 70%: prvo proverite dokument."
+      ],
+      [
+        "Odobri",
+        "Primenjuje predlog na nacrt i upisuje red u evidenciju odluka."
+      ],
+      [
+        "Odbij",
+        "Ostavlja stavku onako kako je knjižena. Ostaje otvorena za ručnu obradu."
+      ],
+      [
+        "Poništi",
+        "Vraća odluku. I poništavanje se beleži."
+      ],
+      [
+        "Nacrt",
+        "Prijava je nacrt za proveru i nikad se ne podnosi iz ovog alata."
+      ],
+      [
+        "Izvoz",
+        "CSV sa razlikama, ciframa nacrta i evidencijom odluka."
+      ]
+    ],
+    "faqTitle": "Pitanja i odgovori",
+    "faq": [
+      [
+        "Šta da radim kada AI nije siguran?",
+        "Stavke ispod 70% pouzdanosti su označene. Otvorite dokument, proverite tačku iz razloga (na primer datum isporuke ili otpremnice), pa odobrite, odbijte ili pitajte klijenta. Nikad ne odobravajte označenu stavku a da ne pogledate dokument."
+      ],
+      [
+        "Kako da poništim odobrenje?",
+        "Na ekranu AI predloga pritisnite Poništi pored odluke. Nacrt prijave i spremnost se vraćaju na knjižene iznose, a poništavanje se dodaje u evidenciju odluka."
+      ],
+      [
+        "Da li AI podnosi prijavu?",
+        "Ne. AI samo predlaže. Nacrt je označen kao nacrt, a prijavu podnosi čovek van ovog demoa."
+      ],
+      [
+        "Gde vidim ko je šta odlučio?",
+        "Na ekranu rezultata, u evidenciji odluka: vreme, korisnik, klijent i dokument. Nalazi se i u CSV izvozu."
+      ],
+      [
+        "Zašto vidim razliku za koju mislim da je u redu?",
+        "Pravila su stroga. Odbijte predlog; stavka ostaje kako je knjižena i računa se kao otvorena za ručnu obradu."
+      ]
+    ]
+  },
+  "back": "← Nazad",
+  "next": "Dalje →",
+  "export": "Izvezi u Excel (CSV)",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "cols": {
+    "client": "Klijent",
+    "period": "PDV period",
+    "deadline": "Rok",
+    "ledger": "Dokumenta u knjizi",
+    "sef": "Dokumenta u SEF-u",
+    "diffs": "Razlike",
+    "ready": "Spremnost",
+    "doc": "Dokument",
+    "sefAmt": "SEF (osnovica / PDV)",
+    "ledAmt": "Knjiga (osnovica / PDV)",
+    "type": "Tip razlike",
+    "matched": "Uparene",
+    "differs": "Razlike"
+  },
+  "period": "novembar 2026.",
+  "deadlineVal": "15.12.2026.",
+  "missing": "nema",
+  "types": {
+    "ml": "Nedostaje u knjizi",
+    "ms": "Nedostaje u SEF-u",
+    "dup": "Duplikat",
+    "mm": "Razlika u iznosu / PDV-u",
+    "wp": "Pogrešan period",
+    "rc": "Obrnuto terećenje (EUR dobavljač)"
+  },
+  "openNote": "Još {{o}} od {{n}} razlika za ovog klijenta nije odobreno. Te stavke su u nacrtu onako kako su knjižene.",
+  "openNoteNone": "Sve razlike za ovog klijenta su rešene odobrenjem.",
+  "perMonth": "Ušteda oko {{h}} h mesečno za agenciju, u proseku {{avg}} h po klijentu.",
+  "tThr": "Ispod {{n}}% pouzdanosti stavka ide čoveku na proveru.",
+  "ins": {
+    "diffsLabel": "Razlika",
+    "diffsText": "{{all}} razlika kod {{hit}} klijenata, a {{open}} je još otvoreno; među njima je {{miss}} faktura iz SEF-a koje nisu knjižene.",
+    "bAll": "Sve razlike",
+    "bOpen": "Još otvoreno",
+    "bMiss": "Nije knjiženo (SEF)",
+    "bHit": "Klijenti sa razlikama",
+    "readyLabel": "Prosečna spremnost",
+    "readyText": "Prosečna spremnost je {{avg}}%; većina klijenata ima uparene skoro sve fakture, a razlike su koncentrisane kod nekoliko njih.",
+    "bAvg": "Prosek"
+  },
+  "diffs": {
+    "d1": {
+      "suggestion": "Proknjižiti fakturu u novembru i odbiti ulazni PDV.",
+      "reason": "Primljena kroz SEF 18.11, datum 17.11. U knjizi nema stavke za ovaj PIB i broj."
+    },
+    "d2": {
+      "suggestion": "Stornirati drugo knjiženje i zadržati ono koje odgovara SEF-u.",
+      "reason": "Knjiženo dva puta: jednom iz SEF-a, jednom iz PDF-a iz mejla sa brojem 'SV 3391'. Dve stavke bi mogla da objasni i delimična isporuka, pa proveriti otpremnice."
+    },
+    "d3": {
+      "suggestion": "Prebaciti u decembar; bez odbitka ulaznog PDV-a u novembarskoj prijavi.",
+      "reason": "Faktura od 3.12. proknjižena u novembru. Roba je isporučena 29.11, pa bi trenutak nastanka obaveze mogao biti novembar. Odluku treba da donese čovek."
+    },
+    "d4": {
+      "suggestion": "Ispraviti knjigu na iznos iz SEF-a: osnovica 1.240.000 i PDV 124.000.",
+      "reason": "Cifre su zamenjene pri knjiženju (1.420.000 umesto 1.240.000). PDV od 10% odgovara dokumentu iz SEF-a."
+    },
+    "d5": {
+      "suggestion": "Zadržati odbitak ulaznog PDV-a dok dobavljač ne izda e-fakturu u SEF-u.",
+      "reason": "Proknjiženo iz PDF-a, ali e-fakture u SEF-u nema. Za odbitak ulaznog PDV-a potrebna je faktura u SEF-u. Tražiti od dobavljača da je izda."
+    },
+    "d6": {
+      "suggestion": "Obračunati obrnuto terećenje: izlazni PDV 28.128 RSD i isti iznos kao ulazni PDV.",
+      "reason": "Usluga hostinga od dobavljača iz EU (1.200 EUR po 117,20), proknjižena kao trošak bez PDV-a. Klijent duguje izlazni PDV i može ga odbiti kao ulazni, pa se iznos za uplatu ne menja."
+    },
+    "d7": {
+      "suggestion": "Proknjižiti izlaznu fakturu; izlazni PDV od 10% ulazi u prijavu.",
+      "reason": "Faktura za smeštaj izdata kroz SEF 24.11. Nije u knjizi izlaznih faktura."
+    },
+    "d8": {
+      "suggestion": "Ispraviti PDV u knjizi na 42.000 (20%).",
+      "reason": "Proknjiženo sa PDV-om od 10%, a dokument u SEF-u za ovu uslugu pokazuje opštu stopu od 20%."
+    },
+    "d9": {
+      "suggestion": "Prebaciti u decembar i ukloniti ulazni PDV od 370.000 iz novembarske prijave.",
+      "reason": "Faktura od 1.12, proknjižena u novembru. Isporuka 28.11. može da stavi trenutak nastanka obaveze u novembar. Veliki iznos, pa treba da potvrdi čovek."
+    },
+    "d10": {
+      "suggestion": "Zadržati odbitak ulaznog PDV-a dok se e-faktura ne pojavi u SEF-u.",
+      "reason": "Proknjiženo iz skenirane papirne fakture. U SEF-u nema odgovarajuće e-fakture za ovog dobavljača i broj."
+    },
+    "d11": {
+      "suggestion": "Stornirati drugo knjiženje.",
+      "reason": "Isti dobavljač, broj i iznos proknjiženi dva puta u razmaku od 5 dana. Moguće su dve isporuke istog iznosa, pa proveriti otpremnice."
+    },
+    "d12": {
+      "suggestion": "Ispraviti PDV u knjizi na 146.000.",
+      "reason": "Proknjiženo sa PDV-om od 10% umesto 20%. SEF pokazuje 146.000 na osnovicu od 730.000."
+    },
+    "d13": {
+      "suggestion": "Proknjižiti fakturu u novembru i odbiti ulazni PDV.",
+      "reason": "U SEF-u od 26.11, sa potpisanom otpremnicom u dosijeu. Još nije u knjizi."
+    },
+    "d14": {
+      "suggestion": "Obračunati obrnuto terećenje: izlazni PDV 79.696 RSD i isti iznos kao ulazni PDV.",
+      "reason": "Usluga kalibracije opreme od dobavljača iz EU (3.400 EUR po 117,20), proknjižena bez PDV-a. Izlazni PDV se duguje i može se odbiti, pa se iznos za uplatu ne menja."
+    },
+    "d15": {
+      "suggestion": "Ispraviti izlazni PDV u knjizi na 115.000 (10%).",
+      "reason": "Lekovi se oporezuju po stopi od 10%, a u knjizi je primenjeno 20%. Faktura u SEF-u pokazuje 115.000."
+    },
+    "d16": {
+      "suggestion": "Prebaciti u oktobar i proveriti da li oktobarska prijava traži ispravku.",
+      "reason": "Faktura od 28.10. proknjižena u novembru. Izlazni PDV u pogrešnom mesecu je rizik. Oktobarska prijava je možda već podneta."
+    }
+  },
+  "flow": [
+    "Okidač: ponavljanje (Recurrence) prvog radnog dana u mesecu",
+    "Petlja: za svakog klijenta",
+    "Preuzimanje podataka iz knjige i POPDV-a (ERP) i dokumenata iz SEF-a",
+    "Provere pravilima: PIB, broj fakture, iznos i period (Power Automate izrazi)",
+    "AI korak: objašnjava svaku anomaliju i daje pouzdanost (Claude)",
+    "Approvals: poreski računovođa odobrava ili odbija (Teams)",
+    "Upis odluke u dnevnik odluka (SharePoint lista)",
+    "Obaveštenje odgovornom za klijenta (Teams poruka)"
+  ],
+  "rai": [
+    "AI nikad ne knjiži i ne podnosi prijavu, samo predlaže.",
+    "Svaki predlog ima razlog i procenu pouzdanosti.",
+    "Ispod 70% pouzdanosti predlog je označen za proveru dokumenta.",
+    "Svaka odluka je u evidenciji: ko, kada, šta.",
+    "Nacrt je jasno označen i nikad se ne podnosi iz ovog alata."
+  ],
+  "need": {
+    "need": "Računovođe svakog meseca ručno upoređuju knjige klijenata sa SEF-om; potrebno je da se razlike pronađu pravilima, da AI predloži rešenje, a da odluku uvek donese računovođa.",
+    "stories": [
+      {
+        "s": "Kao računovođa želim da vidim sve razlike SEF-a i knjige po klijentu.",
+        "g": "klijent ima fakture u SEF-u i u knjizi za novembar",
+        "w": "pokrenem poređenje",
+        "t": "vidim uparene dokumente i listu razlika sa tipom razlike"
+      },
+      {
+        "s": "Kao računovođa želim predlog rešenja sa razlogom i pouzdanošću.",
+        "g": "postoji razlika",
+        "w": "otvorim AI predloge",
+        "t": "svaki predlog ima razlog, efekat na nacrt i pouzdanost"
+      },
+      {
+        "s": "Kao računovođa želim da stavke sa niskom pouzdanošću provere ljudi.",
+        "g": "pouzdanost je ispod 70%",
+        "w": "predlog se prikaže",
+        "t": "označen je za proveru dokumenta pre odluke"
+      },
+      {
+        "s": "Kao poreski savetnik želim nacrt prijave koji se menja sa odlukama.",
+        "g": "odobrim predlog",
+        "w": "otvorim nacrt prijave",
+        "t": "PPPDV i POPDV polja odražavaju odobrenu izmenu, a nacrt se nikad ne podnosi"
+      },
+      {
+        "s": "Kao revizor želim dnevnik svake odluke.",
+        "g": "računovođa odobri, odbije ili poništi predlog",
+        "w": "otvorim rezultat",
+        "t": "vidim vreme, korisnika, klijenta i dokument"
+      }
+    ],
+    "inputs": [
+      "Knjiga ulaznih i izlaznih faktura po klijentu (ERP izvoz)",
+      "Dokumenta iz SEF-a za period",
+      "Matični podaci: PIB, stope PDV-a"
+    ],
+    "outputs": [
+      "Lista razlika sa AI predlogom",
+      "Nacrt PPPDV i POPDV",
+      "Datoteka za knjiženje u ERP",
+      "Dnevnik odluka"
+    ],
+    "replaces": "Zamenjuje Excel radnu svesku \"Kontrola PDV\", list \"Razlike\", kolone A–G: Klijent, Faktura, SEF iznos, Iznos u knjizi, Razlika, Napomena, Status."
+  },
+  "prompt": "Ti si pomoćnik poreskog računovođe koji priprema PDV prijavu u Srbiji. Dobijaš jednu razliku između SEF-a i knjige klijenta: oba iznosa, dobavljača, datume i tip razlike. Predloži jedno rešenje u jednoj rečenici, razlog u najviše dve rečenice i pouzdanost od 0 do 100. Ako dokumenta ne rešavaju pitanje, reci šta treba proveriti i daj pouzdanost ispod 70. Nikad ne knjiži, ne podnosi i ne menjaj dokumenta. Odluku donosi računovođa.",
+  "impact": {
+    "months": [
+      "jun",
+      "jul",
+      "avg",
+      "sep",
+      "okt",
+      "nov"
+    ],
+    "metrics": {
+      "hours": "Ušteđeni sati mesečno",
+      "err": "Udeo ručnih grešaka",
+      "auto": "Udeo automatizovanog",
+      "ovr": "Udeo odbijenih AI predloga"
+    },
+    "reasons": [
+      {
+        "reason": "Datum isporuke, a ne datum fakture, određuje PDV period",
+        "fix": "Dodati datum otpremnice u ulaz AI koraka"
+      },
+      {
+        "reason": "Dobavljač piše brojeve faktura u drugom formatu",
+        "fix": "Normalizovati brojeve faktura pre uparivanja"
+      },
+      {
+        "reason": "Iznos je u granicama tolerancije zaokruživanja",
+        "fix": "Preispitati pravilo tolerancije od 0,50 RSD sa starijim računovođom"
+      }
+    ]
+  },
+  "sectors": {
+    "c1": "Poljoprivreda",
+    "c2": "Zdravstvo",
+    "c3": "Turizam",
+    "c4": "Energetika",
+    "c5": "Građevina",
+    "c6": "Farmacija"
+  },
+  "privacy": {
+    "title": "Zaštita podataka: šta AI vidi",
+    "leaves": "Šta napušta kancelariju",
+    "leavesText": "AI koraku idu samo pseudonimizovana polja. Izvorni dokumenti, izvodi i knjige ostaju u sistemima kancelarije.",
+    "masked": "Maskirano pre AI koraka",
+    "where": "Gde se obrađuje",
+    "whereText": "U sopstvenom cloud okruženju kancelarije u EU. AI ulazi se ne čuvaju i ne koriste za obuku.",
+    "retention": "Čuvanje",
+    "retentionText": "Dnevnik odluka se čuva u zakonskom roku, zatim se briše.",
+    "access": "Ko vidi dnevnik odluka",
+    "accessText": "Odgovorni za klijenta i kontrolor. Klijent dobija izvoz na zahtev.",
+    "rule": "AI nikad ne knjiži. Svako knjiženje odobrava čovek i ono se beleži.",
+    "f": {
+      "name": "Imena osoba i firmi → šifra",
+      "pib": "Poreski identifikatori (PIB, JMBG) → šifra"
+    }
+  }
+}
