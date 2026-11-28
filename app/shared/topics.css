@@ -44,5 +44,16 @@ html.tp-lock { overflow: hidden; }
 .uc-link { stroke: var(--t-ink-2); stroke-width: 1.2; }
 .uc-inc { stroke: var(--t-ink-2); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .uc-arrow { fill: var(--t-ink-2); }
-.uc-actor circle, .uc-actor path { fill: none; stroke: var(--t-ink); stroke-width: 1.8; stroke-linecap: round; }
+/* Process diagrams (#34): same box, theme tokens only. */
+.pr-svg { min-width: 0; }
+.pr-sep { stroke: var(--t-border); stroke-width: 1; }
+.pr-lane-txt { font-size: 12px; font-weight: 700; fill: var(--t-muted); }
+.pr-txt { font-size: 12px; fill: var(--t-ink); }
+.pr-tag { font-size: 11px; font-style: italic; font-weight: 700; fill: var(--t-primary); }
+.pr-task, .pr-gw { fill: var(--t-surface); stroke: var(--t-ink-2); stroke-width: 1.4; }
+.pr-task.pr-ai { fill: var(--t-primary-subtle); stroke: var(--t-primary); }
+.pr-ev { fill: var(--t-surface); stroke: var(--t-ink-2); stroke-width: 1.6; }
+.pr-ev.pr-end { stroke: var(--t-ink); stroke-width: 3.4; }
+.pr-flow { fill: none; stroke: var(--t-ink-2); stroke-width: 1.3; }
+.uc-actor circle,.uc-actor path { fill: none; stroke: var(--t-ink); stroke-width: 1.8; stroke-linecap: round; }
 .uc-actor.uc-ai circle, .uc-actor.uc-ai path { stroke: var(--t-primary); }

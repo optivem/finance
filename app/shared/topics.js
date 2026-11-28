@@ -4,8 +4,8 @@
   const src = document.currentScript && document.currentScript.src;
   const root = src ? src.replace(/shared\/topics\.js.*$/, "") : "/";
   const SEC = {
-    en: { what: "What it is", auto: "What gets automated", value: "Value of automating it", ai: "How AI is used", open: "Open the demo", who: "Who does what", title: "About these topics", close: "Close", menu: "Topics" },
-    sr: { what: "Šta je to", auto: "Šta se automatizuje", value: "Vrednost automatizacije", ai: "Kako se koristi AI", open: "Otvori demo", who: "Ko šta radi", title: "O ovim temama", close: "Zatvori", menu: "Teme" },
+    en: { what: "What it is", auto: "What gets automated", value: "Value of automating it", ai: "How AI is used", open: "Open the demo", who: "Who does what", process: "Process", title: "About these topics", close: "Close", menu: "Topics" },
+    sr: { what: "Šta je to", auto: "Šta se automatizuje", value: "Vrednost automatizacije", ai: "Kako se koristi AI", open: "Otvori demo", who: "Ko šta radi", process: "Proces", title: "O ovim temama", close: "Zatvori", menu: "Teme" },
   };
   const AI_COMMON = {
     en: "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
@@ -37,6 +37,30 @@
         sr: ["Softver: poredi knjige sa iznosima u prijavi, izlistava svaku razliku i priprema nacrt prijave.", "Čovek: računovođa odlučuje o svakoj razlici i podnosi prijavu."] },
       value: { en: ["Doing it by hand takes about 2.5 minutes per invoice. With the differences already found, the time goes to decisions, not searching.", "You see weeks ahead which clients are ready and which are not, instead of finding out on the 14th."],
         sr: ["Ručno je to oko 2,5 minuta po fakturi. Kad su razlike već pronađene, vreme ide na odluke, a ne na traženje.", "Nedeljama unapred se vidi koji klijenti su spremni, a koji nisu, umesto da se to otkrije 14. u mesecu."] } },
+    { id: "month-end-close", seg: "month-end-close", href: "month-end-close/",
+      t: { en: "Month-end close", sr: "Zatvaranje meseca" },
+      what: { en: ["At the end of each month the books must be closed: every bank line matched, every invoice posted, VAT checked. A tracker shows, per client, which tasks are done and what is stuck.", "It matters because one open blocker delays the whole close, and reports and tax figures wait for it."],
+        sr: ["Na kraju svakog meseca knjige moraju da se zatvore: svaka stavka izvoda uparena, svaka faktura proknjižena, PDV proveren. Praćenje po klijentu pokazuje koji zadaci su gotovi i šta zastaje.", "Važno je jer jedna otvorena prepreka odlaže celo zatvaranje, a izveštaji i porezi čekaju na njega."] },
+      auto: { en: ["Software: pulls task status from the other demos, lists the open blockers and forecasts the working day the month will close.", "Person: decides how to clear each blocker and confirms the close."],
+        sr: ["Softver: preuzima status zadataka iz drugih demoa, izlistava otvorene prepreke i predviđa radni dan zatvaranja meseca.", "Čovek: odlučuje kako se otklanja svaka prepreka i potvrđuje zatvaranje."] },
+      value: { en: ["Before automation the close ran to working day 9; the target is working day 5. Blockers are seen on day one, not on the last day.", "The team spends the days on decisions, not on chasing status."],
+        sr: ["Pre automatizacije zatvaranje je trajalo do 9. radnog dana, a cilj je 5. Prepreke se vide prvog dana, a ne poslednjeg.", "Tim troši dane na odluke, a ne na jurenje statusa."] } },
+    { id: "journal-entry-testing", seg: "journal-entry-testing", href: "journal-entry-testing/",
+      t: { en: "Journal entry testing", sr: "Testiranje knjiženja" },
+      what: { en: ["Before the audit, the finance team checks every entry of the journal against a few rules, such as round amounts, weekend postings or missing approval.", "It matters because the auditor will ask about unusual entries, and it is better to find and explain them first. The audit itself stays independent."],
+        sr: ["Pre revizije finansijski tim proverava svako knjiženje u dnevniku prema nekoliko pravila, na primer okrugli iznosi, knjiženja vikendom ili odsustvo odobrenja.", "Važno je jer će revizor pitati za neobična knjiženja, a bolje je da ih tim prvi nađe i objasni. Sama revizija ostaje nezavisna."] },
+      auto: { en: ["Software: runs the rules on every entry and AI adds a risk score to each flag.", "Person: reviews each flag and approves or rejects any correction."],
+        sr: ["Softver: pokreće pravila nad svakim knjiženjem, a AI dodaje ocenu rizika svakoj oznaci.", "Čovek: pregleda svaku oznaku i odobrava ili odbija ispravku."] },
+      value: { en: ["Testing a sample by hand misses most entries. Testing all of them takes minutes, and the person only looks at the flags.", "Findings arrive before the audit, not during it."],
+        sr: ["Ručno testiranje uzorka propušta većinu knjiženja. Testiranje svih traje minute, a čovek gleda samo oznake.", "Nalazi stižu pre revizije, a ne tokom nje."] } },
+    { id: "cfo-dashboard", seg: "cfo-dashboard", href: "cfo-dashboard/",
+      t: { en: "CFO dashboard", sr: "Dashboard za CFO" },
+      what: { en: ["A monthly management view per client: the main figures against budget and against last month, with a traffic light for each.", "It matters because the owner needs to see in minutes what changed and why, without reading the whole ledger."],
+        sr: ["Mesečni pregled za upravu po klijentu: glavni iznosi prema budžetu i prema prošlom mesecu, sa semaforom za svaki.", "Važno je jer vlasnik želi za nekoliko minuta da vidi šta se promenilo i zašto, bez čitanja cele glavne knjige."] },
+      auto: { en: ["Software: compares the figures and AI drafts a comment for each large variance.", "Person: the accountant accepts, edits or rejects each comment before the pack goes to the owner."],
+        sr: ["Softver: poredi iznose, a AI piše nacrt komentara za svako veliko odstupanje.", "Čovek: računovođa prihvata, menja ili odbija svaki komentar pre nego što paket ode vlasniku."] },
+      value: { en: ["Writing the variance notes by hand is the slow part of the monthly pack. A draft that is only checked saves hours each month.", "Owners see the numbers and the reasons on one page."],
+        sr: ["Ručno pisanje beleški o odstupanjima je spori deo mesečnog paketa. Nacrt koji se samo proverava štedi sate svakog meseca.", "Vlasnici vide brojke i razloge na jednoj strani."] } },
     { id: "automation-map", seg: "automation-map", href: "automation-map/",
       t: { en: "Automation map", sr: "Mapa automatizacije" },
       what: { en: ["A short list of every finance routine in the firm, with a rough score for how much time it takes, how often it goes wrong and how ready its data is.", "It matters because the budget is limited. Starting with the wrong process wastes months."],
@@ -95,6 +119,7 @@
       `<article class="tp-content" tabindex="-1"><h3>${esc(tx(t.t[l]))}</h3>` +
       `<section><h4>${esc(tx(S.what))}</h4>${ps(t.what[l])}</section>` +
       (window.UseCase && window.UseCase.has(t.id) ? `<section><h4>${esc(tx(S.who))}</h4>${window.UseCase.svg(t.id, l, tx)}</section>` : "") +
+      (window.UseCase && window.UseCase.hasProcess && window.UseCase.hasProcess(t.id) ? `<section><h4>${esc(tx(S.process))}</h4>${window.UseCase.process(t.id, l, tx)}</section>` : "") +
       (t.auto ? `<section><h4>${esc(tx(S.auto))}</h4>${li(t.auto[l])}</section>` : "") +
       (t.value ? `<section><h4>${esc(tx(S.value))}</h4>${ps(t.value[l])}</section>` : "") +
       `<section><h4>${esc(tx(S.ai))}</h4><p>${esc(tx(AI_COMMON[l]))}</p></section>` +
