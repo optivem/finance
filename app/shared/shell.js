@@ -23,7 +23,7 @@
     ["tax", [["vat", "vat-readiness"]]],
     ["plan", [["map", "automation-map"]]],
     ["close", [["mc", "month-end-close"]]],
-    ["review", [["roles", "roles"], ["je", null]]],
+    ["review", [["roles", "roles"], ["je", "journal-entry-testing"]]],
     ["ctrl", [["cfo", "cfo-dashboard"]]],
   ];
   const seg = location.pathname.split("/").filter(Boolean).filter((s) => s !== "index.html")[0] || "";

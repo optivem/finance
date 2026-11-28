@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal entry testing · demo</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/shell.css">
+<link rel="stylesheet" href="../shared/insight.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="steps" id="steps"></nav>
+
+<main>
+  <p class="helpbar"><a class="helplink" href="help.html" data-i18n="helpLink"></a></p>
+
+  <!-- 0. Clients overview -->
+  <section class="screen" data-screen="0">
+    <h1 data-i18n="s0Title"></h1>
+    <p class="lead" data-i18n="s0Lead"></p>
+    <div class="guard" data-i18n="frame"></div>
+    <div class="kpis" id="kpiClients"></div>
+    <div class="card">
+      <h3 data-i18n="clientsTitle"></h3>
+      <table id="tblClients" class="stack-table" data-stack="party:0,amount:2,status:3,date:4,act:6"></table>
+    </div>
+    <div class="actions"><button class="primary" id="startBtn" data-i18n="openBtn"></button></div>
+  </section>
+
+  <!-- 1. Rules and journal -->
+  <section class="screen" data-screen="1">
+    <h1 data-i18n="s1Title"></h1>
+    <p class="lead" data-i18n="s1Lead"></p>
+    <div class="clientbar"><label for="clientSel" data-i18n="clientLabel"></label><select id="clientSel" data-client></select></div>
+    <div class="kpis" id="kpiRules"></div>
+    <div class="card">
+      <h3 data-i18n="rulesTitle"></h3>
+      <ol class="rules-list" id="rulesList"></ol>
+    </div>
+    <div class="card">
+      <h3 data-i18n="popTitle"></h3>
+      <table id="tblEntries" class="stack-table" data-stack="party:1,amount:3,status:6,date:2"></table>
+      <p class="muted small" id="entMore"></p>
+      <div class="actions inline"><button id="allBtn" aria-expanded="false"></button></div>
+    </div>
+    <div class="actions"><button data-go="0" data-i18n="back"></button><button class="primary" data-go="2" data-i18n="next"></button></div>
+  </section>
+
+  <!-- 2. Review flags -->
+  <section class="screen" data-screen="2">
+    <h1 data-i18n="s2Title"></h1>
+    <p class="lead" data-i18n="s2Lead"></p>
+    <div class="guard" data-i18n="guard"></div>
+    <div class="clientbar"><label for="clientSel2" data-i18n="clientLabel"></label><select id="clientSel2" data-client></select>
+      <button id="hideBtn" aria-pressed="false"></button></div>
+    <div id="doneCard" hidden></div>
+    <div id="jeList" class="je-list"></div>
+    <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
+  </section>
+
+  <!-- 3. Result -->
+  <section class="screen" data-screen="3">
+    <h1 data-i18n="s3Title"></h1>
+    <p class="lead" data-i18n="s3Lead"></p>
+    <div class="kpis" id="kpiResult"></div>
+    <div id="insights"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3 data-i18n="covTitle"></h3>
+        <div class="bars" id="covBars"></div>
+        <p class="muted small" id="covNote"></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="timeTitle"></h3>
+        <div class="bars" id="timeBars"></div>
+        <p class="muted small" data-i18n="timeNote"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="ruleTitle"></h3>
+      <table id="tblRules" class="stack-table" data-stack="party:0,amount:1,status:4"></table>
+    </div>
+    <div class="card">
+      <h3 data-i18n="raiTitle"></h3>
+      <ul class="rai" id="rai"></ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="auditTitle"></h3>
+      <p class="muted small" data-i18n="auditLead"></p>
+      <ul class="audit" id="auditLog" aria-live="polite"></ul>
+    </div>
+    <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" id="exportBtn" data-i18n="export"></button></div>
+  </section>
+</main>
+
+<footer><span data-i18n="footer"></span></footer>
+
+<script src="../shared/cyrillic.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/stack-table.js"></script>
+<script src="../shared/queue.js"></script>
+<script src="../shared/insight.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
