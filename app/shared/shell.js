@@ -24,7 +24,7 @@
     ["plan", [["map", "automation-map"]]],
     ["close", [["mc", "month-end-close"]]],
     ["review", [["roles", "roles"], ["je", null]]],
-    ["ctrl", [["cfo", null]]],
+    ["ctrl", [["cfo", "cfo-dashboard"]]],
   ];
   const seg = location.pathname.split("/").filter(Boolean).filter((s) => s !== "index.html")[0] || "";
 

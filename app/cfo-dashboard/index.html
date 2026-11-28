@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFO dashboard · demo</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/shell.css">
+<link rel="stylesheet" href="../shared/insight.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="steps" id="steps" aria-label="Steps"></nav>
+
+<main>
+  <p class="helpbar"><a class="helplink" href="help.html" data-i18n="helpLink"></a></p>
+
+  <!-- 0. Clients overview -->
+  <section class="screen" data-screen="0">
+    <h1 data-i18n="s0Title"></h1>
+    <p class="lead" data-i18n="s0Lead"></p>
+    <div class="kpis" id="kpiOverview"></div>
+    <h3 class="sect" data-i18n="clientsTitle"></h3>
+    <div class="cl-grid" id="clientCards"></div>
+    <p class="muted small" data-i18n="lightNote"></p>
+  </section>
+
+  <!-- 1. Client view -->
+  <section class="screen" data-screen="1">
+    <h1 data-i18n="s1Title"></h1>
+    <p class="lead" data-i18n="s1Lead"></p>
+    <div class="picker"><label for="pickA" data-i18n="pick"></label><select id="pickA" data-pick></select></div>
+    <div class="kpi-tiles" id="tiles"></div>
+    <div class="card">
+      <h3 data-i18n="trendTitle"></h3>
+      <div id="charts"></div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="budTitle"></h3>
+      <table id="tblBud" class="stack-table" data-stack="party:0,amount:2,status:5,date:3"></table>
+      <p class="muted small" data-i18n="thrNote"></p>
+    </div>
+    <div class="actions"><button data-go="0" data-i18n="back"></button><button class="primary" data-go="2" data-i18n="next"></button></div>
+  </section>
+
+  <!-- 2. Variance comments -->
+  <section class="screen" data-screen="2">
+    <h1 data-i18n="s2Title"></h1>
+    <p class="lead" data-i18n="s2Lead"></p>
+    <div class="guard" data-i18n="guard"></div>
+    <div class="picker"><label for="pickB" data-i18n="pick"></label><select id="pickB" data-pick></select></div>
+    <div id="aiList" class="ai-list"></div>
+    <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
+  </section>
+
+  <!-- 3. Management pack -->
+  <section class="screen" data-screen="3">
+    <h1 data-i18n="s3Title"></h1>
+    <p class="lead" data-i18n="s3Lead"></p>
+    <div class="kpis" id="kpiResult"></div>
+    <div class="card">
+      <h3 data-i18n="packTitle"></h3>
+      <div id="pack"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 data-i18n="timeTitle"></h3>
+        <div class="bars" id="timeBars"></div>
+        <table id="tblTime" class="stack-table" data-stack="party:0,amount:3,status:4"></table>
+        <p class="muted small" data-i18n="timeNote"></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="flowTitle"></h3>
+        <ol class="flow" id="flow"></ol>
+        <h3 class="sect2" data-i18n="raiTitle"></h3>
+        <ul class="rai" id="rai"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3 data-i18n="auditTitle"></h3>
+      <p class="muted small" data-i18n="auditLead"></p>
+      <ul class="audit" id="auditLog" aria-live="polite"></ul>
+    </div>
+    <div class="actions"><button data-go="2" data-i18n="back"></button><button class="primary" id="exportBtn" data-i18n="export"></button></div>
+  </section>
+</main>
+
+<footer><span data-i18n="footer"></span></footer>
+
+<script src="../shared/cyrillic.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="../shared/stack-table.js"></script>
+<script src="../shared/queue.js"></script>
+<script src="../shared/insight.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
