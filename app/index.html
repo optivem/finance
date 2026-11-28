@@ -109,7 +109,11 @@
 
   function render() {
     const lang = window.Shell ? window.Shell.lang() : "en";
-    const L = TXT[lang], tx = (s) => (lang === "sr" ? toCyrillic(s) : s);
+    const tx = (s) => (lang === "sr" ? toCyrillic(s) : s);
+    // Every string (and string-returning function) goes through tx(), like the modules do.
+    const conv = (o) => typeof o === "string" ? tx(o) : typeof o === "function" ? (...a) => tx(o(...a))
+      : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, conv(v)]));
+    const L = conv(TXT[lang]);
     $("title").textContent = L.title; $("lead").textContent = L.lead; $("todayTitle").textContent = L.todayTitle;
     $("gridTitle").textContent = L.gridTitle; $("note").textContent = L.note;
     document.title = tx("Finance") + " · " + L.title;
