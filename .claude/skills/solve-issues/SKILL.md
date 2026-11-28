@@ -25,7 +25,20 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 - **Keep the context small:**
   - Read each file once, then `Edit`; never re-`Write` a file you have already read.
   - Subagents return a report under 150 words, not their transcript.
+  - **Brief agents with pointers, not content.** Give the issue number, the decision text, the allowed folder, the shared files it may read (`app/shared/base.css`, `docs/components.md`) and the gate script path. Don't paste file contents or the whole SKILL into the prompt.
+  - **The main session doesn't re-review agent work.** Trust the report and check only `git status --short` / `git diff --stat` before committing. Open a file only when the report names a problem.
+  - **Model choice:** use `model: "sonnet"` for mechanical tickets (copy, labels, CSS fixes, one-screen bugs). Keep the default model for new demos, redesigns and domain-heavy work.
+  - **Screenshots cost tokens:** an agent looks at the 360px and 768px screenshots in light/EN only. The other variants (dark, СР, 390, 1280, landscape) are checked by the script's numeric assertions, not by eye, unless an assertion fails.
 - **Use GitHub sparingly:** one `gh issue list` with `--json` and one `gh issue view` per issue. Write comments and labels in one batch at the end of a phase.
+
+## Parallelism (only where it's safe)
+
+- **Independent reads and `gh` calls go in one message:** the per-issue `gh issue view` calls, the `git log --grep` checks, and the label swaps.
+- **Parallel agents need disjoint file sets.** Before spawning, list the paths each agent may write. Run agents in parallel only when no path overlaps; anything that touches a shared file (`app/shared/*`, `app/index.html`, `docs/*`, the sidebar/shell) runs alone or is bundled with the agent that owns that file. Agents never edit outside their allowed paths. If one needs a shared change, it reports it and the main session makes it after the parallel batch.
+- **Spawn the whole batch in one message** (at most 4 agents at a time) with `run_in_background: true`. While they run, the main session commits and closes the issues of agents that have already finished. It doesn't poll.
+- **Commits are serial and owned by the main session:** one `gh optivem commit` at a time, with each issue's exact `--paths`. Disjoint file sets are what keep per-issue commits clean.
+- **Playwright setup happens once in the main session, before spawning** (no concurrent `npm i`). Each parallel agent serves the site on its own port (`8100 + index`) and writes screenshots to its own `<scratchpad>/pw/shots/<issue>/` folder.
+- **Refine stays in the main session.** It is reading and writing comments, and an agent costs more than it saves.
 - **No questions:** decide everything yourself, following your recommendation (see `CLAUDE.md`).
 
 ## Phase 1: refine
@@ -41,7 +54,8 @@ Follow the repo `CLAUDE.md` (demo constraints, domain-decision rule). Labels: `e
 
 1. Run `gh issue list --label ready-to-code --json number,title,body`. Swap the label to `in-progress` on each issue being built. Also pick up `in-progress` issues whose last comment is **Paused**: resume from that comment, not from scratch. If the working tree doesn't already have the paused changes (for example on another computer), apply its patch first.
    - **Pausing:** when the user asks to pause, stop the agent and keep the label `in-progress`. Post a **Paused** comment with what is done, what is left (where to continue) and the uncommitted diff as a patch in a `<details>` block. The paused work is never committed, because a push to `main` deploys it.
-2. **Build** in subagents (default isolation, never worktrees), grouped per demo as described above. Each agent gets the issue number, its decision, the allowed folder and the checks below. It does not commit.
+2. **Build** in subagents (default isolation, never worktrees), grouped per demo and parallelised as described above. Each agent gets the issue number, its decision, its allowed paths, its port and the checks below. It does not commit.
+   - **Reusable gate script:** keep a single `<scratchpad>/pw/gate.mjs` (args: URL list, port, output folder) that runs every size and variant and prints only failures plus a one-line pass summary. Write it once and reuse it. Agents call it; they don't write their own.
 3. **Responsiveness gate (mandatory before any commit).** Every new or changed screen and design, plus the index pages that list it, is checked with Playwright from the scratchpad, using the installed Chrome. Nothing Playwright-related goes into the repo. On a new computer or a cleared scratchpad, set it up first: `cd <scratchpad>/pw && npm init -y && npm i playwright`, then launch with `chromium.launch({ channel: 'chrome' })`. No browser download is needed.
    - **Sizes and variants:** 360, 390, 768 and 1280px, phone landscape, light/dark, EN/СР.
    - **Pass criteria:**
