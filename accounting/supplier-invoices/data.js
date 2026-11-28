@@ -56,6 +56,7 @@ const T = {
     back: "← Nazad", next: "Dalje →",
     footer: "Demo: Valentina Jemuović, Optivem",
     allDemos: "Računovodstvo",
+    nextLink: "Sledeće: spremnost PDV prijave →",
     cols: { client: "Klijent", industry: "Delatnost", invoices: "Faktura", sef: "SEF", email: "PDF", scan: "Sken", supplier: "Dobavljač", invoice: "Faktura", total: "Ukupno", pib: "PIB", vat: "PDV", dup: "Dupl.", po: "Nar.", reason: "Razlog", owner: "Dodeljeno", channel: "Kanal" },
   },
   en: {
@@ -113,6 +114,7 @@ const T = {
     back: "← Back", next: "Next →",
     footer: "Demo: Valentina Jemuović, Optivem",
     allDemos: "Accounting",
+    nextLink: "Next: VAT readiness →",
     cols: { client: "Client", industry: "Industry", invoices: "Invoices", sef: "SEF", email: "PDF", scan: "Scan", supplier: "Supplier", invoice: "Invoice", total: "Total", pib: "Tax ID", vat: "VAT", dup: "Dup.", po: "PO", reason: "Reason", owner: "Assigned to", channel: "Channel" },
   },
 };

@@ -2,12 +2,13 @@
 
 Static mockups with invented data, showing how processes can be automated. Live at **https://demo.optivem.com**.
 
-Demos are grouped by service line (`/accounting/`, later `/tax/`, `/audit/`, `/advisory/`). Each one is in English with a Serbian (Cyrillic) switch; Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
+Demos are grouped by service line (`/accounting/`, `/tax/`, later `/audit/`, `/advisory/`). Each one is in English with a Serbian (Cyrillic) switch; Serbian strings are kept in Latin script in `data.js` and shown in Cyrillic by `shared/cyrillic.js`.
 
 | Demo | What it shows |
 |---|---|
 | [Supplier invoices](accounting/supplier-invoices/) | An accounting firm's November invoices for six clients from SEF, email and scans: AI field extraction with per-field confidence, rule checks (tax ID check digit, VAT maths, duplicates, SEF presence, purchase order), AI suggestions for exceptions with human approval, VAT-return readiness per client, the posting an approval creates, audit log, time saved, CSV export. |
 | [Bank reconciliation](accounting/bank-reconciliation/) | Statements for six clients (with the Excel sheet it replaces), then bank statement vs. ERP open items: rule-based matching, AI suggestions with a reason and confidence, human approval with the posting it creates, manual queue, audit log, time saved, errors caught, CSV export, and the same flow mapped to Power Automate. |
+| [VAT readiness](tax/vat-readiness/) | November 2026 purchase and sales ledger vs. SEF for the same six clients: rule-based matching, six difference types (missing in ledger or SEF, duplicate, amount/VAT mismatch, wrong period, reverse charge for an EUR supplier), AI suggestions with reason and confidence (low confidence flagged for checking), human approval that changes readiness and the draft return, a draft PPPDV summary with key POPDV boxes (never filed), audit log, time saved per client, CSV export. |
 
 ## Screenshots
 
@@ -47,6 +48,23 @@ Demos are grouped by service line (`/accounting/`, later `/tax/`, `/audit/`, `/a
 
 ![Result: share automated, time saved, errors caught, decision log and CSV export.](docs/screenshots/bank-reconciliation-6-result.png)
 *6. Result: share automated, time saved, errors caught, decision log and CSV export.*
+
+### VAT readiness
+
+![Clients: VAT period, deadline, differences and readiness per client.](docs/screenshots/vat-readiness-1-overview.png)
+*1. Clients: VAT period, deadline, differences and readiness per client.*
+
+![SEF vs. ledger: rule-based matching and the six difference types.](docs/screenshots/vat-readiness-2-matching.png)
+*2. SEF vs. ledger: rule-based matching and the six difference types.*
+
+![AI suggestions: reason, confidence and effect on the draft; low confidence flagged for checking.](docs/screenshots/vat-readiness-3-suggestions.png)
+*3. AI suggestions: reason, confidence and effect on the draft; low confidence flagged for checking.*
+
+![Draft return: simplified PPPDV summary and key POPDV boxes, marked draft for review, never filed.](docs/screenshots/vat-readiness-4-draft.png)
+*4. Draft return: simplified PPPDV summary and key POPDV boxes, marked draft for review, never filed.*
+
+![Result: readiness per client, time saved, decision log and CSV export.](docs/screenshots/vat-readiness-5-result.png)
+*5. Result: readiness per client, time saved, decision log and CSV export.*
 
 ## Run locally
 
