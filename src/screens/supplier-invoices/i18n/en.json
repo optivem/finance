@@ -1,0 +1,388 @@
+{
+  "appName": "Supplier invoices",
+  "steps": [
+    "Intake",
+    "AI reading",
+    "Checks",
+    "Exceptions",
+    "Result"
+  ],
+  "s1Title": "1. Invoice intake for all clients",
+  "s1Lead": "The firm keeps the books for several clients. Supplier invoices arrive through SEF (the national e-invoicing system), by email as PDF and as scanned paper. Before the VAT return (due 15 Dec 2026) every November invoice must be posted and checked.",
+  "kClients": "Clients",
+  "kInvoices": "Invoices in November",
+  "kSef": "From SEF",
+  "kEmail": "PDF by email",
+  "kScan": "Scanned",
+  "inboxTitle": "Invoices per client",
+  "runBtn": "Start processing →",
+  "s2Title": "2. AI reads the invoices",
+  "s2Lead": "SEF e-invoices are read directly, without AI. For PDFs and scans AI extracts the fields and gives a confidence level for each field.",
+  "sampleSef": "SEF e-invoice",
+  "sampleEmail": "PDF from email",
+  "sampleScan": "Scanned paper",
+  "fieldsTitle": "Extracted fields",
+  "srcSef": "Read from the SEF XML (UBL), confidence 100%",
+  "srcAi": "Extracted by AI from the document",
+  "lowNote": "A field below 75% goes to review and is not posted automatically.",
+  "f": {
+    "supplier": "Supplier",
+    "pib": "Tax ID (PIB)",
+    "invoice": "Invoice no.",
+    "date": "Supply date",
+    "due": "Due date",
+    "net": "Net",
+    "vat": "VAT",
+    "total": "Total",
+    "ref": "Reference"
+  },
+  "buyer": "Buyer",
+  "item": "Item",
+  "qty": "Qty",
+  "price": "Price",
+  "sum": "Amount",
+  "s3Title": "3. Automatic checks",
+  "s3Lead": "Rules check every invoice. They are predictable and the same for all clients; whatever passes every check is posted with no manual work.",
+  "rulesTitle": "Rules",
+  "rule1": "Tax ID: valid check digit (MOD 11,10) and the supplier exists in master data",
+  "rule2": "VAT: the VAT amount matches the net amount and the rate (20% or 10%)",
+  "rule3": "Duplicate: same supplier, amount and date, invoice number ignoring spaces and dashes",
+  "rule4": "SEF: a domestic invoice exists in SEF (required to deduct input VAT)",
+  "rule5": "Purchase order: quantity and price match the PO and the goods receipt",
+  "passAll": "{{a}} of {{b}} invoices passed every check. A sample with the exceptions is shown.",
+  "chk": {
+    "ok": "✓",
+    "fail": "✗",
+    "na": "–",
+    "warn": "!"
+  },
+  "s4Title": "4. Exceptions: AI suggests, the accountant decides",
+  "s4Lead": "For invoices that failed a check AI suggests a resolution, with the reason and a confidence level. Nothing is posted without approval.",
+  "guard": "AI only suggests. Every decision is logged: who, when and why.",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "undo": "Undo",
+  "auditTitle": "Audit log",
+  "auditLead": "Every decision is recorded: time, user, client and invoice. AI never posts on its own.",
+  "auditEmpty": "No decisions yet. Approve or reject a suggestion on the previous screen.",
+  "undone": "Undone",
+  "auditTime": "Time",
+  "auditUser": "User",
+  "auditAction": "Decision",
+  "confidence": "Confidence",
+  "suggestion": "Suggestion",
+  "manualTitle": "Manual handling",
+  "manualLead": "Neither rules nor AI can resolve these reliably. They go to a person, with the context in one place.",
+  "s5Title": "5. Result",
+  "s5Lead": "We measure the effect for the whole firm: how much was done automatically, how much time was saved, which errors were caught and how ready each client is for the VAT return.",
+  "kAuto": "Automatic",
+  "kApproved": "Approved",
+  "kManual": "Open",
+  "kSaved": "Time saved",
+  "timeTitle": "Time for November (6 clients)",
+  "timeManual": "Manual",
+  "timeAuto": "With automation",
+  "timeNote": "Estimate: ~6 min per manually entered invoice; ~0.5 min per automatic one (sample check), ~3 min per AI suggestion, ~8 min per manual exception.",
+  "perMonth": "≈ {{h}} h per month, ≈ {{c}} h per client",
+  "readyTitle": "Ready for the VAT return (due 15 Dec)",
+  "caughtTitle": "Errors caught",
+  "postTitle": "Posting that approval creates",
+  "postLead": "Example: Hotel Obala, invoice VB-2026-0871, split VAT rate.",
+  "postStatus": {
+    "pending": "Awaiting approval",
+    "approved": "Will be posted",
+    "rejected": "Will not be posted"
+  },
+  "acct": "Account",
+  "debit": "Debit",
+  "credit": "Credit",
+  "flowTitle": "The same flow in Power Automate",
+  "raiTitle": "Responsible use of AI",
+  "export": "Export to Excel (CSV)",
+  "back": "← Back",
+  "next": "Next →",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "nextLink": "Next: VAT readiness →",
+  "helpLink": "How to use this",
+  "cols": {
+    "client": "Client",
+    "industry": "Industry",
+    "invoices": "Invoices",
+    "sef": "SEF",
+    "email": "PDF",
+    "scan": "Scan",
+    "supplier": "Supplier",
+    "invoice": "Invoice",
+    "total": "Total",
+    "pib": "Tax ID",
+    "vat": "VAT",
+    "dup": "Dup.",
+    "po": "PO",
+    "reason": "Reason",
+    "owner": "Assigned to",
+    "channel": "Channel"
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "VAT does not match the rate",
+        "suggestion": "Split the net amount: 96,000 at 20% and 24,000 at 10%",
+        "reason": "Lines 3–5 are food products (reduced 10% rate). With the split the VAT adds up exactly: 19,200 + 2,400 = 21,600."
+      },
+      "a2": {
+        "kind": "Possible duplicate",
+        "suggestion": "Do not post: duplicate of invoice F-1043 posted on 12 Nov",
+        "reason": "Same supplier, amount and date; the number differs only by a dash. The same invoice arrived through SEF and by email."
+      },
+      "a3": {
+        "kind": "Not in SEF",
+        "suggestion": "Ask the supplier to issue the invoice through SEF; no VAT deduction until then",
+        "reason": "A domestic VAT payer; the PDF arrived by email but SEF has no invoice with that number. Without the e-invoice in SEF, input VAT cannot be deducted."
+      },
+      "a4": {
+        "kind": "Tax ID fails the check digit",
+        "suggestion": "Correct the tax ID to 108264938 (from supplier master data)",
+        "reason": "The scanned tax ID 108284938 has an invalid check digit. Name, address and bank account match the supplier with tax ID 108264938; the scan most likely misread one digit."
+      },
+      "a5": {
+        "kind": "Foreign supplier: reverse-charge VAT",
+        "suggestion": "Post with 20% reverse-charge VAT, NBS middle rate on the supply date 117.15",
+        "reason": "Equipment service from abroad, no VAT on the invoice. The recipient owes the VAT; AI proposes the rate and accounts, the accountant confirms."
+      },
+      "a6": {
+        "kind": "Quantity above the purchase order",
+        "suggestion": "Approve 100 t per PO NAR-311, request a credit note for 20 t",
+        "reason": "The invoice is for 120 t; the PO and goods receipt say 100 t. The price per tonne matches the contract. Low confidence: the difference may have been agreed verbally."
+      }
+    },
+    "sample": {
+      "kind": "Sample: VAT code",
+      "suggestion": "Assign VAT code 20% to office supplies",
+      "reason": "Invented item to try the queue: the lines are paper and toner, standard rate 20%, and the amount adds up."
+    },
+    "manual": [
+      {
+        "reason": "Scanned receipt: date and VAT amount are unreadable, the original is needed",
+        "owner": "Client"
+      },
+      {
+        "reason": "No cost centre given; the service could be for either of two farms",
+        "owner": "Client"
+      },
+      {
+        "reason": "Advance invoice under a contract: VAT on the advance, final invoice later",
+        "owner": "Tax advisor"
+      }
+    ],
+    "posting": [
+      "Material costs",
+      "Input VAT, standard rate",
+      "Input VAT, reduced rate",
+      "Domestic suppliers"
+    ],
+    "flow": [
+      "Trigger: a new invoice in SEF (API) or a new email in a shared mailbox",
+      "SEF XML is read directly; PDFs and scans go to AI field extraction (Claude)",
+      "Checks: tax ID, VAT, duplicate, SEF, purchase order (Power Automate expressions + master data)",
+      "Exceptions go to an accountant for approval in Teams (Approvals)",
+      "Post to the client's ERP + write the decision log",
+      "VAT-return readiness overview per client (Power BI)"
+    ],
+    "rai": [
+      "AI does not post: it only suggests, an accountant approves",
+      "SEF e-invoices do not go to AI; they are read directly",
+      "One client's data is never mixed with another client's",
+      "Every field and every suggestion has a confidence level; low confidence is flagged",
+      "Decision log: who approved, when and what was posted, ready for audit"
+    ]
+  },
+  "need": {
+    "title": "From need to requirement",
+    "need": "The firm's accountants retype supplier invoices from three channels into a spreadsheet and the ERP, spending hours every month and making mistakes; invoices must be read, checked and posted automatically, with a person approving wherever something does not fit.",
+    "storiesTitle": "User stories",
+    "stories": [
+      {
+        "who": "As an accountant I want SEF e-invoices read without retyping.",
+        "given": "an e-invoice has arrived in SEF",
+        "when": "I start processing",
+        "then": "all fields are filled from the XML with 100% confidence and there is no manual entry."
+      },
+      {
+        "who": "As an accountant I want AI to extract the fields from PDFs and scans.",
+        "given": "an invoice arrived as a PDF or a scan",
+        "when": "AI reads the document",
+        "then": "every field has a confidence level, and a field below 75% is flagged and not posted automatically."
+      },
+      {
+        "who": "As an accountant I want rules to catch errors before posting.",
+        "given": "an invoice has an invalid tax ID, VAT that does not match the rate, or is a duplicate",
+        "when": "the checks run",
+        "then": "the invoice is stopped with a clear reason and goes to exceptions."
+      },
+      {
+        "who": "As an accountant I want to decide on the AI suggestion.",
+        "given": "an invoice is on the exceptions list with a suggestion",
+        "when": "I click Approve or Reject",
+        "then": "the decision is logged with user and time, it can be undone, and only approved items are posted."
+      },
+      {
+        "who": "As the firm's lead I want an export to the ERP.",
+        "given": "all invoices are processed",
+        "when": "I export the result",
+        "then": "I get a posting file in the agreed field layout."
+      }
+    ],
+    "ioTitle": "Inputs and outputs",
+    "inputs": "Inputs: SEF e-invoices (XML, UBL), PDFs from the shared mailbox, scanned paper, supplier master data, purchase orders and goods receipts.",
+    "outputs": "Outputs: a posting file for the ERP, the decision log, a list of open items per client.",
+    "layoutTitle": "ERP posting file (one row per posting line)",
+    "hField": "Field",
+    "hType": "Type",
+    "hExample": "Example",
+    "excel": "Replaces the Excel worksheet \"Invoices_Nov\", columns A–H: Date, Supplier, Tax ID, Invoice no., Net, VAT, Account, Note.",
+    "gwt": [
+      "Given",
+      "When",
+      "Then"
+    ]
+  },
+  "aisetup": {
+    "title": "How the AI is set up and tested",
+    "promptTitle": "The instruction the AI step receives",
+    "prompt": "You help an accountant read a supplier invoice. Extract these fields: supplier, tax ID, invoice number, supply date, currency, net amount, VAT, total and reference. Give each field a confidence from 0 to 100. If you are unsure, lower the confidence; do not guess. If the invoice fails a check, suggest a resolution and explain it in one sentence. Never post and never change master data: the accountant makes the decision.",
+    "testTitle": "Test before go-live",
+    "testTag": "Tested before go-live (not a live model)",
+    "testNote": "400 invented historical cases compared with the accountant's decision.",
+    "kCases": "Cases",
+    "kAcc": "Accuracy",
+    "kFp": "False positives",
+    "kFn": "False negatives",
+    "fpNote": "AI flagged an error, but the accountant accepted the invoice.",
+    "fnNote": "AI missed an error that the accountant caught.",
+    "sum": "{{c}} correct + {{f}} false positives + {{n}} false negatives = {{t}}",
+    "thr": "Confidence threshold: below {{p}}% an item goes to a person for review."
+  },
+  "impact": {
+    "title": "Impact since go-live (Jun–Nov 2026)",
+    "lead": "Invented data for a pilot with 6 clients, month by month.",
+    "labels": {
+      "hours": "Hours saved",
+      "errors": "Manual error rate",
+      "auto": "Share automated",
+      "override": "Override rate (a person rejects the AI suggestion)"
+    },
+    "reasonsTitle": "Top 3 override reasons",
+    "improveTitle": "Improvement proposed",
+    "reasons": [
+      {
+        "r": "Wrong account for multi-purpose services",
+        "n": "38%",
+        "fix": "Add an account rule per supplier and cost centre."
+      },
+      {
+        "r": "Suggested rate was not on the supply date",
+        "n": "27%",
+        "fix": "Use the NBS middle rate strictly on the supply date."
+      },
+      {
+        "r": "Supplier matched to a similarly named one",
+        "n": "21%",
+        "fix": "Match suppliers by tax ID only, never by name."
+      }
+    ],
+    "months": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ]
+  },
+  "help": {
+    "title": "How to use this: supplier invoices",
+    "lead": "Six steps through the demo. Each step opens the matching screen.",
+    "openStep": "Open this screen",
+    "back": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "steps": [
+      {
+        "t": "Review the intake",
+        "d": "See how many invoices arrived for each client and through which channel (SEF, PDF, scan)."
+      },
+      {
+        "t": "See how AI reads",
+        "d": "Pick a sample and look at the extracted fields. A field below 75% is flagged."
+      },
+      {
+        "t": "Review the checks",
+        "d": "Rules check the tax ID, VAT, duplicates, SEF and the purchase order. A tick means passed."
+      },
+      {
+        "t": "Decide on the exceptions",
+        "d": "Read the suggestion and the reason, then click Approve or Reject. Nothing is posted without approval."
+      },
+      {
+        "t": "Check the result and the log",
+        "d": "See the time saved, the impact since go-live and the audit log."
+      },
+      {
+        "t": "Export",
+        "d": "On the Result screen click \"Export to Excel (CSV)\" for a semicolon-separated file."
+      }
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "cheat": [
+      [
+        "Confidence colours",
+        "green 90% and above, blue 75–89%, amber below 75% (goes to a person)"
+      ],
+      [
+        "Check marks",
+        "✓ passed, ✗ failed, ! review, – not applicable"
+      ],
+      [
+        "Approve / Reject",
+        "Approve accepts the suggestion, Reject leaves it open"
+      ],
+      [
+        "Undo",
+        "Returns the decision to pending; the undo is logged"
+      ],
+      [
+        "Export",
+        "CSV with semicolons, opens in Excel"
+      ],
+      [
+        "Deadline",
+        "VAT return due 15 Dec 2026"
+      ]
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What do I do when the AI is unsure?",
+        "a": "An item with confidence below 75% is flagged and is never posted on its own. Open the original document, compare the field, then approve, correct or reject. If you cannot decide, leave it open and assign it to the client or the tax advisor."
+      },
+      {
+        "q": "How do I undo an approval?",
+        "a": "On the exception card click \"Undo\" next to the \"Approved\" tag. The item goes back to pending and the undo is written to the audit log."
+      },
+      {
+        "q": "Can the AI post an invoice by itself?",
+        "a": "No. AI only suggests; an accountant approves every posting."
+      },
+      {
+        "q": "Where can I see who approved what?",
+        "a": "On the Result screen, in the audit log: time, user, client and invoice."
+      },
+      {
+        "q": "Why are SEF invoices not sent to the AI?",
+        "a": "They are read directly from the XML, so they are exact without AI."
+      }
+    ],
+    "print": "Print the cheat sheet"
+  }
+}

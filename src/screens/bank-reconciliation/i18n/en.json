@@ -1,0 +1,446 @@
+{
+  "appName": "Bank reconciliation",
+  "s0Title": "Statements per client",
+  "s0Lead": "The firm keeps the books for several clients. Statements arrive every morning, and each has a deadline: it must be reconciled before month-end close and the VAT return.",
+  "clientsTitle": "Statements to reconcile, 27 Nov 2026",
+  "kClients": "Clients",
+  "kStatements": "Statements",
+  "kOpen": "Items to review",
+  "kDue": "Nearest deadline",
+  "cCols": {
+    "client": "Client",
+    "bank": "Bank",
+    "stmt": "Statement",
+    "tx": "Transactions",
+    "status": "Status",
+    "open": "To review",
+    "due": "Deadline"
+  },
+  "st": {
+    "done": "Done",
+    "review": "In review",
+    "ready": "Ready to run",
+    "waiting": "Waiting for statement"
+  },
+  "openBtn": "Open statement no. 214 →",
+  "beforeShow": "How it is done today (Excel)",
+  "beforeHide": "Hide the Excel view",
+  "beforeTitle": "Before: an Excel sheet with manual ticks",
+  "beforeLead": "Statement no. 214 in Excel. The accountant compares payments with open items row by row and ticks them off.",
+  "beforeTime": "By hand: about 2 h 48 min per statement (42 transactions × 4 min), per client, every day.",
+  "shCols": [
+    "Date",
+    "Payer",
+    "Amount",
+    "Invoice",
+    "Ticked",
+    "Note"
+  ],
+  "openBtnShort": "Open",
+  "postShow": "Show posting",
+  "postHide": "Hide posting",
+  "postTitle": "Posting that approval creates",
+  "postStatus": {
+    "pending": "Awaiting approval",
+    "approved": "Will be posted",
+    "rejected": "Will not be posted"
+  },
+  "postNone": "Nothing is posted until the suggestion is confirmed with the customer.",
+  "acct": "Account",
+  "debit": "Debit",
+  "credit": "Credit",
+  "auditTitle": "Decision log",
+  "auditLead": "Every approve, reject and undo is recorded with time, user and item. Newest first.",
+  "auditEmpty": "No decisions yet. Approve or reject a suggestion in step 4.",
+  "auditAct": {
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "undone": "Undone"
+  },
+  "auditUser": "Jovana Ilić (accountant)",
+  "steps": [
+    "Clients",
+    "Import",
+    "Automatic matches",
+    "AI suggestions",
+    "Manual handling",
+    "Result"
+  ],
+  "s1Title": "2. Import statement and open items",
+  "s1Lead": "Every morning a bank statement arrives and open customer items are exported from the ERP. Matching them by hand is slow, repetitive work.",
+  "bankBadge": "Bank",
+  "bankTitle": "Statement no. 214",
+  "bankMeta": "27 Nov 2026 · 42 transactions · CSV",
+  "erpBadge": "ERP",
+  "erpTitle": "Open customer items",
+  "erpMeta": "Export 27 Nov 2026 · 58 items · SAP format",
+  "runBtn": "Run reconciliation →",
+  "s2Title": "3. Automatic matches",
+  "s2Lead": "Clear cases are matched by rules, without AI. Rules are predictable and easy to check.",
+  "rulesTitle": "Matching rules",
+  "rule1": "Same payment reference (model 97) and same amount",
+  "rule2": "Same customer (tax ID), same amount, only open invoice of that amount",
+  "rule3": "Bank interest and fees go to predefined GL accounts",
+  "shownOf": "Showing {{a}} of {{b}} matches.",
+  "s3Title": "4. AI suggestions — a person decides",
+  "s3Lead": "For unclear cases AI suggests a match, gives the reason and a confidence level. Nothing is posted without approval.",
+  "guard": "AI only suggests. Every decision is logged: who, when and why.",
+  "approve": "Approve",
+  "reject": "Reject",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "undo": "Undo",
+  "confidence": "Confidence",
+  "s4Title": "5. Manual handling",
+  "s4Lead": "What neither rules nor AI can resolve reliably goes to an accountant, with all the context in one place.",
+  "s5Title": "6. Result",
+  "s5Lead": "We measure the effect: how much was done automatically, how much time was saved and which errors were caught.",
+  "kTx": "Transactions",
+  "kAuto": "Automatic",
+  "kAi": "AI suggestions",
+  "kApproved": "Approved",
+  "kManual": "Manual",
+  "kSaved": "Time saved",
+  "timeTitle": "Time per statement",
+  "timeManual": "Manual",
+  "timeAuto": "With automation",
+  "timeNote": "Estimate: ~4 min per manually matched item, ~2 min per reviewed suggestion.",
+  "caughtTitle": "Errors caught",
+  "flowTitle": "The same flow in Power Automate",
+  "raiTitle": "Responsible use of AI",
+  "export": "Export to Excel (CSV)",
+  "back": "← Back",
+  "next": "Next →",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "cols": {
+    "date": "Date",
+    "payer": "Payer",
+    "ref": "Reference",
+    "amount": "Amount",
+    "doc": "Doc. no.",
+    "customer": "Customer",
+    "invoice": "Invoice",
+    "due": "Due",
+    "rule": "Rule",
+    "status": "Status",
+    "reason": "Reason",
+    "owner": "Assigned to"
+  },
+  "perMonth": "≈ {{h}} h per month",
+  "helpLink": "How to use this",
+  "need": {
+    "title": "From need to requirement",
+    "needLabel": "Business need",
+    "need": "Every morning the firm must reconcile each client's bank statement with open ERP items, before month-end close and the VAT return, without hours of manual ticking in Excel.",
+    "storiesLabel": "User stories and acceptance criteria",
+    "gL": "Given",
+    "wL": "When",
+    "tL": "Then",
+    "stories": [
+      {
+        "s": "As an accountant I want clear cases matched automatically so that I review only the exceptions.",
+        "g": "the statement has a payment with the exact reference and the amount of an open invoice",
+        "w": "I run the reconciliation",
+        "t": "the payment is matched by a rule and shown with the rule number"
+      },
+      {
+        "s": "As an accountant I want a suggestion for unclear payments, with a reason and a confidence level, so that I can decide quickly.",
+        "g": "a payment has no exact reference",
+        "w": "the AI step processes it",
+        "t": "I see a suggestion, its reason and confidence, and nothing is posted"
+      },
+      {
+        "s": "As an accountant I want to approve or reject a suggestion and to undo my decision.",
+        "g": "a suggestion awaits a decision",
+        "w": "I click Approve and then Undo",
+        "t": "the item returns to pending and both decisions are in the log with time and user"
+      },
+      {
+        "s": "As a controller I want to see which items go to manual handling and who owns them, so that the deadline is kept.",
+        "g": "the AI cannot resolve an item reliably",
+        "w": "the reconciliation finishes",
+        "t": "the item is on the manual list with a reason and an owner"
+      },
+      {
+        "s": "As an accountant I want a posting export for the ERP so that I do not key data in again.",
+        "g": "decisions are made",
+        "w": "I click Export",
+        "t": "I get a file with the postings in the agreed field layout"
+      }
+    ],
+    "ioLabel": "Inputs and outputs",
+    "inLabel": "Inputs",
+    "inputs": [
+      "Bank statement (CSV) for one day and one client",
+      "Open customer items from the ERP",
+      "Customer master data (tax ID, related parties)"
+    ],
+    "outLabel": "Outputs",
+    "outputs": [
+      "Posting file for the ERP",
+      "Manual-handling list with reason and owner",
+      "Decision log and an Excel (CSV) export"
+    ],
+    "layoutLabel": "ERP posting file layout",
+    "cols": {
+      "field": "Field",
+      "type": "Type",
+      "example": "Example"
+    },
+    "excel": "Replaces the Excel sheet \"Statement 214 – ticks\", columns A–F: Date, Payer, Amount, Invoice, Ticked, Note."
+  },
+  "ai": {
+    "title": "How the AI is set up and tested",
+    "promptLabel": "The instruction the AI step receives (prompt)",
+    "prompt": "You help an accountant match bank payments to open customer invoices. You receive one payment (amount, date, reference, note) and the open items of that customer. Suggest at most one match; it may cover part of an invoice or several invoices. Give the reason in one sentence and a confidence from 0 to 100. If you are not sure, say so and lower the confidence. Never invent invoices. Never post anything: a person decides.",
+    "testBadge": "Tested before go-live (not a live model)",
+    "testTitle": "Test set",
+    "testNote": "600 invented historical cases were compared with the accountant's decision.",
+    "kCases": "Cases",
+    "kAcc": "Accuracy",
+    "kCorrect": "Correct",
+    "kFp": "False positives",
+    "kFn": "False negatives",
+    "fpNote": "False positive: the AI suggested a match the accountant rejected.",
+    "fnNote": "False negative: the AI missed a match the accountant found.",
+    "thr": "Confidence threshold: below {t}% an item is flagged and goes to a person for a careful check."
+  },
+  "sol": {
+    "title": "Solution card",
+    "name": "Bank reconciliation v1.3",
+    "ownerLabel": "Owner",
+    "owner": "Head of bookkeeping",
+    "processLabel": "Process",
+    "process": "Daily reconciliation of bank statements with open customer items",
+    "partsLabel": "Contents",
+    "parts": "3 matching rules and one AI step with human approval",
+    "versionLabel": "Version",
+    "version": "1.3, released 14 Oct 2026",
+    "usedLabel": "Used by",
+    "used": "3 clients in 3 countries",
+    "msg": "A second entity adopts the same solution and sets only the local differences, instead of building its own from scratch.",
+    "cols": {
+      "client": "Client",
+      "country": "Country",
+      "format": "Statement format",
+      "cur": "Currency",
+      "tol": "Matching tolerance"
+    },
+    "rows": [
+      {
+        "c": "Agro Ravnica d.o.o.",
+        "k": "Serbia",
+        "f": "CSV, semicolon, decimal comma",
+        "cur": "RSD",
+        "tol": "1 RSD"
+      },
+      {
+        "c": "Jadran Terra d.o.o.",
+        "k": "Montenegro",
+        "f": "XML bank statement",
+        "cur": "EUR",
+        "tol": "0.01 EUR"
+      },
+      {
+        "c": "Zagorje Pak d.o.o.",
+        "k": "Croatia",
+        "f": "CSV, comma, decimal point",
+        "cur": "EUR",
+        "tol": "0.02 EUR"
+      }
+    ]
+  },
+  "impact": {
+    "title": "Impact since go-live",
+    "period": "Jun–Nov 2026, three clients together (invented data)",
+    "months": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "m": {
+      "hours": "Hours saved per month",
+      "err": "Manual-error rate",
+      "auto": "Share automated",
+      "ovr": "Override rate (a person rejects the AI)"
+    },
+    "reasonsTitle": "Top 3 override reasons, and the improvements proposed",
+    "rc": {
+      "reason": "Reason",
+      "share": "Share",
+      "fix": "Improvement proposed"
+    },
+    "reasons": [
+      {
+        "r": "Payer is a related party missing from master data",
+        "p": "31",
+        "f": "Sync the related-party list from the ERP weekly"
+      },
+      {
+        "r": "Partial payment with a bank fee deducted",
+        "p": "24",
+        "f": "Add a tolerance rule for bank fees"
+      },
+      {
+        "r": "Reference typo with several candidates",
+        "p": "19",
+        "f": "Show the two best candidates instead of one"
+      }
+    ]
+  },
+  "help": {
+    "title": "How to use this",
+    "lead": "Six steps through the demo, a one-page cheat sheet and answers to common questions.",
+    "open": "Open the demo",
+    "back": "← Back to the demo",
+    "stepsTitle": "Steps",
+    "go": "Go to step",
+    "steps": [
+      {
+        "t": "Pick a client",
+        "d": "The overview shows statements and deadlines. Open statement no. 214."
+      },
+      {
+        "t": "Check the import",
+        "d": "Compare the bank statement with the open ERP items, then run the reconciliation."
+      },
+      {
+        "t": "Review the automatic matches",
+        "d": "The rules are plain: reference and amount. Check a sample."
+      },
+      {
+        "t": "Decide on the AI suggestions",
+        "d": "Read the reason and confidence, then approve or reject. You can undo a decision."
+      },
+      {
+        "t": "Handle the manual items",
+        "d": "Items that neither rules nor AI resolve have a reason and an owner."
+      },
+      {
+        "t": "Check the result and export",
+        "d": "See the time saved and the decision log, and export the CSV."
+      }
+    ],
+    "cheatTitle": "One-page cheat sheet",
+    "print": "Print the cheat sheet",
+    "cheat": [
+      "Rules match on their own, the AI only suggests, a person decides.",
+      "Confidence below the threshold is flagged: check with the customer.",
+      "Approve or Reject: every decision goes to the log with time and user.",
+      "Undo returns the item to pending and is logged too.",
+      "You can see the posting before deciding: the Show posting button.",
+      "CSV export: semicolon, UTF-8, opens in Excel.",
+      "Not sure what to do: the item goes to manual handling, do not approve on a hunch."
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "What do I do when the AI is unsure?",
+        "a": "Do not approve. Low-confidence items are flagged. Check with the customer or reject the item and handle it manually."
+      },
+      {
+        "q": "How do I undo an approval?",
+        "a": "In step 4 click Undo next to the approved item. The item returns to pending, and the undo is in the log."
+      },
+      {
+        "q": "Does the AI post anything by itself?",
+        "a": "No. A posting is created only after a person approves."
+      },
+      {
+        "q": "Where can I see who approved what?",
+        "a": "In step 6, in the decision log. The same data goes into the CSV export."
+      },
+      {
+        "q": "Who do I contact when something does not work?",
+        "a": "The solution owner, the head of bookkeeping."
+      }
+    ]
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "Partial payment",
+        "reason": "Same reference, amount is exactly 50% of the invoice. Suggestion: clear 120,000.00, the rest stays open."
+      },
+      "a2": {
+        "kind": "Typo in reference",
+        "reason": "Payment says 2026-0817, which does not exist. Invoice 2026-0871 of the same customer has the same amount (swapped digits)."
+      },
+      "a3": {
+        "kind": "One payment, three invoices",
+        "reason": "The three open invoices of this customer (100,200 + 95,400 + 120,000) add up exactly to the payment."
+      },
+      "a4": {
+        "kind": "Invoice number in the note",
+        "reason": "Reference is empty, but the payment note says \"payment for inv. 0688\". The amount matches."
+      },
+      "a5": {
+        "kind": "Bank fee deducted",
+        "reason": "Foreign payment of EUR 2,480.00 for an invoice of EUR 2,500.00. The 20 EUR difference matches a foreign bank fee."
+      },
+      "a6": {
+        "kind": "Different payer",
+        "reason": "The payer is not the customer, but is listed as a related party in the customer master data. Amount and due date match."
+      },
+      "a7": {
+        "kind": "Possible double payment",
+        "reason": "The same payment, amount and reference arrived twice on the same day. Suggestion: post as overpayment and notify the customer."
+      },
+      "a8": {
+        "kind": "Wrong amount?",
+        "reason": "Reference is correct, but 45,000 was paid instead of 54,000 (swapped digits). Low confidence — check with the customer."
+      }
+    },
+    "sample": {
+      "kind": "Sample: reference",
+      "reason": "Invented item to try the queue: the reference differs by one digit and the amount matches exactly one open invoice."
+    },
+    "manual": [
+      {
+        "reason": "No reference, no note, payer not in master data.",
+        "owner": "Accountant A"
+      },
+      {
+        "reason": "A supplier refund, not a customer payment. Needs matching with a credit note.",
+        "owner": "Accountant B"
+      },
+      {
+        "reason": "The invoice was cancelled last week. Check whether a new one was issued.",
+        "owner": "Accountant A"
+      }
+    ],
+    "sheet": {
+      "0": "50% of invoice?",
+      "1": "no invoice 0817, ask",
+      "2": "sum of 3 invoices",
+      "3": "twice?? check",
+      "4": "not 54,000"
+    },
+    "flow": [
+      "Trigger: new statement in a SharePoint folder",
+      "Read open items from the ERP (SAP OData or export)",
+      "Matching rules (Excel / Power Automate expressions)",
+      "AI step: suggestions for unclear cases (Claude)",
+      "Approval in Teams (Approvals)",
+      "Post approved items to the ERP + write the audit log",
+      "Weekly report to controlling"
+    ],
+    "rai": [
+      "AI does not post — it only suggests, a person approves",
+      "Only the fields needed for matching are sent to the AI (amount, date, reference, note)",
+      "Every suggestion has a reason and a confidence level, so it is easy to check",
+      "Low-confidence suggestions are flagged",
+      "Decision log: who approved, when and what was posted"
+    ],
+    "acct": {
+      "2040": "Domestic customers",
+      "2050": "Foreign customers",
+      "2410": "Bank account",
+      "4300": "Advances and overpayments received",
+      "5570": "Payment transaction fees"
+    }
+  }
+}

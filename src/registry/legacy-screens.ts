@@ -3,6 +3,4 @@
 // React home and sidebar link to them with a plain <a href>. Porting a screen = delete its line here
 // and add src/screens/<screen>/ (it is then discovered automatically).
 export const LEGACY_SCREENS: string[] = [
-  "supplier-invoices",
-  "bank-reconciliation",
 ];

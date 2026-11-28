@@ -1,0 +1,446 @@
+{
+  "appName": "Usklađivanje izvoda",
+  "s0Title": "Izvodi po klijentima",
+  "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi, a svaki ima rok do kog mora biti usklađen pre zatvaranja meseca i PDV prijave.",
+  "clientsTitle": "Izvodi za usklađivanje, 27.11.2026",
+  "kClients": "Klijenata",
+  "kStatements": "Izvoda",
+  "kOpen": "Stavki za pregled",
+  "kDue": "Najbliži rok",
+  "cCols": {
+    "client": "Klijent",
+    "bank": "Banka",
+    "stmt": "Izvod",
+    "tx": "Transakcija",
+    "status": "Status",
+    "open": "Za pregled",
+    "due": "Rok"
+  },
+  "st": {
+    "done": "Završeno",
+    "review": "U pregledu",
+    "ready": "Spremno za pokretanje",
+    "waiting": "Čeka izvod"
+  },
+  "openBtn": "Otvori izvod br. 214 →",
+  "beforeShow": "Kako se to radi danas (Excel)",
+  "beforeHide": "Sakrij prikaz Excela",
+  "beforeTitle": "Pre: Excel tabela sa ručnim štikliranjem",
+  "beforeLead": "Izvod br. 214 u Excelu. Računovođa red po red upoređuje uplate sa otvorenim stavkama i štiklira.",
+  "beforeTime": "Ručno: oko 2 h 48 min po izvodu (42 transakcije × 4 min), po jednom klijentu, svakog dana.",
+  "shCols": [
+    "Datum",
+    "Uplatilac",
+    "Iznos",
+    "Faktura",
+    "Štiklirano",
+    "Napomena"
+  ],
+  "openBtnShort": "Otvori",
+  "postShow": "Prikaži knjiženje",
+  "postHide": "Sakrij knjiženje",
+  "postTitle": "Knjiženje koje odobrenje kreira",
+  "postStatus": {
+    "pending": "Čeka odobrenje",
+    "approved": "Biće proknjiženo",
+    "rejected": "Neće biti proknjiženo"
+  },
+  "postNone": "Nema knjiženja dok se predlog ne potvrdi sa kupcem.",
+  "acct": "Konto",
+  "debit": "Duguje",
+  "credit": "Potražuje",
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svako odobravanje, odbijanje i poništavanje beleži se sa vremenom, korisnikom i stavkom. Najnovije je prvo.",
+  "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog u koraku 4.",
+  "auditAct": {
+    "approved": "Odobreno",
+    "rejected": "Odbijeno",
+    "undone": "Poništeno"
+  },
+  "auditUser": "Jovana Ilić (računovođa)",
+  "steps": [
+    "Klijenti",
+    "Uvoz",
+    "Automatska uparivanja",
+    "AI predlozi",
+    "Ručna obrada",
+    "Rezultat"
+  ],
+  "s1Title": "2. Uvoz izvoda i otvorenih stavki",
+  "s1Lead": "Svakog jutra stiže izvod banke, a iz ERP-a se izvoze otvorene stavke kupaca. Ručno uparivanje je spor i ponavljajući posao.",
+  "bankBadge": "Banka",
+  "bankTitle": "Izvod br. 214",
+  "bankMeta": "27.11.2026 · 42 transakcije · CSV",
+  "erpBadge": "ERP",
+  "erpTitle": "Otvorene stavke kupaca",
+  "erpMeta": "Izvoz 27.11.2026 · 58 stavki · SAP format",
+  "runBtn": "Pokreni usklađivanje →",
+  "s2Title": "3. Automatska uparivanja",
+  "s2Lead": "Jasni slučajevi se uparuju pravilima, bez AI-ja. Pravila su predvidiva i lako se proveravaju.",
+  "rulesTitle": "Pravila uparivanja",
+  "rule1": "Isti poziv na broj (model 97) i isti iznos",
+  "rule2": "Isti kupac (PIB), isti iznos, jedina otvorena faktura tog iznosa",
+  "rule3": "Kamata i provizija banke knjiže se na unapred definisana konta",
+  "shownOf": "Prikazano {{a}} od {{b}} uparivanja.",
+  "s3Title": "4. AI predlozi — čovek odlučuje",
+  "s3Lead": "Za nejasne slučajeve AI predlaže uparivanje, navodi razlog i nivo pouzdanosti. Ništa se ne knjiži bez odobrenja.",
+  "guard": "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
+  "approve": "Odobri",
+  "reject": "Odbij",
+  "approved": "Odobreno",
+  "rejected": "Odbijeno",
+  "undo": "Poništi",
+  "confidence": "Pouzdanost",
+  "s4Title": "5. Ručna obrada",
+  "s4Lead": "Ono što ni pravila ni AI ne mogu pouzdano da reše ide računovođi, sa svim kontekstom na jednom mestu.",
+  "s5Title": "6. Rezultat",
+  "s5Lead": "Merimo efekat: koliko je urađeno automatski, koliko vremena je ušteđeno i koje greške su uhvaćene.",
+  "kTx": "Transakcija",
+  "kAuto": "Automatski",
+  "kAi": "AI predloga",
+  "kApproved": "Odobreno",
+  "kManual": "Ručno",
+  "kSaved": "Ušteđeno vremena",
+  "timeTitle": "Vreme po izvodu",
+  "timeManual": "Ručno",
+  "timeAuto": "Sa automatizacijom",
+  "timeNote": "Procena: ~4 min po ručno uparenoj stavci, ~2 min po pregledu predloga.",
+  "caughtTitle": "Uhvaćene greške",
+  "flowTitle": "Isti tok u Power Automate",
+  "raiTitle": "Odgovorna upotreba AI-ja",
+  "export": "Izvezi u Excel (CSV)",
+  "back": "← Nazad",
+  "next": "Dalje →",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "cols": {
+    "date": "Datum",
+    "payer": "Uplatilac",
+    "ref": "Poziv na broj",
+    "amount": "Iznos",
+    "doc": "Br. dokumenta",
+    "customer": "Kupac",
+    "invoice": "Faktura",
+    "due": "Dospeće",
+    "rule": "Pravilo",
+    "status": "Status",
+    "reason": "Razlog",
+    "owner": "Dodeljeno"
+  },
+  "perMonth": "≈ {{h}} h mesečno",
+  "helpLink": "Kako se koristi",
+  "need": {
+    "title": "Od potrebe do zahteva",
+    "needLabel": "Poslovna potreba",
+    "need": "Kancelarija mora svakog jutra da uskladi izvod svakog klijenta sa otvorenim stavkama u ERP-u, pre zatvaranja meseca i PDV prijave, bez sati ručnog štikliranja u Excelu.",
+    "storiesLabel": "Korisničke priče i kriterijumi prihvatanja",
+    "gL": "Ako",
+    "wL": "Kada",
+    "tL": "Onda",
+    "stories": [
+      {
+        "s": "Kao računovođa želim da se jasni slučajevi upare sami, da bih pregledao samo izuzetke.",
+        "g": "izvod ima uplatu sa tačnim pozivom na broj i iznosom otvorene fakture",
+        "w": "pokrenem usklađivanje",
+        "t": "uplata je uparena pravilom i prikazana sa brojem pravila"
+      },
+      {
+        "s": "Kao računovođa želim predlog za nejasne uplate sa razlogom i pouzdanošću, da bih brzo odlučio.",
+        "g": "uplata nema tačan poziv na broj",
+        "w": "AI korak obradi uplatu",
+        "t": "vidim predlog, razlog i pouzdanost, a ništa nije proknjiženo"
+      },
+      {
+        "s": "Kao računovođa želim da odobrim ili odbijem predlog i da mogu da poništim odluku.",
+        "g": "predlog čeka odluku",
+        "w": "kliknem Odobri, pa Poništi",
+        "t": "stavka se vraća na čekanje, a obe odluke su u dnevniku sa vremenom i korisnikom"
+      },
+      {
+        "s": "Kao kontrolor želim da vidim koje stavke idu na ručnu obradu i ko ih vodi, da bi se rok ispoštovao.",
+        "g": "AI ne može pouzdano da reši stavku",
+        "w": "se usklađivanje završi",
+        "t": "stavka je na listi ručne obrade sa razlogom i zaduženim licem"
+      },
+      {
+        "s": "Kao računovođa želim izvoz knjiženja za ERP, da ne unosim podatke ponovo.",
+        "g": "su odluke donete",
+        "w": "kliknem Izvezi",
+        "t": "dobijam datoteku sa knjiženjima u dogovorenom rasporedu polja"
+      }
+    ],
+    "ioLabel": "Ulazi i izlazi",
+    "inLabel": "Ulazi",
+    "inputs": [
+      "Izvod banke (CSV) za jedan dan i klijenta",
+      "Otvorene stavke kupaca iz ERP-a",
+      "Matični podaci kupaca (PIB, povezana lica)"
+    ],
+    "outLabel": "Izlazi",
+    "outputs": [
+      "Datoteka knjiženja za ERP",
+      "Lista ručne obrade sa razlogom i zaduženim licem",
+      "Dnevnik odluka i izvoz u Excel (CSV)"
+    ],
+    "layoutLabel": "Raspored datoteke knjiženja za ERP",
+    "cols": {
+      "field": "Polje",
+      "type": "Tip",
+      "example": "Primer"
+    },
+    "excel": "Zamenjuje Excel tabelu „Izvod 214 – štikliranje“, kolone A–F: Datum, Uplatilac, Iznos, Faktura, Štiklirano, Napomena."
+  },
+  "ai": {
+    "title": "Kako je AI podešen i testiran",
+    "promptLabel": "Uputstvo koje AI korak dobija (prompt)",
+    "prompt": "Pomažeš računovođi da upari bankovne uplate sa otvorenim fakturama kupaca. Dobijaš jednu uplatu (iznos, datum, poziv na broj, opis) i otvorene stavke tog kupca. Predloži najviše jedno uparivanje; može pokriti deo fakture ili više faktura. Razlog napiši u jednoj rečenici i navedi pouzdanost od 0 do 100. Ako nisi siguran, reci to i smanji pouzdanost. Nikada ne izmišljaj fakture. Ništa ne knjiži: odluku donosi čovek.",
+    "testBadge": "Testirano pre puštanja u rad (nije model uživo)",
+    "testTitle": "Skup za testiranje",
+    "testNote": "600 izmišljenih istorijskih slučajeva upoređeno je sa odlukom računovođe.",
+    "kCases": "Slučajeva",
+    "kAcc": "Tačnost",
+    "kCorrect": "Tačno",
+    "kFp": "Lažno pozitivni",
+    "kFn": "Lažno negativni",
+    "fpNote": "Lažno pozitivni: AI je predložio uparivanje koje je računovođa odbio.",
+    "fnNote": "Lažno negativni: AI nije predložio uparivanje koje je računovođa našao.",
+    "thr": "Prag pouzdanosti: ispod {t}% stavka je posebno označena i ide osobi na pažljiv pregled."
+  },
+  "sol": {
+    "title": "Kartica rešenja",
+    "name": "Usklađivanje izvoda v1.3",
+    "ownerLabel": "Vlasnik",
+    "owner": "Šef knjigovodstva",
+    "processLabel": "Proces",
+    "process": "Dnevno usklađivanje izvoda sa otvorenim stavkama kupaca",
+    "partsLabel": "Sadržaj",
+    "parts": "3 pravila uparivanja i jedan AI korak sa odobrenjem čoveka",
+    "versionLabel": "Verzija",
+    "version": "1.3, izdata 14.10.2026",
+    "usedLabel": "Koristi",
+    "used": "3 klijenta u 3 države",
+    "msg": "Drugo društvo preuzima isto rešenje i podešava samo lokalne razlike, umesto da gradi svoje od nule.",
+    "cols": {
+      "client": "Klijent",
+      "country": "Država",
+      "format": "Format izvoda",
+      "cur": "Valuta",
+      "tol": "Tolerancija uparivanja"
+    },
+    "rows": [
+      {
+        "c": "Agro Ravnica d.o.o.",
+        "k": "Srbija",
+        "f": "CSV, tačka-zarez, iznosi sa zarezom",
+        "cur": "RSD",
+        "tol": "1 RSD"
+      },
+      {
+        "c": "Jadran Terra d.o.o.",
+        "k": "Crna Gora",
+        "f": "XML izvod banke",
+        "cur": "EUR",
+        "tol": "0,01 EUR"
+      },
+      {
+        "c": "Zagorje Pak d.o.o.",
+        "k": "Hrvatska",
+        "f": "CSV, zarez, iznosi sa tačkom",
+        "cur": "EUR",
+        "tol": "0,02 EUR"
+      }
+    ]
+  },
+  "impact": {
+    "title": "Efekat od puštanja u rad",
+    "period": "Jun–Nov 2026, tri klijenta zajedno (izmišljeni podaci)",
+    "months": [
+      "Jun",
+      "Jul",
+      "Avg",
+      "Sep",
+      "Okt",
+      "Nov"
+    ],
+    "m": {
+      "hours": "Ušteđeni sati mesečno",
+      "err": "Stopa ručnih grešaka",
+      "auto": "Udeo automatski",
+      "ovr": "Stopa odbijanja (osoba odbija AI)"
+    },
+    "reasonsTitle": "Tri najčešća razloga odbijanja, i predložena poboljšanja",
+    "rc": {
+      "reason": "Razlog",
+      "share": "Udeo",
+      "fix": "Predloženo poboljšanje"
+    },
+    "reasons": [
+      {
+        "r": "Uplatilac je povezano lice koje nije u matičnim podacima",
+        "p": "31",
+        "f": "Nedeljno prenositi listu povezanih lica iz ERP-a"
+      },
+      {
+        "r": "Delimična uplata sa odbijenom provizijom banke",
+        "p": "24",
+        "f": "Dodati pravilo tolerancije za proviziju banke"
+      },
+      {
+        "r": "Greška u pozivu na broj sa više kandidata",
+        "p": "19",
+        "f": "Prikazati dva najbolja kandidata umesto jednog"
+      }
+    ]
+  },
+  "help": {
+    "title": "Kako se koristi",
+    "lead": "Šest koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
+    "open": "Otvori demo",
+    "back": "← Nazad na demo",
+    "stepsTitle": "Koraci",
+    "go": "Idi na korak",
+    "steps": [
+      {
+        "t": "Izaberite klijenta",
+        "d": "Na pregledu vidite izvode i rokove. Otvorite izvod br. 214."
+      },
+      {
+        "t": "Proverite uvoz",
+        "d": "Uporedite izvod banke i otvorene stavke iz ERP-a, pa pokrenite usklađivanje."
+      },
+      {
+        "t": "Pregledajte automatska uparivanja",
+        "d": "Pravila su jasna: poziv na broj i iznos. Proverite uzorak."
+      },
+      {
+        "t": "Odlučite o AI predlozima",
+        "d": "Pročitajte razlog i pouzdanost, pa odobrite ili odbijte. Odluku možete poništiti."
+      },
+      {
+        "t": "Obradite ručne stavke",
+        "d": "Stavke koje ni pravila ni AI ne rešavaju imaju razlog i zaduženo lice."
+      },
+      {
+        "t": "Proverite rezultat i izvezite",
+        "d": "Pogledajte uštedu, dnevnik odluka i izvezite CSV."
+      }
+    ],
+    "cheatTitle": "Podsetnik na jednoj strani",
+    "print": "Štampaj podsetnik",
+    "cheat": [
+      "Pravila uparuju sama, AI samo predlaže, osoba odlučuje.",
+      "Pouzdanost ispod praga je posebno označena: proverite sa kupcem.",
+      "Odobri ili Odbij: svaka odluka ide u dnevnik sa vremenom i korisnikom.",
+      "Poništi vraća stavku na čekanje i beleži se u dnevniku.",
+      "Knjiženje se vidi pre odluke: dugme Prikaži knjiženje.",
+      "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
+      "Ne znate šta dalje: stavka ide na ručnu obradu, ne odobravajte po osećaju."
+    ],
+    "faqTitle": "Česta pitanja",
+    "faq": [
+      {
+        "q": "Šta da radim kad AI nije siguran?",
+        "a": "Ne odobravajte. Stavke sa niskom pouzdanošću su označene. Proverite sa kupcem ili ih odbijte, pa ih obradite ručno."
+      },
+      {
+        "q": "Kako da poništim odobrenje?",
+        "a": "U koraku 4 kliknite Poništi pored odobrene stavke. Stavka se vraća na čekanje, a poništavanje je u dnevniku."
+      },
+      {
+        "q": "Da li AI išta knjiži sam?",
+        "a": "Ne. Knjiženje nastaje tek posle odobrenja osobe."
+      },
+      {
+        "q": "Gde vidim ko je šta odobrio?",
+        "a": "U koraku 6, u dnevniku odluka. Isti podaci idu u izvoz CSV."
+      },
+      {
+        "q": "Kome se javljam kad nešto ne radi?",
+        "a": "Vlasniku rešenja, šefu knjigovodstva."
+      }
+    ]
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "Delimična uplata",
+        "reason": "Isti poziv na broj, iznos je tačno 50% fakture. Predlog: zatvoriti 120.000,00, ostatak ostaje otvoren."
+      },
+      "a2": {
+        "kind": "Greška u pozivu na broj",
+        "reason": "Uplata navodi 2026-0817, a ta faktura ne postoji. Faktura 2026-0871 istog kupca ima isti iznos (zamenjene cifre)."
+      },
+      "a3": {
+        "kind": "Jedna uplata, tri fakture",
+        "reason": "Zbir tri otvorene fakture kupca (100.200 + 95.400 + 120.000) jednak je uplati do dinara."
+      },
+      "a4": {
+        "kind": "Broj fakture u opisu",
+        "reason": "Poziv na broj je prazan, ali opis plaćanja glasi „uplata po fakt. 0688“. Iznos se poklapa."
+      },
+      "a5": {
+        "kind": "Odbijena bankarska provizija",
+        "reason": "Devizna uplata EUR 2.480,00 za fakturu od EUR 2.500,00. Razlika od 20 EUR odgovara proviziji inostrane banke."
+      },
+      "a6": {
+        "kind": "Drugi uplatilac",
+        "reason": "Uplatilac nije kupac, ali je u matičnim podacima kupca naveden kao povezano lice. Iznos i rok se poklapaju."
+      },
+      "a7": {
+        "kind": "Moguća dupla uplata",
+        "reason": "Ista uplata, isti iznos i poziv na broj stigli su dva puta istog dana. Predlog: knjižiti kao preplatu i obavestiti kupca."
+      },
+      "a8": {
+        "kind": "Pogrešan iznos?",
+        "reason": "Poziv na broj je tačan, ali je uplaćeno 45.000 umesto 54.000 (zamenjene cifre). Niska pouzdanost — proveriti sa kupcem."
+      }
+    },
+    "sample": {
+      "kind": "Primer: poziv na broj",
+      "reason": "Izmišljena stavka za probu: poziv na broj se razlikuje u jednoj cifri, a iznos se slaže sa jednom otvorenom fakturom."
+    },
+    "manual": [
+      {
+        "reason": "Nema poziva na broj, nema opisa, uplatilac nije u matičnim podacima.",
+        "owner": "Računovođa A"
+      },
+      {
+        "reason": "Povraćaj od dobavljača, a ne uplata kupca. Potrebno je upariti sa knjižnim odobrenjem.",
+        "owner": "Računovođa B"
+      },
+      {
+        "reason": "Faktura je stornirana prošle nedelje. Proveriti da li je izdata nova.",
+        "owner": "Računovođa A"
+      }
+    ],
+    "sheet": {
+      "0": "50% fakture?",
+      "1": "nema fakture 0817, pitati",
+      "2": "zbir 3 fakture",
+      "3": "dvaput?? proveriti",
+      "4": "nije 54.000"
+    },
+    "flow": [
+      "Okidač: novi izvod u SharePoint folderu",
+      "Čitanje otvorenih stavki iz ERP-a (SAP OData ili izvoz)",
+      "Pravila uparivanja (Excel / Power Automate izrazi)",
+      "AI korak: predlozi za nejasne slučajeve (Claude)",
+      "Odobrenje u Teams-u (Approvals)",
+      "Knjiženje odobrenog u ERP + zapis u dnevnik",
+      "Nedeljni izveštaj kontrolingu"
+    ],
+    "rai": [
+      "AI ne knjiži — samo predlaže, odobrava čovek",
+      "AI-ju se šalju samo polja potrebna za uparivanje (iznos, datum, poziv na broj, opis)",
+      "Svaki predlog ima razlog i pouzdanost, pa se lako proverava",
+      "Predlozi sa niskom pouzdanošću su posebno označeni",
+      "Dnevnik odluka: ko je odobrio, kada i šta je knjiženo"
+    ],
+    "acct": {
+      "2040": "Kupci u zemlji",
+      "2050": "Kupci u inostranstvu",
+      "2410": "Tekući račun",
+      "4300": "Primljeni avansi i preplate",
+      "5570": "Troškovi platnog prometa"
+    }
+  }
+}

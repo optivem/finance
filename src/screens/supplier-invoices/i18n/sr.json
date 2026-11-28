@@ -1,0 +1,388 @@
+{
+  "appName": "Ulazne fakture",
+  "steps": [
+    "Prijem",
+    "AI čitanje",
+    "Provere",
+    "Izuzeci",
+    "Rezultat"
+  ],
+  "s1Title": "1. Prijem faktura za sve klijente",
+  "s1Lead": "Agencija vodi knjige za više klijenata. Ulazne fakture stižu kroz SEF, mejlom kao PDF i kao skenirani papir. Pre PDV prijave (rok 15.12.2026) sve novembarske fakture moraju biti proknjižene i proverene.",
+  "kClients": "Klijenata",
+  "kInvoices": "Faktura u novembru",
+  "kSef": "Iz SEF-a",
+  "kEmail": "PDF mejlom",
+  "kScan": "Skenirano",
+  "inboxTitle": "Fakture po klijentu",
+  "runBtn": "Pokreni obradu →",
+  "s2Title": "2. AI čita fakture",
+  "s2Lead": "E-fakture iz SEF-a se čitaju direktno, bez AI-ja. Za PDF i skenirane fakture AI izdvaja polja i za svako polje daje pouzdanost.",
+  "sampleSef": "SEF e-faktura",
+  "sampleEmail": "PDF iz mejla",
+  "sampleScan": "Skeniran papir",
+  "fieldsTitle": "Izdvojena polja",
+  "srcSef": "Pročitano iz SEF XML-a (UBL), pouzdanost 100%",
+  "srcAi": "Izdvojio AI iz dokumenta",
+  "lowNote": "Polje ispod 75% ide na proveru, ne knjiži se automatski.",
+  "f": {
+    "supplier": "Dobavljač",
+    "pib": "PIB",
+    "invoice": "Broj fakture",
+    "date": "Datum prometa",
+    "due": "Valuta",
+    "net": "Osnovica",
+    "vat": "PDV",
+    "total": "Ukupno",
+    "ref": "Referenca"
+  },
+  "buyer": "Kupac",
+  "item": "Stavka",
+  "qty": "Kol.",
+  "price": "Cena",
+  "sum": "Iznos",
+  "s3Title": "3. Automatske provere",
+  "s3Lead": "Pravila proveravaju svaku fakturu. Provere su predvidive i iste za sve klijente; ono što prođe sve provere knjiži se bez ručnog rada.",
+  "rulesTitle": "Pravila",
+  "rule1": "PIB: ispravna kontrolna cifra (MOD 11,10) i dobavljač postoji u matičnim podacima",
+  "rule2": "PDV: iznos PDV-a odgovara osnovici i stopi (20% ili 10%)",
+  "rule3": "Duplikat: isti dobavljač, iznos i datum, broj fakture bez razmaka i crtica",
+  "rule4": "SEF: domaća faktura postoji u SEF-u (uslov za odbitak prethodnog PDV-a)",
+  "rule5": "Narudžbenica: količina i cena odgovaraju narudžbenici i prijemnici",
+  "passAll": "{{a}} od {{b}} faktura je prošlo sve provere. Prikazan je uzorak sa izuzecima.",
+  "chk": {
+    "ok": "✓",
+    "fail": "✗",
+    "na": "–",
+    "warn": "!"
+  },
+  "s4Title": "4. Izuzeci: AI predlaže, računovođa odlučuje",
+  "s4Lead": "Za fakture koje nisu prošle proveru AI predlaže rešenje, navodi razlog i pouzdanost. Ništa se ne knjiži bez odobrenja.",
+  "guard": "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
+  "approve": "Odobri",
+  "reject": "Odbij",
+  "approved": "Odobreno",
+  "rejected": "Odbijeno",
+  "undo": "Poništi",
+  "auditTitle": "Evidencija odluka",
+  "auditLead": "Svaka odluka se beleži: vreme, korisnik, klijent i faktura. AI nikad ne knjiži sam.",
+  "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog na prethodnom ekranu.",
+  "undone": "Poništeno",
+  "auditTime": "Vreme",
+  "auditUser": "Korisnik",
+  "auditAction": "Odluka",
+  "confidence": "Pouzdanost",
+  "suggestion": "Predlog",
+  "manualTitle": "Ručna obrada",
+  "manualLead": "Ovo ni pravila ni AI ne mogu pouzdano da reše. Ide čoveku, sa kontekstom na jednom mestu.",
+  "s5Title": "5. Rezultat",
+  "s5Lead": "Merimo efekat za celu agenciju: koliko je urađeno automatski, koliko vremena je ušteđeno, koje greške su uhvaćene i koliko je svaki klijent spreman za PDV prijavu.",
+  "kAuto": "Automatski",
+  "kApproved": "Odobreno",
+  "kManual": "Otvoreno",
+  "kSaved": "Ušteđeno vremena",
+  "timeTitle": "Vreme za novembar (6 klijenata)",
+  "timeManual": "Ručno",
+  "timeAuto": "Sa automatizacijom",
+  "timeNote": "Procena: ~6 min po ručno unetoj fakturi; ~0,5 min po automatskoj (kontrola uzorka), ~3 min po AI predlogu, ~8 min po ručnom izuzetku.",
+  "perMonth": "≈ {{h}} h mesečno, ≈ {{c}} h po klijentu",
+  "readyTitle": "Spremnost za PDV prijavu (rok 15.12.)",
+  "caughtTitle": "Uhvaćene greške",
+  "postTitle": "Knjiženje koje odobrenje kreira",
+  "postLead": "Primer: Hotel Obala, faktura VB-2026-0871, podeljena stopa PDV-a.",
+  "postStatus": {
+    "pending": "Čeka odobrenje",
+    "approved": "Biće proknjiženo",
+    "rejected": "Neće biti proknjiženo"
+  },
+  "acct": "Konto",
+  "debit": "Duguje",
+  "credit": "Potražuje",
+  "flowTitle": "Isti tok u Power Automate",
+  "raiTitle": "Odgovorna upotreba AI-ja",
+  "export": "Izvezi u Excel (CSV)",
+  "back": "← Nazad",
+  "next": "Dalje →",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "nextLink": "Sledeće: spremnost PDV prijave →",
+  "helpLink": "Kako se koristi",
+  "cols": {
+    "client": "Klijent",
+    "industry": "Delatnost",
+    "invoices": "Faktura",
+    "sef": "SEF",
+    "email": "PDF",
+    "scan": "Sken",
+    "supplier": "Dobavljač",
+    "invoice": "Faktura",
+    "total": "Ukupno",
+    "pib": "PIB",
+    "vat": "PDV",
+    "dup": "Dupl.",
+    "po": "Nar.",
+    "reason": "Razlog",
+    "owner": "Dodeljeno",
+    "channel": "Kanal"
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "PDV ne odgovara stopi",
+        "suggestion": "Podeli osnovicu: 96.000 po stopi 20% i 24.000 po stopi 10%",
+        "reason": "Stavke 3–5 su prehrambeni proizvodi (posebna stopa 10%). Sa podelom se PDV tačno slaže: 19.200 + 2.400 = 21.600."
+      },
+      "a2": {
+        "kind": "Moguć duplikat",
+        "suggestion": "Ne knjiži: duplikat fakture F-1043 proknjižene 12.11.",
+        "reason": "Isti dobavljač, isti iznos i datum; broj se razlikuje samo po crtici. Ista faktura je stigla i kroz SEF i mejlom."
+      },
+      "a3": {
+        "kind": "Nema u SEF-u",
+        "suggestion": "Zatraži od dobavljača da fakturu izda kroz SEF; do tada bez odbitka PDV-a",
+        "reason": "Domaći obveznik PDV-a, PDF je stigao mejlom, ali u SEF-u nema fakture s tim brojem. Bez e-fakture u SEF-u nema prava na odbitak prethodnog PDV-a."
+      },
+      "a4": {
+        "kind": "PIB ne prolazi kontrolnu cifru",
+        "suggestion": "Ispravi PIB u 108264938 (iz matičnih podataka dobavljača)",
+        "reason": "Skenirani PIB 108284938 nema ispravnu kontrolnu cifru. Naziv, adresa i tekući račun odgovaraju dobavljaču sa PIB-om 108264938; skener je verovatno pogrešno pročitao jednu cifru."
+      },
+      "a5": {
+        "kind": "Strani dobavljač: interni obračun PDV-a",
+        "suggestion": "Knjiži uz interni obračun PDV-a 20%, srednji kurs NBS na dan prometa 117,15",
+        "reason": "Usluga servisa opreme iz inostranstva, bez PDV-a na fakturi. Poreski dužnik je primalac; AI predlaže kurs i konta, računovođa potvrđuje."
+      },
+      "a6": {
+        "kind": "Količina veća od narudžbenice",
+        "suggestion": "Odobri 100 t prema narudžbenici NAR-311, zatraži knjižno odobrenje za 20 t",
+        "reason": "Faktura glasi na 120 t, a narudžbenica i prijemnica na 100 t. Cena po toni odgovara ugovoru. Niska pouzdanost: moguće je da je razlika dogovorena usmeno."
+      }
+    },
+    "sample": {
+      "kind": "Primer: PDV šifra",
+      "suggestion": "Dodeli PDV šifru 20% za kancelarijski materijal",
+      "reason": "Izmišljena stavka za probu: stavke su papir i toneri, osnovna stopa 20%, iznos se slaže."
+    },
+    "manual": [
+      {
+        "reason": "Skeniran račun: datum i iznos PDV-a nisu čitljivi, potreban je original",
+        "owner": "Klijent"
+      },
+      {
+        "reason": "Nije navedeno mesto troška; usluga može biti za bilo koju od dve farme",
+        "owner": "Klijent"
+      },
+      {
+        "reason": "Avansna faktura po ugovoru: PDV na avans, kasnije konačna faktura",
+        "owner": "Poreski savetnik"
+      }
+    ],
+    "posting": [
+      "Troškovi materijala",
+      "PDV u primljenim fakturama, opšta stopa",
+      "PDV u primljenim fakturama, posebna stopa",
+      "Dobavljači u zemlji"
+    ],
+    "flow": [
+      "Okidač: nova faktura u SEF-u (API) ili novi mejl u deljenom sandučetu",
+      "SEF XML se čita direktno; PDF i sken idu na AI izdvajanje polja (Claude)",
+      "Provere: PIB, PDV, duplikat, SEF, narudžbenica (Power Automate izrazi + matični podaci)",
+      "Izuzeci idu računovođi na odobrenje u Teams (Approvals)",
+      "Knjiženje u ERP klijenta + zapis u dnevnik odluka",
+      "Pregled spremnosti za PDV prijavu po klijentu (Power BI)"
+    ],
+    "rai": [
+      "AI ne knjiži: samo predlaže, odobrava računovođa",
+      "SEF e-fakture ne idu na AI, čitaju se direktno",
+      "Podaci jednog klijenta se nikad ne mešaju sa podacima drugog",
+      "Svako polje i svaki predlog imaju pouzdanost; niska pouzdanost se posebno označava",
+      "Dnevnik odluka: ko je odobrio, kada i šta je proknjiženo, spreman za reviziju"
+    ]
+  },
+  "need": {
+    "title": "Od potrebe do zahteva",
+    "need": "Računovođe agencije ručno prepisuju ulazne fakture iz tri kanala u tabelu i ERP, troše sate svakog meseca i greše; potrebno je da se fakture čitaju, proveravaju i knjiže uz odobrenje čoveka tamo gde nešto ne štima.",
+    "storiesTitle": "Korisničke priče",
+    "stories": [
+      {
+        "who": "Kao računovođa želim da se SEF e-fakture čitaju bez prepisivanja.",
+        "given": "stigla je e-faktura u SEF-u",
+        "when": "pokrenem obradu",
+        "then": "sva polja su popunjena iz XML-a sa pouzdanošću 100% i nema ručnog unosa."
+      },
+      {
+        "who": "Kao računovođa želim da AI izdvoji polja iz PDF-a i skena.",
+        "given": "faktura je stigla kao PDF ili sken",
+        "when": "AI pročita dokument",
+        "then": "svako polje ima pouzdanost, a polje ispod 75% je označeno i ne knjiži se automatski."
+      },
+      {
+        "who": "Kao računovođa želim da pravila uhvate greške pre knjiženja.",
+        "given": "faktura ima neispravan PIB, PDV koji ne odgovara stopi ili je duplikat",
+        "when": "se pokrenu provere",
+        "then": "faktura se zaustavlja sa jasnim razlogom i ide na izuzetke."
+      },
+      {
+        "who": "Kao računovođa želim da odlučim o predlogu AI-ja.",
+        "given": "faktura je na listi izuzetaka sa predlogom",
+        "when": "kliknem Odobri ili Odbij",
+        "then": "odluka se beleži sa korisnikom i vremenom, može se poništiti, a knjiži se samo odobreno."
+      },
+      {
+        "who": "Kao voditelj agencije želim izvoz u ERP.",
+        "given": "su sve fakture obrađene",
+        "when": "izvezem rezultat",
+        "then": "dobijam datoteku za knjiženje u dogovorenom rasporedu polja."
+      }
+    ],
+    "ioTitle": "Ulazi i izlazi",
+    "inputs": "Ulazi: SEF e-fakture (XML, UBL), PDF iz zajedničkog sandučeta, skenirani papir, matični podaci dobavljača, narudžbenice i prijemnice.",
+    "outputs": "Izlazi: datoteka za knjiženje u ERP-u, dnevnik odluka, lista otvorenih stavki po klijentu.",
+    "layoutTitle": "Datoteka za knjiženje u ERP-u (jedan red po stavci knjiženja)",
+    "hField": "Polje",
+    "hType": "Tip",
+    "hExample": "Primer",
+    "excel": "Zamenjuje Excel radni list „Ulazne_nov“, kolone A–H: Datum, Dobavljač, PIB, Broj fakture, Osnovica, PDV, Konto, Napomena.",
+    "gwt": [
+      "Dato",
+      "Kada",
+      "Onda"
+    ]
+  },
+  "aisetup": {
+    "title": "Kako je AI podešen i testiran",
+    "promptTitle": "Uputstvo koje AI korak dobija",
+    "prompt": "Ti pomažeš računovođi da pročita ulaznu fakturu. Izdvoj polja: dobavljač, PIB, broj fakture, datum prometa, valutu, osnovicu, PDV, ukupno i referencu. Za svako polje navedi pouzdanost od 0 do 100. Ako nisi siguran, snizi pouzdanost; nemoj da pogađaš. Ako faktura ne prolazi proveru, predloži rešenje i obrazloži ga u jednoj rečenici. Nikad ne knjiži i ne menjaj matične podatke: odluku donosi računovođa.",
+    "testTitle": "Test pre puštanja u rad",
+    "testTag": "Testirano pre puštanja u rad (nije živ model)",
+    "testNote": "400 izmišljenih istorijskih slučajeva upoređeno sa odlukom računovođe.",
+    "kCases": "Slučajeva",
+    "kAcc": "Tačnost",
+    "kFp": "Lažno pozitivni",
+    "kFn": "Lažno negativni",
+    "fpNote": "AI je označio grešku, a računovođa je fakturu prihvatio.",
+    "fnNote": "AI je propustio grešku koju je računovođa uhvatio.",
+    "sum": "{{c}} tačno + {{f}} lažno pozitivnih + {{n}} lažno negativnih = {{t}}",
+    "thr": "Prag pouzdanosti: ispod {{p}}% stavka ide čoveku na proveru."
+  },
+  "impact": {
+    "title": "Efekat od puštanja u rad (jun–nov 2026)",
+    "lead": "Izmišljeni podaci za pilot sa 6 klijenata, mesec po mesecu.",
+    "labels": {
+      "hours": "Ušteđeni sati",
+      "errors": "Stopa ručnih grešaka",
+      "auto": "Udeo automatski",
+      "override": "Stopa odbijanja (čovek odbije predlog AI-ja)"
+    },
+    "reasonsTitle": "Tri najčešća razloga odbijanja",
+    "improveTitle": "Predloženo poboljšanje",
+    "reasons": [
+      {
+        "r": "Pogrešan konto za usluge sa više namena",
+        "n": "38%",
+        "fix": "Dodati pravilo konta po dobavljaču i mestu troška."
+      },
+      {
+        "r": "Predloženi kurs nije na dan prometa",
+        "n": "27%",
+        "fix": "Uzimati srednji kurs NBS strogo na dan prometa."
+      },
+      {
+        "r": "Dobavljač pogrešno spojen sa sličnim nazivom",
+        "n": "21%",
+        "fix": "Spajati dobavljača samo po PIB-u, nikad po nazivu."
+      }
+    ],
+    "months": [
+      "Jun",
+      "Jul",
+      "Avg",
+      "Sep",
+      "Okt",
+      "Nov"
+    ]
+  },
+  "help": {
+    "title": "Kako se koristi: ulazne fakture",
+    "lead": "Šest koraka kroz demo. Svaki korak vodi na odgovarajući ekran.",
+    "openStep": "Otvori ekran",
+    "back": "← Nazad na demo",
+    "stepsTitle": "Koraci",
+    "steps": [
+      {
+        "t": "Pregledaj prijem",
+        "d": "Vidi koliko je faktura stiglo za svakog klijenta i kojim kanalom (SEF, PDF, sken)."
+      },
+      {
+        "t": "Pogledaj kako AI čita",
+        "d": "Izaberi uzorak i pogledaj izdvojena polja. Polje ispod 75% je označeno."
+      },
+      {
+        "t": "Pregledaj provere",
+        "d": "Pravila proveravaju PIB, PDV, duplikat, SEF i narudžbenicu. Kvačica znači da je prošlo."
+      },
+      {
+        "t": "Odluči o izuzecima",
+        "d": "Pročitaj predlog i razlog, pa klikni Odobri ili Odbij. Ništa se ne knjiži bez odobrenja."
+      },
+      {
+        "t": "Proveri rezultat i evidenciju",
+        "d": "Pogledaj ušteđeno vreme, efekat od puštanja u rad i evidenciju odluka."
+      },
+      {
+        "t": "Izvezi",
+        "d": "Na ekranu Rezultat klikni „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
+      }
+    ],
+    "cheatTitle": "Pregled na jednoj strani",
+    "cheat": [
+      [
+        "Boje pouzdanosti",
+        "zeleno 90% i više, plavo 75–89%, žuto ispod 75% (ide čoveku)"
+      ],
+      [
+        "Oznake provera",
+        "✓ prošlo, ✗ palo, ! pregledati, – nije primenljivo"
+      ],
+      [
+        "Odobri / Odbij",
+        "Odobri prihvata predlog, Odbij ga ostavlja otvorenim"
+      ],
+      [
+        "Poništi",
+        "Vraća odluku na čekanje; poništavanje se beleži"
+      ],
+      [
+        "Izvoz",
+        "CSV sa tačkom i zarezom, otvara se u Excelu"
+      ],
+      [
+        "Rok",
+        "PDV prijava do 15.12.2026"
+      ]
+    ],
+    "faqTitle": "Česta pitanja",
+    "faq": [
+      {
+        "q": "Šta da radim kad AI nije siguran?",
+        "a": "Stavka sa pouzdanošću ispod 75% je označena i ne knjiži se sama. Otvori originalni dokument, uporedi polje, pa odobri, ispravi ili odbij. Ako ne možeš da odlučiš, ostavi je otvorenom i dodeli je klijentu ili poreskom savetniku."
+      },
+      {
+        "q": "Kako da poništim odobrenje?",
+        "a": "Na kartici izuzetka klikni „Poništi“ pored oznake „Odobreno“. Stavka se vraća na čekanje, a poništavanje se upisuje u evidenciju odluka."
+      },
+      {
+        "q": "Može li AI da proknjiži fakturu sam?",
+        "a": "Ne. AI samo predlaže, a svako knjiženje odobrava računovođa."
+      },
+      {
+        "q": "Gde vidim ko je šta odobrio?",
+        "a": "Na ekranu Rezultat, u evidenciji odluka: vreme, korisnik, klijent i faktura."
+      },
+      {
+        "q": "Zašto se SEF fakture ne šalju AI-ju?",
+        "a": "Čitaju se direktno iz XML-a, pa su tačne i bez AI-ja."
+      }
+    ],
+    "print": "Odštampaj pregled"
+  }
+}
