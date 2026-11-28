@@ -6,9 +6,11 @@
 <title>VAT readiness · demo</title>
 <link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="../shared/shell.css">
+<link rel="stylesheet" href="../shared/privacy.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="help-row"><a class="help-link" href="help.html" data-i18n="helpLink"></a></div>
 <nav class="steps" id="steps"></nav>
 
 <main>
@@ -16,6 +18,10 @@
   <section class="screen" data-screen="0">
     <h1 data-i18n="s1Title"></h1>
     <p class="lead" data-i18n="s1Lead"></p>
+    <details class="card panel" id="needPanel">
+      <summary data-i18n="needTitle"></summary>
+      <div class="panel-body" id="needBody"></div>
+    </details>
     <div class="kpis" id="kpiOverview"></div>
     <div class="card">
       <h3 data-i18n="overviewTitle"></h3>
@@ -56,6 +62,10 @@
     <h1 data-i18n="s3Title"></h1>
     <p class="lead" data-i18n="s3Lead"></p>
     <div class="guard" data-i18n="guard"></div>
+    <details class="card panel" id="aiSetPanel">
+      <summary data-i18n="aiSetTitle"></summary>
+      <div class="panel-body" id="aiSetBody"></div>
+    </details>
     <div id="aiList" class="ai-list"></div>
     <div class="actions"><button data-go="1" data-i18n="back"></button><button class="primary" data-go="3" data-i18n="next"></button></div>
   </section>
@@ -101,6 +111,13 @@
       <ul class="caught" id="caught"></ul>
     </div>
     <div class="card">
+      <h3 data-i18n="impactTitle"></h3>
+      <p class="muted small" data-i18n="impactNote"></p>
+      <div class="impact" id="impact"></div>
+      <h4 data-i18n="impReasons"></h4>
+      <table id="tblReasons" class="stack"></table>
+    </div>
+    <div class="card">
       <h3 data-i18n="auditTitle"></h3>
       <p class="muted small" data-i18n="auditLead"></p>
       <ul class="audit" id="audit" aria-live="polite"></ul>
@@ -115,6 +132,7 @@
         <ul class="rai" id="rai"></ul>
       </div>
     </div>
+    <div id="privacy" data-fields="name,pib"></div>
     <div class="actions"><button data-go="3" data-i18n="back"></button><button class="primary" id="exportBtn" data-i18n="export"></button></div>
   </section>
 </main>
@@ -123,6 +141,7 @@
 
 <script src="../shared/cyrillic.js"></script>
 <script src="../shared/shell.js"></script>
+<script src="../shared/privacy.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

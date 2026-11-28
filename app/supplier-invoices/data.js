@@ -55,6 +55,7 @@ const T = {
     back: "← Nazad", next: "Dalje →",
     footer: "Demo: Valentina Jemuović, Optivem",
     nextLink: "Sledeće: spremnost PDV prijave →",
+    helpLink: "Kako se koristi",
     cols: { client: "Klijent", industry: "Delatnost", invoices: "Faktura", sef: "SEF", email: "PDF", scan: "Sken", supplier: "Dobavljač", invoice: "Faktura", total: "Ukupno", pib: "PIB", vat: "PDV", dup: "Dupl.", po: "Nar.", reason: "Razlog", owner: "Dodeljeno", channel: "Kanal" },
   },
   en: {
@@ -111,6 +112,7 @@ const T = {
     back: "← Back", next: "Next →",
     footer: "Demo: Valentina Jemuović, Optivem",
     nextLink: "Next: VAT readiness →",
+    helpLink: "How to use this",
     cols: { client: "Client", industry: "Industry", invoices: "Invoices", sef: "SEF", email: "PDF", scan: "Scan", supplier: "Supplier", invoice: "Invoice", total: "Total", pib: "Tax ID", vat: "VAT", dup: "Dup.", po: "PO", reason: "Reason", owner: "Assigned to", channel: "Channel" },
   },
 };
@@ -254,4 +256,200 @@ const RAI = {
     "Every field and every suggestion has a confidence level; low confidence is flagged",
     "Decision log: who approved, when and what was posted, ready for audit",
   ],
+};
+
+// Low-confidence threshold (percent): fields and suggestions below it go to a person (see app.js renderSample / renderAi).
+const LOW_CONF = 75;
+
+// Issue #13: from need to requirement.
+const NEED = {
+  sr: {
+    title: "Od potrebe do zahteva",
+    need: "Računovođe agencije ručno prepisuju ulazne fakture iz tri kanala u tabelu i ERP, troše sate svakog meseca i greše; potrebno je da se fakture čitaju, proveravaju i knjiže uz odobrenje čoveka tamo gde nešto ne štima.",
+    storiesTitle: "Korisničke priče",
+    stories: [
+      { who: "Kao računovođa želim da se SEF e-fakture čitaju bez prepisivanja.", given: "stigla je e-faktura u SEF-u", when: "pokrenem obradu", then: "sva polja su popunjena iz XML-a sa pouzdanošću 100% i nema ručnog unosa." },
+      { who: "Kao računovođa želim da AI izdvoji polja iz PDF-a i skena.", given: "faktura je stigla kao PDF ili sken", when: "AI pročita dokument", then: "svako polje ima pouzdanost, a polje ispod 75% je označeno i ne knjiži se automatski." },
+      { who: "Kao računovođa želim da pravila uhvate greške pre knjiženja.", given: "faktura ima neispravan PIB, PDV koji ne odgovara stopi ili je duplikat", when: "se pokrenu provere", then: "faktura se zaustavlja sa jasnim razlogom i ide na izuzetke." },
+      { who: "Kao računovođa želim da odlučim o predlogu AI-ja.", given: "faktura je na listi izuzetaka sa predlogom", when: "kliknem Odobri ili Odbij", then: "odluka se beleži sa korisnikom i vremenom, može se poništiti, a knjiži se samo odobreno." },
+      { who: "Kao voditelj agencije želim izvoz u ERP.", given: "su sve fakture obrađene", when: "izvezem rezultat", then: "dobijam datoteku za knjiženje u dogovorenom rasporedu polja." },
+    ],
+    ioTitle: "Ulazi i izlazi",
+    inputs: "Ulazi: SEF e-fakture (XML, UBL), PDF iz zajedničkog sandučeta, skenirani papir, matični podaci dobavljača, narudžbenice i prijemnice.",
+    outputs: "Izlazi: datoteka za knjiženje u ERP-u, dnevnik odluka, lista otvorenih stavki po klijentu.",
+    layoutTitle: "Datoteka za knjiženje u ERP-u (jedan red po stavci knjiženja)",
+    hField: "Polje", hType: "Tip", hExample: "Primer",
+    excel: "Zamenjuje Excel radni list „Ulazne_nov“, kolone A–H: Datum, Dobavljač, PIB, Broj fakture, Osnovica, PDV, Konto, Napomena.",
+    gwt: ["Dato", "Kada", "Onda"],
+  },
+  en: {
+    title: "From need to requirement",
+    need: "The firm's accountants retype supplier invoices from three channels into a spreadsheet and the ERP, spending hours every month and making mistakes; invoices must be read, checked and posted automatically, with a person approving wherever something does not fit.",
+    storiesTitle: "User stories",
+    stories: [
+      { who: "As an accountant I want SEF e-invoices read without retyping.", given: "an e-invoice has arrived in SEF", when: "I start processing", then: "all fields are filled from the XML with 100% confidence and there is no manual entry." },
+      { who: "As an accountant I want AI to extract the fields from PDFs and scans.", given: "an invoice arrived as a PDF or a scan", when: "AI reads the document", then: "every field has a confidence level, and a field below 75% is flagged and not posted automatically." },
+      { who: "As an accountant I want rules to catch errors before posting.", given: "an invoice has an invalid tax ID, VAT that does not match the rate, or is a duplicate", when: "the checks run", then: "the invoice is stopped with a clear reason and goes to exceptions." },
+      { who: "As an accountant I want to decide on the AI suggestion.", given: "an invoice is on the exceptions list with a suggestion", when: "I click Approve or Reject", then: "the decision is logged with user and time, it can be undone, and only approved items are posted." },
+      { who: "As the firm's lead I want an export to the ERP.", given: "all invoices are processed", when: "I export the result", then: "I get a posting file in the agreed field layout." },
+    ],
+    ioTitle: "Inputs and outputs",
+    inputs: "Inputs: SEF e-invoices (XML, UBL), PDFs from the shared mailbox, scanned paper, supplier master data, purchase orders and goods receipts.",
+    outputs: "Outputs: a posting file for the ERP, the decision log, a list of open items per client.",
+    layoutTitle: "ERP posting file (one row per posting line)",
+    hField: "Field", hType: "Type", hExample: "Example",
+    excel: "Replaces the Excel worksheet \"Invoices_Nov\", columns A–H: Date, Supplier, Tax ID, Invoice no., Net, VAT, Account, Note.",
+    gwt: ["Given", "When", "Then"],
+  },
+};
+// Language-neutral field layout: [field, type, example]
+const ERP_LAYOUT = [
+  ["doc_no", "string(30)", "VB-2026-0871"],
+  ["client_id", "string(6)", "C3"],
+  ["supplier_pib", "string(9)", "106552192"],
+  ["doc_date", "date", "2026-11-18"],
+  ["due_date", "date", "2026-12-18"],
+  ["account", "string(4)", "5120"],
+  ["debit", "decimal(14,2)", "120000.00"],
+  ["credit", "decimal(14,2)", "0.00"],
+  ["currency", "char(3)", "RSD"],
+  ["vat_code", "string(3)", "S20"],
+  ["approved_by", "string(40)", "AP"],
+];
+
+// Issue #14: how the AI is set up and tested (pre go-live test set, invented).
+const AISETUP = {
+  cases: 400, correct: 372, fp: 14, fn: 14, // correct + fp + fn = cases
+  threshold: LOW_CONF,
+  sr: {
+    title: "Kako je AI podešen i testiran",
+    promptTitle: "Uputstvo koje AI korak dobija",
+    prompt: "Ti pomažeš računovođi da pročita ulaznu fakturu. Izdvoj polja: dobavljač, PIB, broj fakture, datum prometa, valutu, osnovicu, PDV, ukupno i referencu. Za svako polje navedi pouzdanost od 0 do 100. Ako nisi siguran, snizi pouzdanost; nemoj da pogađaš. Ako faktura ne prolazi proveru, predloži rešenje i obrazloži ga u jednoj rečenici. Nikad ne knjiži i ne menjaj matične podatke: odluku donosi računovođa.",
+    testTitle: "Test pre puštanja u rad",
+    testTag: "Testirano pre puštanja u rad (nije živ model)",
+    testNote: "400 izmišljenih istorijskih slučajeva upoređeno sa odlukom računovođe.",
+    kCases: "Slučajeva", kAcc: "Tačnost", kFp: "Lažno pozitivni", kFn: "Lažno negativni",
+    fpNote: "AI je označio grešku, a računovođa je fakturu prihvatio.",
+    fnNote: "AI je propustio grešku koju je računovođa uhvatio.",
+    sum: (c, f, n, t) => `${c} tačno + ${f} lažno pozitivnih + ${n} lažno negativnih = ${t}`,
+    thr: (p) => `Prag pouzdanosti: ispod ${p}% stavka ide čoveku na proveru.`,
+  },
+  en: {
+    title: "How the AI is set up and tested",
+    promptTitle: "The instruction the AI step receives",
+    prompt: "You help an accountant read a supplier invoice. Extract these fields: supplier, tax ID, invoice number, supply date, currency, net amount, VAT, total and reference. Give each field a confidence from 0 to 100. If you are unsure, lower the confidence; do not guess. If the invoice fails a check, suggest a resolution and explain it in one sentence. Never post and never change master data: the accountant makes the decision.",
+    testTitle: "Test before go-live",
+    testTag: "Tested before go-live (not a live model)",
+    testNote: "400 invented historical cases compared with the accountant's decision.",
+    kCases: "Cases", kAcc: "Accuracy", kFp: "False positives", kFn: "False negatives",
+    fpNote: "AI flagged an error, but the accountant accepted the invoice.",
+    fnNote: "AI missed an error that the accountant caught.",
+    sum: (c, f, n, t) => `${c} correct + ${f} false positives + ${n} false negatives = ${t}`,
+    thr: (p) => `Confidence threshold: below ${p}% an item goes to a person for review.`,
+  },
+};
+
+// Issue #18: impact since go-live (invented). Reusable: months + series per metric.
+const IMPACT = {
+  months: { en: ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], sr: ["Jun", "Jul", "Avg", "Sep", "Okt", "Nov"] },
+  series: [
+    { key: "hours", unit: " h", dec: 0, v: [7, 9, 11, 13, 15, 16] },
+    { key: "errors", unit: "%", dec: 1, v: [3.8, 3.0, 2.3, 1.7, 1.4, 1.1] },
+    { key: "auto", unit: "%", dec: 0, v: [78, 84, 88, 91, 93, 95] },
+    { key: "override", unit: "%", dec: 0, v: [18, 16, 14, 12, 11, 9] },
+  ],
+  sr: {
+    title: "Efekat od puštanja u rad (jun–nov 2026)",
+    lead: "Izmišljeni podaci za pilot sa 6 klijenata, mesec po mesecu.",
+    labels: { hours: "Ušteđeni sati", errors: "Stopa ručnih grešaka", auto: "Udeo automatski", override: "Stopa odbijanja (čovek odbije predlog AI-ja)" },
+    reasonsTitle: "Tri najčešća razloga odbijanja",
+    improveTitle: "Predloženo poboljšanje",
+    reasons: [
+      { r: "Pogrešan konto za usluge sa više namena", n: "38%", fix: "Dodati pravilo konta po dobavljaču i mestu troška." },
+      { r: "Predloženi kurs nije na dan prometa", n: "27%", fix: "Uzimati srednji kurs NBS strogo na dan prometa." },
+      { r: "Dobavljač pogrešno spojen sa sličnim nazivom", n: "21%", fix: "Spajati dobavljača samo po PIB-u, nikad po nazivu." },
+    ],
+  },
+  en: {
+    title: "Impact since go-live (Jun–Nov 2026)",
+    lead: "Invented data for a pilot with 6 clients, month by month.",
+    labels: { hours: "Hours saved", errors: "Manual error rate", auto: "Share automated", override: "Override rate (a person rejects the AI suggestion)" },
+    reasonsTitle: "Top 3 override reasons",
+    improveTitle: "Improvement proposed",
+    reasons: [
+      { r: "Wrong account for multi-purpose services", n: "38%", fix: "Add an account rule per supplier and cost centre." },
+      { r: "Suggested rate was not on the supply date", n: "27%", fix: "Use the NBS middle rate strictly on the supply date." },
+      { r: "Supplier matched to a similarly named one", n: "21%", fix: "Match suppliers by tax ID only, never by name." },
+    ],
+  },
+};
+
+// Issue #17: training and support content (rendered by help.html). deep = demo screen number (1-5).
+const HELP = {
+  sr: {
+    title: "Kako se koristi: ulazne fakture",
+    lead: "Šest koraka kroz demo. Svaki korak vodi na odgovarajući ekran.",
+    openStep: "Otvori ekran",
+    back: "← Nazad na demo",
+    stepsTitle: "Koraci",
+    steps: [
+      { t: "Pregledaj prijem", d: "Vidi koliko je faktura stiglo za svakog klijenta i kojim kanalom (SEF, PDF, sken).", deep: 1 },
+      { t: "Pogledaj kako AI čita", d: "Izaberi uzorak i pogledaj izdvojena polja. Polje ispod 75% je označeno.", deep: 2 },
+      { t: "Pregledaj provere", d: "Pravila proveravaju PIB, PDV, duplikat, SEF i narudžbenicu. Kvačica znači da je prošlo.", deep: 3 },
+      { t: "Odluči o izuzecima", d: "Pročitaj predlog i razlog, pa klikni Odobri ili Odbij. Ništa se ne knjiži bez odobrenja.", deep: 4 },
+      { t: "Proveri rezultat i evidenciju", d: "Pogledaj ušteđeno vreme, efekat od puštanja u rad i evidenciju odluka.", deep: 5 },
+      { t: "Izvezi", d: "Na ekranu Rezultat klikni „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom.", deep: 5 },
+    ],
+    cheatTitle: "Pregled na jednoj strani",
+    cheat: [
+      ["Boje pouzdanosti", "zeleno 90% i više, plavo 75–89%, žuto ispod 75% (ide čoveku)"],
+      ["Oznake provera", "✓ prošlo, ✗ palo, ! pregledati, – nije primenljivo"],
+      ["Odobri / Odbij", "Odobri prihvata predlog, Odbij ga ostavlja otvorenim"],
+      ["Poništi", "Vraća odluku na čekanje; poništavanje se beleži"],
+      ["Izvoz", "CSV sa tačkom i zarezom, otvara se u Excelu"],
+      ["Rok", "PDV prijava do 15.12.2026"],
+    ],
+    faqTitle: "Česta pitanja",
+    faq: [
+      { q: "Šta da radim kad AI nije siguran?", a: "Stavka sa pouzdanošću ispod 75% je označena i ne knjiži se sama. Otvori originalni dokument, uporedi polje, pa odobri, ispravi ili odbij. Ako ne možeš da odlučiš, ostavi je otvorenom i dodeli je klijentu ili poreskom savetniku." },
+      { q: "Kako da poništim odobrenje?", a: "Na kartici izuzetka klikni „Poništi“ pored oznake „Odobreno“. Stavka se vraća na čekanje, a poništavanje se upisuje u evidenciju odluka." },
+      { q: "Može li AI da proknjiži fakturu sam?", a: "Ne. AI samo predlaže, a svako knjiženje odobrava računovođa." },
+      { q: "Gde vidim ko je šta odobrio?", a: "Na ekranu Rezultat, u evidenciji odluka: vreme, korisnik, klijent i faktura." },
+      { q: "Zašto se SEF fakture ne šalju AI-ju?", a: "Čitaju se direktno iz XML-a, pa su tačne i bez AI-ja." },
+    ],
+    print: "Odštampaj pregled",
+  },
+  en: {
+    title: "How to use this: supplier invoices",
+    lead: "Six steps through the demo. Each step opens the matching screen.",
+    openStep: "Open this screen",
+    back: "← Back to the demo",
+    stepsTitle: "Steps",
+    steps: [
+      { t: "Review the intake", d: "See how many invoices arrived for each client and through which channel (SEF, PDF, scan).", deep: 1 },
+      { t: "See how AI reads", d: "Pick a sample and look at the extracted fields. A field below 75% is flagged.", deep: 2 },
+      { t: "Review the checks", d: "Rules check the tax ID, VAT, duplicates, SEF and the purchase order. A tick means passed.", deep: 3 },
+      { t: "Decide on the exceptions", d: "Read the suggestion and the reason, then click Approve or Reject. Nothing is posted without approval.", deep: 4 },
+      { t: "Check the result and the log", d: "See the time saved, the impact since go-live and the audit log.", deep: 5 },
+      { t: "Export", d: "On the Result screen click \"Export to Excel (CSV)\" for a semicolon-separated file.", deep: 5 },
+    ],
+    cheatTitle: "One-page cheat sheet",
+    cheat: [
+      ["Confidence colours", "green 90% and above, blue 75–89%, amber below 75% (goes to a person)"],
+      ["Check marks", "✓ passed, ✗ failed, ! review, – not applicable"],
+      ["Approve / Reject", "Approve accepts the suggestion, Reject leaves it open"],
+      ["Undo", "Returns the decision to pending; the undo is logged"],
+      ["Export", "CSV with semicolons, opens in Excel"],
+      ["Deadline", "VAT return due 15 Dec 2026"],
+    ],
+    faqTitle: "Frequently asked questions",
+    faq: [
+      { q: "What do I do when the AI is unsure?", a: "An item with confidence below 75% is flagged and is never posted on its own. Open the original document, compare the field, then approve, correct or reject. If you cannot decide, leave it open and assign it to the client or the tax advisor." },
+      { q: "How do I undo an approval?", a: "On the exception card click \"Undo\" next to the \"Approved\" tag. The item goes back to pending and the undo is written to the audit log." },
+      { q: "Can the AI post an invoice by itself?", a: "No. AI only suggests; an accountant approves every posting." },
+      { q: "Where can I see who approved what?", a: "On the Result screen, in the audit log: time, user, client and invoice." },
+      { q: "Why are SEF invoices not sent to the AI?", a: "They are read directly from the XML, so they are exact without AI." },
+    ],
+    print: "Print the cheat sheet",
+  },
 };

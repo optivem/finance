@@ -48,7 +48,47 @@ const T = {
     caughtTitle: "Rizici uhvaćeni pre prijave",
     auditTitle: "Evidencija odluka", auditLead: "Svaka odluka se beleži: vreme, korisnik, klijent i dokument. AI nikad ne knjiži i ne podnosi sam.",
     auditEmpty: "Još nema odluka. Odobrite ili odbijte predlog na ekranu AI predloga.", undone: "Poništeno",
-    flowTitle: "Tok", raiTitle: "Odgovorna upotreba AI",
+    flowTitle: "Isti tok u Power Automate", raiTitle: "Odgovorna upotreba AI",
+    helpLink: "Kako se koristi",
+    needTitle: "Od potrebe do zahteva", needNeed: "Poslovna potreba", needStories: "Korisničke priče", gGiven: "Ako je", gWhen: "Kada", gThen: "Onda",
+    needIn: "Ulazi", needOut: "Izlazi", needLayout: "Format datoteke za knjiženje u ERP (CSV, UTF-8, razdvajač ;)",
+    fldName: "Polje", fldType: "Tip", fldEx: "Primer", needReplaces: "Zamenjuje",
+    aiSetTitle: "Kako je AI podešen i testiran", promptTitle: "Uputstvo koje AI korak dobija", testTitle: "Testirano pre puštanja u rad",
+    testNote: "Offline test na istorijskim slučajevima, nije živ model. Slučajevi su izmišljeni.",
+    tCases: "Slučajeva u test skupu", tAcc: "Tačnost u odnosu na odluku računovođe", tCorrect: "Tačno", tFP: "Lažno pozitivni (označeno, a bez problema)", tFN: "Lažno negativni (propušteno)",
+    tThr: (n) => `Ispod ${n}% pouzdanosti stavka ide čoveku na proveru.`,
+    impactTitle: "Efekat od puštanja u rad", impactNote: "Jun–novembar 2026, izmišljeni podaci za demo.",
+    impReasons: "Najčešći razlozi odbijanja AI predloga", impReason: "Razlog", impCount: "Puta", impFix: "Predloženo poboljšanje",
+    help: {
+      title: "Kako se koristi ovaj demo", lead: "Šest koraka od pregleda klijenata do izvoza. Svaki korak otvara odgovarajući ekran.", open: "Otvori ekran", backLink: "← Nazad na demo",
+      stepsTitle: "Koraci",
+      steps: [
+        ["Otvorite pregled klijenata", "Vidite svakog klijenta, PDV period, rok i koliko je prijava spremna."],
+        ["Pokrenite poređenje sa SEF-om", "Pravila upare svaki dokument iz SEF-a sa knjiženjem. Ostalo postaje razlika."],
+        ["Pregledajte svaki AI predlog", "Pročitajte razlog i pouzdanost, pa odobrite ili odbijte. Stavke ispod 70% su označene."],
+        ["Proverite nacrt prijave", "PPPDV i POPDV prate vaše odluke. Nacrt se nikad ne podnosi."],
+        ["Pročitajte rezultat", "Vidite ušteđeno vreme, uhvaćene rizike i evidenciju odluka."],
+        ["Izvezite u Excel", "Koristite dugme za izvoz na ekranu rezultata. CSV se otvara u Excelu sa razdvajačem ;."],
+      ],
+      cheatTitle: "Podsetnik na jednoj strani", print: "Štampaj ovu stranu",
+      cheat: [
+        ["Rok", "PDV prijava za novembar 2026. dospeva 15.12.2026."],
+        ["Pouzdanost", "70% ili više: uobičajeno. Ispod 70%: prvo proverite dokument."],
+        ["Odobri", "Primenjuje predlog na nacrt i upisuje red u evidenciju odluka."],
+        ["Odbij", "Ostavlja stavku onako kako je knjižena. Ostaje otvorena za ručnu obradu."],
+        ["Poništi", "Vraća odluku. I poništavanje se beleži."],
+        ["Nacrt", "Prijava je nacrt za proveru i nikad se ne podnosi iz ovog alata."],
+        ["Izvoz", "CSV sa razlikama, ciframa nacrta i evidencijom odluka."],
+      ],
+      faqTitle: "Pitanja i odgovori",
+      faq: [
+        ["Šta da radim kada AI nije siguran?", "Stavke ispod 70% pouzdanosti su označene. Otvorite dokument, proverite tačku iz razloga (na primer datum isporuke ili otpremnice), pa odobrite, odbijte ili pitajte klijenta. Nikad ne odobravajte označenu stavku a da ne pogledate dokument."],
+        ["Kako da poništim odobrenje?", "Na ekranu AI predloga pritisnite Poništi pored odluke. Nacrt prijave i spremnost se vraćaju na knjižene iznose, a poništavanje se dodaje u evidenciju odluka."],
+        ["Da li AI podnosi prijavu?", "Ne. AI samo predlaže. Nacrt je označen kao nacrt, a prijavu podnosi čovek van ovog demoa."],
+        ["Gde vidim ko je šta odlučio?", "Na ekranu rezultata, u evidenciji odluka: vreme, korisnik, klijent i dokument. Nalazi se i u CSV izvozu."],
+        ["Zašto vidim razliku za koju mislim da je u redu?", "Pravila su stroga. Odbijte predlog; stavka ostaje kako je knjižena i računa se kao otvorena za ručnu obradu."],
+      ],
+    },
     back: "← Nazad", next: "Dalje →", export: "Izvezi u Excel (CSV)",
     footer: "Demo: Valentina Jemuović, Optivem",
     cols: { client: "Klijent", period: "PDV period", deadline: "Rok", ledger: "Dokumenta u knjizi", sef: "Dokumenta u SEF-u", diffs: "Razlike", ready: "Spremnost",
@@ -104,7 +144,47 @@ const T = {
     caughtTitle: "Risks caught before filing",
     auditTitle: "Decision log", auditLead: "Every decision is logged: time, user, client and document. The AI never posts or files on its own.",
     auditEmpty: "No decisions yet. Approve or reject a suggestion on the AI suggestions screen.", undone: "Undone",
-    flowTitle: "Flow", raiTitle: "Responsible AI",
+    flowTitle: "The same flow in Power Automate", raiTitle: "Responsible AI",
+    helpLink: "How to use this",
+    needTitle: "From need to requirement", needNeed: "Business need", needStories: "User stories", gGiven: "Given", gWhen: "When", gThen: "Then",
+    needIn: "Inputs", needOut: "Outputs", needLayout: "ERP posting file layout (CSV, UTF-8, separator ;)",
+    fldName: "Field", fldType: "Type", fldEx: "Example", needReplaces: "Replaces",
+    aiSetTitle: "How the AI is set up and tested", promptTitle: "The instruction the AI step receives", testTitle: "Tested before go-live",
+    testNote: "Offline test on historical cases, not a live model. The cases are invented.",
+    tCases: "Cases in the test set", tAcc: "Accuracy vs. the accountant's decision", tCorrect: "Correct", tFP: "False positives (flagged, but fine)", tFN: "False negatives (missed)",
+    tThr: (n) => `Below ${n}% confidence an item goes to a person to check.`,
+    impactTitle: "Impact since go-live", impactNote: "June to November 2026, invented figures for the demo.",
+    impReasons: "Top reasons a person rejects an AI suggestion", impReason: "Reason", impCount: "Times", impFix: "Improvement proposed",
+    help: {
+      title: "How to use this demo", lead: "Six steps from the client overview to the export. Each step opens the matching screen.", open: "Open screen", backLink: "← Back to the demo",
+      stepsTitle: "Steps",
+      steps: [
+        ["Open the client overview", "See each client, the VAT period, the deadline and how ready the return is."],
+        ["Run the SEF comparison", "Rules pair every SEF document with a ledger entry. The rest become differences."],
+        ["Review each AI suggestion", "Read the reason and the confidence, then approve or reject. Items below 70% are flagged."],
+        ["Check the draft return", "PPPDV and POPDV follow your decisions. The draft is never filed."],
+        ["Read the result", "See the time saved, the risks caught and the decision log."],
+        ["Export to Excel", "Use the export button on the result screen. The CSV opens in Excel with the separator ;."],
+      ],
+      cheatTitle: "One-page cheat sheet", print: "Print this page",
+      cheat: [
+        ["Deadline", "The VAT return for November 2026 is due on 15 December 2026."],
+        ["Confidence", "70% or more: normal. Below 70%: check the document first."],
+        ["Approve", "Applies the suggestion to the draft and writes a line to the decision log."],
+        ["Reject", "Leaves the item as booked. It stays open for manual handling."],
+        ["Undo", "Takes back a decision. The undo is logged too."],
+        ["Draft", "The return is a draft for review and is never filed from this tool."],
+        ["Export", "CSV with the differences, the draft figures and the decision log."],
+      ],
+      faqTitle: "Questions and answers",
+      faq: [
+        ["What do I do when the AI is unsure?", "Items below 70% confidence are flagged. Open the document, check the point in the reason (for example the delivery date or the delivery notes), then approve, reject or ask the client. Never approve a flagged item without looking at the document."],
+        ["How do I undo an approval?", "On the AI suggestions screen, press Undo next to the decision. The draft return and the readiness go back to the booked figures, and the undo is added to the decision log."],
+        ["Does the AI file the return?", "No. The AI only suggests. The draft is marked as a draft and a person files the return outside this demo."],
+        ["Where can I see who decided what?", "On the result screen, in the decision log: time, user, client and document. The CSV export contains it too."],
+        ["Why do I see a difference that I think is fine?", "The rules are strict. Reject the suggestion; the item stays as booked and is counted as open for manual handling."],
+      ],
+    },
     back: "← Back", next: "Next →", export: "Export to Excel (CSV)",
     footer: "Demo: Valentina Jemuović, Optivem",
     cols: { client: "Client", period: "VAT period", deadline: "Deadline", ledger: "Ledger documents", sef: "SEF documents", diffs: "Differences", ready: "Readiness",
@@ -198,10 +278,92 @@ const DIFFS = [
 ];
 
 const FLOW = {
-  sr: ["Knjige klijenata i SEF se učitavaju za novembar 2026.", "Pravila upare dokumente i izdvajaju razlike", "AI predlaže rešenje, razlog i pouzdanost", "Računovođa odobrava ili odbija, odluka se beleži", "Iz knjige i odluka nastaje nacrt prijave", "Prijavu podnosi čovek, van ovog demoa"],
-  en: ["Client ledgers and SEF are loaded for November 2026", "Rules pair the documents and isolate the differences", "AI suggests a resolution, a reason and a confidence", "The accountant approves or rejects, the decision is logged", "The draft return is built from the ledger and the decisions", "A person files the return, outside this demo"],
+  sr: [
+    "Okidač: ponavljanje (Recurrence) prvog radnog dana u mesecu",
+    "Petlja: za svakog klijenta",
+    "Preuzimanje podataka iz knjige i POPDV-a (ERP) i dokumenata iz SEF-a",
+    "Provere pravilima: PIB, broj fakture, iznos i period (Power Automate izrazi)",
+    "AI korak: objašnjava svaku anomaliju i daje pouzdanost (Claude)",
+    "Approvals: poreski računovođa odobrava ili odbija (Teams)",
+    "Upis odluke u dnevnik odluka (SharePoint lista)",
+    "Obaveštenje odgovornom za klijenta (Teams poruka)",
+  ],
+  en: [
+    "Trigger: Recurrence on the 1st working day of the month",
+    "Loop: for each client",
+    "Get the ledger and POPDV data (ERP) and the SEF documents",
+    "Rule checks: tax ID, invoice number, amount and period (Power Automate expressions)",
+    "AI step: explains each anomaly and gives a confidence (Claude)",
+    "Approvals step: the tax accountant approves or rejects (Teams)",
+    "Write the decision to the decision log (SharePoint list)",
+    "Notify the client lead (Teams message)",
+  ],
 };
 const RAI = {
   sr: ["AI nikad ne knjiži i ne podnosi prijavu, samo predlaže.", "Svaki predlog ima razlog i procenu pouzdanosti.", "Ispod 70% pouzdanosti predlog je označen za proveru dokumenta.", "Svaka odluka je u evidenciji: ko, kada, šta.", "Nacrt je jasno označen i nikad se ne podnosi iz ovog alata."],
   en: ["The AI never posts or files a return, it only suggests.", "Every suggestion has a reason and a confidence.", "Below 70% confidence a suggestion is flagged for checking the document.", "Every decision is logged: who, when, what.", "The draft is clearly marked and is never filed from this tool."],
+};
+
+// #13 From need to requirement. Field names and examples are shown as-is (never transliterated).
+const NEED = {
+  fields: [
+    ["client_code", "text", "C3"], ["doc_no", "text", "AH-INV-90412"], ["tax_id", "text(9)", "100200300"], ["side", "P | S", "P"],
+    ["popdv_box", "text", "8e"], ["base_rsd", "decimal(14,2)", "140640.00"], ["vat_rsd", "decimal(14,2)", "28128.00"],
+    ["action", "text", "reverse_charge"], ["approved_by", "text", "A. Petrović"], ["approved_at", "datetime", "2026-12-02 09:14:05"],
+  ],
+  sr: {
+    need: "Računovođe svakog meseca ručno upoređuju knjige klijenata sa SEF-om; potrebno je da se razlike pronađu pravilima, da AI predloži rešenje, a da odluku uvek donese računovođa.",
+    stories: [
+      { s: "Kao računovođa želim da vidim sve razlike SEF-a i knjige po klijentu.", g: "klijent ima fakture u SEF-u i u knjizi za novembar", w: "pokrenem poređenje", t: "vidim uparene dokumente i listu razlika sa tipom razlike" },
+      { s: "Kao računovođa želim predlog rešenja sa razlogom i pouzdanošću.", g: "postoji razlika", w: "otvorim AI predloge", t: "svaki predlog ima razlog, efekat na nacrt i pouzdanost" },
+      { s: "Kao računovođa želim da stavke sa niskom pouzdanošću provere ljudi.", g: "pouzdanost je ispod 70%", w: "predlog se prikaže", t: "označen je za proveru dokumenta pre odluke" },
+      { s: "Kao poreski savetnik želim nacrt prijave koji se menja sa odlukama.", g: "odobrim predlog", w: "otvorim nacrt prijave", t: "PPPDV i POPDV polja odražavaju odobrenu izmenu, a nacrt se nikad ne podnosi" },
+      { s: "Kao revizor želim dnevnik svake odluke.", g: "računovođa odobri, odbije ili poništi predlog", w: "otvorim rezultat", t: "vidim vreme, korisnika, klijenta i dokument" },
+    ],
+    inputs: ["Knjiga ulaznih i izlaznih faktura po klijentu (ERP izvoz)", "Dokumenta iz SEF-a za period", "Matični podaci: PIB, stope PDV-a"],
+    outputs: ["Lista razlika sa AI predlogom", "Nacrt PPPDV i POPDV", "Datoteka za knjiženje u ERP", "Dnevnik odluka"],
+    replaces: "Zamenjuje Excel radnu svesku \"Kontrola PDV\", list \"Razlike\", kolone A–G: Klijent, Faktura, SEF iznos, Iznos u knjizi, Razlika, Napomena, Status.",
+  },
+  en: {
+    need: "Every month accountants compare each client's ledger with SEF by hand; the differences should be found by rules, the AI should suggest a resolution, and an accountant should always make the decision.",
+    stories: [
+      { s: "As an accountant I want to see every SEF vs. ledger difference per client.", g: "a client has invoices in SEF and in the ledger for November", w: "I run the comparison", t: "I see the matched documents and a list of differences with their type" },
+      { s: "As an accountant I want a suggested resolution with a reason and a confidence.", g: "there is a difference", w: "I open the AI suggestions", t: "each suggestion shows a reason, the effect on the draft and a confidence" },
+      { s: "As an accountant I want low-confidence items checked by a person.", g: "the confidence is below 70%", w: "the suggestion is shown", t: "it is flagged so the document is checked before I decide" },
+      { s: "As a tax adviser I want a draft return that changes with the decisions.", g: "I approve a suggestion", w: "I open the draft return", t: "the PPPDV and POPDV boxes reflect the approved change, and the draft is never filed" },
+      { s: "As an auditor I want a log of every decision.", g: "an accountant approves, rejects or undoes a suggestion", w: "I open the result", t: "I see the time, user, client and document" },
+    ],
+    inputs: ["Purchase and sales ledger per client (ERP export)", "SEF documents for the period", "Master data: tax IDs, VAT rates"],
+    outputs: ["List of differences with an AI suggestion", "Draft PPPDV and POPDV", "Posting file for the ERP", "Decision log"],
+    replaces: "Replaces the Excel workbook \"VAT control\", sheet \"Differences\", columns A–G: Client, Invoice, SEF amount, Ledger amount, Difference, Note, Status.",
+  },
+};
+
+// #14 How the AI is set up and tested. threshold must equal the low-confidence limit used in app.js (it reads AI_SETUP.threshold).
+const AI_SETUP = {
+  threshold: 70,
+  test: { cases: 250, correct: 231, fp: 11, fn: 8 }, // correct + fp + fn = cases
+  prompt: {
+    sr: "Ti si pomoćnik poreskog računovođe koji priprema PDV prijavu u Srbiji. Dobijaš jednu razliku između SEF-a i knjige klijenta: oba iznosa, dobavljača, datume i tip razlike. Predloži jedno rešenje u jednoj rečenici, razlog u najviše dve rečenice i pouzdanost od 0 do 100. Ako dokumenta ne rešavaju pitanje, reci šta treba proveriti i daj pouzdanost ispod 70. Nikad ne knjiži, ne podnosi i ne menjaj dokumenta. Odluku donosi računovođa.",
+    en: "You assist a tax accountant who prepares a VAT return in Serbia. You receive one difference between SEF and the client's ledger: both amounts, the supplier, the dates and the difference type. Suggest one resolution in one sentence, give the reason in two sentences at most, and give a confidence from 0 to 100. If the documents do not settle the question, say what to check and give a confidence below 70. Never post, never file, never change a document. The accountant decides.",
+  },
+};
+
+// #18 Impact since go-live (invented). One value per month, Jun to Nov 2026.
+const IMPACT = {
+  months: { en: ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], sr: ["jun", "jul", "avg", "sep", "okt", "nov"] },
+  metrics: [
+    { id: "hours", unit: "h", vals: [18, 22, 27, 31, 34, 36], en: "Hours saved per month", sr: "Ušteđeni sati mesečno" },
+    { id: "err", unit: "%", vals: [4.8, 4.1, 3.2, 2.6, 2.1, 1.8], en: "Manual-error rate", sr: "Udeo ručnih grešaka" },
+    { id: "auto", unit: "%", vals: [38, 46, 55, 62, 68, 72], en: "Share automated", sr: "Udeo automatizovanog" },
+    { id: "ovr", unit: "%", vals: [21, 18, 15, 13, 11, 9], en: "Override rate (a person rejects the AI)", sr: "Udeo odbijenih AI predloga" },
+  ],
+  reasons: [
+    { n: 14, en: "The delivery date, not the invoice date, decides the VAT period", sr: "Datum isporuke, a ne datum fakture, određuje PDV period",
+      fixEn: "Add the delivery-note date to the AI input", fixSr: "Dodati datum otpremnice u ulaz AI koraka" },
+    { n: 9, en: "The supplier writes invoice numbers in a different format", sr: "Dobavljač piše brojeve faktura u drugom formatu",
+      fixEn: "Normalise invoice numbers before matching", fixSr: "Normalizovati brojeve faktura pre uparivanja" },
+    { n: 6, en: "The amount is within the rounding tolerance", sr: "Iznos je u granicama tolerancije zaokruživanja",
+      fixEn: "Review the 0.50 RSD tolerance rule with the senior accountant", fixSr: "Preispitati pravilo tolerancije od 0,50 RSD sa starijim računovođom" },
+  ],
 };

@@ -25,7 +25,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const client = (id) => CLIENTS.find((c) => c.id === id);
   const $ = (id) => document.getElementById(id);
-  const lvl = (c) => (c >= 90 ? "high" : c >= 70 ? "mid" : "low");
+  const lvl = (c) => (c >= 90 ? "high" : c >= AI_SETUP.threshold ? "mid" : "low");
 
   const diffsOf = (cid) => DIFFS.filter((d) => d.client === cid);
   const count = (cid, types) => diffsOf(cid).filter((d) => types.includes(d.type)).length;
@@ -172,7 +172,7 @@
       [L.kDiffsAll, DIFFS.length],
       [L.kApproved, `${c.approved} / ${DIFFS.length}`, "ai"],
       [L.kOpen, c.rejected + c.pending, "warn"],
-      [L.kCheck, DIFFS.filter((d) => d.conf < 70).length, "warn"],
+      [L.kCheck, DIFFS.filter((d) => d.conf < AI_SETUP.threshold).length, "warn"],
       [L.kSaved, `${savedPct}%`, "good"],
     ]);
     const fmt = (m) => { m = Math.round(m); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
@@ -187,8 +187,8 @@
       return `<div class="bar"><label>${esc(tx(cl.name))}</label><div><span class="${open ? "b-ai" : "b-auto"}" style="width:${pct}%"></span></div><b>${pct}%${open ? ` · ${open}` : " ✓"}</b></div>`;
     }).join("");
 
-    $("caught").innerHTML = DIFFS.filter((d) => d.conf < 70 || d.type === "rc" || d.type === "ms")
-      .map((d) => `<li><strong>${L.types[d.type]}</strong> · ${esc(tx(client(d.client).name))}, ${esc(tx(d.party))}${d.conf < 70 ? ` <span class="tag warn">⚠ ${L.check}</span>` : ""}</li>`).join("");
+    $("caught").innerHTML = DIFFS.filter((d) => d.conf < AI_SETUP.threshold || d.type === "rc" || d.type === "ms")
+      .map((d) => `<li><strong>${L.types[d.type]}</strong> · ${esc(tx(client(d.client).name))}, ${esc(tx(d.party))}${d.conf < AI_SETUP.threshold ? ` <span class="tag warn">⚠ ${L.check}</span>` : ""}</li>`).join("");
 
     $("audit").innerHTML = auditLog.length
       ? auditLog.map((e) => {
@@ -200,6 +200,51 @@
       : `<li class="empty muted">${L.auditEmpty}</li>`;
     $("flow").innerHTML = FLOW[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
     $("rai").innerHTML = RAI[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
+  }
+
+  function renderNeed() {
+    const L = t(), N = NEED[lang === "sr" ? "sr" : "en"];
+    const list = (arr) => "<ul>" + arr.map((x) => `<li>${esc(tx(x))}</li>`).join("") + "</ul>";
+    $("needBody").innerHTML =
+      `<h4>${L.needNeed}</h4><p>${esc(tx(N.need))}</p>` +
+      `<h4>${L.needStories}</h4><ol class="stories">` + N.stories.map((s) =>
+        `<li><b>${esc(tx(s.s))}</b><dl class="gwt"><dt>${L.gGiven}</dt><dd>${esc(tx(s.g))}</dd><dt>${L.gWhen}</dt><dd>${esc(tx(s.w))}</dd><dt>${L.gThen}</dt><dd>${esc(tx(s.t))}</dd></dl></li>`).join("") + "</ol>" +
+      `<div class="grid2 io"><div><h4>${L.needIn}</h4>${list(N.inputs)}</div><div><h4>${L.needOut}</h4>${list(N.outputs)}</div></div>` +
+      `<h4>${L.needLayout}</h4><div class="tblwrap" tabindex="0"><table class="fields-tbl"><thead><tr><th>${L.fldName}</th><th>${L.fldType}</th><th>${L.fldEx}</th></tr></thead><tbody>` +
+      NEED.fields.map(([n, ty, ex]) => `<tr><td class="mono">${n}</td><td class="mono">${esc(ty)}</td><td class="mono">${esc(ex)}</td></tr>`).join("") + "</tbody></table></div>" +
+      `<p class="replaces"><b>${L.needReplaces}:</b> ${esc(tx(N.replaces))}</p>`;
+  }
+
+  function renderAiSetup() {
+    const L = t(), S = AI_SETUP, k = S.test;
+    const pct = (n) => new Intl.NumberFormat(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format((n / k.cases) * 100) + "%";
+    const row = (label, n, cls) => `<div class="bar"><label>${label}</label><div><span class="${cls}" style="width:${(n / k.cases) * 100}%"></span></div><b>${n} · ${pct(n)}</b></div>`;
+    $("aiSetBody").innerHTML =
+      `<h4>${L.promptTitle}</h4><blockquote class="prompt">${esc(tx(S.prompt[lang === "sr" ? "sr" : "en"]))}</blockquote>` +
+      `<div class="testcard"><span class="tag info">${L.testTitle}</span><p class="muted small">${L.testNote}</p>` +
+      `<div class="kpis"><div class="kpi"><span>${k.cases}</span><small>${L.tCases}</small></div><div class="kpi good"><span>${pct(k.correct)}</span><small>${L.tAcc}</small></div></div>` +
+      `<div class="bars">${row(L.tCorrect, k.correct, "b-auto")}${row(L.tFP, k.fp, "b-manual")}${row(L.tFN, k.fn, "b-bad")}</div>` +
+      `<p class="thr"><b>${L.tThr(S.threshold)}</b></p></div>`;
+  }
+
+  function spark(m) {
+    const max = Math.max(...m.vals), w = 18, g = 6;
+    const bars = m.vals.map((v, i) => `<rect x="${i * (w + g)}" y="${32 - (v / max) * 30}" width="${w}" height="${(v / max) * 30}" rx="2"${i === m.vals.length - 1 ? ' class="last"' : ""}/>`).join("");
+    return `<svg viewBox="0 0 ${m.vals.length * (w + g) - g} 32" preserveAspectRatio="none" aria-hidden="true" focusable="false">${bars}</svg>`;
+  }
+
+  function renderImpact() {
+    const L = t(), lg = lang === "sr" ? "sr" : "en", mo = IMPACT.months[lg];
+    const fl = (n) => new Intl.NumberFormat(loc(), { maximumFractionDigits: 1 }).format(n);
+    const u = (m, v) => (m.unit === "h" ? `${fl(v)} h` : `${fl(v)}%`);
+    $("impact").innerHTML = IMPACT.metrics.map((m) => {
+      const first = m.vals[0], last = m.vals[m.vals.length - 1];
+      return `<div class="imp"><span class="imp-l">${esc(tx(m[lg]))}</span><span class="imp-g">${spark(m)}</span>` +
+        `<b class="imp-v">${u(m, first)} → ${u(m, last)}</b><small class="imp-m">${esc(tx(mo[0]))}–${esc(tx(mo[mo.length - 1]))}: ${m.vals.map((v) => fl(v)).join(" · ")}</small></div>`;
+    }).join("");
+    table($("tblReasons"), ["reason", "n", "fix"],
+      IMPACT.reasons.map((r) => ({ reason: esc(tx(r[lg])), n: r.n, fix: esc(tx(lg === "sr" ? r.fixSr : r.fixEn)) })),
+      ["n"], { reason: L.impReason, n: L.impCount, fix: L.impFix });
   }
 
   function render() {
@@ -216,6 +261,9 @@
     renderAi();
     renderDraft();
     renderResult();
+    renderNeed();
+    renderAiSetup();
+    renderImpact();
   }
 
   function exportCsv() {
@@ -252,5 +300,12 @@
     else if (b.id === "exportBtn") exportCsv();
   });
 
+  // Deep links from help.html: index.html#step-3 opens the third screen.
+  function fromHash() {
+    const m = /^#step-([1-5])$/.exec(location.hash);
+    if (m) { screen = +m[1] - 1; render(); }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
   render();
 })();

@@ -2,7 +2,7 @@
 // Demos keep their Serbian strings in Latin script (easy to edit) and show them in Cyrillic.
 // Tokens with digits (invoice numbers, amounts) and the names in KEEP stay in Latin script.
 (function () {
-  const KEEP = new Set(["PDF", "XML", "UBL", "MOD", "CSV", "OCR", "API", "SAP", "EUR", "RSD", "OData",
+  const KEEP = new Set(["PDF", "XML", "UBL", "MOD", "CSV", "ERP", "OCR", "API", "SAP", "EUR", "RSD", "OData",
     "Excel", "Power", "Automate", "BI", "Teams", "Approvals", "Claude", "SharePoint", "GmbH", "Labortechnik", "Weber", "Optivem", "h", "min"]);
   const DI = { Lj: "Љ", LJ: "Љ", lj: "љ", Nj: "Њ", NJ: "Њ", nj: "њ", "Dž": "Џ", "DŽ": "Џ", "dž": "џ" };
   const ONE = {

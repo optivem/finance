@@ -92,11 +92,11 @@
     $("srcNote").textContent = s.channel === "sef" ? L.srcSef : L.srcAi;
     $("fields").innerHTML = Object.keys(vals).map((k) => {
       const c = s.conf[k];
-      const level = c >= 90 ? "high" : c >= 75 ? "mid" : "low";
+      const level = c >= 90 ? "high" : c >= LOW_CONF ? "mid" : "low";
       return `<div class="field ${level}"><span>${L.f[k]}</span><b class="${k === "pib" || k === "invoice" ? "mono" : ""}">${esc(vals[k])}</b>
         <div class="conf ${level}"><span style="width:${c}%"></span></div><small>${c}%</small></div>`;
     }).join("");
-    $("lowNote").hidden = !Object.values(s.conf).some((c) => c < 75);
+    $("lowNote").hidden = !Object.values(s.conf).some((c) => c < LOW_CONF);
   }
 
   function renderChecks() {
@@ -129,7 +129,7 @@
     const L = t();
     $("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
-      const level = a.conf >= 90 ? "high" : a.conf >= 75 ? "mid" : "low";
+      const level = a.conf >= 90 ? "high" : a.conf >= LOW_CONF ? "mid" : "low";
       const x = a[lang === "sr" ? "sr" : "en"];
       return `<article class="ai ${d || ""} ${level === "low" ? "flag" : ""}">
         <div class="ai-main">
@@ -210,6 +210,44 @@
     $("rai").innerHTML = RAI[lang === "sr" ? "sr" : "en"].map((s) => `<li>${esc(tx(s))}</li>`).join("");
   }
 
+  function renderPanels() {
+    const N = NEED[lang === "sr" ? "sr" : "en"], A = AISETUP[lang === "sr" ? "sr" : "en"];
+    const li = (x) => `<li>${esc(tx(x))}</li>`;
+    $("needSum").textContent = tx(N.title);
+    $("needBody").innerHTML =
+      `<p class="need">${esc(tx(N.need))}</p><h4>${esc(tx(N.storiesTitle))}</h4><ol class="stories">` +
+      N.stories.map((x) => `<li><strong>${esc(tx(x.who))}</strong><dl class="gwt"><dt>${esc(tx(N.gwt[0]))}</dt><dd>${esc(tx(x.given))}</dd><dt>${esc(tx(N.gwt[1]))}</dt><dd>${esc(tx(x.when))}</dd><dt>${esc(tx(N.gwt[2]))}</dt><dd>${esc(tx(x.then))}</dd></dl></li>`).join("") +
+      `</ol><h4>${esc(tx(N.ioTitle))}</h4><ul class="plain">${li(N.inputs)}${li(N.outputs)}</ul>` +
+      `<h4>${esc(tx(N.layoutTitle))}</h4><div class="scroll-x" tabindex="0"><table class="layout"><thead><tr><th>${esc(tx(N.hField))}</th><th>${esc(tx(N.hType))}</th><th>${esc(tx(N.hExample))}</th></tr></thead><tbody>` +
+      ERP_LAYOUT.map(([f, ty, ex]) => `<tr><td class="mono">${f}</td><td class="mono">${ty}</td><td class="mono">${ex}</td></tr>`).join("") +
+      `</tbody></table></div><p class="muted small">${esc(tx(N.excel))}</p>`;
+    $("aiSum").textContent = tx(A.title);
+    const acc = (A.correct / A.cases) * 100;
+    $("aiBody").innerHTML =
+      `<h4>${esc(tx(A.promptTitle))}</h4><blockquote class="prompt">${esc(tx(A.prompt))}</blockquote>` +
+      `<div class="card testset"><h4>${esc(tx(A.testTitle))} <span class="tag">${esc(tx(A.testTag))}</span></h4><p class="muted small">${esc(tx(A.testNote))}</p>` +
+      `<div class="kpis"><div class="kpi"><span>${int(A.cases)}</span><small>${esc(tx(A.kCases))}</small></div>` +
+      `<div class="kpi good"><span>${new Intl.NumberFormat(loc(), { maximumFractionDigits: 1 }).format(acc)}%</span><small>${esc(tx(A.kAcc))}</small></div>` +
+      `<div class="kpi warn"><span>${A.fp}</span><small>${esc(tx(A.kFp))}</small></div>` +
+      `<div class="kpi warn"><span>${A.fn}</span><small>${esc(tx(A.kFn))}</small></div></div>` +
+      `<p class="small">${esc(tx(A.sum(A.correct, A.fp, A.fn, A.cases)))}</p><p class="muted small">${esc(tx(A.fpNote))} ${esc(tx(A.fnNote))}</p>` +
+      `<p class="guard small">${esc(tx(A.thr(A.threshold)))}</p></div>`;
+  }
+
+  function renderImpact() {
+    const I = IMPACT[lang === "sr" ? "sr" : "en"], months = IMPACT.months[lang === "sr" ? "sr" : "en"];
+    const num = (v, d) => new Intl.NumberFormat(loc(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    $("impact").innerHTML = `<h3>${esc(tx(I.title))}</h3><p class="muted small">${esc(tx(I.lead))}</p>` +
+      IMPACT.series.map((s) => {
+        const max = Math.max(...s.v);
+        return `<div class="imp"><h4>${esc(tx(I.labels[s.key]))}</h4><div class="imp-cols">` +
+          s.v.map((v, i) => `<div class="imp-col"><div class="imp-bar"><span class="imp-${s.key}" style="height:${Math.max(6, (v / max) * 100)}%"></span></div><b>${num(v, s.dec)}${s.unit}</b><small>${esc(tx(months[i]))}</small></div>`).join("") +
+          `</div></div>`;
+      }).join("") +
+      `<h4>${esc(tx(I.reasonsTitle))}</h4><ol class="reasons">` +
+      I.reasons.map((x) => `<li><strong>${esc(tx(x.r))}</strong> <span class="tag">${x.n}</span><br><span class="muted small">${esc(tx(I.improveTitle))}: ${esc(tx(x.fix))}</span></li>`).join("") + `</ol>`;
+  }
+
   function render() {
     const L = t();
     document.documentElement.lang = lang === "sr" ? "sr-Cyrl" : "en";
@@ -225,6 +263,8 @@
     renderAi();
     renderManual();
     renderResult();
+    renderPanels();
+    renderImpact();
   }
 
   function exportCsv() {
@@ -258,5 +298,13 @@
     else if (b.id === "exportBtn") exportCsv();
   });
 
+  // Deep links from help.html: index.html#step-3 opens screen 3.
+  function fromHash() {
+    const m = /^#step-([1-5])$/.exec(location.hash);
+    if (m) { screen = +m[1] - 1; return true; }
+    return false;
+  }
+  fromHash();
+  window.addEventListener("hashchange", () => { if (fromHash()) { render(); window.scrollTo({ top: 0 }); } });
   render();
 })();

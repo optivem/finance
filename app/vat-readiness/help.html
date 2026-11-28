@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use this · VAT readiness</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/shell.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help-page">
+<main>
+  <p class="noprint"><a class="help-link back-link" id="backLink" href="index.html"></a></p>
+  <h1 id="hTitle"></h1>
+  <p class="lead" id="hLead"></p>
+
+  <section class="card noprint" aria-labelledby="hSteps">
+    <h3 id="hSteps"></h3>
+    <ol class="help-steps" id="steps"></ol>
+  </section>
+
+  <section class="card cheat" aria-labelledby="hCheat">
+    <div class="cheat-head">
+      <h3 id="hCheat"></h3>
+      <button class="noprint" id="printBtn" type="button"></button>
+    </div>
+    <dl class="cheat-list" id="cheat"></dl>
+  </section>
+
+  <section class="card noprint" aria-labelledby="hFaq">
+    <h3 id="hFaq"></h3>
+    <div id="faq"></div>
+  </section>
+</main>
+
+<script src="../shared/cyrillic.js"></script>
+<script src="../shared/shell.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const cyrDeep = (v) => typeof v === "string" ? toCyrillic(v)
+    : Array.isArray(v) ? v.map(cyrDeep)
+    : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cyrDeep(x)]))
+    : v;
+  const H = { en: T.en.help, sr: cyrDeep(T.sr.help) };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    const lang = window.Shell ? window.Shell.lang() : "en";
+    const L = H[lang];
+    document.title = L.title + " · " + (lang === "sr" ? toCyrillic(T.sr.appName) : T.en.appName);
+    $("backLink").textContent = L.backLink;
+    $("hTitle").textContent = L.title;
+    $("hLead").textContent = L.lead;
+    $("hSteps").textContent = L.stepsTitle;
+    $("hCheat").textContent = L.cheatTitle;
+    $("hFaq").textContent = L.faqTitle;
+    $("printBtn").textContent = L.print;
+    $("steps").innerHTML = L.steps.map(([t, d], i) =>
+      `<li><div><b>${esc(t)}</b><p>${esc(d)}</p></div><a class="step-go" href="index.html#step-${Math.min(i + 1, 5)}">${esc(L.open)} →</a></li>`).join("");
+    $("cheat").innerHTML = L.cheat.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const openIdx = [...document.querySelectorAll("#faq details")].map((d) => d.open);
+    $("faq").innerHTML = L.faq.map(([q, a], i) =>
+      `<details class="faq"${openIdx[i] ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  document.addEventListener("shell-lang", render);
+  $("printBtn").addEventListener("click", () => window.print());
+  render();
+})();
+</script>
+</body>
+</html>

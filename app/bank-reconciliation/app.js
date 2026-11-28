@@ -6,6 +6,8 @@
 
   let lang = store.get("demo-lang") === "sr" ? "sr" : "en";
   let screen = 0;
+  const fromHash = () => { const m = /^#step-([1-6])$/.exec(location.hash); return m ? +m[1] - 1 : null; };
+  if (fromHash() !== null) screen = fromHash();
   const decisions = {}; // id -> "approved" | "rejected"
   const auditLog = []; // newest first: { at, action, id }
   const openPost = new Set();
@@ -44,7 +46,7 @@
     const L = t();
     document.getElementById("aiList").innerHTML = AI.map((a) => {
       const d = decisions[a.id];
-      const level = a.conf >= 90 ? "high" : a.conf >= 75 ? "mid" : "low";
+      const level = a.conf >= 90 ? "high" : a.conf >= AI_LOW ? "mid" : "low";
       const lines = POSTING[a.id] || [];
       const open = openPost.has(a.id);
       const st = d || "pending";
@@ -100,6 +102,51 @@
       : `<li class="muted">${L.auditEmpty}</li>`;
     document.getElementById("flow").innerHTML = FLOW[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
     document.getElementById("rai").innerHTML = RAI[lang].map((s) => `<li>${esc(tx(s))}</li>`).join("");
+  }
+
+  function renderPanels() {
+    const L = t();
+    const N = L.need;
+    const li = (arr) => "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>";
+    document.getElementById("needSum").textContent = N.title;
+    document.getElementById("needBody").innerHTML =
+      `<h4>${N.needLabel}</h4><p>${esc(N.need)}</p><h4>${N.storiesLabel}</h4><ol class="stories">` +
+      N.stories.map((s) => `<li><p>${esc(s.s)}</p><dl class="gwt"><dt>${N.gL}</dt><dd>${esc(s.g)}</dd><dt>${N.wL}</dt><dd>${esc(s.w)}</dd><dt>${N.tL}</dt><dd>${esc(s.t)}</dd></dl></li>`).join("") +
+      `</ol><h4>${N.ioLabel}</h4><div class="grid2 io"><div><strong>${N.inLabel}</strong>${li(N.inputs)}</div><div><strong>${N.outLabel}</strong>${li(N.outputs)}</div></div>` +
+      `<h4>${N.layoutLabel}</h4><div class="tscroll"><table class="fields"><thead><tr><th>${N.cols.field}</th><th>${N.cols.type}</th><th>${N.cols.example}</th></tr></thead><tbody>` +
+      POST_FIELDS.map(([f, ty, ex]) => `<tr><td class="mono">${f}</td><td>${ty}</td><td class="mono">${esc(ex)}</td></tr>`).join("") +
+      `</tbody></table></div><p class="muted small">${esc(N.excel)}</p>`;
+
+    const A = L.ai, X = AI_TEST;
+    const pct = (n) => (n / X.cases * 100).toFixed(1);
+    document.getElementById("aiSum").textContent = A.title;
+    document.getElementById("aiBody").innerHTML =
+      `<h4>${A.promptLabel}</h4><blockquote class="prompt">${esc(A.prompt)}</blockquote>` +
+      `<div class="testcard"><span class="tag">${A.testBadge}</span><h4>${A.testTitle}</h4><p class="muted small">${esc(A.testNote)}</p><div class="kpis">` +
+      [[A.kCases, X.cases], [A.kAcc, pct(X.correct) + "%", "good"], [A.kCorrect, X.correct, "good"], [A.kFp, X.falsePos, "warn"], [A.kFn, X.falseNeg, "warn"]]
+        .map(([l, v, c]) => `<div class="kpi ${c || ""}"><span>${v}</span><small>${l}</small></div>`).join("") +
+      `</div><p class="muted small">${X.correct} + ${X.falsePos} + ${X.falseNeg} = ${X.cases}</p><p class="muted small">${A.fpNote}<br>${A.fnNote}</p><p class="thr">${A.thr.replace("{t}", AI_LOW)}</p></div>`;
+
+    const S = L.sol;
+    const sc = S.cols;
+    document.getElementById("solCard").innerHTML =
+      `<h3>${S.title}</h3><p class="sol-name">${esc(S.name)}</p><dl class="sol"><dt>${S.ownerLabel}</dt><dd>${esc(S.owner)}</dd><dt>${S.processLabel}</dt><dd>${esc(S.process)}</dd><dt>${S.partsLabel}</dt><dd>${esc(S.parts)}</dd><dt>${S.versionLabel}</dt><dd>${esc(S.version)}</dd><dt>${S.usedLabel}</dt><dd>${esc(S.used)}</dd></dl>` +
+      `<table class="stack"><thead><tr>${["client", "country", "format", "cur", "tol"].map((k) => `<th>${sc[k]}</th>`).join("")}</tr></thead><tbody>` +
+      S.rows.map((r) => `<tr><td data-label="${sc.client}"><strong>${esc(r.c)}</strong></td><td data-label="${sc.country}">${esc(r.k)}</td><td data-label="${sc.format}">${esc(r.f)}</td><td data-label="${sc.cur}">${r.cur}</td><td data-label="${sc.tol}">${esc(r.tol)}</td></tr>`).join("") +
+      `</tbody></table><p class="guard">${esc(S.msg)}</p>`;
+
+    const I = L.impact;
+    const nf = (n) => new Intl.NumberFormat(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { maximumFractionDigits: 1 }).format(n);
+    const metric = (key, unit, cls) => {
+      const v = IMPACT[key], max = Math.max(...v);
+      return `<div class="imp"><h4>${I.m[key === "ovr" ? "ovr" : key]}</h4><ol class="imp-cols">` +
+        v.map((x, i) => `<li><span class="imp-bar ${cls}" style="--h:${Math.max(6, Math.round((x / max) * 100))}"></span><b>${nf(x)}${unit}</b><small>${I.months[i]}</small></li>`).join("") + "</ol></div>";
+    };
+    document.getElementById("impactCard").innerHTML =
+      `<h3>${I.title}</h3><p class="muted small">${esc(I.period)}</p><div class="imp-grid">` +
+      metric("hours", " h", "b-auto") + metric("err", "%", "b-manual") + metric("auto", "%", "b-auto") + metric("ovr", "%", "b-ai") +
+      `</div><h4>${I.reasonsTitle}</h4><table class="stack"><thead><tr><th>${I.rc.reason}</th><th class="num">${I.rc.share}</th><th>${I.rc.fix}</th></tr></thead><tbody>` +
+      I.reasons.map((r) => `<tr><td data-label="${I.rc.reason}">${esc(r.r)}</td><td class="num" data-label="${I.rc.share}">${r.p}%</td><td data-label="${I.rc.fix}">${esc(r.f)}</td></tr>`).join("") + "</tbody></table>";
   }
 
   function renderOverview() {
@@ -168,6 +215,7 @@
     table(document.getElementById("tblManual"), ["payer", "amount", "ref", "reason", "owner"],
       MANUAL.map((m) => ({ payer: esc(tx(m.payer)), amount: money(m.amount), ref: esc(tx(m.ref)), reason: esc(tx(m[lang].reason)), owner: `<span class="tag">${esc(tx(m[lang].owner))}</span>` })), "amount");
     renderResult();
+    renderPanels();
     renderOverview();
   }
 
@@ -202,5 +250,6 @@
     else if (b.id === "exportBtn") exportCsv();
   });
 
+  window.addEventListener("hashchange", () => { const h = fromHash(); if (h !== null) { screen = h; render(); window.scrollTo(0, 0); } });
   render();
 })();

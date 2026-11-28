@@ -216,3 +216,44 @@ footer a { color: var(--t-primary); }
   table.post td.num::before { content: attr(data-label); color: var(--muted); font-size: 13px; text-align: left; font-family: var(--t-font); }
   table.post td.num:empty::after { content: "\2013"; color: var(--muted); }
 }
+
+/* ---- Panels: need to requirement, AI setup, solution card, impact ---- */
+.helpbar { margin: 12px 0 0; }
+.helplink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--t-primary); font-weight: 600; }
+details.panel { padding: 0; margin-bottom: 16px; }
+details.panel > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 10px 18px; font-weight: 600; color: var(--t-primary); }
+details.panel[open] > summary { border-bottom: 1px solid var(--line); }
+details.panel > div { padding: 14px 18px 18px; }
+.panel h4, #solCard h4, #impactCard h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); margin: 16px 0 6px; }
+.panel h4:first-child { margin-top: 0; }
+.stories { padding-left: 20px; margin: 0; }
+.stories > li { margin: 0 0 12px; }
+.stories p { margin: 0 0 4px; font-weight: 600; }
+.gwt { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 14px; }
+.gwt dt { color: var(--t-primary); font-weight: 600; }
+.gwt dd { margin: 0; overflow-wrap: anywhere; }
+.io.grid2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 0; }
+.io ul { margin: 4px 0 0; padding-left: 18px; }
+.tscroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table.fields { min-width: 420px; font-size: 13px; }
+table.fields td, table.fields th { white-space: nowrap; }
+blockquote.prompt { margin: 0; padding: 12px 16px; border-left: 3px solid var(--t-primary); background: var(--ai-bg); border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; overflow-wrap: anywhere; }
+.testcard { margin-top: 16px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius); }
+.testcard h4 { margin-top: 8px; }
+.testcard .kpis { margin: 10px 0; }
+.thr { margin: 8px 0 0; font-weight: 600; color: var(--warn); }
+.sol-name { font-size: 20px; font-weight: 700; margin: 0 0 10px; }
+dl.sol { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 14px; font-size: 14px; }
+dl.sol dt { color: var(--muted); }
+dl.sol dd { margin: 0; overflow-wrap: anywhere; }
+#solCard .guard { margin: 14px 0 0; }
+.imp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; }
+.imp-cols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: end; }
+.imp-cols li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100px; text-align: center; min-width: 0; }
+.imp-bar { width: 70%; border-radius: 4px 4px 0 0; height: calc(var(--h) * .55px); }
+.imp-cols b { font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 3px; white-space: nowrap; }
+.imp-cols small { color: var(--muted); font-size: 11px; }
+@media (max-width: 640px) {
+  details.panel > div { padding: 12px 14px 16px; }
+  .imp-cols b { font-size: 11px; }
+}

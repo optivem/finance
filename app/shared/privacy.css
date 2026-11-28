@@ -1,0 +1,12 @@
+/* Shared "Data protection" panel (privacy.js). */
+.privacy { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); margin: 0 0 16px; font-family: var(--t-font); color: var(--t-ink); }
+.privacy > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 10px 18px; font-weight: 600; color: var(--t-primary); list-style-position: inside; }
+.privacy > summary::-webkit-details-marker { margin-right: 8px; }
+.privacy[open] > summary { border-bottom: 1px solid var(--t-border); }
+.privacy-body { padding: 14px 18px 16px; }
+.privacy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; margin: 0; }
+.privacy-list dt { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); font-weight: 600; margin-bottom: 2px; }
+.privacy-list dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.privacy-list ul { margin: 0; padding-left: 18px; }
+.privacy-rule { margin: 14px 0 0; padding: 8px 12px; border-radius: var(--t-radius-btn); background: var(--t-success-bg); color: var(--t-success); font-weight: 600; font-size: 14px; }
+@media print { .privacy > summary { display: none; } .privacy { border: 0; } }
