@@ -4,29 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accounting Demos</title>
+<link rel="stylesheet" href="../shared/theme.css">
 <style>
-  :root { --bg: #f4f5f7; --panel: #fff; --ink: #1c2330; --muted: #5f6b7a; --line: #e2e6eb; --accent: #1f5fbf; font-family: "Segoe UI", system-ui, sans-serif; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #12161d; --panel: #1b212b; --ink: #e6eaf0; --muted: #9aa5b4; --line: #2c3441; --accent: #5b93e8; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
-  h1 { margin: 0 0 4px; }
-  .intro { color: var(--muted); margin: 0 0 28px; }
-  a.card, div.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; color: inherit; text-decoration: none; margin-bottom: 12px; }
-  a.card:hover { border-color: var(--accent); }
+  :root { --bg: var(--t-bg); --panel: var(--t-surface); --ink: var(--t-ink); --muted: var(--t-muted); --line: var(--t-border); --accent: var(--t-primary); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; font-family: var(--t-font); }
+  body::before { content: ""; display: block; height: 6px; background: var(--t-topbar); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  .hero { background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card); padding: 28px; margin-bottom: 24px; }
+  .hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  .hero h1 small { color: var(--t-hero-sub) !important; }
+  .intro { color: var(--t-hero-sub); margin: 0; }
+  a.card, div.card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--t-radius-card); padding: 20px 22px; color: inherit; text-decoration: none; margin-bottom: 12px; }
+  a.card:hover { border-color: var(--accent); background: var(--t-primary-subtle); }
   a.card strong { color: var(--accent); }
-  div.card { opacity: .6; }
+  div.card { opacity: .75; }
   .card small { color: var(--muted); font-weight: 400; }
   .card span { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
-  .soon { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; margin-left: 6px; }
-  .back { color: var(--accent); font-size: 14px; }
+  .soon { font-size: 12px; font-style: normal; background: var(--t-info-bg); color: var(--t-info); border-radius: 99px; padding: 1px 10px; margin-left: 6px; }
+  .back { display: inline-block; color: var(--accent); font-size: 14px; padding: 10px 0; min-height: 40px; }
   footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="../">← All demos</a>
+  <div class="hero">
   <h1>Accounting <small style="color:var(--muted);font-weight:400">· Рачуноводство</small></h1>
   <p class="intro">An accounting firm keeping the books for several clients: what automation takes off the accountant's desk each month.</p>
+  </div>
   <a class="card" href="supplier-invoices/">
     <strong>Supplier invoices <small>· Улазне фактуре</small></strong>
     <span>Invoices from SEF, email and scans for six clients: AI reads the fields with per-field confidence, rules check the tax ID, VAT, duplicates, SEF and the purchase order, the accountant approves the exceptions, and each client's VAT-return readiness is shown.</span>

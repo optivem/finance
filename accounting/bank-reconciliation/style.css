@@ -1,16 +1,9 @@
+/* Maps this demo's variables onto the shared tokens in ../../shared/theme.css */
 :root {
-  --bg: #f4f5f7; --panel: #ffffff; --ink: #1c2330; --muted: #5f6b7a; --line: #e2e6eb;
-  --accent: #1f5fbf; --accent-ink: #ffffff; --good: #1d8a5a; --good-bg: #e5f4ec;
-  --ai: #6b4fd6; --ai-bg: #eeeafc; --warn: #b26a00; --warn-bg: #fdf1df; --bad: #c0392b; --bad-bg: #fbe8e6;
-  --radius: 10px;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12161d; --panel: #1b212b; --ink: #e6eaf0; --muted: #9aa5b4; --line: #2c3441;
-    --accent: #5b93e8; --good: #4cc38a; --good-bg: #173327; --ai: #a08cf2; --ai-bg: #262043;
-    --warn: #e6a547; --warn-bg: #3a2c14; --bad: #ef7b6e; --bad-bg: #3d1e1b;
-  }
+  --bg: var(--t-bg); --panel: var(--t-surface); --ink: var(--t-ink); --muted: var(--t-muted); --line: var(--t-border);
+  --accent: var(--t-primary); --accent-ink: var(--t-on-primary); --good: var(--t-success); --good-bg: var(--t-success-bg);
+  --ai: var(--t-primary); --ai-bg: var(--t-primary-subtle); --warn: var(--t-warn); --warn-bg: var(--t-warn-bg); --bad: var(--t-danger); --bad-bg: var(--t-danger-bg);
+  --radius: var(--t-radius-card);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5; font-size: 15px; }
@@ -169,4 +162,45 @@ table.sheet { font-family: Calibri, "Segoe UI", sans-serif; font-size: 13px; bac
   table.stack td.cact:empty { display: none; }
   table.stack td.cact::before { content: none; }
   .actions:has(#beforeBtn) button { width: 100%; }
+}
+
+/* ---- Modern blue redesign ---- */
+body { font-family: var(--t-font); font-size: 15px; }
+body::before { content: ""; display: block; height: 6px; background: var(--t-topbar); }
+.top { padding: 16px 24px; }
+.logo { border-radius: 10px; background: var(--t-primary); }
+.lang button { border-color: var(--line); color: var(--t-ink-2); }
+.lang button:first-child { border-radius: 10px 0 0 10px; }
+.lang button:last-child { border-radius: 0 10px 10px 0; }
+.banner { background: var(--t-info-bg); color: var(--t-info); }
+.steps { margin-top: 24px; padding-bottom: 4px; }
+.steps button { flex: 1 0 auto; min-width: 130px; }
+.steps button { border-radius: var(--t-radius-btn); color: var(--t-ink-2); }
+.steps button.on { background: var(--t-primary-subtle); }
+.steps button.on i { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
+main { padding: 8px 16px 40px; }
+h1 { margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; font-size: 26px; line-height: 1.25; }
+h1 + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
+.card, .kpi, .ai, .tabs button { box-shadow: none; }
+.card { padding: 20px; }
+.kpi { padding: 16px 18px; }
+.kpi.ai span { color: var(--t-primary); }
+.badge.erp { color: var(--t-info); }
+.tag.approved { background: var(--good-bg); color: var(--good); }
+.guard { border-left-color: var(--t-primary); }
+.ai-btns .ok { background: var(--t-success); color: var(--t-surface); border-radius: var(--t-radius-btn); min-height: 40px; }
+.ai-btns .no { border-radius: var(--t-radius-btn); min-height: 40px; }
+.mini { border-radius: var(--t-radius-btn); background: var(--t-primary); }
+.conf.mid span { background: var(--t-primary); }
+.b-ai { background: var(--t-primary); }
+.actions button { border-radius: var(--t-radius-btn); min-height: 44px; border-color: var(--t-primary); color: var(--t-primary); }
+.actions button:hover { background: var(--t-primary-subtle); }
+.actions button.primary { background: var(--t-cta); border-color: var(--t-cta); color: var(--t-on-cta); }
+.actions button.primary:hover { background: var(--t-cta-hover); border-color: var(--t-cta-hover); }
+#beforeBtn { border-radius: var(--t-radius-btn); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
+footer a { color: var(--t-primary); }
+@media (max-width: 640px) {
+  h1 { padding: 20px 18px 4px; font-size: 22px; }
+  h1 + .lead { padding: 4px 18px 20px; }
 }
