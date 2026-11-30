@@ -88,3 +88,8 @@ import type { Dec as SefDec, LogRow as SefLogRow } from "@/screens/sef/logic";
 /** SEF: e-invoicing systems and their status mapping, the clients' ERPs, outgoing and incoming invoices. */
 export type SefData = DataOf<typeof import("@/screens/sef/data")>;
 export type SefDto = ScreenDto<SefData, DecisionsState<SefDec, SefLogRow>>;
+
+/** Compliance calendar (#90): VAT registrations, salary days and the starting state of the deadlines; the deadlines are built in logic.ts. */
+export type ComplianceData = DataOf<typeof import("@/screens/compliance-calendar/data")>;
+export type ComplianceState = DecisionsState<import("@/screens/compliance-calendar/logic").Dec, import("@/screens/compliance-calendar/logic").LogRow>;
+export type ComplianceDto = ScreenDto<ComplianceData, ComplianceState>;

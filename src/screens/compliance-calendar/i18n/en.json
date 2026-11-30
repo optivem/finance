@@ -1,0 +1,151 @@
+{
+  "appName": "Compliance calendar",
+  "steps": ["Today", "Calendar", "Log and export"],
+  "s1Title": "What needs attention today",
+  "s1Lead": "Every statutory deadline of every client in one place, as of {{date}}. Deadlines come from each client's country pack and the Serbian annual obligations.",
+  "kWeek": "Due this week, not filed",
+  "kRisk": "At risk",
+  "kOnTime": "Filed on time",
+  "kOnTimeSub": "{{n}} of {{m}} filed returns",
+  "kOpen": "Open deadlines",
+  "riskTitle": "At risk",
+  "riskLead": "Not filed and overdue, due within 3 working days, or waiting on the client. Open a deadline to change its status, owner or notes, or to mark it filed.",
+  "noRisk": "Nothing is at risk. Every deadline in the next 3 working days is filed.",
+  "toCalendar": "Open the calendar →",
+  "s2Title": "All deadlines by month",
+  "s2Lead": "Filter by client, owner, obligation or status. From 768 px wide you can switch between the calendar and the list.",
+  "f": {
+    "client": "Client",
+    "owner": "Owner",
+    "kind": "Obligation",
+    "status": "Status",
+    "all": "All",
+    "open": "Not filed yet"
+  },
+  "monthNav": "Month",
+  "prevMonth": "Previous month with deadlines",
+  "nextMonth": "Next month with deadlines",
+  "viewLabel": "View",
+  "viewCal": "Calendar",
+  "viewList": "List",
+  "shownN_one": "{{count}} of {{total}} deadlines this month shown",
+  "shownN_other": "{{count}} of {{total}} deadlines this month shown",
+  "atRisk": "At risk",
+  "status": {
+    "notStarted": "Not started",
+    "inProgress": "In progress",
+    "waiting": "Waiting on client",
+    "filed": "Filed"
+  },
+  "pickHint": "Select a deadline in the calendar to see its details and actions.",
+  "noneMonth": "No deadlines match the filters in this month.",
+  "s3Title": "Log and export",
+  "s3Lead": "Workload per owner, every change made today and the full calendar as a CSV file.",
+  "perOwner": "Per owner",
+  "cols": {
+    "owner": "Owner",
+    "open": "Open",
+    "risk": "At risk",
+    "filed": "Filed"
+  },
+  "auditTitle": "Decision log",
+  "auditLead": "Every filing, reassignment, status change and note, with time and person. Newest first.",
+  "auditEmpty": "No changes yet. Open a deadline on the first or second step.",
+  "audit": {
+    "filed": "Filed",
+    "unfiled": "Filing undone",
+    "owner": "Reassigned",
+    "status": "Status",
+    "note": "Note"
+  },
+  "rulesTitle": "How the calendar works",
+  "rules": [
+    "VAT returns: the filing period, due day and name of the return come from the country pack of each VAT registration (Serbia PPPDV, Germany USt-Voranmeldung, France CA3, Austria UVA).",
+    "Payroll tax return (PPP-PD): due on the day the client pays salaries. Statistics report: due on the 5th of the following month (demo rule).",
+    "Annual: financial statements to APR by 30 June, corporate income tax return (PDP) 180 days after the end of the business year.",
+    "At risk: not filed and overdue, due within 3 working days, or waiting on the client. Working days are Monday to Friday; public holidays are not counted (demo simplification).",
+    "Due dates are shown as the country pack gives them; a deadline that falls on a weekend is not moved in the demo."
+  ],
+  "yearPeriod": "Business year {{y}}",
+  "risk": {
+    "overdue_one": "overdue by {{count}} working day",
+    "overdue_other": "overdue by {{count}} working days",
+    "today": "due today",
+    "soon_one": "due in {{count}} working day",
+    "soon_other": "due in {{count}} working days",
+    "waiting": "waiting on the client"
+  },
+  "filedOnTime": "filed on {{date}}, on time",
+  "filedLate": "filed on {{date}}, late",
+  "wdOver_one": "{{count}} working day overdue",
+  "wdOver_other": "{{count}} working days overdue",
+  "dueToday": "due today",
+  "wdLeft_one": "{{count}} working day left",
+  "wdLeft_other": "{{count}} working days left",
+  "kind": {
+    "vat": "VAT return",
+    "ppp": "Payroll tax return",
+    "stat": "Statistics report",
+    "apr": "Annual financial statements",
+    "cit": "Corporate income tax return"
+  },
+  "dueOn": "Due {{date}}",
+  "ownerLine": "Owner: {{name}}",
+  "open": "Open",
+  "close": "Close",
+  "refLine": "Filing reference",
+  "data": {
+    "notes": {
+      "late": "Filed two days late: the client's sales ledger arrived on 16 November.",
+      "atInvoices": "The client has not sent the Austrian purchase invoices for September yet.",
+      "hotelCash": "Waiting for the hotel's cash register reports for November.",
+      "inventory": "The year-end stock count is planned for 31 December."
+    }
+  },
+  "statusLabel": "Status",
+  "ownerLabel": "Owner",
+  "markFiled": "Mark filed",
+  "unfile": "Undo filing",
+  "addNote": "Add a note",
+  "refLabel": "Filing reference from the confirmation",
+  "noteLabel": "Note",
+  "refHint": "The number on the tax authority's or the agency's confirmation of receipt.",
+  "saveFiled": "Save as filed",
+  "saveNote": "Save note",
+  "check": {
+    "refChars": "The filing reference contains characters that are not allowed:",
+    "ref_empty": "The filing reference is empty.",
+    "ref_short": "The filing reference is too short ({{n}} characters).",
+    "ref_long": "The filing reference is too long ({{n}} characters).",
+    "note_empty": "The note is empty.",
+    "note_long": "The note is too long ({{n}} characters).",
+    "seen": "Seen",
+    "nothing": "(nothing entered)",
+    "expected": "Expected",
+    "refExpected": "{{min}} to {{max}} characters: letters, digits, \"-\", \"/\" or \".\".",
+    "example": "Example:",
+    "noteExpected": "1 to {{max}} characters."
+  },
+  "help": {
+    "title": "How to use this: compliance calendar",
+    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      { "t": "See what is at risk today", "d": "The KPIs and the at-risk list: overdue, due within 3 working days, or waiting on the client." },
+      { "t": "Work through the calendar", "d": "Filter by client, owner, obligation or status, move between months, and open a deadline to mark it filed, reassign it or add a note." },
+      { "t": "Check the log and export", "d": "See the workload per owner and the decision log, and click \"Export to Excel (CSV)\" for a semicolon-separated file." }
+    ],
+    "cheat": [
+      ["At risk", "not filed and overdue, due within 3 working days, or waiting on the client"],
+      ["Mark filed", "needs the filing reference from the confirmation"],
+      ["Reassign", "pick another owner; the change is logged"],
+      ["Note", "free text up to 280 characters, kept with the deadline"],
+      ["Undo filing", "returns the deadline to its starting status; the undo is logged"]
+    ],
+    "faq": [
+      { "q": "Where do the VAT deadlines come from?", "a": "From the country pack of each VAT registration: filing period, due day and the name of the return. Adding a country pack adds its deadlines." },
+      { "q": "Are public holidays taken into account?", "a": "No. Working days are Monday to Friday; public holidays are not counted in the demo, and a deadline on a weekend is not moved." },
+      { "q": "Is anything actually filed?", "a": "No. Marking a deadline filed records the reference you enter and writes it to the decision log." },
+      { "q": "Why is the reference rejected?", "a": "The message shows what was entered and what is expected: 6 to 40 characters, letters, digits, \"-\", \"/\" or \".\"." }
+    ]
+  }
+}

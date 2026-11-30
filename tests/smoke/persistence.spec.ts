@@ -59,6 +59,9 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.locator('input[data-tick]'); await reachStep(page, b); await b.first().click(); } },
   { slug: 'sef', key: 'sef', field: 'decisions', change: async (page) => {
     const b = page.locator('button[data-accept]'); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'compliance-calendar', key: 'compliance-calendar', field: 'decisions', change: async (page) => {
+    await page.locator('[data-list=risk] .cc-open').first().click(); // reassign the first at-risk deadline
+    await page.locator('select[data-act=owner]').first().selectOption('Nikola Jovanović'); } },
 ];
 
 for (const m of modules) {

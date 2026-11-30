@@ -18,11 +18,13 @@ import * as clientOnboarding from "@/screens/client-onboarding/data";
 import { PROCESSES } from "@/screens/automation-map/data";
 import * as sef from "@/screens/sef/data";
 import type { SefData } from "@/lib/contracts";
+import * as compliance from "@/screens/compliance-calendar/data";
+import type { ComplianceData } from "@/lib/contracts";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "sef"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "sef", "compliance-calendar"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -69,4 +71,5 @@ export const DATA = {
     perms: Object.fromEntries(Object.entries(PERMS).map(([r, p]) => [r, { ...p, approve: Number.isFinite(p.approve) ? p.approve : null }])) as RolesData["perms"],
   }),
   sef: (): SefData => ({ ...sef }),
+  "compliance-calendar": (): ComplianceData => ({ ...compliance }),
 } as const;

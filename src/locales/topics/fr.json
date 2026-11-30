@@ -99,6 +99,11 @@
         "does": "Suit chaque e-facture émise dans SEF et liste les factures reçues à accepter ou rejeter avant le délai, rapprochées de la commande.",
         "ai": "Rapproche chaque facture reçue de la commande et de la réception et propose de l'accepter ou de la rejeter.",
         "gain": "Aucun délai manqué ; factures rejetées corrigées le jour même."
+      },
+      "compliance-calendar": {
+        "does": "Affiche toutes les échéances légales de tous les clients dans un calendrier et une liste, avec responsable, statut et signal de risque.",
+        "ai": "Aucune : les échéances viennent des packs pays et de règles fixes.",
+        "gain": "Aucune échéance manquée ; l'associée voit d'un coup d'œil ce qui est à risque."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -375,6 +380,21 @@
       "value": [
         "Vérifier SEF client par client prend environ 10 minutes par client et par jour. Ici, les factures en attente et les délais proches tiennent sur un seul écran.",
         "Chaque statut SEF est rattaché à un statut standard : les systèmes de facturation électronique d'autres pays pourront être ajoutés plus tard sans nouvel écran."
+      ]
+    },
+    "compliance-calendar": {
+      "title": "Calendrier des obligations",
+      "what": [
+        "Chaque client a des échéances légales : déclarations de TVA, déclaration sur les salaires à chaque jour de paie, rapports statistiques, comptes annuels et déclaration d'impôt sur les sociétés. Dans beaucoup de cabinets, ces dates vivent dans des tableurs et dans la tête des collaborateurs.",
+        "C'est important, car une échéance manquée signifie une pénalité pour le client et une conversation difficile pour le cabinet. Un calendrier unique pour tous les clients montre chaque matin ce qui est fait, ce qui est à risque et qui en est responsable."
+      ],
+      "auto": [
+        "Logiciel : construit les échéances à partir des immatriculations à la TVA et du pack pays de chaque client ainsi que des obligations annuelles fixes, compte les jours ouvrés restants et signale ce qui est à risque.",
+        "Personne : le comptable marque une déclaration comme déposée avec son numéro, la réaffecte ou ajoute une note ; l'associée vérifie la liste des échéances à risque."
+      ],
+      "value": [
+        "Tenir à la main une liste d'échéances pour six clients prend environ une heure par semaine, et des changements passent quand même à la trappe. Ici, la liste se construit seule et le contrôle du matin prend quelques minutes.",
+        "Rien n'est oublié parce que cela n'existait que dans une tête : chaque échéance a un responsable, chaque modification est consignée, et le taux de dépôt dans les délais est visible."
       ]
     }
   },

@@ -99,6 +99,11 @@
         "does": "Verfolgt jede ausgehende E-Rechnung durch SEF und listet eingehende auf, die vor Fristablauf anzunehmen oder abzulehnen sind, abgeglichen mit der Bestellung.",
         "ai": "Gleicht jede Eingangsrechnung mit Bestellung und Wareneingang ab und schlägt Annahme oder Ablehnung vor.",
         "gain": "Keine verpassten Fristen; abgelehnte Rechnungen am selben Tag korrigiert."
+      },
+      "compliance-calendar": {
+        "does": "Zeigt alle gesetzlichen Fristen aller Mandanten in Kalender und Liste, mit Zuständigkeit, Status und Gefährdungs-Markierung.",
+        "ai": "Keine: die Fristen kommen aus den Länderpaketen und festen Regeln.",
+        "gain": "Keine versäumten Fristen; die Partnerin sieht auf einen Blick, was gefährdet ist."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -375,6 +380,21 @@
       "value": [
         "SEF Mandant für Mandant zu prüfen dauert etwa 10 Minuten pro Mandant und Tag. Hier stehen die wartenden Rechnungen und die nahen Fristen auf einem Bildschirm.",
         "Jeder SEF-Status ist einem Standardstatus zugeordnet, sodass sich E-Rechnungssysteme anderer Länder später ohne neue Bildschirme ergänzen lassen."
+      ]
+    },
+    "compliance-calendar": {
+      "title": "Fristenkalender",
+      "what": [
+        "Jeder Mandant hat gesetzliche Fristen: Umsatzsteuer-Meldungen, die Lohnsteuermeldung an jedem Zahltag, Statistikmeldungen, den Jahresabschluss und die Körperschaftsteuererklärung. In vielen Kanzleien stehen diese Termine in Tabellen und in den Köpfen der Mitarbeitenden.",
+        "Das ist wichtig, weil eine versäumte Frist eine Strafe für den Mandanten und ein schwieriges Gespräch für die Kanzlei bedeutet. Ein Kalender für alle Mandanten zeigt jeden Morgen, was erledigt ist, was gefährdet ist und wer zuständig ist."
+      ],
+      "auto": [
+        "Software: erstellt die Fristen aus den USt-Registrierungen und dem Länderpaket jedes Mandanten sowie den festen Jahrespflichten, zählt die verbleibenden Arbeitstage und markiert, was gefährdet ist.",
+        "Person: die Buchhaltung markiert eine Meldung mit ihrer Nummer als eingereicht, weist sie neu zu oder ergänzt eine Notiz; die Partnerin prüft die Liste der gefährdeten Fristen."
+      ],
+      "value": [
+        "Eine Fristenliste für sechs Mandanten von Hand zu pflegen dauert etwa eine Stunde pro Woche, und Änderungen gehen trotzdem verloren. Hier entsteht die Liste von selbst, und die Morgenkontrolle dauert wenige Minuten.",
+        "Nichts geht verloren, weil es nur in einem Kopf stand: jede Frist hat eine zuständige Person, jede Änderung wird protokolliert, und die Quote fristgerechter Meldungen ist sichtbar."
       ]
     }
   },

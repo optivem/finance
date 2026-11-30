@@ -39,7 +39,8 @@
     "client-view": "Client view",
     "client-setup": "Client setup",
     "client-onboarding": "Client onboarding",
-    "sef": "SEF e-invoices"
+    "sef": "SEF e-invoices",
+    "compliance-calendar": "Compliance calendar"
   },
   "clients": {
     "c1": {

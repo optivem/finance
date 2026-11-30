@@ -39,7 +39,8 @@
     "client-view": "Mandantenansicht",
     "client-setup": "Mandanten-Einrichtung",
     "client-onboarding": "Mandantenaufnahme",
-    "sef": "SEF-E-Rechnungen"
+    "sef": "SEF-E-Rechnungen",
+    "compliance-calendar": "Fristenkalender"
   },
   "clients": {
     "c1": {

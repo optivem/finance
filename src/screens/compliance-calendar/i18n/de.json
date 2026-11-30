@@ -1,0 +1,151 @@
+{
+  "appName": "Fristenkalender",
+  "steps": ["Heute", "Kalender", "Protokoll und Export"],
+  "s1Title": "Was heute Aufmerksamkeit braucht",
+  "s1Lead": "Alle gesetzlichen Fristen aller Mandanten an einem Ort, Stand {{date}}. Die Fristen kommen aus dem Länderpaket jedes Mandanten und den serbischen Jahrespflichten.",
+  "kWeek": "Diese Woche fällig, nicht eingereicht",
+  "kRisk": "Gefährdet",
+  "kOnTime": "Fristgerecht eingereicht",
+  "kOnTimeSub": "{{n}} von {{m}} eingereichten Meldungen",
+  "kOpen": "Offene Fristen",
+  "riskTitle": "Gefährdet",
+  "riskLead": "Nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten. Öffnen Sie eine Frist, um Status, Zuständigkeit oder Notiz zu ändern oder sie als eingereicht zu markieren.",
+  "noRisk": "Nichts ist gefährdet. Alle Fristen der nächsten 3 Arbeitstage sind eingereicht.",
+  "toCalendar": "Kalender öffnen →",
+  "s2Title": "Alle Fristen nach Monat",
+  "s2Lead": "Filtern Sie nach Mandant, zuständiger Person, Pflicht oder Status. Ab 768 px Breite können Sie zwischen Kalender und Liste wechseln.",
+  "f": {
+    "client": "Mandant",
+    "owner": "Zuständig",
+    "kind": "Pflicht",
+    "status": "Status",
+    "all": "Alle",
+    "open": "Noch nicht eingereicht"
+  },
+  "monthNav": "Monat",
+  "prevMonth": "Vorheriger Monat mit Fristen",
+  "nextMonth": "Nächster Monat mit Fristen",
+  "viewLabel": "Ansicht",
+  "viewCal": "Kalender",
+  "viewList": "Liste",
+  "shownN_one": "{{count}} von {{total}} Fristen dieses Monats angezeigt",
+  "shownN_other": "{{count}} von {{total}} Fristen dieses Monats angezeigt",
+  "atRisk": "Gefährdet",
+  "status": {
+    "notStarted": "Nicht begonnen",
+    "inProgress": "In Bearbeitung",
+    "waiting": "Wartet auf Mandanten",
+    "filed": "Eingereicht"
+  },
+  "pickHint": "Wählen Sie eine Frist im Kalender, um Details und Aktionen zu sehen.",
+  "noneMonth": "In diesem Monat passt keine Frist zu den Filtern.",
+  "s3Title": "Protokoll und Export",
+  "s3Lead": "Arbeitslast je zuständiger Person, jede heutige Änderung und der ganze Kalender als CSV-Datei.",
+  "perOwner": "Je zuständiger Person",
+  "cols": {
+    "owner": "Zuständig",
+    "open": "Offen",
+    "risk": "Gefährdet",
+    "filed": "Eingereicht"
+  },
+  "auditTitle": "Entscheidungsprotokoll",
+  "auditLead": "Jede Einreichung, Neuzuweisung, Statusänderung und Notiz mit Zeit und Person. Neueste zuerst.",
+  "auditEmpty": "Noch keine Änderungen. Öffnen Sie eine Frist im ersten oder zweiten Schritt.",
+  "audit": {
+    "filed": "Eingereicht",
+    "unfiled": "Einreichung zurückgenommen",
+    "owner": "Neu zugewiesen",
+    "status": "Status",
+    "note": "Notiz"
+  },
+  "rulesTitle": "So funktioniert der Kalender",
+  "rules": [
+    "Umsatzsteuer-Meldungen: Zeitraum, Fälligkeitstag und Name der Meldung kommen aus dem Länderpaket jeder USt-Registrierung (Serbien PPPDV, Deutschland USt-Voranmeldung, Frankreich CA3, Österreich UVA).",
+    "Lohnsteuermeldung (PPP-PD): fällig am Tag der Lohnzahlung des Mandanten. Statistikmeldung: fällig am 5. des Folgemonats (Demo-Regel).",
+    "Jährlich: Jahresabschluss an die APR bis 30. Juni, Körperschaftsteuererklärung (PDP) 180 Tage nach Ende des Geschäftsjahres.",
+    "Gefährdet: nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten. Arbeitstage sind Montag bis Freitag; Feiertage werden nicht berücksichtigt (Vereinfachung der Demo).",
+    "Fristen werden so gezeigt, wie das Länderpaket sie liefert; eine Frist an einem Wochenende wird in der Demo nicht verschoben."
+  ],
+  "yearPeriod": "Geschäftsjahr {{y}}",
+  "risk": {
+    "overdue_one": "seit {{count}} Arbeitstag überfällig",
+    "overdue_other": "seit {{count}} Arbeitstagen überfällig",
+    "today": "heute fällig",
+    "soon_one": "fällig in {{count}} Arbeitstag",
+    "soon_other": "fällig in {{count}} Arbeitstagen",
+    "waiting": "wartet auf den Mandanten"
+  },
+  "filedOnTime": "eingereicht am {{date}}, fristgerecht",
+  "filedLate": "eingereicht am {{date}}, verspätet",
+  "wdOver_one": "{{count}} Arbeitstag überfällig",
+  "wdOver_other": "{{count}} Arbeitstage überfällig",
+  "dueToday": "heute fällig",
+  "wdLeft_one": "noch {{count}} Arbeitstag",
+  "wdLeft_other": "noch {{count}} Arbeitstage",
+  "kind": {
+    "vat": "Umsatzsteuer-Meldung",
+    "ppp": "Lohnsteuermeldung",
+    "stat": "Statistikmeldung",
+    "apr": "Jahresabschluss",
+    "cit": "Körperschaftsteuererklärung"
+  },
+  "dueOn": "Fällig {{date}}",
+  "ownerLine": "Zuständig: {{name}}",
+  "open": "Öffnen",
+  "close": "Schließen",
+  "refLine": "Übermittlungsnummer",
+  "data": {
+    "notes": {
+      "late": "Zwei Tage verspätet eingereicht: das Ausgangsbuch des Mandanten kam am 16. November.",
+      "atInvoices": "Der Mandant hat die österreichischen Eingangsrechnungen für September noch nicht geschickt.",
+      "hotelCash": "Wir warten auf die Kassenberichte des Hotels für November.",
+      "inventory": "Die Inventur zum Jahresende ist für den 31. Dezember geplant."
+    }
+  },
+  "statusLabel": "Status",
+  "ownerLabel": "Zuständig",
+  "markFiled": "Als eingereicht markieren",
+  "unfile": "Einreichung zurücknehmen",
+  "addNote": "Notiz hinzufügen",
+  "refLabel": "Übermittlungsnummer aus der Bestätigung",
+  "noteLabel": "Notiz",
+  "refHint": "Die Nummer auf der Eingangsbestätigung der Steuerbehörde oder der Agentur.",
+  "saveFiled": "Als eingereicht speichern",
+  "saveNote": "Notiz speichern",
+  "check": {
+    "refChars": "Die Übermittlungsnummer enthält unzulässige Zeichen:",
+    "ref_empty": "Die Übermittlungsnummer ist leer.",
+    "ref_short": "Die Übermittlungsnummer ist zu kurz ({{n}} Zeichen).",
+    "ref_long": "Die Übermittlungsnummer ist zu lang ({{n}} Zeichen).",
+    "note_empty": "Die Notiz ist leer.",
+    "note_long": "Die Notiz ist zu lang ({{n}} Zeichen).",
+    "seen": "Eingegeben",
+    "nothing": "(nichts eingegeben)",
+    "expected": "Erwartet",
+    "refExpected": "{{min}} bis {{max}} Zeichen: Buchstaben, Ziffern, „-“, „/“ oder „.“.",
+    "example": "Beispiel:",
+    "noteExpected": "1 bis {{max}} Zeichen."
+  },
+  "help": {
+    "title": "So verwenden Sie es: Fristenkalender",
+    "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      { "t": "Sehen Sie, was heute gefährdet ist", "d": "Die Kennzahlen und die Liste der gefährdeten Fristen: überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten." },
+      { "t": "Arbeiten Sie den Kalender durch", "d": "Filtern Sie nach Mandant, zuständiger Person, Pflicht oder Status, wechseln Sie den Monat und öffnen Sie eine Frist, um sie als eingereicht zu markieren, neu zuzuweisen oder eine Notiz zu ergänzen." },
+      { "t": "Prüfen Sie das Protokoll und exportieren Sie", "d": "Sehen Sie die Arbeitslast je Person und das Entscheidungsprotokoll und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolon als Trennzeichen." }
+    ],
+    "cheat": [
+      ["Gefährdet", "nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten"],
+      ["Als eingereicht markieren", "braucht die Übermittlungsnummer aus der Bestätigung"],
+      ["Neu zuweisen", "andere zuständige Person wählen; die Änderung wird protokolliert"],
+      ["Notiz", "freier Text bis 280 Zeichen, bleibt bei der Frist"],
+      ["Einreichung zurücknehmen", "setzt die Frist auf ihren Anfangsstatus zurück; wird protokolliert"]
+    ],
+    "faq": [
+      { "q": "Woher kommen die Umsatzsteuer-Fristen?", "a": "Aus dem Länderpaket jeder USt-Registrierung: Zeitraum, Fälligkeitstag und Name der Meldung. Ein neues Länderpaket bringt seine Fristen mit." },
+      { "q": "Werden Feiertage berücksichtigt?", "a": "Nein. Arbeitstage sind Montag bis Freitag; Feiertage werden in der Demo nicht gezählt, und eine Frist am Wochenende wird nicht verschoben." },
+      { "q": "Wird tatsächlich etwas eingereicht?", "a": "Nein. Das Markieren speichert die eingegebene Nummer und schreibt sie ins Entscheidungsprotokoll." },
+      { "q": "Warum wird die Nummer abgelehnt?", "a": "Die Meldung zeigt, was eingegeben wurde und was erwartet wird: 6 bis 40 Zeichen, Buchstaben, Ziffern, „-“, „/“ oder „.“." }
+    ]
+  }
+}

@@ -99,6 +99,11 @@
         "does": "Follows every outgoing e-invoice through SEF and lists incoming ones to accept or reject before the deadline, matched to the order.",
         "ai": "Matches each incoming invoice to the order and receipt and suggests accept or reject.",
         "gain": "No missed deadlines; rejected invoices fixed the same day."
+      },
+      "compliance-calendar": {
+        "does": "Shows every statutory deadline of every client in a calendar and a list, with owner, status and an at-risk flag.",
+        "ai": "None: deadlines come from the country packs and fixed rules.",
+        "gain": "No missed deadlines; the partner sees what is at risk in one look."
       }
     },
     "hWhy": "Why automate",
@@ -375,6 +380,21 @@
       "value": [
         "Checking SEF client by client takes about 10 minutes per client a day. Here the waiting invoices and the near deadlines are on one screen.",
         "Every SEF status is mapped to a standard status, so other countries' e-invoicing systems can be added later without new screens."
+      ]
+    },
+    "compliance-calendar": {
+      "title": "Compliance calendar",
+      "what": [
+        "Every client has statutory deadlines: VAT returns, the payroll tax return on each salary day, statistics reports, the annual financial statements and the corporate income tax return. In many firms these dates live in spreadsheets and in people's heads.",
+        "It matters because a missed deadline means a penalty for the client and a hard conversation for the firm. One calendar for all clients shows every morning what is done, what is at risk and who owns it."
+      ],
+      "auto": [
+        "Software: builds the deadlines from each client's VAT registrations and country pack plus the fixed annual obligations, counts the working days left and flags what is at risk.",
+        "Person: the accountant marks a return filed with its reference, reassigns it or adds a note; the partner checks the at-risk list."
+      ],
+      "value": [
+        "Keeping a deadline list for six clients by hand takes about an hour a week and still misses changes. Here the list builds itself and the morning check takes a few minutes.",
+        "Nothing slips because it lived in someone's head: every deadline has an owner, every change is logged, and the on-time rate is visible."
       ]
     }
   },

@@ -1,0 +1,156 @@
+{
+  "appName": "Kalendar obaveza",
+  "steps": ["Danas", "Kalendar", "Dnevnik i izvoz"],
+  "s1Title": "Šta danas traži pažnju",
+  "s1Lead": "Svi zakonski rokovi svih klijenata na jednom mestu, na dan {{date}}. Rokovi dolaze iz paketa pravila zemlje svakog klijenta i godišnjih obaveza u Srbiji.",
+  "kWeek": "Rok ove nedelje, nije podneto",
+  "kRisk": "U riziku",
+  "kOnTime": "Podneto u roku",
+  "kOnTimeSub": "{{n}} od {{m}} podnetih prijava",
+  "kOpen": "Otvoreni rokovi",
+  "riskTitle": "U riziku",
+  "riskLead": "Nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent. Otvorite rok da promenite status, zaduženo lice ili belešku, ili da ga označite kao podnet.",
+  "noRisk": "Ništa nije u riziku. Svi rokovi u naredna 3 radna dana su podneti.",
+  "toCalendar": "Otvori kalendar →",
+  "s2Title": "Svi rokovi po mesecima",
+  "s2Lead": "Filtrirajte po klijentu, zaduženom licu, obavezi ili statusu. Od širine 768 px možete birati između kalendara i liste.",
+  "f": {
+    "client": "Klijent",
+    "owner": "Zaduženo lice",
+    "kind": "Obaveza",
+    "status": "Status",
+    "all": "Svi",
+    "open": "Još nije podneto"
+  },
+  "monthNav": "Mesec",
+  "prevMonth": "Prethodni mesec sa rokovima",
+  "nextMonth": "Sledeći mesec sa rokovima",
+  "viewLabel": "Prikaz",
+  "viewCal": "Kalendar",
+  "viewList": "Lista",
+  "shownN_one": "Prikazan {{count}} od {{total}} rokova ovog meseca",
+  "shownN_few": "Prikazana {{count}} od {{total}} rokova ovog meseca",
+  "shownN_other": "Prikazano {{count}} od {{total}} rokova ovog meseca",
+  "atRisk": "U riziku",
+  "status": {
+    "notStarted": "Nije započeto",
+    "inProgress": "U toku",
+    "waiting": "Čeka se klijent",
+    "filed": "Podneto"
+  },
+  "pickHint": "Izaberite rok u kalendaru da vidite detalje i radnje.",
+  "noneMonth": "Nijedan rok ovog meseca ne odgovara filterima.",
+  "s3Title": "Dnevnik i izvoz",
+  "s3Lead": "Opterećenje po zaduženom licu, svaka današnja promena i ceo kalendar kao CSV datoteka.",
+  "perOwner": "Po zaduženom licu",
+  "cols": {
+    "owner": "Zaduženo lice",
+    "open": "Otvoreno",
+    "risk": "U riziku",
+    "filed": "Podneto"
+  },
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svako podnošenje, preraspodela, promena statusa i beleška, sa vremenom i osobom. Najnovije prvo.",
+  "auditEmpty": "Još nema promena. Otvorite rok u prvom ili drugom koraku.",
+  "audit": {
+    "filed": "Podneto",
+    "unfiled": "Podnošenje poništeno",
+    "owner": "Preraspodeljeno",
+    "status": "Status",
+    "note": "Beleška"
+  },
+  "rulesTitle": "Kako kalendar radi",
+  "rules": [
+    "PDV prijave: poreski period, dan roka i naziv prijave dolaze iz paketa pravila zemlje svake PDV registracije (Srbija PPPDV, Nemačka USt-Voranmeldung, Francuska CA3, Austrija UVA).",
+    "Poreska prijava za zarade (PPP-PD): rok je dan isplate zarada klijenta. Statistički izveštaj: rok je 5. u narednom mesecu (demo pravilo).",
+    "Godišnje: finansijski izveštaji Agenciji za privredne registre (APR) do 30. juna, poreska prijava za porez na dobit (PDP) 180 dana posle kraja poslovne godine.",
+    "U riziku: nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent. Radni dani su od ponedeljka do petka; državni praznici se ne računaju (pojednostavljenje u demou).",
+    "Rokovi su prikazani onako kako ih daje paket pravila zemlje; rok koji pada na vikend se u demou ne pomera."
+  ],
+  "yearPeriod": "Poslovna godina {{y}}",
+  "risk": {
+    "overdue_one": "rok prošao pre {{count}} radnog dana",
+    "overdue_few": "rok prošao pre {{count}} radna dana",
+    "overdue_other": "rok prošao pre {{count}} radnih dana",
+    "today": "rok je danas",
+    "soon_one": "rok za {{count}} radni dan",
+    "soon_few": "rok za {{count}} radna dana",
+    "soon_other": "rok za {{count}} radnih dana",
+    "waiting": "čeka se klijent"
+  },
+  "filedOnTime": "podneto {{date}}, u roku",
+  "filedLate": "podneto {{date}}, sa zakašnjenjem",
+  "wdOver_one": "{{count}} radni dan posle roka",
+  "wdOver_few": "{{count}} radna dana posle roka",
+  "wdOver_other": "{{count}} radnih dana posle roka",
+  "dueToday": "rok je danas",
+  "wdLeft_one": "još {{count}} radni dan",
+  "wdLeft_few": "još {{count}} radna dana",
+  "wdLeft_other": "još {{count}} radnih dana",
+  "kind": {
+    "vat": "PDV prijava",
+    "ppp": "Poreska prijava za zarade",
+    "stat": "Statistički izveštaj",
+    "apr": "Godišnji finansijski izveštaji",
+    "cit": "Prijava poreza na dobit"
+  },
+  "dueOn": "Rok {{date}}",
+  "ownerLine": "Zaduženo lice: {{name}}",
+  "open": "Otvori",
+  "close": "Zatvori",
+  "refLine": "Broj potvrde o podnošenju",
+  "data": {
+    "notes": {
+      "late": "Podneto dva dana posle roka: knjiga izlaznih faktura klijenta stigla je 16. novembra.",
+      "atInvoices": "Klijent još nije poslao austrijske ulazne fakture za septembar.",
+      "hotelCash": "Čekaju se izveštaji fiskalne kase hotela za novembar.",
+      "inventory": "Godišnji popis zaliha planiran je za 31. decembar."
+    }
+  },
+  "statusLabel": "Status",
+  "ownerLabel": "Zaduženo lice",
+  "markFiled": "Označi kao podneto",
+  "unfile": "Poništi podnošenje",
+  "addNote": "Dodaj belešku",
+  "refLabel": "Broj iz potvrde o podnošenju",
+  "noteLabel": "Beleška",
+  "refHint": "Broj sa potvrde o prijemu Poreske uprave ili agencije.",
+  "saveFiled": "Sačuvaj kao podneto",
+  "saveNote": "Sačuvaj belešku",
+  "check": {
+    "refChars": "Broj potvrde sadrži nedozvoljene znakove:",
+    "ref_empty": "Broj potvrde je prazan.",
+    "ref_short": "Broj potvrde je prekratak ({{n}} znakova).",
+    "ref_long": "Broj potvrde je predugačak ({{n}} znakova).",
+    "note_empty": "Beleška je prazna.",
+    "note_long": "Beleška je predugačka ({{n}} znakova).",
+    "seen": "Uneto",
+    "nothing": "(ništa nije uneto)",
+    "expected": "Očekivano",
+    "refExpected": "Od {{min}} do {{max}} znakova: slova, cifre, \"-\", \"/\" ili \".\".",
+    "example": "Primer:",
+    "noteExpected": "Od 1 do {{max}} znakova."
+  },
+  "help": {
+    "title": "Kako se koristi: kalendar obaveza",
+    "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      { "t": "Pogledajte šta je danas u riziku", "d": "Pokazatelji i lista rokova u riziku: rok prošao, ističe za najviše 3 radna dana ili se čeka klijent." },
+      { "t": "Prođite kroz kalendar", "d": "Filtrirajte po klijentu, zaduženom licu, obavezi ili statusu, menjajte mesece i otvorite rok da ga označite kao podnet, preraspodelite ili dodate belešku." },
+      { "t": "Proverite dnevnik i izvezite", "d": "Pogledajte opterećenje po zaduženom licu i dnevnik odluka, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom kao razdvajačem." }
+    ],
+    "cheat": [
+      ["U riziku", "nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent"],
+      ["Označi kao podneto", "traži broj iz potvrde o podnošenju"],
+      ["Preraspodela", "izaberite drugo zaduženo lice; promena se beleži"],
+      ["Beleška", "slobodan tekst do 280 znakova, čuva se uz rok"],
+      ["Poništi podnošenje", "vraća rok u početni status; poništavanje se beleži"]
+    ],
+    "faq": [
+      { "q": "Odakle dolaze rokovi za PDV?", "a": "Iz paketa pravila zemlje svake PDV registracije: poreski period, dan roka i naziv prijave. Novi paket zemlje donosi i svoje rokove." },
+      { "q": "Da li se računaju državni praznici?", "a": "Ne. Radni dani su od ponedeljka do petka; praznici se u demou ne računaju, a rok koji pada na vikend se ne pomera." },
+      { "q": "Da li se nešto zaista podnosi?", "a": "Ne. Označavanje roka kao podnetog beleži broj koji unesete i upisuje ga u dnevnik odluka." },
+      { "q": "Zašto broj potvrde nije prihvaćen?", "a": "Poruka prikazuje šta je uneto i šta se očekuje: od 6 do 40 znakova, slova, cifre, \"-\", \"/\" ili \".\"." }
+    ]
+  }
+}

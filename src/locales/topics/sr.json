@@ -99,6 +99,11 @@
         "does": "Prati svaku izlaznu e-fakturu kroz SEF i prikazuje ulazne koje treba prihvatiti ili odbiti pre roka, upoređene sa narudžbenicom.",
         "ai": "Upoređuje svaku ulaznu fakturu sa narudžbenicom i prijemnicom i predlaže prihvatanje ili odbijanje.",
         "gain": "Nijedan propušten rok; odbijene fakture ispravljene istog dana."
+      },
+      "compliance-calendar": {
+        "does": "Prikazuje sve zakonske rokove svih klijenata u kalendaru i listi, sa zaduženim licem, statusom i oznakom rizika.",
+        "ai": "Nema: rokovi dolaze iz paketa pravila zemalja i stalnih pravila.",
+        "gain": "Nema propuštenih rokova; partner jednim pogledom vidi šta je u riziku."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -375,6 +380,21 @@
       "value": [
         "Provera SEF-a klijent po klijent traje oko 10 minuta po klijentu dnevno. Ovde su fakture koje čekaju i bliski rokovi na jednom ekranu.",
         "Svaki status iz SEF-a preslikan je na standardni status, pa se sistemi za e-fakture drugih zemalja mogu kasnije dodati bez novih ekrana."
+      ]
+    },
+    "compliance-calendar": {
+      "title": "Kalendar obaveza",
+      "what": [
+        "Svaki klijent ima zakonske rokove: PDV prijave, poresku prijavu za zarade na svaki dan isplate, statističke izveštaje, godišnje finansijske izveštaje i prijavu poreza na dobit. U mnogim agencijama ti datumi žive u tabelama i u glavama ljudi.",
+        "Važno je jer propušten rok znači kaznu za klijenta i težak razgovor za agenciju. Jedan kalendar za sve klijente svakog jutra pokazuje šta je gotovo, šta je u riziku i ko je zadužen."
+      ],
+      "auto": [
+        "Softver: pravi rokove iz PDV registracija i paketa pravila zemlje svakog klijenta i iz stalnih godišnjih obaveza, broji preostale radne dane i označava šta je u riziku.",
+        "Čovek: računovođa označava prijavu kao podnetu sa brojem potvrde, preraspodeljuje je ili dodaje belešku; partner proverava listu rokova u riziku."
+      ],
+      "value": [
+        "Ručno vođenje spiska rokova za šest klijenata traje oko sat vremena nedeljno i opet promakne neka promena. Ovde se spisak pravi sam, a jutarnja provera traje nekoliko minuta.",
+        "Ništa ne promakne zato što je bilo samo u nečijoj glavi: svaki rok ima zaduženo lice, svaka promena se beleži, a udeo prijava podnetih u roku je vidljiv."
       ]
     }
   },

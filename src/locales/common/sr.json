@@ -39,7 +39,8 @@
     "client-view": "Pogled klijenta",
     "client-setup": "Podešavanje klijenta",
     "client-onboarding": "Uvođenje klijenata",
-    "sef": "SEF e-fakture"
+    "sef": "SEF e-fakture",
+    "compliance-calendar": "Kalendar obaveza"
   },
   "clients": {
     "c1": {
