@@ -57,17 +57,17 @@
   },
   "strip": {
     "title": "Client work this month",
-    "lead": "Status, hours against budget and who is responsible, per client.",
+    "lead": "Status, hours spent against planned hours and who is responsible, per client.",
     "st": {
       "prog": "In progress",
       "review": "In review",
       "wait": "Waiting for client",
       "done": "Done"
     },
-    "near": "Near budget",
-    "over": "Over budget by {{h}} h",
+    "near": "Close to planned hours",
+    "over": "{{h}} h over plan",
     "h": "h",
-    "budget": "of budget"
+    "budget": "of planned hours"
   },
   "template": {
     "confidence": "confidence",

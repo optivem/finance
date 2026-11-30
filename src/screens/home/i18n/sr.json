@@ -9,5 +9,26 @@
   "clients": "Klijenata",
   "modulesTitle": "Moduli po poslovnim oblastima",
   "modulesLead": "Svaki modul prati isti tok: AI predlaže, čovek odlučuje, svaka odluka se beleži.",
-  "open": "Otvori"
+  "open": "Otvori",
+  "impact": {
+    "title": "Šta ovo znači za vašu agenciju",
+    "lead": "Vreme ušteđeno na rutinskom poslu postaje kapacitet: isti tim može da preuzme više klijenata bez novog zapošljavanja. Promenite brojeve tako da odgovaraju vašoj agenciji.",
+    "in": {
+      "team": "Broj računovođa u timu",
+      "teamHours": "Sati rada na klijentima po računovođi mesečno",
+      "clientHours": "Prosečno sati po klijentu mesečno",
+      "auto": "Udeo automatizovanog rutinskog posla (%)",
+      "fee": "Prosečna mesečna naknada po klijentu (RSD)"
+    },
+    "out": {
+      "capacity": "Broj klijenata koje tim može da vodi ({{from}} → {{to}} ч po klijentu)",
+      "extra": "Dodatni klijenti, isti tim",
+      "month": "Dodatni prihod od naknada mesečno",
+      "year": "Dodatni prihod od naknada godišnje"
+    },
+    "rsd": "RSD",
+    "arrow": "{{from}} → {{to}}",
+    "note": "Ovo je procena, a ne obećanje. Računovođa i dalje pregleda svaki AI predlog, a ušteda zavisi od toga koliko su dokumenti klijenata potpuni. Podrazumevani broj sati po klijentu je prosek planiranih sati šest klijenata iz demonstracije.",
+    "mio": "{{n}} mil. RSD"
+  }
 }

@@ -3,6 +3,7 @@ import { CLIENTS } from "@/lib/clients";
 import { AREAS, MODULES } from "@/registry/modules";
 import { ClientStrip } from "@/shell/ClientStrip";
 import { ModuleLink } from "@/shell/ModuleLink";
+import { AgencyImpact } from "./AgencyImpact";
 import { DAYS_LEFT } from "./data";
 import "./style.css";
 
@@ -18,6 +19,7 @@ export default function Home() {
         <p className="lead">{t("lead")}</p>
         <div className="facts">{facts.map(([k, v]) => <div className="fact" key={k}><b>{v}</b><small>{k}</small></div>)}</div>
         <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip /></div>
+        <AgencyImpact />
         <div className="card">
           <h2 className="as-h3">{t("modulesTitle")}</h2>
           <p className="lead tight">{t("modulesLead")}</p>

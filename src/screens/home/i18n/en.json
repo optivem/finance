@@ -9,5 +9,26 @@
   "clients": "Clients",
   "modulesTitle": "Modules by business area",
   "modulesLead": "Each module follows the same flow: the AI suggests, a person decides, every decision is logged.",
-  "open": "Open"
+  "open": "Open",
+  "impact": {
+    "title": "What this means for your agency",
+    "lead": "Time saved on routine work turns into capacity: the same team can take on more clients without a new hire. Change the numbers to match your agency.",
+    "in": {
+      "team": "Accountants on the team",
+      "teamHours": "Client hours per accountant per month",
+      "clientHours": "Average hours per client per month",
+      "auto": "Routine work automated (%)",
+      "fee": "Average monthly fee per client (RSD)"
+    },
+    "out": {
+      "capacity": "Clients the team can handle ({{from}} → {{to}} h per client)",
+      "extra": "Extra clients, same team",
+      "month": "Extra fee income per month",
+      "year": "Extra fee income per year"
+    },
+    "rsd": "RSD",
+    "arrow": "{{from}} → {{to}}",
+    "note": "An estimate, not a promise. The accountant still reviews every AI suggestion, and the saving depends on how complete the clients' documents are. The default hours per client is the average planned hours of the six demo clients.",
+    "mio": "{{n}}M RSD"
+  }
 }

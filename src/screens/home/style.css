@@ -10,3 +10,8 @@
 .area-h { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--t-muted); margin: 16px 0 8px; }
 .area-h:first-of-type { margin-top: 0; }
 @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+.impact-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 12px 0 16px; }
+.impact-in label { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; font-size: 14px; color: var(--t-ink-2); }
+.impact-in input { font: inherit; font-variant-numeric: tabular-nums; min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); }
+.impact-in input:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
+.impact-note { margin: 0; font-size: 14px; color: var(--t-muted); }

@@ -70,6 +70,9 @@ One Serbian term per concept, taken from Serbian accounting practice (knjigovods
 | difference type | vrsta razlike | not "tip" |
 | quick wins / fill-ins | brzi rezultati / usputni poslovi | |
 | a person decides | čovek odlučuje | "čovek", not "osoba", for the human in the loop |
+| planned hours (per client) | planirani sati | not "budžet": budžet is money |
+| monthly fee (fixed) | mesečna naknada (paušal) | |
+| capacity | kapacitet | |
 | sectors | ugostiteljstvo, građevinarstvo | not "turizam", "građevina" |
 
 The ⓘ panel's **Glossary** (`glossary` in `src/locales/topics`) shows the key terms of this list to viewers with a short definition; keep both in step.

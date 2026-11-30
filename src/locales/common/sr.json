@@ -57,17 +57,17 @@
   },
   "strip": {
     "title": "Rad po klijentima u ovom mesecu",
-    "lead": "Status, sati u odnosu na budžet i ko je zadužen, po klijentu.",
+    "lead": "Status, utrošeni sati u odnosu na planirane i ko je zadužen, po klijentu.",
     "st": {
       "prog": "U toku",
       "review": "Na pregledu",
       "wait": "Čeka klijenta",
       "done": "Završeno"
     },
-    "near": "Blizu budžeta",
-    "over": "Preko budžeta za {{h}} ч",
+    "near": "Blizu planiranih sati",
+    "over": "{{h}} ч preko plana",
     "h": "ч",
-    "budget": "budžeta"
+    "budget": "planiranih sati"
   },
   "template": {
     "confidence": "pouzdanost",
