@@ -1,0 +1,233 @@
+{
+  "appName": "Payment reminders",
+  "steps": [
+    "Open invoices",
+    "Reminder stages",
+    "Review and send",
+    "Result"
+  ],
+  "s1Title": "Who owes our clients money",
+  "s1Lead": "Open sales invoices of the firm's clients on 30 November 2026, sorted by age. Software finds the overdue ones every morning.",
+  "kOpen": "Open invoices",
+  "kOverdueN": "Overdue invoices",
+  "kOverdue": "Overdue total (RSD)",
+  "kCustomers": "Customers",
+  "kOldest": "Oldest (days)",
+  "ageTitle": "Ageing",
+  "ageLead": "Amounts in RSD; EUR invoices at the demo rate of {{rate}} RSD.",
+  "bucket": {
+    "notDue": "Not yet due",
+    "d1": "1–15 days",
+    "d16": "16–30 days",
+    "d31": "31–60 days",
+    "d61": "Over 60 days"
+  },
+  "listTitle": "Open invoices",
+  "cols": {
+    "customer": "Customer",
+    "client": "Our client",
+    "invoice": "Invoice",
+    "due": "Due date",
+    "days": "Days overdue",
+    "amount": "Amount",
+    "status": "Status",
+    "interest": "Default interest",
+    "reason": "Reason"
+  },
+  "daysN_one": "{{count}} day",
+  "daysN_other": "{{count}} days",
+  "status": {
+    "notDue": "Not yet due",
+    "grace": "Too early",
+    "plan": "Payment plan",
+    "dispute": "Disputed",
+    "pending": "To decide",
+    "sent": "Sent",
+    "skipped": "Skipped",
+    "paused": "Customer paused"
+  },
+  "stage": {
+    "friendly": "Friendly reminder",
+    "first": "First reminder",
+    "final": "Final reminder"
+  },
+  "runBtn": "Set the stages",
+  "s2Title": "Reminder stages",
+  "s2Lead": "The days overdue decide which reminder is proposed. Change the days to see how the proposals move.",
+  "stagesTitle": "Days overdue per stage",
+  "fromDay": "From day",
+  "less": "One day earlier",
+  "more": "One day later",
+  "resetStages": "Back to the default days",
+  "stageDesc": {
+    "friendly": "A short, polite note: the payment may simply have been missed.",
+    "first": "The formal reminder: the amount, the due date and a new deadline of 8 days.",
+    "final": "The last reminder before legal action, with statutory default interest calculated to today."
+  },
+  "stageCount_one": "{{count}} invoice today",
+  "stageCount_other": "{{count}} invoices today",
+  "rateTitle": "Statutory default interest",
+  "rateText": "Reference rate {{ref}}% + {{margin}} percentage points = {{rate}}% a year, simple interest per day overdue.",
+  "rateNote": "Demo rate: check the current rate before real use. Rules per country follow later.",
+  "demoRate": "Demo rate",
+  "autoTitle": "Skipped automatically",
+  "autoRules": [
+    "The customer disputes the invoice: no reminder until the dispute is settled.",
+    "The customer has an agreed payment plan: the plan is followed instead.",
+    "Fewer days overdue than the first stage: too early for a reminder."
+  ],
+  "nextBtn": "Review the reminders",
+  "s3Title": "Review and send",
+  "s3Lead": "AI drafts each reminder in the customer's language. Read it, then send, skip or pause the customer.",
+  "guard": "AI drafts and proposes; nothing goes out until a person approves it. Sending is simulated: no email leaves the demo.",
+  "kSent": "Reminders sent",
+  "kSentSub": "{{n}} sent · {{c}} customers",
+  "kExpected": "Expected in 14 days (RSD)",
+  "kHeld": "Skipped or paused",
+  "kPending": "Still to decide",
+  "sendBtn": "Approve and send",
+  "skipBtn": "Skip",
+  "pauseBtn": "Pause customer",
+  "resumeBtn": "Resume customer",
+  "skipWhy": "Why skip this reminder?",
+  "skipPick": "Pick a reason",
+  "skipGo": "Skip reminder",
+  "skip": {
+    "plan": "Payment plan agreed",
+    "dispute": "Invoice disputed",
+    "promised": "Payment promised by phone",
+    "paid": "Already paid, not yet on the statement",
+    "other": "Other reason"
+  },
+  "why": "{{days}} days overdue; this stage starts on day {{from}}.",
+  "dueLine": "Due {{due}} · {{days}} days overdue",
+  "interestLine": "Default interest to date: {{amount}}",
+  "draftBy": "Draft by AI",
+  "previewTitle": "Email preview · {{lang}}",
+  "to": "To",
+  "subject": "Subject",
+  "pausedNote": "All reminders to this customer are on hold.",
+  "allDone": "Every proposed reminder is decided.",
+  "toResult": "See the result",
+  "autoListTitle": "Skipped automatically",
+  "autoListLead": "No reminder is proposed for these invoices; the reason is shown.",
+  "waitTitle": "No reminder yet",
+  "waitLead": "Not yet due, or too few days overdue for the first stage.",
+  "langName": {
+    "en": "English",
+    "de": "German",
+    "fr": "French",
+    "sr": "Serbian"
+  },
+  "s4Title": "Result of the run",
+  "s4Lead": "What went out, what was held back and what to expect on the bank account.",
+  "perStageTitle": "Reminders by stage",
+  "expectedNote": "Expected cash assumes that {{f}}% of friendly, {{s}}% of first and {{l}}% of final reminders are paid within 14 days (demo figures).",
+  "auditTitle": "Decision log",
+  "auditLead": "Every reminder sent, skipped or paused, every undo and every change of the stages, with time and user.",
+  "auditEmpty": "No decisions yet.",
+  "audit": {
+    "sent": "Sent",
+    "skipped": "Skipped",
+    "paused": "Paused",
+    "resumed": "Resumed",
+    "undone": "Undone",
+    "stages": "Stages changed",
+    "auto": "Skipped automatically"
+  },
+  "runStart": "Reminder run prepared",
+  "system": "System",
+  "raiTitle": "Responsible AI",
+  "rai": [
+    "AI drafts the text and proposes the stage; a person sends every reminder.",
+    "The stage follows fixed rules (days overdue), shown on each card.",
+    "Disputed invoices and payment plans are never reminded automatically.",
+    "Every decision and every change of the rules is in the decision log."
+  ],
+  "data": {
+    "notes": {
+      "i05": "The customer promised payment by the end of October in a reply of 2 October. Check whether a payment plan was agreed before sending a final reminder.",
+      "i12": "The same customer also has a newer invoice in this run. Consider one call instead of two letters."
+    }
+  },
+  "mail": {
+    "friendly": {
+      "subject": "Friendly reminder: invoice {{number}}",
+      "body": "Dear Sir or Madam,\n\nOur records show that invoice {{number}} for {{amount}}, due on {{due}}, is still open ({{days}} days overdue). If you have already paid it, please disregard this message.\n\nOtherwise we would be grateful if you could arrange payment in the next few days.\n\nKind regards,\nAccounts receivable, {{client}}"
+    },
+    "first": {
+      "subject": "Payment reminder: invoice {{number}}",
+      "body": "Dear Sir or Madam,\n\nInvoice {{number}} for {{amount}} was due on {{due}} and is now {{days}} days overdue. We kindly ask you to pay the full amount by {{deadline}}.\n\nIf there is a problem with the invoice, please let us know so that we can resolve it.\n\nKind regards,\nAccounts receivable, {{client}}"
+    },
+    "final": {
+      "subject": "Final reminder before legal action: invoice {{number}}",
+      "body": "Dear Sir or Madam,\n\nDespite our earlier reminders, invoice {{number}} for {{amount}}, due on {{due}}, remains unpaid ({{days}} days overdue). Statutory default interest of {{interest}} has accrued to date ({{rate}}% a year).\n\nPlease pay {{total}} by {{deadline}}. If we do not receive payment by then, we will hand the claim over for collection without further notice.\n\nKind regards,\nAccounts receivable, {{client}}"
+    }
+  },
+  "help": {
+    "title": "How to use this: payment reminders",
+    "lead": "Four steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      {
+        "t": "See who owes what",
+        "d": "Open invoices of all clients, with days overdue and the ageing buckets."
+      },
+      {
+        "t": "Set the stages",
+        "d": "Choose from which day overdue each reminder is proposed. The counts update at once."
+      },
+      {
+        "t": "Review and send",
+        "d": "Read the email in the customer's language, then approve and send, skip with a reason, or pause the customer."
+      },
+      {
+        "t": "Check the result and export",
+        "d": "See the KPIs and the decision log, and click \"Export to Excel (CSV)\" for a semicolon-separated file."
+      }
+    ],
+    "cheat": [
+      [
+        "Friendly reminder",
+        "from day 3 overdue (default)"
+      ],
+      [
+        "First reminder",
+        "from day 15, with a new deadline of 8 days"
+      ],
+      [
+        "Final reminder",
+        "from day 30, with statutory default interest"
+      ],
+      [
+        "Skip",
+        "for a single invoice, with a reason"
+      ],
+      [
+        "Pause customer",
+        "holds every reminder to that customer"
+      ],
+      [
+        "Undo",
+        "returns the invoice to the list; the undo is logged"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Does an email really go out?",
+        "a": "No. Sending is simulated: the reminder is marked as sent and written to the decision log."
+      },
+      {
+        "q": "Why is an invoice missing from the review?",
+        "a": "It is not yet due, too few days overdue, disputed, or covered by a payment plan. It is listed under the review with the reason."
+      },
+      {
+        "q": "How is the default interest calculated?",
+        "a": "Amount × yearly rate × days overdue / 365. The demo uses a fixed rate (reference rate + 8 points); check the current rate before real use."
+      },
+      {
+        "q": "In which language does the customer get the reminder?",
+        "a": "In the customer's language (English, German, French or Serbian), whatever language you use on screen."
+      }
+    ]
+  }
+}

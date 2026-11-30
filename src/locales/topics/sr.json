@@ -12,11 +12,11 @@
   "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u dnevnik odluka.",
   "summary": {
     "title": "Ukratko",
-    "intro": "Devet demoa finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
+    "intro": "Deset demoa finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
     "hProcesses": "Procesi i moduli",
     "processes": {
       "pay": "Plaćanje obaveza: ulazne fakture stižu, proveravaju se prema narudžbini i plaćaju na vreme. Putni nalozi i troškovi zaposlenih proveravaju se pre isplate.",
-      "cash": "Znati gde je novac: svaka stavka izvoda se svakog dana uparuje sa fakturom ili uplatom.",
+      "cash": "Znati gde je novac: svaka stavka izvoda se svakog dana uparuje sa fakturom ili uplatom, a kupci koji kasne dobijaju opomenu na vreme.",
       "tax": "Tačna PDV prijava na vreme, do 15. u mesecu, sa iznosima koji se slažu sa fakturama.",
       "close": "Zaključivanje knjiga svakog meseca i provera da knjiženja izdrže reviziju.",
       "ctrl": "Upravljanje poslovanjem: upravljački pokazatelji, ko šta sme da odobri i gde se automatizacija prvo isplati."
@@ -39,6 +39,11 @@
         "does": "Uparuje stavke izvoda sa fakturama po pozivu na broj i iznosu; izdvaja ostatak.",
         "ai": "Predlaže uparivanje neobičnih stavki, npr. jedna uplata za dve fakture.",
         "gain": "~2 č 48 min po izvodu ručno → samo ostatak."
+      },
+      "payment-reminders": {
+        "does": "Pronalazi fakture kupaca u docnji, grupiše ih po starosti i predlaže nivo opomene, sa zateznom kamatom.",
+        "ai": "Sastavlja svaku opomenu na jeziku kupca i označava obećane uplate.",
+        "gain": "Pola dana pisanja → nekoliko minuta pregleda po slanju."
       },
       "vat-readiness": {
         "does": "Poredi knjige sa prijavom, izdvaja svaku razliku, priprema nacrt prijave.",
@@ -127,6 +132,22 @@
       "value": [
         "Ručno, jedan izvod sa 42 stavke traje oko 2 sata i 48 minuta, po klijentu, svakog dana. Automatsko uparivanje ostavlja čoveku samo neobične stavke.",
         "Neuparene stavke označavaju se istog jutra, pa se greške hvataju rano, a zaključak meseca protiče mirnije."
+      ]
+    },
+    "payment-reminders": {
+      "title": "Opomene za plaćanje",
+      "what": [
+        "Kupci koji kasne sa plaćanjem dobijaju opomenu mejlom: prvo ljubazno, zatim formalno, i na kraju sa zakonskom zateznom kamatom, pre nego što se potraživanje preda na naplatu. Ko to radi, proverava otvorene stavke, piše svako pismo i vodi evidenciju ko je i kada opomenut.",
+        "Važno je jer dug koji niko ne potražuje obično i ostaje nenaplaćen, a svaki dodatni dan vezuje novac klijenta."
+      ],
+      "auto": [
+        "Softver: svakog jutra pronalazi fakture u docnji, grupiše ih po starosti, predlaže nivo opomene prema danima docnje i obračunava zateznu kamatu.",
+        "AI: sastavlja svaki mejl na jeziku kupca i označava slučajeve koje treba još jednom pogledati, na primer obećanu uplatu.",
+        "Čovek: čita svaki nacrt i šalje ga, preskače uz razlog ili pauzira kupca."
+      ],
+      "value": [
+        "Ručno, slanje opomena za šest klijenata traje oko pola dana provere i pisanja. Automatski, čovek pregleda nacrte za nekoliko minuta.",
+        "Opomene odlaze na vreme i svakog meseca istim tonom, sporne fakture i planovi otplate nikada se greškom ne opominju, a svaka odluka se beleži."
       ]
     },
     "vat-readiness": {
@@ -364,6 +385,14 @@
       "decisionLog": {
         "term": "Dnevnik odluka",
         "def": "Evidencija o tome ko je i kada odobrio ili odbio svaki predlog."
+      },
+      "paymentReminder": {
+        "term": "Opomena",
+        "def": "Pismo kupcu čija je faktura u docnji; poslednja pre tužbe je opomena pred utuženje."
+      },
+      "defaultInterest": {
+        "term": "Zatezna kamata",
+        "def": "Kamata koju zakon dozvoljava na zakasnelo plaćanje, obračunata po danu od roka plaćanja."
       }
     }
   }

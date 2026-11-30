@@ -1,0 +1,235 @@
+{
+  "appName": "Opomene za plaćanje",
+  "steps": [
+    "Otvorene fakture",
+    "Nivoi opomena",
+    "Pregled i slanje",
+    "Rezultat"
+  ],
+  "s1Title": "Ko duguje našim klijentima",
+  "s1Lead": "Otvorene izlazne fakture klijenata agencije na dan 30. novembra 2026, poređane po starosti. Softver svakog jutra pronalazi dospele neplaćene.",
+  "kOpen": "Otvorene fakture",
+  "kOverdueN": "Fakture u docnji",
+  "kOverdue": "Ukupno u docnji (RSD)",
+  "kCustomers": "Kupci",
+  "kOldest": "Najstarija (dana)",
+  "ageTitle": "Starosna struktura",
+  "ageLead": "Iznosi u RSD; fakture u EUR po demo kursu od {{rate}} RSD.",
+  "bucket": {
+    "notDue": "Nije dospelo",
+    "d1": "1–15 dana",
+    "d16": "16–30 dana",
+    "d31": "31–60 dana",
+    "d61": "Preko 60 dana"
+  },
+  "listTitle": "Otvorene fakture",
+  "cols": {
+    "customer": "Kupac",
+    "client": "Naš klijent",
+    "invoice": "Faktura",
+    "due": "Rok plaćanja",
+    "days": "Dana docnje",
+    "amount": "Iznos",
+    "status": "Status",
+    "interest": "Zatezna kamata",
+    "reason": "Razlog"
+  },
+  "daysN_one": "{{count}} dan",
+  "daysN_few": "{{count}} dana",
+  "daysN_other": "{{count}} dana",
+  "status": {
+    "notDue": "Nije dospelo",
+    "grace": "Prerano",
+    "plan": "Plan otplate",
+    "dispute": "Sporna",
+    "pending": "Za odluku",
+    "sent": "Poslato",
+    "skipped": "Preskočeno",
+    "paused": "Kupac pauziran"
+  },
+  "stage": {
+    "friendly": "Ljubazni podsetnik",
+    "first": "Prva opomena",
+    "final": "Opomena pred utuženje"
+  },
+  "runBtn": "Podesi nivoe",
+  "s2Title": "Nivoi opomena",
+  "s2Lead": "Broj dana docnje određuje koja se opomena predlaže. Promenite dane i pogledajte kako se predlozi pomeraju.",
+  "stagesTitle": "Dani docnje po nivou",
+  "fromDay": "Od dana",
+  "less": "Dan ranije",
+  "more": "Dan kasnije",
+  "resetStages": "Vrati podrazumevane dane",
+  "stageDesc": {
+    "friendly": "Kratka, učtiva poruka: uplata je možda samo propuštena.",
+    "first": "Formalna opomena: iznos, rok plaćanja i novi rok od 8 dana.",
+    "final": "Poslednja opomena pre utuženja, sa zakonskom zateznom kamatom obračunatom do danas."
+  },
+  "stageCount_one": "{{count}} faktura danas",
+  "stageCount_few": "{{count}} fakture danas",
+  "stageCount_other": "{{count}} faktura danas",
+  "rateTitle": "Zakonska zatezna kamata",
+  "rateText": "Referentna kamatna stopa {{ref}}% + {{margin}} procentnih poena = {{rate}}% godišnje, prosta kamata po danu docnje.",
+  "rateNote": "Pre stvarne upotrebe proverite važeću stopu. Pravila po zemljama slede kasnije.",
+  "demoRate": "Demo stopa",
+  "autoTitle": "Automatski preskočeno",
+  "autoRules": [
+    "Kupac osporava fakturu: nema opomene dok se spor ne reši.",
+    "Kupac ima dogovoren plan otplate: primenjuje se plan.",
+    "Manje dana docnje od prvog nivoa: prerano za opomenu."
+  ],
+  "nextBtn": "Pregledaj opomene",
+  "s3Title": "Pregled i slanje",
+  "s3Lead": "AI sastavlja svaku opomenu na jeziku kupca. Pročitajte je, pa pošaljite, preskočite ili pauzirajte kupca.",
+  "guard": "AI sastavlja i predlaže; ništa ne odlazi dok čovek ne odobri. Slanje je simulirano: nijedan mejl ne napušta demo.",
+  "kSent": "Poslate opomene",
+  "kSentSub": "{{n}} poslato · {{c}} kupaca",
+  "kExpected": "Očekivano za 14 dana (RSD)",
+  "kHeld": "Preskočeno ili pauzirano",
+  "kPending": "Još za odluku",
+  "sendBtn": "Odobri i pošalji",
+  "skipBtn": "Preskoči",
+  "pauseBtn": "Pauziraj kupca",
+  "resumeBtn": "Nastavi sa kupcem",
+  "skipWhy": "Zašto preskačete ovu opomenu?",
+  "skipPick": "Izaberite razlog",
+  "skipGo": "Preskoči opomenu",
+  "skip": {
+    "plan": "Dogovoren plan otplate",
+    "dispute": "Faktura je sporna",
+    "promised": "Uplata obećana telefonom",
+    "paid": "Već plaćeno, još nije na izvodu",
+    "other": "Drugi razlog"
+  },
+  "why": "{{days}} dana docnje; ovaj nivo počinje od dana {{from}}.",
+  "dueLine": "Rok {{due}} · {{days}} dana docnje",
+  "interestLine": "Zatezna kamata do danas: {{amount}}",
+  "draftBy": "Nacrt AI",
+  "previewTitle": "Pregled mejla · {{lang}}",
+  "to": "Prima",
+  "subject": "Naslov",
+  "pausedNote": "Sve opomene ovom kupcu su zaustavljene.",
+  "allDone": "Svaka predložena opomena je odlučena.",
+  "toResult": "Pogledaj rezultat",
+  "autoListTitle": "Automatski preskočeno",
+  "autoListLead": "Za ove fakture se ne predlaže opomena; razlog je naveden.",
+  "waitTitle": "Još bez opomene",
+  "waitLead": "Nije dospelo ili je premalo dana docnje za prvi nivo.",
+  "langName": {
+    "en": "engleski",
+    "de": "nemački",
+    "fr": "francuski",
+    "sr": "srpski"
+  },
+  "s4Title": "Rezultat slanja",
+  "s4Lead": "Šta je otišlo, šta je zadržano i šta se očekuje na bankovnom računu.",
+  "perStageTitle": "Opomene po nivou",
+  "expectedNote": "Očekivani priliv pretpostavlja da se {{f}}% ljubaznih podsetnika, {{s}}% prvih opomena i {{l}}% opomena pred utuženje plati u roku od 14 dana (demo brojke).",
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svaka poslata, preskočena ili pauzirana opomena, svako poništavanje i svaka promena nivoa, sa vremenom i korisnikom.",
+  "auditEmpty": "Još nema odluka.",
+  "audit": {
+    "sent": "Poslato",
+    "skipped": "Preskočeno",
+    "paused": "Pauzirano",
+    "resumed": "Nastavljeno",
+    "undone": "Poništeno",
+    "stages": "Nivoi promenjeni",
+    "auto": "Automatski preskočeno"
+  },
+  "runStart": "Pripremljeno slanje opomena",
+  "system": "Sistem",
+  "raiTitle": "Odgovorna upotreba AI",
+  "rai": [
+    "AI sastavlja tekst i predlaže nivo; čovek šalje svaku opomenu.",
+    "Nivo prati fiksna pravila (dani docnje), prikazana na svakoj kartici.",
+    "Sporne fakture i planovi otplate nikada se ne opominju automatski.",
+    "Svaka odluka i svaka promena pravila upisana je u dnevnik odluka."
+  ],
+  "data": {
+    "notes": {
+      "i05": "Kupac je u odgovoru od 2. oktobra obećao uplatu do kraja oktobra. Proverite da li je dogovoren plan otplate pre slanja opomene pred utuženje.",
+      "i12": "Isti kupac u ovom slanju ima i noviju fakturu. Razmotrite jedan poziv umesto dva pisma."
+    }
+  },
+  "mail": {
+    "friendly": {
+      "subject": "Ljubazni podsetnik: faktura {{number}}",
+      "body": "Poštovani,\n\nprema našoj evidenciji, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, još uvek je otvorena ({{days}} dana docnje). Ukoliko ste je već platili, molimo Vas da zanemarite ovu poruku.\n\nU suprotnom, bili bismo Vam zahvalni da uplatu izvršite u narednih nekoliko dana.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
+    },
+    "first": {
+      "subject": "Opomena za plaćanje: faktura {{number}}",
+      "body": "Poštovani,\n\nfaktura {{number}} na iznos od {{amount}} dospela je {{due}} i sada je {{days}} dana u docnji. Molimo Vas da ceo iznos platite najkasnije do {{deadline}}.\n\nAko postoji problem sa fakturom, javite nam kako bismo ga rešili.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
+    },
+    "final": {
+      "subject": "Opomena pred utuženje: faktura {{number}}",
+      "body": "Poštovani,\n\nuprkos ranijim opomenama, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, i dalje nije plaćena ({{days}} dana docnje). Do danas je obračunata zakonska zatezna kamata od {{interest}} ({{rate}}% godišnje).\n\nMolimo Vas da iznos od {{total}} uplatite najkasnije do {{deadline}}. Ukoliko uplata do tada ne bude izvršena, potraživanje ćemo bez daljeg obaveštenja predati na naplatu.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
+    }
+  },
+  "help": {
+    "title": "Kako se koristi: opomene za plaćanje",
+    "lead": "Četiri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      {
+        "t": "Pogledajte ko koliko duguje",
+        "d": "Otvorene fakture svih klijenata, sa danima docnje i starosnom strukturom."
+      },
+      {
+        "t": "Podesite nivoe",
+        "d": "Izaberite od kog dana docnje se predlaže svaka opomena. Brojevi se odmah menjaju."
+      },
+      {
+        "t": "Pregledajte i pošaljite",
+        "d": "Pročitajte mejl na jeziku kupca, pa odobrite i pošaljite, preskočite uz razlog ili pauzirajte kupca."
+      },
+      {
+        "t": "Proverite rezultat i preuzmite tabelu",
+        "d": "Pogledajte pokazatelje i dnevnik odluka, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
+      }
+    ],
+    "cheat": [
+      [
+        "Ljubazni podsetnik",
+        "od 3. dana docnje (podrazumevano)"
+      ],
+      [
+        "Prva opomena",
+        "od 15. dana, sa novim rokom od 8 dana"
+      ],
+      [
+        "Opomena pred utuženje",
+        "od 30. dana, sa zakonskom zateznom kamatom"
+      ],
+      [
+        "Preskoči",
+        "za jednu fakturu, uz razlog"
+      ],
+      [
+        "Pauziraj kupca",
+        "zaustavlja svaku opomenu tom kupcu"
+      ],
+      [
+        "Poništi",
+        "vraća fakturu na spisak; poništavanje se beleži"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Da li mejl zaista odlazi?",
+        "a": "Ne. Slanje je simulirano: opomena se označava kao poslata i upisuje u dnevnik odluka."
+      },
+      {
+        "q": "Zašto neka faktura nije u pregledu?",
+        "a": "Nije dospela, ima premalo dana docnje, sporna je ili je pokrivena planom otplate. Navedena je ispod pregleda, sa razlogom."
+      },
+      {
+        "q": "Kako se obračunava zatezna kamata?",
+        "a": "Iznos × godišnja stopa × dani docnje / 365. Demo koristi fiksnu stopu (referentna stopa + 8 poena); pre stvarne upotrebe proverite važeću stopu."
+      },
+      {
+        "q": "Na kom jeziku kupac dobija opomenu?",
+        "a": "Na jeziku kupca (engleski, nemački, francuski ili srpski), bez obzira na jezik Vašeg ekrana."
+      }
+    ]
+  }
+}

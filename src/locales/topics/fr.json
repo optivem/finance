@@ -12,11 +12,11 @@
   "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
   "summary": {
     "title": "En un coup d'œil",
-    "intro": "Neuf démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "intro": "Dix démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
       "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
-      "cash": "Savoir où est l'argent : chaque ligne bancaire est rapprochée d'une facture ou d'un paiement, chaque jour.",
+      "cash": "Savoir où est l'argent : chaque ligne bancaire est rapprochée d'une facture ou d'un paiement, chaque jour, et les débiteurs en retard sont relancés à temps.",
       "tax": "Déclarer la TVA (PDV) à temps et correctement : la déclaration avant le 15, avec des chiffres qui concordent avec les factures.",
       "close": "Clôturer les comptes chaque mois et s'assurer que les écritures résistent à l'audit.",
       "ctrl": "Piloter l'activité : indicateurs de gestion, qui peut approuver quoi, et où l'automatisation rapporte le plus vite."
@@ -39,6 +39,11 @@
         "does": "Rapproche les lignes du relevé des factures par référence et montant ; liste les écarts restants.",
         "ai": "Propose un rapprochement pour les lignes atypiques, par exemple un paiement pour deux factures.",
         "gain": "environ 2 h 48 min par relevé à la main → seulement les écarts restants."
+      },
+      "payment-reminders": {
+        "does": "Repère les factures clients en retard, les classe par ancienneté et propose le niveau de relance, avec les intérêts de retard.",
+        "ai": "Rédige chaque relance dans la langue du débiteur et signale les promesses de paiement.",
+        "gain": "Une demi-journée de courriers → quelques minutes de relecture par campagne."
       },
       "vat-readiness": {
         "does": "Compare la comptabilité avec la déclaration, liste chaque écart, prépare le projet de déclaration.",
@@ -127,6 +132,22 @@
       "value": [
         "À la main, un relevé de 42 lignes prend environ 2 heures 48 minutes, par client, chaque jour. Le rapprochement automatique ne laisse à une personne que les lignes atypiques.",
         "Les sommes non rapprochées sont signalées le matin même, de sorte que les erreurs sont détectées tôt et que la clôture mensuelle se déroule plus sereinement."
+      ]
+    },
+    "payment-reminders": {
+      "title": "Relances de paiement",
+      "what": [
+        "Les débiteurs qui paient en retard sont relancés par e-mail : d'abord poliment, puis formellement, et enfin avec les intérêts légaux de retard avant que la créance parte au recouvrement. La personne en charge vérifie les impayés, rédige chaque courrier et note qui a été relancé et quand.",
+        "C'est important, car l'argent en retard que personne ne réclame a tendance à le rester, et chaque jour de plus immobilise la trésorerie du client."
+      ],
+      "auto": [
+        "Logiciel : repère chaque matin les factures en retard, les classe par ancienneté, propose le niveau de relance selon les jours de retard et calcule les intérêts de retard.",
+        "IA : rédige chaque e-mail dans la langue du débiteur et signale les cas à revoir, comme une promesse de paiement.",
+        "Personne : lit chaque brouillon et l'envoie, l'ignore avec un motif ou met un débiteur en pause."
+      ],
+      "value": [
+        "À la main, une campagne de relance pour six clients prend environ une demi-journée de vérification et de rédaction. Automatisée, une personne relit les brouillons en quelques minutes.",
+        "Les relances partent à temps et sur le même ton chaque mois, les factures contestées et les échéanciers ne sont jamais relancés par erreur, et chaque décision est consignée."
       ]
     },
     "vat-readiness": {
@@ -364,6 +385,14 @@
       "decisionLog": {
         "term": "Journal des décisions",
         "def": "L'enregistrement de qui a approuvé ou rejeté chaque suggestion, et quand."
+      },
+      "paymentReminder": {
+        "term": "Relance de paiement",
+        "def": "Un courrier à un débiteur dont la facture est en retard ; la dernière avant une action en justice est la dernière relance."
+      },
+      "defaultInterest": {
+        "term": "Intérêts de retard",
+        "def": "Intérêts que la loi autorise sur un paiement tardif, comptés par jour à partir de l'échéance."
       }
     }
   }

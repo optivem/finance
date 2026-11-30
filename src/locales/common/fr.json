@@ -27,6 +27,7 @@
   "modules": {
     "supplier-invoices": "Factures fournisseur",
     "bank-reconciliation": "Rapprochement bancaire",
+    "payment-reminders": "Relances de paiement",
     "expense-checks": "Notes de frais",
     "vat-readiness": "Préparation TVA",
     "month-end-close": "Suivi de la clôture mensuelle",

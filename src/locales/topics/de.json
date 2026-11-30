@@ -12,11 +12,11 @@
   "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
   "summary": {
     "title": "Auf einen Blick",
-    "intro": "Neun Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "intro": "Zehn Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
     "hProcesses": "Prozesse und Module",
     "processes": {
       "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
-      "cash": "Wissen, wo das Geld ist: Jede Bankposition wird täglich einer Rechnung oder Zahlung zugeordnet.",
+      "cash": "Wissen, wo das Geld ist: Jede Bankposition wird täglich einer Rechnung oder Zahlung zugeordnet, und säumige Kunden werden rechtzeitig erinnert.",
       "tax": "Die Umsatzsteuer (PDV) pünktlich und korrekt melden: die Voranmeldung bis zum 15., mit Zahlen, die zu den Rechnungen passen.",
       "close": "Die Bücher jeden Monat abschließen und sicherstellen, dass die Buchungen der Prüfung standhalten.",
       "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf und wo sich Automatisierung zuerst auszahlt."
@@ -39,6 +39,11 @@
         "does": "Ordnet Auszugspositionen Rechnungen nach Referenz und Betrag zu; listet die Reste auf.",
         "ai": "Schlägt eine Zuordnung für die Sonderfälle vor, etwa eine Zahlung für zwei Rechnungen.",
         "gain": "ca. 2 Std. 48 Min. pro Kontoauszug von Hand → nur noch die Reste."
+      },
+      "payment-reminders": {
+        "does": "Findet überfällige Kundenrechnungen, gliedert sie nach Alter und schlägt die Mahnstufe vor, mit Verzugszinsen.",
+        "ai": "Entwirft jede Erinnerung in der Sprache des Kunden und markiert Zahlungszusagen.",
+        "gain": "Ein halber Tag Briefe → wenige Minuten Prüfung je Lauf."
       },
       "vat-readiness": {
         "does": "Vergleicht die Buchhaltung mit der Voranmeldung, listet jede Differenz auf, entwirft die Voranmeldung.",
@@ -127,6 +132,22 @@
       "value": [
         "Von Hand dauert ein Kontoauszug mit 42 Positionen etwa 2 Stunden 48 Minuten, pro Mandant, jeden Tag. Die automatische Zuordnung lässt nur die Sonderfälle für eine Person übrig.",
         "Nicht zugeordnetes Geld wird noch am selben Morgen markiert, sodass Fehler früh auffallen und der Monatsabschluss ruhiger verläuft."
+      ]
+    },
+    "payment-reminders": {
+      "title": "Zahlungserinnerungen",
+      "what": [
+        "Kunden, die zu spät zahlen, werden per E-Mail erinnert: zuerst höflich, dann förmlich und zuletzt mit gesetzlichen Verzugszinsen, bevor die Forderung ins Inkasso geht. Wer das macht, prüft die offenen Posten, schreibt jeden Brief und hält fest, wer wann erinnert wurde.",
+        "Das ist wichtig, weil überfälliges Geld, dem niemand nachgeht, meist überfällig bleibt, und jeder weitere Tag bindet Liquidität des Mandanten."
+      ],
+      "auto": [
+        "Software: findet jeden Morgen die überfälligen Rechnungen, gliedert sie nach Alter, schlägt die Mahnstufe nach den Verzugstagen vor und berechnet die Verzugszinsen.",
+        "KI: entwirft jede E-Mail in der Sprache des Kunden und markiert Fälle, die einen zweiten Blick brauchen, etwa eine Zahlungszusage.",
+        "Person: liest jeden Entwurf und sendet ihn, überspringt ihn mit Grund oder pausiert einen Kunden."
+      ],
+      "value": [
+        "Von Hand dauert ein Mahnlauf für sechs Mandanten etwa einen halben Tag Prüfen und Schreiben. Automatisiert prüft eine Person die Entwürfe in wenigen Minuten.",
+        "Erinnerungen gehen pünktlich und jeden Monat im gleichen Ton hinaus, bestrittene Rechnungen und Ratenpläne werden nie versehentlich gemahnt, und jede Entscheidung wird protokolliert."
       ]
     },
     "vat-readiness": {
@@ -364,6 +385,14 @@
       "decisionLog": {
         "term": "Entscheidungsprotokoll",
         "def": "Die Aufzeichnung, wer welchen Vorschlag wann freigegeben oder abgelehnt hat."
+      },
+      "paymentReminder": {
+        "term": "Mahnung",
+        "def": "Ein Schreiben an einen Kunden, dessen Rechnung überfällig ist; die letzte vor rechtlichen Schritten ist die letzte Mahnung."
+      },
+      "defaultInterest": {
+        "term": "Verzugszinsen",
+        "def": "Zinsen, die das Gesetz bei verspäteter Zahlung erlaubt, je Tag ab Fälligkeit berechnet."
       }
     }
   }

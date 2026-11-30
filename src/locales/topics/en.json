@@ -12,11 +12,11 @@
   "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
   "summary": {
     "title": "At a glance",
-    "intro": "Nine demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
+    "intro": "Ten demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
     "hProcesses": "Processes and modules",
     "processes": {
       "pay": "Paying what the firm owes: supplier invoices come in, get checked against the order and paid on time. Employees' travel and expense claims are checked before they are reimbursed.",
-      "cash": "Knowing where the money is: every bank line is matched to an invoice or payment, every day.",
+      "cash": "Knowing where the money is: every bank line is matched to an invoice or payment, every day, and customers who pay late are reminded on time.",
       "tax": "Filing VAT (PDV) on time and correctly: the return by the 15th, with figures that match the invoices.",
       "close": "Closing the books each month and making sure the entries hold up before the audit.",
       "ctrl": "Steering the business: management figures, who may approve what, and where automation pays off first."
@@ -39,6 +39,11 @@
         "does": "Matches statement lines to invoices by reference and amount; lists the leftovers.",
         "ai": "Proposes a match for the odd lines, such as one payment for two invoices.",
         "gain": "~2 h 48 min per statement by hand → only the leftovers."
+      },
+      "payment-reminders": {
+        "does": "Finds overdue customer invoices, sorts them by age and proposes the reminder stage, with default interest.",
+        "ai": "Drafts each reminder in the customer's language and flags promises to pay.",
+        "gain": "Half a day of letters → a few minutes of review per run."
       },
       "vat-readiness": {
         "does": "Compares the books with the return, lists each difference, drafts the return.",
@@ -127,6 +132,22 @@
       "value": [
         "By hand, one statement with 42 lines takes about 2 hours 48 minutes, per client, every day. Automatic matching leaves only the odd lines for a person.",
         "Unmatched money is flagged the same morning, so errors are caught early and the month-end close is calmer."
+      ]
+    },
+    "payment-reminders": {
+      "title": "Payment reminders",
+      "what": [
+        "Customers who pay late are reminded by email: first politely, then formally, and finally with statutory default interest before the claim goes to collection. Whoever does it checks the open items, writes each letter and keeps track of who was reminded when.",
+        "It matters because overdue money that nobody chases tends to stay overdue, and every extra day ties up the client's cash."
+      ],
+      "auto": [
+        "Software: finds the overdue invoices every morning, groups them by age, proposes the reminder stage from the days overdue and calculates the default interest.",
+        "AI: drafts each email in the customer's language and flags cases that need a second look, such as a promise to pay.",
+        "Person: reads each draft and sends it, skips it with a reason, or pauses a customer."
+      ],
+      "value": [
+        "By hand, a reminder run for six clients takes about half a day of checking and writing. Automated, a person spends a few minutes reviewing the drafts.",
+        "Reminders go out on time and in the same tone every month, disputed invoices and payment plans are never chased by mistake, and every decision is logged."
       ]
     },
     "vat-readiness": {
@@ -364,6 +385,14 @@
       "decisionLog": {
         "term": "Decision log",
         "def": "The record of who approved or rejected each suggestion, and when."
+      },
+      "paymentReminder": {
+        "term": "Payment reminder",
+        "def": "A letter to a customer whose invoice is overdue; the last one before legal action is the final reminder."
+      },
+      "defaultInterest": {
+        "term": "Default interest",
+        "def": "Interest the law allows on a payment made late, counted per day from the due date."
       }
     }
   }

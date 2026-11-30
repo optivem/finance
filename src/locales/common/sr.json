@@ -27,6 +27,7 @@
   "modules": {
     "supplier-invoices": "Ulazne fakture",
     "bank-reconciliation": "Usaglašavanje izvoda",
+    "payment-reminders": "Opomene za plaćanje",
     "expense-checks": "Putni nalozi i troškovi",
     "vat-readiness": "Spremnost za PDV prijavu",
     "month-end-close": "Praćenje zaključka meseca",

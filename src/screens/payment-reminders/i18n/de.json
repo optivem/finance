@@ -1,0 +1,233 @@
+{
+  "appName": "Zahlungserinnerungen",
+  "steps": [
+    "Offene Rechnungen",
+    "Mahnstufen",
+    "Prüfen und senden",
+    "Ergebnis"
+  ],
+  "s1Title": "Wer unseren Mandanten Geld schuldet",
+  "s1Lead": "Offene Ausgangsrechnungen der Mandanten der Kanzlei am 30. November 2026, nach Alter sortiert. Die Software findet die überfälligen jeden Morgen.",
+  "kOpen": "Offene Rechnungen",
+  "kOverdueN": "Überfällige Rechnungen",
+  "kOverdue": "Überfällig gesamt (RSD)",
+  "kCustomers": "Kunden",
+  "kOldest": "Älteste (Tage)",
+  "ageTitle": "Altersstruktur",
+  "ageLead": "Beträge in RSD; EUR-Rechnungen zum Demokurs von {{rate}} RSD.",
+  "bucket": {
+    "notDue": "Noch nicht fällig",
+    "d1": "1–15 Tage",
+    "d16": "16–30 Tage",
+    "d31": "31–60 Tage",
+    "d61": "Über 60 Tage"
+  },
+  "listTitle": "Offene Rechnungen",
+  "cols": {
+    "customer": "Kunde",
+    "client": "Unser Mandant",
+    "invoice": "Rechnung",
+    "due": "Fälligkeit",
+    "days": "Tage überfällig",
+    "amount": "Betrag",
+    "status": "Status",
+    "interest": "Verzugszinsen",
+    "reason": "Grund"
+  },
+  "daysN_one": "{{count}} Tag",
+  "daysN_other": "{{count}} Tage",
+  "status": {
+    "notDue": "Noch nicht fällig",
+    "grace": "Zu früh",
+    "plan": "Ratenplan",
+    "dispute": "Bestritten",
+    "pending": "Zu entscheiden",
+    "sent": "Gesendet",
+    "skipped": "Übersprungen",
+    "paused": "Kunde pausiert"
+  },
+  "stage": {
+    "friendly": "Freundliche Erinnerung",
+    "first": "Erste Mahnung",
+    "final": "Letzte Mahnung"
+  },
+  "runBtn": "Stufen festlegen",
+  "s2Title": "Mahnstufen",
+  "s2Lead": "Die Tage im Verzug bestimmen, welche Erinnerung vorgeschlagen wird. Ändern Sie die Tage und sehen Sie, wie sich die Vorschläge verschieben.",
+  "stagesTitle": "Tage im Verzug je Stufe",
+  "fromDay": "Ab Tag",
+  "less": "Einen Tag früher",
+  "more": "Einen Tag später",
+  "resetStages": "Zurück zu den Standardtagen",
+  "stageDesc": {
+    "friendly": "Ein kurzer, höflicher Hinweis: Die Zahlung wurde vielleicht nur übersehen.",
+    "first": "Die förmliche Mahnung: Betrag, Fälligkeit und eine neue Frist von 8 Tagen.",
+    "final": "Die letzte Mahnung vor rechtlichen Schritten, mit gesetzlichen Verzugszinsen bis heute."
+  },
+  "stageCount_one": "{{count}} Rechnung heute",
+  "stageCount_other": "{{count}} Rechnungen heute",
+  "rateTitle": "Gesetzliche Verzugszinsen",
+  "rateText": "Referenzzinssatz {{ref}} % + {{margin}} Prozentpunkte = {{rate}} % pro Jahr, einfache Zinsen je Verzugstag.",
+  "rateNote": "Prüfen Sie vor echtem Einsatz den aktuellen Satz. Regeln je Land folgen später.",
+  "demoRate": "Demo-Satz",
+  "autoTitle": "Automatisch übersprungen",
+  "autoRules": [
+    "Der Kunde bestreitet die Rechnung: keine Erinnerung, bis der Streit geklärt ist.",
+    "Der Kunde hat einen vereinbarten Ratenplan: Es gilt der Plan.",
+    "Weniger Tage im Verzug als die erste Stufe: zu früh für eine Erinnerung."
+  ],
+  "nextBtn": "Erinnerungen prüfen",
+  "s3Title": "Prüfen und senden",
+  "s3Lead": "Die KI entwirft jede Erinnerung in der Sprache des Kunden. Lesen Sie sie und senden, überspringen oder pausieren Sie den Kunden.",
+  "guard": "Die KI entwirft und schlägt vor; nichts geht hinaus, bevor eine Person freigibt. Der Versand ist simuliert: Keine E-Mail verlässt die Demo.",
+  "kSent": "Gesendete Erinnerungen",
+  "kSentSub": "{{n}} gesendet · {{c}} Kunden",
+  "kExpected": "Erwartet in 14 Tagen (RSD)",
+  "kHeld": "Übersprungen oder pausiert",
+  "kPending": "Noch offen",
+  "sendBtn": "Freigeben und senden",
+  "skipBtn": "Überspringen",
+  "pauseBtn": "Kunde pausieren",
+  "resumeBtn": "Kunde fortsetzen",
+  "skipWhy": "Warum diese Erinnerung überspringen?",
+  "skipPick": "Grund wählen",
+  "skipGo": "Erinnerung überspringen",
+  "skip": {
+    "plan": "Ratenplan vereinbart",
+    "dispute": "Rechnung bestritten",
+    "promised": "Zahlung telefonisch zugesagt",
+    "paid": "Bereits bezahlt, noch nicht auf dem Auszug",
+    "other": "Anderer Grund"
+  },
+  "why": "{{days}} Tage im Verzug; diese Stufe beginnt an Tag {{from}}.",
+  "dueLine": "Fällig {{due}} · {{days}} Tage im Verzug",
+  "interestLine": "Verzugszinsen bis heute: {{amount}}",
+  "draftBy": "Entwurf der KI",
+  "previewTitle": "E-Mail-Vorschau · {{lang}}",
+  "to": "An",
+  "subject": "Betreff",
+  "pausedNote": "Alle Erinnerungen an diesen Kunden sind angehalten.",
+  "allDone": "Jede vorgeschlagene Erinnerung ist entschieden.",
+  "toResult": "Zum Ergebnis",
+  "autoListTitle": "Automatisch übersprungen",
+  "autoListLead": "Für diese Rechnungen wird keine Erinnerung vorgeschlagen; der Grund wird angezeigt.",
+  "waitTitle": "Noch keine Erinnerung",
+  "waitLead": "Noch nicht fällig oder zu wenige Tage im Verzug für die erste Stufe.",
+  "langName": {
+    "en": "Englisch",
+    "de": "Deutsch",
+    "fr": "Französisch",
+    "sr": "Serbisch"
+  },
+  "s4Title": "Ergebnis des Laufs",
+  "s4Lead": "Was hinausging, was zurückgehalten wurde und was auf dem Bankkonto zu erwarten ist.",
+  "perStageTitle": "Erinnerungen nach Stufe",
+  "expectedNote": "Der erwartete Zahlungseingang nimmt an, dass {{f}} % der freundlichen, {{s}} % der ersten und {{l}} % der letzten Mahnungen binnen 14 Tagen bezahlt werden (Demozahlen).",
+  "auditTitle": "Entscheidungsprotokoll",
+  "auditLead": "Jede gesendete, übersprungene oder pausierte Erinnerung, jedes Rückgängigmachen und jede Änderung der Stufen, mit Zeit und Benutzer.",
+  "auditEmpty": "Noch keine Entscheidungen.",
+  "audit": {
+    "sent": "Gesendet",
+    "skipped": "Übersprungen",
+    "paused": "Pausiert",
+    "resumed": "Fortgesetzt",
+    "undone": "Rückgängig",
+    "stages": "Stufen geändert",
+    "auto": "Automatisch übersprungen"
+  },
+  "runStart": "Mahnlauf vorbereitet",
+  "system": "System",
+  "raiTitle": "Verantwortungsvolle KI",
+  "rai": [
+    "Die KI entwirft den Text und schlägt die Stufe vor; eine Person sendet jede Erinnerung.",
+    "Die Stufe folgt festen Regeln (Tage im Verzug), die auf jeder Karte stehen.",
+    "Bestrittene Rechnungen und Ratenpläne werden nie automatisch gemahnt.",
+    "Jede Entscheidung und jede Regeländerung steht im Entscheidungsprotokoll."
+  ],
+  "data": {
+    "notes": {
+      "i05": "Der Kunde hat in einer Antwort vom 2. Oktober Zahlung bis Ende Oktober zugesagt. Prüfen Sie, ob ein Ratenplan vereinbart wurde, bevor Sie die letzte Mahnung senden.",
+      "i12": "Derselbe Kunde hat in diesem Lauf auch eine neuere Rechnung. Erwägen Sie einen Anruf statt zweier Schreiben."
+    }
+  },
+  "mail": {
+    "friendly": {
+      "subject": "Freundliche Zahlungserinnerung: Rechnung {{number}}",
+      "body": "Sehr geehrte Damen und Herren,\n\nlaut unseren Unterlagen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, noch offen ({{days}} Tage überfällig). Sollten Sie bereits gezahlt haben, betrachten Sie diese Nachricht bitte als gegenstandslos.\n\nAndernfalls wären wir Ihnen dankbar, wenn Sie die Zahlung in den nächsten Tagen veranlassen.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
+    },
+    "first": {
+      "subject": "Zahlungserinnerung: Rechnung {{number}}",
+      "body": "Sehr geehrte Damen und Herren,\n\ndie Rechnung {{number}} über {{amount}} war am {{due}} fällig und ist nun {{days}} Tage überfällig. Wir bitten Sie, den vollen Betrag bis zum {{deadline}} zu begleichen.\n\nSollte es ein Problem mit der Rechnung geben, teilen Sie es uns bitte mit, damit wir es klären können.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
+    },
+    "final": {
+      "subject": "Letzte Mahnung vor rechtlichen Schritten: Rechnung {{number}}",
+      "body": "Sehr geehrte Damen und Herren,\n\ntrotz unserer bisherigen Erinnerungen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, weiterhin unbezahlt ({{days}} Tage überfällig). Bis heute sind gesetzliche Verzugszinsen von {{interest}} angefallen ({{rate}} % pro Jahr).\n\nBitte zahlen Sie {{total}} bis zum {{deadline}}. Geht die Zahlung bis dahin nicht ein, übergeben wir die Forderung ohne weitere Ankündigung zum Inkasso.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
+    }
+  },
+  "help": {
+    "title": "So funktioniert es: Zahlungserinnerungen",
+    "lead": "Vier Schritte durch die Demo. Jeder Schritt öffnet die passende Ansicht.",
+    "steps": [
+      {
+        "t": "Sehen, wer was schuldet",
+        "d": "Offene Rechnungen aller Mandanten mit Tagen im Verzug und Altersstruktur."
+      },
+      {
+        "t": "Stufen festlegen",
+        "d": "Wählen Sie, ab welchem Verzugstag jede Erinnerung vorgeschlagen wird. Die Zahlen ändern sich sofort."
+      },
+      {
+        "t": "Prüfen und senden",
+        "d": "Lesen Sie die E-Mail in der Sprache des Kunden, dann freigeben und senden, mit Grund überspringen oder den Kunden pausieren."
+      },
+      {
+        "t": "Ergebnis prüfen und exportieren",
+        "d": "Sehen Sie die Kennzahlen und das Entscheidungsprotokoll und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolons."
+      }
+    ],
+    "cheat": [
+      [
+        "Freundliche Erinnerung",
+        "ab Tag 3 im Verzug (Standard)"
+      ],
+      [
+        "Erste Mahnung",
+        "ab Tag 15, mit neuer Frist von 8 Tagen"
+      ],
+      [
+        "Letzte Mahnung",
+        "ab Tag 30, mit gesetzlichen Verzugszinsen"
+      ],
+      [
+        "Überspringen",
+        "für eine einzelne Rechnung, mit Grund"
+      ],
+      [
+        "Kunde pausieren",
+        "hält jede Erinnerung an diesen Kunden an"
+      ],
+      [
+        "Rückgängig machen",
+        "bringt die Rechnung zurück in die Liste; wird protokolliert"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Geht wirklich eine E-Mail hinaus?",
+        "a": "Nein. Der Versand ist simuliert: Die Erinnerung wird als gesendet markiert und ins Entscheidungsprotokoll geschrieben."
+      },
+      {
+        "q": "Warum fehlt eine Rechnung in der Prüfung?",
+        "a": "Sie ist noch nicht fällig, zu wenige Tage im Verzug, bestritten oder durch einen Ratenplan gedeckt. Sie steht mit dem Grund unter der Prüfung."
+      },
+      {
+        "q": "Wie werden die Verzugszinsen berechnet?",
+        "a": "Betrag × Jahreszinssatz × Verzugstage / 365. Die Demo nutzt einen festen Satz (Referenzzinssatz + 8 Punkte); prüfen Sie vor echtem Einsatz den aktuellen Satz."
+      },
+      {
+        "q": "In welcher Sprache erhält der Kunde die Erinnerung?",
+        "a": "In der Sprache des Kunden (Englisch, Deutsch, Französisch oder Serbisch), unabhängig von Ihrer Bildschirmsprache."
+      }
+    ]
+  }
+}

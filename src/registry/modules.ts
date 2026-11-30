@@ -10,6 +10,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "supplier-invoices", area: "pay", help: true },
   { slug: "expense-checks", area: "pay", help: true },
   { slug: "bank-reconciliation", area: "cash", help: true },
+  { slug: "payment-reminders", area: "cash", help: true },
   { slug: "vat-readiness", area: "tax", help: true },
   { slug: "month-end-close", area: "close", help: true },
   { slug: "journal-entry-testing", area: "close", help: true },

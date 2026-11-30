@@ -2,7 +2,7 @@
 // The reference data of every screen (the typed modules in src/screens/*/data.ts) is imported here and only here;
 // screens get it from GET /api/<screen>. Only the viewer's saved state (decisions, audit log, ...) is stored (storage.ts).
 import type {
-  AutomationMapData, BankData, CfoData, ExpenseData, InvoiceData, JournalData, RolesData, VatData,
+  AutomationMapData, BankData, CfoData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
 } from "@/lib/contracts";
 import { LIMIT, PERMS } from "@/screens/roles/roles";
 import * as bank from "@/screens/bank-reconciliation/data";
@@ -11,12 +11,13 @@ import * as expense from "@/screens/expense-checks/data";
 import * as journal from "@/screens/journal-entry-testing/data";
 import * as invoices from "@/screens/supplier-invoices/data";
 import * as vat from "@/screens/vat-readiness/data";
+import * as reminders from "@/screens/payment-reminders/data";
 import { PROCESSES } from "@/screens/automation-map/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -53,6 +54,7 @@ export const DATA = {
   "vat-readiness": (): VatData => ({ ...vat }),
   "expense-checks": expenseData,
   "journal-entry-testing": journalData,
+  "payment-reminders": (): ReminderData => ({ ...reminders }),
   "automation-map": (): AutomationMapData => ({ processes: PROCESSES }),
   roles: (): RolesData => ({
     limit: LIMIT,

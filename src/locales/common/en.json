@@ -27,6 +27,7 @@
   "modules": {
     "supplier-invoices": "Supplier invoices",
     "bank-reconciliation": "Bank reconciliation",
+    "payment-reminders": "Payment reminders",
     "expense-checks": "Expense reports",
     "vat-readiness": "VAT readiness",
     "month-end-close": "Month-end close tracker",

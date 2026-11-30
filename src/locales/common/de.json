@@ -27,6 +27,7 @@
   "modules": {
     "supplier-invoices": "Eingangsrechnungen",
     "bank-reconciliation": "Bankabstimmung",
+    "payment-reminders": "Zahlungserinnerungen",
     "expense-checks": "Reisekostenabrechnungen",
     "vat-readiness": "USt-Bereitschaft",
     "month-end-close": "Monatsabschluss-Tracker",

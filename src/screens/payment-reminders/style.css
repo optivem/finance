@@ -1,0 +1,40 @@
+/* Payment reminders only; shared page parts live in src/styles/template.css. */
+.pr .pr-age .bar { grid-template-columns: 120px minmax(0, 1fr) auto; }
+.pr .pr-age .bar b { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+.pr .bar .pr-warn { background: var(--t-warn); }
+
+/* Stage steppers */
+.pr .pr-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pr .pr-stages li { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--t-border); }
+.pr .pr-stages li:last-child { border-bottom: 0; padding-bottom: 0; }
+.pr .pr-st-text { flex: 1 1 260px; min-width: 0; }
+.pr .pr-st-text p { margin: 4px 0 6px; }
+.pr .pr-step { display: flex; align-items: center; gap: 6px; flex: none; }
+.pr .pr-step-lbl { color: var(--t-muted); font-size: 14px; margin-right: 4px; }
+.pr .pr-step .mini { min-width: 44px; min-height: 44px; margin: 0; font-size: 20px; padding: 0; }
+.pr .pr-step .mini:disabled { opacity: .4; cursor: not-allowed; }
+.pr .pr-step output { min-width: 36px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Review cards */
+.pr .pr-card .ai-main { min-width: 0; }
+.pr .pr-card .ai-line { overflow-wrap: anywhere; }
+.pr .pr-card .ai-kind .tag { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.pr .pr-amt { white-space: nowrap; }
+.pr .pr-card .ai-side { width: 230px; }
+.pr .pr-card .ai-btns .mini { min-height: 44px; margin: 0; }
+.pr .pr-kpi-sub { display: block; font-size: 12px; font-weight: 400; color: var(--t-muted); }
+.pr .pr-mail { margin-top: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-bg); }
+.pr .pr-mail > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 8px 12px; font-weight: 600; color: var(--t-primary); list-style-position: inside; }
+.pr .pr-mail[open] > summary { border-bottom: 1px solid var(--t-border); }
+.pr .pr-mail-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; padding: 10px 12px 0; font-size: 14px; }
+.pr .pr-mail-head dt { color: var(--t-muted); }
+.pr .pr-mail-head dd { margin: 0; overflow-wrap: anywhere; }
+.pr .pr-mail-body { white-space: pre-line; overflow-wrap: anywhere; padding: 10px 12px 12px; font-size: 14px; color: var(--t-ink); line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .pr .pr-card .ai-side { width: auto; }
+  .pr .pr-age .bar { grid-template-columns: 1fr auto; gap: 4px 10px; }
+  .pr .pr-age .bar > div { grid-column: 1 / -1; grid-row: 2; }
+}
+
+.pr .stack-table .mono, .pr .stack-table .num { white-space: nowrap; }

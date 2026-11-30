@@ -41,6 +41,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
   { slug: 'supplier-invoices', key: 'supplier-invoices', field: 'decisions', change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'payment-reminders', key: 'payment-reminders', field: 'decisions', change: async (page) => {
+    const b = page.getByRole('button', { name: /^(Approve and send|Odobri i pošalji|Одобри и пошаљи)$/ }); await reachStep(page, b); await b.first().click(); } },
   { slug: 'vat-readiness', key: 'vat-readiness', field: 'decisions', change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
   { slug: 'cfo-dashboard', key: 'cfo-dashboard', field: 'decisions', change: async (page) => {
