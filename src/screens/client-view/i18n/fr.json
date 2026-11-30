@@ -74,7 +74,8 @@
       "grace": "À peine en retard, pas encore de relance"
     },
     "approve": "Oui, envoyer la relance",
-    "thanks": "Merci. Votre comptable va envoyer la relance."
+    "thanks": "Merci. Votre comptable va envoyer la relance.",
+    "none": "Aucun client n’est en retard pour l’instant."
   },
   "msg": {
     "title": "Messages avec {{name}}",
@@ -84,7 +85,9 @@
     "empty": "Veuillez d'abord écrire quelques mots.",
     "send": "Envoyer",
     "thanks": "Merci. Votre réponse a été envoyée.",
-    "sent": "Réponse envoyée au client."
+    "sent": "Réponse envoyée au client.",
+    "none": "Pas encore de message pour vous.",
+    "own": "Vous voyez les questions qui vous sont posées."
   },
   "inbox": {
     "title": "Reçu du client",
@@ -129,21 +132,35 @@
     "tUpload": "Document",
     "tMessage": "Question",
     "tBill": "Facture fournisseur",
-    "tReminder": "Relance de paiement"
+    "tReminder": "Relance de paiement",
+    "switched": "Changé",
+    "tSwitch": "Entreprise affichée"
   },
   "footer": "Données fictives : le cabinet, le client et tous les documents sont inventés. Les fichiers envoyés ne quittent jamais votre navigateur.",
   "data": {
     "req": {
       "r1": "tickets de carburant d'octobre",
-      "r2": "la facture de Semenarna Polje pour la livraison de semences de novembre"
+      "r2": "la facture de Semenarna Polje pour la livraison de semences de novembre",
+      "r3": "les factures clients du logiciel de réception pour novembre",
+      "r4": "le contrat de blanchisserie pour 2027",
+      "r5": "les bons de livraison du chantier Liman",
+      "r6": "l’avenant signé au contrat Sava Tower"
     },
     "q": {
       "q1": "Le 18 novembre, vous avez payé 84 000 RSD à Petar Marković. À quoi correspondait ce paiement ?",
       "q2": "La nouvelle faucheuse sert-elle uniquement à l'exploitation, ou aussi à titre privé ?",
-      "q0": "Le paiement de Nordfeld Agrar doit-il arriver sur votre compte en EUR ?"
+      "q0": "Le paiement de Nordfeld Agrar doit-il arriver sur votre compte en EUR ?",
+      "q3": "Le paiement par carte de 23 600 RSD du 21 novembre n’a pas de justificatif. À quoi correspondait-il ?",
+      "q4": "Les nouveaux lits sont-ils un investissement ou une réparation du mobilier existant ?",
+      "q5": "La taxe de séjour d’octobre est-elle déjà payée ?",
+      "q6": "Un retrait d’espèces de 50 000 RSD a eu lieu le 19 novembre. Qui l’a fait et pour quoi ?",
+      "q7": "L’acompte de Sava Tower doit-il être facturé en novembre ou en décembre ?",
+      "q8": "La pelleteuse est-elle encore en leasing ou déjà rachetée ?"
     },
     "a": {
-      "q0": "Oui, sur le compte en EUR, comme d'habitude."
+      "q0": "Oui, sur le compte en EUR, comme d'habitude.",
+      "q5": "Oui, payée le 15 novembre.",
+      "q8": "Rachetée en octobre ; les papiers sont au bureau."
     }
   },
   "onb": {
@@ -157,5 +174,35 @@
     "none": "Nous avons tout ce qu'il nous faut. Merci !",
     "note": "Envoyez-les par e-mail ou déposez-les au cabinet ; votre comptable coche chaque document à sa réception.",
     "firmLink": "Pour le cabinet : ouvrir l'intégration des clients"
+  },
+  "leadClient": "La page de votre entreprise avec votre comptable : ce qu’il attend encore de vous, vos chiffres en mots simples et vos messages.",
+  "roleNote": "Vous êtes connecté en tant que {{role}} de {{company}}",
+  "locked": {
+    "title": "Chiffres, validations et clients en retard",
+    "text": "Ils sont réservés au gérant et au DAF de votre entreprise."
+  },
+  "company": {
+    "open": "Mon entreprise : utilisateurs, systèmes, informations",
+    "title": "Mon entreprise",
+    "lead": "Les utilisateurs de votre entreprise, les systèmes reliés à votre comptable et les informations de votre entreprise.",
+    "preview": "Personne n’est connecté : affichage en tant qu’administrateur de l’entreprise par défaut.",
+    "onlyAdmin": "La page Mon entreprise est réservée à l’administrateur de votre entreprise.",
+    "back": "← Retour à la vue client",
+    "users": "Utilisateurs",
+    "usersLead": "Invitez des collègues, changez leur rôle ou désactivez-les. Simulé : rien n’est envoyé et chaque modification va au journal d’audit système.",
+    "systems": "Systèmes reliés",
+    "systemsLead": "Comment vos systèmes atteignent votre comptable et leur état. Lecture seule : l’administrateur du cabinet gère les connexions.",
+    "details": "Informations de l’entreprise",
+    "name": "Nom",
+    "city": "Ville",
+    "since": "Fondée",
+    "staff": "Salariés",
+    "period": "Déclaration de TVA",
+    "accountant": "Comptable",
+    "periods": {
+      "monthly": "Mensuelle",
+      "quarterly": "Trimestrielle"
+    },
+    "madeUp": "Informations inventées : aucun vrai numéro d’immatriculation."
   }
 }

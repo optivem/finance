@@ -74,7 +74,8 @@
       "grace": "Erst kurz überfällig, noch keine Mahnung"
     },
     "approve": "Ja, Mahnung senden",
-    "thanks": "Vielen Dank. Ihre Buchhalterin verschickt die Mahnung."
+    "thanks": "Vielen Dank. Ihre Buchhalterin verschickt die Mahnung.",
+    "none": "Derzeit zahlt kein Kunde verspätet."
   },
   "msg": {
     "title": "Nachrichten mit {{name}}",
@@ -84,7 +85,9 @@
     "empty": "Bitte schreiben Sie zuerst ein paar Worte.",
     "send": "Senden",
     "thanks": "Vielen Dank. Ihre Antwort wurde gesendet.",
-    "sent": "Antwort an den Mandanten gesendet."
+    "sent": "Antwort an den Mandanten gesendet.",
+    "none": "Noch keine Nachrichten für Sie.",
+    "own": "Sie sehen die Fragen, die an Sie gerichtet sind."
   },
   "inbox": {
     "title": "Eingang vom Mandanten",
@@ -129,21 +132,35 @@
     "tUpload": "Beleg",
     "tMessage": "Frage",
     "tBill": "Eingangsrechnung",
-    "tReminder": "Mahnung"
+    "tReminder": "Mahnung",
+    "switched": "Gewechselt",
+    "tSwitch": "Angezeigtes Unternehmen"
   },
   "footer": "Erfundene Daten: Die Kanzlei, der Mandant und alle Belege sind ausgedacht. Hochgeladene Dateien verlassen Ihren Browser nie.",
   "data": {
     "req": {
       "r1": "Tankbelege für Oktober",
-      "r2": "die Rechnung von Semenarna Polje für die Saatgutlieferung im November"
+      "r2": "die Rechnung von Semenarna Polje für die Saatgutlieferung im November",
+      "r3": "Gästerechnungen aus dem Rezeptionssystem für November",
+      "r4": "den Wäschereivertrag für 2027",
+      "r5": "Lieferscheine für die Baustelle Liman",
+      "r6": "den unterschriebenen Nachtrag zum Vertrag Sava Tower"
     },
     "q": {
       "q1": "Am 18. November haben Sie 84.000 RSD an Petar Marković gezahlt. Wofür war das?",
       "q2": "Wird der neue Mäher nur im Betrieb oder auch privat genutzt?",
-      "q0": "Soll die Zahlung von Nordfeld Agrar auf Ihr EUR-Konto gehen?"
+      "q0": "Soll die Zahlung von Nordfeld Agrar auf Ihr EUR-Konto gehen?",
+      "q3": "Die Kartenzahlung über 23.600 RSD am 21. November hat keinen Beleg. Wofür war sie?",
+      "q4": "Sind die neuen Betten eine Investition oder eine Reparatur vorhandener Möbel?",
+      "q5": "Ist die Kurtaxe für Oktober schon bezahlt?",
+      "q6": "Am 19. November wurden 50.000 RSD bar abgehoben. Wer hat sie wofür genommen?",
+      "q7": "Soll die Anzahlung von Sava Tower im November oder im Dezember fakturiert werden?",
+      "q8": "Ist der Bagger noch geleast oder schon abgelöst?"
     },
     "a": {
-      "q0": "Ja, auf das EUR-Konto, wie immer."
+      "q0": "Ja, auf das EUR-Konto, wie immer.",
+      "q5": "Ja, am 15. November bezahlt.",
+      "q8": "Im Oktober abgelöst; die Unterlagen liegen im Büro."
     }
   },
   "onb": {
@@ -157,5 +174,35 @@
     "none": "Wir haben alles, was wir brauchen. Vielen Dank!",
     "note": "Senden Sie sie per E-Mail oder bringen Sie sie in die Kanzlei; Ihre Buchhalterin hakt jede Unterlage ab, sobald sie eingeht.",
     "firmLink": "Für die Kanzlei: Mandantenaufnahme öffnen"
+  },
+  "leadClient": "Die Seite Ihres Unternehmens bei Ihrer Kanzlei: was noch von Ihnen gebraucht wird, Ihre Zahlen in einfachen Worten und Ihre Nachrichten.",
+  "roleNote": "Sie sind angemeldet als {{role}} von {{company}}",
+  "locked": {
+    "title": "Zahlen, Freigaben und säumige Kunden",
+    "text": "Diese sind für Inhaber und CFO Ihres Unternehmens."
+  },
+  "company": {
+    "open": "Mein Unternehmen: Nutzer, Systeme, Angaben",
+    "title": "Mein Unternehmen",
+    "lead": "Die Nutzer Ihres Unternehmens, die mit Ihrer Kanzlei verbundenen Systeme und Ihre Unternehmensangaben.",
+    "preview": "Niemand ist angemeldet: Ansicht als Administrator des Standardunternehmens.",
+    "onlyAdmin": "Die Seite „Mein Unternehmen“ ist für den Administrator Ihres Unternehmens.",
+    "back": "← Zurück zur Mandantenansicht",
+    "users": "Nutzer",
+    "usersLead": "Laden Sie Kollegen ein, ändern Sie ihre Rolle oder sperren Sie sie. Simuliert: Nichts wird versendet, jede Änderung steht im System-Protokoll.",
+    "systems": "Verbundene Systeme",
+    "systemsLead": "Wie Ihre Systeme Ihre Kanzlei erreichen und wie es ihnen geht. Nur lesend: Der Administrator der Kanzlei verwaltet die Verbindungen.",
+    "details": "Unternehmensangaben",
+    "name": "Name",
+    "city": "Ort",
+    "since": "Gegründet",
+    "staff": "Beschäftigte",
+    "period": "Umsatzsteuer-Voranmeldung",
+    "accountant": "Buchhaltung",
+    "periods": {
+      "monthly": "Monatlich",
+      "quarterly": "Vierteljährlich"
+    },
+    "madeUp": "Erfundene Angaben: keine echten Registernummern."
   }
 }

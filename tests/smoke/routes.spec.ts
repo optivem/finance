@@ -16,11 +16,16 @@ async function collectLinks(page: import('@playwright/test').Page, url: string):
   return hrefs.filter(h => h && !h.startsWith('#')).map(h => normalize(h, url)).filter((p): p is string => !!p);
 }
 
-// Crawl same-origin links from "/" (two levels) so the test list is the route list.
+// Crawl same-origin links from "/" (two levels) so the test list is the route list. Without a sign-in "/" is the start
+// screen (#88), so the crawl signs in as the super administrator (every module plus Administration in the sidebar);
+// the tests below then open each route with no sign-in, the way a deep link arrives.
+const ADMIN_SIGNIN = JSON.stringify({ who: { side: 'admin', name: 'Bojan Lazić' } });
 async function discoverRoutes(): Promise<string[]> {
   const browser = await chromium.launch(process.env.CI ? {} : { channel: 'chrome' });
-  const page = await browser.newPage();
-  const seen = new Set<string>(['/']);
+  const context = await browser.newContext();
+  await context.addInitScript(s => { try { localStorage.setItem('demo-signin', s); } catch {} }, ADMIN_SIGNIN);
+  const page = await context.newPage();
+  const seen = new Set<string>(['/', '/start/', '/client-view/company/']);
   let frontier = ['/'];
   for (let depth = 0; depth < 2; depth++) {
     const next: string[] = [];

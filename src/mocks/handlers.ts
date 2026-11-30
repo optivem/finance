@@ -20,6 +20,12 @@ const screenHandlers = (Object.keys(DATA) as (keyof typeof DATA)[]).flatMap((slu
 export const handlers = [
   ...screenHandlers,
 
+  // Super administrator (#89): every saved screen's decision log, read-only, for the system audit log.
+  http.get("/api/system-log", () => HttpResponse.json(Object.fromEntries(STATE_SLUGS.map((k) => {
+    const st = slice.get(k) as { log?: unknown } | null;
+    return [k, Array.isArray(st?.log) ? st.log : []];
+  })))),
+
   http.post("/api/demo/reset", () => { resetDb(); return HttpResponse.json({ ok: true }); }),
 
   // Anything else under /api is a mistake in the client: answer 404 instead of letting MSW warn about an unhandled request.

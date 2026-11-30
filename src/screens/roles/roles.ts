@@ -7,11 +7,12 @@ export const ROLE_KEY = "demo-role";
 export const LIMIT = 200000; // RSD per payment for an approver; above it a second approver is needed
 
 export type Role = "owner" | "accountant" | "approver" | "advisor";
-export type RoleOrAi = Role | "ai";
+/** "admin": the super administrator (#89), shown in the matrix but not a "Try it as" role (it is a sign-in of its own). */
+export type RoleOrAi = Role | "admin" | "ai";
 export type Action = "post" | "approve" | "vat" | "export";
 
 export const ROLES: readonly Role[] = ["owner", "accountant", "approver", "advisor"]; // selectable
-export const ALL: readonly RoleOrAi[] = [...ROLES, "ai"];
+export const ALL: readonly RoleOrAi[] = [...ROLES, "admin", "ai"];
 export const ACTIONS: readonly Action[] = ["post", "approve", "vat", "export"];
 
 // approve: 0 = no right, number = limit per payment (Infinity = none); the others: 1 = may, 0 = may not
@@ -20,6 +21,8 @@ export const PERMS: Record<RoleOrAi, Record<Action, number>> = {
   accountant: { post: 1, approve: 0, vat: 1, export: 1 },
   approver: { post: 0, approve: LIMIT, vat: 0, export: 1 },
   advisor: { post: 0, approve: 0, vat: 0, export: 0 },
+  // Runs users, clients and connections; approves nothing and posts nothing, so there is no approval limit to set.
+  admin: { post: 0, approve: 0, vat: 0, export: 1 },
   ai: { post: 0, approve: 0, vat: 0, export: 0 },
 };
 

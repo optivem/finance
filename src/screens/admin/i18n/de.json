@@ -1,0 +1,175 @@
+{
+  "title": "Super-Administrator",
+  "notAdmin": "Sie sind nicht als Super-Administrator angemeldet. Die Seite wird trotzdem gezeigt, damit Sie die Demo erkunden können; mit „Wechseln“ melden Sie sich als Administrator an.",
+  "tabs": [
+    "Nutzer",
+    "Mandanten",
+    "Konnektoren",
+    "System-Protokoll"
+  ],
+  "users": {
+    "title": "Nutzer",
+    "lead": "Alle, die sich anmelden können: das Personal der Kanzlei und die Personen der Mandanten. Einladen, Rolle ändern oder sperren; „Ansicht als“ öffnet die Demo mit deren Augen.",
+    "kFirm": "Kanzlei und Admin",
+    "kClient": "Mandanten-Nutzer",
+    "kOff": "Gesperrt",
+    "viewAsNote": "„Ansicht als“ zeigt auf jeder Seite einen Hinweis mit dem Weg zurück; Beginn und Ende stehen im System-Protokoll.",
+    "allClients": "alle Mandanten",
+    "sees": "sieht {{clients}}",
+    "active": "Aktiv",
+    "disabled": "Gesperrt",
+    "invited": "Eingeladen",
+    "role": "Rolle",
+    "disable": "Sperren",
+    "enable": "Entsperren",
+    "viewAs": "Ansicht als",
+    "noViewAs": "Ein gesperrter Nutzer kann nicht angezeigt werden.",
+    "you": "Das sind Sie.",
+    "inviteTitle": "Jemanden einladen",
+    "inviteLead": "Simuliert: Es wird keine E-Mail versendet und kein Passwort vergeben. Die Person erscheint in der Liste.",
+    "name": "Vor- und Nachname",
+    "side": "Arbeitet für",
+    "sideFirm": "Die Kanzlei",
+    "sideClient": "Ein Mandantenunternehmen",
+    "company": "Unternehmen",
+    "inviteBtn": "Einladen",
+    "simulated": "Simulierte Einladung: Nichts verlässt Ihren Browser.",
+    "invitedNote": "{{name}} wurde eingeladen.",
+    "errName": "Name nicht übernommen: Sie haben „{{got}}“ eingegeben; erwartet werden Vor- und Nachname, zwei Wörter mit je mindestens zwei Buchstaben.",
+    "errTaken": "Name nicht übernommen: „{{got}}“ steht bereits in der Liste; erwartet wird jemand, der noch kein Nutzer ist."
+  },
+  "role": {
+    "admin": "Super-Administrator",
+    "accountant": "Buchhalterin",
+    "reviewer": "Prüfer",
+    "partner": "Partnerin",
+    "cfo": "CFO (Kanzlei)",
+    "client-admin": "Mandanten-Admin",
+    "client-cfo": "CFO (Mandant)",
+    "client-user": "Mandanten-Nutzer"
+  },
+  "said": {
+    "invited": "{{name}} wurde eingeladen.",
+    "roleChanged": "Rolle von {{name}} geändert.",
+    "disabled": "{{name}} ist gesperrt.",
+    "enabled": "{{name}} ist wieder aktiv.",
+    "paused": "{{system}} für {{client}} ist pausiert.",
+    "resumed": "{{system}} für {{client}} läuft wieder.",
+    "retried": {
+      "ok": "Neuer Versuch {{system}} für {{client}}: Der Lauf war erfolgreich.",
+      "error": "Neuer Versuch {{system}} für {{client}}: erneut fehlgeschlagen. Siehe Lösungsvorschlag."
+    }
+  },
+  "clients": {
+    "title": "Mandanten",
+    "lead": "Jedes Mandantenunternehmen und sein Stand bei der Kanzlei, mit dem Weg zu Einrichtung und Onboarding.",
+    "st": {
+      "onboarding": "Onboarding",
+      "active": "Aktiv",
+      "paused": "Pausiert"
+    },
+    "line": "{{users}} Nutzer · {{conns}} Konnektoren",
+    "attention_one": "{{count}} Konnektor braucht Aufmerksamkeit",
+    "attention_other": "{{count}} Konnektoren brauchen Aufmerksamkeit"
+  },
+  "conn": {
+    "title": "Konnektoren",
+    "lead": "Eine Zeile je Mandant und System: Anbindung, Status, letzte erfolgreiche Synchronisierung und nächster Lauf. Öffnen Sie eine Zeile für die letzten 10 Läufe.",
+    "kOk": "Konnektoren OK",
+    "kWarn": "Warnungen",
+    "kErr": "Fehler",
+    "kFailed": "Fehlgeschlagene Läufe in 24 Std.",
+    "paused_one": "{{count}} Konnektor ist pausiert.",
+    "paused_other": "{{count}} Konnektoren sind pausiert.",
+    "simulated": "Simuliert: Kein System wird erreicht; neue Versuche liefern vorgegebene Ergebnisse.",
+    "fClient": "Mandant",
+    "fSystem": "System",
+    "fStatus": "Status",
+    "all": "Alle",
+    "none": "Kein Konnektor passt zu den Filtern.",
+    "how": {
+      "api": "API",
+      "file": "Dateiexport",
+      "schedule": "Geplanter Import"
+    },
+    "st": {
+      "ok": "OK",
+      "warning": "Warnung",
+      "error": "Fehler",
+      "paused": "Pausiert"
+    },
+    "lastOk": "Letzte erfolgreiche Synchronisierung",
+    "next": "Nächster Lauf",
+    "noNext": "keiner, solange pausiert",
+    "records_one": "{{count}} Datensatz im letzten Lauf",
+    "records_other": "{{count}} Datensätze im letzten Lauf",
+    "what": "Was passiert ist",
+    "fix": "Lösungsvorschlag",
+    "msg": {
+      "noRead": "Der Verbindungsnutzer in {{system}} hat keine Leserechte für die Rechnungen, daher bricht der Import ab.",
+      "late": "Die letzte Kontoauszugsdatei kam verspätet und konnte nur teilweise gelesen werden.",
+      "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach dem Onboarding."
+    },
+    "fixes": {
+      "noRead": "Bitten Sie den {{system}}-Administrator des Mandanten, Leserechte für die Rechnungen zu vergeben, dann „Jetzt erneut versuchen“.",
+      "late": "Bitten Sie den Mandanten, den vollständigen Auszug erneut zu exportieren, oder lesen Sie die Datei mit „Jetzt erneut versuchen“ neu ein.",
+      "onboarding": "Fortsetzen, sobald das Onboarding des Mandanten abgeschlossen ist."
+    },
+    "retry": "Jetzt erneut versuchen",
+    "resume": "Fortsetzen",
+    "pause": "Pausieren",
+    "runs": "Letzte 10 Läufe",
+    "rTime": "Zeit (UTC)",
+    "rDur": "Dauer",
+    "rRec": "Datensätze",
+    "rRes": "Ergebnis",
+    "byHand": "Wiederholung",
+    "secs_one": "{{count}} s",
+    "secs_other": "{{count}} s",
+    "res": {
+      "ok": "OK",
+      "partial": "Teilweise",
+      "error": "Fehlgeschlagen"
+    },
+    "sys": {
+      "bank": "Kontoauszüge",
+      "sef": "SEF-E-Rechnungen"
+    }
+  },
+  "log": {
+    "title": "System-Protokoll",
+    "lead": "Jede Änderung auf allen Seiten, neueste zuerst, nur lesend: die Entscheidungsprotokolle der Seiten zusammen mit Anmeldungen, Unternehmenswechseln, „Ansicht als“, Nutzer- und Konnektoränderungen.",
+    "fUser": "Person",
+    "everyone": "Alle",
+    "fClient": "Mandant",
+    "count_one": "{{count}} Eintrag",
+    "count_other": "{{count}} Einträge",
+    "empty": "Nichts gefunden.",
+    "access": "Zugang und Administration"
+  },
+  "act": {
+    "signedIn": "Angemeldet",
+    "switchedCompany": "Unternehmen gewechselt",
+    "viewAs": "Ansicht als begonnen",
+    "viewAsEnd": "Ansicht als beendet",
+    "invited": "Eingeladen",
+    "roleChanged": "Rolle geändert",
+    "disabled": "Gesperrt",
+    "enabled": "Entsperrt",
+    "retried": "Erneut versucht",
+    "paused": "Pausiert",
+    "resumed": "Fortgesetzt",
+    "confirmed": "Bestätigt",
+    "rejected": "Abgelehnt",
+    "undone": "Rückgängig",
+    "approved": "Freigegeben",
+    "accepted": "Übernommen",
+    "edited": "Bearbeitet",
+    "uploaded": "Hochgeladen",
+    "answered": "Beantwortet",
+    "replied": "Geantwortet",
+    "done": "Abgelegt",
+    "switched": "Unternehmen gewechselt",
+    "other": "Änderung"
+  }
+}

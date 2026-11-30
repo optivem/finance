@@ -1,0 +1,42 @@
+/* Super administrator (#89) and the shared users panel. Phone first: one card per user, client and connector. Tokens only. */
+.ad-note { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-card); background: var(--t-info-bg); color: var(--t-ink); overflow-wrap: anywhere; }
+.ad-flash { min-height: 1.2em; margin: 0 0 8px; font-weight: 600; color: var(--t-success); overflow-wrap: anywhere; }
+.ad-flash:empty { min-height: 0; margin: 0; }
+.ad-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.ad-card { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; }
+.ad-card.off { background: var(--t-bg); }
+.ad-card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ad-card-top strong { margin-right: auto; overflow-wrap: anywhere; }
+.ad-card p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.ad-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.ad-lbl { font-size: 13px; color: var(--t-muted); }
+.ad-ctl select, .ad-field select, .ad-field input { font: inherit; min-height: 44px; padding: 6px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); max-width: 100%; min-width: 0; }
+.ad-ctl select { flex: 1 1 140px; }
+.ad-mini { min-height: 44px; }
+.ad-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ad-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
+.ad-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; margin: 0 0 12px; }
+.ad-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ad-field label { font-weight: 600; font-size: 14px; }
+.ad-invite h3 { margin-top: 0; }
+.ad-invite input[aria-invalid="true"] { border-color: var(--t-danger); }
+.ad-err { margin: 0 0 10px; color: var(--t-danger); font-weight: 600; overflow-wrap: anywhere; }
+.ad-conns { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.ad-conn { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-success); border-radius: var(--t-radius-card); min-width: 0; }
+.ad-conn.st-warning { border-left-color: var(--t-warn); }
+.ad-conn.st-error { border-left-color: var(--t-danger); }
+.ad-conn.st-paused { border-left-color: var(--t-muted); }
+.ad-conn summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; cursor: pointer; list-style-position: inside; }
+.ad-conn-name { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.ad-conn-meta { flex: 1 1 100%; margin: 0; overflow-wrap: anywhere; }
+.ad-conn .tag i { font-style: normal; }
+.ad-conn-body { padding: 0 14px 14px; }
+.ad-msg { margin: 0 0 8px; padding: 10px 12px; border-radius: var(--t-radius-card); background: var(--t-danger-bg); }
+.ad-msg.warning, .ad-msg.paused { background: var(--t-warn-bg); }
+.ad-msg p { margin: 2px 0; overflow-wrap: anywhere; }
+.ad-h4 { margin: 14px 0 6px; font-size: 15px; }
+.table-scroll { overflow-x: auto; }
+.ad-runs { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ad-runs th, .ad-runs td { padding: 6px 8px; border-bottom: 1px solid var(--t-border); text-align: left; white-space: nowrap; }
+.ad-runs .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ad-filters { margin-top: 4px; }

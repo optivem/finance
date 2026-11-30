@@ -40,6 +40,8 @@
     "client-setup": "Client setup",
     "client-onboarding": "Client onboarding",
     "sef": "SEF e-invoices",
+    "start": "Sign in as",
+    "admin": "Administration",
     "compliance-calendar": "Compliance calendar",
     "financial-statements": "Financial statements"
   },
@@ -156,5 +158,42 @@
     "cheatTitle": "One-page cheat sheet",
     "print": "Print the cheat sheet",
     "faqTitle": "Frequently asked questions"
+  },
+  "access": {
+    "signIn": "Sign in",
+    "switch": "Switch",
+    "admin": "Super administrator",
+    "myCompany": "My company",
+    "firmRole": {
+      "accountant": "Accountant",
+      "reviewer": "Reviewer",
+      "partner": "Partner",
+      "cfo": "CFO"
+    },
+    "clientRole": {
+      "admin": "Client admin",
+      "cfo": "CFO",
+      "user": "Client user"
+    },
+    "viewingAs": "Viewing as {{who}}",
+    "returnToAdmin": "Return to admin",
+    "noAccess": "Your administrator can give you access."
+  },
+  "demo": {
+    "tag": "Demo",
+    "tagLabel": "Demo, simulated data: read the demo notice",
+    "title": "This is a demo",
+    "points": [
+      "Everything you see is made up: companies, people, amounts and documents.",
+      "Connections to other systems (ERP such as SAP or NAV, SEF, banks, tax authorities) are simulated. Nothing is sent anywhere.",
+      "Calculations and rules are simplified. They are not tax or legal advice.",
+      "The demo shows what is possible, not a finished product. An actual implementation is designed around your own needs, processes and systems.",
+      "What you do here stays in this browser. Reset demo data in the top bar brings back the starting data."
+    ],
+    "by": "Demo by Valentina Jemuović, Optivem",
+    "strip": "Made-up data, simulated connections, nothing is sent anywhere.",
+    "less": "Show less",
+    "more": "Read more",
+    "close": "Close"
   }
 }

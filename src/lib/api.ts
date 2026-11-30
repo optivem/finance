@@ -1,7 +1,7 @@
 // Typed client for the demo API. Screens call /api/...; in the demo the requests are answered in the browser by
 // Mock Service Worker (src/mocks/), later by a real backend behind the same paths.
 import type {
-  AutomationMapDto, BankDto, CfoDto, ClientViewDto, CloseDto, DecisionRequest, ExpenseDto, InvoiceDto, JournalDto, OnbDto, ReminderDto, RolesDto, SetupDto, VatDto,
+  AdminDto, AutomationMapDto, BankDto, CfoDto, ClientViewDto, CloseDto, DecisionRequest, ExpenseDto, InvoiceDto, JournalDto, OnbDto, ReminderDto, RolesDto, SetupDto, VatDto,
 } from "./contracts";
 import type { SefDto } from "./contracts";
 import type { ComplianceDto } from "./contracts";
@@ -44,10 +44,13 @@ export const api = {
   clientView: stateful<ClientViewDto>("client-view"),
   clientSetup: stateful<SetupDto>("client-setup"),
   clientOnboarding: stateful<OnbDto>("client-onboarding"),
+  admin: stateful<AdminDto>("admin"),
   automationMap: readOnly<AutomationMapDto>("automation-map"),
   roles: readOnly<RolesDto>("roles"),
   sef: stateful<SefDto>("sef"),
   complianceCalendar: stateful<ComplianceDto>("compliance-calendar"),
+  /** Every screen's saved decision log, keyed by screen slug (read-only; the admin's system audit log, #89). */
+  systemLog: { get: () => request<Record<string, unknown[]>>("GET", "/api/system-log") },
   financialStatements: stateful<FsDto>("financial-statements"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),

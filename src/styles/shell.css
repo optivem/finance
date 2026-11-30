@@ -159,3 +159,47 @@ nav.steps.fade-l.fade-r { -webkit-mask-image: linear-gradient(to right, transpar
   .card-top { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
   .card-top button.primary { width: auto; flex: none; }
 }
+
+/* ===== #88 sign-in chip, #89 view-as banner, #114 demo tag and notice ===== */
+.shell-sess { display: flex; align-items: center; gap: 8px; min-width: 0; margin-right: auto; }
+.shell-bar .shell-sess { margin-left: 8px; }
+.shell-demo { font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .02em; min-height: 40px; padding: 4px 10px; border: 1px dashed var(--t-warn); border-radius: 99px; background: var(--t-warn-bg); color: var(--t-warn); cursor: pointer; flex: none; }
+.shell-demo:hover { border-style: solid; }
+.shell-who { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--t-ink-2); }
+.shell-who-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-who-txt b { color: var(--t-ink); font-weight: 600; }
+.shell-switch, .shell-signin { font: inherit; font-size: 14px; display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: transparent; color: var(--t-primary); font-weight: 600; text-decoration: none; cursor: pointer; flex: none; }
+.shell-switch:hover, .shell-signin:hover { border-color: var(--t-primary); background: var(--t-primary-subtle); }
+.shell-viewas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 12px 16px 0; padding: 10px 14px; border: 2px solid var(--t-warn); border-radius: var(--t-radius-card); background: var(--t-warn-bg); color: var(--t-ink); font-family: var(--t-font); }
+.shell-viewas p { margin: 0; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.shell-viewas button { font: inherit; min-height: 44px; padding: 8px 16px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-primary); background: var(--t-primary); color: var(--t-on-primary); font-weight: 600; cursor: pointer; }
+/* Start screen: no sidebar, the brand stays in the bar. */
+.shell.bare { display: block; }
+.shell.bare .shell-side, .shell.bare .shell-menu, .shell.bare .shell-scrim { display: none !important; }
+.shell.bare .shell-bar .shell-brand { display: flex; padding: 0; min-height: 44px; font-size: 17px; }
+.shell.bare .shell-bar .shell-sess { margin-left: 0; margin-right: 0; }
+.shell.bare .shell-bar { justify-content: flex-end; }
+.shell.bare .shell-bar .shell-brand { margin-right: auto; }
+/* The demo notice (start screen and home) */
+.dn { margin: 0 0 16px; padding: 14px 16px; border: 2px solid var(--t-warn); border-radius: var(--t-radius-card); background: var(--t-warn-bg); color: var(--t-ink); font-family: var(--t-font); }
+.dn-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.dn-title { margin: 0; font-size: 17px; }
+.dn-tag { display: inline-block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border-radius: 99px; background: var(--t-warn); color: var(--t-surface); vertical-align: 2px; }
+.dn-points { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.dn-points li { margin: 2px 0; overflow-wrap: anywhere; }
+.dn-by { margin: 8px 0 0; font-size: 14px; font-weight: 600; }
+.dn-btn { flex: none; min-height: 40px; }
+.dn-min { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 6px 14px; }
+.dn-min p { margin: 0; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.dn-min .dn-by { margin: 0 0 0 4px; font-weight: 600; }
+.dn-dialog .dn-points { font-size: 15px; }
+@media (min-width: 821px) { .shell-sess { margin-right: auto; } }
+@media (max-width: 820px) {
+  .shell-bar { flex-wrap: wrap; height: auto; min-height: 56px; row-gap: 0; }
+  .shell-bar .shell-sess { order: 10; flex: 1 0 100%; margin: 0 0 6px; }
+  .shell-who { flex: 1 1 auto; justify-content: flex-end; }
+  .shell-who-more { display: none; }
+  .shell-signin { margin-left: auto; }
+  .shell-viewas { margin: 8px 12px 0; }
+}
+/* ===== end #88 / #89 / #114 ===== */

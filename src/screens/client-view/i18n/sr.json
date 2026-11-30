@@ -80,7 +80,8 @@
       "grace": "Tek je zakasnio, još bez opomene"
     },
     "approve": "Da, pošaljite opomenu",
-    "thanks": "Hvala. Vaš računovođa će poslati opomenu."
+    "thanks": "Hvala. Vaš računovođa će poslati opomenu.",
+    "none": "Trenutno nijedan kupac ne kasni."
   },
   "msg": {
     "title": "Poruke sa: {{name}}",
@@ -90,7 +91,9 @@
     "empty": "Molimo prvo napišite nekoliko reči.",
     "send": "Pošalji",
     "thanks": "Hvala. Vaš odgovor je poslat.",
-    "sent": "Odgovor je poslat klijentu."
+    "sent": "Odgovor je poslat klijentu.",
+    "none": "Još nema poruka za vas.",
+    "own": "Vidite pitanja koja su postavljena vama."
   },
   "inbox": {
     "title": "Prijemno sanduče od klijenta",
@@ -135,21 +138,35 @@
     "tUpload": "Dokument",
     "tMessage": "Pitanje",
     "tBill": "Ulazna faktura",
-    "tReminder": "Opomena"
+    "tReminder": "Opomena",
+    "switched": "Promenjeno",
+    "tSwitch": "Prikazano preduzeće"
   },
   "footer": "Izmišljeni podaci: agencija, klijent i svi dokumenti su izmišljeni. Poslati fajlovi nikada ne napuštaju Vaš pregledač.",
   "data": {
     "req": {
       "r1": "računi za gorivo za oktobar",
-      "r2": "faktura od Semenarne Polje za isporuku semena u novembru"
+      "r2": "faktura od Semenarne Polje za isporuku semena u novembru",
+      "r3": "račune gostiju iz recepcijskog sistema za novembar",
+      "r4": "ugovor sa perionicom za 2027.",
+      "r5": "otpremnice za gradilište Liman",
+      "r6": "potpisan aneks ugovora za Sava Tower"
     },
     "q": {
       "q1": "Dana 18. novembra platili ste 84.000 RSD Petru Markoviću. Za šta je bila ta uplata?",
       "q2": "Da li se nova kosačica koristi samo na farmi ili i privatno?",
-      "q0": "Da li uplata od Nordfeld Agrar treba da ide na Vaš devizni račun u EUR?"
+      "q0": "Da li uplata od Nordfeld Agrar treba da ide na Vaš devizni račun u EUR?",
+      "q3": "Plaćanje karticom od 23.600 RSD 21. novembra nema račun. Za šta je bilo?",
+      "q4": "Da li su novi kreveti investicija ili popravka postojećeg nameštaja?",
+      "q5": "Da li je boravišna taksa za oktobar već plaćena?",
+      "q6": "Podignuto je 50.000 RSD gotovine 19. novembra. Ko je podigao i za šta?",
+      "q7": "Da li avans od Sava Tower fakturišemo u novembru ili decembru?",
+      "q8": "Da li je bager još na lizingu ili je otkupljen?"
     },
     "a": {
-      "q0": "Da, na devizni račun, kao i uvek."
+      "q0": "Da, na devizni račun, kao i uvek.",
+      "q5": "Da, plaćena je 15. novembra.",
+      "q8": "Otkupljen u oktobru; papiri su u kancelariji."
     }
   },
   "onb": {
@@ -163,5 +180,35 @@
     "none": "Imamo sve što nam treba. Hvala!",
     "note": "Pošaljite ih mejlom ili donesite u agenciju; vaš računovođa označava svaki dokument kada stigne.",
     "firmLink": "Za računovođu: otvori uvođenje klijenata"
+  },
+  "leadClient": "Strana vašeg preduzeća kod vašeg računovođe: šta još treba od vas, vaše brojke jednostavnim rečima i vaše poruke.",
+  "roleNote": "Prijavljeni ste kao: {{role}}, {{company}}",
+  "locked": {
+    "title": "Brojke, odobrenja i kupci koji kasne",
+    "text": "Ovo vide vlasnik i finansijski direktor vašeg preduzeća."
+  },
+  "company": {
+    "open": "Moje preduzeće: korisnici, sistemi, podaci",
+    "title": "Moje preduzeće",
+    "lead": "Korisnici vašeg preduzeća, sistemi povezani sa vašim računovođom i podaci o preduzeću.",
+    "preview": "Niko nije prijavljen: prikaz kao administrator podrazumevanog preduzeća.",
+    "onlyAdmin": "Strana Moje preduzeće je za administratora vašeg preduzeća.",
+    "back": "← Nazad na prikaz za klijenta",
+    "users": "Korisnici",
+    "usersLead": "Pozovite kolege, promenite im ulogu ili ih isključite. Simulirano: ništa se ne šalje, a svaka promena ide u sistemski dnevnik.",
+    "systems": "Povezani sistemi",
+    "systemsLead": "Kako vaši sistemi stižu do vašeg računovođe i kako rade. Samo za čitanje: veze vodi administrator agencije.",
+    "details": "Podaci o preduzeću",
+    "name": "Naziv",
+    "city": "Mesto",
+    "since": "Osnovano",
+    "staff": "Zaposlenih",
+    "period": "PDV prijava",
+    "accountant": "Računovođa",
+    "periods": {
+      "monthly": "Mesečno",
+      "quarterly": "Tromesečno"
+    },
+    "madeUp": "Izmišljeni podaci: bez pravih matičnih brojeva."
   }
 }

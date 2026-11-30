@@ -40,6 +40,8 @@
     "client-setup": "Podešavanje klijenta",
     "client-onboarding": "Uvođenje klijenata",
     "sef": "SEF e-fakture",
+    "start": "Prijava kao",
+    "admin": "Administracija",
     "compliance-calendar": "Kalendar obaveza",
     "financial-statements": "Finansijski izveštaji"
   },
@@ -156,5 +158,42 @@
     "cheatTitle": "Podsetnik na jednoj strani",
     "print": "Odštampaj podsetnik",
     "faqTitle": "Česta pitanja"
+  },
+  "access": {
+    "signIn": "Prijava",
+    "switch": "Promeni",
+    "admin": "Glavni administrator",
+    "myCompany": "Moje preduzeće",
+    "firmRole": {
+      "accountant": "Računovođa",
+      "reviewer": "Kontrolor",
+      "partner": "Partner agencije",
+      "cfo": "Finansijski direktor"
+    },
+    "clientRole": {
+      "admin": "Administrator klijenta",
+      "cfo": "Finansijski direktor",
+      "user": "Korisnik klijenta"
+    },
+    "viewingAs": "Prikaz kao {{who}}",
+    "returnToAdmin": "Nazad na administraciju",
+    "noAccess": "Vaš administrator vam može dati pristup."
+  },
+  "demo": {
+    "tag": "Demo",
+    "tagLabel": "Demo, simulirani podaci: pročitajte napomenu",
+    "title": "Ovo je demo",
+    "points": [
+      "Sve što vidite je izmišljeno: preduzeća, ljudi, iznosi i dokumenti.",
+      "Veze sa drugim sistemima (ERP kao SAP ili NAV, SEF, banke, Poreska uprava) su simulirane. Ništa se nigde ne šalje.",
+      "Obračuni i pravila su pojednostavljeni. Nisu poreski ni pravni savet.",
+      "Demo pokazuje šta je moguće, a ne gotov proizvod. Stvarno rešenje se pravi prema vašim potrebama, procesima i sistemima.",
+      "Ono što ovde radite ostaje u ovom pregledaču. „Vrati početne podatke” na vrhu vraća početno stanje."
+    ],
+    "by": "Demo: Valentina Jemuović, Optivem",
+    "strip": "Izmišljeni podaci, simulirane veze, ništa se nigde ne šalje.",
+    "less": "Prikaži manje",
+    "more": "Pročitaj više",
+    "close": "Zatvori"
   }
 }

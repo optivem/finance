@@ -20,3 +20,4 @@
 .home-info { flex: none; margin-top: 24px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--t-primary); border-radius: 50%; background: var(--t-surface); color: var(--t-primary); font: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-style: italic; font-weight: 700; cursor: pointer; }
 .home-info:hover { background: var(--t-primary-subtle); }
 .home-info:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
+.home-who { margin: -8px 0 16px; font-weight: 600; overflow-wrap: anywhere; }

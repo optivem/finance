@@ -8,3 +8,4 @@ Every screen and every issue in this repo follows these constraints. Issues link
 - **Two languages:** English and Serbian (Cyrillic) throughout.
 - **Responsible AI:** AI suggests and flags, a person reviews and decides. Every AI suggestion shows its reason and confidence, and every decision is logged.
 - **Multi-client framing:** an accounting firm handling several invented clients, shown one row or card per client.
+- **Clearly a demo:** the start screen and home carry the demo notice (made-up data, simulated connections, nothing sent anywhere, simplified rules that are not tax or legal advice, what the demo is for, data stays in the browser) and every screen has the "Demo" tag in the header. Every screen keeps its simulated actions labelled with a one-line reminder next to the action (simulated sending, connection tests, SEF submission, uploads "stay in your browser", sign-in "no real login").

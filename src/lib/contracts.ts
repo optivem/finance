@@ -84,6 +84,15 @@ export type SetupDto = ScreenDto<SetupData, SetupState>;
 /** Client onboarding: task changes, KYC answers and onboarded marks per client, with one decision log. */
 export type OnbDto = ScreenDto<OnbData, OnbState>;
 
+// ---- Super administrator (#89): users, connectors and the access log (sign-ins, company switches, view-as, user and connector changes) ----
+import type { User } from "./users";
+import type { Connection } from "./connectors";
+export interface AdminData { users: User[]; connections: Connection[]; statuses: typeof import("@/screens/admin/data").CLIENT_STATUS }
+/** One line of the admin log. `subject` is raw data (an id, a name, "name|sign-in"); the screen words it. */
+export interface AdminLogRow { at: Date; id: string; action: string; by: string; client?: string; subject: string; detail?: string }
+/** Decisions: `user:<id>` (a UserChange) and `conn:<id>` (a ConnState). */
+export type AdminState = DecisionsState<unknown, AdminLogRow>;
+export type AdminDto = ScreenDto<AdminData, AdminState>;
 // ---- SEF e-invoice lifecycle (#94) ----
 import type { Dec as SefDec, LogRow as SefLogRow } from "@/screens/sef/logic";
 /** SEF: e-invoicing systems and their status mapping, the clients' ERPs, outgoing and incoming invoices. */

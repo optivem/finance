@@ -8,6 +8,9 @@ import { LangSwitch } from "./LangSwitch";
 import { ModuleLink } from "./ModuleLink";
 import { ResetDemoButton } from "./ResetDemoDialog";
 import { useAutoUpdate } from "@/lib/autoUpdate";
+import { actingWho, useSession } from "@/lib/session";
+import { DemoTag } from "./DemoNotice";
+import { SessionChip, ViewAsBanner } from "./SessionChip";
 
 /** App shell: sidebar by business area on wide screens, top bar + drawer on phones. */
 export function Shell() {
@@ -20,6 +23,12 @@ export function Shell() {
   const menuBtn = useRef<HTMLButtonElement>(null);
   const side = useRef<HTMLElement>(null);
   const seg = pathname.split("/").filter(Boolean)[0] ?? "";
+  const session = useSession();
+  const who = actingWho(session);
+  // The start screen (#88) has no sidebar: at /start/, and at / until somebody has signed in.
+  const bare = seg === "start" || (seg === "" && !session);
+  // A client sees only the client's pages; the firm, the admin and a visitor who has not signed in see every module.
+  const clientNav = who?.side === "client" ? ["client-view", ...(who.role === "cfo" ? ["cfo-dashboard"] : [])] : null;
 
   const toggle = useCallback((v: boolean) => {
     setOpen(v);
@@ -48,10 +57,14 @@ export function Shell() {
   );
 
   return (
-    <div className={`shell${open ? " open" : ""}`}>
+    <div className={`shell${open ? " open" : ""}${bare ? " bare" : ""}`}>
       <header className="shell-bar">
         <button ref={menuBtn} type="button" className="shell-menu" aria-controls="shellSide" aria-expanded={open} aria-label={t("shell.menu")} onClick={() => toggle(!open)}>☰</button>
         {brand}
+        <div className="shell-sess">
+          <DemoTag />
+          {seg !== "start" && <SessionChip />}
+        </div>
         <button type="button" className="shell-info" aria-label={t("shell.about")} title={t("shell.about")} onClick={() => setTopic(topicForPath(pathname, Object.keys(topics)))}>
           <i aria-hidden="true">ⓘ</i><span>{t("shell.about")}</span>
         </button>
@@ -61,11 +74,13 @@ export function Shell() {
       <aside className="shell-side" id="shellSide" ref={side}>
         {brand}
         <nav className="shell-nav" aria-label={t("shell.modules")}>
-          <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/" end>{t("shell.overview")}</NavLink>
-          {AREAS.map((a) => (
+          {!clientNav && <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/" end>{t("shell.overview")}</NavLink>}
+          {who?.side === "client" && who.role === "admin" && <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/client-view/company/">{t("access.myCompany")}</NavLink>}
+          {session?.who.side === "admin" && <ModuleLink slug="admin" className={`shell-item${seg === "admin" ? " cur" : ""}`} aria-current={seg === "admin" ? "page" : undefined}>{t("modules.admin")}</ModuleLink>}
+          {AREAS.map((a) => clientNav && !MODULES.some((m) => m.area === a && clientNav.includes(m.slug)) ? null : (
             <div key={a}>
               <div className="shell-group">{t(`areas.${a}`)}</div>
-              {MODULES.filter((m) => m.area === a).map((m) => {
+              {MODULES.filter((m) => m.area === a && (!clientNav || clientNav.includes(m.slug))).map((m) => {
                 const here = seg === m.slug;
                 const exists = screenSlugs.includes(m.slug);
                 return exists
@@ -77,7 +92,7 @@ export function Shell() {
         </nav>
       </aside>
       <div className="shell-scrim" onClick={() => setOpen(false)} />
-      <div className="shell-main"><Suspense fallback={null}><Outlet /></Suspense></div>
+      <div className="shell-main"><ViewAsBanner /><Suspense fallback={null}><Outlet /></Suspense></div>
       <ExplainerDialog topic={topic} onTopic={setTopic} onClose={() => setTopic(null)} />
     </div>
   );

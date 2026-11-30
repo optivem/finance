@@ -1,0 +1,42 @@
+{
+  "title": "Sign in as",
+  "lead": "Who are you? Pick one and the demo opens your own start page.",
+  "noLogin": "Demo, no real login: no password, no e-mail, made-up names.",
+  "current": "You are signed in as {{who}}.",
+  "continue": "Continue",
+  "deepLinks": "Links straight to a screen still open that screen without this page.",
+  "firm": {
+    "title": "Accounting firm",
+    "sub": "{{firm}}: the accountants' workspace",
+    "pick": "Who are you at the firm?"
+  },
+  "client": {
+    "title": "Client",
+    "sub": "A company the firm keeps the books for",
+    "company": "Your company",
+    "person": "Who are you at {{company}}?",
+    "role": {
+      "admin": "Owner (client admin)",
+      "cfo": "CFO",
+      "user": "Office assistant (client user)"
+    }
+  },
+  "admin": {
+    "title": "Super administrator",
+    "sub": "Runs the system for the firm: users, clients and connections"
+  },
+  "hint": {
+    "firm": {
+      "accountant": "prepares and posts entries",
+      "reviewer": "reviews and approves",
+      "partner": "runs the firm",
+      "cfo": "the firm's own finances"
+    },
+    "client": {
+      "admin": "sees everything, approves, manages users",
+      "cfo": "numbers, approvals, CFO dashboard",
+      "user": "to-dos and uploads"
+    },
+    "admin": "users, clients, connections, audit log"
+  }
+}

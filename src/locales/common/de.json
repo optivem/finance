@@ -40,6 +40,8 @@
     "client-setup": "Mandanten-Einrichtung",
     "client-onboarding": "Mandantenaufnahme",
     "sef": "SEF-E-Rechnungen",
+    "start": "Anmelden als",
+    "admin": "Administration",
     "compliance-calendar": "Fristenkalender",
     "financial-statements": "Finanzberichte"
   },
@@ -156,5 +158,42 @@
     "cheatTitle": "Spickzettel auf einer Seite",
     "print": "Spickzettel drucken",
     "faqTitle": "Häufig gestellte Fragen"
+  },
+  "access": {
+    "signIn": "Anmelden",
+    "switch": "Wechseln",
+    "admin": "Super-Administrator",
+    "myCompany": "Mein Unternehmen",
+    "firmRole": {
+      "accountant": "Buchhalterin",
+      "reviewer": "Prüfer",
+      "partner": "Partnerin",
+      "cfo": "CFO"
+    },
+    "clientRole": {
+      "admin": "Mandanten-Admin",
+      "cfo": "CFO",
+      "user": "Mandanten-Nutzer"
+    },
+    "viewingAs": "Ansicht als {{who}}",
+    "returnToAdmin": "Zurück zur Administration",
+    "noAccess": "Ihr Administrator kann Ihnen Zugriff geben."
+  },
+  "demo": {
+    "tag": "Demo",
+    "tagLabel": "Demo, simulierte Daten: Demo-Hinweis lesen",
+    "title": "Dies ist eine Demo",
+    "points": [
+      "Alles, was Sie sehen, ist erfunden: Unternehmen, Personen, Beträge und Belege.",
+      "Verbindungen zu anderen Systemen (ERP wie SAP oder NAV, SEF, Banken, Steuerbehörden) sind simuliert. Es wird nichts versendet.",
+      "Berechnungen und Regeln sind vereinfacht. Sie sind keine Steuer- oder Rechtsberatung.",
+      "Die Demo zeigt, was möglich ist, kein fertiges Produkt. Eine echte Umsetzung wird um Ihre eigenen Anforderungen, Abläufe und Systeme herum gestaltet.",
+      "Was Sie hier tun, bleibt in diesem Browser. „Demo-Daten zurücksetzen“ oben stellt die Ausgangsdaten wieder her."
+    ],
+    "by": "Demo von Valentina Jemuović, Optivem",
+    "strip": "Erfundene Daten, simulierte Verbindungen, es wird nichts versendet.",
+    "less": "Weniger anzeigen",
+    "more": "Mehr lesen",
+    "close": "Schließen"
   }
 }

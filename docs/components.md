@@ -55,6 +55,17 @@ shadcn/ui style `Button` (variants via `buttonVariants`) and `Dialog`.
 
 `Shell` (sidebar, top bar and drawer on phones), `LangSwitch`, `ClientStrip`, `ExplainerDialog` (topic panel, address bar carries `#topics/<id>`), `ResetDemoButton` (confirmation dialog), `ModuleLink` and `Flags`.
 
+- `SessionChip` (header: who is signed in, the name only on phones, and **Switch** back to the start screen; "Sign in" when nobody is), `ViewAsBanner` (while the super administrator views as someone: "Viewing as … / Return to admin"), `whoParts` / `useWhoText` (role and organisation in words).
+- `DemoNotice` (#114: the notice panel on the start screen and home; it can shrink to a one-line strip but never disappears) and `DemoTag` (the "Demo" tag in the header on every screen, opening the same text in a dialog). Strings under `demo.*` in `common`.
+
+## Sign-in, users and connectors (`src/lib/session.ts`, `src/lib/users.ts`, `src/lib/connectors.ts`)
+
+- **Sign-in (#88, #89):** simulated, no credentials. `useSession()` reads the choice kept in localStorage under `demo-signin` (like the language; "Reset demo data" does not touch it). `Who` is the firm (accountant, reviewer, partner, firm CFO), a client (`company` c1/c3/c5 and role client admin, CFO or client user) or the super administrator; `viewingAs` is set while the admin views as someone. `actingWho(session)` is whose eyes a screen uses, `companyScope(session)` the client company to scope to, `landingOf(who)` where a sign-in lands. `signIn`, `startViewAs`, `stopViewAs` and `logCompanySwitch` write to the system audit log (`POST /api/admin/decisions`, entries only). A firm sign-in also sets the Roles screen's `demo-role` (reviewer = approver, partner = owner, firm CFO = read-only advisor).
+- The start screen is `src/screens/start/` (`/start/`, and `/` until someone signs in); it and `admin` are listed in `ACCESS_SCREENS` in the registry, outside the module lists. Deep links open their screen without the start screen. Client roles see only their pages in the sidebar; `/` sends a client to their landing page.
+- **Users:** `USERS`, `usersNow(decisions, list)` (saved changes `user:<id>` applied), `whoOf(user)`. `UsersPanel` (`src/screens/admin/Users.tsx`) is the one users list with invite, change role and disable, used by the admin for everybody and by a client admin on My company (`/client-view/company/`) for their company. Validation messages name the value seen and what was expected.
+- **Connectors:** `CONNECTIONS` (one per client × system, scripted statuses), `connViews(decisions, list)` (status now, last 10 runs, last successful sync, next run), `retryRun` (scripted "Retry now"), `failedLast24h`. Saved per connection as `conn:<id>` in the admin state. Read by the admin's Connectors tab and, read-only, by My company; later screens (connector configuration, failed imports) reuse it.
+- `GET /api/admin` returns users, connections and client statuses plus the admin's log; `GET /api/system-log` returns every saved screen's decision log for the admin's read-only system audit log.
+
 ## API client, mocks and persistence (`src/lib/api.ts`, `src/mocks/`)
 
 Screens never import their data modules for state; they call `/api/...` through the typed client.

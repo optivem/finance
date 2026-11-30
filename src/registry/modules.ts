@@ -27,3 +27,9 @@ export const MODULES: readonly ModuleEntry[] = [
 ];
 
 export const AREAS: readonly Area[] = ["pay", "cash", "tax", "close", "ctrl"];
+
+/**
+ * Screens kept out of the module lists (sidebar groups, home, explainer): the "Sign in as" start screen (#88) and the
+ * super administrator's page (#89). The shell links them itself: "Switch" in the header, and an Administration item for the admin.
+ */
+export const ACCESS_SCREENS: readonly { slug: string }[] = [{ slug: "start" }, { slug: "admin" }];

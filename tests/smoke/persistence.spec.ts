@@ -133,3 +133,39 @@ test('client view: an upload, approval and answer reach the accountant side and 
   await expect.poll(() => badge('firm')).toBe(0);
   expect(errors).toEqual([]);
 });
+
+// Sign-in (#88, #89): the start screen on a first visit, a client lands on their own company, the admin's actions reach the system log.
+test('sign in: start screen, client company, admin connector retry and view-as are logged', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-card]')).toHaveCount(3);
+  await expect(page.locator('[data-demo-notice]')).toHaveCount(1);
+
+  await page.locator('[data-card=client]').click();
+  await page.locator('[data-company=c3]').click();
+  await page.locator('[data-person=client-user]').click();
+  await expect(page).toHaveURL(/\/client-view\/$/);
+  await expect(page.locator('.cv-brand')).toContainText('Hotel Obala');
+  await expect(page.locator('[data-sec=numbers]')).toHaveCount(0);
+  await expect(page.locator('[data-locked]')).toHaveCount(1);
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('.shell-who')).toContainText('Luka');
+
+  await page.locator('[data-switch]').click();
+  await page.locator('[data-card=admin]').click();
+  await page.locator('[data-person=admin]').click();
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.locator('nav#steps button').nth(2).click();
+  await page.locator('[data-conn=k06] summary').click();
+  await page.locator('[data-retry=k06]').click();
+  await page.locator('nav#steps button').nth(0).click();
+  await page.locator('[data-viewas-user=u-c1-admin]').click();
+  await expect(page.locator('[data-viewas]')).toBeVisible();
+  await page.locator('[data-return-admin]').click();
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await expect.poll(async () => ((await store(page))?.data.admin?.log ?? []).map((e: { action: string }) => e.action).sort().join(','))
+    .toBe(['retried', 'signedIn', 'signedIn', 'viewAs', 'viewAsEnd'].sort().join(','));
+  expect(errors).toEqual([]);
+});

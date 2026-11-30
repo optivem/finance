@@ -1,0 +1,180 @@
+{
+  "title": "Glavni administrator",
+  "notAdmin": "Niste prijavljeni kao glavni administrator. Strana se ipak prikazuje da biste mogli da istražite demo; dugmetom „Promeni” se prijavite kao administrator.",
+  "tabs": [
+    "Korisnici",
+    "Klijenti",
+    "Konektori",
+    "Sistemski dnevnik"
+  ],
+  "users": {
+    "title": "Korisnici",
+    "lead": "Svi koji mogu da se prijave: zaposleni u agenciji i ljudi kod klijenata. Pozovite, promenite ulogu ili isključite nekoga; „Prikaz kao” otvara demo njihovim očima.",
+    "kFirm": "Agencija i administrator",
+    "kClient": "Korisnici klijenata",
+    "kOff": "Isključeni",
+    "viewAsNote": "„Prikaz kao” na svakom ekranu prikazuje traku sa povratkom, a početak i kraj se upisuju u sistemski dnevnik.",
+    "allClients": "svi klijenti",
+    "sees": "vidi: {{clients}}",
+    "active": "Aktivan",
+    "disabled": "Isključen",
+    "invited": "Pozvan",
+    "role": "Uloga",
+    "disable": "Isključi",
+    "enable": "Uključi",
+    "viewAs": "Prikaz kao",
+    "noViewAs": "Isključeni korisnik ne može da se prikaže.",
+    "you": "Ovo ste vi.",
+    "inviteTitle": "Pozovite nekoga",
+    "inviteLead": "Simulirano: ne šalje se imejl i ne postavlja se lozinka. Osoba se pojavljuje na spisku.",
+    "name": "Ime i prezime",
+    "side": "Radi za",
+    "sideFirm": "Knjigovodstvenu agenciju",
+    "sideClient": "Preduzeće klijenta",
+    "company": "Preduzeće",
+    "inviteBtn": "Pozovi",
+    "simulated": "Simulirani poziv: ništa ne napušta vaš pregledač.",
+    "invitedNote": "{{name}} je pozvan.",
+    "errName": "Ime nije prihvaćeno: uneli ste „{{got}}”; očekuje se ime i prezime, dve reči od bar dva slova.",
+    "errTaken": "Ime nije prihvaćeno: „{{got}}” je već na spisku; očekuje se neko ko još nije korisnik."
+  },
+  "role": {
+    "admin": "Glavni administrator",
+    "accountant": "Računovođa",
+    "reviewer": "Kontrolor",
+    "partner": "Partner agencije",
+    "cfo": "Finansijski direktor (agencija)",
+    "client-admin": "Administrator klijenta",
+    "client-cfo": "Finansijski direktor (klijent)",
+    "client-user": "Korisnik klijenta"
+  },
+  "said": {
+    "invited": "{{name}} je pozvan.",
+    "roleChanged": "Uloga za {{name}} je promenjena.",
+    "disabled": "{{name}} je isključen.",
+    "enabled": "{{name}} je ponovo aktivan.",
+    "paused": "{{system}} za {{client}} je pauziran.",
+    "resumed": "{{system}} za {{client}} ponovo radi.",
+    "retried": {
+      "ok": "Ponovni pokušaj {{system}} za {{client}}: uspešno.",
+      "error": "Ponovni pokušaj {{system}} za {{client}}: opet neuspešno. Pogledajte predlog rešenja."
+    }
+  },
+  "clients": {
+    "title": "Klijenti",
+    "lead": "Svako preduzeće klijenta i njegov status u agenciji, sa putem do podešavanja i uvođenja.",
+    "st": {
+      "onboarding": "Uvođenje",
+      "active": "Aktivan",
+      "paused": "Pauziran"
+    },
+    "line": "korisnika: {{users}} · konektora: {{conns}}",
+    "attention_one": "{{count}} konektor traži pažnju",
+    "attention_few": "{{count}} konektora traže pažnju",
+    "attention_other": "{{count}} konektora traži pažnju"
+  },
+  "conn": {
+    "title": "Konektori",
+    "lead": "Jedan red po klijentu i sistemu: način povezivanja, status, poslednja uspešna sinhronizacija i sledeće pokretanje. Otvorite red za poslednjih 10 pokretanja.",
+    "kOk": "Konektori u redu",
+    "kWarn": "Upozorenja",
+    "kErr": "Greške",
+    "kFailed": "Neuspešna pokretanja u 24 č",
+    "paused_one": "Pauziran je {{count}} konektor.",
+    "paused_few": "Pauzirana su {{count}} konektora.",
+    "paused_other": "Pauzirano je {{count}} konektora.",
+    "simulated": "Simulirano: nijedan sistem se ne kontaktira; ponovni pokušaji daju unapred zadate rezultate.",
+    "fClient": "Klijent",
+    "fSystem": "Sistem",
+    "fStatus": "Status",
+    "all": "Svi",
+    "none": "Nijedan konektor ne odgovara filterima.",
+    "how": {
+      "api": "API",
+      "file": "Izvoz datoteke",
+      "schedule": "Zakazani uvoz"
+    },
+    "st": {
+      "ok": "U redu",
+      "warning": "Upozorenje",
+      "error": "Greška",
+      "paused": "Pauziran"
+    },
+    "lastOk": "Poslednja uspešna sinhronizacija",
+    "next": "Sledeće pokretanje",
+    "noNext": "nema dok je pauziran",
+    "records_one": "{{count}} zapis u poslednjem pokretanju",
+    "records_few": "{{count}} zapisa u poslednjem pokretanju",
+    "records_other": "{{count}} zapisa u poslednjem pokretanju",
+    "what": "Šta se desilo",
+    "fix": "Predlog rešenja",
+    "msg": {
+      "noRead": "Korisnik veze u sistemu {{system}} nema pravo čitanja faktura, pa se uvoz prekida.",
+      "late": "Poslednja datoteka izvoda banke stigla je kasno i mogla je da se pročita samo delimično.",
+      "onboarding": "Pauzirano dok traje uvođenje klijenta: veza sa SEF-om počinje kada se uvođenje završi."
+    },
+    "fixes": {
+      "noRead": "Zamolite administratora sistema {{system}} kod klijenta da dodeli pravo čitanja faktura, pa kliknite „Pokušaj ponovo”.",
+      "late": "Zamolite klijenta da ponovo izveze ceo izvod ili ponovo učitajte datoteku dugmetom „Pokušaj ponovo”.",
+      "onboarding": "Nastavite kada se uvođenje klijenta završi."
+    },
+    "retry": "Pokušaj ponovo",
+    "resume": "Nastavi",
+    "pause": "Pauziraj",
+    "runs": "Poslednjih 10 pokretanja",
+    "rTime": "Vreme (UTC)",
+    "rDur": "Trajanje",
+    "rRec": "Zapisi",
+    "rRes": "Rezultat",
+    "byHand": "ponovni pokušaj",
+    "secs_one": "{{count}} s",
+    "secs_few": "{{count}} s",
+    "secs_other": "{{count}} s",
+    "res": {
+      "ok": "U redu",
+      "partial": "Delimično",
+      "error": "Neuspešno"
+    },
+    "sys": {
+      "bank": "Izvodi banke",
+      "sef": "SEF e-fakture"
+    }
+  },
+  "log": {
+    "title": "Sistemski dnevnik",
+    "lead": "Svaka promena na svim ekranima, najnovija prva, samo za čitanje: dnevnici odluka ekrana zajedno sa prijavama, promenama preduzeća, „prikazom kao”, promenama korisnika i konektora.",
+    "fUser": "Osoba",
+    "everyone": "Svi",
+    "fClient": "Klijent",
+    "count_one": "{{count}} stavka",
+    "count_few": "{{count}} stavke",
+    "count_other": "{{count}} stavki",
+    "empty": "Nema rezultata.",
+    "access": "Pristup i administracija"
+  },
+  "act": {
+    "signedIn": "Prijava",
+    "switchedCompany": "Promena preduzeća",
+    "viewAs": "Početak prikaza kao",
+    "viewAsEnd": "Kraj prikaza kao",
+    "invited": "Pozvan",
+    "roleChanged": "Promena uloge",
+    "disabled": "Isključen",
+    "enabled": "Uključen",
+    "retried": "Ponovni pokušaj",
+    "paused": "Pauzirano",
+    "resumed": "Nastavljeno",
+    "confirmed": "Potvrđeno",
+    "rejected": "Odbijeno",
+    "undone": "Poništeno",
+    "approved": "Odobreno",
+    "accepted": "Prihvaćeno",
+    "edited": "Izmenjeno",
+    "uploaded": "Poslato",
+    "answered": "Odgovoreno",
+    "replied": "Odgovor",
+    "done": "Arhivirano",
+    "switched": "Promena preduzeća",
+    "other": "Promena"
+  }
+}

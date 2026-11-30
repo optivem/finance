@@ -19,7 +19,8 @@
     "accountant": "Računovođa",
     "approver": "Odobravalac",
     "advisor": "Savetnik (samo pregled)",
-    "ai": "AI asistent"
+    "ai": "AI asistent",
+    "admin": "Glavni administrator"
   },
   "acts": {
     "post": "Knjiženje",
@@ -32,7 +33,8 @@
     "accountant": "Priprema i knjiži stavke i ispravlja PDV šifre. Ne sme da pusti plaćanje; to radi odobravalac.",
     "approver": "Pušta plaćanja do limita. Iznad limita mora da potpiše i drugi odobravalac.",
     "advisor": "Može sve da pregleda, ali ništa ne može da menja.",
-    "ai": "Samo predlaže. Nema pravo odobravanja, pa svaki predlog čeka čoveka."
+    "ai": "Samo predlaže. Nema pravo odobravanja, pa svaki predlog čeka čoveka.",
+    "admin": "Vodi korisnike, klijente i veze. Ništa ne knjiži i ništa ne odobrava, pa nema limita. Prijavljuje se na početnoj strani."
   },
   "yes": "Da",
   "no": "Ne",

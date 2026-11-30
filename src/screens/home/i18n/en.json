@@ -30,5 +30,6 @@
     "arrow": "{{from}} → {{to}}",
     "note": "An estimate, not a promise. The accountant still reviews every AI suggestion, and the saving depends on how complete the clients' documents are. The default hours per client is the average planned hours of the six demo clients.",
     "mio": "{{n}}M RSD"
-  }
+  },
+  "signedIn": "Signed in as {{name}}, {{role}}, {{firm}}."
 }

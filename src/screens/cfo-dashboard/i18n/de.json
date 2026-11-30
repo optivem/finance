@@ -1,6 +1,11 @@
 {
   "appName": "CFO-Dashboard",
-  "steps": ["Mandanten", "Mandantenansicht", "Abweichungskommentare", "Management-Pack"],
+  "steps": [
+    "Mandanten",
+    "Mandantenansicht",
+    "Abweichungskommentare",
+    "Management-Pack"
+  ],
   "guard": "Die KI entwirft nur Kommentare. Sie bucht nie und ändert nie eine Zahl: Der Controller übernimmt, bearbeitet oder lehnt jeden Kommentar ab, und jede Entscheidung wird protokolliert.",
   "s0Title": "1. November 2026 je Mandant",
   "s0Lead": "Eine Karte je Mandant: die Kennzahlen gegenüber Budget und Oktober, jeweils mit einer Ampel. Öffnen Sie einen Mandanten, um den Verlauf und die Budgettabelle zu sehen.",
@@ -179,7 +184,20 @@
       }
     ]
   },
-  "months": ["Dez.", "Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov."],
+  "months": [
+    "Dez.",
+    "Jan.",
+    "Feb.",
+    "März",
+    "Apr.",
+    "Mai",
+    "Juni",
+    "Juli",
+    "Aug.",
+    "Sep.",
+    "Okt.",
+    "Nov."
+  ],
   "sectors": {
     "c1": "Landwirtschaft",
     "c2": "Gesundheitswesen",
@@ -227,5 +245,10 @@
     }
   },
   "kSaved": "Eingesparte Stunden in diesem Monat",
-  "flowTitle": "So funktioniert es"
+  "flowTitle": "So funktioniert es",
+  "scope": {
+    "lead": "Die Zahlen von {{name}} gegenüber dem Budget, mit KI-Kommentaren, die ein Mensch prüft.",
+    "note": "Sie sehen nur Ihr eigenes Unternehmen: {{name}}.",
+    "firmCfo": "CFO der Kanzlei: Die eigenen Finanzen der Kanzlei (Honorare vs. Stunden je Mandant, nicht abgerechnete Arbeit, Auslastung) kommen mit „Zeit und Abrechnung der Kanzlei“, das noch nicht gebaut ist. Bis dahin sehen Sie hier das Portfolio aller Mandanten."
+  }
 }

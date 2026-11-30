@@ -19,7 +19,8 @@
     "accountant": "Buchhalter",
     "approver": "Freigeber",
     "advisor": "Berater (nur Lesezugriff)",
-    "ai": "KI-Assistent"
+    "ai": "KI-Assistent",
+    "admin": "Super-Administrator"
   },
   "acts": {
     "post": "Buchung erfassen",
@@ -32,7 +33,8 @@
     "accountant": "Bereitet Buchungen vor und bucht sie, korrigiert USt-Codes. Gibt keine Zahlungen frei; das übernimmt ein Freigeber.",
     "approver": "Gibt Zahlungen bis zum Limit frei. Darüber muss zusätzlich ein zweiter Freigeber unterschreiben.",
     "advisor": "Darf alles einsehen und nichts ändern.",
-    "ai": "Macht nur Vorschläge. Sie hat kein Freigaberecht, daher wartet jeder Vorschlag auf eine Person."
+    "ai": "Macht nur Vorschläge. Sie hat kein Freigaberecht, daher wartet jeder Vorschlag auf eine Person.",
+    "admin": "Verwaltet Nutzer, Mandanten und Verbindungen. Bucht nichts und gibt nichts frei, daher gibt es kein Limit. Meldet sich auf der Startseite an."
   },
   "yes": "Ja",
   "no": "Nein",

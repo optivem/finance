@@ -2,7 +2,7 @@
 // The reference data of every screen (the typed modules in src/screens/*/data.ts) is imported here and only here;
 // screens get it from GET /api/<screen>. Only the viewer's saved state (decisions, audit log, ...) is stored (storage.ts).
 import type {
-  AutomationMapData, BankData, SetupData, OnbData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
+  AdminData, AutomationMapData, BankData, SetupData, OnbData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
 } from "@/lib/contracts";
 import type { FsData } from "@/lib/contracts";
 import { LIMIT, PERMS } from "@/screens/roles/roles";
@@ -17,6 +17,9 @@ import * as clientView from "@/screens/client-view/data";
 import * as clientSetup from "@/screens/client-setup/data";
 import * as clientOnboarding from "@/screens/client-onboarding/data";
 import { PROCESSES } from "@/screens/automation-map/data";
+import { USERS } from "@/lib/users";
+import { CONNECTIONS } from "@/lib/connectors";
+import { CLIENT_STATUS } from "@/screens/admin/data";
 import * as sef from "@/screens/sef/data";
 import type { SefData } from "@/lib/contracts";
 import * as compliance from "@/screens/compliance-calendar/data";
@@ -26,7 +29,7 @@ import * as fs from "@/screens/financial-statements/data";
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "sef", "compliance-calendar", "financial-statements"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "admin", "sef", "compliance-calendar", "financial-statements"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -67,6 +70,8 @@ export const DATA = {
   "client-view": (): ClientViewData => ({ ...clientView }),
   "client-setup": (): SetupData => ({ ...clientSetup }),
   "client-onboarding": (): OnbData => ({ ...clientOnboarding }),
+  // Super administrator (#89): the users and the client connectors (shared lists in src/lib/users.ts and src/lib/connectors.ts).
+  admin: (): AdminData => ({ users: USERS, connections: CONNECTIONS, statuses: CLIENT_STATUS }),
   "automation-map": (): AutomationMapData => ({ processes: PROCESSES }),
   roles: (): RolesData => ({
     limit: LIMIT,

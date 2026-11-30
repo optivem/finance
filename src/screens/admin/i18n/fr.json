@@ -1,0 +1,175 @@
+{
+  "title": "Super-administrateur",
+  "notAdmin": "Vous n’êtes pas connecté en tant que super-administrateur. La page est affichée quand même pour explorer la démo ; utilisez « Changer » pour vous connecter en tant qu’administrateur.",
+  "tabs": [
+    "Utilisateurs",
+    "Clients",
+    "Connecteurs",
+    "Journal d’audit système"
+  ],
+  "users": {
+    "title": "Utilisateurs",
+    "lead": "Toutes les personnes qui peuvent se connecter : le personnel du cabinet et les personnes des clients. Invitez, changez un rôle ou désactivez ; « Voir en tant que » ouvre la démo avec leurs yeux.",
+    "kFirm": "Cabinet et admin",
+    "kClient": "Utilisateurs clients",
+    "kOff": "Désactivés",
+    "viewAsNote": "« Voir en tant que » affiche un bandeau sur chaque écran avec le retour ; le début et la fin sont inscrits au journal d’audit système.",
+    "allClients": "tous les clients",
+    "sees": "voit {{clients}}",
+    "active": "Actif",
+    "disabled": "Désactivé",
+    "invited": "Invité",
+    "role": "Rôle",
+    "disable": "Désactiver",
+    "enable": "Réactiver",
+    "viewAs": "Voir en tant que",
+    "noViewAs": "Un utilisateur désactivé ne peut pas être affiché.",
+    "you": "C’est vous.",
+    "inviteTitle": "Inviter quelqu’un",
+    "inviteLead": "Simulé : aucun e-mail n’est envoyé et aucun mot de passe n’est créé. La personne apparaît dans la liste.",
+    "name": "Prénom et nom",
+    "side": "Travaille pour",
+    "sideFirm": "Le cabinet comptable",
+    "sideClient": "Une entreprise cliente",
+    "company": "Entreprise",
+    "inviteBtn": "Inviter",
+    "simulated": "Invitation simulée : rien ne quitte votre navigateur.",
+    "invitedNote": "{{name}} a été invité.",
+    "errName": "Nom refusé : vous avez saisi « {{got}} » ; attendu : un prénom et un nom, deux mots d’au moins deux lettres chacun.",
+    "errTaken": "Nom refusé : « {{got}} » figure déjà dans la liste ; attendu : une personne qui n’est pas encore utilisatrice."
+  },
+  "role": {
+    "admin": "Super-administrateur",
+    "accountant": "Comptable",
+    "reviewer": "Réviseur",
+    "partner": "Associée",
+    "cfo": "DAF (cabinet)",
+    "client-admin": "Admin client",
+    "client-cfo": "DAF (client)",
+    "client-user": "Utilisateur client"
+  },
+  "said": {
+    "invited": "{{name}} a été invité.",
+    "roleChanged": "Rôle de {{name}} modifié.",
+    "disabled": "{{name}} est désactivé.",
+    "enabled": "{{name}} est de nouveau actif.",
+    "paused": "{{system}} pour {{client}} est en pause.",
+    "resumed": "{{system}} pour {{client}} reprend.",
+    "retried": {
+      "ok": "Nouvel essai {{system}} pour {{client}} : l’exécution a réussi.",
+      "error": "Nouvel essai {{system}} pour {{client}} : nouvel échec. Voir la correction proposée."
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "lead": "Chaque entreprise cliente et sa situation au cabinet, avec l’accès à sa configuration et à son intégration.",
+    "st": {
+      "onboarding": "Intégration",
+      "active": "Actif",
+      "paused": "En pause"
+    },
+    "line": "{{users}} utilisateurs · {{conns}} connecteurs",
+    "attention_one": "{{count}} connecteur demande de l’attention",
+    "attention_other": "{{count}} connecteurs demandent de l’attention"
+  },
+  "conn": {
+    "title": "Connecteurs",
+    "lead": "Une ligne par client et système : mode de connexion, statut, dernière synchronisation réussie et prochaine exécution. Ouvrez une ligne pour ses 10 dernières exécutions.",
+    "kOk": "Connecteurs OK",
+    "kWarn": "Avertissements",
+    "kErr": "Erreurs",
+    "kFailed": "Exécutions échouées sur 24 h",
+    "paused_one": "{{count}} connecteur est en pause.",
+    "paused_other": "{{count}} connecteurs sont en pause.",
+    "simulated": "Simulé : aucun système n’est contacté ; les nouveaux essais donnent des résultats prévus.",
+    "fClient": "Client",
+    "fSystem": "Système",
+    "fStatus": "Statut",
+    "all": "Tous",
+    "none": "Aucun connecteur ne correspond aux filtres.",
+    "how": {
+      "api": "API",
+      "file": "Export de fichier",
+      "schedule": "Import planifié"
+    },
+    "st": {
+      "ok": "OK",
+      "warning": "Avertissement",
+      "error": "Erreur",
+      "paused": "En pause"
+    },
+    "lastOk": "Dernière synchronisation réussie",
+    "next": "Prochaine exécution",
+    "noNext": "aucune pendant la pause",
+    "records_one": "{{count}} enregistrement à la dernière exécution",
+    "records_other": "{{count}} enregistrements à la dernière exécution",
+    "what": "Ce qui s’est passé",
+    "fix": "Correction proposée",
+    "msg": {
+      "noRead": "L’utilisateur de connexion dans {{system}} n’a pas le droit de lire les factures, donc l’import s’arrête.",
+      "late": "Le dernier fichier de relevé bancaire est arrivé en retard et n’a pu être lu qu’en partie.",
+      "onboarding": "En pause pendant l’intégration du client : la connexion SEF démarre une fois l’intégration terminée."
+    },
+    "fixes": {
+      "noRead": "Demandez à l’administrateur {{system}} du client d’accorder le droit de lecture sur les factures, puis « Réessayer ».",
+      "late": "Demandez au client d’exporter à nouveau le relevé complet, ou relisez le fichier avec « Réessayer ».",
+      "onboarding": "Reprenez-la quand l’intégration du client est terminée."
+    },
+    "retry": "Réessayer",
+    "resume": "Reprendre",
+    "pause": "Mettre en pause",
+    "runs": "10 dernières exécutions",
+    "rTime": "Heure (UTC)",
+    "rDur": "Durée",
+    "rRec": "Enregistrements",
+    "rRes": "Résultat",
+    "byHand": "nouvel essai",
+    "secs_one": "{{count}} s",
+    "secs_other": "{{count}} s",
+    "res": {
+      "ok": "OK",
+      "partial": "Partiel",
+      "error": "Échec"
+    },
+    "sys": {
+      "bank": "Relevés bancaires",
+      "sef": "E-factures SEF"
+    }
+  },
+  "log": {
+    "title": "Journal d’audit système",
+    "lead": "Chaque modification sur tous les écrans, la plus récente d’abord, en lecture seule : les journaux de décision des écrans avec les connexions, changements d’entreprise, « voir en tant que », modifications d’utilisateurs et de connecteurs.",
+    "fUser": "Personne",
+    "everyone": "Tout le monde",
+    "fClient": "Client",
+    "count_one": "{{count}} entrée",
+    "count_other": "{{count}} entrées",
+    "empty": "Aucun résultat.",
+    "access": "Accès et administration"
+  },
+  "act": {
+    "signedIn": "Connexion",
+    "switchedCompany": "Entreprise changée",
+    "viewAs": "Début de « voir en tant que »",
+    "viewAsEnd": "Fin de « voir en tant que »",
+    "invited": "Invité",
+    "roleChanged": "Rôle modifié",
+    "disabled": "Désactivé",
+    "enabled": "Réactivé",
+    "retried": "Nouvel essai",
+    "paused": "En pause",
+    "resumed": "Reprise",
+    "confirmed": "Confirmé",
+    "rejected": "Rejeté",
+    "undone": "Annulé",
+    "approved": "Validé",
+    "accepted": "Accepté",
+    "edited": "Modifié",
+    "uploaded": "Envoyé",
+    "answered": "Répondu",
+    "replied": "Réponse",
+    "done": "Classé",
+    "switched": "Entreprise changée",
+    "other": "Modification"
+  }
+}

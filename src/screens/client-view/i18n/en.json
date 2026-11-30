@@ -74,7 +74,8 @@
       "grace": "Only just late, no reminder yet"
     },
     "approve": "Yes, send the reminder",
-    "thanks": "Thank you. Your accountant will send the reminder."
+    "thanks": "Thank you. Your accountant will send the reminder.",
+    "none": "No customer is late right now."
   },
   "msg": {
     "title": "Messages with {{name}}",
@@ -84,7 +85,9 @@
     "empty": "Please write a few words first.",
     "send": "Send",
     "thanks": "Thank you. Your answer has been sent.",
-    "sent": "Reply sent to the client."
+    "sent": "Reply sent to the client.",
+    "none": "No messages for you yet.",
+    "own": "You see the questions asked of you."
   },
   "inbox": {
     "title": "Inbox from the client",
@@ -129,21 +132,35 @@
     "tUpload": "Document",
     "tMessage": "Question",
     "tBill": "Supplier invoice",
-    "tReminder": "Payment reminder"
+    "tReminder": "Payment reminder",
+    "switched": "Switched",
+    "tSwitch": "Company shown"
   },
   "footer": "Invented data: the accounting firm, the client and every document are made up. Uploaded files never leave your browser.",
   "data": {
     "req": {
       "r1": "fuel receipts for October",
-      "r2": "the invoice from Semenarna Polje for the November seed delivery"
+      "r2": "the invoice from Semenarna Polje for the November seed delivery",
+      "r3": "guest invoices from the reception system for November",
+      "r4": "the laundry contract for 2027",
+      "r5": "delivery notes for the Liman site",
+      "r6": "the signed annex to the Sava Tower contract"
     },
     "q": {
       "q1": "On 18 November you paid 84,000 RSD to Petar Marković. What was it for?",
       "q2": "Is the new mower used only on the farm, or also privately?",
-      "q0": "Should the payment from Nordfeld Agrar go to your EUR account?"
+      "q0": "Should the payment from Nordfeld Agrar go to your EUR account?",
+      "q3": "The card payment of 23,600 RSD on 21 November has no receipt. What was it for?",
+      "q4": "Are the new beds an investment or a repair of existing furniture?",
+      "q5": "Is the tourist tax for October already paid?",
+      "q6": "There is a cash withdrawal of 50,000 RSD on 19 November. Who took it and for what?",
+      "q7": "Should the advance from Sava Tower be invoiced in November or December?",
+      "q8": "Is the excavator still leased or already bought out?"
     },
     "a": {
-      "q0": "Yes, to the EUR account, as usual."
+      "q0": "Yes, to the EUR account, as usual.",
+      "q5": "Yes, paid on 15 November.",
+      "q8": "Bought out in October; the papers are in the office."
     }
   },
   "onb": {
@@ -157,5 +174,35 @@
     "none": "We have everything we need. Thank you!",
     "note": "Send them by email or bring them to the office; your accountant ticks each one off when it arrives.",
     "firmLink": "For the accountant: open client onboarding"
+  },
+  "leadClient": "Your company's page with your accountant: what they still need from you, your numbers in plain words, and your messages.",
+  "roleNote": "You are signed in as {{role}} of {{company}}",
+  "locked": {
+    "title": "Numbers, approvals and late-paying customers",
+    "text": "These are for your company's owner and CFO."
+  },
+  "company": {
+    "open": "My company: users, systems, details",
+    "title": "My company",
+    "lead": "Your company's users, the systems connected to your accountant and your company details.",
+    "preview": "Nobody is signed in: shown as the default company's administrator.",
+    "onlyAdmin": "The My company page is for your company's administrator.",
+    "back": "← Back to the client view",
+    "users": "Users",
+    "usersLead": "Invite colleagues, change their role or disable them. Simulated: nothing is sent, and every change goes to the system audit log.",
+    "systems": "Connected systems",
+    "systemsLead": "How your systems reach your accountant and how they are doing. Read-only: the firm's administrator manages the connections.",
+    "details": "Company details",
+    "name": "Name",
+    "city": "City",
+    "since": "Founded",
+    "staff": "Employees",
+    "period": "VAT return",
+    "accountant": "Accountant",
+    "periods": {
+      "monthly": "Monthly",
+      "quarterly": "Quarterly"
+    },
+    "madeUp": "Invented details: no real registry numbers."
   }
 }

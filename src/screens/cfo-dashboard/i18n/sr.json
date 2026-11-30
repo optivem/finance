@@ -245,5 +245,10 @@
     }
   },
   "kSaved": "Ušteđeno sati ovog meseca",
-  "flowTitle": "Kako radi"
+  "flowTitle": "Kako radi",
+  "scope": {
+    "lead": "Brojke preduzeća {{name}} u odnosu na budžet, sa komentarima veštačke inteligencije koje čovek pregleda.",
+    "note": "Vidite samo svoje preduzeće: {{name}}.",
+    "firmCfo": "Finansijski direktor agencije: finansije same agencije (naknade i sati po klijentu, nefakturisan rad, iskorišćenost) dolaze sa ekranom Vreme i naplata agencije, koji još nije napravljen. Do tada ovde vidite sve klijente."
+  }
 }

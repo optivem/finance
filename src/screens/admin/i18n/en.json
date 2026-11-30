@@ -1,0 +1,175 @@
+{
+  "title": "Super administrator",
+  "notAdmin": "You are not signed in as the super administrator. The page is shown anyway so the demo can be explored; use Switch to sign in as the administrator.",
+  "tabs": [
+    "Users",
+    "Clients",
+    "Connectors",
+    "System audit log"
+  ],
+  "users": {
+    "title": "Users",
+    "lead": "Everybody who can sign in: the firm's staff and the clients' people. Invite, change a role or disable someone; View as opens the demo through their eyes.",
+    "kFirm": "Firm staff and admin",
+    "kClient": "Client users",
+    "kOff": "Disabled",
+    "viewAsNote": "View as shows a banner on every screen with the way back, and both the start and the end are written to the system audit log.",
+    "allClients": "all clients",
+    "sees": "sees {{clients}}",
+    "active": "Active",
+    "disabled": "Disabled",
+    "invited": "Invited",
+    "role": "Role",
+    "disable": "Disable",
+    "enable": "Enable",
+    "viewAs": "View as",
+    "noViewAs": "A disabled user cannot be viewed as.",
+    "you": "This is you.",
+    "inviteTitle": "Invite someone",
+    "inviteLead": "Simulated: no e-mail is sent and no password is set. The person appears in the list.",
+    "name": "First and last name",
+    "side": "Works for",
+    "sideFirm": "The accounting firm",
+    "sideClient": "A client company",
+    "company": "Company",
+    "inviteBtn": "Invite",
+    "simulated": "Simulated invitation: nothing leaves your browser.",
+    "invitedNote": "{{name}} was invited.",
+    "errName": "Name not accepted: you entered “{{got}}”; expected a first and a last name, two words of at least two letters each.",
+    "errTaken": "Name not accepted: “{{got}}” is already in the list; expected someone who is not a user yet."
+  },
+  "role": {
+    "admin": "Super administrator",
+    "accountant": "Accountant",
+    "reviewer": "Reviewer",
+    "partner": "Partner",
+    "cfo": "CFO (firm)",
+    "client-admin": "Client admin",
+    "client-cfo": "CFO (client)",
+    "client-user": "Client user"
+  },
+  "said": {
+    "invited": "{{name}} was invited.",
+    "roleChanged": "Role of {{name}} changed.",
+    "disabled": "{{name}} is disabled.",
+    "enabled": "{{name}} is active again.",
+    "paused": "{{system}} for {{client}} is paused.",
+    "resumed": "{{system}} for {{client}} runs again.",
+    "retried": {
+      "ok": "Retry of {{system}} for {{client}}: the run succeeded.",
+      "error": "Retry of {{system}} for {{client}}: it failed again. See the suggested fix."
+    }
+  },
+  "clients": {
+    "title": "Clients",
+    "lead": "Every client company and where it stands with the firm, with the way into its setup and onboarding.",
+    "st": {
+      "onboarding": "Onboarding",
+      "active": "Active",
+      "paused": "Paused"
+    },
+    "line": "{{users}} users · {{conns}} connectors",
+    "attention_one": "{{count}} connector needs attention",
+    "attention_other": "{{count}} connectors need attention"
+  },
+  "conn": {
+    "title": "Connectors",
+    "lead": "One row per client and system: how it connects, its status, the last successful sync and the next run. Open a row for its last 10 runs.",
+    "kOk": "Connectors OK",
+    "kWarn": "Warnings",
+    "kErr": "Errors",
+    "kFailed": "Failed runs in the last 24 h",
+    "paused_one": "{{count}} connector is paused.",
+    "paused_other": "{{count}} connectors are paused.",
+    "simulated": "Simulated: no system is reached; retries give scripted results.",
+    "fClient": "Client",
+    "fSystem": "System",
+    "fStatus": "Status",
+    "all": "All",
+    "none": "No connector matches the filters.",
+    "how": {
+      "api": "API",
+      "file": "File export",
+      "schedule": "Scheduled import"
+    },
+    "st": {
+      "ok": "OK",
+      "warning": "Warning",
+      "error": "Error",
+      "paused": "Paused"
+    },
+    "lastOk": "Last successful sync",
+    "next": "Next run",
+    "noNext": "none while paused",
+    "records_one": "{{count}} record last run",
+    "records_other": "{{count}} records last run",
+    "what": "What happened",
+    "fix": "Suggested fix",
+    "msg": {
+      "noRead": "The connection user in {{system}} has no read rights for the invoices, so the import stops.",
+      "late": "The last bank statement file arrived late and only part of it could be read.",
+      "onboarding": "Paused while the client is being taken on: the SEF connection starts once onboarding is finished."
+    },
+    "fixes": {
+      "noRead": "Ask the client's {{system}} administrator to grant read rights for the invoices, then use Retry now.",
+      "late": "Ask the client to export the full statement again, or use Retry now to read the file again.",
+      "onboarding": "Resume it when the client's onboarding is complete."
+    },
+    "retry": "Retry now",
+    "resume": "Resume",
+    "pause": "Pause",
+    "runs": "Last 10 runs",
+    "rTime": "Time (UTC)",
+    "rDur": "Duration",
+    "rRec": "Records",
+    "rRes": "Result",
+    "byHand": "retry",
+    "secs_one": "{{count}} s",
+    "secs_other": "{{count}} s",
+    "res": {
+      "ok": "OK",
+      "partial": "Partial",
+      "error": "Failed"
+    },
+    "sys": {
+      "bank": "Bank statements",
+      "sef": "SEF e-invoices"
+    }
+  },
+  "log": {
+    "title": "System audit log",
+    "lead": "Every change across the screens, newest first, read-only: the screens' own decision logs together with sign-ins, company switches, view-as, user and connector changes.",
+    "fUser": "Person",
+    "everyone": "Everyone",
+    "fClient": "Client",
+    "count_one": "{{count}} entry",
+    "count_other": "{{count}} entries",
+    "empty": "Nothing matches.",
+    "access": "Access and administration"
+  },
+  "act": {
+    "signedIn": "Signed in",
+    "switchedCompany": "Switched company",
+    "viewAs": "View as started",
+    "viewAsEnd": "View as ended",
+    "invited": "Invited",
+    "roleChanged": "Role changed",
+    "disabled": "Disabled",
+    "enabled": "Enabled",
+    "retried": "Retried",
+    "paused": "Paused",
+    "resumed": "Resumed",
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
+    "undone": "Undone",
+    "approved": "Approved",
+    "accepted": "Accepted",
+    "edited": "Edited",
+    "uploaded": "Uploaded",
+    "answered": "Answered",
+    "replied": "Replied",
+    "done": "Filed",
+    "switched": "Switched company",
+    "other": "Change"
+  }
+}

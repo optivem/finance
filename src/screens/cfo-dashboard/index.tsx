@@ -22,6 +22,7 @@ import type { CfoDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decision, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
 import { GmChart, RevChart } from "./Charts";
+import { actingWho, useSession } from "@/lib/session";
 import "./style.css";
 
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
@@ -36,12 +37,18 @@ const UNITS = {
 };
 
 function Dashboard({ dto }: { dto: CfoDto }) {
-  bindData(dto.data);
-  const { DATA, LOW_CONF } = dto.data;
+  // A client signed in (#88) sees only their own company; the firm (and a visitor who has not signed in) sees every client.
+  const who = actingWho(useSession());
+  const scope = who?.side === "client" ? who.company : null;
+  const firmCfo = who?.side === "firm" && who.role === "cfo";
+  const data = scope ? { ...dto.data, DATA: dto.data.DATA.filter((c) => c.id === scope) } : dto.data;
+  bindData(data);
+  const { DATA, LOW_CONF } = data;
   const { t } = useTranslation("cfo-dashboard");
   const { tx, locale, lang } = useTx();
   const U = UNITS[lang];
-  const [cur, setCur] = useState<ClientId>("c1");
+  const [picked, setCur] = useState<ClientId>("c1");
+  const cur: ClientId = scope ?? picked;
   const [editing, setEditing] = useState<string | null>(null);
   const { decisions: dec, log, decide: put, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first
 
@@ -97,7 +104,9 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     const c = counts(dec), th = totalHours(dec);
     return (
       <>
-        <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
+        <StepHeading title={t("s0Title")} lead={scope ? t("scope.lead", { name: name(scope) }) : t("s0Lead")} />
+        {scope && <p className="cf-scope" data-scope={scope}>{t("scope.note", { name: name(scope) })}</p>}
+        {firmCfo && <p className="cf-scope" data-firm-cfo>{t("scope.firmCfo")}</p>}
         <KpiTiles items={[
           { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
           { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), tone: "good" },
@@ -131,7 +140,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     return (
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
-        <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />
+        {!scope && <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />}
         <ul className="krs wide">{k.map(kpiItem)}</ul>
         <InsightLines items={[
           { id: `${c.id}-rev`, label: `${nm} · ${t("kpi.rev")}`, text: t("ins.rev", { name: nm, v: M(rev.act), b: delta(rev, rev.bud), o: delta(rev, rev.oct) }),
@@ -185,7 +194,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
         <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
-        <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />
+        {!scope && <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />}
         <div className="ai-list">
           {!fl.length && <div className="card clear-note"><p><span aria-hidden="true">✓</span> {t("s2None")}</p></div>}
           {fl.map((f) => {

@@ -245,5 +245,10 @@
     }
   },
   "kSaved": "Hours saved this month",
-  "flowTitle": "How it works"
+  "flowTitle": "How it works",
+  "scope": {
+    "lead": "The figures of {{name}} against its budget, with AI comments a person reviews.",
+    "note": "You see your own company only: {{name}}.",
+    "firmCfo": "Firm CFO: the firm's own finances (fees vs. hours per client, unbilled work, utilisation) come with Firm time and billing, which is not built yet. Until then you see the portfolio of every client here."
+  }
 }

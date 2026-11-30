@@ -79,3 +79,4 @@ tr:has(.hotmark) td:first-child { box-shadow: inset 3px 0 0 var(--t-warn); }
 @media (max-width: 480px) { table.stack-table tr:has(.hotmark) { box-shadow: inset 3px 0 0 var(--t-warn); padding-left: 10px; } table.stack-table tr:has(.hotmark) td:first-child { box-shadow: none; } }
 .fav { color: var(--t-success); }
 .unfav { color: var(--t-danger); }
+.cf-scope { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-card); background: var(--t-info-bg); color: var(--t-ink); overflow-wrap: anywhere; }

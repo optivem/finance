@@ -40,6 +40,8 @@
     "client-setup": "Paramétrage client",
     "client-onboarding": "Intégration des clients",
     "sef": "E-factures SEF",
+    "start": "Se connecter en tant que",
+    "admin": "Administration",
     "compliance-calendar": "Calendrier des obligations",
     "financial-statements": "États financiers"
   },
@@ -156,5 +158,42 @@
     "cheatTitle": "Aide-mémoire d'une page",
     "print": "Imprimer l'aide-mémoire",
     "faqTitle": "Questions fréquentes"
+  },
+  "access": {
+    "signIn": "Se connecter",
+    "switch": "Changer",
+    "admin": "Super-administrateur",
+    "myCompany": "Mon entreprise",
+    "firmRole": {
+      "accountant": "Comptable",
+      "reviewer": "Réviseur",
+      "partner": "Associée",
+      "cfo": "DAF"
+    },
+    "clientRole": {
+      "admin": "Admin client",
+      "cfo": "DAF",
+      "user": "Utilisateur client"
+    },
+    "viewingAs": "Affichage en tant que {{who}}",
+    "returnToAdmin": "Retour à l’administration",
+    "noAccess": "Votre administrateur peut vous donner l’accès."
+  },
+  "demo": {
+    "tag": "Démo",
+    "tagLabel": "Démo, données simulées : lire l’avis de démo",
+    "title": "Ceci est une démo",
+    "points": [
+      "Tout ce que vous voyez est inventé : entreprises, personnes, montants et documents.",
+      "Les connexions à d’autres systèmes (ERP comme SAP ou NAV, SEF, banques, administrations fiscales) sont simulées. Rien n’est envoyé.",
+      "Les calculs et les règles sont simplifiés. Ce ne sont pas des conseils fiscaux ou juridiques.",
+      "La démo montre ce qui est possible, pas un produit fini. Une mise en œuvre réelle est conçue autour de vos propres besoins, processus et systèmes.",
+      "Ce que vous faites ici reste dans ce navigateur. « Réinitialiser les données de démo » en haut rétablit les données de départ."
+    ],
+    "by": "Démo par Valentina Jemuović, Optivem",
+    "strip": "Données inventées, connexions simulées, rien n’est envoyé.",
+    "less": "Réduire",
+    "more": "Lire la suite",
+    "close": "Fermer"
   }
 }

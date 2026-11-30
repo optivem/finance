@@ -1,0 +1,42 @@
+{
+  "title": "Anmelden als",
+  "lead": "Wer sind Sie? Wählen Sie, und die Demo öffnet Ihre eigene Startseite.",
+  "noLogin": "Demo, keine echte Anmeldung: kein Passwort, keine E-Mail, erfundene Namen.",
+  "current": "Sie sind angemeldet als {{who}}.",
+  "continue": "Weiter",
+  "deepLinks": "Direkte Links zu einer Seite öffnen diese Seite weiterhin ohne diesen Schritt.",
+  "firm": {
+    "title": "Steuerkanzlei",
+    "sub": "{{firm}}: der Arbeitsbereich der Buchhaltung",
+    "pick": "Wer sind Sie in der Kanzlei?"
+  },
+  "client": {
+    "title": "Mandant",
+    "sub": "Ein Unternehmen, dessen Bücher die Kanzlei führt",
+    "company": "Ihr Unternehmen",
+    "person": "Wer sind Sie bei {{company}}?",
+    "role": {
+      "admin": "Inhaber (Mandanten-Admin)",
+      "cfo": "CFO",
+      "user": "Büroassistenz (Mandanten-Nutzer)"
+    }
+  },
+  "admin": {
+    "title": "Super-Administrator",
+    "sub": "Betreibt das System für die Kanzlei: Nutzer, Mandanten und Verbindungen"
+  },
+  "hint": {
+    "firm": {
+      "accountant": "erfasst und bucht",
+      "reviewer": "prüft und gibt frei",
+      "partner": "leitet die Kanzlei",
+      "cfo": "die Finanzen der Kanzlei"
+    },
+    "client": {
+      "admin": "sieht alles, gibt frei, verwaltet Nutzer",
+      "cfo": "Zahlen, Freigaben, CFO-Dashboard",
+      "user": "Aufgaben und Uploads"
+    },
+    "admin": "Nutzer, Mandanten, Verbindungen, Protokoll"
+  }
+}

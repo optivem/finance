@@ -1,0 +1,42 @@
+{
+  "title": "Prijava kao",
+  "lead": "Ko ste vi? Izaberite i demo otvara vašu početnu stranu.",
+  "noLogin": "Demo, bez prave prijave: bez lozinke, bez imejla, izmišljena imena.",
+  "current": "Prijavljeni ste kao {{who}}.",
+  "continue": "Nastavi",
+  "deepLinks": "Linkovi direktno na neki ekran i dalje otvaraju taj ekran bez ove strane.",
+  "firm": {
+    "title": "Knjigovodstvena agencija",
+    "sub": "{{firm}}: radni prostor računovođa",
+    "pick": "Ko ste vi u agenciji?"
+  },
+  "client": {
+    "title": "Klijent",
+    "sub": "Preduzeće kome agencija vodi knjige",
+    "company": "Vaše preduzeće",
+    "person": "Ko ste vi u preduzeću {{company}}?",
+    "role": {
+      "admin": "Vlasnik (administrator klijenta)",
+      "cfo": "Finansijski direktor",
+      "user": "Administrativni saradnik (korisnik klijenta)"
+    }
+  },
+  "admin": {
+    "title": "Glavni administrator",
+    "sub": "Vodi sistem za agenciju: korisnike, klijente i veze"
+  },
+  "hint": {
+    "firm": {
+      "accountant": "priprema i knjiži",
+      "reviewer": "pregleda i odobrava",
+      "partner": "vodi agenciju",
+      "cfo": "finansije same agencije"
+    },
+    "client": {
+      "admin": "vidi sve, odobrava, upravlja korisnicima",
+      "cfo": "brojke, odobrenja, kontrolna tabla",
+      "user": "zadaci i slanje dokumenata"
+    },
+    "admin": "korisnici, klijenti, veze, dnevnik"
+  }
+}

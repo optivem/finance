@@ -1,6 +1,11 @@
 {
   "appName": "Tableau de bord du DAF",
-  "steps": ["Clients", "Vue client", "Commentaires d'écarts", "Pack de gestion"],
+  "steps": [
+    "Clients",
+    "Vue client",
+    "Commentaires d'écarts",
+    "Pack de gestion"
+  ],
   "guard": "L'IA ne fait que rédiger des commentaires. Elle ne comptabilise jamais et ne modifie jamais un chiffre : le contrôleur de gestion accepte, modifie ou rejette chaque commentaire, et chaque décision est consignée.",
   "s0Title": "1. Novembre 2026 par client",
   "s0Lead": "Une carte par client : les chiffres clés par rapport au budget et à octobre, chacun avec un feu tricolore. Ouvrez un client pour voir la tendance et le tableau budgétaire.",
@@ -179,7 +184,20 @@
       }
     ]
   },
-  "months": ["déc.", "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov."],
+  "months": [
+    "déc.",
+    "janv.",
+    "févr.",
+    "mars",
+    "avr.",
+    "mai",
+    "juin",
+    "juil.",
+    "août",
+    "sept.",
+    "oct.",
+    "nov."
+  ],
   "sectors": {
     "c1": "Agriculture",
     "c2": "Santé",
@@ -227,5 +245,10 @@
     }
   },
   "kSaved": "Heures gagnées ce mois-ci",
-  "flowTitle": "Comment cela fonctionne"
+  "flowTitle": "Comment cela fonctionne",
+  "scope": {
+    "lead": "Les chiffres de {{name}} face au budget, avec des commentaires IA qu’une personne vérifie.",
+    "note": "Vous ne voyez que votre propre entreprise : {{name}}.",
+    "firmCfo": "DAF du cabinet : les finances propres du cabinet (honoraires vs heures par client, travail non facturé, taux d’occupation) viendront avec « Temps et facturation du cabinet », pas encore construit. D’ici là, vous voyez ici le portefeuille de tous les clients."
+  }
 }

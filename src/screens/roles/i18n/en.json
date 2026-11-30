@@ -19,7 +19,8 @@
     "accountant": "Accountant",
     "approver": "Approver",
     "advisor": "Read-only advisor",
-    "ai": "AI assistant"
+    "ai": "AI assistant",
+    "admin": "Super administrator"
   },
   "acts": {
     "post": "Post entry",
@@ -32,7 +33,8 @@
     "accountant": "Prepares and posts entries and fixes VAT codes. Cannot release payments; an approver does.",
     "approver": "Releases payments up to the limit. Above it, a second approver must also sign.",
     "advisor": "Can look at everything and change nothing.",
-    "ai": "Only suggests. It holds no approval right, so every suggestion waits for a person."
+    "ai": "Only suggests. It holds no approval right, so every suggestion waits for a person.",
+    "admin": "Runs users, clients and connections. Posts nothing and approves nothing, so there is no limit to set. Signs in on the start screen."
   },
   "yes": "Yes",
   "no": "No",

@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
 import { NEW_CLIENTS, clientById, clientName, isNewClient, type NewClientId } from "@/lib/clients";
+import { CLIENT_PEOPLE, actingWho, isCompany, logCompanySwitch, useSession, type ClientRole, type CompanyId } from "@/lib/session";
+import { MyCompany } from "./MyCompany";
 import { api } from "@/lib/api";
 import type { ClientViewDto, OnbDto, ReminderDto } from "@/lib/contracts";
 import { clientRequests, inOnboarding } from "@/screens/client-onboarding/logic";
@@ -16,7 +18,7 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModuleLink } from "@/shell/ModuleLink";
 import type { Row as ReminderRow } from "@/screens/payment-reminders/logic";
 import {
-  billKey, bindData, clientReminders, D, doneKey, inbox, lateRows, newKey, owed, remKey, remStatus, sizeText, threads, todo,
+  billKey, bindData, clientReminders, CO, D, V, doneKey, inbox, lateRows, newKey, owed, remKey, remStatus, sizeText, threads, todo,
   type Dec, type Decs, type Extra, type LogAction, type LogRow, type Side, type Thread,
 } from "./logic";
 import "./style.css";
@@ -24,30 +26,46 @@ import "./style.css";
 const REM_TONE: Record<string, string> = { wait: "warn", ok: "approved", sent: "approved", held: "", plan: "", dispute: "rejected", grace: "" };
 
 function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; onb: OnbDto }) {
-  bindData(dto.data);
   const { t } = useTranslation("client-view");
+  // Who is looking (#88): a client sees only their own company and only what their role allows; the firm and a visitor
+  // who has not signed in can switch the company and see both sides.
+  const who = actingWho(useSession());
+  const signedClient = who?.side === "client" ? who : null;
+  const role: ClientRole = signedClient?.role ?? "admin";
+  const sees = { numbers: role !== "user", approvals: role !== "user", late: role !== "user", allMessages: role !== "user" };
   const { locale, tx } = useTx();
   const store = useDecisionStore<Dec, LogRow, Extra>({ saved: dto.state, save: api.clientView.save });
   const { decisions: decs, log, update } = store;
   const [side, setSide] = useState<Side>("client");
-  const [req, setReq] = useState<string>(D.REQUESTS[0].id);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [draftErr, setDraftErr] = useState<string | null>(null);
   const [flash, setFlash] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
   // Whose view: the regular client, or a new client in onboarding (#86) who sees only the documents still requested.
   const newIds = inOnboarding(onb);
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const asked = params.get("client");
-  const [viewOf, setViewOf] = useState<string>(asked && isNewClient(asked) && newIds.includes(asked) ? asked : D.CLIENT);
+  const [picked, setPicked] = useState<string>(asked && ((isNewClient(asked) && newIds.includes(asked)) || isCompany(asked)) ? asked : dto.data.CLIENT);
+  const viewOf = signedClient ? signedClient.company : picked;
+  const company: CompanyId = isCompany(viewOf) ? viewOf : "c1";
+  bindData(dto.data, company);
+  const [req, setReq] = useState<string>(V.requests[0].id);
+  const reqOk = req === "other" || V.requests.some((r) => r.id === req) ? req : V.requests[0].id;
+  const contact = signedClient?.name ?? CLIENT_PEOPLE[company].admin;
 
-  const client = clientById(D.CLIENT);
+  const client = clientById(CO);
   const accountant = client.work.who;
   const rows = clientReminders(rem);
-  const todoNow = todo(decs, rows);
-  const box = inbox(decs);
+  const allTodo = todo(decs, rows);
+  // A client user (office assistant) sees only the documents and the questions asked of them.
+  const todoNow = sees.approvals ? allTodo : (() => {
+    const questions = allTodo.questions.filter((th) => th.q.toUser);
+    return { ...allTodo, questions, bills: [], reminders: [], total: allTodo.missing.reduce((n, m) => n + m.left, 0) + questions.length };
+  })();
+  const invoices = new Set(rows.map((r) => r.inv.id));
+  const box = inbox(decs, invoices);
   const fresh = box.filter((i) => !i.done).length;
-  const thr = threads(decs);
+  const thr = threads(decs).filter((th) => sees.allMessages || th.q.toUser);
 
   // ---- Formatting ----
   const num = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
@@ -57,14 +75,16 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
   const stamp = (d: Date) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
   const size = (b: number) => sizeText(b, (n) => num(n, 1));
   const reqText = (id: string) => (id === "other" ? t("upload.other") : t(`data.req.${id}`));
-  const billOf = (id: string) => D.BILLS.find((b) => b.id === id)!;
+  const billOf = (id: string) => Object.values(D.VIEWS).flatMap((v) => v.bills).find((b) => b.id === id)!;
   const invOf = (id: string) => rows.find((r) => r.inv.id === id);
   const cust = (r: ReminderRow) => (r.customer.country === "RS" ? tx(r.customer.name) : r.customer.name);
-  const who = (s: Side) => (s === "client" ? tx(D.CONTACT) : tx(accountant));
+  const whoOf = (s: Side, by?: string) => (s === "client" ? tx(by ?? contact) : tx(accountant));
 
   // ---- Actions: each one changes the shared state and adds one line to the decision log ----
   const now = () => new Date();
-  const record = (key: string, dec: Dec | null, entry: Omit<LogRow, "at">, alsoDrop: string[] = []) => update((s) => {
+  const me = signedClient?.name ?? (who?.side === "firm" ? who.name : undefined);
+  const record = (key: string, dec: Dec | null, entry0: Omit<LogRow, "at">, alsoDrop: string[] = []) => update((s) => {
+    const entry = { ...entry0, client: CO, ...(entry0.side === "client" ? { by: signedClient?.name ?? contact } : me ? { by: me } : {}) };
     const decisions = { ...s.decisions } as Decs;
     if (dec) decisions[key] = dec; else delete decisions[key];
     for (const k of alsoDrop) delete decisions[k];
@@ -76,21 +96,22 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
     const f = files?.[0];
     if (!f) return;
     // The file itself stays in the browser: only its name and size are kept.
-    record(newKey("up"), { kind: "upload", req, name: f.name, size: f.size, at: now() }, { id: "upload", action: "uploaded", side: "client", subject: f.name });
+    const req = reqOk;
+    record(newKey("up"), { kind: "upload", req, name: f.name, size: f.size, at: now(), client: CO, by: contact }, { id: "upload", action: "uploaded", side: "client", subject: f.name });
     say(t("upload.sent", { name: f.name }));
     if (fileRef.current) fileRef.current.value = "";
-    const next = todo({ ...decs, tmp: { kind: "upload", req, name: f.name, size: f.size, at: now() } } as Decs, rows).missing[0];
+    const next = todo({ ...decs, tmp: { kind: "upload", req, name: f.name, size: f.size, at: now(), client: CO } } as Decs, rows).missing[0];
     if (next) setReq(next.req.id);
   };
   const pickFile = (forReq?: string) => { if (forReq) setReq(forReq); fileRef.current?.click(); };
-  const approveBill = (id: string) => { record(billKey(id), { kind: "approved", at: now() }, { id: billKey(id), action: "approved", side: "client", subject: billOf(id).number }); say(t("bills.thanks")); };
+  const approveBill = (id: string) => { record(billKey(id), { kind: "approved", at: now(), by: contact }, { id: billKey(id), action: "approved", side: "client", subject: billOf(id).number }); say(t("bills.thanks")); };
   const undoBill = (id: string) => record(billKey(id), null, { id: billKey(id), action: "undone", side: "client", subject: billOf(id).number }, [doneKey(billKey(id))]);
-  const approveRem = (r: ReminderRow) => { record(remKey(r.inv.id), { kind: "approved", at: now() }, { id: remKey(r.inv.id), action: "approved", side: "client", subject: r.inv.number }); say(t("late.thanks")); };
+  const approveRem = (r: ReminderRow) => { record(remKey(r.inv.id), { kind: "approved", at: now(), by: contact }, { id: remKey(r.inv.id), action: "approved", side: "client", subject: r.inv.number }); say(t("late.thanks")); };
   const undoRem = (r: ReminderRow) => record(remKey(r.inv.id), null, { id: remKey(r.inv.id), action: "undone", side: "client", subject: r.inv.number }, [doneKey(remKey(r.inv.id))]);
   const send = (q: string, from: Side) => {
     const text = (drafts[`${from}:${q}`] ?? "").trim();
     if (!text) { setDraftErr(`${from}:${q}`); return; }
-    record(newKey("msg"), { kind: "message", q, from, text, at: now() }, { id: q, action: from === "client" ? "answered" : "replied", side: from, subject: q });
+    record(newKey("msg"), { kind: "message", q, from, text, at: now(), ...(from === "client" ? { by: contact } : {}) }, { id: q, action: from === "client" ? "answered" : "replied", side: from, subject: q });
     setDrafts((d) => ({ ...d, [`${from}:${q}`]: "" }));
     setDraftErr(null);
     say(from === "client" ? t("msg.thanks") : t("msg.sent"));
@@ -106,7 +127,7 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
         <ol className="cv-msgs">
           {th.msgs.map((m) => (
             <li key={m.key} className={`cv-msg ${m.from === as ? "mine" : ""}`}>
-              <small className="muted">{m.from === as ? t("msg.you") : who(m.from)} · {stamp(m.at)}</small>
+              <small className="muted">{m.from === as ? t("msg.you") : whoOf(m.from, m.by)} · {stamp(m.at)}</small>
               <p>{m.seed ? t(m.seed) : m.text}</p>
             </li>
           ))}
@@ -156,7 +177,9 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
             <small>{t("brandFor", { client: tx(client.name) })}</small>
           </div>
         </header>
-        <p className="cv-hello"><b>{t("hello", { name: tx(D.CONTACT.split(" ")[0]) })}</b> {todoNow.total ? t("todoCount", { count: todoNow.total }) : t("allClear")}</p>
+        <p className="cv-hello"><b>{t("hello", { name: tx(contact.split(" ")[0]) })}</b> {todoNow.total ? t("todoCount", { count: todoNow.total }) : t("allClear")}</p>
+        {signedClient && <p className="cv-role small" data-cv-role={role}>{t("roleNote", { role: t(`common:access.clientRole.${role}`), company: tx(client.name) })}</p>}
+        {role === "admin" && <p className="cv-mine"><Link className="cv-btn cv-link" to="/client-view/company/" data-my-company>{t("company.open")}</Link></p>}
 
         <section className="card cv-sec" id="cv-todo" aria-labelledby="cv-todo-h">
           <h3 id="cv-todo-h">{t("todoTitle")}</h3>
@@ -187,9 +210,9 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
               </li>
             )}
           </ul>
-          {D.BILLS.some((b) => decs[billKey(b.id)]) && (
+          {sees.approvals && V.bills.some((b) => decs[billKey(b.id)]) && (
             <ul className="cv-list cv-done-list">
-              {D.BILLS.filter((b) => decs[billKey(b.id)]).map((b) => (
+              {V.bills.filter((b) => decs[billKey(b.id)]).map((b) => (
                 <li key={b.id} className="cv-item done">
                   <p><span className="tag approved">{t("bills.ok")}</span> {tx(b.supplier)} · {rsd(b.amount)}</p>
                   <Button variant="link" onClick={() => undoBill(b.id)}>{t("common:template.undo")}</Button>
@@ -204,8 +227,8 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
           <p className="muted small">{t("upload.lead")}</p>
           <div className="cv-field">
             <label htmlFor="cv-req">{t("upload.what")}</label>
-            <select id="cv-req" value={req} onChange={(e) => setReq(e.target.value)}>
-              {D.REQUESTS.map((r) => <option key={r.id} value={r.id}>{reqText(r.id)}</option>)}
+            <select id="cv-req" value={reqOk} onChange={(e) => setReq(e.target.value)}>
+              {V.requests.map((r) => <option key={r.id} value={r.id}>{reqText(r.id)}</option>)}
               <option value="other">{t("upload.other")}</option>
             </select>
           </div>
@@ -221,20 +244,27 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
           )}
         </section>
 
-        <section className="card cv-sec" aria-labelledby="cv-num-h">
+        {!sees.numbers && (
+          <section className="card cv-sec cv-locked" aria-labelledby="cv-lock-h" data-locked>
+            <h3 id="cv-lock-h">{t("locked.title")}</h3>
+            <p className="muted">{t("locked.text")} <b>{t("common:access.noAccess")}</b></p>
+          </section>
+        )}
+        {sees.numbers && <section className="card cv-sec" aria-labelledby="cv-num-h" data-sec="numbers">
           <h3 id="cv-num-h">{t("numbers.title")}</h3>
           <p className="muted small">{t("numbers.asOf", { date: day(D.AS_OF) })}</p>
           <dl className="cv-nums">
-            <div><dt>{t("numbers.cash")}</dt><dd>{rsd(D.NUMBERS.cash)}</dd></div>
+            <div><dt>{t("numbers.cash")}</dt><dd data-num="cash">{rsd(V.numbers.cash)}</dd></div>
             <div><dt>{t("numbers.owed")}</dt><dd>{rsd(o.all)}<small>{t("numbers.owedLate", { amount: rsd(o.late) })}</small></dd></div>
-            <div><dt>{t("numbers.bills")}</dt><dd>{rsd(D.NUMBERS.bills)}</dd></div>
-            <div><dt>{t("numbers.vat")}</dt><dd>{rsd(D.NUMBERS.vat)}<small>{t("numbers.vatBy", { date: day(vatDue) })}</small></dd></div>
+            <div><dt>{t("numbers.bills")}</dt><dd>{rsd(V.numbers.bills)}</dd></div>
+            <div><dt>{t("numbers.vat")}</dt><dd>{rsd(V.numbers.vat)}<small>{t("numbers.vatBy", { date: day(vatDue) })}</small></dd></div>
           </dl>
-        </section>
+        </section>}
 
-        <section className="card cv-sec" id="cv-late" aria-labelledby="cv-late-h">
+        {sees.late && <section className="card cv-sec" id="cv-late" aria-labelledby="cv-late-h" data-sec="late">
           <h3 id="cv-late-h">{t("late.title")}</h3>
           <p className="muted small">{t("late.lead")}</p>
+          {late.length === 0 && <p className="muted">{t("late.none")}</p>}
           <ul className="cv-list">
             {late.map((r) => {
               const st = remStatus(r, decs);
@@ -249,11 +279,13 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
               );
             })}
           </ul>
-        </section>
+        </section>}
 
         <section className="card cv-sec" id="cv-msgs" aria-labelledby="cv-msgs-h">
           <h3 id="cv-msgs-h">{t("msg.title", { name: tx(accountant) })}</h3>
+          {thr.length === 0 && <p className="muted">{t("msg.none")}</p>}
           {thr.map((th) => thread(th, "client"))}
+          {!sees.allMessages && <p className="muted small">{t("msg.own")} {t("common:access.noAccess")}</p>}
         </section>
 
         <div className="cv-thumb">
@@ -362,9 +394,11 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
     );
   };
 
-  const auditRows = (): AuditRow[] => log.map((e, n): AuditRow => {
+  // The log of the shown company only (entries saved before #88 belong to the default company).
+  const auditRows = (): AuditRow[] => log.map((e, n) => ({ e, n })).filter(({ e }) => (e.client ?? "c1") === CO).map(({ e, n }): AuditRow => {
     const time = stamp(e.at);
-    const base = { key: String(n), time, action: e.action, actionLabel: t(`audit.${e.action}`), by: who(e.side) };
+    const base = { key: String(n), time, action: e.action, actionLabel: t(`audit.${e.action}`), by: e.by ? tx(e.by) : whoOf(e.side) };
+    if (e.action === "switched") return { ...base, tone: "", title: t("audit.tSwitch"), subject: tx(clientName(e.subject as CompanyId)) };
     const tone: Partial<Record<LogAction, string>> = { approved: "approved", uploaded: "approved", answered: "approved", undone: "warn" };
     return { ...base, tone: tone[e.action] ?? "", title: auditTitle(e), subject: auditSubject(e) };
   });
@@ -388,24 +422,42 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
     return invOf(e.subject.slice(4))?.inv.number ?? "";
   };
 
+  // Switching the company (firm side, or a visitor who has not signed in): every section follows, and the switch is logged.
+  const switchTo = (id: string) => {
+    setPicked(id);
+    setFlash("");
+    setParams((p) => { const n = new URLSearchParams(p); n.set("client", id); return n; }, { replace: true });
+    if (isCompany(id) && id !== CO) {
+      const by = who?.name;
+      update((s) => ({ ...s, log: [{ at: now(), id: `switch:${id}`, action: "switched", side: "firm", subject: id, client: id, ...(by ? { by } : {}) }, ...s.log] }));
+      void logCompanySwitch(by ?? "", id);
+    }
+  };
+  const brandStyle = { "--cv-accent": D.FIRM.accent, "--cv-accent-dark": D.FIRM.accentDark } as CSSProperties;
+
   return (
     <>
       <main className="cv">
         <h1 className="page-title">{t("title")}</h1>
-        <p className="lead">{t("lead")}</p>
-        {newIds.length > 0 && (
+        <p className="lead">{signedClient ? t("leadClient") : t("lead")}</p>
+        {signedClient ? (
+          <div className="cv-co" style={brandStyle} data-company={CO}>
+            <span className="cv-logo cv-co-logo" aria-hidden="true">{client.name[0]}</span>
+            <div><strong>{tx(client.name)}</strong><small>{tx(signedClient.name)} · {t(`common:access.clientRole.${role}`)}</small></div>
+          </div>
+        ) : (
           <div className="cv-field cv-whose">
             <label htmlFor="cv-whose">{t("onb.pick")}</label>
-            <select id="cv-whose" value={viewOf} data-view-of onChange={(e) => { setViewOf(e.target.value); setFlash(""); }}>
-              <option value={D.CLIENT}>{tx(client.name)}</option>
+            <select id="cv-whose" value={viewOf} data-view-of onChange={(e) => switchTo(e.target.value)}>
+              {D.COMPANIES.map((id) => <option key={id} value={id}>{tx(clientName(id))}</option>)}
               {newIds.map((id) => <option key={id} value={id}>{tx(clientName(id))} ({t("onb.newTag")})</option>)}
             </select>
           </div>
         )}
         {isNewClient(viewOf) ? onbSide(viewOf) : <>
-          {toggle}
+          {!signedClient && toggle}
           <p className="cv-flash" role="status" aria-live="polite">{flash}</p>
-          {side === "client" ? clientSide() : firmSide()}
+          {side === "client" || signedClient ? clientSide() : firmSide()}
         </>}
         <AuditLog rows={auditRows()} title={t("audit.title")} lead={t("audit.lead")} empty={t("audit.empty")} />
       </main>
@@ -416,5 +468,6 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
 
 export default function ClientViewScreen() {
   const load = () => Promise.all([api.clientView.get(), api.paymentReminders.get(), api.clientOnboarding.get()]);
-  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem, onb]) => <ClientView dto={dto} rem={rem} onb={onb} />}</ApiScreen>);
+  const company = <ApiScreen key="company" load={() => Promise.all([api.admin.get(), api.clientView.get()])}>{([adm, cv]) => <MyCompany dto={adm} cv={cv} />}</ApiScreen>;
+  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem, onb]) => <ClientView dto={dto} rem={rem} onb={onb} />}</ApiScreen>, { company });
 }

@@ -19,7 +19,8 @@
     "accountant": "Comptable",
     "approver": "Approbateur",
     "advisor": "Conseiller en lecture seule",
-    "ai": "Assistant IA"
+    "ai": "Assistant IA",
+    "admin": "Super-administrateur"
   },
   "acts": {
     "post": "Comptabiliser une écriture",
@@ -32,7 +33,8 @@
     "accountant": "Prépare et comptabilise les écritures, corrige les codes TVA. Ne peut pas libérer de paiements ; c'est le rôle d'un approbateur.",
     "approver": "Libère les paiements jusqu'au plafond. Au-delà, un second approbateur doit également signer.",
     "advisor": "Peut tout consulter et ne rien modifier.",
-    "ai": "Ne fait que des suggestions. Elle n'a aucun droit d'approbation : chaque suggestion attend donc une personne."
+    "ai": "Ne fait que des suggestions. Elle n'a aucun droit d'approbation : chaque suggestion attend donc une personne.",
+    "admin": "Gère les utilisateurs, les clients et les connexions. Ne comptabilise rien et ne valide rien, donc aucun plafond à fixer. Se connecte sur l’écran d’accueil."
   },
   "yes": "Oui",
   "no": "Non",

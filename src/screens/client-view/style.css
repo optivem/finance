@@ -89,3 +89,13 @@
   .cv-thumb .cv-btn { width: 100%; }
   .cv-msg { max-width: 92%; }
 }
+/* #88: the signed-in client's company (name and logo initial) above the firm's branding. */
+.cv-co { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); }
+.cv-co > div { display: flex; flex-direction: column; min-width: 0; }
+.cv-co strong { font-size: 17px; overflow-wrap: anywhere; }
+.cv-co small { color: var(--t-muted); overflow-wrap: anywhere; }
+.cv-co .cv-co-logo { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; background: var(--t-success-bg); color: var(--t-success); }
+.cv-role { margin: -4px 0 12px; color: var(--t-muted); }
+.cv-mine { margin: 0 0 12px; }
+.cv .cv-btn.cv-link { display: inline-flex; align-items: center; text-decoration: none; }
+.cv-locked { border-style: dashed; }
