@@ -1,9 +1,5 @@
 {
   "appName": "Provera izveštaja o troškovima",
-  "back": "Nazad",
-  "next": "Dalje",
-  "footer": "Demo sa izmišljenim podacima. Limit za dnevnice i cena kilometra su izmišljeni, nisu zakonski iznosi.",
-  "helpLink": "Kako se koristi ovaj demo",
   "steps": [
     "Klijenti",
     "Pravila",
@@ -14,7 +10,6 @@
   "s0Lead": "Svaki putni nalog se proverava prema šest pravila pre isplate. AI samo označava kupovine koje izgledaju privatno ili nejasno. O svakoj oznaci odlučuje odobravalac.",
   "frame": "Provere i iznosi su izmišljeni. Limit za dnevnice i cena kilometra su primeri, nisu zakonski iznosi.",
   "clientsTitle": "Provereni putni nalozi, 28.11.2026",
-  "kClients": "Klijenata",
   "kOrders": "Putnih naloga",
   "kFlags": "Podignutih oznaka",
   "kDecided": "Rešenih oznaka",
@@ -26,11 +21,9 @@
     "saved": "Ušteda vremena",
     "flags": "Oznaka"
   },
-  "openBtnShort": "Otvori",
   "openBtn": "Počnite sa prvim klijentom →",
   "s1Title": "2. Pravila i putni nalozi",
   "s1Lead": "Šest jednostavnih pravila prolazi kroz svaku stavku svakog putnog naloga. Nema uzorka: proveravaju se sve stavke.",
-  "clientLabel": "Klijent",
   "kOrdersC": "Putnih naloga",
   "kLines": "Provereno stavki",
   "kClaimed": "Traženo (RSD)",
@@ -74,7 +67,6 @@
   "guard": "AI samo označava i objašnjava. Nikada ne odobrava, ne odbija i ne isplaćuje zahtev. Predlozi niske pouzdanosti su istaknuti: pitajte zaposlenog ili proverite račun.",
   "hideDone": "Sakrij rešene oznake",
   "showDone": "Prikaži rešene oznake",
-  "confidence": "pouzdanost",
   "lowConf": "Niska pouzdanost: proverite račun ili pitajte zaposlenog pre odluke.",
   "aiSays": "AI predlaže: {{s}}. {{r}}",
   "sugg": {
@@ -126,8 +118,6 @@
   "noteDiffLabel": "Napomena (potrebna kada menjate AI predlog)",
   "noteDiffErr": "Upišite kratku napomenu zašto ste odlučili drugačije.",
   "save": "Sačuvaj odluku",
-  "cancel": "Odustani",
-  "undo": "Poništi",
   "tReturned": "Vraćeno",
   "tAccepted": "Prihvaćeno",
   "tOpen": "Otvoreno",
@@ -147,7 +137,6 @@
   "kDecidedR": "Rešenih oznaka",
   "kHeld": "Zadržano (RSD)",
   "kOpenR": "Još otvorenih oznaka",
-  "kSaved": "Ušteda vremena",
   "kHours": "Sati uštede mesečno",
   "timeTitle": "Vreme mesečno, svi klijenti",
   "timeManual": "Ručno",
@@ -170,7 +159,6 @@
     "accepted": "Prihvaćeno",
     "open": "Otvoreno"
   },
-  "raiTitle": "Odgovorna upotreba AI",
   "rai": [
     "Pravila odlučuju šta se označava. AI samo predlaže privatno, poslovno ili nejasno, uz razlog i pouzdanost.",
     "Svaku oznaku rešava čovek. Nijedan zahtev se ne odobrava, ne odbija i ne isplaćuje automatski.",
@@ -178,7 +166,6 @@
     "AI-ju se šalju samo opis, iznos i datum stavke. Nema imena ni bankovnih podataka.",
     "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom."
   ],
-  "auditTitle": "Dnevnik odluka",
   "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije je prvo.",
   "auditEmpty": "Još nema odluka. Odlučite o oznaci u koraku 3.",
   "auditAct": {
@@ -194,7 +181,6 @@
     "confirmed": "AI predlog potvrđen",
     "changed": "odlučio čovek"
   },
-  "export": "Izvezi dnevnik odluka (CSV)",
   "ins": {
     "orders": "Proveren je {{n}} putnih naloga šest klijenata, {{o}} stavki i {{v}} RSD, stavku po stavku.",
     "flags": "Podignuto je {{f}} oznaka. Rešeno je {{d}}, a otvoreno {{o}}.",
@@ -218,10 +204,6 @@
   "help": {
     "title": "Kako se koristi",
     "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
-    "open": "Otvori demo",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
-    "go": "Idi na korak",
     "steps": [
       {
         "t": "Izaberite klijenta",
@@ -240,8 +222,6 @@
         "d": "Pogledajte uštedu vremena po klijentu, nalaze po pravilu i dnevnik odluka, pa izvezite CSV."
       }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj podsetnik",
     "cheat": [
       "Pravila označavaju, AI predlaže privatno ili nejasno, osoba odlučuje.",
       "Jedna stavka može imati više oznaka. Svaka oznaka ima svoju odluku.",
@@ -252,7 +232,6 @@
       "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
       "Limit za dnevnice i cena kilometra su izmišljeni."
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Da li su limiti zakonski?",
@@ -271,5 +250,6 @@
         "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u izvoz CSV."
       }
     ]
-  }
+  },
+  "footer": "Demo sa izmišljenim podacima. Limit za dnevnice i cena kilometra su izmišljeni, nisu zakonski iznosi."
 }

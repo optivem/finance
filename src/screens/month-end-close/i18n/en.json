@@ -1,7 +1,5 @@
 {
   "appName": "Month-end close tracker",
-  "helpLink": "How to use this demo",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "steps": [
     "Clients",
     "Checklist",
@@ -30,10 +28,8 @@
   },
   "openBtn": "Open checklist",
   "nextBtn": "Next",
-  "back": "Back",
   "s1Title": "Close checklist",
   "s1Lead": "Tasks are grouped by area. Each has an owner (invented roles), a due working day and a status. Tasks from other modules link to that module.",
-  "clientLabel": "Client",
   "kBefore": "Before automation",
   "areas": {
     "bank": "Bank",
@@ -65,7 +61,6 @@
   "guard": "The AI posts nothing and sends nothing. It suggests a step, and a person confirms or rejects it.",
   "noBlockers": "No open blockers for this client.",
   "allDone": "Every blocker has a decision.",
-  "confidence": "confidence",
   "lowFlag": "Low confidence: a person must decide, check before confirming.",
   "taskLabel": "Task",
   "nextLabel": "Suggested next action",
@@ -76,8 +71,6 @@
     "accrual": "Prepare an accrual estimate"
   },
   "confirm": "Confirm",
-  "reject": "Reject",
-  "undo": "Undo",
   "rejectWhy": "Reason for rejecting",
   "rejectPick": "Pick a reason",
   "rejectReasons": [
@@ -87,9 +80,7 @@
     "More information is needed first"
   ],
   "rejectGo": "Reject suggestion",
-  "cancel": "Cancel",
   "confirmed": "Confirmed",
-  "rejected": "Rejected",
   "pending": "Pending",
   "rejectedNote": "Suggestion rejected: the blocker stays open and the forecast does not change.",
   "logTitle": "Decision log",
@@ -104,7 +95,6 @@
   "s3Title": "Result: close days before and after",
   "s3Lead": "Close before automation (WD+9) against the current forecast per client, with the WD+5 target. The monthly saving is the number of working days earlier per client.",
   "kDecided": "Blockers decided",
-  "kSaved": "Working days saved",
   "kAvg": "Average forecast",
   "chartTitle": "Close day per client",
   "legBefore": "Before automation",
@@ -125,7 +115,6 @@
     "latest": "Latest client",
     "target": "Target"
   },
-  "raiTitle": "Responsible AI",
   "rai": [
     "The AI does not post or send messages, it only suggests the next step",
     "Every suggestion has a reason and a confidence",
@@ -133,7 +122,6 @@
     "Rejecting needs a reason, and every decision goes to the log with user and time",
     "Only the task status, due day and role go to the AI, no personal data"
   ],
-  "export": "Export decision log (CSV)",
   "csvHead": [
     "time",
     "client",
@@ -149,10 +137,6 @@
   "help": {
     "title": "How to use this",
     "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
-    "open": "Open the demo",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
-    "go": "Go to step",
     "steps": [
       {
         "t": "Look at the clients",
@@ -171,7 +155,6 @@
         "d": "See the close days before and after and the decision log, and export the CSV."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
     "cheat": [
       "The target is a close by WD+5, and before automation it took up to WD+9.",
       "The forecast is a base of 4 days plus the days that open blockers add.",
@@ -180,7 +163,6 @@
       "Undo returns the blocker to pending and is logged too.",
       "CSV export: semicolon, UTF-8, opens in Excel."
     ],
-    "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "q": "What if I disagree with a suggestion?",
@@ -198,8 +180,7 @@
         "q": "Where can I see who decided what?",
         "a": "In the decision log on steps 3 and 4. The same data goes into the CSV export."
       }
-    ],
-    "print": "Print the cheat sheet"
+    ]
   },
   "wd": "WD+{{n}}",
   "impact": "If you confirm, the forecast close moves from {{from}} to {{to}}.",
@@ -284,5 +265,6 @@
       "why": "Accountant B ran the depreciation for another client last month and the asset register is complete in the shared folder.",
       "summary": "The owner of the depreciation run is on leave until WD+4, and the run is due on WD+5."
     }
-  }
+  },
+  "kSaved": "Working days saved"
 }

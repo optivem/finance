@@ -9,7 +9,6 @@
   ],
   "s1Title": "1. Prijem faktura za sve klijente",
   "s1Lead": "Agencija vodi knjige za više klijenata. Ulazne fakture stižu kroz SEF, mejlom kao PDF i kao skenirani papir. Pre PDV prijave (rok 15.12.2026) sve novembarske fakture moraju biti proknjižene i proverene.",
-  "kClients": "Klijenata",
   "kInvoices": "Faktura u novembru",
   "kSef": "Iz SEF-a",
   "kEmail": "PDF mejlom",
@@ -59,11 +58,6 @@
   "s4Title": "4. Izuzeci: AI predlaže, računovođa odlučuje",
   "s4Lead": "Za fakture koje nisu prošle proveru AI predlaže rešenje, navodi razlog i pouzdanost. Ništa se ne knjiži bez odobrenja.",
   "guard": "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
-  "approve": "Odobri",
-  "reject": "Odbij",
-  "approved": "Odobreno",
-  "rejected": "Odbijeno",
-  "undo": "Poništi",
   "auditTitle": "Evidencija odluka",
   "auditLead": "Svaka odluka se beleži: vreme, korisnik, klijent i faktura. AI nikad ne knjiži sam.",
   "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog na prethodnom ekranu.",
@@ -71,7 +65,6 @@
   "auditTime": "Vreme",
   "auditUser": "Korisnik",
   "auditAction": "Odluka",
-  "confidence": "Pouzdanost",
   "suggestion": "Predlog",
   "manualTitle": "Ručna obrada",
   "manualLead": "Ovo ni pravila ni AI ne mogu pouzdano da reše. Ide čoveku, sa kontekstom na jednom mestu.",
@@ -80,10 +73,8 @@
   "kAuto": "Automatski",
   "kApproved": "Odobreno",
   "kManual": "Otvoreno",
-  "kSaved": "Ušteđeno vremena",
   "timeTitle": "Vreme za novembar (6 klijenata)",
   "timeManual": "Ručno",
-  "timeAuto": "Sa automatizacijom",
   "timeNote": "Procena: ~6 min po ručno unetoj fakturi; ~0,5 min po automatskoj (kontrola uzorka), ~3 min po AI predlogu, ~8 min po ručnom izuzetku.",
   "perMonth": "≈ {{h}} h mesečno, ≈ {{c}} h po klijentu",
   "readyTitle": "Spremnost za PDV prijavu (rok 15.12.)",
@@ -98,14 +89,7 @@
   "acct": "Konto",
   "debit": "Duguje",
   "credit": "Potražuje",
-  "flowTitle": "Isti tok u Power Automate",
-  "raiTitle": "Odgovorna upotreba AI-ja",
-  "export": "Izvezi u Excel (CSV)",
-  "back": "← Nazad",
-  "next": "Dalje →",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "nextLink": "Sledeće: spremnost PDV prijave →",
-  "helpLink": "Kako se koristi",
   "cols": {
     "client": "Klijent",
     "industry": "Delatnost",
@@ -304,9 +288,6 @@
   "help": {
     "title": "Kako se koristi: ulazne fakture",
     "lead": "Šest koraka kroz demo. Svaki korak vodi na odgovarajući ekran.",
-    "openStep": "Otvori ekran",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
     "steps": [
       {
         "t": "Pregledaj prijem",
@@ -333,7 +314,6 @@
         "d": "Na ekranu Rezultat klikni „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
       }
     ],
-    "cheatTitle": "Pregled na jednoj strani",
     "cheat": [
       [
         "Boje pouzdanosti",
@@ -360,7 +340,6 @@
         "PDV prijava do 15.12.2026"
       ]
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Šta da radim kad AI nije siguran?",
@@ -382,7 +361,7 @@
         "q": "Zašto se SEF fakture ne šalju AI-ju?",
         "a": "Čitaju se direktno iz XML-a, pa su tačne i bez AI-ja."
       }
-    ],
-    "print": "Odštampaj pregled"
-  }
+    ]
+  },
+  "raiTitle": "Odgovorna upotreba AI-ja"
 }

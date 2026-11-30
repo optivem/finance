@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -10,6 +9,7 @@ import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -21,7 +21,6 @@ import { api } from "@/lib/api";
 import type { BankDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem } from "./data";
-import { Help } from "./Help";
 import "./style.css";
 
 const NS = "bank-reconciliation";
@@ -81,7 +80,7 @@ function Tracker({ dto }: { dto: BankDto }) {
           </div>
         </details>
         <KpiTiles items={[
-          { label: t("kClients"), value: CLIENT_ROWS.length }, { label: t("kStatements"), value: CLIENT_ROWS.filter((x) => x.tx).length },
+          { label: t("common:kpi.clients"), value: CLIENT_ROWS.length }, { label: t("kStatements"), value: CLIENT_ROWS.filter((x) => x.tx).length },
           { label: t("kOpen"), value: CLIENT_ROWS.reduce((n, x) => n + openOf(x), 0), tone: "warn" }, { label: t("kDue"), value: fmtD(CLIENT_ROWS[0]), tone: "ai" },
         ]} />
         <div className="card">
@@ -97,7 +96,7 @@ function Tracker({ dto }: { dto: BankDto }) {
                 key: x.client,
                 cells: [
                   <strong>{tx(clientById(x.client).name)}</strong>, tx(x.bank), <span className="mono">{x.stmt}</span>, x.tx || "—", <span className={`tag ${cls}`}>{t(`st.${x.status}`)}</span>,
-                  x.tx ? openOf(x) : "—", fmtD(x), x.active ? <Button variant="mini" onClick={() => go(1)}>{t("openBtnShort")}</Button> : null,
+                  x.tx ? openOf(x) : "—", fmtD(x), x.active ? <Button variant="mini" onClick={() => go(1)}>{t("common:actions.open")}</Button> : null,
                 ],
               };
             })}
@@ -186,7 +185,7 @@ function Tracker({ dto }: { dto: BankDto }) {
   const aiStep = ({ go }: StepNav) => {
     const A = (k: string) => t(`ai.${k}`);
     const pct = (n: number) => ((n / AI_TEST.cases) * 100).toFixed(1);
-    const labels = { approve: t("approve"), reject: t("reject"), undo: t("undo"), approved: t("approved"), rejected: t("rejected") };
+    const labels = { approve: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), approved: t("common:status.approved"), rejected: t("common:status.rejected") };
     const addSample = () => Q.addSample((id, n) => ({ id, conf: 88, payer: "Papir Plus d.o.o.", amount: 18600, target: `2026-09${n}1 (18.600,00)` }));
     return (
       <>
@@ -233,7 +232,7 @@ function Tracker({ dto }: { dto: BankDto }) {
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
-                    <ConfidenceMeter value={a.conf} label={t("confidence")} />
+                    <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
                     <DecisionButtons decision={d} role={role} amount={a.amount} labels={labels}
                       onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
                     <button type="button" className="link" aria-expanded={open} onClick={() => togglePost(a.id)}>{t(open ? "postHide" : "postShow")}</button>
@@ -319,14 +318,14 @@ function Tracker({ dto }: { dto: BankDto }) {
         <KpiTiles items={[
           { label: t("kTx"), value: STATEMENT_TX }, { label: t("kAuto"), value: `${AUTO.length} (${Math.round((AUTO.length / STATEMENT_TX) * 100)}%)`, tone: "good" },
           { label: t("kApproved"), value: `${c.approved} / ${items.length}`, tone: "ai" }, { label: t("kManual"), value: MANUAL.length + c.rejected, tone: "warn" },
-          { label: t("kSaved"), value: `${savedPct}%`, tone: "good" },
+          { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
         ]} />
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="q-bars">
               <div className="q-bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(manualMin)}</b></div>
-              <div className="q-bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
+              <div className="q-bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: Math.round(((manualMin - autoMin) * 22) / 60) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>
@@ -337,7 +336,7 @@ function Tracker({ dto }: { dto: BankDto }) {
           </div>
         </div>
         <div className="grid2">
-          <div className="card"><h3>{t("flowTitle")}</h3><ol className="flow">{arr("data.flow").map((s) => <li key={s}>{s}</li>)}</ol></div>
+          <div className="card"><h3>{t("common:flow.title")}</h3><ol className="flow">{arr("data.flow").map((s) => <li key={s}>{s}</li>)}</ol></div>
           <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("data.rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "iban", "pib"]} />
@@ -371,9 +370,9 @@ function Tracker({ dto }: { dto: BankDto }) {
             </tbody>
           </table>
         </div>
-        <AuditLog rows={rowsLog} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        <AuditLog rows={rowsLog} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
 
-        <Actions back={4} extra={<CsvExportButton label={t("export")} filename="uskladjivanje-izvod-214.csv" rows={csvRows} />} />
+        <Actions back={4} extra={<CsvExportButton label={t("common:actions.export")} filename="uskladjivanje-izvod-214.csv" rows={csvRows} />} />
       </>
     );
   };
@@ -406,17 +405,12 @@ function Actions({ back, next, nextLabel, extra }: { back?: number; next?: numbe
   const { go } = useStepNav();
   return (
     <div className="actions">
-      {back !== undefined && <Button onClick={() => go(back)}>{t("back")}</Button>}
-      {extra ?? (next !== undefined && <Button variant="primary" onClick={() => go(next)}>{nextLabel ?? t("next")}</Button>)}
+      {back !== undefined && <Button onClick={() => go(back)}>{t("common:actions.backArrow")}</Button>}
+      {extra ?? (next !== undefined && <Button variant="primary" onClick={() => go(next)}>{nextLabel ?? t("common:actions.nextArrow")}</Button>)}
     </div>
   );
 }
 
 export default function BankReconciliation() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.bankReconciliation.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("bank-reconciliation", <ApiScreen load={api.bankReconciliation.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
 }

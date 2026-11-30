@@ -3,18 +3,19 @@
 // Every module is a React screen served from src/screens/<slug>/.
 export type Area = "pay" | "cash" | "tax" | "close" | "ctrl";
 
-export interface ModuleEntry { slug: string; area: Area }
+/** `help`: the module has a "How to use this" page (the generic HelpPage, fed by the module's help.* keys). */
+export interface ModuleEntry { slug: string; area: Area; help: boolean }
 
 export const MODULES: readonly ModuleEntry[] = [
-  { slug: "supplier-invoices", area: "pay" },
-  { slug: "expense-checks", area: "pay" },
-  { slug: "bank-reconciliation", area: "cash" },
-  { slug: "vat-readiness", area: "tax" },
-  { slug: "month-end-close", area: "close" },
-  { slug: "journal-entry-testing", area: "close" },
-  { slug: "cfo-dashboard", area: "ctrl" },
-  { slug: "roles", area: "ctrl" },
-  { slug: "automation-map", area: "ctrl" },
+  { slug: "supplier-invoices", area: "pay", help: true },
+  { slug: "expense-checks", area: "pay", help: true },
+  { slug: "bank-reconciliation", area: "cash", help: true },
+  { slug: "vat-readiness", area: "tax", help: true },
+  { slug: "month-end-close", area: "close", help: true },
+  { slug: "journal-entry-testing", area: "close", help: true },
+  { slug: "cfo-dashboard", area: "ctrl", help: true },
+  { slug: "roles", area: "ctrl", help: false },
+  { slug: "automation-map", area: "ctrl", help: false },
 ];
 
 export const AREAS: readonly Area[] = ["pay", "cash", "tax", "close", "ctrl"];

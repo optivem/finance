@@ -1,7 +1,6 @@
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceMeter } from "@/module-template/confidence";
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -13,6 +12,7 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { useDecisions } from "@/module-template/useDecisions";
 import { api } from "@/lib/api";
@@ -20,7 +20,6 @@ import type { VatDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Diff, Pair } from "./data";
 import { bindData, autoMin, avgReady, calc, diffsOf, effectOf, ledN, manualMin, openOf, ready, sefN, totalN } from "./logic";
-import { Help } from "./Help";
 import { Privacy } from "./Privacy";
 import "./style.css";
 
@@ -91,7 +90,7 @@ function Readiness({ dto }: { dto: VatDto }) {
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
         {needPanel()}
         <KpiTiles items={[
-          { label: t("kClients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, tone: "warn" },
+          { label: t("common:kpi.clients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, tone: "warn" },
           { label: t("kReady"), value: `${avg}%`, tone: "good" }, { label: t("kDeadline"), value: t("deadlineVal") },
         ]} />
         <InsightLines items={[
@@ -205,9 +204,9 @@ function Readiness({ dto }: { dto: VatDto }) {
                   {level === "low" && <p className="vr-low">{t("lowWarn")}</p>}
                 </div>
                 <div className="ai-side">
-                  <ConfidenceMeter value={a.conf} label={t("confidence")} />
+                  <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
                   <DecisionButtons decision={d ? (d.action === "confirmed" ? "accepted" : "rejected") : null}
-                    labels={{ accept: t("approve"), reject: t("reject"), undo: t("undo"), accepted: t("approved"), rejected: t("rejected") }}
+                    labels={{ accept: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), accepted: t("common:status.approved"), rejected: t("common:status.rejected") }}
                     onAccept={() => decide(a.id, "confirmed", undefined)} onReject={() => decide(a.id, "rejected", undefined)} onUndo={() => decide(a.id, "undone", undefined)} />
                 </div>
               </div>
@@ -287,7 +286,7 @@ function Readiness({ dto }: { dto: VatDto }) {
         <KpiTiles items={[
           { label: t("kDiffsAll"), value: DIFFS.length }, { label: t("kApproved"), value: `${c.approved} / ${DIFFS.length}`, tone: "ai" },
           { label: t("kOpen"), value: c.rejected + c.pending, tone: "warn" }, { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, tone: "warn" },
-          { label: t("kSaved"), value: `${savedPct}%`, tone: "good" },
+          { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
         ]} />
         <div className="grid2">
           <div className="card">
@@ -343,13 +342,13 @@ function Readiness({ dto }: { dto: VatDto }) {
             rows={reasons.map((r, i) => ({ key: String(i), cells: [r.reason, REASON_COUNTS[i], r.fix] }))}
           />
         </div>
-        <AuditLog rows={logRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        <AuditLog rows={logRows()} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
         <div className="grid2">
-          <div className="card"><h3>{t("flowTitle")}</h3><ol className="vr-flow">{(t("flow", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ol></div>
-          <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
+          <div className="card"><h3>{t("common:flow.title")}</h3><ol className="vr-flow">{(t("flow", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ol></div>
+          <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "pib"]} />
-        <StepActions extra={<CsvExportButton label={t("export")} filename="vat-readiness-2026-11.csv" rows={csvRows} />} />
+        <StepActions extra={<CsvExportButton label={t("common:actions.export")} filename="vat-readiness-2026-11.csv" rows={csvRows} />} />
       </>
     );
   };
@@ -379,10 +378,5 @@ function Readiness({ dto }: { dto: VatDto }) {
 }
 
 export default function VatReadiness() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.vatReadiness.get}>{(dto) => <Readiness dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("vat-readiness", <ApiScreen load={api.vatReadiness.get}>{(dto) => <Readiness dto={dto} />}</ApiScreen>);
 }

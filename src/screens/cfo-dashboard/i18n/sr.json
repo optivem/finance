@@ -6,15 +6,11 @@
     "Komentari odstupanja",
     "Izveštaj za upravu"
   ],
-  "helpLink": "Kako se koristi",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "guard": "AI samo piše nacrt komentara. Nikad ne knjiži i ne menja nijedan broj: kontroler prihvata, menja ili odbija svaki komentar, a svaka odluka se beleži.",
   "s0Title": "1. Novembar 2026 po klijentima",
   "s0Lead": "Jedna kartica po klijentu: glavni pokazatelji prema budžetu i prema oktobru, sa semaforom za svaki. Otvorite klijenta da vidite trend i tabelu budžeta.",
-  "kClients": "Klijenata",
   "kFlagged": "Odstupanja za objašnjenje",
   "kReview": "Komentara za pregled",
-  "kSaved": "Ušteđeno sati ovog meseca",
   "clientsTitle": "Klijenti, novembar 2026",
   "kpi": {
     "rev": "Prihodi",
@@ -70,17 +66,12 @@
   "flagNo": "U okviru praga",
   "flagCalc": "Izračunato",
   "thrNote": "AI komentar se piše samo kad je odstupanje veće od ±10% i veće od ±500.000 RSD. Manja se ne diraju.",
-  "next": "Dalje",
-  "back": "Nazad",
   "s2Title": "3. Komentari odstupanja",
   "s2Lead": "AI je napisao komentar za svako odstupanje iznad praga, sa kontima iza njega i pouzdanošću. Prihvatite, izmenite ili odbijte svaki.",
   "s2None": "Nema odstupanja iznad praga za ovog klijenta, pa nema šta da se komentariše.",
   "accept": "Prihvati",
   "edit": "Izmeni",
-  "reject": "Odbij",
-  "undo": "Poništi",
   "save": "Sačuvaj",
-  "cancel": "Odustani",
   "editLabel": "Izmenite komentar",
   "reason": "Razlog",
   "conf": "Pouzdanost",
@@ -122,14 +113,12 @@
   "timeBefore": "Pre: tabele i mejlovi",
   "timeAfter": "Posle: AI nacrt i pregled",
   "timeNote": "Procena za ovaj demo: stalno vreme pregleda po klijentu plus 15 minuta po komentaru i još 30 minuta za svaki komentar koji kontroler piše ručno.",
-  "flowTitle": "Kako radi",
   "flow": [
     "Knjigovodstvene cifre za mesec upoređuju se sa budžetom po stavkama bilansa uspeha.",
     "Pravilo: odstupanje veće od ±10% i ±500.000 RSD traži komentar. Ništa drugo ne traži.",
     "AI piše komentar iz knjiženja po kontima i daje pouzdanost.",
     "Kontroler prihvata, menja ili odbija. Tek tada komentar ulazi u izveštaj."
   ],
-  "raiTitle": "Odgovorna upotreba AI",
   "rai": [
     "AI nikad ne knjiži i ne menja broj. Samo piše rečenicu.",
     "Svaki komentar navodi konta iza sebe, pa kontroler može da ga proveri.",
@@ -137,7 +126,6 @@
     "Svaka odluka se beleži sa vremenom, korisnikom i stanjem pre i posle.",
     "Odbijen komentar ne ulazi u izveštaj: kontroler ga piše ručno."
   ],
-  "auditTitle": "Dnevnik odluka",
   "auditLead": "Svako prihvatanje, izmena, odbijanje i poništavanje sa vremenom, korisnikom i promenom stanja. Najnovije je prvo.",
   "auditEmpty": "Još nema odluka. Odlučite o komentaru u koraku 3.",
   "auditAct": {
@@ -151,10 +139,6 @@
   "help": {
     "title": "Kako se koristi",
     "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
-    "open": "Otvori demo",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
-    "go": "Idi na korak",
     "steps": [
       {
         "t": "Pročitajte pregled",
@@ -173,8 +157,6 @@
         "d": "Prihvaćeni komentari čine beleške u izveštaju. Pogledajte uštedu vremena i dnevnik, pa izvezite CSV."
       }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj podsetnik",
     "cheat": [
       "Komentar se piše samo iznad ±10% i ±500.000 RSD.",
       "AI piše nacrt, kontroler odlučuje, ništa se ne knjiži.",
@@ -183,7 +165,6 @@
       "Odbijeno znači da belešku ručno piše kontroler.",
       "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu."
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Zašto klijent nema komentara?",
@@ -262,5 +243,7 @@
       "text": "Nabavna vrednost je 2,1 mil. RSD (12%) iznad budžeta, a prihodi su samo 3,6% veći: uvozna aktivna supstanca je poskupela.",
       "reason": "Konta 5020 Sirovine (+1,8 mil.) i 5030 Ambalaža (+0,3 mil.)."
     }
-  }
+  },
+  "kSaved": "Ušteđeno sati ovog meseca",
+  "flowTitle": "Kako radi"
 }

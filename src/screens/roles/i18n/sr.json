@@ -14,8 +14,19 @@
   "open2": "Otvori usklađivanje izvoda",
   "aiNote": "AI asistent nema pravo odobravanja. Predlaže knjiženja i uparivanja, a odlučuje čovek sa odgovarajućom ulogom.",
   "footer": "Valentina Jemuović, Optivem",
-  "names": { "owner": "Vlasnik", "accountant": "Računovođa", "approver": "Odobravalac", "advisor": "Savetnik (samo pregled)", "ai": "AI asistent" },
-  "acts": { "post": "Knjiženje", "approve": "Odobravanje plaćanja", "vat": "Izmena PDV šifre", "export": "Izvoz" },
+  "names": {
+    "owner": "Vlasnik",
+    "accountant": "Računovođa",
+    "approver": "Odobravalac",
+    "advisor": "Savetnik (samo pregled)",
+    "ai": "AI asistent"
+  },
+  "acts": {
+    "post": "Knjiženje",
+    "approve": "Odobravanje plaćanja",
+    "vat": "Izmena PDV šifre",
+    "export": "Izvoz"
+  },
   "desc": {
     "owner": "Vodi firmu. Sme sve, bez ograničenja po plaćanju.",
     "accountant": "Priprema i knjiži stavke i ispravlja PDV šifre. Ne sme da pusti plaćanje; to radi odobravalac.",

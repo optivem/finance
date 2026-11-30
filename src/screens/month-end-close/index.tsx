@@ -1,6 +1,5 @@
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -14,11 +13,11 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
 import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
 import { forecast, isOpen, openCount, pendingCount, taskStatus, tasksDone, blockersOf } from "./logic";
-import { Help } from "./Help";
 import { ApiScreen } from "@/components/ApiScreen";
 import { api } from "@/lib/api";
 import type { CloseDto, CloseMeta } from "@/lib/contracts";
@@ -248,9 +247,9 @@ function Tracker({ dto }: { dto: CloseDto }) {
           { id: "block", label: L("insBlock"), text: t("insBlockText", { open, pending: pend }),
             basis: [[t("insBasis.open"), open], [t("insBasis.pending"), pend]] },
         ]} />
-        <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
+        <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
         {auditLog()}
-        <StepActions extra={<CsvExportButton label={t("export")} filename="zatvaranje-meseca-odluke.csv" rows={csvRows} />} />
+        <StepActions extra={<CsvExportButton label={t("common:actions.exportLog")} filename="zatvaranje-meseca-odluke.csv" rows={csvRows} />} />
       </>
     );
   };
@@ -274,10 +273,5 @@ function Tracker({ dto }: { dto: CloseDto }) {
 }
 
 export default function MonthEndClose() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.monthEndClose.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("month-end-close", <ApiScreen load={api.monthEndClose.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
 }

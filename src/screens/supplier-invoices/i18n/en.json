@@ -9,7 +9,6 @@
   ],
   "s1Title": "1. Invoice intake for all clients",
   "s1Lead": "The firm keeps the books for several clients. Supplier invoices arrive through SEF (the national e-invoicing system), by email as PDF and as scanned paper. Before the VAT return (due 15 Dec 2026) every November invoice must be posted and checked.",
-  "kClients": "Clients",
   "kInvoices": "Invoices in November",
   "kSef": "From SEF",
   "kEmail": "PDF by email",
@@ -59,11 +58,6 @@
   "s4Title": "4. Exceptions: AI suggests, the accountant decides",
   "s4Lead": "For invoices that failed a check AI suggests a resolution, with the reason and a confidence level. Nothing is posted without approval.",
   "guard": "AI only suggests. Every decision is logged: who, when and why.",
-  "approve": "Approve",
-  "reject": "Reject",
-  "approved": "Approved",
-  "rejected": "Rejected",
-  "undo": "Undo",
   "auditTitle": "Audit log",
   "auditLead": "Every decision is recorded: time, user, client and invoice. AI never posts on its own.",
   "auditEmpty": "No decisions yet. Approve or reject a suggestion on the previous screen.",
@@ -71,7 +65,6 @@
   "auditTime": "Time",
   "auditUser": "User",
   "auditAction": "Decision",
-  "confidence": "Confidence",
   "suggestion": "Suggestion",
   "manualTitle": "Manual handling",
   "manualLead": "Neither rules nor AI can resolve these reliably. They go to a person, with the context in one place.",
@@ -80,10 +73,8 @@
   "kAuto": "Automatic",
   "kApproved": "Approved",
   "kManual": "Open",
-  "kSaved": "Time saved",
   "timeTitle": "Time for November (6 clients)",
   "timeManual": "Manual",
-  "timeAuto": "With automation",
   "timeNote": "Estimate: ~6 min per manually entered invoice; ~0.5 min per automatic one (sample check), ~3 min per AI suggestion, ~8 min per manual exception.",
   "perMonth": "≈ {{h}} h per month, ≈ {{c}} h per client",
   "readyTitle": "Ready for the VAT return (due 15 Dec)",
@@ -98,14 +89,7 @@
   "acct": "Account",
   "debit": "Debit",
   "credit": "Credit",
-  "flowTitle": "The same flow in Power Automate",
-  "raiTitle": "Responsible use of AI",
-  "export": "Export to Excel (CSV)",
-  "back": "← Back",
-  "next": "Next →",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "nextLink": "Next: VAT readiness →",
-  "helpLink": "How to use this",
   "cols": {
     "client": "Client",
     "industry": "Industry",
@@ -304,9 +288,6 @@
   "help": {
     "title": "How to use this: supplier invoices",
     "lead": "Six steps through the demo. Each step opens the matching screen.",
-    "openStep": "Open this screen",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
     "steps": [
       {
         "t": "Review the intake",
@@ -333,7 +314,6 @@
         "d": "On the Result screen click \"Export to Excel (CSV)\" for a semicolon-separated file."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
     "cheat": [
       [
         "Confidence colours",
@@ -360,7 +340,6 @@
         "VAT return due 15 Dec 2026"
       ]
     ],
-    "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "q": "What do I do when the AI is unsure?",
@@ -382,7 +361,7 @@
         "q": "Why are SEF invoices not sent to the AI?",
         "a": "They are read directly from the XML, so they are exact without AI."
       }
-    ],
-    "print": "Print the cheat sheet"
-  }
+    ]
+  },
+  "raiTitle": "Responsible use of AI"
 }

@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -12,6 +11,7 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { StackTable } from "@/module-template/StackTable";
@@ -20,7 +20,6 @@ import type { ExpenseDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Flag, Order } from "./data";
 import { D, bindData, catOf, stats, stOf, type Dec, type How, type Kind, type LogRow, type State } from "./logic";
-import { Help } from "./Help";
 import "./style.css";
 
 const NS = "expense-checks";
@@ -69,14 +68,14 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
       {isAi && !d && a && (
         <div className="je-ai">
           <div className="je-score"><b>{t("aiSays", { s: t(`sugg.${a.sugg}`), r: t(`aiWhy.${a.key}`) })}</b><ConfidenceChip value={a.conf} /></div>
-          <ConfidenceMeter value={a.conf} label={t("confidence")} />
+          <ConfidenceMeter value={a.conf} label={t("common:template.confidence")} />
           {low && <p className="lowwarn small">{t("lowConf")}</p>}
         </div>
       )}
       {d ? (
         <div className="fl-res">
           <span className={`tag ${cls}`}>{stName(d.kind)}</span>{how && <span className="tag">{how}</span>}<span className="fl-note">{d.note}</span>
-          <Button variant="link" data-undo={f.id} onClick={onUndo}>{t("undo")}</Button>
+          <Button variant="link" data-undo={f.id} onClick={onUndo}>{t("common:template.undo")}</Button>
         </div>
       ) : form ? (
         <FlagForm f={f} kind={form} onCancel={onCancel} onSave={onSave} />
@@ -157,7 +156,7 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
       )}
       <div className="fl-btns">
         <Button variant="ok" onClick={save}>{t("save")}</Button>
-        <Button onClick={onCancel}>{t("cancel")}</Button>
+        <Button onClick={onCancel}>{t("common:template.cancel")}</Button>
       </div>
     </div>
   );
@@ -196,7 +195,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
         <ResponsibleAiNote>{t("frame")}</ResponsibleAiNote>
         <KpiTiles items={[
-          { label: t("kClients"), value: CLIENTS.length },
+          { label: t("common:kpi.clients"), value: CLIENTS.length },
           { label: t("kOrders"), value: all.orders, tone: "good" },
           { label: t("kFlags"), value: all.flags, tone: "warn" },
           { label: t("kDecided"), value: `${all.decided} / ${all.flags}`, tone: "ai" },
@@ -215,7 +214,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
                 cells: [
                   <strong>{tx(c.name)}</strong>, s.orders, money(s.claimed),
                   <span className={`tag ${s.open === 0 ? "approved" : ""}`}>{s.decided} / {s.flags}</span>, `${dec1(s.savedMin / 60)} h`, s.flags,
-                  <Button variant="mini" onClick={() => { pick(c.id); go(1); }}>{t("openBtnShort")}</Button>,
+                  <Button variant="mini" onClick={() => { pick(c.id); go(1); }}>{t("common:actions.open")}</Button>,
                 ],
               };
             })}
@@ -335,7 +334,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
           { label: t("kChecked"), value: s.orders }, { label: t("kClaimedR"), value: money(s.claimed), tone: "good" },
           { label: t("kFlagsR"), value: s.flags, tone: "warn" }, { label: t("kDecidedR"), value: `${s.decided} / ${s.flags}`, tone: "ai" },
           { label: t("kHeld"), value: money(s.held) }, { label: t("kOpenR"), value: s.open, tone: s.open ? "warn" : "good" },
-          { label: t("kSaved"), value: `${saved}%`, tone: "good" }, { label: t("kHours"), value: h, tone: "good" },
+          { label: t("common:kpi.timeSaved"), value: `${saved}%`, tone: "good" }, { label: t("kHours"), value: h, tone: "good" },
         ]} />
         <InsightLines items={[
           { id: "orders", label: t("insLabel.orders"), text: t("ins.orders", { n: s.orders, o: s.lines, v: n0.format(s.claimed) }),
@@ -381,7 +380,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
             })}
           />
         </div>
-        <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((x) => <li key={x}>{x}</li>)}</ul></div>
         <AuditLog rows={log.map((e, n): AuditRow => {
           const f = D.FLAGS.find((x) => x.id === e.id)!, l = f.line;
           return {
@@ -390,9 +389,9 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
             title: l.order.id, subject: `${t(`rule.${f.rule}`)} · ${tx(clientById(l.client).name)}, ${money(l.amount)} RSD`, by: t("auditUser"),
             change: `${stName(e.before)} → ${stName(e.after)}`, reason: [e.how ? t(`auditHow.${e.how}`) : "", e.note].filter(Boolean).join(" · ") || undefined,
           };
-        })} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
 
-        <StepActions extra={<CsvExportButton label={t("export")} filename="provera-troskova-2026-11.csv" rows={csvRows} />} />
+        <StepActions extra={<CsvExportButton label={t("common:actions.exportLog")} filename="provera-troskova-2026-11.csv" rows={csvRows} />} />
       </>
     );
   };
@@ -428,10 +427,5 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
 }
 
 export default function ExpenseChecks() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.expenseChecks.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("expense-checks", <ApiScreen load={api.expenseChecks.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
 }

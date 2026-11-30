@@ -1,5 +1,4 @@
 import { useEffect, useId, useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -12,6 +11,7 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -20,7 +20,6 @@ import type { JournalDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Entry, Flag } from "./data";
 import { D, bindData, autoMin, manualMin, samplePct, stats, stOf, type Dec, type Kind, type LogRow, type State } from "./logic";
-import { Help } from "./Help";
 import "./style.css";
 
 const NS = "journal-entry-testing";
@@ -62,7 +61,7 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
       {d ? (
         <div className="fl-res">
           <span className={`tag ${d.kind}`}>{d.kind === "finding" ? t("tFinding") : t("tClear")}</span><span className="fl-note">{d.note}</span>
-          <Button variant="link" data-undo={f.id} onClick={onUndo}>{t("undo")}</Button>
+          <Button variant="link" data-undo={f.id} onClick={onUndo}>{t("common:template.undo")}</Button>
         </div>
       ) : form ? (
         <FlagForm kind={form} onCancel={onCancel} onSave={onSave} />
@@ -114,7 +113,7 @@ function FlagForm({ kind, onCancel, onSave }: { kind: Kind; onCancel: () => void
       )}
       <div className="fl-btns">
         <Button variant="ok" onClick={save}>{t("save")}</Button>
-        <Button onClick={onCancel}>{t("cancel")}</Button>
+        <Button onClick={onCancel}>{t("common:template.cancel")}</Button>
       </div>
     </div>
   );
@@ -149,7 +148,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
         <ResponsibleAiNote>{t("frame")}</ResponsibleAiNote>
         <KpiTiles items={[
-          { label: t("kClients"), value: CLIENTS.length },
+          { label: t("common:kpi.clients"), value: CLIENTS.length },
           { label: t("kEntries"), value: all.entries, tone: "good" },
           { label: t("kFlags"), value: all.flags, tone: "warn" },
           { label: t("kDecided"), value: `${all.decided} / ${all.flags}`, tone: "ai" },
@@ -168,7 +167,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
                 cells: [
                   <strong>{tx(c.name)}</strong>, s.entries, s.flags,
                   <span className={`tag ${s.open === 0 ? "approved" : ""}`}>{s.decided} / {s.flags}</span>, "100%", s.findings,
-                  <Button variant="mini" onClick={() => { pick(c.id); go(1); }}>{t("openBtnShort")}</Button>,
+                  <Button variant="mini" onClick={() => { pick(c.id); go(1); }}>{t("common:actions.open")}</Button>,
                 ],
               };
             })}
@@ -259,7 +258,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
                 <div className="je-ai">
                   <div className="je-score"><b>{t("risk")} {e.score}/100</b><ConfidenceChip value={e.conf} /></div>
                   <div className={`conf ${level}`}><span style={{ width: `${e.score}%` }} /></div>
-                  <p className="muted small">{why} <span className="mono">{t("confidence")} {e.conf}%</span></p>
+                  <p className="muted small">{why} <span className="mono">{t("common:template.confidence")} {e.conf}%</span></p>
                   {low && <p className="lowwarn small">{t("lowConf")}</p>}
                 </div>
                 <ul className="flags">
@@ -294,7 +293,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
           { label: t("kTested"), value: s.entries }, { label: t("kTestedV"), value: int(s.value), tone: "good" },
           { label: t("kFlagsR"), value: s.flags, tone: "warn" }, { label: t("kDecidedR"), value: `${s.decided} / ${s.flags}`, tone: "ai" },
           { label: t("kFindings"), value: s.findings, tone: "warn" }, { label: t("kFindingsV"), value: int(s.findingsValue), tone: "warn" },
-          { label: t("kOpenR"), value: s.open, tone: s.open ? "warn" : "good" }, { label: t("kSaved"), value: `${saved}%`, tone: "good" },
+          { label: t("kOpenR"), value: s.open, tone: s.open ? "warn" : "good" }, { label: t("common:kpi.timeSaved"), value: `${saved}%`, tone: "good" },
         ]} />
         <InsightLines items={[
           { id: "coverage", label: t("insLabel.coverage"), text: t("ins.coverage", { n: s.entries, v: int(s.value), p: samplePct }),
@@ -337,7 +336,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
             })}
           />
         </div>
-        <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((x) => <li key={x}>{x}</li>)}</ul></div>
+        <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((x) => <li key={x}>{x}</li>)}</ul></div>
         <AuditLog rows={log.map((e, n): AuditRow => {
           const f = D.FLAGS.find((x) => x.id === e.id)!, en = f.entry;
           return {
@@ -346,9 +345,9 @@ function Tracker({ dto }: { dto: JournalDto }) {
             title: en.doc, subject: `${t(`rule.${f.rule}`)} · ${tx(clientById(en.client).name)}, ${money(en.amount)} RSD`, by: t("auditUser"),
             change: `${stName(e.before)} → ${stName(e.after)}`, reason: e.note || undefined,
           };
-        })} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
 
-        <StepActions extra={<CsvExportButton label={t("export")} filename="testiranje-knjizenja-2026-11.csv" rows={csvRows} />} />
+        <StepActions extra={<CsvExportButton label={t("common:actions.exportLog")} filename="testiranje-knjizenja-2026-11.csv" rows={csvRows} />} />
       </>
     );
   };
@@ -378,10 +377,5 @@ function Tracker({ dto }: { dto: JournalDto }) {
 }
 
 export default function JournalEntryTesting() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.journalEntryTesting.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("journal-entry-testing", <ApiScreen load={api.journalEntryTesting.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
 }

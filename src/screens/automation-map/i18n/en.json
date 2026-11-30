@@ -9,10 +9,24 @@
   "matrixLead": "Impact = hours + errors (2 to 10). Effort = 12 − clarity − data (2 to 10). The number on a dot matches the process in the list below.",
   "yAxis": "↑ Impact (higher is up)",
   "xAxis": "Effort (higher is right) →",
-  "q": { "win": "Quick wins", "bet": "Big bets", "fill": "Fill-ins", "not": "Not now" },
+  "q": {
+    "win": "Quick wins",
+    "bet": "Big bets",
+    "fill": "Fill-ins",
+    "not": "Not now"
+  },
   "rankTitle": "Ranking by priority",
   "rankNote": "Priority = impact − effort. Highest priority first; ties go to the process with more hours.",
-  "cols": { "rank": "#", "proc": "Process", "hrs": "Hours/month", "impact": "Impact", "effort": "Effort", "prio": "Priority", "quad": "Quadrant", "status": "Status" },
+  "cols": {
+    "rank": "#",
+    "proc": "Process",
+    "hrs": "Hours/month",
+    "impact": "Impact",
+    "effort": "Effort",
+    "prio": "Priority",
+    "quad": "Quadrant",
+    "status": "Status"
+  },
   "impactFmt": "{{v}} ({{h}} + {{e}})",
   "effortFmt": "{{v}} (12 − {{c}} − {{d}})",
   "built": "Built",

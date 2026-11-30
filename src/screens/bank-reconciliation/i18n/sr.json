@@ -3,7 +3,6 @@
   "s0Title": "Izvodi po klijentima",
   "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi, a svaki ima rok do kog mora biti usklađen pre zatvaranja meseca i PDV prijave.",
   "clientsTitle": "Izvodi za usklađivanje, 27.11.2026",
-  "kClients": "Klijenata",
   "kStatements": "Izvoda",
   "kOpen": "Stavki za pregled",
   "kDue": "Najbliži rok",
@@ -36,7 +35,6 @@
     "Štiklirano",
     "Napomena"
   ],
-  "openBtnShort": "Otvori",
   "postShow": "Prikaži knjiženje",
   "postHide": "Sakrij knjiženje",
   "postTitle": "Knjiženje koje odobrenje kreira",
@@ -49,7 +47,6 @@
   "acct": "Konto",
   "debit": "Duguje",
   "credit": "Potražuje",
-  "auditTitle": "Dnevnik odluka",
   "auditLead": "Svako odobravanje, odbijanje i poništavanje beleži se sa vremenom, korisnikom i stavkom. Najnovije je prvo.",
   "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog u koraku 4.",
   "auditAct": {
@@ -85,12 +82,6 @@
   "s3Title": "4. AI predlozi — čovek odlučuje",
   "s3Lead": "Za nejasne slučajeve AI predlaže uparivanje, navodi razlog i nivo pouzdanosti. Ništa se ne knjiži bez odobrenja.",
   "guard": "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
-  "approve": "Odobri",
-  "reject": "Odbij",
-  "approved": "Odobreno",
-  "rejected": "Odbijeno",
-  "undo": "Poništi",
-  "confidence": "Pouzdanost",
   "s4Title": "5. Ručna obrada",
   "s4Lead": "Ono što ni pravila ni AI ne mogu pouzdano da reše ide računovođi, sa svim kontekstom na jednom mestu.",
   "s5Title": "6. Rezultat",
@@ -100,18 +91,10 @@
   "kAi": "AI predloga",
   "kApproved": "Odobreno",
   "kManual": "Ručno",
-  "kSaved": "Ušteđeno vremena",
   "timeTitle": "Vreme po izvodu",
   "timeManual": "Ručno",
-  "timeAuto": "Sa automatizacijom",
   "timeNote": "Procena: ~4 min po ručno uparenoj stavci, ~2 min po pregledu predloga.",
   "caughtTitle": "Uhvaćene greške",
-  "flowTitle": "Isti tok u Power Automate",
-  "raiTitle": "Odgovorna upotreba AI-ja",
-  "export": "Izvezi u Excel (CSV)",
-  "back": "← Nazad",
-  "next": "Dalje →",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "cols": {
     "date": "Datum",
     "payer": "Uplatilac",
@@ -127,7 +110,6 @@
     "owner": "Dodeljeno"
   },
   "perMonth": "≈ {{h}} h mesečno",
-  "helpLink": "Kako se koristi",
   "need": {
     "title": "Od potrebe do zahteva",
     "needLabel": "Poslovna potreba",
@@ -294,10 +276,6 @@
   "help": {
     "title": "Kako se koristi",
     "lead": "Šest koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
-    "open": "Otvori demo",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
-    "go": "Idi na korak",
     "steps": [
       {
         "t": "Izaberite klijenta",
@@ -324,8 +302,6 @@
         "d": "Pogledajte uštedu, dnevnik odluka i izvezite CSV."
       }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj podsetnik",
     "cheat": [
       "Pravila uparuju sama, AI samo predlaže, osoba odlučuje.",
       "Pouzdanost ispod praga je posebno označena: proverite sa kupcem.",
@@ -335,7 +311,6 @@
       "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
       "Ne znate šta dalje: stavka ide na ručnu obradu, ne odobravajte po osećaju."
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Šta da radim kad AI nije siguran?",
@@ -442,5 +417,6 @@
       "4300": "Primljeni avansi i preplate",
       "5570": "Troškovi platnog prometa"
     }
-  }
+  },
+  "raiTitle": "Odgovorna upotreba AI-ja"
 }

@@ -1,9 +1,5 @@
 {
   "appName": "Testiranje knjiženja",
-  "back": "Nazad",
-  "next": "Dalje",
-  "footer": "Demo sa izmišljenim podacima. Provera finansijskog tima pre revizije; sama revizija ostaje nezavisna.",
-  "helpLink": "Kako se koristi ovaj demo",
   "steps": [
     "Klijenti",
     "Pravila",
@@ -14,7 +10,6 @@
   "s0Lead": "Pre revizije finansijski tim testira svako knjiženje iz novembarskog dnevnika prema pet pravila. AI dodaje ocenu rizika. Svaku oznaku rešava čovek.",
   "frame": "Ovo je sopstvena provera finansijskog tima pre revizije. Ne zamenjuje reviziju, koja ostaje nezavisna od finansijske funkcije.",
   "clientsTitle": "Testirani dnevnici, 28.11.2026",
-  "kClients": "Klijenata",
   "kEntries": "Testiranih knjiženja",
   "kFlags": "Podignutih oznaka",
   "kDecided": "Rešenih oznaka",
@@ -26,11 +21,9 @@
     "coverage": "Pokrivenost",
     "findings": "Nalazi"
   },
-  "openBtnShort": "Otvori",
   "openBtn": "Počnite sa prvim klijentom →",
   "s1Title": "2. Pravila i dnevnik",
   "s1Lead": "Pet jednostavnih pravila prolazi kroz svako knjiženje novembarskog dnevnika klijenta. Nema uzorka: testira se sve.",
-  "clientLabel": "Klijent",
   "kEntriesC": "Knjiženja",
   "kValue": "Testirana vrednost (RSD)",
   "kFlaggedE": "Označenih knjiženja",
@@ -73,7 +66,6 @@
   "hideDone": "Sakrij rešene oznake",
   "showDone": "Prikaži rešene oznake",
   "risk": "AI ocena rizika",
-  "confidence": "pouzdanost",
   "lowConf": "Niska pouzdanost: proverite izvorne dokumente pre odluke.",
   "riskReason": "Zbirni rizik: {{list}}.",
   "why": {
@@ -116,8 +108,6 @@
     "Računovođa je proverio prema izvoru"
   ],
   "save": "Sačuvaj odluku",
-  "cancel": "Odustani",
-  "undo": "Poništi",
   "tFinding": "Nalaz",
   "tClear": "Razrešeno",
   "tOpen": "Otvoreno",
@@ -134,7 +124,6 @@
   "kFindings": "Nalaza",
   "kFindingsV": "Vrednost nalaza (RSD)",
   "kOpenR": "Još otvorenih oznaka",
-  "kSaved": "Ušteda vremena",
   "covTitle": "Pokrivenost",
   "covThis": "Ovaj test: sva knjiženja",
   "covManual": "Ručni uzorak: 20 po klijentu",
@@ -152,7 +141,6 @@
   "timeAuto": "Ovaj test",
   "timeNote": "Ručno: 20 knjiženja po klijentu po 8 min. Ovde: 5 min pripreme po klijentu plus 3 min po oznaci.",
   "perMonth": "Oko {{h}} h uštede na zatvaranju ovog meseca.",
-  "raiTitle": "Odgovorna upotreba AI",
   "rai": [
     "Pravila odlučuju šta se označava. AI samo dodaje ocenu i razlog.",
     "Svaku oznaku rešava čovek. Ništa se ne menja i ne knjiži automatski.",
@@ -160,7 +148,6 @@
     "AI-ju se šalju samo polja potrebna za ocenu: konta, iznos, datum, korisnik.",
     "Svaka odluka se beleži sa vremenom, korisnikom i napomenom."
   ],
-  "auditTitle": "Dnevnik odluka",
   "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije je prvo. Ovaj dnevnik možete predati revizorima.",
   "auditEmpty": "Još nema odluka. Odlučite o oznaci u koraku 3.",
   "auditAct": {
@@ -169,7 +156,6 @@
     "undone": "Poništeno"
   },
   "auditUser": "Jovana Ilić (računovođa)",
-  "export": "Izvezi dnevnik odluka (CSV)",
   "ins": {
     "coverage": "Testirano je svih {{n}} knjiženja šest klijenata, vrednosti {{v}} RSD. Ručni uzorak pokrio bi oko {{p}}% njih.",
     "flags": "Pravila su podigla {{f}} oznaka na {{e}} knjiženja. Rešeno je {{d}}, a otvoreno {{o}}.",
@@ -195,10 +181,6 @@
   "help": {
     "title": "Kako se koristi",
     "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
-    "open": "Otvori demo",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
-    "go": "Idi na korak",
     "steps": [
       {
         "t": "Izaberite klijenta",
@@ -217,8 +199,6 @@
         "d": "Pogledajte pokrivenost, nalaze po pravilu, uštedu vremena i dnevnik odluka, pa izvezite CSV."
       }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj podsetnik",
     "cheat": [
       "Pravila označavaju, AI ocenjuje, osoba odlučuje.",
       "Jedno knjiženje može imati više oznaka. Svaka oznaka ima svoju odluku.",
@@ -228,7 +208,6 @@
       "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
       "Ovo je provera finansijskog tima pre revizije, nije revizija."
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Da li ovo zamenjuje reviziju?",
@@ -247,5 +226,6 @@
         "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u izvoz CSV."
       }
     ]
-  }
+  },
+  "footer": "Demo sa izmišljenim podacima. Provera finansijskog tima pre revizije; sama revizija ostaje nezavisna."
 }

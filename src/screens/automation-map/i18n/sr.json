@@ -9,10 +9,24 @@
   "matrixLead": "Uticaj = sati + greške (2 do 10). Trud = 12 − jasnoća − podaci (2 do 10). Broj na tački odgovara procesu u listi ispod.",
   "yAxis": "↑ Uticaj (veći gore)",
   "xAxis": "Trud (veći desno) →",
-  "q": { "win": "Brze pobede", "bet": "Veliki projekti", "fill": "Popune", "not": "Ne sada" },
+  "q": {
+    "win": "Brze pobede",
+    "bet": "Veliki projekti",
+    "fill": "Popune",
+    "not": "Ne sada"
+  },
   "rankTitle": "Redosled po prioritetu",
   "rankNote": "Prioritet = uticaj − trud. Veći prioritet je na vrhu; kod istog prioriteta ide proces sa više sati.",
-  "cols": { "rank": "#", "proc": "Proces", "hrs": "Sati mesečno", "impact": "Uticaj", "effort": "Trud", "prio": "Prioritet", "quad": "Kvadrant", "status": "Status" },
+  "cols": {
+    "rank": "#",
+    "proc": "Proces",
+    "hrs": "Sati mesečno",
+    "impact": "Uticaj",
+    "effort": "Trud",
+    "prio": "Prioritet",
+    "quad": "Kvadrant",
+    "status": "Status"
+  },
   "impactFmt": "{{v}} ({{h}} + {{e}})",
   "effortFmt": "{{v}} (12 − {{c}} − {{d}})",
   "built": "Gotovo",

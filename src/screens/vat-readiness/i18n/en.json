@@ -10,7 +10,6 @@
   ],
   "s1Title": "1. VAT return readiness per client",
   "s1Lead": "For November 2026 we compare each client's purchase and sales ledger with SEF. The VAT return is due on 15 December 2026. Every difference has to be resolved before the return is prepared.",
-  "kClients": "Clients",
   "kDiffs": "Differences",
   "kReady": "Average readiness",
   "kDeadline": "Filing deadline",
@@ -31,12 +30,6 @@
   "s3Title": "3. AI suggestions on the differences",
   "s3Lead": "For each difference the AI suggests a resolution with a reason and a confidence. The accountant's decision changes the client's readiness and the draft return.",
   "guard": "The AI posts nothing and files nothing. Suggestions below 70% confidence are flagged for checking. Every decision is logged.",
-  "approve": "Approve",
-  "reject": "Reject",
-  "approved": "Approved",
-  "rejected": "Rejected",
-  "undo": "Undo",
-  "confidence": "Confidence",
   "suggestion": "Suggestion",
   "check": "Check",
   "lowWarn": "Confidence below 70%: check the document before deciding.",
@@ -72,21 +65,15 @@
   "kDiffsAll": "Differences",
   "kApproved": "AI suggestions approved",
   "kOpen": "For manual handling",
-  "kSaved": "Time saved",
   "kCheck": "Flagged for checking",
   "timeTitle": "Time per client per month",
   "timeManual": "Manual comparison",
-  "timeAuto": "With automation",
   "timeNote": "Demo estimate: 2.5 min per invoice by hand, versus rules, difference review and a draft.",
   "readyTitle": "Readiness per client",
   "caughtTitle": "Risks caught before filing",
-  "auditTitle": "Decision log",
   "auditLead": "Every decision is logged: time, user, client and document. The AI never posts or files on its own.",
   "auditEmpty": "No decisions yet. Approve or reject a suggestion on the AI suggestions screen.",
   "undone": "Undone",
-  "flowTitle": "The same flow in Power Automate",
-  "raiTitle": "Responsible AI",
-  "helpLink": "How to use this",
   "needTitle": "From need to requirement",
   "needNeed": "Business need",
   "needStories": "User stories",
@@ -118,37 +105,32 @@
   "help": {
     "title": "How to use this demo",
     "lead": "Six steps from the client overview to the export. Each step opens the matching screen.",
-    "open": "Open screen",
-    "backLink": "← Back to the demo",
-    "stepsTitle": "Steps",
     "steps": [
-      [
-        "Open the client overview",
-        "See each client, the VAT period, the deadline and how ready the return is."
-      ],
-      [
-        "Run the SEF comparison",
-        "Rules pair every SEF document with a ledger entry. The rest become differences."
-      ],
-      [
-        "Review each AI suggestion",
-        "Read the reason and the confidence, then approve or reject. Items below 70% are flagged."
-      ],
-      [
-        "Check the draft return",
-        "PPPDV and POPDV follow your decisions. The draft is never filed."
-      ],
-      [
-        "Read the result",
-        "See the time saved, the risks caught and the decision log."
-      ],
-      [
-        "Export to Excel",
-        "Use the export button on the result screen. The CSV opens in Excel with the separator ;."
-      ]
+      {
+        "t": "Open the client overview",
+        "d": "See each client, the VAT period, the deadline and how ready the return is."
+      },
+      {
+        "t": "Run the SEF comparison",
+        "d": "Rules pair every SEF document with a ledger entry. The rest become differences."
+      },
+      {
+        "t": "Review each AI suggestion",
+        "d": "Read the reason and the confidence, then approve or reject. Items below 70% are flagged."
+      },
+      {
+        "t": "Check the draft return",
+        "d": "PPPDV and POPDV follow your decisions. The draft is never filed."
+      },
+      {
+        "t": "Read the result",
+        "d": "See the time saved, the risks caught and the decision log."
+      },
+      {
+        "t": "Export to Excel",
+        "d": "Use the export button on the result screen. The CSV opens in Excel with the separator ;."
+      }
     ],
-    "cheatTitle": "One-page cheat sheet",
-    "print": "Print this page",
     "cheat": [
       [
         "Deadline",
@@ -179,34 +161,29 @@
         "CSV with the differences, the draft figures and the decision log."
       ]
     ],
-    "faqTitle": "Questions and answers",
     "faq": [
-      [
-        "What do I do when the AI is unsure?",
-        "Items below 70% confidence are flagged. Open the document, check the point in the reason (for example the delivery date or the delivery notes), then approve, reject or ask the client. Never approve a flagged item without looking at the document."
-      ],
-      [
-        "How do I undo an approval?",
-        "On the AI suggestions screen, press Undo next to the decision. The draft return and the readiness go back to the booked figures, and the undo is added to the decision log."
-      ],
-      [
-        "Does the AI file the return?",
-        "No. The AI only suggests. The draft is marked as a draft and a person files the return outside this demo."
-      ],
-      [
-        "Where can I see who decided what?",
-        "On the result screen, in the decision log: time, user, client and document. The CSV export contains it too."
-      ],
-      [
-        "Why do I see a difference that I think is fine?",
-        "The rules are strict. Reject the suggestion; the item stays as booked and is counted as open for manual handling."
-      ]
+      {
+        "q": "What do I do when the AI is unsure?",
+        "a": "Items below 70% confidence are flagged. Open the document, check the point in the reason (for example the delivery date or the delivery notes), then approve, reject or ask the client. Never approve a flagged item without looking at the document."
+      },
+      {
+        "q": "How do I undo an approval?",
+        "a": "On the AI suggestions screen, press Undo next to the decision. The draft return and the readiness go back to the booked figures, and the undo is added to the decision log."
+      },
+      {
+        "q": "Does the AI file the return?",
+        "a": "No. The AI only suggests. The draft is marked as a draft and a person files the return outside this demo."
+      },
+      {
+        "q": "Where can I see who decided what?",
+        "a": "On the result screen, in the decision log: time, user, client and document. The CSV export contains it too."
+      },
+      {
+        "q": "Why do I see a difference that I think is fine?",
+        "a": "The rules are strict. Reject the suggestion; the item stays as booked and is counted as open for manual handling."
+      }
     ]
   },
-  "back": "← Back",
-  "next": "Next →",
-  "export": "Export to Excel (CSV)",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "cols": {
     "client": "Client",
     "period": "VAT period",

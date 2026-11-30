@@ -14,8 +14,19 @@
   "open2": "Open bank reconciliation",
   "aiNote": "The AI assistant holds no approval right. It proposes entries and matches; a person with the right role decides.",
   "footer": "Valentina Jemuović, Optivem",
-  "names": { "owner": "Owner", "accountant": "Accountant", "approver": "Approver", "advisor": "Read-only advisor", "ai": "AI assistant" },
-  "acts": { "post": "Post entry", "approve": "Approve payment", "vat": "Change VAT code", "export": "Export" },
+  "names": {
+    "owner": "Owner",
+    "accountant": "Accountant",
+    "approver": "Approver",
+    "advisor": "Read-only advisor",
+    "ai": "AI assistant"
+  },
+  "acts": {
+    "post": "Post entry",
+    "approve": "Approve payment",
+    "vat": "Change VAT code",
+    "export": "Export"
+  },
   "desc": {
     "owner": "Runs the firm. Can do everything, with no payment limit.",
     "accountant": "Prepares and posts entries and fixes VAT codes. Cannot release payments; an approver does.",

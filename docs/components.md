@@ -22,6 +22,31 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 | `AuditLog` | List of the decision log; every screen with decisions renders it from `AuditRow`s (`tone`, `change`, `reason`, `badge` are optional) |
 | `CsvExportButton` | Downloads the given rows as CSV |
 
+### Shared strings (`common` namespace, `src/locales/common/{en,sr}.json`)
+
+A string that three or more modules show lives in `common`, not in a module's JSON; code reads it as `t("common:<key>")`. Groups: `template.*` (undo, reject, cancel, back, next, confidence, clientLabel, helpLink), `actions.*` (open, approve, export, exportLog, backArrow, nextArrow), `status.*` (approved, rejected), `audit.title`, `kpi.*` (clients, timeSaved, confidence), `time.auto`, `flow.title`, `rai.title`, `footer` and `help.*` (the chrome of the help page: back, steps, go, cheat sheet, print, FAQ, open). Before adding a key to a module JSON, look here first. A module keeps its own wording where it really differs (for example its own `footer` note on invented data).
+
+### Adding a module
+
+1. Registry: add `{ slug, area, help: true }` to `MODULES` in `src/registry/modules.ts`, the title under `modules.<slug>` in `src/locales/common/{en,sr}.json` and the explainer text in `topics`.
+2. Folder `src/screens/<slug>/` (found automatically as a route): `index.tsx`, `data.ts`, `logic.ts`, `style.css`, `i18n/en.json` and `i18n/sr.json` (the namespace is the folder name). Data comes from `/api/<slug>` (see below).
+3. `index.tsx` builds the steps from the parts above and exports the routes:
+
+```tsx
+function Tracker({ dto }: { dto: MyDto }) {
+  const { t } = useTranslation("<slug>");
+  const steps = [overview, rules, suggestions, result].map((render, n) => ({ label: labels[n], render }));
+  return <ModulePage title={t("appName")} helpTo="/<slug>/help/" steps={steps} />;
+}
+export default function MyModule() {
+  return moduleRoutes("<slug>", <ApiScreen load={api.myModule.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
+}
+```
+
+4. Help text: only the module's own words under `help` in both JSON files, `{ title, lead, steps: [{ t, d }], cheat: ["line" | ["term", "explanation"]], faq: [{ q, a }] }`. Do not write a Help component: the page, its buttons and the footer come from `HelpPage` and `common`.
+5. Strings: use `common:` keys for undo, reject, cancel, back, next, export, audit title, KPI labels and the footer; keep the rest in the module JSON in EN and SR. `npm run build` runs the i18n check and fails on a missing or one-sided key.
+6. Decisions and the audit log: `useDecisions` / `useDecisionStore` / `useQueueDecisions`, `DecisionButtons`, `AuditLog`, `CsvExportButton` (see the table).
+
 ## UI primitives (`src/components/ui/`)
 
 shadcn/ui style `Button` (variants via `buttonVariants`) and `Dialog`.

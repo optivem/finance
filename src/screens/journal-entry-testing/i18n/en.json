@@ -1,9 +1,5 @@
 {
   "appName": "Journal entry testing",
-  "back": "Back",
-  "next": "Next",
-  "footer": "Demo with invented data. The finance team's pre-audit check; the audit itself stays independent.",
-  "helpLink": "How to use this demo",
   "steps": [
     "Clients",
     "Rules",
@@ -14,7 +10,6 @@
   "s0Lead": "Before the audit, the finance team tests every entry of the November journal against five rules. The AI adds a risk score. A person decides each flag.",
   "frame": "This is the finance team's own pre-audit check. It does not replace the audit, which stays independent of the finance function.",
   "clientsTitle": "Journals tested, 28 Nov 2026",
-  "kClients": "Clients",
   "kEntries": "Entries tested",
   "kFlags": "Flags raised",
   "kDecided": "Flags decided",
@@ -26,11 +21,9 @@
     "coverage": "Coverage",
     "findings": "Findings"
   },
-  "openBtnShort": "Open",
   "openBtn": "Start with the first client →",
   "s1Title": "2. Rules and journal",
   "s1Lead": "Five plain rules run over every entry of the client's November journal. Nothing is sampled: all entries are tested.",
-  "clientLabel": "Client",
   "kEntriesC": "Entries",
   "kValue": "Value tested (RSD)",
   "kFlaggedE": "Entries flagged",
@@ -73,7 +66,6 @@
   "hideDone": "Hide decided flags",
   "showDone": "Show decided flags",
   "risk": "AI risk score",
-  "confidence": "confidence",
   "lowConf": "Low confidence: check the source documents before you decide.",
   "riskReason": "Combined risk: {{list}}.",
   "why": {
@@ -115,8 +107,6 @@
     "Checked against the source by the accountant"
   ],
   "save": "Save decision",
-  "cancel": "Cancel",
-  "undo": "Undo",
   "tFinding": "Finding",
   "tClear": "Cleared",
   "tOpen": "Open",
@@ -133,7 +123,6 @@
   "kFindings": "Findings",
   "kFindingsV": "Findings value (RSD)",
   "kOpenR": "Flags still open",
-  "kSaved": "Time saved",
   "covTitle": "Coverage",
   "covThis": "This test: all entries",
   "covManual": "Manual sample: 20 per client",
@@ -151,7 +140,6 @@
   "timeAuto": "This test",
   "timeNote": "Manual: 20 entries per client at 8 min each. Here: 5 min setup per client plus 3 min per flag.",
   "perMonth": "About {{h}} h saved on this month's close.",
-  "raiTitle": "Responsible AI",
   "rai": [
     "Rules decide what is flagged. The AI only adds a score and a reason.",
     "A person decides every flag. Nothing is changed or posted automatically.",
@@ -159,7 +147,6 @@
     "Only the fields needed for the score are sent to the AI: accounts, amount, date, user.",
     "Every decision is logged with the time, the user and the note."
   ],
-  "auditTitle": "Decision log",
   "auditLead": "Every decision and undo is logged with the time, the user and the note. Newest first. This log can be handed to the auditors.",
   "auditEmpty": "No decisions yet. Decide a flag in step 3.",
   "auditAct": {
@@ -168,7 +155,6 @@
     "undone": "Undone"
   },
   "auditUser": "Jovana Ilić (accountant)",
-  "export": "Export decision log (CSV)",
   "ins": {
     "coverage": "All {{n}} entries of the six clients, worth {{v}} RSD, were tested. A manual sample would have covered about {{p}}% of them.",
     "flags": "The rules raised {{f}} flags on {{e}} entries. {{d}} are decided and {{o}} are still open.",
@@ -194,10 +180,6 @@
   "help": {
     "title": "How to use this",
     "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
-    "open": "Open the demo",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
-    "go": "Go to step",
     "steps": [
       {
         "t": "Pick a client",
@@ -216,8 +198,6 @@
         "d": "See coverage, findings by rule, the time saved and the decision log, then export the CSV."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
-    "print": "Print the cheat sheet",
     "cheat": [
       "Rules flag, the AI scores, a person decides.",
       "One entry can carry several flags. Each flag gets its own decision.",
@@ -227,7 +207,6 @@
       "Export CSV: semicolon, UTF-8, opens in Excel.",
       "This is the finance team's pre-audit check, not the audit."
     ],
-    "faqTitle": "Common questions",
     "faq": [
       {
         "q": "Does this replace the audit?",
@@ -246,5 +225,6 @@
         "a": "In step 4, in the decision log. The same data is in the CSV export."
       }
     ]
-  }
+  },
+  "footer": "Demo with invented data. The finance team's pre-audit check; the audit itself stays independent."
 }

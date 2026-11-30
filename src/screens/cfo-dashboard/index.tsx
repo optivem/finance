@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -12,6 +11,7 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
@@ -21,7 +21,6 @@ import type { CfoDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decision, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
 import { GmChart, RevChart } from "./Charts";
-import { Help } from "./Help";
 import "./style.css";
 
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
@@ -91,7 +90,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
       <>
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
         <KpiTiles items={[
-          { label: t("kClients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
+          { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
           { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), tone: "good" },
         ]} />
         <h3 className="sect">{t("clientsTitle")}</h3>
@@ -195,7 +194,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                         <textarea id={`ed-${f.id}`} rows={4} data-ta={f.id} defaultValue={textOf(f)} autoFocus />
                         <div className="ai-btns">
                           <Button variant="ok" onClick={() => saveEdit(f.id)}>{t("save")}</Button>
-                          <Button variant="no" onClick={() => { setEditing(null); focusSoon(`[data-edit="${f.id}"]`); }}>{t("cancel")}</Button>
+                          <Button variant="no" onClick={() => { setEditing(null); focusSoon(`[data-edit="${f.id}"]`); }}>{t("common:template.cancel")}</Button>
                         </div>
                       </>
                     ) : <p className="ai-text">{textOf(f)}</p>}
@@ -208,7 +207,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                     <ConfidenceMeter value={conf} label={t("conf")} />
                     {!isEd && (
                       <DecisionButtons decision={s === "pending" ? null : s === "rejected" ? "rejected" : "accepted"}
-                        labels={{ accept: t("accept"), reject: t("reject"), undo: t("undo"), accepted: t(`status.${s}`), rejected: t(`status.${s}`) }}
+                        labels={{ accept: t("accept"), reject: t("common:template.reject"), undo: t("common:template.undo"), accepted: t(`status.${s}`), rejected: t(`status.${s}`) }}
                         other={<Button className="alt" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>}
                         acceptAttrs={{ "data-accept": f.id }} undoAttrs={{ "data-undo": f.id }}
                         onAccept={() => decide(f.id, "accepted")} onReject={() => decide(f.id, "rejected")} onUndo={() => decide(f.id, "undone")} />
@@ -278,7 +277,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
           <div className="card">
             <h3>{t("flowTitle")}</h3>
             <ol className="flow">{(t("flow", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ol>
-            <h3 className="sect2">{t("raiTitle")}</h3>
+            <h3 className="sect2">{t("common:rai.title")}</h3>
             <ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
@@ -290,7 +289,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
             title: name(f.c.id), subject: `${t(`lines.${f.line}`)}, ${M(f.diff, true)} RSD`, by: t("auditUser"),
             change: `${t(`status.${e.before}`)} → ${t(`status.${e.after}`)}`,
           };
-        })} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
 
         <StepActions extra={<CsvExportButton label={t("export")} filename="cfo-pack-nov-2026.csv" rows={csvRows} />} />
       </>
@@ -319,10 +318,5 @@ function Dashboard({ dto }: { dto: CfoDto }) {
 }
 
 export default function CfoDashboard() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.cfoDashboard.get}>{(dto) => <Dashboard dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("cfo-dashboard", <ApiScreen load={api.cfoDashboard.get}>{(dto) => <Dashboard dto={dto} />}</ApiScreen>);
 }

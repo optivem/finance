@@ -1,7 +1,5 @@
 {
   "appName": "Praćenje zatvaranja meseca",
-  "helpLink": "Kako se koristi ovaj demo",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "steps": [
     "Klijenti",
     "Lista zadataka",
@@ -30,10 +28,8 @@
   },
   "openBtn": "Otvori listu",
   "nextBtn": "Dalje",
-  "back": "Nazad",
   "s1Title": "Lista zadataka zatvaranja",
   "s1Lead": "Zadaci su grupisani po oblastima, svaki ima zaduženo lice (izmišljene uloge), rok u radnim danima i status. Zadaci iz drugih modula vode do tog modula.",
-  "clientLabel": "Klijent",
   "kBefore": "Pre automatizacije",
   "areas": {
     "bank": "Banka",
@@ -65,7 +61,6 @@
   "guard": "AI ništa ne knjiži i ništa ne šalje. Predlaže korak, a čovek ga potvrđuje ili odbija.",
   "noBlockers": "Nema otvorenih prepreka za ovog klijenta.",
   "allDone": "Sve prepreke imaju odluku.",
-  "confidence": "pouzdanost",
   "lowFlag": "Niska pouzdanost: odluku mora da donese čovek, proverite pre potvrde.",
   "taskLabel": "Zadatak",
   "nextLabel": "Predloženi sledeći korak",
@@ -76,8 +71,6 @@
     "accrual": "Pripremiti procenu razgraničenja"
   },
   "confirm": "Potvrdi",
-  "reject": "Odbij",
-  "undo": "Poništi",
   "rejectWhy": "Razlog odbijanja",
   "rejectPick": "Izaberite razlog",
   "rejectReasons": [
@@ -87,9 +80,7 @@
     "Prvo su potrebne dodatne informacije"
   ],
   "rejectGo": "Odbij predlog",
-  "cancel": "Odustani",
   "confirmed": "Potvrđeno",
-  "rejected": "Odbijeno",
   "pending": "Čeka odluku",
   "rejectedNote": "Predlog je odbijen, prepreka ostaje otvorena i procena se ne menja.",
   "logTitle": "Dnevnik odluka",
@@ -104,7 +95,6 @@
   "s3Title": "Rezultat: dani zatvaranja pre i posle",
   "s3Lead": "Poređenje zatvaranja pre automatizacije (RD+9) sa trenutnom procenom po klijentu, uz cilj RD+5. Mesečna ušteda je broj radnih dana ranije po klijentu.",
   "kDecided": "Prepreka sa odlukom",
-  "kSaved": "Ušteđenih radnih dana",
   "kAvg": "Prosečna procena",
   "chartTitle": "Dan zatvaranja po klijentu",
   "legBefore": "Pre automatizacije",
@@ -125,7 +115,6 @@
     "latest": "Najkasniji klijent",
     "target": "Cilj"
   },
-  "raiTitle": "Odgovorna upotreba AI",
   "rai": [
     "AI ne knjiži i ne šalje poruke, samo predlaže sledeći korak",
     "Svaki predlog ima razlog i pouzdanost",
@@ -133,7 +122,6 @@
     "Odbijanje traži razlog, a svaka odluka ide u dnevnik sa korisnikom i vremenom",
     "AI-ju se šalju samo status zadatka, rok i uloga, bez ličnih podataka"
   ],
-  "export": "Izvezi dnevnik (CSV)",
   "csvHead": [
     "vreme",
     "klijent",
@@ -149,10 +137,6 @@
   "help": {
     "title": "Kako se koristi",
     "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
-    "open": "Otvori demo",
-    "back": "← Nazad na demo",
-    "stepsTitle": "Koraci",
-    "go": "Idi na korak",
     "steps": [
       {
         "t": "Pogledajte klijente",
@@ -171,7 +155,6 @@
         "d": "Pogledajte dane zatvaranja pre i posle, dnevnik odluka i izvezite CSV."
       }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
     "cheat": [
       "Cilj je zatvaranje do RD+5, a pre automatizacije je trajalo do RD+9.",
       "Procena zatvaranja je osnovnih 4 dana plus dani koje donose otvorene prepreke.",
@@ -180,7 +163,6 @@
       "Poništavanje vraća prepreku na čekanje i takođe se beleži.",
       "CSV izvoz: tačka-zarez, UTF-8, otvara se u Excelu."
     ],
-    "faqTitle": "Česta pitanja",
     "faq": [
       {
         "q": "Šta ako se ne slažem sa predlogom?",
@@ -198,8 +180,7 @@
         "q": "Gde vidim ko je šta odlučio?",
         "a": "U dnevniku odluka na koraku 3 i 4. Isti podaci idu u CSV izvoz."
       }
-    ],
-    "print": "Odštampaj podsetnik"
+    ]
   },
   "wd": "RD+{{n}}",
   "impact": "Ako potvrdite, procena zatvaranja ide sa {{from}} na {{to}}.",
@@ -287,5 +268,6 @@
       "why": "Računovođa B je prošlog meseca radio amortizaciju za drugog klijenta, a registar sredstava je kompletan u zajedničkom folderu.",
       "summary": "Zaduženo lice za obračun amortizacije je na odmoru do RD+4, a obračun je u roku RD+5."
     }
-  }
+  },
+  "kSaved": "Ušteđenih radnih dana"
 }

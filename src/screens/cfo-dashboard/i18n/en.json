@@ -6,15 +6,11 @@
     "Variance comments",
     "Management pack"
   ],
-  "helpLink": "How to use this",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "guard": "The AI only drafts comments. It never posts and never changes a number: the controller accepts, edits or rejects every comment, and every decision is logged.",
   "s0Title": "1. November 2026 by client",
   "s0Lead": "One card per client: the headline figures against budget and against October, with a traffic light for each. Open a client to see the trend and the budget table.",
-  "kClients": "Clients",
   "kFlagged": "Variances to explain",
   "kReview": "Comments to review",
-  "kSaved": "Hours saved this month",
   "clientsTitle": "Clients, November 2026",
   "kpi": {
     "rev": "Revenue",
@@ -70,17 +66,12 @@
   "flagNo": "Within threshold",
   "flagCalc": "Calculated",
   "thrNote": "A variance gets an AI comment only when it is above ±10% and above ±500,000 RSD. Smaller ones are left alone.",
-  "next": "Next",
-  "back": "Back",
   "s2Title": "3. Variance comments",
   "s2Lead": "The AI drafted a comment for each variance above the threshold, with the accounts behind it and a confidence. Accept, edit or reject each one.",
   "s2None": "No variance above the threshold for this client, so there is nothing to comment on.",
   "accept": "Accept",
   "edit": "Edit",
-  "reject": "Reject",
-  "undo": "Undo",
   "save": "Save",
-  "cancel": "Cancel",
   "editLabel": "Edit the comment",
   "reason": "Reason",
   "conf": "Confidence",
@@ -122,14 +113,12 @@
   "timeBefore": "Before: spreadsheets and e-mails",
   "timeAfter": "After: AI draft and review",
   "timeNote": "Estimate for this demo: fixed review time per client plus 15 minutes per comment and 30 minutes extra for every comment the controller writes by hand.",
-  "flowTitle": "How it works",
   "flow": [
     "The ledger figures for the month are compared with budget by P&L line.",
     "Rule: a variance above ±10% and ±500,000 RSD needs a comment. Nothing else does.",
     "The AI drafts the comment from the account postings and gives a confidence.",
     "The controller accepts, edits or rejects. Only then does it enter the pack."
   ],
-  "raiTitle": "Responsible AI",
   "rai": [
     "The AI never posts and never changes a figure. It only writes a sentence.",
     "Every comment names the accounts behind it, so the controller can check it.",
@@ -137,7 +126,6 @@
     "Every decision is logged with time, user and before and after.",
     "A rejected comment stays out of the pack: the controller writes it by hand."
   ],
-  "auditTitle": "Decision log",
   "auditLead": "Every accept, edit, reject and undo with time, user and status change. Newest first.",
   "auditEmpty": "No decisions yet. Decide a comment in step 3.",
   "auditAct": {
@@ -151,10 +139,6 @@
   "help": {
     "title": "How to use this",
     "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
-    "open": "Open the demo",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
-    "go": "Go to step",
     "steps": [
       {
         "t": "Read the overview",
@@ -173,8 +157,6 @@
         "d": "Accepted comments form the pack notes. See the time saved and the log, and export the CSV."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
-    "print": "Print the cheat sheet",
     "cheat": [
       "A comment is drafted only above ±10% and ±500,000 RSD.",
       "The AI drafts, the controller decides, nothing is posted.",
@@ -183,7 +165,6 @@
       "Rejected means the controller writes the note by hand.",
       "CSV export: semicolon, UTF-8, opens in Excel."
     ],
-    "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "q": "Why does a client have no comments?",
@@ -262,5 +243,7 @@
       "text": "Cost of goods is 2.1 M RSD (12%) above budget while revenue is only 3.6% higher: an imported active ingredient became more expensive.",
       "reason": "Accounts 5020 Raw materials (+1.8 M) and 5030 Packaging (+0.3 M)."
     }
-  }
+  },
+  "kSaved": "Hours saved this month",
+  "flowTitle": "How it works"
 }

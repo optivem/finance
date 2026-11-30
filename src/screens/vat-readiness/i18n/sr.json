@@ -10,7 +10,6 @@
   ],
   "s1Title": "1. Spremnost PDV prijave po klijentu",
   "s1Lead": "Za novembar 2026. upoređujemo knjigu ulaznih i izlaznih faktura svakog klijenta sa SEF-om. Rok za PDV prijavu je 15.12.2026. Svaka razlika mora biti rešena pre nego što se pripremi prijava.",
-  "kClients": "Klijenata",
   "kDiffs": "Razlika",
   "kReady": "Prosečna spremnost",
   "kDeadline": "Rok prijave",
@@ -31,12 +30,6 @@
   "s3Title": "3. AI predlozi za razlike",
   "s3Lead": "Za svaku razliku AI predlaže rešenje, navodi razlog i pouzdanost. Odluka računovođe menja spremnost klijenta i nacrt prijave.",
   "guard": "AI ništa ne knjiži i ništa ne podnosi. Predlozi ispod 70% pouzdanosti označeni su za proveru. Svaka odluka se beleži.",
-  "approve": "Odobri",
-  "reject": "Odbij",
-  "approved": "Odobreno",
-  "rejected": "Odbijeno",
-  "undo": "Poništi",
-  "confidence": "Pouzdanost",
   "suggestion": "Predlog",
   "check": "Proveriti",
   "lowWarn": "Pouzdanost ispod 70%: pre odluke proveriti dokument.",
@@ -72,21 +65,15 @@
   "kDiffsAll": "Razlika",
   "kApproved": "Odobreno AI predloga",
   "kOpen": "Za ručnu obradu",
-  "kSaved": "Ušteđeno vreme",
   "kCheck": "Označeno za proveru",
   "timeTitle": "Vreme po klijentu mesečno",
   "timeManual": "Ručno poređenje",
-  "timeAuto": "Sa automatizacijom",
   "timeNote": "Procena u demou: 2,5 min po fakturi ručno, naspram pravila, pregleda razlika i nacrta.",
   "readyTitle": "Spremnost po klijentu",
   "caughtTitle": "Rizici uhvaćeni pre prijave",
-  "auditTitle": "Evidencija odluka",
   "auditLead": "Svaka odluka se beleži: vreme, korisnik, klijent i dokument. AI nikad ne knjiži i ne podnosi sam.",
   "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog na ekranu AI predloga.",
   "undone": "Poništeno",
-  "flowTitle": "Isti tok u Power Automate",
-  "raiTitle": "Odgovorna upotreba AI",
-  "helpLink": "Kako se koristi",
   "needTitle": "Od potrebe do zahteva",
   "needNeed": "Poslovna potreba",
   "needStories": "Korisničke priče",
@@ -118,37 +105,32 @@
   "help": {
     "title": "Kako se koristi ovaj demo",
     "lead": "Šest koraka od pregleda klijenata do izvoza. Svaki korak otvara odgovarajući ekran.",
-    "open": "Otvori ekran",
-    "backLink": "← Nazad na demo",
-    "stepsTitle": "Koraci",
     "steps": [
-      [
-        "Otvorite pregled klijenata",
-        "Vidite svakog klijenta, PDV period, rok i koliko je prijava spremna."
-      ],
-      [
-        "Pokrenite poređenje sa SEF-om",
-        "Pravila upare svaki dokument iz SEF-a sa knjiženjem. Ostalo postaje razlika."
-      ],
-      [
-        "Pregledajte svaki AI predlog",
-        "Pročitajte razlog i pouzdanost, pa odobrite ili odbijte. Stavke ispod 70% su označene."
-      ],
-      [
-        "Proverite nacrt prijave",
-        "PPPDV i POPDV prate vaše odluke. Nacrt se nikad ne podnosi."
-      ],
-      [
-        "Pročitajte rezultat",
-        "Vidite ušteđeno vreme, uhvaćene rizike i evidenciju odluka."
-      ],
-      [
-        "Izvezite u Excel",
-        "Koristite dugme za izvoz na ekranu rezultata. CSV se otvara u Excelu sa razdvajačem ;."
-      ]
+      {
+        "t": "Otvorite pregled klijenata",
+        "d": "Vidite svakog klijenta, PDV period, rok i koliko je prijava spremna."
+      },
+      {
+        "t": "Pokrenite poređenje sa SEF-om",
+        "d": "Pravila upare svaki dokument iz SEF-a sa knjiženjem. Ostalo postaje razlika."
+      },
+      {
+        "t": "Pregledajte svaki AI predlog",
+        "d": "Pročitajte razlog i pouzdanost, pa odobrite ili odbijte. Stavke ispod 70% su označene."
+      },
+      {
+        "t": "Proverite nacrt prijave",
+        "d": "PPPDV i POPDV prate vaše odluke. Nacrt se nikad ne podnosi."
+      },
+      {
+        "t": "Pročitajte rezultat",
+        "d": "Vidite ušteđeno vreme, uhvaćene rizike i evidenciju odluka."
+      },
+      {
+        "t": "Izvezite u Excel",
+        "d": "Koristite dugme za izvoz na ekranu rezultata. CSV se otvara u Excelu sa razdvajačem ;."
+      }
     ],
-    "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj ovu stranu",
     "cheat": [
       [
         "Rok",
@@ -179,34 +161,29 @@
         "CSV sa razlikama, ciframa nacrta i evidencijom odluka."
       ]
     ],
-    "faqTitle": "Pitanja i odgovori",
     "faq": [
-      [
-        "Šta da radim kada AI nije siguran?",
-        "Stavke ispod 70% pouzdanosti su označene. Otvorite dokument, proverite tačku iz razloga (na primer datum isporuke ili otpremnice), pa odobrite, odbijte ili pitajte klijenta. Nikad ne odobravajte označenu stavku a da ne pogledate dokument."
-      ],
-      [
-        "Kako da poništim odobrenje?",
-        "Na ekranu AI predloga pritisnite Poništi pored odluke. Nacrt prijave i spremnost se vraćaju na knjižene iznose, a poništavanje se dodaje u evidenciju odluka."
-      ],
-      [
-        "Da li AI podnosi prijavu?",
-        "Ne. AI samo predlaže. Nacrt je označen kao nacrt, a prijavu podnosi čovek van ovog demoa."
-      ],
-      [
-        "Gde vidim ko je šta odlučio?",
-        "Na ekranu rezultata, u evidenciji odluka: vreme, korisnik, klijent i dokument. Nalazi se i u CSV izvozu."
-      ],
-      [
-        "Zašto vidim razliku za koju mislim da je u redu?",
-        "Pravila su stroga. Odbijte predlog; stavka ostaje kako je knjižena i računa se kao otvorena za ručnu obradu."
-      ]
+      {
+        "q": "Šta da radim kada AI nije siguran?",
+        "a": "Stavke ispod 70% pouzdanosti su označene. Otvorite dokument, proverite tačku iz razloga (na primer datum isporuke ili otpremnice), pa odobrite, odbijte ili pitajte klijenta. Nikad ne odobravajte označenu stavku a da ne pogledate dokument."
+      },
+      {
+        "q": "Kako da poništim odobrenje?",
+        "a": "Na ekranu AI predloga pritisnite Poništi pored odluke. Nacrt prijave i spremnost se vraćaju na knjižene iznose, a poništavanje se dodaje u evidenciju odluka."
+      },
+      {
+        "q": "Da li AI podnosi prijavu?",
+        "a": "Ne. AI samo predlaže. Nacrt je označen kao nacrt, a prijavu podnosi čovek van ovog demoa."
+      },
+      {
+        "q": "Gde vidim ko je šta odlučio?",
+        "a": "Na ekranu rezultata, u evidenciji odluka: vreme, korisnik, klijent i dokument. Nalazi se i u CSV izvozu."
+      },
+      {
+        "q": "Zašto vidim razliku za koju mislim da je u redu?",
+        "a": "Pravila su stroga. Odbijte predlog; stavka ostaje kako je knjižena i računa se kao otvorena za ručnu obradu."
+      }
     ]
   },
-  "back": "← Nazad",
-  "next": "Dalje →",
-  "export": "Izvezi u Excel (CSV)",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "cols": {
     "client": "Klijent",
     "period": "PDV period",

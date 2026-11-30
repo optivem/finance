@@ -3,7 +3,6 @@
   "s0Title": "Statements per client",
   "s0Lead": "The firm keeps the books for several clients. Statements arrive every morning, and each has a deadline: it must be reconciled before month-end close and the VAT return.",
   "clientsTitle": "Statements to reconcile, 27 Nov 2026",
-  "kClients": "Clients",
   "kStatements": "Statements",
   "kOpen": "Items to review",
   "kDue": "Nearest deadline",
@@ -36,7 +35,6 @@
     "Ticked",
     "Note"
   ],
-  "openBtnShort": "Open",
   "postShow": "Show posting",
   "postHide": "Hide posting",
   "postTitle": "Posting that approval creates",
@@ -49,7 +47,6 @@
   "acct": "Account",
   "debit": "Debit",
   "credit": "Credit",
-  "auditTitle": "Decision log",
   "auditLead": "Every approve, reject and undo is recorded with time, user and item. Newest first.",
   "auditEmpty": "No decisions yet. Approve or reject a suggestion in step 4.",
   "auditAct": {
@@ -85,12 +82,6 @@
   "s3Title": "4. AI suggestions — a person decides",
   "s3Lead": "For unclear cases AI suggests a match, gives the reason and a confidence level. Nothing is posted without approval.",
   "guard": "AI only suggests. Every decision is logged: who, when and why.",
-  "approve": "Approve",
-  "reject": "Reject",
-  "approved": "Approved",
-  "rejected": "Rejected",
-  "undo": "Undo",
-  "confidence": "Confidence",
   "s4Title": "5. Manual handling",
   "s4Lead": "What neither rules nor AI can resolve reliably goes to an accountant, with all the context in one place.",
   "s5Title": "6. Result",
@@ -100,18 +91,10 @@
   "kAi": "AI suggestions",
   "kApproved": "Approved",
   "kManual": "Manual",
-  "kSaved": "Time saved",
   "timeTitle": "Time per statement",
   "timeManual": "Manual",
-  "timeAuto": "With automation",
   "timeNote": "Estimate: ~4 min per manually matched item, ~2 min per reviewed suggestion.",
   "caughtTitle": "Errors caught",
-  "flowTitle": "The same flow in Power Automate",
-  "raiTitle": "Responsible use of AI",
-  "export": "Export to Excel (CSV)",
-  "back": "← Back",
-  "next": "Next →",
-  "footer": "Demo: Valentina Jemuović, Optivem",
   "cols": {
     "date": "Date",
     "payer": "Payer",
@@ -127,7 +110,6 @@
     "owner": "Assigned to"
   },
   "perMonth": "≈ {{h}} h per month",
-  "helpLink": "How to use this",
   "need": {
     "title": "From need to requirement",
     "needLabel": "Business need",
@@ -294,10 +276,6 @@
   "help": {
     "title": "How to use this",
     "lead": "Six steps through the demo, a one-page cheat sheet and answers to common questions.",
-    "open": "Open the demo",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
-    "go": "Go to step",
     "steps": [
       {
         "t": "Pick a client",
@@ -324,8 +302,6 @@
         "d": "See the time saved and the decision log, and export the CSV."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
-    "print": "Print the cheat sheet",
     "cheat": [
       "Rules match on their own, the AI only suggests, a person decides.",
       "Confidence below the threshold is flagged: check with the customer.",
@@ -335,7 +311,6 @@
       "CSV export: semicolon, UTF-8, opens in Excel.",
       "Not sure what to do: the item goes to manual handling, do not approve on a hunch."
     ],
-    "faqTitle": "Frequently asked questions",
     "faq": [
       {
         "q": "What do I do when the AI is unsure?",
@@ -442,5 +417,6 @@
       "4300": "Advances and overpayments received",
       "5570": "Payment transaction fees"
     }
-  }
+  },
+  "raiTitle": "Responsible use of AI"
 }

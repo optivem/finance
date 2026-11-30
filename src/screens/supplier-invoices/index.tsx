@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -11,6 +10,7 @@ import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -19,7 +19,6 @@ import type { InvoiceDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem } from "./data";
 import { checks, EUR_RSD } from "./logic";
-import { Help } from "./Help";
 import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "./queue/parts";
 import { reason as reasonOf, useRole } from "./queue/roles";
 import { q } from "./queue/text";
@@ -86,7 +85,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           </div>
         </details>
         <KpiTiles items={[
-          { label: t("kClients"), value: INBOX.length }, { label: t("kInvoices"), value: ALL },
+          { label: t("common:kpi.clients"), value: INBOX.length }, { label: t("kInvoices"), value: ALL },
           { label: t("kSef"), value: sum("sef") }, { label: t("kEmail"), value: sum("email") }, { label: t("kScan"), value: sum("scan") },
         ]} />
         <div className="card">
@@ -216,7 +215,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
       list.forEach((a) => { by[cur(a)] = (by[cur(a)] || 0) + a.amount; });
       return Object.keys(by).map((k) => `${money(by[k])} ${k}`).join(" + ");
     };
-    const labels = { approve: t("approve"), reject: t("reject"), undo: t("undo"), approved: t("approved"), rejected: t("rejected") };
+    const labels = { approve: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), approved: t("common:status.approved"), rejected: t("common:status.rejected") };
     const ch = { sef: t("cols.sef"), email: t("cols.email"), scan: t("cols.scan") };
     return (
       <>
@@ -248,7 +247,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
-                    <ConfidenceMeter value={a.conf} label={t("confidence")} />
+                    <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
                     <DecisionButtons decision={d} role={role} amount={rsd(a)} labels={labels}
                       onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
                   </div>
@@ -307,14 +306,14 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           { label: t("kAuto"), value: `${AUTO} (${Math.round((AUTO / ALL) * 100)}%)`, tone: "good" },
           { label: t("kApproved"), value: `${c.approved} / ${items.length}`, tone: "ai" },
           { label: t("kManual"), value: MANUAL.length + c.rejected + c.pending, tone: "warn" },
-          { label: t("kSaved"), value: `${savedPct}%`, tone: "good" },
+          { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
         ]} />
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="q-bars">
               <div className="q-bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(manualMin)}</b></div>
-              <div className="q-bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
+              <div className="q-bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: int(Math.round(savedH)), c: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(savedH / CLIENTS.length) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>
@@ -380,11 +379,11 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           </ol>
         </div>
         <div className="grid2">
-          <div className="card"><h3>{t("flowTitle")}</h3><ol className="flow">{arr("data.flow").map((s) => <li key={s}>{s}</li>)}</ol></div>
+          <div className="card"><h3>{t("common:flow.title")}</h3><ol className="flow">{arr("data.flow").map((s) => <li key={s}>{s}</li>)}</ol></div>
           <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("data.rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "iban", "pib", "email"]} />
-        <Actions back={3} extra={<CsvExportButton label={t("export")} filename="supplier-invoices-2026-11.csv" rows={csvRows} />} />
+        <Actions back={3} extra={<CsvExportButton label={t("common:actions.export")} filename="supplier-invoices-2026-11.csv" rows={csvRows} />} />
         <p className="next"><ModuleLink slug="vat-readiness">{t("nextLink")}</ModuleLink></p>
       </>
     );
@@ -417,17 +416,12 @@ function Actions({ back, next, extra }: { back?: number; next?: number; extra?: 
   const { go } = useStepNav();
   return (
     <div className="actions">
-      {back !== undefined && <Button onClick={() => go(back)}>{t("back")}</Button>}
-      {extra ?? (next !== undefined && <Button variant="primary" onClick={() => go(next)}>{t("next")}</Button>)}
+      {back !== undefined && <Button onClick={() => go(back)}>{t("common:actions.backArrow")}</Button>}
+      {extra ?? (next !== undefined && <Button variant="primary" onClick={() => go(next)}>{t("common:actions.nextArrow")}</Button>)}
     </div>
   );
 }
 
 export default function SupplierInvoices() {
-  return (
-    <Routes>
-      <Route index element={<ApiScreen load={api.supplierInvoices.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
-      <Route path="help" element={<Help />} />
-    </Routes>
-  );
+  return moduleRoutes("supplier-invoices", <ApiScreen load={api.supplierInvoices.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
 }

@@ -1,9 +1,5 @@
 {
   "appName": "Expense report checks",
-  "back": "Back",
-  "next": "Next",
-  "footer": "Demo with invented data. The allowance limit and the mileage rate are invented, not the legal figures.",
-  "helpLink": "How to use this demo",
   "steps": [
     "Clients",
     "Rules",
@@ -14,7 +10,6 @@
   "s0Lead": "Each travel order (putni nalog) is checked against six rules before it is reimbursed. The AI only flags purchases that look private or unclear. An approver decides every flag.",
   "frame": "The checks and the figures are invented. The daily allowance (dnevnica) limit and the mileage rate are examples, not the legal amounts.",
   "clientsTitle": "Travel orders checked, 28 Nov 2026",
-  "kClients": "Clients",
   "kOrders": "Travel orders",
   "kFlags": "Flags raised",
   "kDecided": "Flags decided",
@@ -26,11 +21,9 @@
     "saved": "Time saved",
     "flags": "Flags"
   },
-  "openBtnShort": "Open",
   "openBtn": "Start with the first client →",
   "s1Title": "2. Rules and travel orders",
   "s1Lead": "Six plain rules run over every line of every travel order. Nothing is sampled: all lines are checked.",
-  "clientLabel": "Client",
   "kOrdersC": "Travel orders",
   "kLines": "Lines checked",
   "kClaimed": "Claimed (RSD)",
@@ -73,7 +66,6 @@
   "guard": "The AI only flags and explains. It never approves, rejects or pays a claim. Low-confidence suggestions are highlighted: ask the employee or check the receipt.",
   "hideDone": "Hide decided flags",
   "showDone": "Show decided flags",
-  "confidence": "confidence",
   "lowConf": "Low confidence: check the receipt or ask the employee before you decide.",
   "aiSays": "AI suggests: {{s}}. {{r}}",
   "sugg": {
@@ -125,8 +117,6 @@
   "noteDiffLabel": "Note (needed when you change the AI suggestion)",
   "noteDiffErr": "Write a short note to explain why you decided differently.",
   "save": "Save decision",
-  "cancel": "Cancel",
-  "undo": "Undo",
   "tReturned": "Returned",
   "tAccepted": "Accepted",
   "tOpen": "Open",
@@ -146,7 +136,6 @@
   "kDecidedR": "Flags decided",
   "kHeld": "Held back (RSD)",
   "kOpenR": "Flags still open",
-  "kSaved": "Time saved",
   "kHours": "Hours saved per month",
   "timeTitle": "Time per month, all clients",
   "timeManual": "By hand",
@@ -169,7 +158,6 @@
     "accepted": "Accepted",
     "open": "Open"
   },
-  "raiTitle": "Responsible AI",
   "rai": [
     "Rules decide what is flagged. The AI only suggests private, business or unclear, with a reason and a confidence.",
     "A person decides every flag. No claim is approved, rejected or paid automatically.",
@@ -177,7 +165,6 @@
     "Only the description, amount and date of a line are sent to the AI. No names and no bank data.",
     "Every decision and undo is logged with the time, the user and the note."
   ],
-  "auditTitle": "Decision log",
   "auditLead": "Every decision and undo is logged with the time, the user and the note. Newest first.",
   "auditEmpty": "No decisions yet. Decide a flag in step 3.",
   "auditAct": {
@@ -193,7 +180,6 @@
     "confirmed": "AI suggestion confirmed",
     "changed": "set by the person"
   },
-  "export": "Export decision log (CSV)",
   "ins": {
     "orders": "{{n}} travel orders of six clients, {{o}} lines and {{v}} RSD, were checked line by line.",
     "flags": "{{f}} flags were raised. {{d}} are decided and {{o}} are still open.",
@@ -217,10 +203,6 @@
   "help": {
     "title": "How to use this",
     "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",
-    "open": "Open the demo",
-    "back": "← Back to the demo",
-    "stepsTitle": "Steps",
-    "go": "Go to step",
     "steps": [
       {
         "t": "Pick a client",
@@ -239,8 +221,6 @@
         "d": "See time saved per client, findings by rule and the decision log, then export the CSV."
       }
     ],
-    "cheatTitle": "One-page cheat sheet",
-    "print": "Print the cheat sheet",
     "cheat": [
       "Rules flag, the AI suggests private or unclear, a person decides.",
       "One line can carry several flags. Each flag gets its own decision.",
@@ -251,7 +231,6 @@
       "Export CSV: semicolon, UTF-8, opens in Excel.",
       "The allowance limit and the mileage rate are invented."
     ],
-    "faqTitle": "Common questions",
     "faq": [
       {
         "q": "Are the limits the legal ones?",
@@ -270,5 +249,6 @@
         "a": "In step 4, in the decision log. The same data is in the CSV export."
       }
     ]
-  }
+  },
+  "footer": "Demo with invented data. The allowance limit and the mileage rate are invented, not the legal figures."
 }

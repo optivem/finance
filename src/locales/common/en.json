@@ -17,7 +17,13 @@
     "resetConfirm": "Reset",
     "resetCancel": "Cancel"
   },
-  "areas": { "pay": "Payables", "cash": "Cash & bank", "tax": "Tax", "close": "Close", "ctrl": "Controlling" },
+  "areas": {
+    "pay": "Payables",
+    "cash": "Cash & bank",
+    "tax": "Tax",
+    "close": "Close",
+    "ctrl": "Controlling"
+  },
   "modules": {
     "supplier-invoices": "Supplier invoices",
     "bank-reconciliation": "Bank reconciliation",
@@ -30,17 +36,34 @@
     "automation-map": "Automation map"
   },
   "clients": {
-    "c1": { "sector": "Agriculture" },
-    "c2": { "sector": "Healthcare" },
-    "c3": { "sector": "Hospitality" },
-    "c4": { "sector": "Energy" },
-    "c5": { "sector": "Construction" },
-    "c6": { "sector": "Pharma" }
+    "c1": {
+      "sector": "Agriculture"
+    },
+    "c2": {
+      "sector": "Healthcare"
+    },
+    "c3": {
+      "sector": "Hospitality"
+    },
+    "c4": {
+      "sector": "Energy"
+    },
+    "c5": {
+      "sector": "Construction"
+    },
+    "c6": {
+      "sector": "Pharma"
+    }
   },
   "strip": {
     "title": "Client work this month",
     "lead": "Status, hours against budget and who is responsible, per client.",
-    "st": { "prog": "In progress", "review": "In review", "wait": "Waiting for client", "done": "Done" },
+    "st": {
+      "prog": "In progress",
+      "review": "In review",
+      "wait": "Waiting for client",
+      "done": "Done"
+    },
     "near": "Near budget",
     "over": "Over budget by {{h}} h",
     "h": "h",
@@ -48,7 +71,11 @@
   },
   "template": {
     "confidence": "confidence",
-    "band": { "high": "High", "med": "Medium", "low": "Low" },
+    "band": {
+      "high": "High",
+      "med": "Medium",
+      "low": "Low"
+    },
     "confirm": "Confirm",
     "reject": "Reject",
     "undo": "Undo",
@@ -83,5 +110,43 @@
     "date": "28 Nov",
     "title": "Plain-language insights",
     "note": "Pre-written for this demo, not generated. An accountant confirms or edits each line before it is used."
+  },
+  "kpi": {
+    "clients": "Clients",
+    "timeSaved": "Time saved",
+    "confidence": "Confidence"
+  },
+  "actions": {
+    "backArrow": "← Back",
+    "nextArrow": "Next →",
+    "export": "Export to Excel (CSV)",
+    "approve": "Approve",
+    "open": "Open",
+    "exportLog": "Export decision log (CSV)"
+  },
+  "status": {
+    "approved": "Approved",
+    "rejected": "Rejected"
+  },
+  "time": {
+    "auto": "With automation"
+  },
+  "flow": {
+    "title": "The same flow in Power Automate"
+  },
+  "rai": {
+    "title": "Responsible AI"
+  },
+  "audit": {
+    "title": "Decision log"
+  },
+  "help": {
+    "open": "Open the demo",
+    "back": "← Back to the demo",
+    "go": "Go to step",
+    "stepsTitle": "Steps",
+    "cheatTitle": "One-page cheat sheet",
+    "print": "Print the cheat sheet",
+    "faqTitle": "Frequently asked questions"
   }
 }
