@@ -1,5 +1,5 @@
 {
-  "appName": "Provera izveštaja o troškovima",
+  "appName": "Provera putnih naloga",
   "steps": [
     "Klijenti",
     "Pravila",
@@ -8,10 +8,10 @@
   ],
   "s0Title": "Provera putnih naloga, novembar 2026",
   "s0Lead": "Svaki putni nalog se proverava prema šest pravila pre isplate. AI samo označava kupovine koje izgledaju privatno ili nejasno. O svakoj oznaci odlučuje odobravalac.",
-  "frame": "Provere i iznosi su izmišljeni. Limit za dnevnice i cena kilometra su primeri, nisu zakonski iznosi.",
+  "frame": "Provere i iznosi su izmišljeni. Neoporezivi iznos dnevnice i naknada po kilometru su primeri, a ne zakonski iznosi.",
   "clientsTitle": "Provereni putni nalozi, 28.11.2026",
   "kOrders": "Putnih naloga",
-  "kFlags": "Podignutih oznaka",
+  "kFlags": "Postavljenih oznaka",
   "kDecided": "Rešenih oznaka",
   "cCols": {
     "client": "Klijent",
@@ -31,7 +31,7 @@
   "rulesTitle": "Šest pravila i AI provera",
   "rule": {
     "da": "Dnevnica iznad limita",
-    "km": "Kilometraža iznad cene",
+    "km": "Naknada po km iznad limita",
     "od": "Račun van datuma puta",
     "mr": "Nedostaje račun",
     "du": "Dupla stavka",
@@ -39,10 +39,10 @@
     "ai": "AI: privatno ili nejasno"
   },
   "ruleDesc": {
-    "da": "Tražena dnevnica po danu je iznad neoporezivog limita od {{limit}} RSD (izmišljeno).",
-    "km": "Kilometraža privatnim automobilom traži se po ceni većoj od {{limit}} RSD po km (izmišljena cena).",
+    "da": "Tražena dnevnica je iznad neoporezivog iznosa od {{limit}} RSD (izmišljeno).",
+    "km": "Naknada za privatni automobil tražena je po više od {{limit}} RSD po km (izmišljen iznos).",
     "od": "Račun je datiran pre početka puta ili posle njegovog završetka.",
-    "mr": "Stavka troška nema priložen račun. Dnevnice i kilometraža ne traže račun.",
+    "mr": "Stavka troška nema priložen račun. Za dnevnice i naknadu za kilometražu račun nije potreban.",
     "du": "Isti zaposleni, dan, vrsta i iznos pojavljuju se dvaput na jednom putnom nalogu.",
     "pl": "Ovaj klijent dozvoljava do {{hotelCap}} RSD po noćenju i {{mealCap}} RSD po obroku.",
     "ai": "AI čita opis i predlaže poslovno, privatno ili nejasno. Samo predlaže; odlučuje čovek."
@@ -76,24 +76,24 @@
   },
   "cat": {
     "business": "Poslovni trošak",
-    "private": "Privatno, ne refundira se",
+    "private": "Privatno, ne nadoknađuje se",
     "query": "Nejasno, pitati zaposlenog"
   },
   "aiWhy": {
     "aiP1": "Artikli iz apoteke retko su poslovni trošak.",
-    "aiP2": "Kućne namirnice ne odgovaraju službenom putu.",
+    "aiP2": "Namirnice za domaćinstvo ne odgovaraju službenom putu.",
     "aiP3": "Večera za četvoro na putovanju jedne osobe izgleda privatno.",
     "aiG": "Poklon može biti za klijenta ili za zaposlenog.",
     "aiU": "Opis ništa ne govori o svrsi.",
     "aiB": "Liči na kancelarijski materijal, ali prodavnica nije uobičajena za ovo putovanje."
   },
   "dr": {
-    "da": "{{d}} dana po {{r}} RSD dnevno. Neoporezivi limit je {{limit}} RSD.",
-    "km": "{{km}} km po {{r}} RSD po km. Neoporezivi iznos je {{limit}} RSD.",
+    "da": "{{d}} dana po {{r}} RSD dnevno. Neoporezivi iznos je {{limit}} RSD.",
+    "km": "{{km}} km po {{r}} RSD po km. Neoporezivi iznos je {{limit}} RSD po km.",
     "od": "Račun datiran {{d}}, a putovanje traje od {{a}} do {{b}}.",
     "mr": "Uz ovu stavku troška nije priložen račun.",
     "du": "Isti dan, vrsta i iznos kao ranija stavka na ovom nalogu.",
-    "pl": "{{what}}: {{v}} RSD prema limitu klijenta od {{cap}} RSD."
+    "pl": "{{what}}: {{v}} RSD, a limit klijenta je {{cap}} RSD."
   },
   "plHotel": "Noćenje u hotelu",
   "plMeal": "Obrok",
@@ -108,9 +108,9 @@
   "acceptReasons": [
     "Pismeno odobrio rukovodilac",
     "Račun je naknadno dostavljen",
-    "Odobren izuzetak od politike klijenta",
-    "Provereno prema rezervaciji, tačno",
-    "Duplikat je bila druga stvarna kupovina"
+    "Odobren izuzetak od pravila klijenta",
+    "Provereno u rezervaciji, iznos je tačan",
+    "Nije duplikat, već druga stvarna kupovina"
   ],
   "catLabel": "Kategorija",
   "catPh": "Izaberite kategoriju",
@@ -122,7 +122,7 @@
   "tAccepted": "Prihvaćeno",
   "tOpen": "Otvoreno",
   "tConfirmed": "AI predlog potvrđen",
-  "tChanged": "Odluka drugačija",
+  "tChanged": "Odlučeno drugačije",
   "tBusiness": "Poslovno",
   "tPrivate": "Privatno",
   "tQuery": "Pitati zaposlenog",
@@ -133,7 +133,7 @@
   "s3Lead": "Iznosi po klijentu, ušteda vremena po klijentu mesečno, nalazi po pravilu i dnevnik odluka koji možete predati vlasniku ili revizorima.",
   "kChecked": "Provereno naloga",
   "kClaimedR": "Traženo (RSD)",
-  "kFlagsR": "Podignutih oznaka",
+  "kFlagsR": "Postavljenih oznaka",
   "kDecidedR": "Rešenih oznaka",
   "kHeld": "Zadržano (RSD)",
   "kOpenR": "Još otvorenih oznaka",
@@ -162,11 +162,11 @@
   "rai": [
     "Pravila odlučuju šta se označava. AI samo predlaže privatno, poslovno ili nejasno, uz razlog i pouzdanost.",
     "Svaku oznaku rešava čovek. Nijedan zahtev se ne odobrava, ne odbija i ne isplaćuje automatski.",
-    "Predlozi niske pouzdanosti su istaknuti i šalju se na račun ili zaposlenom.",
+    "Kod predloga niske pouzdanosti, koji su istaknuti, proverava se račun ili se pita zaposleni.",
     "AI-ju se šalju samo opis, iznos i datum stavke. Nema imena ni bankovnih podataka.",
-    "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom."
+    "Svaka odluka i svako poništavanje beleže se sa vremenom, korisnikom i napomenom."
   ],
-  "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije je prvo.",
+  "auditLead": "Svaka odluka i svako poništavanje beleže se sa vremenom, korisnikom i napomenom. Najnovije je prvo.",
   "auditEmpty": "Još nema odluka. Odlučite o oznaci u koraku 3.",
   "auditAct": {
     "returned": "Vraćeno",
@@ -182,9 +182,9 @@
     "changed": "odlučio čovek"
   },
   "ins": {
-    "orders": "Proveren je {{n}} putnih naloga šest klijenata, {{o}} stavki i {{v}} RSD, stavku po stavku.",
-    "flags": "Podignuto je {{f}} oznaka. Rešeno je {{d}}, a otvoreno {{o}}.",
-    "held": "Do sada je zadržano {{v}} RSD zahteva. Oko {{h}} sati mesečno se štedi."
+    "orders": "Provereno je {{n}} putnih naloga za šest klijenata, {{o}} stavki i {{v}} RSD, stavku po stavku.",
+    "flags": "Postavljeno je {{f}} oznaka. Rešeno je {{d}}, a još je otvoreno {{o}}.",
+    "held": "Do sada je zadržano {{v}} RSD zahteva. Mesečno se štedi oko {{h}} sati."
   },
   "insLabel": {
     "orders": "Provereno",
@@ -195,7 +195,7 @@
     "orders": "Putnih naloga",
     "lines": "Stavki",
     "value": "Traženo (RSD)",
-    "flags": "Podignutih oznaka",
+    "flags": "Postavljenih oznaka",
     "dec": "Rešeno",
     "open": "Otvoreno",
     "held": "Zadržano (RSD)",
@@ -223,19 +223,19 @@
       }
     ],
     "cheat": [
-      "Pravila označavaju, AI predlaže privatno ili nejasno, osoba odlučuje.",
+      "Pravila označavaju, AI predlaže privatno ili nejasno, čovek odlučuje.",
       "Jedna stavka može imati više oznaka. Svaka oznaka ima svoju odluku.",
-      "Vraćanje traži napomenu. Prihvatanje traži razlog.",
-      "Promena AI predloga traži napomenu.",
+      "Za vraćanje je potrebna napomena, za prihvatanje razlog.",
+      "Za promenu AI predloga potrebna je napomena.",
       "Predlozi niske pouzdanosti su istaknuti: proverite račun.",
-      "Poništi vraća oznaku na otvoreno i beleži se u dnevniku.",
-      "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
-      "Limit za dnevnice i cena kilometra su izmišljeni."
+      "Poništavanje vraća oznaku među otvorene i beleži se u dnevniku.",
+      "CSV izvoz: tačka i zarez, UTF-8, otvara se u Excelu.",
+      "Neoporezivi iznos dnevnice i naknada po kilometru su izmišljeni."
     ],
     "faq": [
       {
         "q": "Da li su limiti zakonski?",
-        "a": "Ne. Limit za dnevnice i cena kilometra su izmišljeni za ovaj demo. U stvarnoj upotrebi dolaze iz važećih propisa."
+        "a": "Ne. Neoporezivi iznos dnevnice i naknada po kilometru su izmišljeni za ovaj demo. U stvarnoj upotrebi dolaze iz važećih propisa."
       },
       {
         "q": "Po čemu se razlikuje od ulaznih faktura?",
@@ -247,9 +247,9 @@
       },
       {
         "q": "Gde vidim ko je šta odlučio?",
-        "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u izvoz CSV."
+        "a": "U koraku 4, u dnevniku odluka. Isti podaci su i u CSV izvozu."
       }
     ]
   },
-  "footer": "Demo sa izmišljenim podacima. Limit za dnevnice i cena kilometra su izmišljeni, nisu zakonski iznosi."
+  "footer": "Demo sa izmišljenim podacima. Neoporezivi iznos dnevnice i naknada po kilometru su izmišljeni, a ne zakonski iznosi."
 }

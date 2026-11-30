@@ -40,3 +40,36 @@ One Serbian term per concept, taken from Serbian accounting practice (knjigovods
 | open items | otvorene stavke | |
 | tax authority | Poreska uprava | |
 | e-invoice system | SEF | Sistem e-faktura |
+| firm (accounting) | agencija | never "kancelarija" |
+| senior accountant | samostalni računovođa | not "stariji" |
+| client lead | računovođa zadužen za klijenta | |
+| assigned to / owner | zaduženo lice | |
+| trial balance | bruto bilans | |
+| sign off | odobriti | |
+| flag / raise a flag | oznaka / postaviti oznaku | not "podići" |
+| chase (the client) | podsetiti klijenta | |
+| supplier statement | izvod otvorenih stavki | |
+| bad debt | sumnjiva potraživanja | |
+| release (an accrual) | ukinuti razgraničenje | |
+| cost centre | troškovno mesto | not "mesto troška" |
+| advance invoice | avansni račun | |
+| credit note | knjižno odobrenje | |
+| purchase order / goods receipt | narudžbenica / prijemnica | |
+| due date | rok plaćanja | "valuta" only for currency |
+| standard / reduced VAT rate | opšta / posebna stopa | Zakon o PDV-u; not "osnovna" |
+| tax period | poreski period | not "PDV period" |
+| amended return | izmenjena prijava | |
+| FX revaluation | preračun deviznih stavki | |
+| daily allowance | dnevnica | tax-free part: neoporezivi iznos dnevnice |
+| mileage allowance | naknada po kilometru | not "cena kilometra" |
+| variance, vs budget | odstupanje, u odnosu na budžet | not "prema budžetu" |
+| budget vs actual | budžet i ostvarenje | |
+| cost of goods sold | nabavna vrednost prodate robe | |
+| monthly pack | mesečni izveštaj | not "paket" |
+| cash & bank | gotovina i banka | |
+| difference type | vrsta razlike | not "tip" |
+| quick wins / fill-ins | brzi rezultati / usputni poslovi | |
+| a person decides | čovek odlučuje | "čovek", not "osoba", for the human in the loop |
+| sectors | ugostiteljstvo, građevinarstvo | not "turizam", "građevina" |
+
+The ⓘ panel's **Glossary** (`glossary` in `src/locales/topics`) shows the key terms of this list to viewers with a short definition; keep both in step.

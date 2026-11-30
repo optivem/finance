@@ -59,9 +59,9 @@ const MONTHLY = [
 ];
 // Postings that look odd on purpose (pairs outside NORMAL_PAIRS).
 const ODD = [
-  { dr: "2050", cr: "6140", en: "Employee advance booked against revenue", sr: "Avans zaposlenog proknjižen na prihod" },
+  { dr: "2050", cr: "6140", en: "Employee advance booked against revenue", sr: "Avans zaposlenom proknjižen na prihod" },
   { dr: "4350", cr: "6140", en: "Supplier balance netted against revenue", sr: "Saldo dobavljača prebijen sa prihodom" },
-  { dr: "5502", cr: "2040", en: "Entertainment cost against a customer account", sr: "Reprezentacija na računu kupca" },
+  { dr: "5502", cr: "2040", en: "Entertainment cost against a customer account", sr: "Trošak reprezentacije na kontu kupca" },
   { dr: "4500", cr: "6140", en: "Salary liability booked against revenue", sr: "Obaveza za zarade proknjižena na prihod" },
 ];
 interface Anomaly { t?: number; odd?: number; date: number; round?: number; manual?: boolean; rare?: boolean }

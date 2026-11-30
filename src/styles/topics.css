@@ -68,3 +68,8 @@ html.tp-lock { overflow: hidden; }
 .tp-card dl { margin: 2px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 14px; }
 .tp-card dt { font-weight: 700; color: var(--t-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding-top: 2px; }
 .tp-card dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.tp-gloss { margin: 12px 0 0; }
+.tp-gloss > div { padding: 10px 0; border-top: 1px solid var(--t-border); }
+.tp-gloss dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; overflow-wrap: anywhere; }
+.tp-gloss dt span { color: var(--t-muted); font-size: 14px; }
+.tp-gloss dd { margin: 4px 0 0; overflow-wrap: anywhere; }

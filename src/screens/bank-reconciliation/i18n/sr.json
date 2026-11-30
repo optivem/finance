@@ -1,7 +1,7 @@
 {
   "appName": "Usaglašavanje izvoda",
   "s0Title": "Izvodi po klijentima",
-  "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi, a svaki ima rok do kog mora biti usaglašen pre zaključka meseca i PDV prijave.",
+  "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi i svaki ima rok: mora biti usaglašen pre zaključka meseca i PDV prijave.",
   "clientsTitle": "Izvodi za usaglašavanje, 27.11.2026",
   "kStatements": "Izvoda",
   "kOpen": "Stavki za pregled",
@@ -25,8 +25,8 @@
   "beforeShow": "Kako se to radi danas (Excel)",
   "beforeHide": "Sakrij prikaz Excela",
   "beforeTitle": "Pre: Excel tabela sa ručnim štikliranjem",
-  "beforeLead": "Izvod br. 214 u Excelu. Računovođa red po red upoređuje uplate sa otvorenim stavkama i štiklira.",
-  "beforeTime": "Ručno: oko 2 č 48 min po izvodu (42 transakcije × 4 min), po jednom klijentu, svakog dana.",
+  "beforeLead": "Izvod br. 214 u Excelu. Računovođa red po red upoređuje uplate sa otvorenim stavkama i štiklira ih.",
+  "beforeTime": "Ručno: oko 2 č 48 min po izvodu (42 transakcije × 4 min), po klijentu, svakog dana.",
   "shCols": [
     "Datum",
     "Uplatilac",
@@ -37,7 +37,7 @@
   ],
   "postShow": "Prikaži knjiženje",
   "postHide": "Sakrij knjiženje",
-  "postTitle": "Knjiženje koje odobrenje kreira",
+  "postTitle": "Knjiženje koje nastaje odobrenjem",
   "postStatus": {
     "pending": "Čeka odobrenje",
     "approved": "Biće proknjiženo",
@@ -47,7 +47,7 @@
   "acct": "Konto",
   "debit": "Duguje",
   "credit": "Potražuje",
-  "auditLead": "Svako odobravanje, odbijanje i poništavanje beleži se sa vremenom, korisnikom i stavkom. Najnovije je prvo.",
+  "auditLead": "Svako odobravanje, odbijanje i poništavanje beleži se sa vremenom, korisnikom i stavkom. Najnovije na vrhu.",
   "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog u koraku 4.",
   "auditAct": {
     "approved": "Odobreno",
@@ -64,7 +64,7 @@
     "Rezultat"
   ],
   "s1Title": "2. Uvoz izvoda i otvorenih stavki",
-  "s1Lead": "Svakog jutra stiže izvod banke, a iz ERP-a se izvoze otvorene stavke kupaca. Ručno uparivanje je spor i ponavljajući posao.",
+  "s1Lead": "Svakog jutra stiže izvod banke, a iz ERP-a se izvoze otvorene stavke kupaca. Ručno uparivanje je spor i monoton posao.",
   "bankBadge": "Banka",
   "bankTitle": "Izvod br. 214",
   "bankMeta": "27.11.2026 · 42 transakcije · CSV",
@@ -85,7 +85,7 @@
   "s4Title": "5. Ručna obrada",
   "s4Lead": "Ono što ni pravila ni AI ne mogu pouzdano da reše ide računovođi, sa svim kontekstom na jednom mestu.",
   "s5Title": "6. Rezultat",
-  "s5Lead": "Merimo efekat: koliko je urađeno automatski, koliko vremena je ušteđeno i koje greške su uhvaćene.",
+  "s5Lead": "Merimo efekat: koliko je urađeno automatski, koliko vremena je ušteđeno i koje greške su otkrivene.",
   "kTx": "Transakcija",
   "kAuto": "Automatski",
   "kAi": "AI predloga",
@@ -94,7 +94,7 @@
   "timeTitle": "Vreme po izvodu",
   "timeManual": "Ručno",
   "timeNote": "Procena: ~4 min po ručno uparenoj stavci, ~2 min po pregledu predloga.",
-  "caughtTitle": "Uhvaćene greške",
+  "caughtTitle": "Otkrivene greške",
   "cols": {
     "date": "Datum",
     "payer": "Uplatilac",
@@ -107,7 +107,7 @@
     "rule": "Pravilo",
     "status": "Status",
     "reason": "Razlog",
-    "owner": "Dodeljeno"
+    "owner": "Zaduženo lice"
   },
   "perMonth": "≈ {{h}} č mesečno",
   "need": {
@@ -120,7 +120,7 @@
     "tL": "Onda",
     "stories": [
       {
-        "s": "Kao računovođa želim da se jasni slučajevi upare sami, da bih pregledao samo izuzetke.",
+        "s": "Kao računovođa želim da se jasni slučajevi upare automatski, da bih pregledao samo izuzetke.",
         "g": "izvod ima uplatu sa tačnim pozivom na broj i iznosom otvorene fakture",
         "w": "pokrenem usaglašavanje",
         "t": "uplata je uparena pravilom i prikazana sa brojem pravila"
@@ -153,7 +153,7 @@
     "ioLabel": "Ulazi i izlazi",
     "inLabel": "Ulazi",
     "inputs": [
-      "Izvod banke (CSV) za jedan dan i klijenta",
+      "Izvod banke (CSV) za jedan dan i jednog klijenta",
       "Otvorene stavke kupaca iz ERP-a",
       "Matični podaci kupaca (PIB, povezana lica)"
     ],
@@ -175,17 +175,17 @@
     "title": "Kako je AI podešen i testiran",
     "promptLabel": "Uputstvo koje AI korak dobija (prompt)",
     "prompt": "Pomažeš računovođi da upari bankovne uplate sa otvorenim fakturama kupaca. Dobijaš jednu uplatu (iznos, datum, poziv na broj, opis) i otvorene stavke tog kupca. Predloži najviše jedno uparivanje; može pokriti deo fakture ili više faktura. Razlog napiši u jednoj rečenici i navedi pouzdanost od 0 do 100. Ako nisi siguran, reci to i smanji pouzdanost. Nikada ne izmišljaj fakture. Ništa ne knjiži: odluku donosi čovek.",
-    "testBadge": "Testirano pre puštanja u rad (nije model uživo)",
+    "testBadge": "Testirano pre puštanja u rad (ne u produkciji)",
     "testTitle": "Skup za testiranje",
-    "testNote": "600 izmišljenih istorijskih slučajeva upoređeno je sa odlukom računovođe.",
+    "testNote": "600 izmišljenih istorijskih slučajeva upoređeno je sa odlukama računovođe.",
     "kCases": "Slučajeva",
     "kAcc": "Tačnost",
     "kCorrect": "Tačno",
     "kFp": "Lažno pozitivni",
     "kFn": "Lažno negativni",
-    "fpNote": "Lažno pozitivni: AI je predložio uparivanje koje je računovođa odbio.",
-    "fnNote": "Lažno negativni: AI nije predložio uparivanje koje je računovođa našao.",
-    "thr": "Prag pouzdanosti: ispod {t}% stavka je posebno označena i ide osobi na pažljiv pregled."
+    "fpNote": "Lažno pozitivan: AI je predložio uparivanje koje je računovođa odbio.",
+    "fnNote": "Lažno negativan: AI nije predložio uparivanje koje je računovođa našao.",
+    "thr": "Prag pouzdanosti: ispod {t}% stavka se označava i ide čoveku na pažljivu proveru."
   },
   "sol": {
     "title": "Kartica rešenja",
@@ -198,7 +198,7 @@
     "parts": "3 pravila uparivanja i jedan AI korak sa odobrenjem čoveka",
     "versionLabel": "Verzija",
     "version": "1.3, izdata 14.10.2026",
-    "usedLabel": "Koristi",
+    "usedLabel": "Korisnici",
     "used": "3 klijenta u 3 države",
     "msg": "Drugo društvo preuzima isto rešenje i podešava samo lokalne razlike, umesto da gradi svoje od nule.",
     "cols": {
@@ -212,7 +212,7 @@
       {
         "c": "Agro Ravnica d.o.o.",
         "k": "Srbija",
-        "f": "CSV, tačka-zarez, iznosi sa zarezom",
+        "f": "CSV, tačka-zarez, decimalni zarez",
         "cur": "RSD",
         "tol": "1 RSD"
       },
@@ -226,7 +226,7 @@
       {
         "c": "Zagorje Pak d.o.o.",
         "k": "Hrvatska",
-        "f": "CSV, zarez, iznosi sa tačkom",
+        "f": "CSV, zarez, decimalna tačka",
         "cur": "EUR",
         "tol": "0,02 EUR"
       }
@@ -246,10 +246,10 @@
     "m": {
       "hours": "Ušteđeni sati mesečno",
       "err": "Stopa ručnih grešaka",
-      "auto": "Udeo automatski",
-      "ovr": "Stopa odbijanja (osoba odbija AI)"
+      "auto": "Udeo automatske obrade",
+      "ovr": "Stopa odbijanja (čovek odbija predlog AI-ja)"
     },
-    "reasonsTitle": "Tri najčešća razloga odbijanja, i predložena poboljšanja",
+    "reasonsTitle": "Tri najčešća razloga odbijanja i predložena poboljšanja",
     "rc": {
       "reason": "Razlog",
       "share": "Udeo",
@@ -275,7 +275,7 @@
   },
   "help": {
     "title": "Kako se koristi",
-    "lead": "Šest koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",
+    "lead": "Šest koraka kroz demo, podsetnik na jednoj strani i odgovori na česta pitanja.",
     "steps": [
       {
         "t": "Izaberite klijenta",
@@ -299,17 +299,17 @@
       },
       {
         "t": "Proverite rezultat i izvezite",
-        "d": "Pogledajte uštedu, dnevnik odluka i izvezite CSV."
+        "d": "Pogledajte uštedu vremena i dnevnik odluka, pa izvezite CSV."
       }
     ],
     "cheat": [
-      "Pravila uparuju sama, AI samo predlaže, osoba odlučuje.",
-      "Pouzdanost ispod praga je posebno označena: proverite sa kupcem.",
+      "Pravila uparuju sama, AI samo predlaže, čovek odlučuje.",
+      "Predlog sa pouzdanošću ispod praga je označen: proverite sa kupcem.",
       "Odobri ili Odbij: svaka odluka ide u dnevnik sa vremenom i korisnikom.",
       "Poništi vraća stavku na čekanje i beleži se u dnevniku.",
       "Knjiženje se vidi pre odluke: dugme Prikaži knjiženje.",
-      "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
-      "Ne znate šta dalje: stavka ide na ručnu obradu, ne odobravajte po osećaju."
+      "Izvoz u CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
+      "Niste sigurni: stavka ide na ručnu obradu, ne odobravajte napamet."
     ],
     "faq": [
       {
@@ -321,15 +321,15 @@
         "a": "U koraku 4 kliknite Poništi pored odobrene stavke. Stavka se vraća na čekanje, a poništavanje je u dnevniku."
       },
       {
-        "q": "Da li AI išta knjiži sam?",
-        "a": "Ne. Knjiženje nastaje tek posle odobrenja osobe."
+        "q": "Da li AI sam nešto knjiži?",
+        "a": "Ne. Knjiženje nastaje tek kad ga čovek odobri."
       },
       {
         "q": "Gde vidim ko je šta odobrio?",
-        "a": "U koraku 6, u dnevniku odluka. Isti podaci idu u izvoz CSV."
+        "a": "U koraku 6, u dnevniku odluka. Isti podaci idu u CSV izvoz."
       },
       {
-        "q": "Kome se javljam kad nešto ne radi?",
+        "q": "Kome da se obratim kad nešto ne radi?",
         "a": "Vlasniku rešenja, šefu knjigovodstva."
       }
     ]
@@ -400,7 +400,7 @@
       "Pravila uparivanja (Excel / Power Automate izrazi)",
       "AI korak: predlozi za nejasne slučajeve (Claude)",
       "Odobrenje u Teams-u (Approvals)",
-      "Knjiženje odobrenog u ERP + zapis u dnevnik",
+      "Knjiženje odobrenih stavki u ERP + zapis u dnevnik odluka",
       "Nedeljni izveštaj kontrolingu"
     ],
     "rai": [
@@ -408,7 +408,7 @@
       "AI-ju se šalju samo polja potrebna za uparivanje (iznos, datum, poziv na broj, opis)",
       "Svaki predlog ima razlog i pouzdanost, pa se lako proverava",
       "Predlozi sa niskom pouzdanošću su posebno označeni",
-      "Dnevnik odluka: ko je odobrio, kada i šta je knjiženo"
+      "Dnevnik odluka: ko je odobrio, kada i šta je proknjiženo"
     ],
     "acct": {
       "2040": "Kupci u zemlji",

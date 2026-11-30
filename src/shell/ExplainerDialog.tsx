@@ -10,17 +10,19 @@ interface Item { title: string; what: string[]; auto?: string[]; value?: string[
 
 /** The "At a glance" summary: always the first entry of the menu, and the default outside a module. */
 export const SUMMARY = "summary";
+/** The glossary of key terms: second entry of the menu. Each term also shows its name in the other language. */
+export const GLOSSARY = "glossary";
 
 /** Where the "Open the demo" link of a topic goes (a module slug); topics that are not modules point at one. */
 const OPEN: Record<string, string> = { overview: "automation-map", ai: "supplier-invoices" };
 
 export function ExplainerDialog({ topic, onTopic, onClose }: { topic: string | null; onTopic: (id: string) => void; onClose: () => void }) {
-  const { t } = useTranslation("topics");
+  const { t, i18n } = useTranslation("topics");
   const items = t("items", { returnObjects: true }) as Record<string, Item>;
-  const ids = [SUMMARY, ...Object.keys(items)];
-  const cur = topic && items[topic] ? topic : SUMMARY;
+  const ids = [SUMMARY, GLOSSARY, ...Object.keys(items)];
+  const cur = topic && (items[topic] || topic === GLOSSARY) ? topic : SUMMARY;
   const item = items[cur];
-  const label = (id: string) => (id === SUMMARY ? t("summary.title") : items[id].title);
+  const label = (id: string) => (id === SUMMARY ? t("summary.title") : id === GLOSSARY ? t("glossary.title") : items[id].title);
   const content = useRef<HTMLElement>(null);
 
   // The address bar carries #topics/<id> while the panel is open, like the vanilla panel.
@@ -56,12 +58,35 @@ export function ExplainerDialog({ topic, onTopic, onClose }: { topic: string | n
             {item.value && <section><h4>{t("value")}</h4>{item.value.map((p, i) => <p key={i}>{p}</p>)}</section>}
             <section><h4>{t("ai")}</h4><p>{t("aiCommon")}</p></section>
             <ModuleLink slug={OPEN[cur] ?? cur} className="tp-open" onClick={onClose}>{t("open")} →</ModuleLink>
-            </> : <GlanceSummary onClose={onClose} />}
+            </> : cur === GLOSSARY ? <Glossary lang={i18n.language} /> : <GlanceSummary onClose={onClose} />}
           </article>
         </div>
       </DialogContent>
     </Dialog>
   );
+}
+
+interface Term { term: string; def: string }
+
+/** Key terms with a one-line definition; the name in the other language sits beside each term. */
+function Glossary({ lang }: { lang: string }) {
+  const { t, i18n } = useTranslation("topics");
+  const other = i18n.getFixedT(lang === "sr" ? "en" : "sr", "topics");
+  const terms = t("glossary.terms", { returnObjects: true }) as Record<string, Term>;
+  const otherTerms = other("glossary.terms", { returnObjects: true }) as Record<string, Term>;
+  return <>
+    <h3>{t("glossary.title")}</h3>
+    <p>{t("glossary.intro")}</p>
+    <dl className="tp-gloss">
+      {Object.entries(terms).map(([id, x]) => {
+        const alt = otherTerms[id]?.term;
+        return <div key={id}>
+          <dt><b>{x.term}</b>{alt && alt !== x.term && <span lang={lang === "sr" ? "en" : "sr-Cyrl"}>{alt}</span>}</dt>
+          <dd>{x.def}</dd>
+        </div>;
+      })}
+    </dl>
+  </>;
 }
 
 export const topicForPath = (pathname: string, ids: string[]) => {

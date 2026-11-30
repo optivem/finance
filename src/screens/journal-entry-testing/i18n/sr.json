@@ -11,7 +11,7 @@
   "frame": "Ovo je sopstvena provera finansijskog tima pre revizije. Ne zamenjuje reviziju, koja ostaje nezavisna od finansijske funkcije.",
   "clientsTitle": "Testirani dnevnici, 28.11.2026",
   "kEntries": "Testiranih knjiženja",
-  "kFlags": "Podignutih oznaka",
+  "kFlags": "Postavljenih oznaka",
   "kDecided": "Rešenih oznaka",
   "cCols": {
     "client": "Klijent",
@@ -23,7 +23,7 @@
   },
   "openBtn": "Počnite sa prvim klijentom →",
   "s1Title": "2. Pravila i dnevnik",
-  "s1Lead": "Pet jednostavnih pravila prolazi kroz svako knjiženje novembarskog dnevnika klijenta. Nema uzorka: testira se sve.",
+  "s1Lead": "Pet jednostavnih pravila prolazi kroz svako knjiženje novembarskog dnevnika klijenta. Bez uzorkovanja: testiraju se sva knjiženja.",
   "kEntriesC": "Knjiženja",
   "kValue": "Testirana vrednost (RSD)",
   "kFlaggedE": "Označenih knjiženja",
@@ -38,9 +38,9 @@
   },
   "ruleDesc": {
     "wk": "Datum knjiženja je subota, nedelja ili državni praznik u Srbiji (11. novembar, Dan primirja).",
-    "rd": "Iznos je 50.000 RSD ili veći, ceo broj i završava se sa 0000.",
+    "rd": "Iznos je 50.000 RSD ili veći, ceo broj i završava se na 0000.",
     "pr": "Konto duguje i konto potražuje čine par koji redovna knjiženja ovog klijenta ne koriste.",
-    "rp": "Ručno knjiženje korisnika koji je ovog meseca knjižio 2 puta ili manje.",
+    "rp": "Ručno knjiženje korisnika koji je ovog meseca proknjižio najviše 2 naloga.",
     "cl": "Datirano 27. ili 28. novembra, poslednja 2 dana pre roka za zaključak meseca, 30. novembra."
   },
   "ruleCount": "označeno: {{n}}",
@@ -62,7 +62,7 @@
   "shownOf": "Prikazano {{a}} od {{b}} knjiženja.",
   "s2Title": "3. Pregled oznaka",
   "s2Lead": "Svako označeno knjiženje ima AI ocenu rizika sa razlogom. Odlučite o svakoj oznaci: zadržite je kao nalaz uz napomenu ili je razrešite uz razlog.",
-  "guard": "AI samo ocenjuje i objašnjava. Nikada ne menja i ne knjiži. Ocene niske pouzdanosti su označene: proverite izvorne dokumente.",
+  "guard": "AI samo ocenjuje i objašnjava. Nikada ništa ne menja i ne knjiži. Ocene niske pouzdanosti su označene: proverite izvorne dokumente.",
   "hideDone": "Sakrij rešene oznake",
   "showDone": "Prikaži rešene oznake",
   "risk": "AI ocena rizika",
@@ -77,13 +77,13 @@
   },
   "dr": "Dug.",
   "cr": "Pot.",
-  "dWeekend": "Knjiženo u dan: {{day}}, {{date}}.",
+  "dWeekend": "Dan knjiženja: {{day}}, {{date}}.",
   "dHoliday": "Knjiženo {{date}}, na Dan primirja (državni praznik).",
   "dRound": "{{a}} RSD je ceo okrugao iznos.",
-  "dPair": "Duguje {{d}} prema potražuje {{c}} ne javlja se u redovnim knjiženjima ovog klijenta.",
-  "dRare_one": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} put.",
-  "dRare_few": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} puta.",
-  "dRare_other": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} puta.",
+  "dPair": "Par duguje {{d}} / potražuje {{c}} ne javlja se u redovnim knjiženjima ovog klijenta.",
+  "dRare_one": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca proknjižio {{count}} nalog.",
+  "dRare_few": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca proknjižio {{count}} naloga.",
+  "dRare_other": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca proknjižio {{count}} naloga.",
   "dClose": "Datirano {{date}}; rok za zaključak meseca je 30. novembar.",
   "days": [
     "nedelja",
@@ -105,7 +105,7 @@
     "Redovno knjiženje po dogovorenom rasporedu",
     "Izvorni dokument potvrđuje iznos",
     "Rad vikendom ili praznikom je bio planiran",
-    "Računovođa je proverio prema izvoru"
+    "Računovođa je proverio prema izvornom dokumentu"
   ],
   "save": "Sačuvaj odluku",
   "tFinding": "Nalaz",
@@ -119,7 +119,7 @@
   "s3Lead": "Pokrivenost, nalazi po pravilu, ušteda vremena u odnosu na ručno uzorkovanje i dnevnik odluka koji možete predati revizorima.",
   "kTested": "Testiranih knjiženja",
   "kTestedV": "Testirana vrednost (RSD)",
-  "kFlagsR": "Podignutih oznaka",
+  "kFlagsR": "Postavljenih oznaka",
   "kDecidedR": "Rešenih oznaka",
   "kFindings": "Nalaza",
   "kFindingsV": "Vrednost nalaza (RSD)",
@@ -144,11 +144,11 @@
   "rai": [
     "Pravila odlučuju šta se označava. AI samo dodaje ocenu i razlog.",
     "Svaku oznaku rešava čovek. Ništa se ne menja i ne knjiži automatski.",
-    "Ocene niske pouzdanosti su označene i šalju se na izvorne dokumente.",
+    "Ocene niske pouzdanosti su označene i upućuju na proveru izvornih dokumenata.",
     "AI-ju se šalju samo polja potrebna za ocenu: konta, iznos, datum, korisnik.",
     "Svaka odluka se beleži sa vremenom, korisnikom i napomenom."
   ],
-  "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije je prvo. Ovaj dnevnik možete predati revizorima.",
+  "auditLead": "Svaka odluka i poništavanje beleži se sa vremenom, korisnikom i napomenom. Najnovije na vrhu. Ovaj dnevnik možete predati revizorima.",
   "auditEmpty": "Još nema odluka. Odlučite o oznaci u koraku 3.",
   "auditAct": {
     "finding": "Nalaz",
@@ -158,8 +158,8 @@
   "auditUser": "Jovana Ilić (računovođa)",
   "ins": {
     "coverage": "Testirano je svih {{n}} knjiženja šest klijenata, vrednosti {{v}} RSD. Ručni uzorak pokrio bi oko {{p}}% njih.",
-    "flags": "Pravila su podigla {{f}} oznaka na {{e}} knjiženja. Rešeno je {{d}}, a otvoreno {{o}}.",
-    "findings": "Kao nalaz je zadržano oznaka: {{k}}, na knjiženjima vrednosti {{v}} RSD.",
+    "flags": "Pravila su postavila {{f}} oznaka na {{e}} knjiženja. Rešeno je {{d}}, a otvoreno {{o}}.",
+    "findings": "Oznaka zadržanih kao nalaz: {{k}}, na knjiženjima vrednosti {{v}} RSD.",
     "findingsNone": "Još nijedna oznaka nije zadržana kao nalaz."
   },
   "insLabel": {
@@ -171,7 +171,7 @@
     "entries": "Testiranih knjiženja",
     "value": "Testirana vrednost (RSD)",
     "sample": "Ručni uzorak",
-    "flags": "Podignutih oznaka",
+    "flags": "Postavljenih oznaka",
     "ent": "Označenih knjiženja",
     "dec": "Rešeno",
     "open": "Otvoreno",
@@ -200,11 +200,11 @@
       }
     ],
     "cheat": [
-      "Pravila označavaju, AI ocenjuje, osoba odlučuje.",
+      "Pravila označavaju, AI ocenjuje, čovek odlučuje.",
       "Jedno knjiženje može imati više oznaka. Svaka oznaka ima svoju odluku.",
-      "Zadrži kao nalaz traži napomenu. Razreši traži razlog.",
+      "„Zadrži kao nalaz“ traži napomenu, a „Razreši“ traži razlog.",
       "Ocene niske pouzdanosti su označene: proverite izvorne dokumente.",
-      "Poništi vraća oznaku na otvoreno i beleži se u dnevniku.",
+      "„Poništi“ vraća oznaku na otvoreno i beleži se u dnevniku.",
       "Izvoz CSV: tačka-zarez, UTF-8, otvara se u Excelu.",
       "Ovo je provera finansijskog tima pre revizije, nije revizija."
     ],
@@ -223,7 +223,7 @@
       },
       {
         "q": "Gde vidim ko je šta odlučio?",
-        "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u izvoz CSV."
+        "a": "U koraku 4, u dnevniku odluka. Isti podaci idu u CSV izvoz."
       }
     ]
   },

@@ -14,7 +14,7 @@ export function Shell() {
   const topics = useTranslation("topics").t("items", { returnObjects: true }) as Record<string, unknown>;
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [topic, setTopic] = useState<string | null>(null);
+  const [topic, setTopic] = useState<string | null>(() => /^#topics\/([\w-]+)/.exec(location.hash)?.[1] ?? null); // read before the panel clears the hash
   const menuBtn = useRef<HTMLButtonElement>(null);
   const side = useRef<HTMLElement>(null);
   const seg = pathname.split("/").filter(Boolean)[0] ?? "";

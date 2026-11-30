@@ -12,8 +12,8 @@
     "close": "Zatvori",
     "reset": "Vrati početne podatke",
     "resetTitle": "Vratiti početne podatke?",
-    "resetBody": "Sve odluke koje ste doneli u demou biće uklonjene, a ekrani se vraćaju na početne podatke.",
-    "apiError": "Podaci demoa nisu učitani. Osvežite stranicu ili vratite početne podatke.",
+    "resetBody": "Sve odluke koje ste doneli u demou biće uklonjene, a ekrani će se vratiti na početne podatke.",
+    "apiError": "Podaci za demo nisu mogli da se učitaju. Osvežite stranicu ili vratite početne podatke.",
     "resetConfirm": "Vrati",
     "resetCancel": "Otkaži"
   },
@@ -28,7 +28,7 @@
     "supplier-invoices": "Ulazne fakture",
     "bank-reconciliation": "Usaglašavanje izvoda",
     "expense-checks": "Putni nalozi i troškovi",
-    "vat-readiness": "Spremnost PDV prijave",
+    "vat-readiness": "Spremnost za PDV prijavu",
     "month-end-close": "Praćenje zaključka meseca",
     "journal-entry-testing": "Testiranje knjiženja",
     "roles": "Uloge i limiti odobravanja",
@@ -43,13 +43,13 @@
       "sector": "Zdravstvo"
     },
     "c3": {
-      "sector": "Turizam"
+      "sector": "Ugostiteljstvo"
     },
     "c4": {
       "sector": "Energetika"
     },
     "c5": {
-      "sector": "Građevina"
+      "sector": "Građevinarstvo"
     },
     "c6": {
       "sector": "Farmacija"
@@ -85,7 +85,7 @@
     "rejectWhy": "Razlog odbijanja",
     "rejectPick": "Izaberite razlog",
     "rejectGo": "Odbij predlog",
-    "cancel": "Odustani",
+    "cancel": "Otkaži",
     "back": "Nazad",
     "next": "Dalje",
     "moreDetails": "Više detalja",
@@ -108,12 +108,12 @@
     "logC": "AI nacrt, potvrdio računovođa",
     "logE": "AI nacrt, izmenio računovođa",
     "date": "28.11.",
-    "title": "Uvidi jednostavnim jezikom",
+    "title": "Uvidi jednostavnim rečima",
     "note": "Unapred napisano za ovaj demo, nije generisano. Računovođa potvrđuje ili menja svaku rečenicu pre upotrebe."
   },
   "kpi": {
-    "clients": "Klijenata",
-    "timeSaved": "Ušteđeno vremena",
+    "clients": "Klijenti",
+    "timeSaved": "Ušteđeno vreme",
     "confidence": "Pouzdanost"
   },
   "actions": {
@@ -132,7 +132,7 @@
     "auto": "Sa automatizacijom"
   },
   "flow": {
-    "title": "Isti tok u Power Automate"
+    "title": "Isti tok u alatu Power Automate"
   },
   "rai": {
     "title": "Odgovorna upotreba AI"
@@ -146,7 +146,7 @@
     "go": "Idi na korak",
     "stepsTitle": "Koraci",
     "cheatTitle": "Podsetnik na jednoj strani",
-    "print": "Štampaj podsetnik",
+    "print": "Odštampaj podsetnik",
     "faqTitle": "Česta pitanja"
   }
 }

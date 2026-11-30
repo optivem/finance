@@ -256,5 +256,115 @@
         "Because every decision is logged, the firm can show an auditor who approved what, and why."
       ]
     }
+  },
+  "glossary": {
+    "title": "Glossary",
+    "intro": "Key accounting and tax terms used in these demos, with the matching Serbian term.",
+    "terms": {
+      "posting": {
+        "term": "Posting",
+        "def": "Recording a business event on accounts in the books."
+      },
+      "journalEntry": {
+        "term": "Journal entry",
+        "def": "The document that lists the debit and credit lines of one posting."
+      },
+      "generalLedger": {
+        "term": "General ledger",
+        "def": "The set of all accounts of a company, with every posting on them."
+      },
+      "chartOfAccounts": {
+        "term": "Chart of accounts",
+        "def": "The company's list of accounts, built on the legally prescribed frame (kontni okvir)."
+      },
+      "debitCredit": {
+        "term": "Debit / credit",
+        "def": "The two sides of every account; each posting debits one account and credits another by the same amount."
+      },
+      "trialBalance": {
+        "term": "Trial balance",
+        "def": "A list of all accounts with their debit and credit totals, used to check the books before closing."
+      },
+      "bankStatement": {
+        "term": "Bank statement",
+        "def": "The bank's daily list of payments in and out of an account."
+      },
+      "reconciliation": {
+        "term": "Reconciliation",
+        "def": "Matching each line of the bank statement with an invoice or posting in the books."
+      },
+      "supplierInvoice": {
+        "term": "Supplier invoice",
+        "def": "An invoice received from a supplier, a cost or purchase for the client."
+      },
+      "salesInvoice": {
+        "term": "Sales invoice",
+        "def": "An invoice the client issues to its customer."
+      },
+      "sef": {
+        "term": "SEF",
+        "def": "Serbia's e-invoice system (Sistem e-faktura), through which companies send and receive invoices."
+      },
+      "vat": {
+        "term": "VAT",
+        "def": "Value added tax, charged on sales and paid on purchases."
+      },
+      "vatReturn": {
+        "term": "VAT return",
+        "def": "The periodic VAT filing to the Tax Administration: the PPPDV return with its detailed POPDV form."
+      },
+      "inputVat": {
+        "term": "Input VAT",
+        "def": "VAT paid on purchases that the company may deduct from its VAT liability."
+      },
+      "outputVat": {
+        "term": "Output VAT",
+        "def": "VAT the company charges on its own sales."
+      },
+      "reverseCharge": {
+        "term": "Reverse charge",
+        "def": "The buyer, not the supplier, calculates and reports the VAT, for example on services bought from abroad."
+      },
+      "taxAuthority": {
+        "term": "Tax Administration",
+        "def": "The state body that receives tax returns and audits taxpayers."
+      },
+      "monthEndClose": {
+        "term": "Month-end close",
+        "def": "The checks and postings that finish one month's books before reporting."
+      },
+      "accruals": {
+        "term": "Accruals",
+        "def": "Costs or income that belong to this period but are invoiced or paid in another."
+      },
+      "fixedAssets": {
+        "term": "Fixed assets",
+        "def": "Long-lived assets such as equipment and vehicles, used for more than a year."
+      },
+      "depreciation": {
+        "term": "Depreciation",
+        "def": "Spreading the cost of a fixed asset over its useful life."
+      },
+      "relatedParties": {
+        "term": "Related parties",
+        "def": "Companies under common ownership or control, whose mutual transactions are checked separately."
+      },
+      "openItems": {
+        "term": "Open items",
+        "def": "Invoices that are not yet fully paid or collected."
+      },
+      "dailyAllowance": {
+        "term": "Daily allowance",
+        "def": "A fixed daily amount paid to an employee on a business trip, taxed above the legal limit."
+      },
+      "confidence": {
+        "term": "Confidence",
+        "def": "How sure the AI is about its suggestion; a person reviews every suggestion either way."
+      },
+      "decisionLog": {
+        "term": "Decision log",
+        "def": "The record of who approved or rejected each suggestion, and when."
+      }
+    }
   }
 }

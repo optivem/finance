@@ -26,7 +26,7 @@ export const PROCESSES: Process[] = [
   { id: "vat", hrs: 50, hours: 3, errors: 5, clarity: 4, data: 4, status: "built", slug: "vat-readiness",
     en: "VAT readiness", sr: "Spremnost PDV prijave" },
   { id: "payroll", hrs: 40, hours: 3, errors: 4, clarity: 5, data: 3, status: "idea",
-    en: "Payroll checks", sr: "Provere zarada" },
+    en: "Payroll checks", sr: "Kontrola obračuna zarada" },
   { id: "expense", hrs: 60, hours: 3, errors: 3, clarity: 3, data: 4, status: "built", slug: "expense-checks",
     en: "Expense reports", sr: "Izveštaji o troškovima" },
   { id: "je", hrs: 25, hours: 2, errors: 4, clarity: 4, data: 4, status: "built", slug: "journal-entry-testing",
@@ -40,5 +40,5 @@ export const PROCESSES: Process[] = [
   { id: "pack", hrs: 45, hours: 4, errors: 3, clarity: 2, data: 2, status: "idea",
     en: "Reporting pack", sr: "Izveštaj za upravu" },
   { id: "fx", hrs: 15, hours: 1, errors: 3, clarity: 2, data: 3, status: "idea",
-    en: "FX revaluation", sr: "Revalorizacija deviznih stavki" },
+    en: "FX revaluation", sr: "Preračun deviznih stavki" },
 ];
