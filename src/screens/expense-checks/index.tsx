@@ -12,7 +12,8 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
-import { ConfidenceChip } from "@/module-template/SuggestionQueue";
+import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { StackTable } from "@/module-template/StackTable";
 import { api } from "@/lib/api";
 import type { ExpenseDto } from "@/lib/contracts";
@@ -58,7 +59,7 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
   };
 
   const a = f.ai;
-  const low = !!a && a.conf < D.AI_LOW, level = !a ? "mid" : a.conf >= 90 ? "high" : low ? "low" : "mid";
+  const low = !!a && a.conf < D.AI_LOW;
   const cls = d && (d.kind === "accepted" || d.kind === "business") ? "clear" : "dec";
   const how = d?.how === "confirmed" ? t("tConfirmed") : d?.how === "changed" ? t("tChanged") : "";
 
@@ -68,8 +69,7 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
       {isAi && !d && a && (
         <div className="je-ai">
           <div className="je-score"><b>{t("aiSays", { s: t(`sugg.${a.sugg}`), r: t(`aiWhy.${a.key}`) })}</b><ConfidenceChip value={a.conf} /></div>
-          <div className={`conf ${level}`}><span style={{ width: `${a.conf}%` }} /></div>
-          <p className="muted small"><span className="mono">{t("confidence")} {a.conf}%</span></p>
+          <ConfidenceMeter value={a.conf} label={t("confidence")} />
           {low && <p className="lowwarn small">{t("lowConf")}</p>}
         </div>
       )}
@@ -194,7 +194,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
     return (
       <>
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
-        <div className="guard">{t("frame")}</div>
+        <ResponsibleAiNote>{t("frame")}</ResponsibleAiNote>
         <KpiTiles items={[
           { label: t("kClients"), value: CLIENTS.length },
           { label: t("kOrders"), value: all.orders, tone: "good" },
@@ -278,7 +278,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <div className="clientbar">
           <ClientPicker value={cur} onChange={pick} />
           <Button id="hideBtn" aria-pressed={hideDone} onClick={() => setHideDone(!hideDone)}>{hideDone ? t("showDone") : t("hideDone")}</Button>

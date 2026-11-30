@@ -13,7 +13,8 @@ import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
-import { ConfidenceChip } from "@/module-template/SuggestionQueue";
+import { ConfidenceChip } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { JournalDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -146,7 +147,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
     return (
       <>
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
-        <div className="guard">{t("frame")}</div>
+        <ResponsibleAiNote>{t("frame")}</ResponsibleAiNote>
         <KpiTiles items={[
           { label: t("kClients"), value: CLIENTS.length },
           { label: t("kEntries"), value: all.entries, tone: "good" },
@@ -232,7 +233,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <div className="clientbar">
           <ClientPicker value={cur} onChange={pick} />
           <Button id="hideBtn" aria-pressed={hideDone} onClick={() => setHideDone(!hideDone)}>{hideDone ? t("showDone") : t("hideDone")}</Button>

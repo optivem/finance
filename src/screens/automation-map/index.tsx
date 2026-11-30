@@ -1,3 +1,4 @@
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -98,7 +99,7 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
           <div className="actions"><CsvExportButton label={t("export")} filename="automation-map-ranking.csv" rows={csvRows} /></div>
         </div>
 
-        <div className="guard">{t("rai")}</div>
+        <ResponsibleAiNote>{t("rai")}</ResponsibleAiNote>
       </main>
       <footer><span>{t("footer")}</span></footer>
     </>

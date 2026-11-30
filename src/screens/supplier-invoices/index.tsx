@@ -12,7 +12,8 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
-import { ConfidenceChip } from "@/module-template/SuggestionQueue";
+import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { InvoiceDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -134,7 +135,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
               ]} />
               <p className="small">{t("aisetup.sum", { correct: AISETUP.correct, fp: AISETUP.fp, fn: AISETUP.fn, cases: AISETUP.cases })}</p>
               <p className="muted small">{A("fpNote")} {A("fnNote")}</p>
-              <p className="guard small">{t("aisetup.thr", { p: AISETUP.threshold })}</p>
+              <ResponsibleAiNote small>{t("aisetup.thr", { p: AISETUP.threshold })}</ResponsibleAiNote>
             </div>
           </div>
         </details>
@@ -171,7 +172,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                 );
               })}
             </div>
-            {anyLow && <p className="guard small lownote">{t("lowNote")}</p>}
+            {anyLow && <ResponsibleAiNote small className="lownote">{t("lowNote")}</ResponsibleAiNote>}
           </div>
         </div>
         <Actions back={0} next={2} />
@@ -220,7 +221,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     return (
       <>
         <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <RoleBar role={role} />
         {c.pending === 0 && (
           <AllClear n={items.length} approved={c.approved} rejected={c.rejected} at={Q.clearAt} nextLabel={arr("steps")[4]}
@@ -247,8 +248,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
-                    <div className={`conf ${level}`}><span style={{ width: `${a.conf}%` }} /></div>
-                    <small>{t("confidence")} {a.conf}%</small>
+                    <ConfidenceMeter value={a.conf} label={t("confidence")} />
                     <DecisionButtons decision={d} role={role} amount={rsd(a)} labels={labels}
                       onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
                   </div>

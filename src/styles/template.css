@@ -84,3 +84,8 @@ a.mini { color: var(--t-on-primary); }
   .ai-btns { justify-content: flex-start; }
   .picker select { flex-basis: 100%; }
 }
+
+/* SourceBadge: AI / automatic rule / manual */
+.tag.src-ai { background: var(--t-info-bg); color: var(--t-info); }
+.tag.src-auto { background: var(--t-success-bg); color: var(--t-success); }
+.tag.src-manual { background: var(--t-warn-bg); color: var(--t-warn); }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import type { Decisions } from "./useDecisions";
+import { ConfidenceChip, ConfidenceMeter } from "./confidence";
 
 export interface Suggestion {
   id: string;
@@ -12,16 +13,6 @@ export interface Suggestion {
   confidence: number;
   /** Shown under the body; depends on the decision, so the screen builds it. */
   impact: ReactNode;
-}
-
-const band = (c: number) => (c >= 90 ? "high" : c >= 70 ? "med" : "low");
-const GLYPH = { high: "▲", med: "◆", low: "▼" } as const;
-
-/** Confidence chip: colour + glyph + word, never colour alone. */
-export function ConfidenceChip({ value }: { value: number }) {
-  const { t } = useTranslation();
-  const b = band(value);
-  return <span className={`band band-${b}`}><i aria-hidden="true">{GLYPH[b]}</i>{t(`template.band.${b}`)} {t("template.confidence")}</span>;
 }
 
 interface Props {
@@ -62,7 +53,6 @@ export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, low
     <div className="ai-list">
       {items.map((s) => {
         const d = decisions[s.id];
-        const level = band(s.confidence);
         const low = s.confidence < lowBelow;
         return (
           <article key={s.id} className={`ai ${d ? d.action : ""} ${low ? "flag" : ""}`} id={`b-${s.id}`}>
@@ -76,8 +66,7 @@ export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, low
               </div>
               <div className="ai-side">
                 <ConfidenceChip value={s.confidence} />
-                <div className={`conf ${level === "high" ? "high" : level === "med" ? "mid" : "low"}`}><span style={{ width: `${s.confidence}%` }} /></div>
-                <small>{s.confidence}% {t("template.confidence")}</small>
+                <ConfidenceMeter value={s.confidence} />
                 <div className="ai-btns">
                   {d ? (
                     <>

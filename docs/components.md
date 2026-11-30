@@ -12,7 +12,11 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 | `ClientPicker` | Select for one of the six invented clients |
 | `KpiTiles` | Row of tiles (`good`, `warn`, `ai` tones) |
 | `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`) |
-| `SuggestionQueue`, `ConfidenceChip` | AI suggestions with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged |
+| `SuggestionQueue` | AI suggestions with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged |
+| `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` (`confidence.tsx`) | The one confidence scale: 90% and over high, 70-89% medium, under 70% low. Chip = colour + glyph + word; meter = bar + "NN% confidence". A screen's own "flag for a check" threshold is a separate rule |
+| `DecisionButtons` | Accept / reject / decide differently (`other`) / undo, 40px or taller; `blocked` greys out a button the role may not press; `acceptAttrs` / `undoAttrs` carry data-attributes for focus. Supplier invoices wraps it with role checks |
+| `ResponsibleAiNote` | The "AI suggests, a person decides" note at the top of a screen (`small` variant) |
+| `SourceBadge` | Where a line came from: `ai`, `auto` or `manual`, label passed in |
 | `useDecisions` | The one decision hook: decide / undo / audit entries / persistence. `useDecisions` (confirm / reject / undo with `meta`), `useDecisionStore` (own decision and log shapes, e.g. expense checks, CFO dashboard) and `useQueueDecisions` (AI queue with bulk approval and all-clear; role rules passed in as `rules`). State is always `{ decisions, log, ...extras }`; the hook only sees `persist: { saved, save }`, so the transport can change without touching screens |
 | `InsightLines` | AI comments with the numbers they are based on |
 | `AuditLog` | List of the decision log; every screen with decisions renders it from `AuditRow`s (`tone`, `change`, `reason`, `badge` are optional) |

@@ -13,7 +13,9 @@ import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
-import { ConfidenceChip } from "@/module-template/SuggestionQueue";
+import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { CfoDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -174,13 +176,12 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />
         <div className="ai-list">
           {!fl.length && <div className="card clear-note"><p><span aria-hidden="true">✓</span> {t("s2None")}</p></div>}
           {fl.map((f) => {
             const s = stOf(dec, f.id), conf = confOf(f.id), low = conf < LOW_CONF;
-            const level = conf >= 90 ? "high" : low ? "low" : "mid";
             const isEd = editing === f.id;
             return (
               <article key={f.id} className={`ai ${s} ${low ? "flag" : ""}`}>
@@ -204,24 +205,13 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={conf} />
-                    <div className={`conf ${level}`}><span style={{ width: `${conf}%` }} /></div>
-                    <small>{t("conf")} {conf}%</small>
+                    <ConfidenceMeter value={conf} label={t("conf")} />
                     {!isEd && (
-                      <div className="ai-btns">
-                        {s === "pending" ? (
-                          <>
-                            <Button variant="ok" data-accept={f.id} onClick={() => decide(f.id, "accepted")}>{t("accept")}</Button>
-                            <Button className="alt" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>
-                            <Button variant="no" onClick={() => decide(f.id, "rejected")}>{t("reject")}</Button>
-                          </>
-                        ) : (
-                          <>
-                            <span className={`tag ${s === "rejected" ? "rejected" : "approved"}`}>{t(`status.${s}`)}</span>
-                            <Button className="alt" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>
-                            <Button variant="link" data-undo={f.id} onClick={() => decide(f.id, "undone")}>{t("undo")}</Button>
-                          </>
-                        )}
-                      </div>
+                      <DecisionButtons decision={s === "pending" ? null : s === "rejected" ? "rejected" : "accepted"}
+                        labels={{ accept: t("accept"), reject: t("reject"), undo: t("undo"), accepted: t(`status.${s}`), rejected: t(`status.${s}`) }}
+                        other={<Button className="alt" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>}
+                        acceptAttrs={{ "data-accept": f.id }} undoAttrs={{ "data-undo": f.id }}
+                        onAccept={() => decide(f.id, "accepted")} onReject={() => decide(f.id, "rejected")} onUndo={() => decide(f.id, "undone")} />
                     )}
                   </div>
                 </div>

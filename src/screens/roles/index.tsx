@@ -1,3 +1,4 @@
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -75,7 +76,7 @@ function Roles({ dto }: { dto: RolesDto }) {
               </article>
             ))}
           </div>
-          <p className="guard small">{t("aiNote")}</p>
+          <ResponsibleAiNote small>{t("aiNote")}</ResponsibleAiNote>
         </div>
       </main>
       <footer><span>{t("footer")}</span></footer>

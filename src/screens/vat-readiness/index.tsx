@@ -1,3 +1,5 @@
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { ConfidenceMeter } from "@/module-template/confidence";
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -6,6 +8,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { DecisionButtons } from "@/module-template/DecisionButtons";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -184,7 +187,7 @@ function Readiness({ dto }: { dto: VatDto }) {
   const suggestions = () => (
     <>
       <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
-      <div className="guard">{t("guard")}</div>
+      <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
       {aiSetup()}
       <div className="ai-list">
         {DIFFS.map((a) => {
@@ -202,21 +205,10 @@ function Readiness({ dto }: { dto: VatDto }) {
                   {level === "low" && <p className="vr-low">{t("lowWarn")}</p>}
                 </div>
                 <div className="ai-side">
-                  <div className={`conf ${level}`}><span style={{ width: `${a.conf}%` }} /></div>
-                  <small>{t("confidence")} {a.conf}%</small>
-                  <div className="ai-btns">
-                    {d ? (
-                      <>
-                        <span className={`tag ${d.action === "confirmed" ? "approved" : "rejected"}`}>{t(d.action === "confirmed" ? "approved" : "rejected")}</span>
-                        <Button variant="link" onClick={() => decide(a.id, "undone", undefined)}>{t("undo")}</Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button variant="ok" onClick={() => decide(a.id, "confirmed", undefined)}>{t("approve")}</Button>
-                        <Button variant="no" onClick={() => decide(a.id, "rejected", undefined)}>{t("reject")}</Button>
-                      </>
-                    )}
-                  </div>
+                  <ConfidenceMeter value={a.conf} label={t("confidence")} />
+                  <DecisionButtons decision={d ? (d.action === "confirmed" ? "accepted" : "rejected") : null}
+                    labels={{ accept: t("approve"), reject: t("reject"), undo: t("undo"), accepted: t("approved"), rejected: t("rejected") }}
+                    onAccept={() => decide(a.id, "confirmed", undefined)} onReject={() => decide(a.id, "rejected", undefined)} onUndo={() => decide(a.id, "undone", undefined)} />
                 </div>
               </div>
             </article>

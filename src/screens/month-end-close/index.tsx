@@ -1,3 +1,4 @@
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -182,7 +183,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <ClientPicker value={cur} onChange={setCur} />
         <KpiTiles items={[
           { label: t("kBlockers"), value: openCount(cur, dec), tone: "warn" },

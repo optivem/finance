@@ -11,7 +11,8 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
-import { ConfidenceChip } from "@/module-template/SuggestionQueue";
+import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "@/screens/supplier-invoices/queue/parts";
 import { reason as reasonOf, useRole } from "@/screens/supplier-invoices/queue/roles";
 import { q } from "@/screens/supplier-invoices/queue/text";
@@ -190,7 +191,7 @@ function Tracker({ dto }: { dto: BankDto }) {
     return (
       <>
         <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
-        <div className="guard">{t("guard")}</div>
+        <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <details className="card panel q-panel">
           <summary>{A("title")}</summary>
           <div>
@@ -218,7 +219,6 @@ function Tracker({ dto }: { dto: BankDto }) {
         <div className="ai-list">
           {items.map((a) => {
             const d = decisions[a.id];
-            const level = a.conf >= 90 ? "high" : a.conf >= AI_LOW ? "mid" : "low";
             const lines = POSTING[a.id] ?? [];
             const open = openPost.has(a.id);
             const k = `data.ai.${textKey(a.id)}`;
@@ -233,8 +233,7 @@ function Tracker({ dto }: { dto: BankDto }) {
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
-                    <div className={`conf ${level}`}><span style={{ width: `${a.conf}%` }} /></div>
-                    <small>{t("confidence")} {a.conf}%</small>
+                    <ConfidenceMeter value={a.conf} label={t("confidence")} />
                     <DecisionButtons decision={d} role={role} amount={a.amount} labels={labels}
                       onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
                     <button type="button" className="link" aria-expanded={open} onClick={() => togglePost(a.id)}>{t(open ? "postHide" : "postShow")}</button>
@@ -359,7 +358,7 @@ function Tracker({ dto }: { dto: BankDto }) {
               ))}
             </tbody>
           </table>
-          <p className="guard">{S("msg")}</p>
+          <ResponsibleAiNote>{S("msg")}</ResponsibleAiNote>
         </div>
         <div className="card q-panel br-impact">
           <h3>{I("title")}</h3><p className="muted small">{I("period")}</p>

@@ -3,7 +3,7 @@
 // Shared by supplier invoices and bank reconciliation.
 import { useEffect, useRef, useState } from "react";
 import { useTx } from "@/i18n/useTx";
-import { Button } from "@/components/ui/button";
+import { DecisionButtons as DecisionButtonsBase } from "@/module-template/DecisionButtons";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { check, reason, refusedText, ROLES, setRole, type Role } from "./roles";
 import { PRIVACY, clock, q, roleName, show } from "./text";
@@ -112,22 +112,13 @@ interface BtnProps {
 export function DecisionButtons({ decision, role, amount, labels, onApprove, onReject, onUndo }: BtnProps) {
   const { lang } = useTx();
   const ap = check(role, "approve", amount), dc = check(role, "decide");
-  const props = (c: { ok: boolean }) => (c.ok ? {} : { "aria-disabled": true as const, className: "blocked" });
   return (
-    <div className="ai-btns">
-      {decision ? (
-        <>
-          <span className={`tag ${decision}`}>{labels[decision]}</span>
-          <Button variant="link" {...props(dc)} onClick={onUndo}>{labels.undo}</Button>
-        </>
-      ) : (
-        <>
-          <Button variant="ok" {...props(ap)} onClick={onApprove}>{labels.approve}</Button>
-          <Button variant="no" {...props(dc)} onClick={onReject}>{labels.reject}</Button>
-          {!ap.ok && <p className="why small">{reason(role, dc.ok ? ap.why : dc.why, lang)}</p>}
-        </>
-      )}
-    </div>
+    <DecisionButtonsBase
+      decision={decision === "approved" ? "accepted" : decision}
+      labels={{ accept: labels.approve, reject: labels.reject, undo: labels.undo, accepted: labels.approved, rejected: labels.rejected }}
+      blocked={{ accept: !ap.ok, reject: !dc.ok, undo: !dc.ok }}
+      note={!ap.ok && <p className="why small">{reason(role, dc.ok ? ap.why : dc.why, lang)}</p>}
+      onAccept={onApprove} onReject={onReject} onUndo={onUndo} />
   );
 }
 
