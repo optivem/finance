@@ -1,0 +1,149 @@
+{
+  "title": "Vue client",
+  "lead": "Ce qu'un client du cabinet voit sur son téléphone, et ce que la comptable voit des mêmes éléments. Changez de côté ci-dessous : ce que le client envoie, approuve ou répond apparaît chez la comptable et dans le journal des décisions.",
+  "showAs": "Afficher en tant que",
+  "side": {
+    "client": "Client",
+    "firm": "Comptable"
+  },
+  "badge": {
+    "client_one": "{{count}} chose à faire",
+    "client_other": "{{count}} choses à faire",
+    "firm_one": "{{count}} nouvel élément",
+    "firm_other": "{{count}} nouveaux éléments"
+  },
+  "brandFor": "Comptabilité de {{client}}",
+  "hello": "Bonjour {{name}}.",
+  "todoCount_one": "Vous avez {{count}} chose à faire.",
+  "todoCount_other": "Vous avez {{count}} choses à faire.",
+  "allClear": "Rien à faire pour le moment. Merci !",
+  "todoTitle": "À faire de votre côté",
+  "todo": {
+    "missing_one": "{{count}} document manquant : {{what}}",
+    "missing_other": "{{count}} documents manquants : {{what}}",
+    "question": "{{name}} vous demande",
+    "bill": "{{supplier}} vous a envoyé une facture de {{amount}}, à payer le {{due}}. Pouvons-nous la payer ?",
+    "reminders_one": "{{count}} relance à un client attend votre accord",
+    "reminders_other": "{{count}} relances à des clients attendent votre accord"
+  },
+  "btn": {
+    "upload": "Envoyer",
+    "answer": "Répondre",
+    "show": "Voir",
+    "uploadMain": "Envoyer une photo ou un fichier"
+  },
+  "bills": {
+    "thanks": "Merci. Votre comptable va programmer le paiement.",
+    "ok": "Paiement accepté"
+  },
+  "upload": {
+    "title": "Envoyer un document",
+    "lead": "Prenez un justificatif en photo ou choisissez un fichier avec le bouton en bas. Dans cette démo, le fichier reste sur votre appareil : seuls son nom et sa taille sont envoyés.",
+    "what": "De quoi s'agit-il ?",
+    "other": "Autre chose",
+    "sent": "Envoyé : {{name}}. Votre comptable le voit maintenant.",
+    "sentTitle": "Vos envois"
+  },
+  "numbers": {
+    "title": "Vos chiffres",
+    "asOf": "Au {{date}}.",
+    "cash": "Argent sur vos comptes bancaires",
+    "owed": "Vos clients vous doivent encore",
+    "owedLate": "dont {{amount}} en retard",
+    "bills": "Vous devez encore à vos fournisseurs",
+    "vat": "TVA à payer",
+    "vatBy": "avant le {{date}}"
+  },
+  "late": {
+    "title": "Clients qui paient en retard",
+    "lead": "Une relance part au nom de votre entreprise, nous vous demandons donc d'abord votre accord. Votre comptable l'envoie ensuite.",
+    "days_one": "{{count}} jour de retard",
+    "days_other": "{{count}} jours de retard",
+    "stage": {
+      "friendly": "Rappel aimable",
+      "first": "Deuxième rappel avec un nouveau délai",
+      "final": "Dernier rappel, avec intérêts de retard"
+    },
+    "status": {
+      "wait": "Attend votre accord",
+      "ok": "Vous avez dit oui",
+      "sent": "Relance envoyée",
+      "held": "En attente",
+      "plan": "Échéancier convenu, pas de relance",
+      "dispute": "Le client conteste cette facture, pas de relance",
+      "grace": "À peine en retard, pas encore de relance"
+    },
+    "approve": "Oui, envoyer la relance",
+    "thanks": "Merci. Votre comptable va envoyer la relance."
+  },
+  "msg": {
+    "title": "Messages avec {{name}}",
+    "you": "Vous",
+    "yourAnswer": "Votre réponse",
+    "yourReply": "Votre réponse au client",
+    "empty": "Veuillez d'abord écrire quelques mots.",
+    "send": "Envoyer",
+    "thanks": "Merci. Votre réponse a été envoyée.",
+    "sent": "Réponse envoyée au client."
+  },
+  "inbox": {
+    "title": "Reçu du client",
+    "empty": "Rien de nouveau du client pour l'instant. Passez côté client et envoyez, approuvez ou répondez à quelque chose.",
+    "kind": {
+      "upload": "Document",
+      "answer": "Réponse",
+      "approved": "Approuvé"
+    },
+    "upload": "{{name}} ({{size}}) pour : {{what}}",
+    "answer": "{{q}} Réponse : « {{text}} »",
+    "bill": "Facture fournisseur {{number}} de {{supplier}}, {{amount}} : approuvée pour paiement",
+    "reminder": "Relance à {{customer}} pour la facture {{number}} : approuvée, prête à partir",
+    "toReminders": "Ouvrir les relances de paiement",
+    "done": "Classé",
+    "markDone": "Marquer comme classé"
+  },
+  "firm": {
+    "title": "{{client}} : ce qui est arrivé",
+    "lead": "Tout ce que le client a envoyé, approuvé ou répondu, dans une seule boîte. Marquez chaque élément comme classé une fois comptabilisé ou traité.",
+    "kNew": "Nouveau du client",
+    "kWaiting": "En attente du client",
+    "kDocs": "Documents reçus",
+    "kAnswers": "Réponses reçues",
+    "waitTitle": "Encore en attente du client",
+    "waitNone": "Le client n'a plus rien à faire.",
+    "waitQuestion": "Réponse à : {{q}}",
+    "waitBill": "Approbation de la facture {{number}} de {{supplier}}",
+    "waitReminder": "Accord pour une relance à {{customer}} ({{number}})",
+    "threadsTitle": "Messages avec le client"
+  },
+  "audit": {
+    "title": "Journal des décisions",
+    "lead": "Chaque envoi, approbation, réponse et classement des deux côtés, du plus récent au plus ancien.",
+    "empty": "Rien pour l'instant. Chaque action, d'un côté ou de l'autre, est notée ici.",
+    "uploaded": "Envoyé",
+    "approved": "Approuvé",
+    "answered": "Répondu",
+    "replied": "Réponse",
+    "done": "Classé",
+    "undone": "Annulé",
+    "tUpload": "Document",
+    "tMessage": "Question",
+    "tBill": "Facture fournisseur",
+    "tReminder": "Relance de paiement"
+  },
+  "footer": "Données fictives : le cabinet, le client et tous les documents sont inventés. Les fichiers envoyés ne quittent jamais votre navigateur.",
+  "data": {
+    "req": {
+      "r1": "tickets de carburant d'octobre",
+      "r2": "la facture de Semenarna Polje pour la livraison de semences de novembre"
+    },
+    "q": {
+      "q1": "Le 18 novembre, vous avez payé 84 000 RSD à Petar Marković. À quoi correspondait ce paiement ?",
+      "q2": "La nouvelle faucheuse sert-elle uniquement à l'exploitation, ou aussi à titre privé ?",
+      "q0": "Le paiement de Nordfeld Agrar doit-il arriver sur votre compte en EUR ?"
+    },
+    "a": {
+      "q0": "Oui, sur le compte en EUR, comme d'habitude."
+    }
+  }
+}

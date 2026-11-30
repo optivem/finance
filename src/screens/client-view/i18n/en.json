@@ -1,0 +1,149 @@
+{
+  "title": "Client view",
+  "lead": "What one client of the firm sees on a phone, and what the accountant sees of the same items. Switch sides below: whatever the client uploads, approves or answers shows up on the accountant's side and in the decision log.",
+  "showAs": "Show as",
+  "side": {
+    "client": "Client",
+    "firm": "Accountant"
+  },
+  "badge": {
+    "client_one": "{{count}} thing to do",
+    "client_other": "{{count}} things to do",
+    "firm_one": "{{count}} new item",
+    "firm_other": "{{count}} new items"
+  },
+  "brandFor": "Bookkeeping for {{client}}",
+  "hello": "Hello, {{name}}.",
+  "todoCount_one": "There is {{count}} thing for you to do.",
+  "todoCount_other": "There are {{count}} things for you to do.",
+  "allClear": "Nothing to do right now. Thank you!",
+  "todoTitle": "To do for you",
+  "todo": {
+    "missing_one": "{{count}} document missing: {{what}}",
+    "missing_other": "{{count}} documents missing: {{what}}",
+    "question": "{{name}} asks",
+    "bill": "{{supplier}} sent a bill for {{amount}}, due {{due}}. Is it OK to pay?",
+    "reminders_one": "{{count}} reminder to a customer is waiting for your OK",
+    "reminders_other": "{{count}} reminders to customers are waiting for your OK"
+  },
+  "btn": {
+    "upload": "Upload",
+    "answer": "Answer",
+    "show": "Show",
+    "uploadMain": "Upload a photo or file"
+  },
+  "bills": {
+    "thanks": "Thank you. Your accountant will schedule the payment.",
+    "ok": "OK to pay"
+  },
+  "upload": {
+    "title": "Send a document",
+    "lead": "Take a photo of a receipt or pick a file with the button at the bottom. In this demo the file stays on your device: only its name and size are sent.",
+    "what": "What is it?",
+    "other": "Something else",
+    "sent": "Sent: {{name}}. Your accountant can see it now.",
+    "sentTitle": "You sent"
+  },
+  "numbers": {
+    "title": "Your numbers",
+    "asOf": "As of {{date}}.",
+    "cash": "Money in your bank accounts",
+    "owed": "Your customers still owe you",
+    "owedLate": "{{amount}} of it is late",
+    "bills": "You still owe your suppliers",
+    "vat": "VAT to pay",
+    "vatBy": "by {{date}}"
+  },
+  "late": {
+    "title": "Customers who pay late",
+    "lead": "A reminder goes out in your company's name, so we ask for your OK first. Your accountant sends it after that.",
+    "days_one": "{{count}} day late",
+    "days_other": "{{count}} days late",
+    "stage": {
+      "friendly": "Polite reminder",
+      "first": "Second reminder with a new deadline",
+      "final": "Last reminder, with interest for late payment"
+    },
+    "status": {
+      "wait": "Waiting for your OK",
+      "ok": "You said yes",
+      "sent": "Reminder sent",
+      "held": "On hold",
+      "plan": "Payment plan agreed, no reminder",
+      "dispute": "The customer disagrees with this bill, no reminder",
+      "grace": "Only just late, no reminder yet"
+    },
+    "approve": "Yes, send the reminder",
+    "thanks": "Thank you. Your accountant will send the reminder."
+  },
+  "msg": {
+    "title": "Messages with {{name}}",
+    "you": "You",
+    "yourAnswer": "Your answer",
+    "yourReply": "Your reply",
+    "empty": "Please write a few words first.",
+    "send": "Send",
+    "thanks": "Thank you. Your answer has been sent.",
+    "sent": "Reply sent to the client."
+  },
+  "inbox": {
+    "title": "Inbox from the client",
+    "empty": "Nothing new from the client yet. Switch to the client side and upload, approve or answer something.",
+    "kind": {
+      "upload": "Document",
+      "answer": "Answer",
+      "approved": "Approved"
+    },
+    "upload": "{{name}} ({{size}}) for: {{what}}",
+    "answer": "{{q}} Answer: “{{text}}”",
+    "bill": "Supplier invoice {{number}} from {{supplier}}, {{amount}}: approved for payment",
+    "reminder": "Reminder to {{customer}} for invoice {{number}}: approved, ready to send",
+    "toReminders": "Open payment reminders",
+    "done": "Filed",
+    "markDone": "Mark as filed"
+  },
+  "firm": {
+    "title": "{{client}}: what came in",
+    "lead": "Everything the client uploaded, approved or answered, as one inbox. Mark each item as filed once it is booked or acted on.",
+    "kNew": "New from the client",
+    "kWaiting": "Waiting for the client",
+    "kDocs": "Documents received",
+    "kAnswers": "Answers received",
+    "waitTitle": "Still waiting for the client",
+    "waitNone": "The client has nothing left to do.",
+    "waitQuestion": "Answer to: {{q}}",
+    "waitBill": "Approval of invoice {{number}} from {{supplier}}",
+    "waitReminder": "OK for a reminder to {{customer}} ({{number}})",
+    "threadsTitle": "Messages with the client"
+  },
+  "audit": {
+    "title": "Decision log",
+    "lead": "Every upload, approval, answer, reply and filing on both sides, newest first.",
+    "empty": "Nothing yet. Every action on either side is written here.",
+    "uploaded": "Uploaded",
+    "approved": "Approved",
+    "answered": "Answered",
+    "replied": "Replied",
+    "done": "Filed",
+    "undone": "Undone",
+    "tUpload": "Document",
+    "tMessage": "Question",
+    "tBill": "Supplier invoice",
+    "tReminder": "Payment reminder"
+  },
+  "footer": "Invented data: the accounting firm, the client and every document are made up. Uploaded files never leave your browser.",
+  "data": {
+    "req": {
+      "r1": "fuel receipts for October",
+      "r2": "the invoice from Semenarna Polje for the November seed delivery"
+    },
+    "q": {
+      "q1": "On 18 November you paid 84,000 RSD to Petar Marković. What was it for?",
+      "q2": "Is the new mower used only on the farm, or also privately?",
+      "q0": "Should the payment from Nordfeld Agrar go to your EUR account?"
+    },
+    "a": {
+      "q0": "Yes, to the EUR account, as usual."
+    }
+  }
+}

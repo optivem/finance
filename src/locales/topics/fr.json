@@ -12,7 +12,7 @@
   "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
   "summary": {
     "title": "En un coup d'œil",
-    "intro": "Onze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "intro": "Douze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
       "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
@@ -79,6 +79,11 @@
         "does": "Montre comment les écrans se connectent à l'ERP, aux banques, au SEF, à la paie et aux documents du client via une couche de données standard.",
         "ai": "Aucune : un schéma des connexions.",
         "gain": "Un nouveau client demande de nouveaux connecteurs, pas de nouveaux écrans."
+      },
+      "client-view": {
+        "does": "Donne à chaque client une vue simple sur téléphone : ce qu'il doit envoyer et approuver, ses chiffres clés et les questions de la comptable.",
+        "ai": "Aucune : les mêmes données des deux côtés.",
+        "gain": "Moins d'allers-retours par e-mail ; le client sait toujours où il en est."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -273,6 +278,21 @@
       "value": [
         "Les mêmes écrans servent un client sous SAP et un client sous Business Central avec des tableurs ; seuls les connecteurs changent.",
         "Les champs propres au client, la correspondance des comptes et les règles par pays sont paramétrés une fois, pas intégrés aux écrans."
+      ]
+    },
+    "client-view": {
+      "title": "Vue client",
+      "what": [
+        "Les clients du cabinet ont leur propre vue simple des mêmes données : documents manquants, questions de la comptable, factures et relances qui attendent leur accord, et leurs chiffres clés en mots simples. Un sélecteur montre le côté de la comptable pour les mêmes éléments.",
+        "C'est important parce que les échanges avec les clients passent surtout par e-mail et téléphone, et des choses se perdent. Ici, le client sait toujours ce qui reste ouvert, et la comptable voit chaque réponse dès qu'elle arrive."
+      ],
+      "auto": [
+        "Logiciel : liste ce que le client doit encore faire, le compte des deux côtés et place chaque envoi, approbation et réponse dans la boîte de la comptable et dans le journal des décisions.",
+        "Personne : le client envoie, approuve et répond ; la comptable classe chaque élément et répond."
+      ],
+      "value": [
+        "Relancer un client par e-mail pour des justificatifs et des approbations prend environ une heure par semaine et par client. Ici, ce sont quelques gestes pour le client et une seule boîte pour la comptable.",
+        "Les relances aux clients ne partent qu'après l'accord du client, et chaque approbation est consignée avec son heure."
       ]
     },
     "overview": {

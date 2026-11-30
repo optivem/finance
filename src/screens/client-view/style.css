@@ -1,0 +1,91 @@
+/* Client view only. --a / --a-on: the accent of the side shown (ours on the accountant side, the made-up firm's on the client side). */
+.cv { --a: var(--t-primary); --a-on: var(--t-on-primary); --a-subtle: var(--t-primary-subtle); }
+.cv .cv-client { --a: var(--cv-accent); --a-on: #ffffff; --a-subtle: color-mix(in srgb, var(--cv-accent) 12%, var(--t-surface)); }
+@media (prefers-color-scheme: dark) {
+  .cv .cv-client { --a: var(--cv-accent-dark); --a-on: #042f2e; --a-subtle: color-mix(in srgb, var(--cv-accent-dark) 16%, var(--t-surface)); }
+}
+
+/* Client | Accountant switch */
+.cv-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
+.cv-toggle-lbl { font-weight: 600; }
+.cv-seg { display: flex; flex: 1 1 260px; max-width: 420px; }
+.cv-seg button { flex: 1 1 50%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; border: 1px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); padding: 8px 12px; cursor: pointer; }
+.cv-seg button:first-child { border-radius: var(--t-radius-btn) 0 0 var(--t-radius-btn); }
+.cv-seg button:last-child { border-radius: 0 var(--t-radius-btn) var(--t-radius-btn) 0; border-left: 0; }
+.cv-seg button.on { background: var(--t-primary); color: var(--t-on-primary); }
+.cv-badge { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px; font-size: 13px; background: var(--t-warn-bg); color: var(--t-warn); font-variant-numeric: tabular-nums; }
+.cv-flash { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-btn); background: var(--t-success-bg); color: var(--t-success); font-weight: 600; }
+.cv-flash:empty { padding: 0; margin: 0; }
+
+/* Buttons of this screen (44px tap targets) */
+.cv .cv-btn { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: var(--t-radius-btn); border: 1px solid var(--a); background: var(--t-surface); color: var(--a); cursor: pointer; }
+.cv .cv-btn:hover { background: var(--a-subtle); }
+.cv .cv-btn.cv-main { background: var(--a); color: var(--a-on); }
+.cv .cv-btn.cv-main:hover { filter: brightness(1.08); }
+.cv .link { min-height: 44px; }
+
+/* Client header with the made-up firm's name and colour */
+.cv-brand { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin: 0 0 12px; border-radius: var(--t-radius-card); background: var(--a); color: var(--a-on); }
+.cv-brand strong { display: block; font-size: 18px; }
+.cv-brand small { display: block; opacity: .9; overflow-wrap: anywhere; }
+.cv-logo { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--a-on); color: var(--a); }
+.cv-hello { margin: 0 0 12px; font-size: 17px; }
+
+.cv-sec h3 { margin-top: 0; }
+.cv-h4 { font-size: 15px; margin: 16px 0 6px; }
+.cv .cv-list li, .cv .cv-plain li, .cv .cv-files li { max-width: none; }
+.cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cv-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); }
+.cv-item > p { flex: 1 1 280px; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.cv-item.done { background: var(--t-bg); }
+.cv-done-list { margin-top: 10px; }
+.cv-late { display: grid; gap: 4px; }
+.cv-late > p { flex: none; }
+.cv-late .cv-btn { justify-self: start; margin-top: 6px; }
+.cv-amt { white-space: nowrap; }
+.cv-wrap { overflow-wrap: anywhere; }
+
+.cv-field { display: grid; gap: 6px; margin: 12px 0 0; }
+.cv-field label { font-weight: 600; }
+.cv select, .cv textarea { font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); box-sizing: border-box; }
+.cv-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cv-files li { overflow-wrap: anywhere; }
+.cv-fname { font-weight: 600; }
+
+/* Your numbers */
+.cv-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 8px 0 0; }
+.cv-nums > div { border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); padding: 12px; min-width: 0; }
+.cv-nums dt { color: var(--t-muted); font-size: 14px; }
+.cv-nums dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.cv-nums dd small { display: block; font-size: 13px; font-weight: 400; color: var(--t-muted); }
+
+/* Message threads */
+.cv-thread { border-top: 1px solid var(--t-border); padding: 12px 0 0; margin: 12px 0 0; }
+.cv-thread:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+
+.cv-msgs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cv-msg { max-width: 85%; padding: 8px 12px; border-radius: 12px; background: var(--t-bg); justify-self: start; }
+.cv-msg.mine { justify-self: end; background: var(--a-subtle); }
+.cv-msg p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.cv-reply { display: grid; gap: 6px; margin: 10px 0 0; }
+.cv-reply label { font-weight: 600; font-size: 14px; }
+.cv-reply .cv-btn { justify-self: end; }
+.cv-err { color: var(--t-danger); margin: 0; font-size: 14px; }
+.cv textarea[aria-invalid="true"] { border-color: var(--t-danger); }
+
+/* The upload button stays at the bottom of the screen, within reach of the thumb. */
+.cv-thumb { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: flex-end; padding: 12px 0; margin: 0 0 16px; background: linear-gradient(to bottom, transparent, var(--t-bg) 30%); }
+.cv-thumb .cv-btn { box-shadow: 0 4px 14px rgb(0 0 0 / .18); }
+
+.cv-firm-h { font-size: 20px; margin: 4px 0 4px; overflow-wrap: anywhere; }
+.cv-firm .kpis { margin-top: 12px; }
+.cv-plain { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.cv-plain li { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .cv-item { flex-direction: column; align-items: stretch; }
+  .cv-item > p { flex: none; }
+  .cv .cv-item .cv-btn, .cv-late .cv-btn, .cv-reply .cv-btn { width: 100%; justify-self: stretch; }
+  .cv-thumb .cv-btn { width: 100%; }
+  .cv-msg { max-width: 92%; }
+}

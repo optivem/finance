@@ -35,7 +35,8 @@
     "roles": "Uloge i limiti odobravanja",
     "cfo-dashboard": "Kontrolna tabla finansijskog direktora",
     "automation-map": "Mapa automatizacije",
-    "integrations": "Povezivanje sa sistemima"
+    "integrations": "Povezivanje sa sistemima",
+    "client-view": "Pogled klijenta"
   },
   "clients": {
     "c1": {

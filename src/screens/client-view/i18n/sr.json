@@ -1,0 +1,155 @@
+{
+  "title": "Pogled klijenta",
+  "lead": "Šta jedan klijent agencije vidi na telefonu, i šta računovođa vidi o istim stavkama. Promenite stranu ispod: sve što klijent pošalje, odobri ili odgovori pojavljuje se kod računovođe i u dnevniku odluka.",
+  "showAs": "Prikaži kao",
+  "side": {
+    "client": "Klijent",
+    "firm": "Računovođa"
+  },
+  "badge": {
+    "client_one": "{{count}} zadatak",
+    "client_few": "{{count}} zadatka",
+    "client_other": "{{count}} zadataka",
+    "firm_one": "{{count}} nova stavka",
+    "firm_few": "{{count}} nove stavke",
+    "firm_other": "{{count}} novih stavki"
+  },
+  "brandFor": "Knjigovodstvo za {{client}}",
+  "hello": "Dobar dan, {{name}}.",
+  "todoCount_one": "Imate {{count}} zadatak.",
+  "todoCount_few": "Imate {{count}} zadatka.",
+  "todoCount_other": "Imate {{count}} zadataka.",
+  "allClear": "Trenutno nema ničega za Vas. Hvala!",
+  "todoTitle": "Za Vas",
+  "todo": {
+    "missing_one": "Nedostaje {{count}} dokument: {{what}}",
+    "missing_few": "Nedostaju {{count}} dokumenta: {{what}}",
+    "missing_other": "Nedostaje {{count}} dokumenata: {{what}}",
+    "question": "{{name}} pita",
+    "bill": "{{supplier}} je poslao račun na {{amount}}, sa rokom plaćanja {{due}}. Da li da ga platimo?",
+    "reminders_one": "{{count}} opomena kupcu čeka Vašu saglasnost",
+    "reminders_few": "{{count}} opomene kupcima čekaju Vašu saglasnost",
+    "reminders_other": "{{count}} opomena kupcima čeka Vašu saglasnost"
+  },
+  "btn": {
+    "upload": "Pošalji",
+    "answer": "Odgovori",
+    "show": "Prikaži",
+    "uploadMain": "Pošaljite fotografiju ili fajl"
+  },
+  "bills": {
+    "thanks": "Hvala. Vaš računovođa će zakazati plaćanje.",
+    "ok": "Može da se plati"
+  },
+  "upload": {
+    "title": "Pošaljite dokument",
+    "lead": "Fotografišite račun ili izaberite fajl dugmetom na dnu. U ovom demou fajl ostaje na Vašem uređaju: šalju se samo njegov naziv i veličina.",
+    "what": "Šta je to?",
+    "other": "Nešto drugo",
+    "sent": "Poslato: {{name}}. Vaš računovođa ga sada vidi.",
+    "sentTitle": "Poslali ste"
+  },
+  "numbers": {
+    "title": "Vaši brojevi",
+    "asOf": "Stanje na dan {{date}}.",
+    "cash": "Novac na Vašim računima u banci",
+    "owed": "Kupci Vam još duguju",
+    "owedLate": "od toga {{amount}} kasni",
+    "bills": "Vi još dugujete dobavljačima",
+    "vat": "PDV za plaćanje",
+    "vatBy": "do {{date}}"
+  },
+  "late": {
+    "title": "Kupci koji kasne sa plaćanjem",
+    "lead": "Opomena ide u ime Vaše firme, pa Vas prvo pitamo za saglasnost. Vaš računovođa je šalje posle toga.",
+    "days_one": "kasni {{count}} dan",
+    "days_few": "kasni {{count}} dana",
+    "days_other": "kasni {{count}} dana",
+    "stage": {
+      "friendly": "Ljubazni podsetnik",
+      "first": "Drugi podsetnik sa novim rokom",
+      "final": "Poslednja opomena, sa kamatom zbog kašnjenja"
+    },
+    "status": {
+      "wait": "Čeka Vašu saglasnost",
+      "ok": "Rekli ste da",
+      "sent": "Opomena poslata",
+      "held": "Zadržano",
+      "plan": "Dogovoreno plaćanje na rate, bez opomene",
+      "dispute": "Kupac osporava ovaj račun, bez opomene",
+      "grace": "Tek je zakasnio, još bez opomene"
+    },
+    "approve": "Da, pošaljite opomenu",
+    "thanks": "Hvala. Vaš računovođa će poslati opomenu."
+  },
+  "msg": {
+    "title": "Poruke sa: {{name}}",
+    "you": "Vi",
+    "yourAnswer": "Vaš odgovor",
+    "yourReply": "Vaš odgovor klijentu",
+    "empty": "Molimo prvo napišite nekoliko reči.",
+    "send": "Pošalji",
+    "thanks": "Hvala. Vaš odgovor je poslat.",
+    "sent": "Odgovor je poslat klijentu."
+  },
+  "inbox": {
+    "title": "Prijemno sanduče od klijenta",
+    "empty": "Još ništa novo od klijenta. Pređite na stranu klijenta i pošaljite, odobrite ili odgovorite na nešto.",
+    "kind": {
+      "upload": "Dokument",
+      "answer": "Odgovor",
+      "approved": "Odobreno"
+    },
+    "upload": "{{name}} ({{size}}) za: {{what}}",
+    "answer": "{{q}} Odgovor: „{{text}}“",
+    "bill": "Ulazna faktura {{number}} od {{supplier}}, {{amount}}: odobrena za plaćanje",
+    "reminder": "Opomena za {{customer}} po fakturi {{number}}: odobrena, spremna za slanje",
+    "toReminders": "Otvori opomene",
+    "done": "Obrađeno",
+    "markDone": "Označi kao obrađeno"
+  },
+  "firm": {
+    "title": "{{client}}: šta je stiglo",
+    "lead": "Sve što je klijent poslao, odobrio ili odgovorio, na jednom mestu. Označite svaku stavku kao obrađenu kada je proknjižena ili rešena.",
+    "kNew": "Novo od klijenta",
+    "kWaiting": "Čeka se klijent",
+    "kDocs": "Primljeni dokumenti",
+    "kAnswers": "Primljeni odgovori",
+    "waitTitle": "Još se čeka klijent",
+    "waitNone": "Klijent više nema otvorenih zadataka.",
+    "waitQuestion": "Odgovor na: {{q}}",
+    "waitBill": "Odobrenje fakture {{number}} od {{supplier}}",
+    "waitReminder": "Saglasnost za opomenu kupcu {{customer}} ({{number}})",
+    "threadsTitle": "Poruke sa klijentom"
+  },
+  "audit": {
+    "title": "Dnevnik odluka",
+    "lead": "Svako slanje, odobrenje, odgovor i obrada na obe strane, najnovije prvo.",
+    "empty": "Još ništa. Svaka radnja na bilo kojoj strani se beleži ovde.",
+    "uploaded": "Poslato",
+    "approved": "Odobreno",
+    "answered": "Odgovoreno",
+    "replied": "Odgovor računovođe",
+    "done": "Obrađeno",
+    "undone": "Poništeno",
+    "tUpload": "Dokument",
+    "tMessage": "Pitanje",
+    "tBill": "Ulazna faktura",
+    "tReminder": "Opomena"
+  },
+  "footer": "Izmišljeni podaci: agencija, klijent i svi dokumenti su izmišljeni. Poslati fajlovi nikada ne napuštaju Vaš pregledač.",
+  "data": {
+    "req": {
+      "r1": "računi za gorivo za oktobar",
+      "r2": "faktura od Semenarne Polje za isporuku semena u novembru"
+    },
+    "q": {
+      "q1": "Dana 18. novembra platili ste 84.000 RSD Petru Markoviću. Za šta je bila ta uplata?",
+      "q2": "Da li se nova kosačica koristi samo na farmi ili i privatno?",
+      "q0": "Da li uplata od Nordfeld Agrar treba da ide na Vaš devizni račun u EUR?"
+    },
+    "a": {
+      "q0": "Da, na devizni račun, kao i uvek."
+    }
+  }
+}

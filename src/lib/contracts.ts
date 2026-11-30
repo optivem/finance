@@ -29,6 +29,7 @@ import type { Order, Line, Flag as ExpenseFlag } from "@/screens/expense-checks/
 import type { Entry, Flag as JournalFlag } from "@/screens/journal-entry-testing/data";
 import type { RoleOrAi, Action as RoleAction } from "@/screens/roles/roles";
 import type { VatExtra, VatLog } from "@/screens/vat-readiness/logic";
+import type { Dec as ClientViewDec, Extra as ClientViewExtra, LogRow as ClientViewLogRow } from "@/screens/client-view/logic";
 import type { Dec as ReminderDec, Extra as ReminderExtra, LogRow as ReminderLogRow } from "@/screens/payment-reminders/logic";
 
 /** The constants of a data module (functions are left out: they are not sent over the wire). */
@@ -40,6 +41,8 @@ export type CfoData = DataOf<typeof import("@/screens/cfo-dashboard/data")>;
 export type VatData = DataOf<typeof import("@/screens/vat-readiness/data")>;
 /** Payment reminders: customers and open invoices of the clients; also read by the client view (#83). */
 export type ReminderData = DataOf<typeof import("@/screens/payment-reminders/data")>;
+/** Client view: the made-up firm, the client's document requests, questions, bills to approve and figures. */
+export type ClientViewData = DataOf<typeof import("@/screens/client-view/data")>;
 
 /** Expense checks and journal entry testing link their records to each other; on the wire the links are ids. */
 export type ExpenseData = Omit<DataOf<typeof import("@/screens/expense-checks/data")>, "ORDERS" | "LINES" | "FLAGS"> & {
@@ -64,5 +67,8 @@ export type JournalDto = ScreenDto<JournalData, DecisionsState<JournalDec, Journ
 export type CloseDto = ScreenDto<Record<string, never>, DecisionsState<Decision, LogEntry<CloseMeta>>>;
 export type ReminderState = DecisionsState<ReminderDec, ReminderLogRow, ReminderExtra>;
 export type ReminderDto = ScreenDto<ReminderData, ReminderState>;
+/** Client view: uploads, approvals, messages and "done" marks of both sides, with one decision log. */
+export type ClientViewState = DecisionsState<ClientViewDec, ClientViewLogRow, ClientViewExtra>;
+export type ClientViewDto = ScreenDto<ClientViewData, ClientViewState>;
 export type AutomationMapDto = ScreenDto<AutomationMapData>;
 export type RolesDto = ScreenDto<RolesData>;

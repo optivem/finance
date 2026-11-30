@@ -12,7 +12,7 @@
   "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
   "summary": {
     "title": "Auf einen Blick",
-    "intro": "Elf Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "intro": "Zwölf Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
     "hProcesses": "Prozesse und Module",
     "processes": {
       "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
@@ -79,6 +79,11 @@
         "does": "Zeigt, wie die Ansichten über eine einheitliche Datenschicht an ERP, Banken, SEF, Lohnsystem und Belege des Mandanten angebunden sind.",
         "ai": "Keine: ein Bild der Anbindungen.",
         "gain": "Ein neuer Mandant braucht neue Konnektoren, keine neuen Ansichten."
+      },
+      "client-view": {
+        "does": "Gibt jedem Mandanten eine einfache Handy-Ansicht: was zu senden und freizugeben ist, seine wichtigsten Zahlen und die Fragen der Buchhaltung.",
+        "ai": "Keine: dieselben Daten auf beiden Seiten.",
+        "gain": "Weniger E-Mails hin und her; der Mandant weiß immer, wo er steht."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -273,6 +278,21 @@
       "value": [
         "Dieselben Ansichten dienen einem Mandanten mit SAP und einem mit Business Central und Tabellen; nur die Konnektoren unterscheiden sich.",
         "Mandantenfelder, Kontenzuordnung und Länderregeln werden einmal eingerichtet, nicht in die Ansichten eingebaut."
+      ]
+    },
+    "client-view": {
+      "title": "Mandantenansicht",
+      "what": [
+        "Die Mandanten der Kanzlei erhalten eine eigene, einfache Ansicht derselben Daten: fehlende Belege, Fragen der Buchhalterin, Rechnungen und Mahnungen, die auf ihr OK warten, und ihre wichtigsten Zahlen in einfachen Worten. Ein Umschalter zeigt die Seite der Buchhaltung zu denselben Vorgängen.",
+        "Das ist wichtig, weil der Austausch mit Mandanten meist per E-Mail und Telefon läuft und dabei Dinge verloren gehen. Hier weiß der Mandant immer, was offen ist, und die Buchhalterin sieht jede Antwort, sobald sie eintrifft."
+      ],
+      "auto": [
+        "Software: listet auf, was der Mandant noch tun muss, zählt es auf beiden Seiten und legt jeden Upload, jede Freigabe und jede Antwort in den Eingang der Buchhaltung und ins Entscheidungsprotokoll.",
+        "Person: Der Mandant lädt hoch, gibt frei und antwortet; die Buchhalterin legt jeden Vorgang ab und antwortet."
+      ],
+      "value": [
+        "Fehlenden Belegen und Freigaben per E-Mail hinterherzulaufen kostet etwa eine Stunde pro Woche und Mandant. Hier sind es ein paar Fingertipps für den Mandanten und ein Eingang für die Buchhaltung.",
+        "Mahnungen an Kunden gehen erst nach dem OK des Mandanten hinaus, und jede Freigabe wird mit Zeitpunkt protokolliert."
       ]
     },
     "overview": {

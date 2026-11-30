@@ -1,0 +1,149 @@
+{
+  "title": "Mandantenansicht",
+  "lead": "Was ein Mandant der Kanzlei auf dem Handy sieht und was die Buchhalterin von denselben Vorgängen sieht. Wechseln Sie unten die Seite: Was der Mandant hochlädt, freigibt oder beantwortet, erscheint bei der Buchhalterin und im Entscheidungsprotokoll.",
+  "showAs": "Ansicht",
+  "side": {
+    "client": "Mandant",
+    "firm": "Buchhaltung"
+  },
+  "badge": {
+    "client_one": "{{count}} Aufgabe",
+    "client_other": "{{count}} Aufgaben",
+    "firm_one": "{{count}} neuer Eingang",
+    "firm_other": "{{count}} neue Eingänge"
+  },
+  "brandFor": "Buchhaltung für {{client}}",
+  "hello": "Guten Tag, {{name}}.",
+  "todoCount_one": "Für Sie ist {{count}} Sache zu erledigen.",
+  "todoCount_other": "Für Sie sind {{count}} Dinge zu erledigen.",
+  "allClear": "Im Moment ist nichts zu tun. Vielen Dank!",
+  "todoTitle": "Für Sie zu tun",
+  "todo": {
+    "missing_one": "{{count}} Beleg fehlt: {{what}}",
+    "missing_other": "{{count}} Belege fehlen: {{what}}",
+    "question": "{{name}} fragt",
+    "bill": "{{supplier}} hat eine Rechnung über {{amount}} geschickt, fällig am {{due}}. Dürfen wir sie bezahlen?",
+    "reminders_one": "{{count}} Mahnung an einen Kunden wartet auf Ihr OK",
+    "reminders_other": "{{count}} Mahnungen an Kunden warten auf Ihr OK"
+  },
+  "btn": {
+    "upload": "Hochladen",
+    "answer": "Antworten",
+    "show": "Anzeigen",
+    "uploadMain": "Foto oder Datei hochladen"
+  },
+  "bills": {
+    "thanks": "Vielen Dank. Ihre Buchhalterin plant die Zahlung ein.",
+    "ok": "Zahlung freigegeben"
+  },
+  "upload": {
+    "title": "Beleg senden",
+    "lead": "Fotografieren Sie einen Beleg oder wählen Sie eine Datei über die Schaltfläche unten. In dieser Demo bleibt die Datei auf Ihrem Gerät: Nur Name und Größe werden gesendet.",
+    "what": "Was ist das?",
+    "other": "Etwas anderes",
+    "sent": "Gesendet: {{name}}. Ihre Buchhalterin sieht den Beleg jetzt.",
+    "sentTitle": "Von Ihnen gesendet"
+  },
+  "numbers": {
+    "title": "Ihre Zahlen",
+    "asOf": "Stand {{date}}.",
+    "cash": "Geld auf Ihren Bankkonten",
+    "owed": "Ihre Kunden schulden Ihnen noch",
+    "owedLate": "davon {{amount}} überfällig",
+    "bills": "Sie schulden Ihren Lieferanten noch",
+    "vat": "Zu zahlende Umsatzsteuer",
+    "vatBy": "bis {{date}}"
+  },
+  "late": {
+    "title": "Kunden, die zu spät zahlen",
+    "lead": "Eine Mahnung geht in Ihrem Namen hinaus, deshalb fragen wir Sie zuerst. Danach verschickt Ihre Buchhalterin sie.",
+    "days_one": "{{count}} Tag überfällig",
+    "days_other": "{{count}} Tage überfällig",
+    "stage": {
+      "friendly": "Freundliche Erinnerung",
+      "first": "Zweite Erinnerung mit neuer Frist",
+      "final": "Letzte Mahnung, mit Verzugszinsen"
+    },
+    "status": {
+      "wait": "Wartet auf Ihr OK",
+      "ok": "Von Ihnen freigegeben",
+      "sent": "Mahnung verschickt",
+      "held": "Angehalten",
+      "plan": "Ratenzahlung vereinbart, keine Mahnung",
+      "dispute": "Der Kunde bestreitet die Rechnung, keine Mahnung",
+      "grace": "Erst kurz überfällig, noch keine Mahnung"
+    },
+    "approve": "Ja, Mahnung senden",
+    "thanks": "Vielen Dank. Ihre Buchhalterin verschickt die Mahnung."
+  },
+  "msg": {
+    "title": "Nachrichten mit {{name}}",
+    "you": "Sie",
+    "yourAnswer": "Ihre Antwort",
+    "yourReply": "Ihre Antwort an den Mandanten",
+    "empty": "Bitte schreiben Sie zuerst ein paar Worte.",
+    "send": "Senden",
+    "thanks": "Vielen Dank. Ihre Antwort wurde gesendet.",
+    "sent": "Antwort an den Mandanten gesendet."
+  },
+  "inbox": {
+    "title": "Eingang vom Mandanten",
+    "empty": "Noch nichts Neues vom Mandanten. Wechseln Sie zur Mandantenseite und laden Sie etwas hoch, geben Sie etwas frei oder antworten Sie.",
+    "kind": {
+      "upload": "Beleg",
+      "answer": "Antwort",
+      "approved": "Freigegeben"
+    },
+    "upload": "{{name}} ({{size}}) für: {{what}}",
+    "answer": "{{q}} Antwort: „{{text}}“",
+    "bill": "Eingangsrechnung {{number}} von {{supplier}}, {{amount}}: zur Zahlung freigegeben",
+    "reminder": "Mahnung an {{customer}} zur Rechnung {{number}}: freigegeben, versandbereit",
+    "toReminders": "Zahlungserinnerungen öffnen",
+    "done": "Abgelegt",
+    "markDone": "Als abgelegt markieren"
+  },
+  "firm": {
+    "title": "{{client}}: Eingänge",
+    "lead": "Alles, was der Mandant hochgeladen, freigegeben oder beantwortet hat, in einem Eingang. Markieren Sie jeden Vorgang als abgelegt, sobald er gebucht oder erledigt ist.",
+    "kNew": "Neu vom Mandanten",
+    "kWaiting": "Offen beim Mandanten",
+    "kDocs": "Belege erhalten",
+    "kAnswers": "Antworten erhalten",
+    "waitTitle": "Noch offen beim Mandanten",
+    "waitNone": "Beim Mandanten ist nichts mehr offen.",
+    "waitQuestion": "Antwort auf: {{q}}",
+    "waitBill": "Freigabe der Rechnung {{number}} von {{supplier}}",
+    "waitReminder": "OK für eine Mahnung an {{customer}} ({{number}})",
+    "threadsTitle": "Nachrichten mit dem Mandanten"
+  },
+  "audit": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jeder Upload, jede Freigabe, Antwort und Ablage auf beiden Seiten, neueste zuerst.",
+    "empty": "Noch nichts. Jede Aktion auf einer der beiden Seiten wird hier festgehalten.",
+    "uploaded": "Hochgeladen",
+    "approved": "Freigegeben",
+    "answered": "Beantwortet",
+    "replied": "Geantwortet",
+    "done": "Abgelegt",
+    "undone": "Rückgängig",
+    "tUpload": "Beleg",
+    "tMessage": "Frage",
+    "tBill": "Eingangsrechnung",
+    "tReminder": "Mahnung"
+  },
+  "footer": "Erfundene Daten: Die Kanzlei, der Mandant und alle Belege sind ausgedacht. Hochgeladene Dateien verlassen Ihren Browser nie.",
+  "data": {
+    "req": {
+      "r1": "Tankbelege für Oktober",
+      "r2": "die Rechnung von Semenarna Polje für die Saatgutlieferung im November"
+    },
+    "q": {
+      "q1": "Am 18. November haben Sie 84.000 RSD an Petar Marković gezahlt. Wofür war das?",
+      "q2": "Wird der neue Mäher nur im Betrieb oder auch privat genutzt?",
+      "q0": "Soll die Zahlung von Nordfeld Agrar auf Ihr EUR-Konto gehen?"
+    },
+    "a": {
+      "q0": "Ja, auf das EUR-Konto, wie immer."
+    }
+  }
+}

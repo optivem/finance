@@ -35,7 +35,8 @@
     "roles": "Rôles et plafonds d'approbation",
     "cfo-dashboard": "Tableau de bord du DAF",
     "automation-map": "Carte d'automatisation",
-    "integrations": "Intégrations"
+    "integrations": "Intégrations",
+    "client-view": "Vue client"
   },
   "clients": {
     "c1": {

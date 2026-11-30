@@ -12,7 +12,7 @@
   "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
   "summary": {
     "title": "At a glance",
-    "intro": "Eleven demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
+    "intro": "Twelve demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
     "hProcesses": "Processes and modules",
     "processes": {
       "pay": "Paying what the firm owes: supplier invoices come in, get checked against the order and paid on time. Employees' travel and expense claims are checked before they are reimbursed.",
@@ -79,6 +79,11 @@
         "does": "Shows how the screens connect to a client's ERP, banks, SEF, payroll and documents through one standard data layer.",
         "ai": "None: a picture of the connections.",
         "gain": "A new client needs new connectors, not new screens."
+      },
+      "client-view": {
+        "does": "Gives each client a simple phone view: what to send, what to approve, their key figures and the accountant's questions.",
+        "ai": "None: the same records on both sides.",
+        "gain": "Fewer emails back and forth; the client always knows where they stand."
       }
     },
     "hWhy": "Why automate",
@@ -273,6 +278,21 @@
       "value": [
         "The same screens serve a client on SAP and a client on Business Central with spreadsheets; only the connectors differ.",
         "Client-specific fields, account mapping and country rules are set up once, not built into the screens."
+      ]
+    },
+    "client-view": {
+      "title": "Client view",
+      "what": [
+        "The firm's clients get their own simple view of the same data: missing documents, questions from the accountant, bills and reminders waiting for their OK, and their key figures in plain words. A switch shows the accountant's side of the same items.",
+        "It matters because most of the back-and-forth with clients happens by email and phone, and things get lost. Here the client always knows what is open, and the accountant sees each answer as it arrives."
+      ],
+      "auto": [
+        "Software: lists what the client still has to do, counts it on both sides and puts every upload, approval and answer in the accountant's inbox and the decision log.",
+        "Person: the client uploads, approves and answers; the accountant files each item and replies."
+      ],
+      "value": [
+        "Chasing a client for missing receipts and approvals takes about an hour a week per client by email. Here it is a few taps for the client and one inbox for the accountant.",
+        "Reminders to customers go out only after the client's OK, and every approval is logged with its time."
       ]
     },
     "overview": {

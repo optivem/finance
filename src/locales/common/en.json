@@ -35,7 +35,8 @@
     "roles": "Roles and approval limits",
     "cfo-dashboard": "CFO dashboard",
     "automation-map": "Automation map",
-    "integrations": "Integrations"
+    "integrations": "Integrations",
+    "client-view": "Client view"
   },
   "clients": {
     "c1": {

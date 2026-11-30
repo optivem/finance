@@ -35,7 +35,8 @@
     "roles": "Rollen und Freigabelimits",
     "cfo-dashboard": "CFO-Dashboard",
     "automation-map": "Automatisierungslandkarte",
-    "integrations": "Integrationen"
+    "integrations": "Integrationen",
+    "client-view": "Mandantenansicht"
   },
   "clients": {
     "c1": {

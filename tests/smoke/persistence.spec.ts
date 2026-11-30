@@ -88,3 +88,37 @@ test('automation map and roles load from the API', async ({ page }) => {
   await expect(page.locator('.matrix')).toBeVisible();
   expect(await store(page)).toBeNull();
 });
+
+// Client view (#83): an action on the client side shows on the accountant side and in the log, survives a reload and is reset.
+test('client view: an upload, approval and answer reach the accountant side and persist', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/client-view/', { waitUntil: 'networkidle' });
+  expect(await store(page)).toBeNull();
+  const badge = async (side: string) => Number(await page.locator(`.cv-badge[data-count=${side}]`).innerText());
+  const before = await badge('client');
+  expect(await badge('firm')).toBe(0);
+
+  await page.locator('input[data-upload]').setInputFiles({ name: 'receipt.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(2048, 1) });
+  await page.locator('[data-bill=b1] button').click();
+  await page.locator('[data-q=q1] textarea').fill('Pump repair.');
+  await page.locator('[data-q=q1] button').click();
+  await expect.poll(() => badge('firm')).toBe(3);
+  expect(await badge('client')).toBe(before - 3);
+  await expect(page.locator('ul.audit li')).toHaveCount(3);
+
+  await page.locator('.cv-seg button[data-side=firm]').click();
+  await expect(page.locator('.cv-inbox li')).toHaveCount(3);
+  await expect(page.locator('.cv-inbox')).toContainText('receipt.jpg');
+
+  await expect.poll(async () => Object.keys((await store(page))?.data['client-view']?.decisions ?? {}).length).toBe(3);
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await badge('firm')).toBe(3);
+
+  await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
+  await expect(page.getByRole('alertdialog')).toBeHidden();
+  await expect.poll(() => badge('firm')).toBe(0);
+  expect(errors).toEqual([]);
+});
