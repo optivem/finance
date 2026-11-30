@@ -42,3 +42,17 @@
 @media (max-width: 640px) { .vr-imp { grid-template-columns: 1fr; } }
 @media (max-width: 800px) { .vr-overview th, .vr-overview td { padding: 6px 4px; font-size: 13px; } }
 .vr-kpis .kpi span { font-size: 22px; }
+
+/* Draft return with the "Rules in use" panel: side by side on wide screens, the panel under the results on phones and tablets. */
+.vr-withrules { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.vr-results { display: grid; gap: 16px; min-width: 0; }
+.vr-results > .card, .vr-withrules > .card { margin: 0; }
+@media (min-width: 1100px) { .vr-withrules { grid-template-columns: minmax(0, 1fr) 320px; } }
+.vr-rules h3 { margin-top: 0; }
+.vr-rules-dl { display: grid; gap: 2px; margin: 8px 0; }
+.vr-rules-dl dt { font-weight: 600; margin-top: 8px; }
+.vr-rules-dl dd { margin: 0; overflow-wrap: anywhere; }
+.vr-rules-dl ul { margin: 0; padding-left: 18px; }
+.vr-boxes td:nth-child(2) { white-space: normal; }
+.vr-code { display: inline-block; min-width: 3.2em; }
+.vr-pppdv th { white-space: normal; }

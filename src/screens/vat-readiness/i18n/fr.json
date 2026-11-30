@@ -1,7 +1,13 @@
 {
   "appName": "Préparation de la déclaration de TVA",
   "appSub": "Conseil fiscal · démo d'automatisation",
-  "steps": ["Clients", "SEF vs grand livre", "Suggestions de l'IA", "Projet de déclaration", "Résultat"],
+  "steps": [
+    "Clients",
+    "SEF vs grand livre",
+    "Suggestions de l'IA",
+    "Projet de déclaration",
+    "Résultat"
+  ],
   "s1Title": "1. Préparation de la déclaration de TVA par client",
   "s1Lead": "Pour novembre 2026, nous comparons le journal des achats et des ventes de chaque client avec SEF. La déclaration de TVA est due le 15 décembre 2026. Chaque écart doit être résolu avant l'établissement de la déclaration.",
   "kDiffs": "Écarts",
@@ -33,10 +39,10 @@
   "effNone": "aucun effet sur les chiffres",
   "and": "et",
   "s4Title": "4. Projet de déclaration de TVA par client",
-  "s4Lead": "Une synthèse PPPDV simplifiée et les principales cases POPDV, calculées à partir du grand livre et de vos décisions.",
+  "s4Lead": "Une synthèse simplifiée et les principales cases de la déclaration de TVA du pays choisi, calculées à partir du grand livre et de vos décisions.",
   "draftBanner": "Projet à relire, jamais déposé. Les libellés des cases sont simplifiés pour la démo.",
-  "pppdv": "Synthèse PPPDV (projet)",
-  "popdv": "Principales cases POPDV (projet)",
+  "pppdv": "Synthèse (projet)",
+  "popdv": "Principales cases (projet)",
   "rowOut": "TVA collectée",
   "rowIn": "TVA déductible (déduction)",
   "rowNet": "TVA à payer (moins = remboursement)",
@@ -46,14 +52,14 @@
   "descr": "Description",
   "base": "Base",
   "vat": "TVA",
-  "b32": "Livraisons au taux normal (20 %)",
-  "b34": "Livraisons au taux réduit (10 %)",
-  "b36": "Total de la TVA collectée (3.2 + 3.4 + 3a)",
+  "b32": "Livraisons au taux normal ({{r}} %)",
+  "b34": "Livraisons au taux réduit ({{r}} %)",
+  "b36": "Total de la TVA collectée",
   "b3a": "Prestations de l'étranger, TVA autoliquidée par le preneur",
-  "b8a": "Achats nationaux, taux normal (20 %)",
-  "b8g": "Achats nationaux, taux réduit (10 %)",
+  "b8a": "Achats nationaux, taux normal ({{r}} %)",
+  "b8g": "Achats nationaux, taux réduit ({{r}} %)",
   "b8e": "Prestations de l'étranger, déduction de la TVA autoliquidée",
-  "b9": "Total de la TVA déductible (8a + 8g + 8e)",
+  "b9": "Total de la TVA déductible",
   "s5Title": "5. Résultat",
   "s5Lead": "L'effet pour l'ensemble du cabinet : préparation de chaque client, temps gagné et journal des décisions prêt pour l'audit.",
   "kDiffsAll": "Écarts",
@@ -100,28 +106,82 @@
     "title": "Comment utiliser cette démo",
     "lead": "Six étapes, de la vue d'ensemble des clients à l'export. Chaque étape ouvre l'écran correspondant.",
     "steps": [
-      { "t": "Ouvrir la vue d'ensemble des clients", "d": "Consultez chaque client, la période de TVA, l'échéance et l'état de préparation de la déclaration." },
-      { "t": "Lancer la comparaison avec SEF", "d": "Des règles associent chaque document SEF à une écriture du grand livre. Le reste devient des écarts." },
-      { "t": "Examiner chaque suggestion de l'IA", "d": "Lisez le motif et le niveau de confiance, puis approuvez ou rejetez. Les éléments sous 70 % sont signalés." },
-      { "t": "Vérifier le projet de déclaration", "d": "PPPDV et POPDV suivent vos décisions. Le projet n'est jamais déposé." },
-      { "t": "Lire le résultat", "d": "Consultez le temps gagné, les risques détectés et le journal des décisions." },
-      { "t": "Exporter vers Excel", "d": "Utilisez le bouton d'export de l'écran de résultat. Le CSV s'ouvre dans Excel avec le séparateur ;." }
+      {
+        "t": "Ouvrir la vue d'ensemble des clients",
+        "d": "Consultez chaque client, la période de TVA, l'échéance et l'état de préparation de la déclaration."
+      },
+      {
+        "t": "Lancer la comparaison avec SEF",
+        "d": "Des règles associent chaque document SEF à une écriture du grand livre. Le reste devient des écarts."
+      },
+      {
+        "t": "Examiner chaque suggestion de l'IA",
+        "d": "Lisez le motif et le niveau de confiance, puis approuvez ou rejetez. Les éléments sous 70 % sont signalés."
+      },
+      {
+        "t": "Vérifier le projet de déclaration",
+        "d": "PPPDV et POPDV suivent vos décisions. Le projet n'est jamais déposé."
+      },
+      {
+        "t": "Lire le résultat",
+        "d": "Consultez le temps gagné, les risques détectés et le journal des décisions."
+      },
+      {
+        "t": "Exporter vers Excel",
+        "d": "Utilisez le bouton d'export de l'écran de résultat. Le CSV s'ouvre dans Excel avec le séparateur ;."
+      }
     ],
     "cheat": [
-      ["Échéance", "La déclaration de TVA de novembre 2026 est due le 15 décembre 2026."],
-      ["Confiance", "70 % ou plus : normal. Sous 70 % : vérifiez d'abord le document."],
-      ["Approuver", "Applique la suggestion au projet et ajoute une ligne au journal des décisions."],
-      ["Rejeter", "Laisse l'élément tel que comptabilisé. Il reste ouvert pour un traitement manuel."],
-      ["Annuler", "Revient sur une décision. L'annulation est elle aussi consignée."],
-      ["Projet", "La déclaration est un projet à relire et n'est jamais déposée depuis cet outil."],
-      ["Export", "CSV avec les écarts, les chiffres du projet et le journal des décisions."]
+      [
+        "Échéance",
+        "La déclaration de TVA de novembre 2026 est due le 15 décembre 2026."
+      ],
+      [
+        "Confiance",
+        "70 % ou plus : normal. Sous 70 % : vérifiez d'abord le document."
+      ],
+      [
+        "Approuver",
+        "Applique la suggestion au projet et ajoute une ligne au journal des décisions."
+      ],
+      [
+        "Rejeter",
+        "Laisse l'élément tel que comptabilisé. Il reste ouvert pour un traitement manuel."
+      ],
+      [
+        "Annuler",
+        "Revient sur une décision. L'annulation est elle aussi consignée."
+      ],
+      [
+        "Projet",
+        "La déclaration est un projet à relire et n'est jamais déposée depuis cet outil."
+      ],
+      [
+        "Export",
+        "CSV avec les écarts, les chiffres du projet et le journal des décisions."
+      ]
     ],
     "faq": [
-      { "q": "Que faire quand l'IA n'est pas sûre ?", "a": "Les éléments dont le niveau de confiance est inférieur à 70 % sont signalés. Ouvrez le document, vérifiez le point mentionné dans le motif (par exemple la date de livraison ou les bons de livraison), puis approuvez, rejetez ou interrogez le client. N'approuvez jamais un élément signalé sans avoir consulté le document." },
-      { "q": "Comment annuler une approbation ?", "a": "Sur l'écran Suggestions de l'IA, cliquez sur Annuler à côté de la décision. Le projet de déclaration et la préparation reviennent aux chiffres comptabilisés, et l'annulation est ajoutée au journal des décisions." },
-      { "q": "L'IA dépose-t-elle la déclaration ?", "a": "Non. L'IA ne fait que suggérer. Le projet est marqué comme tel, et une personne dépose la déclaration en dehors de cette démo." },
-      { "q": "Où voir qui a décidé quoi ?", "a": "Sur l'écran de résultat, dans le journal des décisions : heure, utilisateur, client et document. L'export CSV le contient aussi." },
-      { "q": "Pourquoi vois-je un écart qui me semble correct ?", "a": "Les règles sont strictes. Rejetez la suggestion ; l'élément reste tel que comptabilisé et est compté comme ouvert pour un traitement manuel." }
+      {
+        "q": "Que faire quand l'IA n'est pas sûre ?",
+        "a": "Les éléments dont le niveau de confiance est inférieur à 70 % sont signalés. Ouvrez le document, vérifiez le point mentionné dans le motif (par exemple la date de livraison ou les bons de livraison), puis approuvez, rejetez ou interrogez le client. N'approuvez jamais un élément signalé sans avoir consulté le document."
+      },
+      {
+        "q": "Comment annuler une approbation ?",
+        "a": "Sur l'écran Suggestions de l'IA, cliquez sur Annuler à côté de la décision. Le projet de déclaration et la préparation reviennent aux chiffres comptabilisés, et l'annulation est ajoutée au journal des décisions."
+      },
+      {
+        "q": "L'IA dépose-t-elle la déclaration ?",
+        "a": "Non. L'IA ne fait que suggérer. Le projet est marqué comme tel, et une personne dépose la déclaration en dehors de cette démo."
+      },
+      {
+        "q": "Où voir qui a décidé quoi ?",
+        "a": "Sur l'écran de résultat, dans le journal des décisions : heure, utilisateur, client et document. L'export CSV le contient aussi."
+      },
+      {
+        "q": "Pourquoi vois-je un écart qui me semble correct ?",
+        "a": "Les règles sont strictes. Rejetez la suggestion ; l'élément reste tel que comptabilisé et est compté comme ouvert pour un traitement manuel."
+      }
     ]
   },
   "cols": {
@@ -297,7 +357,14 @@
   },
   "prompt": "Vous assistez un fiscaliste qui prépare une déclaration de TVA en Serbie. Vous recevez un écart entre SEF et le grand livre du client : les deux montants, le fournisseur, les dates et le type d'écart. Proposez une résolution en une phrase, donnez le motif en deux phrases au maximum et indiquez un niveau de confiance de 0 à 100. Si les documents ne permettent pas de trancher, dites ce qu'il faut vérifier et donnez un niveau de confiance inférieur à 70. Ne comptabilisez jamais, ne déposez jamais, ne modifiez jamais un document. Le comptable décide.",
   "impact": {
-    "months": ["juin", "juil.", "août", "sept.", "oct.", "nov."],
+    "months": [
+      "juin",
+      "juil.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov."
+    ],
     "metrics": {
       "hours": "Heures gagnées par mois",
       "err": "Taux d'erreur manuelle",
@@ -305,9 +372,18 @@
       "ovr": "Taux de dérogation (une personne rejette l'IA)"
     },
     "reasons": [
-      { "reason": "La date de livraison, et non la date de facture, détermine la période de TVA", "fix": "Ajouter la date du bon de livraison aux données fournies à l'IA" },
-      { "reason": "Le fournisseur écrit les numéros de facture dans un autre format", "fix": "Normaliser les numéros de facture avant le rapprochement" },
-      { "reason": "Le montant est dans la tolérance d'arrondi", "fix": "Revoir la règle de tolérance de 0,50 RSD avec le comptable senior" }
+      {
+        "reason": "La date de livraison, et non la date de facture, détermine la période de TVA",
+        "fix": "Ajouter la date du bon de livraison aux données fournies à l'IA"
+      },
+      {
+        "reason": "Le fournisseur écrit les numéros de facture dans un autre format",
+        "fix": "Normaliser les numéros de facture avant le rapprochement"
+      },
+      {
+        "reason": "Le montant est dans la tolérance d'arrondi",
+        "fix": "Revoir la règle de tolérance de 0,50 RSD avec le comptable senior"
+      }
     ]
   },
   "sectors": {
@@ -334,5 +410,39 @@
       "name": "Noms de personnes et d'entreprises → un code",
       "pib": "Numéros fiscaux (PIB, JMBG) → un code"
     }
+  },
+  "kNet": "TVA nette, tous les clients (projet)",
+  "periodQ": "T4 2026",
+  "countryLog": "Règles changées",
+  "countryTitle": "Règles du pays",
+  "cr": {
+    "switchLabel": "Calculer selon les règles de",
+    "title": "Règles appliquées",
+    "lead": "{{country}} : le projet est calculé avec ce jeu de règles. Mêmes chiffres fictifs, recalculés.",
+    "rates": "Taux de TVA",
+    "cat": {
+      "standard": "Taux normal",
+      "reduced": "Taux réduit",
+      "reduced2": "Second taux réduit",
+      "superReduced": "Taux particulier",
+      "exempt": "Exonéré"
+    },
+    "rounding": "Arrondi",
+    "roundInvoice": "Par facture : TVA sur le total de la facture, arrondie une fois à {{d}} décimales",
+    "roundLine": "Par ligne : chaque ligne arrondie à {{d}} décimales, puis additionnée",
+    "interest": "Intérêts de retard",
+    "interestText": "{{refPct}} % + {{margin}} points = {{rate}} % par an, intérêts simples par jour de retard",
+    "fee": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
+    "filing": "Période de déclaration",
+    "monthly": "Mensuelle",
+    "quarterly": "Trimestrielle",
+    "filingText": "{{period}}, échéance le {{date}}",
+    "vatReturn": "Déclaration de TVA",
+    "currency": "Devise",
+    "demo": "Taux de démonstration, vérifiez le droit en vigueur",
+    "demoNote": "Les taux et formules sont des données de démonstration, pas un conseil fiscal. Les numéros et noms de case ne sont que des libellés.",
+    "override": "Dérogation propre au client",
+    "overrideText": "{{client}} : {{cat}} {{pct}} % au lieu de {{base}} % (accord de taux fictif)",
+    "overrideTag": "Dérogation"
   }
 }

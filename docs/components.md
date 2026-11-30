@@ -78,6 +78,25 @@ All screens are moved over (#60). Each screen has `GET /api/<slug>` returning `{
 
 To move another screen over: add its data to `DATA` (and a slug to `STATE_SLUGS` if it has state) in `seed.ts`, its DTO to `contracts.ts` and client methods to `api.ts`; the handlers are generated from `DATA`. Wrap the screen in `ApiScreen` (see `src/screens/bank-reconciliation/index.tsx`). Smoke tests start each test with empty storage.
 
+## Country rules (`src/lib/country-rules/`)
+
+Tax rates and formulas come from a country pack, never from screen code. One file per country (`rs.ts`, `de.ts`, `fr.ts`, `at.ts`) exports a `CountryRules` object (`types.ts`):
+
+| Field | Holds |
+| --- | --- |
+| `vat.rates` | Rate per category (`standard`, `reduced`, `reduced2`, `superReduced`, `exempt`); screens use `standard` and `reduced` |
+| `rounding` | `{ mode: "invoice" \| "line", decimals }`: per invoice total by default, per line as an override |
+| `interest` | Statutory late-payment interest between businesses: reference rate (fixed demo value, shown as "demo rate, check current law"), margin, flat fee in EUR, legal basis, day count |
+| `filing` | Monthly or quarterly, and the due day (`dueDay` of the month `monthsAfter` the period) |
+| `vatReturn` | Name of the return, its detail part and one box code + official label per line of the draft (labels only, no full forms) |
+
+`index.ts` finds the packs by itself and gives the helpers: `rulesFor(country, override?)` (the pack with one client's `RulesOverride` applied, never changing the pack), `ratePct`, `vatOn(lines, pct, rounding)`, `interestPct`, `lateInterest(rules, amount, days)` and `filingDeadline(rules, "2026-11")`. `CountrySwitch` is the shared switch (country names from `Intl.DisplayNames`). VAT readiness recalculates its draft, KPIs and CSV with the chosen pack and shows a "Rules in use" panel; payment reminders take the default interest of the client's country pack. Each switch goes to the screen's audit log. A client override (e.g. VAT readiness `OVERRIDES`, a made-up reduced-rate agreement) is a `RulesOverride`; the client setup (#84) will store these per client and pass them to `rulesFor`.
+
+### Adding a country = one new file
+
+1. Copy `src/lib/country-rules/at.ts` to `<iso code in lower case>.ts` and fill in its rates, rounding, interest, filing period and return boxes. Mark every reference rate as a demo value in a comment.
+2. That is all: `index.ts` picks the file up (`import.meta.glob`), the country switch shows it with its name from `Intl`, and every screen calculates with it. Box codes and labels are shown as-is in the country's language, so no translation is needed.
+
 ## Styles (`src/styles/`)
 
 `theme.css` (tokens), `base.css` (cards, panels, tags, tabs, text helpers), `shell.css`, `template.css`, `client-strip.css`, `insight.css`, `topics.css`.

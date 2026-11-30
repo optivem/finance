@@ -15,25 +15,47 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
-import { useDecisions } from "@/module-template/useDecisions";
+import { useDecisionStore, type Decision, type LogAction } from "@/module-template/useDecisions";
+import { HOME_COUNTRY, countryRules, filingDeadline, interestPct, isCountry, ratePct, type AppliedRules, type CountryCode } from "@/lib/country-rules";
+import { CountrySwitch } from "@/lib/country-rules/CountrySwitch";
 import { api } from "@/lib/api";
 import type { VatDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Diff, Pair } from "./data";
-import { bindData, autoMin, avgReady, calc, diffsOf, effectOf, ledN, manualMin, openOf, ready, sefN, totalN } from "./logic";
+import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, effectOf, ledN, manualMin, netAll, openOf, ready, rulesOf, sefN, totalN, type VatExtra, type VatLog } from "./logic";
 import { Privacy } from "./Privacy";
 import "./style.css";
 
 const NS = "vat-readiness";
 function Readiness({ dto }: { dto: VatDto }) {
   bindData(dto.data);
-  const { DIFFS, FIELDS, METRICS, REASON_COUNTS, TEST, THRESHOLD, USER, VAT_CLIENTS } = dto.data;
+  const { DIFFS, FIELDS, METRICS, OVERRIDES, PERIOD_END, REASON_COUNTS, TEST, THRESHOLD, USER, VAT_CLIENTS } = dto.data;
   const lvl = (c: number) => (c >= 90 ? "high" : c >= THRESHOLD ? "mid" : "low");
   const { t } = useTranslation("vat-readiness");
   const { tx, locale } = useTx();
   const [sel, setSel] = useState<ClientId>("c1");
-  const { decisions: dec, log, decide } = useDecisions({ saved: dto.state, save: api.vatReadiness.save });
+  const store = useDecisionStore<Decision, VatLog, VatExtra>({ saved: dto.state, save: api.vatReadiness.save }, { country: HOME_COUNTRY });
+  const { decisions: dec, log, update } = store;
+  const decide = (id: string, action: LogAction) => {
+    const entry = (): VatLog => ({ at: new Date(), id, action });
+    if (action === "undone") store.undo(id, entry); else store.decide(id, { action }, entry);
+  };
+  // The country whose pack the screen calculates with; every switch is logged.
+  const country: CountryCode = isCountry(store.state.country) ? store.state.country : HOME_COUNTRY;
+  const setCountry = (to: CountryCode) => update((s) => ({ ...s, country: to, log: [{ at: new Date(), id: "country", action: "country", meta: { from: s.country ?? HOME_COUNTRY, to } }, ...s.log] }));
+  const pack = countryRules(country);
+  const cur = pack.currency;
 
+  let regions: Intl.DisplayNames | null = null;
+  try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* codes only */ }
+  const countryName = (c: CountryCode) => regions?.of(c) ?? c;
+  const pctF = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
+  const dateF = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  /** Names from a pack (form names, legal basis) are shown as-is; Serbian ones follow the display script. */
+  const native = (s: string) => (pack.code === "RS" ? tx(s) : <span lang={pack.code.toLowerCase()}>{s}</span>);
+  const deadline = dateF(filingDeadline(pack, PERIOD_END));
+  const periodLabel = pack.filing.period === "monthly" ? t("period") : t("periodQ");
+  const switcher = () => <CountrySwitch value={country} onChange={setCountry} label={t("cr.switchLabel")} locale={locale} />;
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const signed = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + money(Math.abs(n));
   const nm = (id: ClientId) => tx(clientById(id).name);
@@ -90,9 +112,11 @@ function Readiness({ dto }: { dto: VatDto }) {
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
         {needPanel()}
+        {switcher()}
         <div className="vr-kpis"><KpiTiles items={[
           { label: t("common:kpi.clients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, tone: "warn" },
-          { label: t("kReady"), value: `${avg}%`, tone: "good" }, { label: t("kDeadline"), value: t("deadlineVal") },
+          { label: t("kReady"), value: `${avg}%`, tone: "good" }, { label: t("kDeadline"), value: deadline },
+          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}`, tone: "ai" },
         ]} /></div>
         <InsightLines items={[
           { id: "diffs", label: t("ins.diffsLabel"), text: t("ins.diffsText", { all: DIFFS.length, hit, open, miss }),
@@ -110,7 +134,7 @@ function Readiness({ dto }: { dto: VatDto }) {
             ]}
             rows={VAT_CLIENTS.map((c) => ({
               key: c.id,
-              cells: [<><strong>{nm(c.id)}</strong><small className="vr-sub">{tx(t(`sectors.${c.id}`))}</small></>, t("period"), t("deadlineVal"), ledN(c), sefN(c), openOf(c.id, dec).length, readyTag(ready(c, dec))],
+              cells: [<><strong>{nm(c.id)}</strong><small className="vr-sub">{tx(t(`sectors.${c.id}`))}</small></>, periodLabel, deadline, ledN(c), sefN(c), openOf(c.id, dec).length, readyTag(ready(c, dec))],
             }))}
           />
         </div>
@@ -154,10 +178,10 @@ function Readiness({ dto }: { dto: VatDto }) {
 
   // ---- Step 3: AI suggestions ----
   const effect = (d: Diff) => {
-    const { inp, out } = effectOf(d);
+    const { inp, out } = effectOf(d, rulesOf(d.client, country));
     const parts: string[] = [];
-    if (out) parts.push(`${t("effOut")} ${signed(out)} RSD`);
-    if (inp) parts.push(`${t("effIn")} ${signed(inp)} RSD`);
+    if (out) parts.push(`${t("effOut")} ${signed(out)} ${cur}`);
+    if (inp) parts.push(`${t("effIn")} ${signed(inp)} ${cur}`);
     return parts.length ? parts.join(` ${t("and")} `) : t("effNone");
   };
 
@@ -208,7 +232,7 @@ function Readiness({ dto }: { dto: VatDto }) {
                   <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
                   <DecisionButtons decision={d ? (d.action === "confirmed" ? "accepted" : "rejected") : null}
                     labels={{ accept: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), accepted: t("common:status.approved"), rejected: t("common:status.rejected") }}
-                    onAccept={() => decide(a.id, "confirmed", undefined)} onReject={() => decide(a.id, "rejected", undefined)} onUndo={() => decide(a.id, "undone", undefined)} />
+                    onAccept={() => decide(a.id, "confirmed")} onReject={() => decide(a.id, "rejected")} onUndo={() => decide(a.id, "undone")} />
                 </div>
               </div>
             </article>
@@ -221,12 +245,12 @@ function Readiness({ dto }: { dto: VatDto }) {
 
   // ---- Step 4: draft return ----
   const draft = () => {
-    const cur = calc(sel, true, dec), raw = calc(sel, false, dec);
+    const rules = rulesOf(sel, country);
+    const now = calc(sel, true, dec, rules), raw = calc(sel, false, dec, rules);
     const o = openOf(sel, dec).length, n = diffsOf(sel).length;
     const row = (label: string, a: number, b: number, strong = false) => (
       <tr className={strong ? "total" : ""} key={label}><td>{label}</td><td className="num">{signed(a).replace("+", "")}</td><td className="num">{signed(b).replace("+", "")}</td></tr>
     );
-    const keys: [string, string][] = [["3.2", "b32"], ["3.4", "b34"], ["3.6", "b36"], ["3a", "b3a"], ["8a", "b8a"], ["8g", "b8g"], ["8e", "b8e"], ["9", "b9"]];
     return (
       <>
         <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
@@ -235,29 +259,82 @@ function Readiness({ dto }: { dto: VatDto }) {
           {VAT_CLIENTS.map((c) => <button type="button" key={c.id} className={c.id === sel ? "on" : ""} aria-pressed={c.id === sel} onClick={() => setSel(c.id)}>{nm(c.id)}</button>)}
         </div>
         <p className="muted small">{o ? t("openNote", { o, n }) : t("openNoteNone")}</p>
-        <div className="grid2">
+        {switcher()}
+        <div className="vr-withrules">
+        <div className="vr-results">
           <div className="card">
-            <h3>{t("pppdv")}</h3>
+            <h3>{native(pack.vatReturn.name)} · {t("pppdv")} <small className="muted">{cur}</small></h3>
             <table className="vr-pppdv">
               <thead><tr><th></th><th className="num">{t("asBooked")}</th><th className="num">{t("draft")}</th></tr></thead>
-              <tbody>{row(t("rowOut"), raw.out, cur.out)}{row(t("rowIn"), raw.inp, cur.inp)}{row(t("rowNet"), raw.net, cur.net, true)}</tbody>
+              <tbody>{row(t("rowOut"), raw.out, now.out)}{row(t("rowIn"), raw.inp, now.inp)}{row(t("rowNet"), raw.net, now.net, true)}</tbody>
             </table>
           </div>
           <div className="card">
-            <h3>{t("popdv")}</h3>
+            <h3>{native(pack.vatReturn.detail)} · {t("popdv")}</h3>
             <StackTable
-              columns={[{ label: t("box") }, { label: t("descr"), role: "party" }, { label: t("base"), className: "num" }, { label: t("vat"), role: "amount", className: "num" }]}
-              rows={keys.map(([k, b]) => ({ key: b, cells: [<strong className="mono">{k}</strong>, t(b), money(cur.b[b][0]), money(cur.b[b][1])] }))}
+              className="vr-boxes"
+              columns={[{ label: `${t("box")} · ${t("descr")}`, role: "party" }, { label: t("base"), className: "num" }, { label: t("vat"), role: "amount", className: "num" }]}
+              rows={BOX_ORDER.map((b) => {
+                const bx = pack.vatReturn.boxes[SLOT[b].slot];
+                return { key: b, cells: [<><strong className="mono vr-code">{bx.code}</strong> {t(b, { r: pctF(boxPct(rules, b)) })}<small className="vr-sub">{native(bx.label)}</small></>, money(now.b[b][0]), money(now.b[b][1])] };
+              })}
             />
           </div>
+        </div>
+        {rulesPanel(rules)}
         </div>
         <StepActions />
       </>
     );
   };
 
+  // "Rules in use": what the draft above is calculated with, so the viewer sees the switch is real.
+  const rulesPanel = (rules: AppliedRules) => {
+    const I = rules.interest;
+    const ovr = OVERRIDES?.[sel];
+    return (
+      <aside className="card vr-rules" aria-labelledby="vr-rules-h">
+        <h3 id="vr-rules-h">{t("cr.title")}</h3>
+        <p className="muted small">{t("cr.lead", { country: countryName(country) })}</p>
+        <dl className="vr-rules-dl">
+          <dt>{t("cr.rates")}</dt>
+          <dd><ul>{rules.vat.rates.map((r) => {
+            const changed = rules.base.vat.rates.find((x) => x.category === r.category)!.pct !== r.pct;
+            return <li key={r.category}>{t(`cr.cat.${r.category}`)}: <b>{pctF(r.pct)}%</b>{changed && <> <span className="tag prog">{t("cr.overrideTag")}</span></>}</li>;
+          })}</ul></dd>
+          <dt>{t("cr.rounding")}</dt>
+          <dd>{t(rules.rounding.mode === "invoice" ? "cr.roundInvoice" : "cr.roundLine", { d: rules.rounding.decimals })}</dd>
+          <dt>{t("cr.interest")}</dt>
+          <dd>{native(I.refName)} · {t("cr.interestText", { refPct: pctF(I.refPct), margin: pctF(I.marginPp), rate: pctF(interestPct(rules)) })} <small className="muted">({native(I.basis)})</small>
+            {I.flatFeeEur > 0 && <> {t("cr.fee", { fee: `${I.flatFeeEur} EUR` })}</>}
+            <br /><span className="tag warn">{t("cr.demo")}</span></dd>
+          <dt>{t("cr.filing")}</dt>
+          <dd>{t("cr.filingText", { period: t(`cr.${rules.filing.period}`), date: deadline })}</dd>
+          <dt>{t("cr.vatReturn")}</dt>
+          <dd>{native(rules.vatReturn.name)} · {native(rules.vatReturn.detail)}</dd>
+          <dt>{t("cr.currency")}</dt>
+          <dd className="mono">{rules.currency}</dd>
+          {ovr?.rates && <>
+            <dt>{t("cr.override")}</dt>
+            <dd>{Object.entries(ovr.rates).map(([cat, pct]) => (
+              <span key={cat}>{t("cr.overrideText", { client: nm(sel), cat: t(`cr.cat.${cat}`), pct: pctF(pct!), base: pctF(ratePct(rules.base, cat as "reduced")) })}</span>
+            ))}</dd>
+          </>}
+        </dl>
+        <p className="muted small">{t("cr.demoNote")}</p>
+      </aside>
+    );
+  };
+
   // ---- Step 5: result ----
+  const countryFlow = (e: VatLog) => `${e.meta?.from ?? HOME_COUNTRY} → ${e.meta?.to ?? country}`;
   const logRows = (): AuditRow[] => log.map((e, n) => {
+    if (e.action === "country") {
+      return {
+        key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t("countryLog"), tone: "info",
+        title: t("countryTitle"), change: `${countryName(e.meta?.from ?? HOME_COUNTRY)} → ${countryName(e.meta?.to ?? country)}`, by: tx(USER),
+      };
+    }
     const a = DIFFS.find((x) => x.id === e.id)!;
     return {
       key: `${n}-${e.id}`,
@@ -288,6 +365,7 @@ function Readiness({ dto }: { dto: VatDto }) {
           { label: t("kDiffsAll"), value: DIFFS.length }, { label: t("kApproved"), value: `${c.approved} / ${DIFFS.length}`, tone: "ai" },
           { label: t("kOpen"), value: c.rejected + c.pending, tone: "warn" }, { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, tone: "warn" },
           { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
+          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}`, tone: "ai" },
         ]} /></div>
         <div className="grid2">
           <div className="card">
@@ -361,13 +439,17 @@ function Readiness({ dto }: { dto: VatDto }) {
     DIFFS.forEach((d) => rows.push([clientById(d.client).name, d.doc, d.party, en(`types.${d.type}`), d.side === "p" ? "purchase" : "sales", d.conf + "%", en(`diffs.${d.id}.suggestion`),
       dec[d.id] ? (dec[d.id].action === "confirmed" ? "approved" : "rejected") : "pending"]));
     rows.push([]);
-    rows.push(["client", "readiness", "output_vat", "input_vat", "payable_or_refund", "status"]);
-    VAT_CLIENTS.forEach((c) => { const r = calc(c.id, true, dec); rows.push([clientById(c.id).name, ready(c, dec) + "%", r.out.toFixed(2), r.inp.toFixed(2), r.net.toFixed(2), "DRAFT for review, never filed"]); });
+    rows.push(["client", "readiness", "output_vat", "input_vat", "payable_or_refund", "status", "country_rules", "currency", "client_override"]);
+    VAT_CLIENTS.forEach((c) => {
+      const rules = rulesOf(c.id, country), r = calc(c.id, true, dec, rules);
+      rows.push([clientById(c.id).name, ready(c, dec) + "%", r.out.toFixed(2), r.inp.toFixed(2), r.net.toFixed(2), "DRAFT for review, never filed", `${country} (demo rates, check current law)`, rules.currency, rules.overridden.join(", ")]);
+    });
     rows.push([]);
     rows.push(["client", "document", "", "", "", "action", "user", "timestamp"]);
     log.slice().reverse().forEach((e) => {
-      const a = DIFFS.find((x) => x.id === e.id)!;
       const stamp = e.at.toISOString().replace("T", " ").slice(0, 19);
+      if (e.action === "country") { rows.push(["", "country_rules", "", "", "", `${en("countryLog")}: ${countryFlow(e)}`, USER, stamp]); return; }
+      const a = DIFFS.find((x) => x.id === e.id)!;
       rows.push([clientById(a.client).name, a.doc, "", "", "", e.action === "undone" ? en("undone") : e.action === "confirmed" ? en("approved") : en("rejected"), USER, stamp]);
     });
     return rows;

@@ -3,7 +3,7 @@
 import i18n, { localeOf } from "@/i18n";
 import { clientById } from "@/lib/clients";
 import { RUN_DATE } from "./data";
-import { demoInterest, type Row } from "./logic";
+import type { Row } from "./logic";
 
 const NS = "payment-reminders";
 const DEADLINE_DAYS = 8;
@@ -20,7 +20,8 @@ export function reminderMail(r: Row) {
   const m = (n: number) => moneyIn(n, r.inv.cur, locale);
   const v = {
     number: r.inv.number, amount: m(r.inv.amount), due: dateIn(r.inv.due, locale), days: r.days, interest: m(r.interest),
-    total: m(r.inv.amount + r.interest), rate: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(demoInterest.ratePct),
+    total: m(r.inv.amount + r.interest + r.fee), rate: new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(r.rule.ratePct),
+    feeLine: r.fee ? " " + T("mail.fee", { fee: m(r.fee) }) : "",
     deadline: dateIn(addDays(RUN_DATE, DEADLINE_DAYS), locale), client: clientById(r.inv.client).name,
   };
   return { to: r.customer.email, subject: T(`mail.${stage}.subject`, v), body: T(`mail.${stage}.body`, v), lang };

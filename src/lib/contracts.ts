@@ -28,6 +28,7 @@ import type { Process } from "@/screens/automation-map/data";
 import type { Order, Line, Flag as ExpenseFlag } from "@/screens/expense-checks/data";
 import type { Entry, Flag as JournalFlag } from "@/screens/journal-entry-testing/data";
 import type { RoleOrAi, Action as RoleAction } from "@/screens/roles/roles";
+import type { VatExtra, VatLog } from "@/screens/vat-readiness/logic";
 import type { Dec as ReminderDec, Extra as ReminderExtra, LogRow as ReminderLogRow } from "@/screens/payment-reminders/logic";
 
 /** The constants of a data module (functions are left out: they are not sent over the wire). */
@@ -57,7 +58,7 @@ export interface RolesData { limit: number; perms: Record<RoleOrAi, Record<RoleA
 export type BankDto = ScreenDto<BankData, QueueState<BankAiItem>>;
 export type InvoiceDto = ScreenDto<InvoiceData, QueueState<InvoiceAiItem>>;
 export type CfoDto = ScreenDto<CfoData, DecisionsState<CfoDecision, CfoLogEntry>>;
-export type VatDto = ScreenDto<VatData, DecisionsState<Decision, LogEntry>>;
+export type VatDto = ScreenDto<VatData, DecisionsState<Decision, VatLog, VatExtra>>;
 export type ExpenseDto = ScreenDto<ExpenseData, DecisionsState<ExpenseDec, ExpenseLogRow>>;
 export type JournalDto = ScreenDto<JournalData, DecisionsState<JournalDec, JournalLogRow>>;
 export type CloseDto = ScreenDto<Record<string, never>, DecisionsState<Decision, LogEntry<CloseMeta>>>;

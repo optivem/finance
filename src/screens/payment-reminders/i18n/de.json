@@ -68,7 +68,7 @@
   "stageCount_other": "{{count}} Rechnungen heute",
   "rateTitle": "Gesetzliche Verzugszinsen",
   "rateText": "Referenzzinssatz {{ref}} % + {{margin}} Prozentpunkte = {{rate}} % pro Jahr, einfache Zinsen je Verzugstag.",
-  "rateNote": "Prüfen Sie vor echtem Einsatz den aktuellen Satz. Regeln je Land folgen später.",
+  "rateNote": "Demo-Satz: Prüfen Sie vor echtem Einsatz die aktuelle Rechtslage. Die Regel stammt aus dem Länderpaket des Mandanten, der die Rechnung ausgestellt hat.",
   "demoRate": "Demo-Satz",
   "autoTitle": "Automatisch übersprungen",
   "autoRules": [
@@ -133,7 +133,8 @@
     "resumed": "Fortgesetzt",
     "undone": "Rückgängig",
     "stages": "Stufen geändert",
-    "auto": "Automatisch übersprungen"
+    "auto": "Automatisch übersprungen",
+    "country": "Regeln gewechselt"
   },
   "runStart": "Mahnlauf vorbereitet",
   "system": "System",
@@ -161,8 +162,9 @@
     },
     "final": {
       "subject": "Letzte Mahnung vor rechtlichen Schritten: Rechnung {{number}}",
-      "body": "Sehr geehrte Damen und Herren,\n\ntrotz unserer bisherigen Erinnerungen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, weiterhin unbezahlt ({{days}} Tage überfällig). Bis heute sind gesetzliche Verzugszinsen von {{interest}} angefallen ({{rate}} % pro Jahr).\n\nBitte zahlen Sie {{total}} bis zum {{deadline}}. Geht die Zahlung bis dahin nicht ein, übergeben wir die Forderung ohne weitere Ankündigung zum Inkasso.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
-    }
+      "body": "Sehr geehrte Damen und Herren,\n\ntrotz unserer bisherigen Erinnerungen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, weiterhin unbezahlt ({{days}} Tage überfällig). Bis heute sind gesetzliche Verzugszinsen von {{interest}} angefallen ({{rate}} % pro Jahr).{{feeLine}}\n\nBitte zahlen Sie {{total}} bis zum {{deadline}}. Geht die Zahlung bis dahin nicht ein, übergeben wir die Forderung ohne weitere Ankündigung zum Inkasso.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
+    },
+    "fee": "Zusätzlich ist eine Verzugspauschale von {{fee}} fällig."
   },
   "help": {
     "title": "So funktioniert es: Zahlungserinnerungen",
@@ -222,12 +224,16 @@
       },
       {
         "q": "Wie werden die Verzugszinsen berechnet?",
-        "a": "Betrag × Jahreszinssatz × Verzugstage / 365. Die Demo nutzt einen festen Satz (Referenzzinssatz + 8 Punkte); prüfen Sie vor echtem Einsatz den aktuellen Satz."
+        "a": "Betrag × Jahreszinssatz × Verzugstage / 365. Der Satz stammt aus dem Länderpaket des Mandanten (Serbien: Referenzzinssatz + 8 Punkte, Demo-Satz); prüfen Sie vor echtem Einsatz den aktuellen Satz."
       },
       {
         "q": "In welcher Sprache erhält der Kunde die Erinnerung?",
         "a": "In der Sprache des Kunden (Englisch, Deutsch, Französisch oder Serbisch), unabhängig von Ihrer Bildschirmsprache."
       }
     ]
-  }
+  },
+  "countryLabel": "Länderregeln der Mandanten",
+  "countryTitle": "Länderregeln",
+  "feeText": "Zuzüglich einer Pauschale von {{fee}} je überfälliger Rechnung.",
+  "feeLine": "Pauschale: {{amount}}"
 }

@@ -1,6 +1,7 @@
 // VAT readiness: typed data. All data is invented. Clients come from src/lib/clients.ts and are referred to by id.
 // Text (suggestions, reasons, labels) lives in i18n/{en,de,fr,sr}.json.
 import type { ClientId } from "@/lib/clients";
+import type { RulesOverride } from "@/lib/country-rules";
 
 export const USER = "Ana Petrović"; // invented accountant
 export const MODULE_SLUG = "vat-readiness";
@@ -23,7 +24,15 @@ export const VAT_CLIENTS: VatClient[] = [
   { id: "c5", matched: 38, base: {b32:7280000,b34:0,b8a:5930000,b8g:640000} },
   { id: "c6", matched: 22, base: {b32:3470000,b34:2150000,b8a:2520000,b8g:1380000} },
 ];
+/** The rates the ledger figures and the suggestion deltas below were booked at (Serbia). Another country pack rescales the VAT. */
 export const RATE = {"b32":0.2,"b34":0.1,"b8a":0.2,"b8g":0.1} as const;
+/** The VAT period of the demo ("2026-11" = November 2026); the filing deadline follows from the country pack. */
+export const PERIOD_END = "2026-11";
+/**
+ * Per-client changes to the country pack. One made-up example: Farma Lab has a (made-up) reduced-rate agreement of 5%.
+ * The client setup (#84) will store these per client; the screen passes them to rulesFor(country, override).
+ */
+export const OVERRIDES: Partial<Record<ClientId, RulesOverride>> = { c6: { rates: { reduced: 5 } } };
 
 /** side: p (purchase) | s (sales). sef / led: [net, vat] or null. delta: box -> [base, vat] added to the draft when approved. */
 export interface Diff { id: string; client: ClientId; type: DiffType; side: "p" | "s"; party: string; doc: string; eur?: number; sef: Pair | null; led: Pair | null; conf: number; delta: Partial<Record<Box, Pair>> }

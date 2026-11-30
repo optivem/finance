@@ -68,7 +68,7 @@
   "stageCount_other": "{{count}} invoices today",
   "rateTitle": "Statutory default interest",
   "rateText": "Reference rate {{ref}}% + {{margin}} percentage points = {{rate}}% a year, simple interest per day overdue.",
-  "rateNote": "Demo rate: check the current rate before real use. Rules per country follow later.",
+  "rateNote": "Demo rate: check the current law before real use. The rule comes from the country pack of the client that issued the invoice.",
   "demoRate": "Demo rate",
   "autoTitle": "Skipped automatically",
   "autoRules": [
@@ -133,7 +133,8 @@
     "resumed": "Resumed",
     "undone": "Undone",
     "stages": "Stages changed",
-    "auto": "Skipped automatically"
+    "auto": "Skipped automatically",
+    "country": "Rules switched"
   },
   "runStart": "Reminder run prepared",
   "system": "System",
@@ -161,8 +162,9 @@
     },
     "final": {
       "subject": "Final reminder before legal action: invoice {{number}}",
-      "body": "Dear Sir or Madam,\n\nDespite our earlier reminders, invoice {{number}} for {{amount}}, due on {{due}}, remains unpaid ({{days}} days overdue). Statutory default interest of {{interest}} has accrued to date ({{rate}}% a year).\n\nPlease pay {{total}} by {{deadline}}. If we do not receive payment by then, we will hand the claim over for collection without further notice.\n\nKind regards,\nAccounts receivable, {{client}}"
-    }
+      "body": "Dear Sir or Madam,\n\nDespite our earlier reminders, invoice {{number}} for {{amount}}, due on {{due}}, remains unpaid ({{days}} days overdue). Statutory default interest of {{interest}} has accrued to date ({{rate}}% a year).{{feeLine}}\n\nPlease pay {{total}} by {{deadline}}. If we do not receive payment by then, we will hand the claim over for collection without further notice.\n\nKind regards,\nAccounts receivable, {{client}}"
+    },
+    "fee": "A flat recovery fee of {{fee}} is also due."
   },
   "help": {
     "title": "How to use this: payment reminders",
@@ -222,12 +224,16 @@
       },
       {
         "q": "How is the default interest calculated?",
-        "a": "Amount × yearly rate × days overdue / 365. The demo uses a fixed rate (reference rate + 8 points); check the current rate before real use."
+        "a": "Amount × yearly rate × days overdue / 365. The rate comes from the client's country pack (Serbia: reference rate + 8 points, demo rate); check the current rate before real use."
       },
       {
         "q": "In which language does the customer get the reminder?",
         "a": "In the customer's language (English, German, French or Serbian), whatever language you use on screen."
       }
     ]
-  }
+  },
+  "countryLabel": "Clients' country rules",
+  "countryTitle": "Country rules",
+  "feeText": "Plus a flat fee of {{fee}} per overdue invoice.",
+  "feeLine": "Flat fee: {{amount}}"
 }

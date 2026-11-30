@@ -1,5 +1,6 @@
 import type { ClientId } from "@/lib/clients";
-import type { Decisions } from "@/module-template/useDecisions";
+import type { Decisions, LogAction } from "@/module-template/useDecisions";
+import { ratePct, rulesFor, vatOn, type AppliedRules, type BoxSlot, type CountryCode, type CountryRules, type VatCategory } from "@/lib/country-rules";
 import type { VatData } from "@/lib/contracts";
 import type { Box, Diff, DiffType, Pair, VatClient } from "./data";
 
@@ -21,15 +22,32 @@ export const avgReady = (dec: Decisions) => Math.floor(D.VAT_CLIENTS.reduce((s, 
 
 type Boxes = Record<string, Pair>;
 
-/** Draft return: ledger as booked, plus the delta of every approved suggestion (when `applied`). */
-export function calc(cid: ClientId, applied: boolean, dec: Decisions) {
+/** The return line each box of the draft fills, and the VAT category its figures are taxed at. */
+export const SLOT: Record<string, { slot: BoxSlot; cat?: VatCategory }> = {
+  b32: { slot: "salesStd", cat: "standard" }, b34: { slot: "salesRed", cat: "reduced" }, b36: { slot: "outTotal" }, b3a: { slot: "rcOut", cat: "standard" },
+  b8a: { slot: "purStd", cat: "standard" }, b8g: { slot: "purRed", cat: "reduced" }, b8e: { slot: "rcIn", cat: "standard" }, b9: { slot: "inTotal" },
+};
+/** Order of the boxes in the draft. */
+export const BOX_ORDER = ["b32", "b34", "b36", "b3a", "b8a", "b8g", "b8e", "b9"] as const;
+/** The Serbian rate a figure in data.ts was booked at (reverse charge at the standard rate). */
+const booked = (k: string) => (k in D.RATE ? D.RATE[k as keyof typeof D.RATE] : 0.2);
+
+/** The rules for one client in `country`: the country pack plus the client's override, if it has one. */
+export const rulesOf = (cid: ClientId, country: CountryCode): AppliedRules => rulesFor(country, D.OVERRIDES?.[cid]);
+/** Rate (percent) of a box under `r`. */
+export const boxPct = (r: CountryRules, k: string) => ratePct(r, SLOT[k].cat ?? "standard");
+/** A VAT amount booked at the Serbian rate, re-cast at the rate of `r` (rounded as the pack says). */
+const recast = (r: CountryRules, k: string, vat: number) => vatOn([vat / booked(k)], boxPct(r, k), r.rounding);
+
+/** Draft return: ledger as booked, plus the delta of every approved suggestion (when `applied`), at the rates of `r`. */
+export function calc(cid: ClientId, applied: boolean, dec: Decisions, r: CountryRules) {
   const c = vatClient(cid);
   const b: Boxes = {};
-  (Object.keys(D.RATE) as (keyof typeof D.RATE)[]).forEach((k) => { b[k] = [c.base[k], Math.round(c.base[k] * D.RATE[k])]; });
+  (Object.keys(D.RATE) as (keyof typeof D.RATE)[]).forEach((k) => { b[k] = [c.base[k], vatOn([c.base[k]], boxPct(r, k), r.rounding)]; });
   b.b3a = [0, 0]; b.b8e = [0, 0];
   if (applied) {
     diffsOf(cid).filter((d) => dec[d.id]?.action === "confirmed").forEach((d) => {
-      (Object.entries(d.delta) as [Box, Pair][]).forEach(([k, [x, y]]) => { b[k][0] += x; b[k][1] += y; });
+      (Object.entries(d.delta) as [Box, Pair][]).forEach(([k, [x, y]]) => { b[k][0] += x; b[k][1] += recast(r, k, y); });
     });
   }
   const sum = (ks: string[], i: 0 | 1) => ks.reduce((s, k) => s + b[k][i], 0);
@@ -38,9 +56,16 @@ export function calc(cid: ClientId, applied: boolean, dec: Decisions) {
   return { b, out: b.b36[1], inp: b.b9[1], net: b.b36[1] - b.b9[1] };
 }
 
-/** Effect of one approved suggestion on output and input VAT. */
-export function effectOf(d: Diff) {
-  const inp = (["b8a", "b8g", "b8e"] as Box[]).reduce((s, k) => s + (d.delta[k] ? d.delta[k]![1] : 0), 0);
-  const out = (["b32", "b34", "b3a"] as Box[]).reduce((s, k) => s + (d.delta[k] ? d.delta[k]![1] : 0), 0);
-  return { inp, out };
+/** Net VAT (payable, minus = refund) of all clients after the approved suggestions. */
+export const netAll = (dec: Decisions, country: CountryCode) => D.VAT_CLIENTS.reduce((s, c) => s + calc(c.id, true, dec, rulesOf(c.id, country)).net, 0);
+
+/** Effect of one approved suggestion on output and input VAT, at the rates of `r`. */
+export function effectOf(d: Diff, r: CountryRules) {
+  const part = (ks: Box[]) => ks.reduce((s, k) => s + (d.delta[k] ? recast(r, k, d.delta[k]![1]) : 0), 0);
+  return { inp: part(["b8a", "b8g", "b8e"]), out: part(["b32", "b34", "b3a"]) };
 }
+
+// ---- Audit log: decisions plus country switches ----
+export interface VatLog { at: Date; id: string; action: LogAction | "country"; reason?: number; meta?: { from: CountryCode; to: CountryCode } }
+/** Saved view settings next to the decisions: the country whose rules the screen calculates with. */
+export interface VatExtra { country: CountryCode }

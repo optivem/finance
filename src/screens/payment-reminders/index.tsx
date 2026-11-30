@@ -19,13 +19,15 @@ import { api } from "@/lib/api";
 import type { ReminderDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import {
-  COLLECT_14D, DEFAULT_STAGE_DAYS, DEMO_RATE, EUR_RSD, SKIP_REASONS, STAGES, USER,
+  COLLECT_14D, DEFAULT_STAGE_DAYS, EUR_RSD, SKIP_REASONS, STAGES, USER,
   type Customer, type CustomerId, type SkipReason, type Stage, type StageDays,
 } from "./data";
 import {
-  ageing, bindData, customerOf, demoInterest, inRun, kpis, pauseKey, rows as buildRows, stagesValid, stageFor, toRsd,
+  ageing, bindData, customerOf, inRun, interestFor, kpis, pauseKey, rows as buildRows, stagesValid, stageFor, toRsd,
   type Bucket, type Dec, type Extra, type LogRow, type Row, type Status,
 } from "./logic";
+import { HOME_COUNTRY, isCountry, type CountryCode } from "@/lib/country-rules";
+import { CountrySwitch } from "@/lib/country-rules/CountrySwitch";
 import "./style.css";
 
 const NS = "payment-reminders"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -43,7 +45,9 @@ function Tracker({ dto }: { dto: ReminderDto }) {
   const [why, setWhy] = useState<SkipReason | "">("");
   const [whyErr, setWhyErr] = useState(false);
 
-  const list = buildRows(decisions, stages);
+  // The country whose pack the clients' default interest comes from (null = each client's own country). Every switch is logged.
+  const country: CountryCode | null = isCountry(store.state.country) ? store.state.country : null;
+  const list = buildRows(decisions, stages, (c) => interestFor(c, country));
   const run = list.filter(inRun);
   const K = kpis(list);
 
@@ -67,6 +71,14 @@ function Tracker({ dto }: { dto: ReminderDto }) {
     if (!stagesValid(next)) return;
     update((s) => ({ ...s, stages: next, log: [{ at: now(), id: "stages", action: "stages", before: stagesText(s.stages ?? DEFAULT_STAGE_DAYS), after: stagesText(next) }, ...s.log] }));
   };
+
+  const setCountry = (to: CountryCode) => update((s) => ({
+    ...s, country: to,
+    log: [{ at: now(), id: "country", action: "country", before: s.country ?? HOME_COUNTRY, after: to }, ...s.log],
+  }));
+  let regions: Intl.DisplayNames | null = null;
+  try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* codes only */ }
+  const countryName = (c: string) => regions?.of(c) ?? c;
 
   // ---- Step 1: open invoices and ageing ----
   const overview = ({ go }: StepNav) => {
@@ -121,6 +133,8 @@ function Tracker({ dto }: { dto: ReminderDto }) {
     const count = (st: Stage) => overdue.filter((r) => stageFor(r.days, stages) === st).length;
     const bound = (st: Stage, d: number): StageDays => ({ ...stages, [st]: stages[st] + d });
     const rate = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+    const rule = interestFor("c1", country);
+    const native = (s: string) => (rule.rules.code === "RS" ? tx(s) : <span lang={rule.rules.code.toLowerCase()}>{s}</span>);
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
@@ -150,7 +164,10 @@ function Tracker({ dto }: { dto: ReminderDto }) {
         <div className="grid2">
           <div className="card">
             <h3>{t("rateTitle")}</h3>
-            <p>{t("rateText", { ref: rate.format(DEMO_RATE.reference), margin: DEMO_RATE.margin, rate: rate.format(demoInterest.ratePct) })}</p>
+            <CountrySwitch value={country ?? HOME_COUNTRY} onChange={setCountry} label={t("countryLabel")} locale={locale} />
+            <p className="pr-rule-src"><b>{native(rule.rules.interest.refName)}</b> · <small>{native(rule.rules.interest.basis)}</small></p>
+            <p>{t("rateText", { ref: rate.format(rule.rules.interest.refPct), margin: rate.format(rule.rules.interest.marginPp), rate: rate.format(rule.ratePct) })}</p>
+            {rule.rules.interest.flatFeeEur > 0 && <p>{t("feeText", { fee: money(rule.rules.interest.flatFeeEur, "EUR") })}</p>}
             <p className="muted small"><span className="tag warn">{t("demoRate")}</span> {t("rateNote")}</p>
           </div>
           <div className="card">
@@ -205,7 +222,7 @@ function Tracker({ dto }: { dto: ReminderDto }) {
                     <div className="ai-line"><strong>{cust(r.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="pr-amt">{money(r.inv.amount, r.inv.cur)}</b></div>
                     <p className="small">{cname(r)} · {t("dueLine", { due: date(r.inv.due), days: r.days })}</p>
                     <p className="small">{t("why", { days: r.days, from: stages[r.stage!] })}</p>
-                    {r.stage === "final" && <p className="small"><b>{t("interestLine", { amount: money(r.interest, r.inv.cur) })}</b></p>}
+                    {r.stage === "final" && <p className="small"><b>{t("interestLine", { amount: money(r.interest, r.inv.cur) })}</b>{r.fee > 0 && <> · {t("feeLine", { amount: money(r.fee, r.inv.cur) })}</>}</p>}
                     {r.inv.note && <p className="lowflag">{t(`data.notes.${r.inv.id}`)}</p>}
                     {paused && <p className="small"><b>{t("pausedNote")}</b></p>}
                     {r.dec?.reason && <p className="small">{t("cols.reason")}: {t(`skip.${r.dec.reason}`)}</p>}
@@ -280,6 +297,7 @@ function Tracker({ dto }: { dto: ReminderDto }) {
       const base = { key: String(n), time: time(e.at), action: e.action, actionLabel: t(`audit.${e.action}`), by: tx(USER) };
       const tone = e.action === "sent" ? "approved" : e.action === "skipped" || e.action === "paused" ? "warn" : "";
       if (e.action === "stages") return { ...base, tone, title: t("stagesTitle"), change: `${e.before} → ${e.after}` };
+      if (e.action === "country") return { ...base, tone: "prog", title: t("countryTitle"), change: `${countryName(e.before ?? HOME_COUNTRY)} → ${countryName(e.after ?? HOME_COUNTRY)}` };
       if (e.id.startsWith("pause:")) return { ...base, tone, title: cust(customerOf(e.id.slice(6) as CustomerId)), change: `${t(`status.${e.after === "paused" ? "paused" : "pending"}`)}` };
       const r = list.find((x) => x.inv.id === e.id)!;
       const st = (s?: string) => (s && s !== "pending" ? t(`status.${s}`) : t("status.pending"));
@@ -323,16 +341,16 @@ function Tracker({ dto }: { dto: ReminderDto }) {
   const csvRows = () => {
     const en = i18n.getFixedT("en", NS);
     const stamp = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["client", "customer", "country", "language", "invoice", "due_date", "days_overdue", "ageing", "amount", "currency", "default_interest", "stage", "status", "reason", "decided_by"]];
+    const out: (string | number)[][] = [["client", "customer", "country", "language", "invoice", "due_date", "days_overdue", "ageing", "amount", "currency", "default_interest", "flat_fee", "interest_rules", "stage", "status", "reason", "decided_by"]];
     list.forEach((r) => out.push([
       clientById(r.inv.client).name, r.customer.name, r.customer.country, r.customer.lang, r.inv.number, r.inv.due, r.days, en(`bucket.${r.bucket}`),
-      r.inv.amount.toFixed(2), r.inv.cur, r.interest.toFixed(2), r.stage && inRun(r) ? en(`stage.${r.stage}`) : "", en(`status.${r.status}`),
+      r.inv.amount.toFixed(2), r.inv.cur, r.interest.toFixed(2), r.fee.toFixed(2), `${r.rule.rules.code} ${r.rule.ratePct}% (demo rate, check current law)`, r.stage && inRun(r) ? en(`stage.${r.stage}`) : "", en(`status.${r.status}`),
       r.dec?.reason ? en(`skip.${r.dec.reason}`) : "", r.dec ? USER : "",
     ]));
     log.slice().reverse().forEach((e) => {
       const r = list.find((x) => x.inv.id === e.id);
       const who = e.id.startsWith("pause:") ? customerOf(e.id.slice(6) as CustomerId).name : r?.customer.name ?? "";
-      out.push([r ? clientById(r.inv.client).name : "", who, "", "", r?.inv.number ?? "", "", "", "", "", "", "", e.stage ? en(`stage.${e.stage}`) : "",
+      out.push([r ? clientById(r.inv.client).name : "", who, "", "", r?.inv.number ?? "", "", "", "", "", "", "", "", "", e.stage ? en(`stage.${e.stage}`) : "",
         `audit_log: ${en(`audit.${e.action}`)}${e.before ? ` (${e.before} -> ${e.after})` : ""}`, e.reason ? en(`skip.${e.reason}`) : "", `${USER} ${stamp(e.at)}`]);
     });
     return out;

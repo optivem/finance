@@ -70,7 +70,7 @@
   "stageCount_other": "{{count}} faktura danas",
   "rateTitle": "Zakonska zatezna kamata",
   "rateText": "Referentna kamatna stopa {{ref}}% + {{margin}} procentnih poena = {{rate}}% godišnje, prosta kamata po danu docnje.",
-  "rateNote": "Pre stvarne upotrebe proverite važeću stopu. Pravila po zemljama slede kasnije.",
+  "rateNote": "Demo stopa: pre stvarne upotrebe proverite važeći propis. Pravilo dolazi iz paketa pravila zemlje klijenta koji je izdao fakturu.",
   "demoRate": "Demo stopa",
   "autoTitle": "Automatski preskočeno",
   "autoRules": [
@@ -135,7 +135,8 @@
     "resumed": "Nastavljeno",
     "undone": "Poništeno",
     "stages": "Nivoi promenjeni",
-    "auto": "Automatski preskočeno"
+    "auto": "Automatski preskočeno",
+    "country": "Promena pravila"
   },
   "runStart": "Pripremljeno slanje opomena",
   "system": "Sistem",
@@ -163,8 +164,9 @@
     },
     "final": {
       "subject": "Opomena pred utuženje: faktura {{number}}",
-      "body": "Poštovani,\n\nuprkos ranijim opomenama, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, i dalje nije plaćena ({{days}} dana docnje). Do danas je obračunata zakonska zatezna kamata od {{interest}} ({{rate}}% godišnje).\n\nMolimo Vas da iznos od {{total}} uplatite najkasnije do {{deadline}}. Ukoliko uplata do tada ne bude izvršena, potraživanje ćemo bez daljeg obaveštenja predati na naplatu.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
-    }
+      "body": "Poštovani,\n\nuprkos ranijim opomenama, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, i dalje nije plaćena ({{days}} dana docnje). Do danas je obračunata zakonska zatezna kamata od {{interest}} ({{rate}}% godišnje).{{feeLine}}\n\nMolimo Vas da iznos od {{total}} uplatite najkasnije do {{deadline}}. Ukoliko uplata do tada ne bude izvršena, potraživanje ćemo bez daljeg obaveštenja predati na naplatu.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
+    },
+    "fee": "Dospela je i paušalna naknada troškova naplate od {{fee}}."
   },
   "help": {
     "title": "Kako se koristi: opomene za plaćanje",
@@ -224,12 +226,16 @@
       },
       {
         "q": "Kako se obračunava zatezna kamata?",
-        "a": "Iznos × godišnja stopa × dani docnje / 365. Demo koristi fiksnu stopu (referentna stopa + 8 poena); pre stvarne upotrebe proverite važeću stopu."
+        "a": "Iznos × godišnja stopa × dani docnje / 365. Stopa dolazi iz paketa pravila zemlje klijenta (Srbija: referentna stopa + 8 poena, demo stopa); pre stvarne upotrebe proverite važeću stopu."
       },
       {
         "q": "Na kom jeziku kupac dobija opomenu?",
         "a": "Na jeziku kupca (engleski, nemački, francuski ili srpski), bez obzira na jezik Vašeg ekrana."
       }
     ]
-  }
+  },
+  "countryLabel": "Pravila zemlje klijenata",
+  "countryTitle": "Pravila zemlje",
+  "feeText": "Uz to paušalna naknada od {{fee}} po fakturi u docnji.",
+  "feeLine": "Paušalna naknada: {{amount}}"
 }

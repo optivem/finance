@@ -1,7 +1,9 @@
 // Payment reminders: the rules, kept pure so other screens (the client view, #83) and a country pack (#82) can reuse or replace them.
 import type { ReminderData } from "@/lib/contracts";
+import type { ClientId } from "@/lib/clients";
+import { interestPct, lateInterest, rulesFor, type CountryCode, type CountryRules, type RulesOverride } from "@/lib/country-rules";
 import {
-  COLLECT_14D, DEMO_RATE, EUR_RSD, RUN_DATE, STAGES,
+  COLLECT_14D, EUR_RSD, RUN_DATE, STAGES,
   type Customer, type CustomerId, type OpenInvoice, type SkipReason, type Stage, type StageDays,
 } from "./data";
 
@@ -30,13 +32,29 @@ export function stageFor(days: number, s: StageDays): Stage | null {
 /** Stage thresholds must rise and start at day 1 or later. */
 export const stagesValid = (s: StageDays) => s.friendly >= 1 && s.friendly < s.first && s.first < s.final;
 
-// ---- Default interest: one small rule, swapped by a country pack later (#82) ----
-export interface InterestRule { ratePct: number; /** Interest owed for `days` overdue on `amount` (same currency). */ calc: (amount: number, days: number) => number }
-/** Serbia, demo: reference rate + 8 pp per year, simple interest per day (365-day year), rounded to the cent. */
-export const demoInterest: InterestRule = {
-  ratePct: DEMO_RATE.reference + DEMO_RATE.margin,
-  calc: (amount, days) => (days <= 0 ? 0 : Math.round(amount * ((DEMO_RATE.reference + DEMO_RATE.margin) / 100) * (days / 365) * 100) / 100),
-};
+// ---- Default interest: read from the country pack of the client that issued the invoice (the creditor) ----
+export interface InterestRule {
+  /** The pack it comes from. */
+  rules: CountryRules;
+  ratePct: number;
+  /** Interest owed for `days` overdue on `amount` (same currency). */
+  calc: (amount: number, days: number) => number;
+  /** Flat recovery fee for an overdue invoice in its currency (0 = none in this country). */
+  fee: (cur: OpenInvoice["cur"], days: number) => number;
+}
+/** The default-interest rule of a country pack: reference rate + margin, simple interest per day, plus the pack's flat fee. */
+export const interestRule = (rules: CountryRules): InterestRule => ({
+  rules,
+  ratePct: interestPct(rules),
+  calc: (amount, days) => lateInterest(rules, amount, days),
+  fee: (cur, days) => (days <= 0 || !rules.interest.flatFeeEur ? 0 : cur === "EUR" ? rules.interest.flatFeeEur : Math.round(rules.interest.flatFeeEur * EUR_RSD * 100) / 100),
+});
+/**
+ * Which rule applies to a client's invoices: the pack of the client's country (or `country` when the screen re-casts all clients),
+ * with the client's own override once the client setup (#84) stores one.
+ */
+export const interestFor = (client: ClientId, country?: CountryCode | null, override?: RulesOverride | null): InterestRule =>
+  interestRule(rulesFor(country ?? D.CLIENT_COUNTRY[client], override));
 
 export const toRsd = (amount: number, cur: OpenInvoice["cur"]) => (cur === "EUR" ? amount * EUR_RSD : amount);
 
@@ -44,10 +62,10 @@ export const toRsd = (amount: number, cur: OpenInvoice["cur"]) => (cur === "EUR"
 export type Action = "sent" | "skipped" | "paused";
 export interface Dec { action: Action; stage?: Stage; reason?: SkipReason }
 export type Decs = Record<string, Dec>;
-export type LogAction = Action | "resumed" | "undone" | "stages";
+export type LogAction = Action | "resumed" | "undone" | "stages" | "country";
 export interface LogRow { at: Date; id: string; action: LogAction; stage?: Stage; reason?: SkipReason; before?: string; after?: string }
 /** Saved view settings next to the decisions. */
-export interface Extra { stages: StageDays }
+export interface Extra { stages: StageDays; /** The country whose pack the clients are calculated with (null = each client's own). */ country?: CountryCode | null }
 
 /** Decisions for a whole customer are kept under this key. */
 export const pauseKey = (c: CustomerId) => `pause:${c}`;
@@ -63,12 +81,16 @@ export interface Row {
   /** The stage proposed today (or the stage sent). */
   stage: Stage | null;
   interest: number;
+  /** Flat recovery fee in the invoice currency (0 = none). */
+  fee: number;
+  /** The default-interest rule used (from the client's country pack). */
+  rule: InterestRule;
   status: Status;
   dec?: Dec;
 }
 
 /** Every open invoice with its days overdue, proposed stage, interest and status. Sorted by days overdue, oldest first. */
-export function rows(decs: Decs, s: StageDays, interest: InterestRule = demoInterest): Row[] {
+export function rows(decs: Decs, s: StageDays, ruleOf: (client: ClientId) => InterestRule = (c) => interestFor(c)): Row[] {
   return D.INVOICES.map((inv): Row => {
     const customer = customerOf(inv.customer), days = daysOverdue(inv), dec = decs[inv.id];
     const stage = dec?.stage ?? stageFor(days, s);
@@ -80,7 +102,8 @@ export function rows(decs: Decs, s: StageDays, interest: InterestRule = demoInte
     else if (!stage) status = "grace";
     else if (decs[pauseKey(customer.id)]) status = "paused";
     else status = "pending";
-    return { inv, customer, days, bucket: bucketOf(days), stage, interest: interest.calc(inv.amount, days), status, dec };
+    const rule = ruleOf(inv.client);
+    return { inv, customer, days, bucket: bucketOf(days), stage, interest: rule.calc(inv.amount, days), fee: rule.fee(inv.cur, days), rule, status, dec };
   }).sort((a, b) => b.days - a.days);
 }
 

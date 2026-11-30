@@ -1,0 +1,6 @@
+/* The shared country switch (VAT readiness, payment reminders). Tokens only. */
+.country-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 12px; }
+.country-switch-l { font-weight: 600; color: var(--t-ink); }
+.country-switch .tabs { margin-bottom: 0; }
+.country-switch .tabs button { min-height: 44px; }
+.country-switch .tabs .mono { font-size: 12px; opacity: .8; }

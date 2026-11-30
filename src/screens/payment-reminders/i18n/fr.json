@@ -68,7 +68,7 @@
   "stageCount_other": "{{count}} factures aujourd'hui",
   "rateTitle": "Intérêts légaux de retard",
   "rateText": "Taux de référence {{ref}} % + {{margin}} points = {{rate}} % par an, intérêts simples par jour de retard.",
-  "rateNote": "Vérifiez le taux en vigueur avant tout usage réel. Les règles par pays suivront.",
+  "rateNote": "Taux de démonstration : vérifiez le droit en vigueur avant tout usage réel. La règle provient du jeu de règles du pays du client qui a émis la facture.",
   "demoRate": "Taux de démonstration",
   "autoTitle": "Ignorées automatiquement",
   "autoRules": [
@@ -133,7 +133,8 @@
     "resumed": "Reprise",
     "undone": "Annulée",
     "stages": "Niveaux modifiés",
-    "auto": "Ignorées automatiquement"
+    "auto": "Ignorées automatiquement",
+    "country": "Règles changées"
   },
   "runStart": "Campagne de relance préparée",
   "system": "Système",
@@ -161,8 +162,9 @@
     },
     "final": {
       "subject": "Dernière relance avant action en justice : facture {{number}}",
-      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d'un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} % par an).\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
-    }
+      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d'un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} % par an).{{feeLine}}\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
+    },
+    "fee": "Une indemnité forfaitaire pour frais de recouvrement de {{fee}} est également due."
   },
   "help": {
     "title": "Mode d'emploi : relances de paiement",
@@ -222,12 +224,16 @@
       },
       {
         "q": "Comment les intérêts de retard sont-ils calculés ?",
-        "a": "Montant × taux annuel × jours de retard / 365. La démo utilise un taux fixe (taux de référence + 8 points) ; vérifiez le taux en vigueur avant tout usage réel."
+        "a": "Montant × taux annuel × jours de retard / 365. Le taux provient du jeu de règles du pays du client (Serbie : taux de référence + 8 points, taux de démonstration) ; vérifiez le taux en vigueur avant tout usage réel."
       },
       {
         "q": "Dans quelle langue le débiteur reçoit-il la relance ?",
         "a": "Dans sa propre langue (anglais, allemand, français ou serbe), quelle que soit la langue de votre écran."
       }
     ]
-  }
+  },
+  "countryLabel": "Règles du pays des clients",
+  "countryTitle": "Règles du pays",
+  "feeText": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
+  "feeLine": "Indemnité forfaitaire : {{amount}}"
 }

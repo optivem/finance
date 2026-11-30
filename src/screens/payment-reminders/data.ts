@@ -76,10 +76,10 @@ export type StageDays = Record<Stage, number>;
 export const DEFAULT_STAGE_DAYS: StageDays = { friendly: 3, first: 15, final: 30 };
 
 /**
- * Statutory default interest, demo figures. Serbia: the central bank's reference rate plus 8 percentage points, simple interest per day.
- * The demo uses a fixed rate, labelled "demo rate"; a country pack (#82) replaces it.
+ * Country of each client (the creditor): its country pack (src/lib/country-rules) gives the statutory default interest.
+ * All six invented clients are Serbian; the screen's country switch re-casts them to try another pack.
  */
-export const DEMO_RATE = { reference: 5.75, margin: 8 };
+export const CLIENT_COUNTRY: Record<ClientId, string> = { c1: "RS", c2: "RS", c3: "RS", c4: "RS", c5: "RS", c6: "RS" };
 
 /** Share of a reminded amount expected to arrive within 14 days, per stage (demo assumption, shown on the screen). */
 export const COLLECT_14D: Record<Stage, number> = { friendly: 0.6, first: 0.45, final: 0.35 };

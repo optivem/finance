@@ -1,7 +1,13 @@
 {
   "appName": "USt-Bereitschaft",
   "appSub": "Steuerberatung · Automatisierungs-Demo",
-  "steps": ["Mandanten", "SEF vs. Hauptbuch", "KI-Vorschläge", "Entwurf der Voranmeldung", "Ergebnis"],
+  "steps": [
+    "Mandanten",
+    "SEF vs. Hauptbuch",
+    "KI-Vorschläge",
+    "Entwurf der Voranmeldung",
+    "Ergebnis"
+  ],
   "s1Title": "1. USt-Bereitschaft je Mandant",
   "s1Lead": "Für November 2026 vergleichen wir je Mandant das Einkaufs- und Verkaufsjournal mit SEF. Die USt-Voranmeldung ist am 15. Dezember 2026 fällig. Jede Differenz muss geklärt sein, bevor die Voranmeldung erstellt wird.",
   "kDiffs": "Differenzen",
@@ -33,10 +39,10 @@
   "effNone": "keine Auswirkung auf die Zahlen",
   "and": "und",
   "s4Title": "4. Entwurf der USt-Voranmeldung je Mandant",
-  "s4Lead": "Eine vereinfachte PPPDV-Zusammenfassung und die wichtigsten POPDV-Felder, berechnet aus dem Hauptbuch und Ihren Entscheidungen.",
+  "s4Lead": "Eine vereinfachte Zusammenfassung und die wichtigsten Felder der USt-Erklärung des gewählten Landes, berechnet aus dem Hauptbuch und Ihren Entscheidungen.",
   "draftBanner": "Entwurf zur Prüfung, nie eingereicht. Die Feldbezeichnungen sind für die Demo vereinfacht.",
-  "pppdv": "PPPDV-Zusammenfassung (Entwurf)",
-  "popdv": "POPDV-Hauptfelder (Entwurf)",
+  "pppdv": "Zusammenfassung (Entwurf)",
+  "popdv": "Wichtigste Felder (Entwurf)",
   "rowOut": "Umsatzsteuer",
   "rowIn": "Vorsteuer (Abzug)",
   "rowNet": "USt-Zahllast (minus = Erstattung)",
@@ -46,14 +52,14 @@
   "descr": "Beschreibung",
   "base": "Bemessungsgrundlage",
   "vat": "USt",
-  "b32": "Lieferungen zum Normalsatz (20%)",
-  "b34": "Lieferungen zum ermäßigten Satz (10%)",
-  "b36": "Umsatzsteuer gesamt (3.2 + 3.4 + 3a)",
+  "b32": "Lieferungen zum Normalsatz ({{r}}%)",
+  "b34": "Lieferungen zum ermäßigten Satz ({{r}}%)",
+  "b36": "Umsatzsteuer gesamt",
   "b3a": "Leistungen aus dem Ausland, Leistungsempfänger schuldet die USt",
-  "b8a": "Inlandseinkäufe, Normalsatz (20%)",
-  "b8g": "Inlandseinkäufe, ermäßigter Satz (10%)",
+  "b8a": "Inlandseinkäufe, Normalsatz ({{r}}%)",
+  "b8g": "Inlandseinkäufe, ermäßigter Satz ({{r}}%)",
   "b8e": "Leistungen aus dem Ausland, Abzug der geschuldeten USt",
-  "b9": "Vorsteuer gesamt (8a + 8g + 8e)",
+  "b9": "Vorsteuer gesamt",
   "s5Title": "5. Ergebnis",
   "s5Lead": "Die Wirkung für die gesamte Kanzlei: Bereitschaft je Mandant, eingesparte Zeit und ein prüfungsfähiges Entscheidungsprotokoll.",
   "kDiffsAll": "Differenzen",
@@ -100,28 +106,82 @@
     "title": "So nutzen Sie diese Demo",
     "lead": "Sechs Schritte von der Mandantenübersicht bis zum Export. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
-      { "t": "Mandantenübersicht öffnen", "d": "Sehen Sie jeden Mandanten, den USt-Zeitraum, die Frist und wie weit die Voranmeldung vorbereitet ist." },
-      { "t": "SEF-Abgleich starten", "d": "Regeln ordnen jedes SEF-Dokument einer Buchung im Hauptbuch zu. Der Rest wird zu Differenzen." },
-      { "t": "Jeden KI-Vorschlag prüfen", "d": "Lesen Sie Begründung und Konfidenz und geben Sie dann frei oder lehnen Sie ab. Positionen unter 70% sind markiert." },
-      { "t": "Entwurf der Voranmeldung prüfen", "d": "PPPDV und POPDV folgen Ihren Entscheidungen. Der Entwurf wird nie eingereicht." },
-      { "t": "Ergebnis lesen", "d": "Sehen Sie die eingesparte Zeit, die erkannten Risiken und das Entscheidungsprotokoll." },
-      { "t": "Nach Excel exportieren", "d": "Nutzen Sie die Export-Schaltfläche auf dem Ergebnisbildschirm. Die CSV-Datei öffnet sich in Excel mit dem Trennzeichen ;." }
+      {
+        "t": "Mandantenübersicht öffnen",
+        "d": "Sehen Sie jeden Mandanten, den USt-Zeitraum, die Frist und wie weit die Voranmeldung vorbereitet ist."
+      },
+      {
+        "t": "SEF-Abgleich starten",
+        "d": "Regeln ordnen jedes SEF-Dokument einer Buchung im Hauptbuch zu. Der Rest wird zu Differenzen."
+      },
+      {
+        "t": "Jeden KI-Vorschlag prüfen",
+        "d": "Lesen Sie Begründung und Konfidenz und geben Sie dann frei oder lehnen Sie ab. Positionen unter 70% sind markiert."
+      },
+      {
+        "t": "Entwurf der Voranmeldung prüfen",
+        "d": "PPPDV und POPDV folgen Ihren Entscheidungen. Der Entwurf wird nie eingereicht."
+      },
+      {
+        "t": "Ergebnis lesen",
+        "d": "Sehen Sie die eingesparte Zeit, die erkannten Risiken und das Entscheidungsprotokoll."
+      },
+      {
+        "t": "Nach Excel exportieren",
+        "d": "Nutzen Sie die Export-Schaltfläche auf dem Ergebnisbildschirm. Die CSV-Datei öffnet sich in Excel mit dem Trennzeichen ;."
+      }
     ],
     "cheat": [
-      ["Frist", "Die USt-Voranmeldung für November 2026 ist am 15. Dezember 2026 fällig."],
-      ["Konfidenz", "70% oder mehr: normal. Unter 70%: zuerst den Beleg prüfen."],
-      ["Freigeben", "Übernimmt den Vorschlag in den Entwurf und schreibt eine Zeile ins Entscheidungsprotokoll."],
-      ["Ablehnen", "Lässt die Position wie gebucht. Sie bleibt zur manuellen Bearbeitung offen."],
-      ["Rückgängig", "Nimmt eine Entscheidung zurück. Auch das wird protokolliert."],
-      ["Entwurf", "Die Voranmeldung ist ein Entwurf zur Prüfung und wird nie aus diesem Tool eingereicht."],
-      ["Export", "CSV mit den Differenzen, den Zahlen des Entwurfs und dem Entscheidungsprotokoll."]
+      [
+        "Frist",
+        "Die USt-Voranmeldung für November 2026 ist am 15. Dezember 2026 fällig."
+      ],
+      [
+        "Konfidenz",
+        "70% oder mehr: normal. Unter 70%: zuerst den Beleg prüfen."
+      ],
+      [
+        "Freigeben",
+        "Übernimmt den Vorschlag in den Entwurf und schreibt eine Zeile ins Entscheidungsprotokoll."
+      ],
+      [
+        "Ablehnen",
+        "Lässt die Position wie gebucht. Sie bleibt zur manuellen Bearbeitung offen."
+      ],
+      [
+        "Rückgängig",
+        "Nimmt eine Entscheidung zurück. Auch das wird protokolliert."
+      ],
+      [
+        "Entwurf",
+        "Die Voranmeldung ist ein Entwurf zur Prüfung und wird nie aus diesem Tool eingereicht."
+      ],
+      [
+        "Export",
+        "CSV mit den Differenzen, den Zahlen des Entwurfs und dem Entscheidungsprotokoll."
+      ]
     ],
     "faq": [
-      { "q": "Was tue ich, wenn die KI unsicher ist?", "a": "Positionen mit einer Konfidenz unter 70% sind markiert. Öffnen Sie den Beleg, prüfen Sie den Punkt aus der Begründung (zum Beispiel das Lieferdatum oder die Lieferscheine) und geben Sie dann frei, lehnen Sie ab oder fragen Sie den Mandanten. Geben Sie eine markierte Position nie frei, ohne den Beleg anzusehen." },
-      { "q": "Wie mache ich eine Freigabe rückgängig?", "a": "Klicken Sie auf dem Bildschirm KI-Vorschläge neben der Entscheidung auf Rückgängig. Die Voranmeldung im Entwurf und die Bereitschaft kehren zu den gebuchten Zahlen zurück, und das Rückgängigmachen wird dem Entscheidungsprotokoll hinzugefügt." },
-      { "q": "Reicht die KI die Voranmeldung ein?", "a": "Nein. Die KI schlägt nur vor. Der Entwurf ist als Entwurf gekennzeichnet, und eine Person reicht die Voranmeldung außerhalb dieser Demo ein." },
-      { "q": "Wo sehe ich, wer was entschieden hat?", "a": "Auf dem Ergebnisbildschirm im Entscheidungsprotokoll: Zeit, Benutzer, Mandant und Beleg. Der CSV-Export enthält es ebenfalls." },
-      { "q": "Warum sehe ich eine Differenz, die meiner Meinung nach in Ordnung ist?", "a": "Die Regeln sind streng. Lehnen Sie den Vorschlag ab; die Position bleibt wie gebucht und zählt als offen zur manuellen Bearbeitung." }
+      {
+        "q": "Was tue ich, wenn die KI unsicher ist?",
+        "a": "Positionen mit einer Konfidenz unter 70% sind markiert. Öffnen Sie den Beleg, prüfen Sie den Punkt aus der Begründung (zum Beispiel das Lieferdatum oder die Lieferscheine) und geben Sie dann frei, lehnen Sie ab oder fragen Sie den Mandanten. Geben Sie eine markierte Position nie frei, ohne den Beleg anzusehen."
+      },
+      {
+        "q": "Wie mache ich eine Freigabe rückgängig?",
+        "a": "Klicken Sie auf dem Bildschirm KI-Vorschläge neben der Entscheidung auf Rückgängig. Die Voranmeldung im Entwurf und die Bereitschaft kehren zu den gebuchten Zahlen zurück, und das Rückgängigmachen wird dem Entscheidungsprotokoll hinzugefügt."
+      },
+      {
+        "q": "Reicht die KI die Voranmeldung ein?",
+        "a": "Nein. Die KI schlägt nur vor. Der Entwurf ist als Entwurf gekennzeichnet, und eine Person reicht die Voranmeldung außerhalb dieser Demo ein."
+      },
+      {
+        "q": "Wo sehe ich, wer was entschieden hat?",
+        "a": "Auf dem Ergebnisbildschirm im Entscheidungsprotokoll: Zeit, Benutzer, Mandant und Beleg. Der CSV-Export enthält es ebenfalls."
+      },
+      {
+        "q": "Warum sehe ich eine Differenz, die meiner Meinung nach in Ordnung ist?",
+        "a": "Die Regeln sind streng. Lehnen Sie den Vorschlag ab; die Position bleibt wie gebucht und zählt als offen zur manuellen Bearbeitung."
+      }
     ]
   },
   "cols": {
@@ -297,7 +357,14 @@
   },
   "prompt": "Sie unterstützen einen Steuerbuchhalter, der in Serbien eine USt-Voranmeldung erstellt. Sie erhalten eine Differenz zwischen SEF und dem Hauptbuch des Mandanten: beide Beträge, den Lieferanten, die Daten und den Differenztyp. Schlagen Sie eine Lösung in einem Satz vor, begründen Sie sie in höchstens zwei Sätzen und geben Sie eine Konfidenz von 0 bis 100 an. Wenn die Belege die Frage nicht klären, sagen Sie, was zu prüfen ist, und geben Sie eine Konfidenz unter 70 an. Buchen Sie nie, reichen Sie nie ein, ändern Sie nie einen Beleg. Der Buchhalter entscheidet.",
   "impact": {
-    "months": ["Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov."],
+    "months": [
+      "Jun.",
+      "Jul.",
+      "Aug.",
+      "Sep.",
+      "Okt.",
+      "Nov."
+    ],
     "metrics": {
       "hours": "Eingesparte Stunden pro Monat",
       "err": "Quote manueller Fehler",
@@ -305,9 +372,18 @@
       "ovr": "Übersteuerungsquote (eine Person lehnt die KI ab)"
     },
     "reasons": [
-      { "reason": "Das Lieferdatum, nicht das Rechnungsdatum, bestimmt den USt-Zeitraum", "fix": "Das Datum des Lieferscheins in die KI-Eingabe aufnehmen" },
-      { "reason": "Der Lieferant schreibt Rechnungsnummern in einem anderen Format", "fix": "Rechnungsnummern vor dem Abgleich normalisieren" },
-      { "reason": "Der Betrag liegt innerhalb der Rundungstoleranz", "fix": "Die Toleranzregel von 0,50 RSD mit dem Senior-Buchhalter überprüfen" }
+      {
+        "reason": "Das Lieferdatum, nicht das Rechnungsdatum, bestimmt den USt-Zeitraum",
+        "fix": "Das Datum des Lieferscheins in die KI-Eingabe aufnehmen"
+      },
+      {
+        "reason": "Der Lieferant schreibt Rechnungsnummern in einem anderen Format",
+        "fix": "Rechnungsnummern vor dem Abgleich normalisieren"
+      },
+      {
+        "reason": "Der Betrag liegt innerhalb der Rundungstoleranz",
+        "fix": "Die Toleranzregel von 0,50 RSD mit dem Senior-Buchhalter überprüfen"
+      }
     ]
   },
   "sectors": {
@@ -334,5 +410,39 @@
       "name": "Namen von Personen und Unternehmen → ein Code",
       "pib": "Steuer-IDs (PIB, JMBG) → ein Code"
     }
+  },
+  "kNet": "Netto-USt, alle Mandanten (Entwurf)",
+  "periodQ": "4. Quartal 2026",
+  "countryLog": "Regeln gewechselt",
+  "countryTitle": "Länderregeln",
+  "cr": {
+    "switchLabel": "Berechnen nach den Regeln von",
+    "title": "Angewendete Regeln",
+    "lead": "{{country}}: Der Entwurf ist mit diesem Länderpaket berechnet. Dieselben erfundenen Zahlen, neu berechnet.",
+    "rates": "USt-Sätze",
+    "cat": {
+      "standard": "Normalsatz",
+      "reduced": "Ermäßigter Satz",
+      "reduced2": "Zweiter ermäßigter Satz",
+      "superReduced": "Stark ermäßigter Satz",
+      "exempt": "Steuerfrei"
+    },
+    "rounding": "Rundung",
+    "roundInvoice": "Je Rechnung: USt auf die Rechnungssumme, einmal auf {{d}} Dezimalstellen gerundet",
+    "roundLine": "Je Position: jede Position auf {{d}} Dezimalstellen gerundet, dann addiert",
+    "interest": "Verzugszinsen",
+    "interestText": "{{refPct}} % + {{margin}} Prozentpunkte = {{rate}} % pro Jahr, einfache Zinsen je Verzugstag",
+    "fee": "Zuzüglich einer Pauschale von {{fee}} je überfälliger Rechnung.",
+    "filing": "Voranmeldungszeitraum",
+    "monthly": "Monatlich",
+    "quarterly": "Vierteljährlich",
+    "filingText": "{{period}}, fällig am {{date}}",
+    "vatReturn": "USt-Erklärung",
+    "currency": "Währung",
+    "demo": "Demo-Satz, prüfen Sie die aktuelle Rechtslage",
+    "demoNote": "Sätze und Formeln sind Demodaten, keine Steuerberatung. Feldnummern und -namen sind nur Bezeichnungen.",
+    "override": "Abweichung für den Mandanten",
+    "overrideText": "{{client}}: {{cat}} {{pct}} % statt {{base}} % (erfundene Satzvereinbarung)",
+    "overrideTag": "Abweichung"
   }
 }
