@@ -126,6 +126,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
                     <strong>{t(`tasks.${x.id}`)}</strong>, t(`owners.${x.owner}`), wd(x.wd), tagFor(taskStatus(x, cur, ci, dec)),
                     <>
                       {x.link && <ModuleLink slug={MODULE_SLUG[x.link]} className="mini">{t("linkOpen")}</ModuleLink>}
+                      {x.id === "r1" && <ModuleLink slug="financial-statements" className="mini">{t("linkOpen")}</ModuleLink>}
                       {hasB && <Button variant="ghost" onClick={() => go(2)}>{t("seeBlocker")}</Button>}
                     </>,
                   ],

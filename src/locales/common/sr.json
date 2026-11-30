@@ -40,7 +40,8 @@
     "client-setup": "Podešavanje klijenta",
     "client-onboarding": "Uvođenje klijenata",
     "sef": "SEF e-fakture",
-    "compliance-calendar": "Kalendar obaveza"
+    "compliance-calendar": "Kalendar obaveza",
+    "financial-statements": "Finansijski izveštaji"
   },
   "clients": {
     "c1": {

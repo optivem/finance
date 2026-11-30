@@ -104,6 +104,11 @@
         "does": "Prikazuje sve zakonske rokove svih klijenata u kalendaru i listi, sa zaduženim licem, statusom i oznakom rizika.",
         "ai": "Nema: rokovi dolaze iz paketa pravila zemalja i stalnih pravila.",
         "gain": "Nema propuštenih rokova; partner jednim pogledom vidi šta je u riziku."
+      },
+      "financial-statements": {
+        "does": "Sastavlja bilans stanja, bilans uspeha i tokove gotovine iz bruto bilansa, sa prikazom konta i proverama slaganja.",
+        "ai": "Piše nacrt objašnjenja za svako veće odstupanje u odnosu na prošlu godinu.",
+        "gain": "Dan rada u tabelama po klijentu → izveštaji odmah, vreme ide na objašnjenja."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -395,6 +400,22 @@
       "value": [
         "Ručno vođenje spiska rokova za šest klijenata traje oko sat vremena nedeljno i opet promakne neka promena. Ovde se spisak pravi sam, a jutarnja provera traje nekoliko minuta.",
         "Ništa ne promakne zato što je bilo samo u nečijoj glavi: svaki rok ima zaduženo lice, svaka promena se beleži, a udeo prijava podnetih u roku je vidljiv."
+      ]
+    },
+    "financial-statements": {
+      "title": "Finansijski izveštaji",
+      "what": [
+        "Svakog meseca agencija šalje klijentima bilans stanja, bilans uspeha i izveštaj o tokovima gotovine, sastavljene iz glavne knjige i upoređene sa prošlom godinom. Neko proverava da li se slažu i objašnjava veće promene.",
+        "Ovo je važno jer te izveštaje čitaju vlasnik, banka i revizor, a greška ili neobjašnjen skok koštaju poverenja."
+      ],
+      "auto": [
+        "Softver: sastavlja tri izveštaja iz bruto bilansa, povezuje svaku poziciju sa njenim kontima i proverava da li se zbirovi slažu i da li gotovina odgovara stanju u banci.",
+        "AI: piše kratak nacrt objašnjenja za svaku poziciju koja se promenila za najmanje 20 % i 500.000 RSD u odnosu na prošlu godinu, uz pouzdanost.",
+        "Čovek: prihvata ili menja svako objašnjenje i odobrava izveštaje za klijenta."
+      ],
+      "value": [
+        "Ručno, izveštaji i napomene o odstupanjima traže oko jednog dana rada u tabelama po klijentu. Ovde su izveštaji odmah spremni, a vreme ide na objašnjenja.",
+        "Zbirovi se uvek slažu, svaka veća promena je objašnjena pre nego što je klijent vidi, a svaka odluka se beleži."
       ]
     }
   },

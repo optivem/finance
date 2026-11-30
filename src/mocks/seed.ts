@@ -4,6 +4,7 @@
 import type {
   AutomationMapData, BankData, SetupData, OnbData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
 } from "@/lib/contracts";
+import type { FsData } from "@/lib/contracts";
 import { LIMIT, PERMS } from "@/screens/roles/roles";
 import * as bank from "@/screens/bank-reconciliation/data";
 import * as cfo from "@/screens/cfo-dashboard/data";
@@ -20,11 +21,12 @@ import * as sef from "@/screens/sef/data";
 import type { SefData } from "@/lib/contracts";
 import * as compliance from "@/screens/compliance-calendar/data";
 import type { ComplianceData } from "@/lib/contracts";
+import * as fs from "@/screens/financial-statements/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "sef", "compliance-calendar"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "sef", "compliance-calendar", "financial-statements"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -72,4 +74,5 @@ export const DATA = {
   }),
   sef: (): SefData => ({ ...sef }),
   "compliance-calendar": (): ComplianceData => ({ ...compliance }),
+  "financial-statements": (): FsData => ({ ...fs }),
 } as const;

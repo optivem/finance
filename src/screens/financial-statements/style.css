@@ -1,0 +1,57 @@
+/* Financial statements only; shared page parts live in src/styles/template.css. */
+.fs .fs-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+
+/* Statement table: scrolls inside its card, the line name column stays put */
+.fs .fs-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--t-border); border-radius: 8px; margin: 8px 0; }
+.fs .fs-scroll:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.fs .fs-t { min-width: 560px; }
+.fs .fs-t th, .fs .fs-t td { padding: 6px 10px; }
+.fs .fs-t tbody th { text-align: left; font-weight: 400; border-bottom: 1px solid var(--t-border); text-transform: none; letter-spacing: 0; color: var(--t-ink); font-size: 14px; }
+.fs .fs-t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--t-surface); min-width: 150px; max-width: 240px; box-shadow: 1px 0 0 var(--t-border); }
+.fs .fs-t td.num { white-space: nowrap; }
+.fs .fs-t thead th.num { text-align: right; white-space: nowrap; }
+.fs .fs-head th { background: var(--t-bg); font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; color: var(--t-muted); }
+.fs .fs-head th:first-child { background: var(--t-bg); }
+.fs .fs-sub th, .fs .fs-sub td { font-weight: 600; }
+.fs .fs-total th, .fs .fs-total td { font-weight: 700; border-top: 2px solid var(--t-ink); }
+.fs .fs-acc th, .fs .fs-acc td { font-size: 13px; color: var(--t-muted); background: var(--t-bg); }
+.fs .fs-acc th { padding-left: 34px; }
+.fs .fs-hot th:first-child { box-shadow: inset 3px 0 0 var(--t-warn), 1px 0 0 var(--t-border); }
+.fs .fs-drill { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; margin: 0; min-height: 40px; color: var(--t-primary); font: inherit; text-align: left; cursor: pointer; }
+.fs .fs-drill i { font-style: normal; width: 12px; flex: none; }
+.fs .fs-drill:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.fs .fs-flagtag { margin-left: 6px; }
+
+.fs .fs-tie { font-weight: 600; margin: 8px 0 0; }
+.fs .fs-tie.ok { color: var(--t-success); }
+.fs .fs-tie.bad { color: var(--t-danger); }
+
+/* Tie checks */
+.fs .fs-ties { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fs .fs-ties li { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.fs .fs-ties li > div { min-width: 0; }
+.fs .fs-ties p { margin: 2px 0 4px; overflow-wrap: anywhere; }
+.fs .fs-mark { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.fs .ok .fs-mark, .fs .expl .fs-mark { background: var(--t-success-bg); color: var(--t-success); }
+.fs .bad .fs-mark { background: var(--t-danger-bg); color: var(--t-danger); }
+
+/* Explanation cards */
+.fs .ai-main { min-width: 0; }
+.fs .ai-line { overflow-wrap: anywhere; }
+.fs .fs-text { margin: 6px 0; overflow-wrap: anywhere; }
+.fs .fs-ta { width: 100%; font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 8px; padding: 8px; margin: 4px 0 8px; resize: vertical; }
+.fs .ed-l { display: block; font-size: 13px; color: var(--t-muted); margin-top: 6px; }
+.fs .ai-side { width: 230px; }
+
+/* Sign-off */
+.fs .fs-clients { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
+.fs .fs-client h3 { margin-bottom: 2px; overflow-wrap: anywhere; }
+.fs .fs-client.signed { border-color: var(--t-success); }
+.fs .fs-client p { margin: 4px 0; }
+.fs .fs-exports { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) {
+  .fs .ai-side { width: auto; }
+  .fs .fs-exports > button { flex: 1 1 100%; }
+  .fs .fs-t th:first-child { min-width: 130px; max-width: 170px; }
+}

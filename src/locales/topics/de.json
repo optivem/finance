@@ -104,6 +104,11 @@
         "does": "Zeigt alle gesetzlichen Fristen aller Mandanten in Kalender und Liste, mit Zuständigkeit, Status und Gefährdungs-Markierung.",
         "ai": "Keine: die Fristen kommen aus den Länderpaketen und festen Regeln.",
         "gain": "Keine versäumten Fristen; die Partnerin sieht auf einen Blick, was gefährdet ist."
+      },
+      "financial-statements": {
+        "does": "Erstellt Bilanz, GuV und Kapitalflussrechnung aus der Summen- und Saldenliste, mit Drill-down auf die Konten und Abstimmungsprüfungen.",
+        "ai": "Entwirft eine Erläuterung für jede große Veränderung zum Vorjahr.",
+        "gain": "Ein Tag Tabellenarbeit je Mandant → Berichte sofort, die Zeit geht in die Erläuterungen."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -395,6 +400,22 @@
       "value": [
         "Eine Fristenliste für sechs Mandanten von Hand zu pflegen dauert etwa eine Stunde pro Woche, und Änderungen gehen trotzdem verloren. Hier entsteht die Liste von selbst, und die Morgenkontrolle dauert wenige Minuten.",
         "Nichts geht verloren, weil es nur in einem Kopf stand: jede Frist hat eine zuständige Person, jede Änderung wird protokolliert, und die Quote fristgerechter Meldungen ist sichtbar."
+      ]
+    },
+    "financial-statements": {
+      "title": "Finanzberichte",
+      "what": [
+        "Jeden Monat schickt die Kanzlei ihren Mandanten eine Bilanz, eine Gewinn- und Verlustrechnung und eine Kapitalflussrechnung, aus der Buchhaltung erstellt und mit dem Vorjahr verglichen. Jemand prüft, ob alles aufgeht, und erläutert die großen Veränderungen.",
+        "Das ist wichtig, weil Inhaber, Bank und Prüfer genau diese Berichte lesen, und ein Fehler oder ein unerklärter Sprung kostet Vertrauen."
+      ],
+      "auto": [
+        "Software: erstellt die drei Berichte aus der Summen- und Saldenliste, verknüpft jeden Posten mit seinen Konten und prüft, ob die Summen aufgehen und die Zahlungsmittel zur Bank passen.",
+        "KI: entwirft eine kurze Erläuterung für jeden Posten, der sich gegenüber dem Vorjahr um mindestens 20 % und 500.000 RSD verändert hat, mit einer Konfidenz.",
+        "Person: übernimmt oder bearbeitet jede Erläuterung und gibt die Berichte für den Mandanten frei."
+      ],
+      "value": [
+        "Von Hand kosten Berichte und Abweichungsnotizen etwa einen Tag je Mandant in Tabellen. Hier sind die Berichte sofort fertig, und die Zeit geht in die Erläuterungen.",
+        "Die Summen gehen immer auf, jede große Veränderung ist erläutert, bevor der Mandant sie sieht, und jede Entscheidung wird protokolliert."
       ]
     }
   },

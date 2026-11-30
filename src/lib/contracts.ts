@@ -33,6 +33,7 @@ import type { Dec as ClientViewDec, Extra as ClientViewExtra, LogRow as ClientVi
 import type { Dec as ReminderDec, Extra as ReminderExtra, LogRow as ReminderLogRow } from "@/screens/payment-reminders/logic";
 import type { SetupState } from "@/screens/client-setup/logic";
 import type { OnbState } from "@/screens/client-onboarding/logic";
+import type { Dec as FsDec, LogRow as FsLogRow } from "@/screens/financial-statements/logic";
 
 /** The constants of a data module (functions are left out: they are not sent over the wire). */
 type DataOf<M> = { [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : K]: M[K] };
@@ -93,3 +94,6 @@ export type SefDto = ScreenDto<SefData, DecisionsState<SefDec, SefLogRow>>;
 export type ComplianceData = DataOf<typeof import("@/screens/compliance-calendar/data")>;
 export type ComplianceState = DecisionsState<import("@/screens/compliance-calendar/logic").Dec, import("@/screens/compliance-calendar/logic").LogRow>;
 export type ComplianceDto = ScreenDto<ComplianceData, ComplianceState>;
+/** Financial statements: the mock trial balance of three clients, bank balances and the confidence of the explanation drafts. */
+export type FsData = DataOf<typeof import("@/screens/financial-statements/data")>;
+export type FsDto = ScreenDto<FsData, DecisionsState<FsDec, FsLogRow>>;

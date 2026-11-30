@@ -62,6 +62,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
   { slug: 'compliance-calendar', key: 'compliance-calendar', field: 'decisions', change: async (page) => {
     await page.locator('[data-list=risk] .cc-open').first().click(); // reassign the first at-risk deadline
     await page.locator('select[data-act=owner]').first().selectOption('Nikola Jovanović'); } },
+  { slug: 'financial-statements', key: 'financial-statements', field: 'decisions', change: async (page) => {
+    const b = page.locator('button[data-accept]'); await reachStep(page, b); await b.first().click(); } },
 ];
 
 for (const m of modules) {

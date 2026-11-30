@@ -40,7 +40,8 @@
     "client-setup": "Mandanten-Einrichtung",
     "client-onboarding": "Mandantenaufnahme",
     "sef": "SEF-E-Rechnungen",
-    "compliance-calendar": "Fristenkalender"
+    "compliance-calendar": "Fristenkalender",
+    "financial-statements": "Finanzberichte"
   },
   "clients": {
     "c1": {

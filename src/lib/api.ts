@@ -5,6 +5,7 @@ import type {
 } from "./contracts";
 import type { SefDto } from "./contracts";
 import type { ComplianceDto } from "./contracts";
+import type { FsDto } from "./contracts";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -47,6 +48,7 @@ export const api = {
   roles: readOnly<RolesDto>("roles"),
   sef: stateful<SefDto>("sef"),
   complianceCalendar: stateful<ComplianceDto>("compliance-calendar"),
+  financialStatements: stateful<FsDto>("financial-statements"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

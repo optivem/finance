@@ -104,6 +104,11 @@
         "does": "Affiche toutes les échéances légales de tous les clients dans un calendrier et une liste, avec responsable, statut et signal de risque.",
         "ai": "Aucune : les échéances viennent des packs pays et de règles fixes.",
         "gain": "Aucune échéance manquée ; l'associée voit d'un coup d'œil ce qui est à risque."
+      },
+      "financial-statements": {
+        "does": "Établit le bilan, le compte de résultat et le tableau des flux à partir de la balance générale, avec le détail des comptes et des contrôles de concordance.",
+        "ai": "Rédige une explication pour chaque variation importante par rapport à l'an dernier.",
+        "gain": "Une journée de tableurs par client → états immédiats, le temps va aux explications."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -395,6 +400,22 @@
       "value": [
         "Tenir à la main une liste d'échéances pour six clients prend environ une heure par semaine, et des changements passent quand même à la trappe. Ici, la liste se construit seule et le contrôle du matin prend quelques minutes.",
         "Rien n'est oublié parce que cela n'existait que dans une tête : chaque échéance a un responsable, chaque modification est consignée, et le taux de dépôt dans les délais est visible."
+      ]
+    },
+    "financial-statements": {
+      "title": "États financiers",
+      "what": [
+        "Chaque mois, le cabinet envoie à ses clients un bilan, un compte de résultat et un tableau des flux de trésorerie, établis à partir de la comptabilité et comparés à l'an dernier. Quelqu'un vérifie qu'ils concordent et explique les variations importantes.",
+        "C'est important, car ce sont ces états que lisent le dirigeant, la banque et l'auditeur, et une erreur ou un écart inexpliqué coûte la confiance."
+      ],
+      "auto": [
+        "Logiciel : établit les trois états à partir de la balance générale, relie chaque poste à ses comptes et vérifie que les totaux concordent et que la trésorerie correspond à la banque.",
+        "IA : rédige une courte explication pour chaque poste qui a varié d'au moins 20 % et 500 000 RSD par rapport à l'an dernier, avec un niveau de confiance.",
+        "Personne : accepte ou modifie chaque explication et valide les états pour le client."
+      ],
+      "value": [
+        "À la main, les états et les notes d'écarts demandent environ une journée par client dans des tableurs. Ici, les états sont prêts tout de suite et le temps va aux explications.",
+        "Les totaux concordent toujours, chaque variation importante est expliquée avant que le client la voie, et chaque décision est consignée."
       ]
     }
   },

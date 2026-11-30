@@ -104,6 +104,11 @@
         "does": "Shows every statutory deadline of every client in a calendar and a list, with owner, status and an at-risk flag.",
         "ai": "None: deadlines come from the country packs and fixed rules.",
         "gain": "No missed deadlines; the partner sees what is at risk in one look."
+      },
+      "financial-statements": {
+        "does": "Builds the balance sheet, income statement and cash flow from the trial balance, with drill-down to the accounts and tie checks.",
+        "ai": "Drafts an explanation for each large change against last year.",
+        "gain": "A day of spreadsheets per client → statements at once, time goes to the explanations."
       }
     },
     "hWhy": "Why automate",
@@ -395,6 +400,22 @@
       "value": [
         "Keeping a deadline list for six clients by hand takes about an hour a week and still misses changes. Here the list builds itself and the morning check takes a few minutes.",
         "Nothing slips because it lived in someone's head: every deadline has an owner, every change is logged, and the on-time rate is visible."
+      ]
+    },
+    "financial-statements": {
+      "title": "Financial statements",
+      "what": [
+        "Each month the firm sends its clients a balance sheet, an income statement and a cash flow statement, built from the ledger and compared with last year. Someone checks that they add up and explains the large changes.",
+        "It matters because the statements are what the owner, the bank and the auditor read, and an error or an unexplained jump costs trust."
+      ],
+      "auto": [
+        "Software: builds the three statements from the trial balance, links every line to its accounts and checks that the totals tie and that cash matches the bank.",
+        "AI: drafts a short explanation for each line that moved by at least 20% and RSD 500,000 against last year, with a confidence.",
+        "Person: accepts or edits each explanation and approves the statements for the client."
+      ],
+      "value": [
+        "By hand, the statements and variance notes take about a day per client in spreadsheets. Here the statements are ready at once and the time goes to the explanations.",
+        "Totals always tie, every large change is explained before the client sees it, and every decision is logged."
       ]
     }
   },

@@ -40,7 +40,8 @@
     "client-setup": "Paramétrage client",
     "client-onboarding": "Intégration des clients",
     "sef": "E-factures SEF",
-    "compliance-calendar": "Calendrier des obligations"
+    "compliance-calendar": "Calendrier des obligations",
+    "financial-statements": "États financiers"
   },
   "clients": {
     "c1": {
