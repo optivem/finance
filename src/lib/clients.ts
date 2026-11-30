@@ -21,3 +21,22 @@ export const CLIENTS: readonly Client[] = [
 ];
 
 export const clientById = (id: ClientId): Client => CLIENTS.find((c) => c.id === id)!;
+
+// ---- New clients being taken on (#84 client setup, #86 client onboarding) ----
+// Kept apart from CLIENTS on purpose: they are not yet in the monthly work, so the other screens do not list them.
+export const NEW_CLIENT_IDS = ["n1", "n2", "n3"] as const;
+export type NewClientId = (typeof NEW_CLIENT_IDS)[number];
+/** Any client the firm has or is taking on. */
+export type AnyClientId = ClientId | NewClientId;
+
+export interface NewClient { id: NewClientId; name: string; /** Invented owner or manager the firm deals with. */ contact: string }
+export const NEW_CLIENTS: readonly NewClient[] = [
+  { id: "n1", name: "Vinarija Brdo d.o.o.", contact: "Nikola Radić" },
+  { id: "n2", name: "Pekara Klas d.o.o.", contact: "Dragana Lukić" },
+  { id: "n3", name: "Digital Most d.o.o.", contact: "Stefan Marić" },
+];
+
+export const isNewClient = (id: string): id is NewClientId => (NEW_CLIENT_IDS as readonly string[]).includes(id);
+export const isAnyClient = (id: unknown): id is AnyClientId => typeof id === "string" && ((CLIENT_IDS as readonly string[]).includes(id) || isNewClient(id));
+/** Name of any client, existing or new. */
+export const clientName = (id: AnyClientId): string => (isNewClient(id) ? NEW_CLIENTS.find((c) => c.id === id)!.name : clientById(id).name);

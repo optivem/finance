@@ -1,0 +1,137 @@
+{
+  "appName": "Client onboarding",
+  "steps": ["Clients", "Workflow", "Decision log"],
+  "s0Title": "Clients being onboarded",
+  "s0Lead": "Every new client, from the signed engagement to the first closed month: which stage it is in, how far along, and what is blocked, late or waiting on the client.",
+  "s1Title": "Onboarding workflow",
+  "s1Lead": "Six stages, each a short checklist. Tick a task when it is done, mark it as waiting on the client or blocked with a reason, and reassign it when needed. Finishing the last stage marks the client onboarded.",
+  "s2Title": "Decision log",
+  "s2Lead": "Every tick, block, reassignment and risk rating, with its time and who did it.",
+  "listTitle": "New clients",
+  "open": "Open",
+  "since": "started {{date}}",
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "leadBy": "Onboarding led by {{name}}",
+  "stageN": "Stage {{n}}: {{name}}",
+  "onboarded": "Onboarded",
+  "onboardedOn": "on {{date}}, after {{days}}.",
+  "late": "late",
+  "clientSees": "Client sees this",
+  "doneLabel": "Done",
+  "statusLabel": "Status",
+  "reasonLabel": "Reason",
+  "ownerLabel": "Owner",
+  "k": {
+    "active": "Clients in onboarding",
+    "avg": "Average days to onboard",
+    "waiting": "Tasks waiting on clients",
+    "overdue": "Overdue tasks"
+  },
+  "flag": {
+    "blocked_one": "{{count}} blocked",
+    "blocked_other": "{{count}} blocked",
+    "late_one": "{{count}} late",
+    "late_other": "{{count}} late",
+    "waiting_one": "{{count}} waiting on client",
+    "waiting_other": "{{count}} waiting on client"
+  },
+  "cols": {
+    "client": "Client",
+    "progress": "Progress",
+    "stage": "Stage",
+    "days": "Days since start",
+    "lead": "Lead",
+    "task": "Task",
+    "due": "Due",
+    "status": "Status"
+  },
+  "st": {
+    "todo": "To do",
+    "waiting": "Waiting on client",
+    "done": "Done",
+    "blocked": "Blocked"
+  },
+  "act": {
+    "todo": "Reopened",
+    "waiting": "Waiting on client",
+    "done": "Done",
+    "blocked": "Blocked",
+    "reassigned": "Reassigned",
+    "risk": "Risk rating",
+    "onboarded": "Onboarded",
+    "reopened": "Onboarding reopened"
+  },
+  "role": {
+    "partner": "Partner",
+    "accountant": "Onboarding accountant",
+    "client": "client"
+  },
+  "blockReasons": ["Document missing", "Waiting for the previous accountant", "Ownership papers unclear", "Client not reachable"],
+  "stage": {
+    "engage": { "title": "Engagement", "lead": "Proposal, signed engagement letter, the services and the fee." },
+    "kyc": { "title": "Client due diligence (AML/KYC)", "lead": "Simulated with made-up people and companies: no real ID numbers are entered here." },
+    "handover": { "title": "Handover from the previous accountant", "lead": "Opening balances, last year-end, open items and which tax returns are already filed." },
+    "docs": { "title": "Documents and access from the client", "lead": "Each request is a to-do the client sees in their own view." },
+    "setup": { "title": "System setup", "lead": "Connections, mapping and tax rules, done in the client setup wizard." },
+    "first": { "title": "First month", "lead": "First VAT period filed, first month-end close and a review call. Then the client is onboarded." }
+  },
+  "task": {
+    "e1": "Proposal sent",
+    "e2": "Engagement letter signed",
+    "e3": "Services agreed",
+    "e4": "Monthly fee agreed",
+    "k1": "Company identified in the business register",
+    "k2": "Beneficial owners recorded",
+    "k3": "Risk rating set",
+    "k4": "Sanctions check",
+    "h1": "Opening balances received",
+    "h2": "Last year-end accounts received",
+    "h3": "Open items handed over",
+    "h4": "Filed tax returns listed",
+    "d1": "Bank statements since the start of the year",
+    "d2": "Access to SEF e-invoicing",
+    "d3": "Contracts with main customers and suppliers",
+    "s1": "Connections set up and tested",
+    "s2": "Accounts and VAT codes mapped",
+    "s3": "Tax rules checked",
+    "f1": "First VAT period filed",
+    "f2": "First month-end close done",
+    "f3": "Review call with the client"
+  },
+  "services": "Services",
+  "service": {
+    "bookkeeping": "bookkeeping",
+    "vat": "VAT returns",
+    "payroll": "payroll"
+  },
+  "fee": "Fee",
+  "perMonth": "a month",
+  "kyc": {
+    "owners": "Beneficial owners (made up)",
+    "country": "Where the client does business",
+    "countryOpt": { "home": "Serbia only", "eu": "Also in the EU", "other": "Also outside the EU" },
+    "cash": "Cash-heavy business",
+    "cashOpt": { "false": "No", "true": "Yes" },
+    "structure": "Ownership structure",
+    "structureOpt": { "simple": "Simple, local owners", "holding": "Through a holding company", "foreign": "Through a foreign company" },
+    "rating": "Risk rating",
+    "sanctions": "Sanctions check: no match (simulated, always the same result)",
+    "note": "The rating follows from the three answers. Changing an answer is logged."
+  },
+  "risk": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "docsNote": "Open requests show as to-dos in the client view.",
+  "openClientView": "Open the client view",
+  "setupNote": "The setup itself is done in the client setup wizard.",
+  "openSetup": "Open the client setup",
+  "firstNote": "When the last task here is done, the client is marked onboarded.",
+  "audit": {
+    "title": "Decision log",
+    "lead": "Every change to an onboarding task, newest first.",
+    "empty": "No changes yet."
+  }
+}

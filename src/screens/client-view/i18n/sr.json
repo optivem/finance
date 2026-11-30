@@ -151,5 +151,17 @@
     "a": {
       "q0": "Da, na devizni račun, kao i uvek."
     }
+  },
+  "onb": {
+    "pick": "Prikaz za",
+    "newTag": "novi klijent",
+    "lead": "Dobro došli. Da bismo počeli da vodimo vaše knjige, potrebni su nam još dokumenti ispod.",
+    "todoTitle": "Dokumenti koji su nam potrebni od vas",
+    "due": "Molimo do {{date}}",
+    "late": "kasni",
+    "received": "Primljeno",
+    "none": "Imamo sve što nam treba. Hvala!",
+    "note": "Pošaljite ih mejlom ili donesite u agenciju; vaš računovođa označava svaki dokument kada stigne.",
+    "firmLink": "Za računovođu: otvori uvođenje klijenata"
   }
 }

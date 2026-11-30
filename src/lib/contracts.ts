@@ -31,6 +31,8 @@ import type { RoleOrAi, Action as RoleAction } from "@/screens/roles/roles";
 import type { VatExtra, VatLog } from "@/screens/vat-readiness/logic";
 import type { Dec as ClientViewDec, Extra as ClientViewExtra, LogRow as ClientViewLogRow } from "@/screens/client-view/logic";
 import type { Dec as ReminderDec, Extra as ReminderExtra, LogRow as ReminderLogRow } from "@/screens/payment-reminders/logic";
+import type { SetupState } from "@/screens/client-setup/logic";
+import type { OnbState } from "@/screens/client-onboarding/logic";
 
 /** The constants of a data module (functions are left out: they are not sent over the wire). */
 type DataOf<M> = { [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : K]: M[K] };
@@ -43,6 +45,10 @@ export type VatData = DataOf<typeof import("@/screens/vat-readiness/data")>;
 export type ReminderData = DataOf<typeof import("@/screens/payment-reminders/data")>;
 /** Client view: the made-up firm, the client's document requests, questions, bills to approve and figures. */
 export type ClientViewData = DataOf<typeof import("@/screens/client-view/data")>;
+/** Client setup (#84): systems, mapping templates, scripted connection tests and the prepared setups. */
+export type SetupData = DataOf<typeof import("@/screens/client-setup/data")>;
+/** Client onboarding (#86): the stage template, the new clients and the firm's people. */
+export type OnbData = DataOf<typeof import("@/screens/client-onboarding/data")>;
 
 /** Expense checks and journal entry testing link their records to each other; on the wire the links are ids. */
 export type ExpenseData = Omit<DataOf<typeof import("@/screens/expense-checks/data")>, "ORDERS" | "LINES" | "FLAGS"> & {
@@ -72,3 +78,7 @@ export type ClientViewState = DecisionsState<ClientViewDec, ClientViewLogRow, Cl
 export type ClientViewDto = ScreenDto<ClientViewData, ClientViewState>;
 export type AutomationMapDto = ScreenDto<AutomationMapData>;
 export type RolesDto = ScreenDto<RolesData>;
+/** Client setup: one saved setup per client (keyed by client id) and the decision log. */
+export type SetupDto = ScreenDto<SetupData, SetupState>;
+/** Client onboarding: task changes, KYC answers and onboarded marks per client, with one decision log. */
+export type OnbDto = ScreenDto<OnbData, OnbState>;

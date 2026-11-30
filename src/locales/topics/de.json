@@ -12,7 +12,7 @@
   "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
   "summary": {
     "title": "Auf einen Blick",
-    "intro": "Zwölf Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "intro": "Vierzehn Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
     "hProcesses": "Prozesse und Module",
     "processes": {
       "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
@@ -84,6 +84,16 @@
         "does": "Gibt jedem Mandanten eine einfache Handy-Ansicht: was zu senden und freizugeben ist, seine wichtigsten Zahlen und die Fragen der Buchhaltung.",
         "ai": "Keine: dieselben Daten auf beiden Seiten.",
         "gain": "Weniger E-Mails hin und her; der Mandant weiß immer, wo er steht."
+      },
+      "client-setup": {
+        "does": "Richtet einen Mandanten Schritt für Schritt ein: Unternehmen, Verbindungen zu seinen Systemen, Zuordnung von Konten und Steuerkennzeichen sowie Abweichungen bei den Steuerregeln.",
+        "ai": "Schlägt die Zuordnung von Konten und Steuerkennzeichen vor; unklare Treffer warten auf eine Person.",
+        "gain": "Ein neuer Mandant ist Konfiguration auf dem Standard, kein Entwicklungsprojekt."
+      },
+      "client-onboarding": {
+        "does": "Begleitet jeden neuen Mandanten durch sechs Phasen, vom unterschriebenen Auftrag bis zum ersten abgeschlossenen Monat, mit Zuständigen, Fristen und dem, was beim Mandanten offen ist.",
+        "ai": "Keine: eine Checkliste mit Zuständigen und Fristen.",
+        "gain": "Die Aufnahme ist ein wiederholbarer Ablauf mit klarem Stand, kein Stapel E-Mails."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -293,6 +303,36 @@
       "value": [
         "Fehlenden Belegen und Freigaben per E-Mail hinterherzulaufen kostet etwa eine Stunde pro Woche und Mandant. Hier sind es ein paar Fingertipps für den Mandanten und ein Eingang für die Buchhaltung.",
         "Mahnungen an Kunden gehen erst nach dem OK des Mandanten hinaus, und jede Freigabe wird mit Zeitpunkt protokolliert."
+      ]
+    },
+    "client-setup": {
+      "title": "Mandanten-Einrichtung",
+      "what": [
+        "Ein kurzer Assistent je Mandant: das Unternehmen und sein Land, die Systeme, die es bereits nutzt, und wie jedes verbunden wird, wie seine Konten und Steuerkennzeichen unseren zugeordnet sind, und etwaige steuerliche Sondervereinbarungen. Eine Übersicht zeigt, woher jede Seite ihre Daten liest.",
+        "Das ist wichtig, weil ein neuer Mandant Konfiguration auf einem Standard sein soll, keine Eigenentwicklung. Dieselben Seiten funktionieren dann für einen Mandanten mit SAP und einen kleinen Mandanten mit Tabellen."
+      ],
+      "auto": [
+        "Software: bietet die Systeme aus dem Integrationsbild an, testet jede Verbindung (hier simuliert), schlägt die Zuordnung vor und wendet das Länderpaket mit den Abweichungen des Mandanten an.",
+        "Person: wählt die Systeme, bestätigt die unklaren Zuordnungen und entscheidet über Abweichungen. Jeder gespeicherte Schritt kommt ins Entscheidungsprotokoll."
+      ],
+      "value": [
+        "Einen Mandanten per E-Mail und Tabellen einzurichten dauert Tage und ist fehleranfällig. Hier sind es fünf Schritte mit einer klaren Liste dessen, was noch offen ist.",
+        "Eine hier gesetzte Abweichung, etwa ein besonderer ermäßigter Satz, ändert sofort die Umsatzsteuerzahlen dieses Mandanten auf der Umsatzsteuer-Seite."
+      ]
+    },
+    "client-onboarding": {
+      "title": "Mandantenaufnahme",
+      "what": [
+        "Wie die Kanzlei einen neuen Mandanten aufnimmt, vom unterschriebenen Auftrag bis zum ersten abgeschlossenen Monat, als ein verfolgter Ablauf: Auftrag, Sorgfaltspflichten (Geldwäsche/KYC), Übergabe vom bisherigen Berater, Unterlagen vom Mandanten, Systemeinrichtung und erster Monat.",
+        "Das ist wichtig, weil die Aufnahme sonst in E-Mails und im Gedächtnis steckt. Hier hat jede Aufgabe eine zuständige Person und eine Frist, und alle sehen, was überfällig ist und was beim Mandanten liegt."
+      ],
+      "auto": [
+        "Software: berechnet die Fristen ab dem Startdatum, markiert überfällige und blockierte Aufgaben, zeigt die Unterlagenanfragen in der Ansicht des Mandanten und markiert ihn als aufgenommen, wenn die letzte Aufgabe erledigt ist.",
+        "Person: hakt Aufgaben ab, blockiert sie mit Grund, weist sie neu zu und legt die Risikoeinstufung fest. Jede Änderung kommt ins Entscheidungsprotokoll."
+      ],
+      "value": [
+        "Eine typische Aufnahme dauert etwa zwei Monate. Alle offenen Aufgaben an einem Ort verkürzen das Warten, besonders auf Unterlagen des Mandanten.",
+        "Die Kanzlei kann für jeden Mandanten zeigen, wer die Eigentümer und die Sanktionslisten geprüft hat, und wann."
       ]
     },
     "overview": {

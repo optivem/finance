@@ -1,0 +1,37 @@
+/* Client onboarding only; the shared page parts live in src/styles/template.css. */
+.onb-list .pbar, .onb-head .pbar { display: inline-block; vertical-align: middle; width: 90px; height: 10px; background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 99px; overflow: hidden; }
+.onb-list .pbar > span, .onb-head .pbar > span { display: block; height: 100%; width: var(--w); background: var(--t-success); }
+.onb-list .pnum, .onb-head .pnum { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--t-muted); }
+.onb-flags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.onb-btn { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); }
+.onb-btn:hover { background: var(--t-primary-subtle); }
+.onb-head p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.onb-head p:last-child { margin: 0; }
+
+.onb-stage-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.onb-stage-h h3 { margin: 0; }
+.onb-late { color: var(--t-warn); font-weight: 600; }
+.onb-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+.onb-ctl { display: grid; grid-template-columns: auto repeat(3, minmax(0, 170px)); gap: 6px 10px; align-items: end; }
+.onb-done { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.onb-done input { width: 24px; height: 24px; accent-color: var(--t-success); margin: 0; }
+.onb-done label { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.onb-field { display: grid; gap: 2px; min-width: 0; }
+.onb-field label { font-size: 12px; color: var(--t-muted); }
+.onb-field select { font: inherit; font-size: 14px; width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); min-width: 0; }
+
+.onb-kyc { border: 1px dashed var(--t-border); border-radius: var(--t-radius-card); padding: 10px 12px; margin: 8px 0 12px; }
+.onb-kyc p { margin: 4px 0; overflow-wrap: anywhere; }
+.onb-kyc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 8px 12px; margin: 6px 0; }
+
+.onb-tasks td.st-act { width: 46%; }
+@media (max-width: 1100px) {
+  .onb-ctl { grid-template-columns: 1fr 1fr; }
+  .onb-done { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .onb-tasks td.st-act { width: auto; } }
+@media (max-width: 480px) {
+  .onb-ctl { grid-template-columns: 1fr; padding-top: 6px; }
+  .onb-list .onb-btn { width: 100%; }
+}

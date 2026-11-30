@@ -145,5 +145,17 @@
     "a": {
       "q0": "Ja, auf das EUR-Konto, wie immer."
     }
+  },
+  "onb": {
+    "pick": "Ansicht von",
+    "newTag": "neuer Mandant",
+    "lead": "Willkommen. Damit wir mit Ihrer Buchhaltung beginnen können, benötigen wir noch die folgenden Unterlagen.",
+    "todoTitle": "Unterlagen, die wir von Ihnen benötigen",
+    "due": "Bitte bis {{date}}",
+    "late": "überfällig",
+    "received": "Erhalten",
+    "none": "Wir haben alles, was wir brauchen. Vielen Dank!",
+    "note": "Senden Sie sie per E-Mail oder bringen Sie sie in die Kanzlei; Ihre Buchhalterin hakt jede Unterlage ab, sobald sie eingeht.",
+    "firmLink": "Für die Kanzlei: Mandantenaufnahme öffnen"
   }
 }

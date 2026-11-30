@@ -36,7 +36,9 @@
     "cfo-dashboard": "CFO dashboard",
     "automation-map": "Automation map",
     "integrations": "Integrations",
-    "client-view": "Client view"
+    "client-view": "Client view",
+    "client-setup": "Client setup",
+    "client-onboarding": "Client onboarding"
   },
   "clients": {
     "c1": {

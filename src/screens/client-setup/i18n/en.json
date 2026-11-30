@@ -1,0 +1,184 @@
+{
+  "appName": "Client setup",
+  "pickExisting": "Clients",
+  "pickNew": "New clients (onboarding)",
+  "prepared": "Prepared example",
+  "newClient": "New client",
+  "unsaved": "Unsaved changes",
+  "savedTag": "Saved",
+  "notSaved": "Not saved yet",
+  "saveStep": "Save this step",
+  "savedFlash": "{{step}} saved. The change is in the decision log.",
+  "required": "Name and VAT number are required.",
+  "default": "default",
+  "off": "not connected",
+  "stepName": {
+    "company": "Company",
+    "connections": "Connections",
+    "mapping": "Mapping",
+    "tax": "Tax rules",
+    "summary": "Summary"
+  },
+  "s0Title": "Company",
+  "s0Lead": "Who the client is and which country's rules apply. The country sets the default filing period, currency and VAT rates for the later steps.",
+  "f": {
+    "name": "Company name",
+    "country": "Country",
+    "vatNo": "VAT number",
+    "period": "VAT filing period",
+    "currency": "Currency",
+    "method": "How it connects",
+    "freq": "How often"
+  },
+  "countryHint": "Changing the country resets the filing period and currency to that country's defaults.",
+  "vatHint": "Made-up number for the demo; nothing is looked up.",
+  "period": {
+    "monthly": "Monthly",
+    "quarterly": "Quarterly"
+  },
+  "s1Title": "Connections",
+  "s1Lead": "Tick the systems the client already has. For each one, choose how it connects and how often, then test the connection.",
+  "simNote": "Simulated: nothing connects to a real system. Each test gives a scripted result, the way a real first connection often goes.",
+  "noPasswords": "Access is granted by the client inside their own system (a read-only technical user or a token they create). This page never asks for passwords.",
+  "sys": {
+    "bank": "Bank (statements)",
+    "sef": "SEF e-invoicing"
+  },
+  "kind": {
+    "erp": "Bookkeeping or ERP",
+    "bank": "Bank",
+    "sef": "E-invoicing"
+  },
+  "method": {
+    "api": "API",
+    "file": "File export",
+    "schedule": "Scheduled import"
+  },
+  "freq": {
+    "hourly": "Every hour",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly"
+  },
+  "testBtn": "Test connection",
+  "testing": "Testing…",
+  "notTested": "Not tested yet.",
+  "notTestedTag": "Not tested",
+  "test": {
+    "okTag": "Connection OK",
+    "errTag": "Error",
+    "ok": {
+      "erp": "Test read: 20 invoices and the chart of accounts, nothing changed.",
+      "bank": "Test read: the last statement, 31 lines.",
+      "sef": "Test read: 14 e-invoices of the last 7 days."
+    },
+    "noRead": "{{system}}: the user has no read rights for the invoices.",
+    "noReadFix": "Ask the client's administrator to give the technical user read access to invoices, then test again.",
+    "noFile": "{{system}}: no file found in the agreed folder.",
+    "noFileFix": "Ask the client to save the first export into the shared folder, then test again."
+  },
+  "s2Title": "Mapping",
+  "s2Lead": "The client's VAT codes and accounts, matched to our standard ones. Clear matches are applied by themselves; the unclear ones wait for you.",
+  "mapGuard": "AI suggests each match with a reason and a confidence. Matches under 80% are not applied until a person confirms them or picks another code.",
+  "kAuto": "Matched automatically",
+  "kToConfirm": "To confirm",
+  "kTemplate": "Template",
+  "family": {
+    "sap": "SAP tax codes",
+    "bc": "Business Central posting groups",
+    "generic": "Spreadsheet columns"
+  },
+  "mc": {
+    "theirs": "Their code",
+    "status": "Status",
+    "reason": "Why",
+    "ours": "Our code"
+  },
+  "mst": {
+    "open": "To confirm",
+    "auto": "Suggested",
+    "confirmed": "Confirmed",
+    "changed": "Changed"
+  },
+  "reason": {
+    "same": "Same name and account type as ours.",
+    "rate": "Same rate and direction (purchase or sale).",
+    "ambig": "The client has two bank accounts; this one could be either.",
+    "foreign": "No direct match: the code covers foreign or zero-rated items."
+  },
+  "confirm": "Confirm",
+  "std": {
+    "pv20": "Input VAT 20%",
+    "pv10": "Input VAT 10%",
+    "ov20": "Output VAT 20%",
+    "ov10": "Output VAT 10%",
+    "rc": "Reverse charge VAT",
+    "ex0": "Exempt or zero-rated",
+    "cust": "Customers, domestic",
+    "supp": "Suppliers, domestic",
+    "bank": "Bank current account",
+    "rev": "Sales revenue, domestic"
+  },
+  "s3Title": "Tax rules",
+  "s3Lead": "The country pack applies as published. Where the client has a special arrangement, set an override: it is shown next to the default it replaces.",
+  "packTitle": "Country pack: {{country}}",
+  "packLead": "Each override changes only this client's calculations; the pack itself stays as published.",
+  "ovr": {
+    "standard": "Standard VAT rate",
+    "reduced": "Reduced VAT rate",
+    "rounding": "VAT rounding"
+  },
+  "round": {
+    "invoice": "Per invoice",
+    "line": "Per line"
+  },
+  "defaultIs": "Default: {{v}}",
+  "clientValue": "For this client",
+  "useDefault": "Use the default ({{v}})",
+  "overrideTag": "Override",
+  "replaces": "{{v}} instead of {{d}}",
+  "filing": "Filing period",
+  "packSays": "pack default: {{v}}",
+  "vatReturn": "VAT return",
+  "vatReads": "Once saved, this client's figures on this screen are recalculated with these rules:",
+  "vatLaterNew": "New client: the VAT screen picks these rules up once the first period is booked.",
+  "demoRates": "Rates are demo data, not tax advice.",
+  "s4Title": "Summary",
+  "s4Lead": "What is set up for this client, what is still open, and where each screen of the demo will read its data from.",
+  "kSteps": "Steps saved",
+  "kTests": "Connections tested OK",
+  "kOverrides": "Tax overrides",
+  "readyYes": "Ready: the client can go live",
+  "readyNo": "Still open before go-live",
+  "openStep": "Save the step \"{{step}}\"",
+  "openNoSystems": "Choose at least one system",
+  "openUntested_one": "{{count}} connection not tested yet",
+  "openUntested_other": "{{count}} connections not tested yet",
+  "openFailed_one": "{{count}} connection test failed",
+  "openFailed_other": "{{count}} connection tests failed",
+  "openRows_one": "{{count}} mapping row to confirm",
+  "openRows_other": "{{count}} mapping rows to confirm",
+  "noSystems": "No system chosen yet.",
+  "mapSum": "{{n}} rows from the template \"{{family}}\", {{open}} still to confirm.",
+  "taxSum": "Country pack: {{country}}.",
+  "noOverrides": "No overrides: the pack applies as published.",
+  "readsTitle": "Where each screen reads from",
+  "readsLead": "The same screens for every client; only the sources differ. Where a source is missing, the data is entered by hand.",
+  "rc": {
+    "screen": "Screen",
+    "from": "Reads from",
+    "rules": "Tax rules"
+  },
+  "byHand": "{{what}}: entered by hand",
+  "rulesYes_one": "Pack {{country}}, {{count}} override",
+  "rulesYes_other": "Pack {{country}}, {{count}} overrides",
+  "rulesNo": "Not used",
+  "audit": {
+    "title": "Decision log",
+    "lead": "Every saved step and every connection test, with what changed. Newest first.",
+    "empty": "Nothing saved yet.",
+    "saved": "Saved",
+    "tested": "Tested",
+    "noChange": "saved without changes"
+  }
+}

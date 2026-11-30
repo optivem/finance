@@ -12,7 +12,7 @@
   "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
   "summary": {
     "title": "At a glance",
-    "intro": "Twelve demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
+    "intro": "Fourteen demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
     "hProcesses": "Processes and modules",
     "processes": {
       "pay": "Paying what the firm owes: supplier invoices come in, get checked against the order and paid on time. Employees' travel and expense claims are checked before they are reimbursed.",
@@ -84,6 +84,16 @@
         "does": "Gives each client a simple phone view: what to send, what to approve, their key figures and the accountant's questions.",
         "ai": "None: the same records on both sides.",
         "gain": "Fewer emails back and forth; the client always knows where they stand."
+      },
+      "client-setup": {
+        "does": "Sets up a client step by step: company, connections to their systems, account and VAT code mapping, and tax rule overrides.",
+        "ai": "Suggests the account and VAT code mapping; unclear matches wait for a person.",
+        "gain": "A new client is configuration on the standard setup, not a development project."
+      },
+      "client-onboarding": {
+        "does": "Tracks each new client through six stages, from the signed engagement to the first closed month, with owners, due dates and what waits on the client.",
+        "ai": "None: a checklist with owners and due dates.",
+        "gain": "Onboarding is a repeatable process with a clear status, not a pile of emails."
       }
     },
     "hWhy": "Why automate",
@@ -293,6 +303,36 @@
       "value": [
         "Chasing a client for missing receipts and approvals takes about an hour a week per client by email. Here it is a few taps for the client and one inbox for the accountant.",
         "Reminders to customers go out only after the client's OK, and every approval is logged with its time."
+      ]
+    },
+    "client-setup": {
+      "title": "Client setup",
+      "what": [
+        "A short wizard per client: the company and its country, the systems it already runs and how each one connects, how its accounts and VAT codes map to ours, and any special tax arrangement. A summary shows what each screen will read from where.",
+        "It matters because a new client should be configuration on a standard setup, not custom development. The same screens then work for a client on SAP and a small client on spreadsheets."
+      ],
+      "auto": [
+        "Software: offers the systems from the integrations picture, tests each connection (simulated here), suggests the mapping and applies the country pack with the client's overrides.",
+        "Person: picks the systems, confirms the unclear mapping rows and decides any override. Every saved step goes to the decision log."
+      ],
+      "value": [
+        "Setting up a client by email and spreadsheets takes days and is easy to get wrong. Here it is five steps, with a clear list of what is still open.",
+        "An override set here, such as a special reduced rate, changes that client's VAT figures on the VAT screen at once."
+      ]
+    },
+    "client-onboarding": {
+      "title": "Client onboarding",
+      "what": [
+        "How the firm takes on a new client, from the signed engagement to the first closed month, as one tracked workflow: engagement, due diligence (AML/KYC), handover from the previous accountant, documents from the client, system setup and the first month.",
+        "It matters because onboarding usually lives in emails and memory. Here each task has an owner and a due date, and everyone sees what is late and what is waiting on the client."
+      ],
+      "auto": [
+        "Software: counts due dates from the start date, flags late and blocked tasks, shows the client's document requests in their own view and marks the client onboarded when the last task is done.",
+        "Person: ticks tasks, blocks them with a reason, reassigns them and sets the risk rating. Every change goes to the decision log."
+      ],
+      "value": [
+        "A typical onboarding takes about two months. Seeing every open task in one place shortens the waiting, especially for documents from the client.",
+        "The firm can show for each client who checked the owners and the sanctions list, and when."
       ]
     },
     "overview": {

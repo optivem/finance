@@ -1,0 +1,137 @@
+{
+  "appName": "Intégration des clients",
+  "steps": ["Clients", "Déroulé", "Journal des décisions"],
+  "s0Title": "Clients en cours d'intégration",
+  "s0Lead": "Chaque nouveau client, de la lettre de mission signée au premier mois clôturé : à quelle étape il en est, où en est l'avancement et ce qui est bloqué, en retard ou en attente du client.",
+  "s1Title": "Déroulé de l'intégration",
+  "s1Lead": "Six étapes, chacune une courte liste de contrôle. Cochez une tâche quand elle est faite, indiquez qu'elle attend le client ou qu'elle est bloquée avec un motif, et réattribuez-la si besoin. Terminer la dernière étape marque le client comme intégré.",
+  "s2Title": "Journal des décisions",
+  "s2Lead": "Chaque coche, blocage, réattribution et notation du risque, avec l'heure et la personne.",
+  "listTitle": "Nouveaux clients",
+  "open": "Ouvrir",
+  "since": "début le {{date}}",
+  "days_one": "{{count}} jour",
+  "days_other": "{{count}} jours",
+  "leadBy": "Intégration menée par {{name}}",
+  "stageN": "Étape {{n}} : {{name}}",
+  "onboarded": "Intégré",
+  "onboardedOn": "le {{date}}, après {{days}}.",
+  "late": "en retard",
+  "clientSees": "Visible du client",
+  "doneLabel": "Fait",
+  "statusLabel": "Statut",
+  "reasonLabel": "Motif",
+  "ownerLabel": "Responsable",
+  "k": {
+    "active": "Clients en intégration",
+    "avg": "Jours moyens pour intégrer",
+    "waiting": "Tâches en attente des clients",
+    "overdue": "Tâches en retard"
+  },
+  "flag": {
+    "blocked_one": "{{count}} bloquée",
+    "blocked_other": "{{count}} bloquées",
+    "late_one": "{{count}} en retard",
+    "late_other": "{{count}} en retard",
+    "waiting_one": "{{count}} attend le client",
+    "waiting_other": "{{count}} attendent le client"
+  },
+  "cols": {
+    "client": "Client",
+    "progress": "Avancement",
+    "stage": "Étape",
+    "days": "Jours depuis le début",
+    "lead": "Responsable",
+    "task": "Tâche",
+    "due": "Échéance",
+    "status": "Statut"
+  },
+  "st": {
+    "todo": "À faire",
+    "waiting": "En attente du client",
+    "done": "Fait",
+    "blocked": "Bloqué"
+  },
+  "act": {
+    "todo": "Rouverte",
+    "waiting": "En attente du client",
+    "done": "Fait",
+    "blocked": "Bloqué",
+    "reassigned": "Réattribuée",
+    "risk": "Notation du risque",
+    "onboarded": "Intégré",
+    "reopened": "Intégration rouverte"
+  },
+  "role": {
+    "partner": "Associée",
+    "accountant": "Comptable chargée de l'intégration",
+    "client": "client"
+  },
+  "blockReasons": ["Document manquant", "En attente de l'ancien comptable", "Justificatifs de propriété peu clairs", "Client injoignable"],
+  "stage": {
+    "engage": { "title": "Lettre de mission", "lead": "Proposition, lettre de mission signée, prestations et honoraires." },
+    "kyc": { "title": "Vigilance client (LCB-FT/KYC)", "lead": "Simulé avec des personnes et des sociétés inventées : aucun vrai numéro d'identité n'est saisi ici." },
+    "handover": { "title": "Reprise du dossier de l'ancien comptable", "lead": "Soldes d'ouverture, dernier bilan, éléments en suspens et déclarations fiscales déjà déposées." },
+    "docs": { "title": "Documents et accès du client", "lead": "Chaque demande est une tâche que le client voit dans son propre espace." },
+    "setup": { "title": "Paramétrage des systèmes", "lead": "Connexions, correspondances et règles fiscales, faites dans l'assistant de paramétrage client." },
+    "first": { "title": "Premier mois", "lead": "Première période de TVA déclarée, première clôture mensuelle et un point avec le client. Le client est alors intégré." }
+  },
+  "task": {
+    "e1": "Proposition envoyée",
+    "e2": "Lettre de mission signée",
+    "e3": "Prestations convenues",
+    "e4": "Honoraires mensuels convenus",
+    "k1": "Société identifiée au registre du commerce",
+    "k2": "Bénéficiaires effectifs enregistrés",
+    "k3": "Niveau de risque fixé",
+    "k4": "Contrôle des sanctions",
+    "h1": "Soldes d'ouverture reçus",
+    "h2": "Derniers comptes annuels reçus",
+    "h3": "Éléments en suspens transmis",
+    "h4": "Déclarations fiscales déposées listées",
+    "d1": "Relevés bancaires depuis le début de l'année",
+    "d2": "Accès à la facturation électronique SEF",
+    "d3": "Contrats avec les principaux clients et fournisseurs",
+    "s1": "Connexions établies et testées",
+    "s2": "Comptes et codes TVA mis en correspondance",
+    "s3": "Règles fiscales vérifiées",
+    "f1": "Première période de TVA déclarée",
+    "f2": "Première clôture mensuelle faite",
+    "f3": "Point avec le client"
+  },
+  "services": "Prestations",
+  "service": {
+    "bookkeeping": "tenue comptable",
+    "vat": "déclarations de TVA",
+    "payroll": "paie"
+  },
+  "fee": "Honoraires",
+  "perMonth": "par mois",
+  "kyc": {
+    "owners": "Bénéficiaires effectifs (inventés)",
+    "country": "Où le client exerce",
+    "countryOpt": { "home": "En Serbie uniquement", "eu": "Aussi dans l'UE", "other": "Aussi hors de l'UE" },
+    "cash": "Activité à forte part d'espèces",
+    "cashOpt": { "false": "Non", "true": "Oui" },
+    "structure": "Structure de détention",
+    "structureOpt": { "simple": "Simple, détenteurs locaux", "holding": "Via une holding", "foreign": "Via une société étrangère" },
+    "rating": "Niveau de risque",
+    "sanctions": "Contrôle des sanctions : aucune correspondance (simulé, toujours le même résultat)",
+    "note": "Le niveau découle des trois réponses. Chaque changement est consigné."
+  },
+  "risk": {
+    "low": "Faible",
+    "medium": "Moyen",
+    "high": "Élevé"
+  },
+  "docsNote": "Les demandes ouvertes apparaissent comme tâches dans l'espace client.",
+  "openClientView": "Ouvrir l'espace client",
+  "setupNote": "Le paramétrage lui-même se fait dans l'assistant de paramétrage client.",
+  "openSetup": "Ouvrir le paramétrage client",
+  "firstNote": "Quand la dernière tâche ici est faite, le client est marqué comme intégré.",
+  "audit": {
+    "title": "Journal des décisions",
+    "lead": "Chaque changement d'une tâche d'intégration, les plus récents d'abord.",
+    "empty": "Aucun changement pour l'instant."
+  }
+}

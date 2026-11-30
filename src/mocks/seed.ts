@@ -2,7 +2,7 @@
 // The reference data of every screen (the typed modules in src/screens/*/data.ts) is imported here and only here;
 // screens get it from GET /api/<screen>. Only the viewer's saved state (decisions, audit log, ...) is stored (storage.ts).
 import type {
-  AutomationMapData, BankData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
+  AutomationMapData, BankData, SetupData, OnbData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
 } from "@/lib/contracts";
 import { LIMIT, PERMS } from "@/screens/roles/roles";
 import * as bank from "@/screens/bank-reconciliation/data";
@@ -13,12 +13,14 @@ import * as invoices from "@/screens/supplier-invoices/data";
 import * as vat from "@/screens/vat-readiness/data";
 import * as reminders from "@/screens/payment-reminders/data";
 import * as clientView from "@/screens/client-view/data";
+import * as clientSetup from "@/screens/client-setup/data";
+import * as clientOnboarding from "@/screens/client-onboarding/data";
 import { PROCESSES } from "@/screens/automation-map/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -57,6 +59,8 @@ export const DATA = {
   "journal-entry-testing": journalData,
   "payment-reminders": (): ReminderData => ({ ...reminders }),
   "client-view": (): ClientViewData => ({ ...clientView }),
+  "client-setup": (): SetupData => ({ ...clientSetup }),
+  "client-onboarding": (): OnbData => ({ ...clientOnboarding }),
   "automation-map": (): AutomationMapData => ({ processes: PROCESSES }),
   roles: (): RolesData => ({
     limit: LIMIT,

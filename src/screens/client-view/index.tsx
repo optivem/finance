@@ -1,10 +1,12 @@
 import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
-import { clientById } from "@/lib/clients";
+import { NEW_CLIENTS, clientById, clientName, isNewClient, type NewClientId } from "@/lib/clients";
 import { api } from "@/lib/api";
-import type { ClientViewDto, ReminderDto } from "@/lib/contracts";
+import type { ClientViewDto, OnbDto, ReminderDto } from "@/lib/contracts";
+import { clientRequests, inOnboarding } from "@/screens/client-onboarding/logic";
 import { filingDeadline, rulesFor } from "@/lib/country-rules";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
@@ -21,7 +23,7 @@ import "./style.css";
 
 const REM_TONE: Record<string, string> = { wait: "warn", ok: "approved", sent: "approved", held: "", plan: "", dispute: "rejected", grace: "" };
 
-function ClientView({ dto, rem }: { dto: ClientViewDto; rem: ReminderDto }) {
+function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; onb: OnbDto }) {
   bindData(dto.data);
   const { t } = useTranslation("client-view");
   const { locale, tx } = useTx();
@@ -33,6 +35,11 @@ function ClientView({ dto, rem }: { dto: ClientViewDto; rem: ReminderDto }) {
   const [draftErr, setDraftErr] = useState<string | null>(null);
   const [flash, setFlash] = useState<string>("");
   const fileRef = useRef<HTMLInputElement>(null);
+  // Whose view: the regular client, or a new client in onboarding (#86) who sees only the documents still requested.
+  const newIds = inOnboarding(onb);
+  const [params] = useSearchParams();
+  const asked = params.get("client");
+  const [viewOf, setViewOf] = useState<string>(asked && isNewClient(asked) && newIds.includes(asked) ? asked : D.CLIENT);
 
   const client = clientById(D.CLIENT);
   const accountant = client.work.who;
@@ -319,6 +326,42 @@ function ClientView({ dto, rem }: { dto: ClientViewDto; rem: ReminderDto }) {
     );
   };
 
+  // ---- A new client in onboarding: the document requests of stage 4 as their to-dos (read from /api/client-onboarding) ----
+  const onbSide = (id: NewClientId) => {
+    const reqs = clientRequests(onb, id);
+    const open = reqs.filter((r) => r.status !== "done"), got = reqs.filter((r) => r.status === "done");
+    const who = NEW_CLIENTS.find((c) => c.id === id)!.contact;
+    const style = { "--cv-accent": D.FIRM.accent, "--cv-accent-dark": D.FIRM.accentDark } as CSSProperties;
+    return (
+      <div className="cv-client" style={style} data-onb-view={id}>
+        <header className="cv-brand">
+          <span className="cv-logo" aria-hidden="true">{D.FIRM.initials}</span>
+          <div><strong>{tx(D.FIRM.name)}</strong><small>{t("brandFor", { client: tx(clientName(id)) })}</small></div>
+        </header>
+        <p className="cv-hello"><b>{t("hello", { name: tx(who.split(" ")[0]) })}</b> {t("onb.lead")}</p>
+        <section className="card cv-sec" aria-labelledby="cv-onb-h">
+          <h3 id="cv-onb-h">{t("onb.todoTitle")}</h3>
+          {open.length === 0 && <p className="muted">{t("onb.none")}</p>}
+          <ul className="cv-list">
+            {open.map((r) => (
+              <li key={r.task} className="cv-item" data-onb-req={r.task}>
+                <p><strong>{t(`client-onboarding:task.${r.task}`)}</strong></p>
+                <p className="small">{t("onb.due", { date: day(r.due) })}{r.late && <> · <span className="tag warn">{t("onb.late")}</span></>}</p>
+              </li>
+            ))}
+          </ul>
+          {got.length > 0 && (
+            <ul className="cv-list cv-done-list">
+              {got.map((r) => <li key={r.task} className="cv-item done"><p><span className="tag approved">{t("onb.received")}</span> {t(`client-onboarding:task.${r.task}`)}</p></li>)}
+            </ul>
+          )}
+          <p className="muted small">{t("onb.note")}</p>
+        </section>
+        <p className="small"><ModuleLink slug="client-onboarding">{t("onb.firmLink")}</ModuleLink></p>
+      </div>
+    );
+  };
+
   const auditRows = (): AuditRow[] => log.map((e, n): AuditRow => {
     const time = stamp(e.at);
     const base = { key: String(n), time, action: e.action, actionLabel: t(`audit.${e.action}`), by: who(e.side) };
@@ -350,9 +393,20 @@ function ClientView({ dto, rem }: { dto: ClientViewDto; rem: ReminderDto }) {
       <main className="cv">
         <h1 className="page-title">{t("title")}</h1>
         <p className="lead">{t("lead")}</p>
-        {toggle}
-        <p className="cv-flash" role="status" aria-live="polite">{flash}</p>
-        {side === "client" ? clientSide() : firmSide()}
+        {newIds.length > 0 && (
+          <div className="cv-field cv-whose">
+            <label htmlFor="cv-whose">{t("onb.pick")}</label>
+            <select id="cv-whose" value={viewOf} data-view-of onChange={(e) => { setViewOf(e.target.value); setFlash(""); }}>
+              <option value={D.CLIENT}>{tx(client.name)}</option>
+              {newIds.map((id) => <option key={id} value={id}>{tx(clientName(id))} ({t("onb.newTag")})</option>)}
+            </select>
+          </div>
+        )}
+        {isNewClient(viewOf) ? onbSide(viewOf) : <>
+          {toggle}
+          <p className="cv-flash" role="status" aria-live="polite">{flash}</p>
+          {side === "client" ? clientSide() : firmSide()}
+        </>}
         <AuditLog rows={auditRows()} title={t("audit.title")} lead={t("audit.lead")} empty={t("audit.empty")} />
       </main>
       <footer><span>{t("footer")}</span></footer>
@@ -361,6 +415,6 @@ function ClientView({ dto, rem }: { dto: ClientViewDto; rem: ReminderDto }) {
 }
 
 export default function ClientViewScreen() {
-  const load = () => Promise.all([api.clientView.get(), api.paymentReminders.get()]);
-  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem]) => <ClientView dto={dto} rem={rem} />}</ApiScreen>);
+  const load = () => Promise.all([api.clientView.get(), api.paymentReminders.get(), api.clientOnboarding.get()]);
+  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem, onb]) => <ClientView dto={dto} rem={rem} onb={onb} />}</ApiScreen>);
 }

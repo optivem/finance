@@ -36,7 +36,9 @@
     "cfo-dashboard": "CFO-Dashboard",
     "automation-map": "Automatisierungslandkarte",
     "integrations": "Integrationen",
-    "client-view": "Mandantenansicht"
+    "client-view": "Mandantenansicht",
+    "client-setup": "Mandanten-Einrichtung",
+    "client-onboarding": "Mandantenaufnahme"
   },
   "clients": {
     "c1": {

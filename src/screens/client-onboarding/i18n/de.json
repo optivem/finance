@@ -1,0 +1,137 @@
+{
+  "appName": "Mandantenaufnahme",
+  "steps": ["Mandanten", "Ablauf", "Entscheidungsprotokoll"],
+  "s0Title": "Mandanten in der Aufnahme",
+  "s0Lead": "Jeder neue Mandant, vom unterschriebenen Auftrag bis zum ersten abgeschlossenen Monat: in welcher Phase er ist, wie weit er ist und was blockiert, überfällig oder beim Mandanten offen ist.",
+  "s1Title": "Ablauf der Aufnahme",
+  "s1Lead": "Sechs Phasen, jede eine kurze Checkliste. Haken Sie eine Aufgabe ab, wenn sie erledigt ist, markieren Sie sie als beim Mandanten offen oder als blockiert mit Grund, und weisen Sie sie bei Bedarf neu zu. Mit der letzten Phase gilt der Mandant als aufgenommen.",
+  "s2Title": "Entscheidungsprotokoll",
+  "s2Lead": "Jedes Abhaken, jede Blockierung, Neuzuweisung und Risikoeinstufung, mit Zeitpunkt und Person.",
+  "listTitle": "Neue Mandanten",
+  "open": "Öffnen",
+  "since": "Beginn {{date}}",
+  "days_one": "{{count}} Tag",
+  "days_other": "{{count}} Tage",
+  "leadBy": "Aufnahme geleitet von {{name}}",
+  "stageN": "Phase {{n}}: {{name}}",
+  "onboarded": "Aufgenommen",
+  "onboardedOn": "am {{date}}, nach {{days}}.",
+  "late": "überfällig",
+  "clientSees": "Für den Mandanten sichtbar",
+  "doneLabel": "Erledigt",
+  "statusLabel": "Status",
+  "reasonLabel": "Grund",
+  "ownerLabel": "Zuständig",
+  "k": {
+    "active": "Mandanten in der Aufnahme",
+    "avg": "Durchschnittliche Tage bis zur Aufnahme",
+    "waiting": "Aufgaben beim Mandanten offen",
+    "overdue": "Überfällige Aufgaben"
+  },
+  "flag": {
+    "blocked_one": "{{count}} blockiert",
+    "blocked_other": "{{count}} blockiert",
+    "late_one": "{{count}} überfällig",
+    "late_other": "{{count}} überfällig",
+    "waiting_one": "{{count}} beim Mandanten",
+    "waiting_other": "{{count}} beim Mandanten"
+  },
+  "cols": {
+    "client": "Mandant",
+    "progress": "Fortschritt",
+    "stage": "Phase",
+    "days": "Tage seit Beginn",
+    "lead": "Leitung",
+    "task": "Aufgabe",
+    "due": "Fällig",
+    "status": "Status"
+  },
+  "st": {
+    "todo": "Offen",
+    "waiting": "Beim Mandanten offen",
+    "done": "Erledigt",
+    "blocked": "Blockiert"
+  },
+  "act": {
+    "todo": "Wieder geöffnet",
+    "waiting": "Beim Mandanten offen",
+    "done": "Erledigt",
+    "blocked": "Blockiert",
+    "reassigned": "Neu zugewiesen",
+    "risk": "Risikoeinstufung",
+    "onboarded": "Aufgenommen",
+    "reopened": "Aufnahme wieder geöffnet"
+  },
+  "role": {
+    "partner": "Partnerin",
+    "accountant": "Aufnahme-Buchhalterin",
+    "client": "Mandant"
+  },
+  "blockReasons": ["Dokument fehlt", "Warten auf den bisherigen Steuerberater", "Eigentumsnachweise unklar", "Mandant nicht erreichbar"],
+  "stage": {
+    "engage": { "title": "Auftrag", "lead": "Angebot, unterschriebenes Auftragsschreiben, Leistungen und Honorar." },
+    "kyc": { "title": "Sorgfaltspflichten (Geldwäsche/KYC)", "lead": "Simuliert mit erfundenen Personen und Firmen: Hier werden keine echten Ausweisnummern erfasst." },
+    "handover": { "title": "Übergabe vom bisherigen Berater", "lead": "Eröffnungssalden, letzter Jahresabschluss, offene Posten und welche Steuererklärungen schon abgegeben sind." },
+    "docs": { "title": "Unterlagen und Zugänge vom Mandanten", "lead": "Jede Anfrage ist eine Aufgabe, die der Mandant in seiner eigenen Ansicht sieht." },
+    "setup": { "title": "Systemeinrichtung", "lead": "Verbindungen, Zuordnung und Steuerregeln, erledigt im Assistenten der Mandanten-Einrichtung." },
+    "first": { "title": "Erster Monat", "lead": "Erste Umsatzsteuer-Voranmeldung, erster Monatsabschluss und ein Abstimmungsgespräch. Danach ist der Mandant aufgenommen." }
+  },
+  "task": {
+    "e1": "Angebot versandt",
+    "e2": "Auftragsschreiben unterschrieben",
+    "e3": "Leistungen vereinbart",
+    "e4": "Monatshonorar vereinbart",
+    "k1": "Unternehmen im Handelsregister identifiziert",
+    "k2": "Wirtschaftlich Berechtigte erfasst",
+    "k3": "Risikoeinstufung festgelegt",
+    "k4": "Sanktionslistenprüfung",
+    "h1": "Eröffnungssalden erhalten",
+    "h2": "Letzter Jahresabschluss erhalten",
+    "h3": "Offene Posten übergeben",
+    "h4": "Abgegebene Steuererklärungen aufgelistet",
+    "d1": "Kontoauszüge seit Jahresbeginn",
+    "d2": "Zugang zur SEF E-Rechnung",
+    "d3": "Verträge mit den wichtigsten Kunden und Lieferanten",
+    "s1": "Verbindungen eingerichtet und getestet",
+    "s2": "Konten und Steuerkennzeichen zugeordnet",
+    "s3": "Steuerregeln geprüft",
+    "f1": "Erste Umsatzsteuer-Voranmeldung abgegeben",
+    "f2": "Erster Monatsabschluss erledigt",
+    "f3": "Abstimmungsgespräch mit dem Mandanten"
+  },
+  "services": "Leistungen",
+  "service": {
+    "bookkeeping": "Buchhaltung",
+    "vat": "Umsatzsteuererklärungen",
+    "payroll": "Lohnabrechnung"
+  },
+  "fee": "Honorar",
+  "perMonth": "pro Monat",
+  "kyc": {
+    "owners": "Wirtschaftlich Berechtigte (erfunden)",
+    "country": "Wo der Mandant tätig ist",
+    "countryOpt": { "home": "Nur in Serbien", "eu": "Auch in der EU", "other": "Auch außerhalb der EU" },
+    "cash": "Bargeldintensives Geschäft",
+    "cashOpt": { "false": "Nein", "true": "Ja" },
+    "structure": "Eigentümerstruktur",
+    "structureOpt": { "simple": "Einfach, inländische Eigentümer", "holding": "Über eine Holding", "foreign": "Über eine ausländische Gesellschaft" },
+    "rating": "Risikoeinstufung",
+    "sanctions": "Sanktionslistenprüfung: kein Treffer (simuliert, immer dasselbe Ergebnis)",
+    "note": "Die Einstufung folgt aus den drei Antworten. Jede Änderung wird protokolliert."
+  },
+  "risk": {
+    "low": "Niedrig",
+    "medium": "Mittel",
+    "high": "Hoch"
+  },
+  "docsNote": "Offene Anfragen erscheinen als Aufgaben in der Mandantenansicht.",
+  "openClientView": "Mandantenansicht öffnen",
+  "setupNote": "Die Einrichtung selbst erfolgt im Assistenten der Mandanten-Einrichtung.",
+  "openSetup": "Mandanten-Einrichtung öffnen",
+  "firstNote": "Wenn die letzte Aufgabe hier erledigt ist, gilt der Mandant als aufgenommen.",
+  "audit": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jede Änderung an einer Aufnahmeaufgabe, neueste zuerst.",
+    "empty": "Noch keine Änderungen."
+  }
+}

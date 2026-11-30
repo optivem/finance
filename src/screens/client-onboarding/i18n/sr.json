@@ -1,0 +1,141 @@
+{
+  "appName": "Uvođenje klijenata",
+  "steps": ["Klijenti", "Tok uvođenja", "Dnevnik odluka"],
+  "s0Title": "Klijenti u uvođenju",
+  "s0Lead": "Svaki novi klijent, od potpisanog ugovora do prvog zaključenog meseca: u kojoj je fazi, koliko je urađeno i šta je zaustavljeno, kasni ili čeka klijenta.",
+  "s1Title": "Tok uvođenja",
+  "s1Lead": "Šest faza, svaka kratka kontrolna lista. Označite zadatak kada je urađen, označite da čeka klijenta ili da je zaustavljen uz razlog, i po potrebi ga dodelite drugom. Kada se završi poslednja faza, klijent je uveden.",
+  "s2Title": "Dnevnik odluka",
+  "s2Lead": "Svako označavanje, zaustavljanje, nova dodela i procena rizika, sa vremenom i osobom.",
+  "listTitle": "Novi klijenti",
+  "open": "Otvori",
+  "since": "početak {{date}}",
+  "days_one": "{{count}} dan",
+  "days_few": "{{count}} dana",
+  "days_other": "{{count}} dana",
+  "leadBy": "Uvođenje vodi {{name}}",
+  "stageN": "Faza {{n}}: {{name}}",
+  "onboarded": "Uveden",
+  "onboardedOn": "dana {{date}}, posle {{days}}.",
+  "late": "kasni",
+  "clientSees": "Klijent ovo vidi",
+  "doneLabel": "Urađeno",
+  "statusLabel": "Stanje",
+  "reasonLabel": "Razlog",
+  "ownerLabel": "Zaduženo lice",
+  "k": {
+    "active": "Klijenti u uvođenju",
+    "avg": "Prosečno dana do uvođenja",
+    "waiting": "Zadaci koji čekaju klijente",
+    "overdue": "Zadaci koji kasne"
+  },
+  "flag": {
+    "blocked_one": "{{count}} zaustavljen",
+    "blocked_few": "{{count}} zaustavljena",
+    "blocked_other": "{{count}} zaustavljenih",
+    "late_one": "{{count}} kasni",
+    "late_few": "{{count}} kasne",
+    "late_other": "{{count}} kasni",
+    "waiting_one": "{{count}} čeka klijenta",
+    "waiting_few": "{{count}} čekaju klijenta",
+    "waiting_other": "{{count}} čeka klijenta"
+  },
+  "cols": {
+    "client": "Klijent",
+    "progress": "Napredak",
+    "stage": "Faza",
+    "days": "Dana od početka",
+    "lead": "Vodi",
+    "task": "Zadatak",
+    "due": "Rok",
+    "status": "Stanje"
+  },
+  "st": {
+    "todo": "Za uraditi",
+    "waiting": "Čeka klijenta",
+    "done": "Urađeno",
+    "blocked": "Zaustavljeno"
+  },
+  "act": {
+    "todo": "Ponovo otvoreno",
+    "waiting": "Čeka klijenta",
+    "done": "Urađeno",
+    "blocked": "Zaustavljeno",
+    "reassigned": "Dodeljeno drugom",
+    "risk": "Procena rizika",
+    "onboarded": "Uveden",
+    "reopened": "Uvođenje ponovo otvoreno"
+  },
+  "role": {
+    "partner": "Partnerka",
+    "accountant": "Računovođa za uvođenje",
+    "client": "klijent"
+  },
+  "blockReasons": ["Nedostaje dokument", "Čeka se prethodni računovođa", "Nejasni dokazi o vlasništvu", "Klijent nije dostupan"],
+  "stage": {
+    "engage": { "title": "Ugovor", "lead": "Ponuda, potpisan ugovor o vođenju knjiga, usluge i naknada." },
+    "kyc": { "title": "Poznavanje klijenta (SPN)", "lead": "Simulacija sa izmišljenim osobama i preduzećima: ovde se ne unose pravi lični brojevi." },
+    "handover": { "title": "Preuzimanje od prethodnog računovođe", "lead": "Početna stanja, poslednji godišnji račun, otvorene stavke i koje su poreske prijave već podnete." },
+    "docs": { "title": "Dokumenti i pristupi od klijenta", "lead": "Svaki zahtev je zadatak koji klijent vidi u svom prikazu." },
+    "setup": { "title": "Podešavanje sistema", "lead": "Veze, mapiranje i poreska pravila, kroz vodič za podešavanje klijenta." },
+    "first": { "title": "Prvi mesec", "lead": "Prva PDV prijava podneta, prvi zaključak meseca i razgovor sa klijentom. Tada je klijent uveden." }
+  },
+  "task": {
+    "e1": "Ponuda poslata",
+    "e2": "Ugovor potpisan",
+    "e3": "Usluge dogovorene",
+    "e4": "Mesečna naknada dogovorena",
+    "k1": "Preduzeće utvrđeno u registru APR",
+    "k2": "Stvarni vlasnici evidentirani",
+    "k3": "Procena rizika određena",
+    "k4": "Provera sankcija",
+    "h1": "Početna stanja primljena",
+    "h2": "Poslednji godišnji račun primljen",
+    "h3": "Otvorene stavke preuzete",
+    "h4": "Spisak podnetih poreskih prijava",
+    "d1": "Izvodi banke od početka godine",
+    "d2": "Pristup SEF-u",
+    "d3": "Ugovori sa glavnim kupcima i dobavljačima",
+    "s1": "Veze podešene i testirane",
+    "s2": "Konta i poreske šifre mapirani",
+    "s3": "Poreska pravila proverena",
+    "f1": "Prva PDV prijava podneta",
+    "f2": "Prvi zaključak meseca urađen",
+    "f3": "Razgovor sa klijentom"
+  },
+  "services": "Usluge",
+  "service": {
+    "bookkeeping": "vođenje knjiga",
+    "vat": "PDV prijave",
+    "payroll": "obračun zarada"
+  },
+  "fee": "Naknada",
+  "perMonth": "mesečno",
+  "kyc": {
+    "owners": "Stvarni vlasnici (izmišljeni)",
+    "country": "Gde klijent posluje",
+    "countryOpt": { "home": "Samo u Srbiji", "eu": "I u EU", "other": "I van EU" },
+    "cash": "Posao sa mnogo gotovine",
+    "cashOpt": { "false": "Ne", "true": "Da" },
+    "structure": "Vlasnička struktura",
+    "structureOpt": { "simple": "Jednostavna, domaći vlasnici", "holding": "Preko holding društva", "foreign": "Preko stranog društva" },
+    "rating": "Procena rizika",
+    "sanctions": "Provera sankcija: nema poklapanja (simulacija, uvek isti rezultat)",
+    "note": "Procena sledi iz tri odgovora. Svaka promena se beleži."
+  },
+  "risk": {
+    "low": "Nizak",
+    "medium": "Srednji",
+    "high": "Visok"
+  },
+  "docsNote": "Otvoreni zahtevi se prikazuju kao zadaci u prikazu za klijenta.",
+  "openClientView": "Otvori prikaz za klijenta",
+  "setupNote": "Samo podešavanje se radi u vodiču za podešavanje klijenta.",
+  "openSetup": "Otvori podešavanje klijenta",
+  "firstNote": "Kada se ovde završi poslednji zadatak, klijent se označava kao uveden.",
+  "audit": {
+    "title": "Dnevnik odluka",
+    "lead": "Svaka promena zadatka uvođenja, najnovije prvo.",
+    "empty": "Još nema promena."
+  }
+}

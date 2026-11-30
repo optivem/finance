@@ -145,5 +145,17 @@
     "a": {
       "q0": "Oui, sur le compte en EUR, comme d'habitude."
     }
+  },
+  "onb": {
+    "pick": "Afficher l'espace de",
+    "newTag": "nouveau client",
+    "lead": "Bienvenue. Pour commencer à tenir votre comptabilité, il nous manque encore les documents ci-dessous.",
+    "todoTitle": "Documents que nous attendons de vous",
+    "due": "Merci avant le {{date}}",
+    "late": "en retard",
+    "received": "Reçu",
+    "none": "Nous avons tout ce qu'il nous faut. Merci !",
+    "note": "Envoyez-les par e-mail ou déposez-les au cabinet ; votre comptable coche chaque document à sa réception.",
+    "firmLink": "Pour le cabinet : ouvrir l'intégration des clients"
   }
 }

@@ -1,0 +1,184 @@
+{
+  "appName": "Mandanten-Einrichtung",
+  "pickExisting": "Mandanten",
+  "pickNew": "Neue Mandanten (Aufnahme)",
+  "prepared": "Vorbereitetes Beispiel",
+  "newClient": "Neuer Mandant",
+  "unsaved": "Nicht gespeicherte Änderungen",
+  "savedTag": "Gespeichert",
+  "notSaved": "Noch nicht gespeichert",
+  "saveStep": "Diesen Schritt speichern",
+  "savedFlash": "{{step}} gespeichert. Die Änderung steht im Entscheidungsprotokoll.",
+  "required": "Name und USt-IdNr. sind Pflichtfelder.",
+  "default": "Standard",
+  "off": "nicht verbunden",
+  "stepName": {
+    "company": "Unternehmen",
+    "connections": "Verbindungen",
+    "mapping": "Zuordnung",
+    "tax": "Steuerregeln",
+    "summary": "Übersicht"
+  },
+  "s0Title": "Unternehmen",
+  "s0Lead": "Wer der Mandant ist und welche Länderregeln gelten. Das Land bestimmt den Standard für Meldezeitraum, Währung und Umsatzsteuersätze in den folgenden Schritten.",
+  "f": {
+    "name": "Firmenname",
+    "country": "Land",
+    "vatNo": "USt-IdNr.",
+    "period": "Voranmeldungszeitraum",
+    "currency": "Währung",
+    "method": "Art der Verbindung",
+    "freq": "Wie oft"
+  },
+  "countryHint": "Ein Wechsel des Landes setzt Meldezeitraum und Währung auf die Standardwerte dieses Landes zurück.",
+  "vatHint": "Erfundene Nummer für die Demo; es wird nichts abgefragt.",
+  "period": {
+    "monthly": "Monatlich",
+    "quarterly": "Vierteljährlich"
+  },
+  "s1Title": "Verbindungen",
+  "s1Lead": "Kreuzen Sie die Systeme an, die der Mandant bereits nutzt. Wählen Sie für jedes, wie und wie oft es verbunden wird, und testen Sie dann die Verbindung.",
+  "simNote": "Simuliert: Es wird keine Verbindung zu einem echten System aufgebaut. Jeder Test liefert ein festgelegtes Ergebnis, so wie eine erste Verbindung in der Praxis oft verläuft.",
+  "noPasswords": "Den Zugang erteilt der Mandant in seinem eigenen System (ein technischer Benutzer mit Leserechten oder ein von ihm erstelltes Token). Diese Seite fragt nie nach Passwörtern.",
+  "sys": {
+    "bank": "Bank (Kontoauszüge)",
+    "sef": "SEF E-Rechnung"
+  },
+  "kind": {
+    "erp": "Buchhaltung oder ERP",
+    "bank": "Bank",
+    "sef": "E-Rechnung"
+  },
+  "method": {
+    "api": "API",
+    "file": "Dateiexport",
+    "schedule": "Geplanter Import"
+  },
+  "freq": {
+    "hourly": "Stündlich",
+    "daily": "Täglich",
+    "weekly": "Wöchentlich",
+    "monthly": "Monatlich"
+  },
+  "testBtn": "Verbindung testen",
+  "testing": "Test läuft…",
+  "notTested": "Noch nicht getestet.",
+  "notTestedTag": "Nicht getestet",
+  "test": {
+    "okTag": "Verbindung OK",
+    "errTag": "Fehler",
+    "ok": {
+      "erp": "Testabruf: 20 Rechnungen und der Kontenplan, nichts geändert.",
+      "bank": "Testabruf: der letzte Kontoauszug, 31 Zeilen.",
+      "sef": "Testabruf: 14 E-Rechnungen der letzten 7 Tage."
+    },
+    "noRead": "{{system}}: Der Benutzer hat keine Leserechte für die Rechnungen.",
+    "noReadFix": "Bitten Sie den Administrator des Mandanten, dem technischen Benutzer Leserechte für Rechnungen zu geben, und testen Sie erneut.",
+    "noFile": "{{system}}: Im vereinbarten Ordner wurde keine Datei gefunden.",
+    "noFileFix": "Bitten Sie den Mandanten, den ersten Export im gemeinsamen Ordner abzulegen, und testen Sie erneut."
+  },
+  "s2Title": "Zuordnung",
+  "s2Lead": "Die Steuerkennzeichen und Konten des Mandanten, unseren Standardwerten zugeordnet. Eindeutige Treffer werden selbst übernommen; die unklaren warten auf Sie.",
+  "mapGuard": "Die KI schlägt jede Zuordnung mit Begründung und Konfidenz vor. Zuordnungen unter 80 % werden erst übernommen, wenn eine Person sie bestätigt oder ein anderes Kennzeichen wählt.",
+  "kAuto": "Automatisch zugeordnet",
+  "kToConfirm": "Zu bestätigen",
+  "kTemplate": "Vorlage",
+  "family": {
+    "sap": "SAP-Steuerkennzeichen",
+    "bc": "Business-Central-Buchungsgruppen",
+    "generic": "Tabellenspalten"
+  },
+  "mc": {
+    "theirs": "Ihr Kennzeichen",
+    "status": "Status",
+    "reason": "Warum",
+    "ours": "Unser Kennzeichen"
+  },
+  "mst": {
+    "open": "Zu bestätigen",
+    "auto": "Vorgeschlagen",
+    "confirmed": "Bestätigt",
+    "changed": "Geändert"
+  },
+  "reason": {
+    "same": "Gleicher Name und gleiche Kontoart wie bei uns.",
+    "rate": "Gleicher Satz und gleiche Richtung (Einkauf oder Verkauf).",
+    "ambig": "Der Mandant hat zwei Bankkonten; dieses könnte jedes davon sein.",
+    "foreign": "Kein direkter Treffer: Das Kennzeichen deckt Auslands- oder steuerfreie Vorgänge ab."
+  },
+  "confirm": "Bestätigen",
+  "std": {
+    "pv20": "Vorsteuer 20 %",
+    "pv10": "Vorsteuer 10 %",
+    "ov20": "Umsatzsteuer 20 %",
+    "ov10": "Umsatzsteuer 10 %",
+    "rc": "Umsatzsteuer im Reverse-Charge",
+    "ex0": "Steuerfrei oder Nullsatz",
+    "cust": "Kunden, Inland",
+    "supp": "Lieferanten, Inland",
+    "bank": "Bank, Girokonto",
+    "rev": "Umsatzerlöse, Inland"
+  },
+  "s3Title": "Steuerregeln",
+  "s3Lead": "Das Länderpaket gilt wie veröffentlicht. Hat der Mandant eine Sondervereinbarung, legen Sie eine Abweichung fest: Sie steht neben dem Standardwert, den sie ersetzt.",
+  "packTitle": "Länderpaket: {{country}}",
+  "packLead": "Jede Abweichung ändert nur die Berechnungen dieses Mandanten; das Paket selbst bleibt wie veröffentlicht.",
+  "ovr": {
+    "standard": "Regelsteuersatz",
+    "reduced": "Ermäßigter Steuersatz",
+    "rounding": "Rundung der Umsatzsteuer"
+  },
+  "round": {
+    "invoice": "Je Rechnung",
+    "line": "Je Zeile"
+  },
+  "defaultIs": "Standard: {{v}}",
+  "clientValue": "Für diesen Mandanten",
+  "useDefault": "Standard verwenden ({{v}})",
+  "overrideTag": "Abweichung",
+  "replaces": "{{v}} statt {{d}}",
+  "filing": "Meldezeitraum",
+  "packSays": "Standard des Pakets: {{v}}",
+  "vatReturn": "Umsatzsteuererklärung",
+  "vatReads": "Nach dem Speichern werden die Zahlen dieses Mandanten auf dieser Seite mit diesen Regeln neu berechnet:",
+  "vatLaterNew": "Neuer Mandant: Die Umsatzsteuer-Seite übernimmt diese Regeln, sobald der erste Zeitraum gebucht ist.",
+  "demoRates": "Die Sätze sind Demodaten, keine Steuerberatung.",
+  "s4Title": "Übersicht",
+  "s4Lead": "Was für diesen Mandanten eingerichtet ist, was noch offen ist und woher jede Seite der Demo ihre Daten liest.",
+  "kSteps": "Gespeicherte Schritte",
+  "kTests": "Verbindungen erfolgreich getestet",
+  "kOverrides": "Steuerliche Abweichungen",
+  "readyYes": "Bereit: Der Mandant kann starten",
+  "readyNo": "Vor dem Start noch offen",
+  "openStep": "Schritt „{{step}}“ speichern",
+  "openNoSystems": "Mindestens ein System auswählen",
+  "openUntested_one": "{{count}} Verbindung noch nicht getestet",
+  "openUntested_other": "{{count}} Verbindungen noch nicht getestet",
+  "openFailed_one": "{{count}} Verbindungstest fehlgeschlagen",
+  "openFailed_other": "{{count}} Verbindungstests fehlgeschlagen",
+  "openRows_one": "{{count}} Zuordnung zu bestätigen",
+  "openRows_other": "{{count}} Zuordnungen zu bestätigen",
+  "noSystems": "Noch kein System ausgewählt.",
+  "mapSum": "{{n}} Zeilen aus der Vorlage „{{family}}“, davon {{open}} noch zu bestätigen.",
+  "taxSum": "Länderpaket: {{country}}.",
+  "noOverrides": "Keine Abweichungen: Das Paket gilt wie veröffentlicht.",
+  "readsTitle": "Woher jede Seite liest",
+  "readsLead": "Für jeden Mandanten dieselben Seiten; nur die Quellen unterscheiden sich. Fehlt eine Quelle, werden die Daten von Hand erfasst.",
+  "rc": {
+    "screen": "Seite",
+    "from": "Liest aus",
+    "rules": "Steuerregeln"
+  },
+  "byHand": "{{what}}: von Hand erfasst",
+  "rulesYes_one": "Paket {{country}}, {{count}} Abweichung",
+  "rulesYes_other": "Paket {{country}}, {{count}} Abweichungen",
+  "rulesNo": "Nicht verwendet",
+  "audit": {
+    "title": "Entscheidungsprotokoll",
+    "lead": "Jeder gespeicherte Schritt und jeder Verbindungstest, mit den Änderungen. Neueste zuerst.",
+    "empty": "Noch nichts gespeichert.",
+    "saved": "Gespeichert",
+    "tested": "Getestet",
+    "noChange": "ohne Änderungen gespeichert"
+  }
+}

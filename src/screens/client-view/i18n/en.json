@@ -145,5 +145,17 @@
     "a": {
       "q0": "Yes, to the EUR account, as usual."
     }
+  },
+  "onb": {
+    "pick": "Show the view of",
+    "newTag": "new client",
+    "lead": "Welcome. To start keeping your books, we still need the documents below.",
+    "todoTitle": "Documents we need from you",
+    "due": "Please by {{date}}",
+    "late": "overdue",
+    "received": "Received",
+    "none": "We have everything we need. Thank you!",
+    "note": "Send them by email or bring them to the office; your accountant ticks each one off when it arrives.",
+    "firmLink": "For the accountant: open client onboarding"
   }
 }

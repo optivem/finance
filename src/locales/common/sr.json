@@ -36,7 +36,9 @@
     "cfo-dashboard": "Kontrolna tabla finansijskog direktora",
     "automation-map": "Mapa automatizacije",
     "integrations": "Povezivanje sa sistemima",
-    "client-view": "Pogled klijenta"
+    "client-view": "Pogled klijenta",
+    "client-setup": "Podešavanje klijenta",
+    "client-onboarding": "Uvođenje klijenata"
   },
   "clients": {
     "c1": {

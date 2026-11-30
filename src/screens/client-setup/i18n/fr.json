@@ -1,0 +1,184 @@
+{
+  "appName": "Paramétrage client",
+  "pickExisting": "Clients",
+  "pickNew": "Nouveaux clients (intégration)",
+  "prepared": "Exemple préparé",
+  "newClient": "Nouveau client",
+  "unsaved": "Modifications non enregistrées",
+  "savedTag": "Enregistré",
+  "notSaved": "Pas encore enregistré",
+  "saveStep": "Enregistrer cette étape",
+  "savedFlash": "{{step}} enregistré. La modification figure dans le journal des décisions.",
+  "required": "Le nom et le numéro de TVA sont obligatoires.",
+  "default": "par défaut",
+  "off": "non connecté",
+  "stepName": {
+    "company": "Société",
+    "connections": "Connexions",
+    "mapping": "Correspondances",
+    "tax": "Règles fiscales",
+    "summary": "Synthèse"
+  },
+  "s0Title": "Société",
+  "s0Lead": "Qui est le client et quelles règles nationales s'appliquent. Le pays fixe la période de déclaration, la devise et les taux de TVA par défaut des étapes suivantes.",
+  "f": {
+    "name": "Raison sociale",
+    "country": "Pays",
+    "vatNo": "Numéro de TVA",
+    "period": "Période de déclaration de TVA",
+    "currency": "Devise",
+    "method": "Mode de connexion",
+    "freq": "Fréquence"
+  },
+  "countryHint": "Changer de pays remet la période de déclaration et la devise aux valeurs par défaut de ce pays.",
+  "vatHint": "Numéro inventé pour la démo ; rien n'est vérifié.",
+  "period": {
+    "monthly": "Mensuelle",
+    "quarterly": "Trimestrielle"
+  },
+  "s1Title": "Connexions",
+  "s1Lead": "Cochez les systèmes dont le client dispose déjà. Pour chacun, choisissez le mode et la fréquence de connexion, puis testez la connexion.",
+  "simNote": "Simulé : rien ne se connecte à un système réel. Chaque test donne un résultat prévu d'avance, comme se passe souvent une première connexion.",
+  "noPasswords": "L'accès est accordé par le client dans son propre système (un utilisateur technique en lecture seule ou un jeton qu'il crée). Cette page ne demande jamais de mot de passe.",
+  "sys": {
+    "bank": "Banque (relevés)",
+    "sef": "Facturation électronique SEF"
+  },
+  "kind": {
+    "erp": "Comptabilité ou ERP",
+    "bank": "Banque",
+    "sef": "Facture électronique"
+  },
+  "method": {
+    "api": "API",
+    "file": "Export de fichier",
+    "schedule": "Import planifié"
+  },
+  "freq": {
+    "hourly": "Toutes les heures",
+    "daily": "Quotidienne",
+    "weekly": "Hebdomadaire",
+    "monthly": "Mensuelle"
+  },
+  "testBtn": "Tester la connexion",
+  "testing": "Test en cours…",
+  "notTested": "Pas encore testé.",
+  "notTestedTag": "Non testé",
+  "test": {
+    "okTag": "Connexion OK",
+    "errTag": "Erreur",
+    "ok": {
+      "erp": "Lecture test : 20 factures et le plan comptable, rien n'a été modifié.",
+      "bank": "Lecture test : le dernier relevé, 31 lignes.",
+      "sef": "Lecture test : 14 factures électroniques des 7 derniers jours."
+    },
+    "noRead": "{{system}} : l'utilisateur n'a pas les droits de lecture sur les factures.",
+    "noReadFix": "Demandez à l'administrateur du client de donner à l'utilisateur technique l'accès en lecture aux factures, puis testez à nouveau.",
+    "noFile": "{{system}} : aucun fichier trouvé dans le dossier convenu.",
+    "noFileFix": "Demandez au client de déposer le premier export dans le dossier partagé, puis testez à nouveau."
+  },
+  "s2Title": "Correspondances",
+  "s2Lead": "Les codes TVA et les comptes du client, rapprochés de nos codes standard. Les correspondances claires s'appliquent d'elles-mêmes ; les incertaines vous attendent.",
+  "mapGuard": "L'IA propose chaque correspondance avec une raison et un niveau de confiance. Sous 80 %, elle ne s'applique qu'après confirmation par une personne ou le choix d'un autre code.",
+  "kAuto": "Rapprochées automatiquement",
+  "kToConfirm": "À confirmer",
+  "kTemplate": "Modèle",
+  "family": {
+    "sap": "Codes TVA SAP",
+    "bc": "Groupes de comptabilisation Business Central",
+    "generic": "Colonnes de tableur"
+  },
+  "mc": {
+    "theirs": "Leur code",
+    "status": "Statut",
+    "reason": "Pourquoi",
+    "ours": "Notre code"
+  },
+  "mst": {
+    "open": "À confirmer",
+    "auto": "Proposé",
+    "confirmed": "Confirmé",
+    "changed": "Modifié"
+  },
+  "reason": {
+    "same": "Même nom et même type de compte que chez nous.",
+    "rate": "Même taux et même sens (achat ou vente).",
+    "ambig": "Le client a deux comptes bancaires ; celui-ci peut être l'un ou l'autre.",
+    "foreign": "Pas de correspondance directe : le code couvre des opérations étrangères ou à taux zéro."
+  },
+  "confirm": "Confirmer",
+  "std": {
+    "pv20": "TVA déductible 20 %",
+    "pv10": "TVA déductible 10 %",
+    "ov20": "TVA collectée 20 %",
+    "ov10": "TVA collectée 10 %",
+    "rc": "TVA autoliquidée",
+    "ex0": "Exonéré ou taux zéro",
+    "cust": "Clients, marché national",
+    "supp": "Fournisseurs, marché national",
+    "bank": "Banque, compte courant",
+    "rev": "Chiffre d'affaires, marché national"
+  },
+  "s3Title": "Règles fiscales",
+  "s3Lead": "Le pack pays s'applique tel que publié. Si le client a un accord particulier, définissez une dérogation : elle s'affiche à côté de la valeur par défaut qu'elle remplace.",
+  "packTitle": "Pack pays : {{country}}",
+  "packLead": "Chaque dérogation ne modifie que les calculs de ce client ; le pack lui-même reste tel que publié.",
+  "ovr": {
+    "standard": "Taux normal de TVA",
+    "reduced": "Taux réduit de TVA",
+    "rounding": "Arrondi de la TVA"
+  },
+  "round": {
+    "invoice": "Par facture",
+    "line": "Par ligne"
+  },
+  "defaultIs": "Par défaut : {{v}}",
+  "clientValue": "Pour ce client",
+  "useDefault": "Valeur par défaut ({{v}})",
+  "overrideTag": "Dérogation",
+  "replaces": "{{v}} au lieu de {{d}}",
+  "filing": "Période de déclaration",
+  "packSays": "défaut du pack : {{v}}",
+  "vatReturn": "Déclaration de TVA",
+  "vatReads": "Une fois enregistrés, les chiffres de ce client sur cet écran sont recalculés avec ces règles :",
+  "vatLaterNew": "Nouveau client : l'écran TVA reprend ces règles dès que la première période est comptabilisée.",
+  "demoRates": "Les taux sont des données de démo, pas un conseil fiscal.",
+  "s4Title": "Synthèse",
+  "s4Lead": "Ce qui est paramétré pour ce client, ce qui reste ouvert et d'où chaque écran de la démo lira ses données.",
+  "kSteps": "Étapes enregistrées",
+  "kTests": "Connexions testées OK",
+  "kOverrides": "Dérogations fiscales",
+  "readyYes": "Prêt : le client peut démarrer",
+  "readyNo": "Reste à faire avant le démarrage",
+  "openStep": "Enregistrer l'étape « {{step}} »",
+  "openNoSystems": "Choisir au moins un système",
+  "openUntested_one": "{{count}} connexion pas encore testée",
+  "openUntested_other": "{{count}} connexions pas encore testées",
+  "openFailed_one": "{{count}} test de connexion en échec",
+  "openFailed_other": "{{count}} tests de connexion en échec",
+  "openRows_one": "{{count}} correspondance à confirmer",
+  "openRows_other": "{{count}} correspondances à confirmer",
+  "noSystems": "Aucun système choisi pour l'instant.",
+  "mapSum": "{{n}} lignes du modèle « {{family}} », dont {{open}} encore à confirmer.",
+  "taxSum": "Pack pays : {{country}}.",
+  "noOverrides": "Aucune dérogation : le pack s'applique tel que publié.",
+  "readsTitle": "D'où lit chaque écran",
+  "readsLead": "Les mêmes écrans pour chaque client ; seules les sources changent. Si une source manque, les données sont saisies à la main.",
+  "rc": {
+    "screen": "Écran",
+    "from": "Lit depuis",
+    "rules": "Règles fiscales"
+  },
+  "byHand": "{{what}} : saisie manuelle",
+  "rulesYes_one": "Pack {{country}}, {{count}} dérogation",
+  "rulesYes_other": "Pack {{country}}, {{count}} dérogations",
+  "rulesNo": "Non utilisées",
+  "audit": {
+    "title": "Journal des décisions",
+    "lead": "Chaque étape enregistrée et chaque test de connexion, avec ce qui a changé. Les plus récents d'abord.",
+    "empty": "Rien d'enregistré pour l'instant.",
+    "saved": "Enregistré",
+    "tested": "Testé",
+    "noChange": "enregistré sans modification"
+  }
+}

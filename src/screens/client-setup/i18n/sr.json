@@ -1,0 +1,188 @@
+{
+  "appName": "Podešavanje klijenta",
+  "pickExisting": "Klijenti",
+  "pickNew": "Novi klijenti (uvođenje)",
+  "prepared": "Pripremljen primer",
+  "newClient": "Novi klijent",
+  "unsaved": "Nesačuvane izmene",
+  "savedTag": "Sačuvano",
+  "notSaved": "Još nije sačuvano",
+  "saveStep": "Sačuvaj ovaj korak",
+  "savedFlash": "{{step}}: sačuvano. Izmena je upisana u dnevnik odluka.",
+  "required": "Naziv i PIB su obavezni.",
+  "default": "podrazumevano",
+  "off": "nije povezano",
+  "stepName": {
+    "company": "Preduzeće",
+    "connections": "Veze",
+    "mapping": "Mapiranje",
+    "tax": "Poreska pravila",
+    "summary": "Pregled"
+  },
+  "s0Title": "Preduzeće",
+  "s0Lead": "Ko je klijent i koja pravila zemlje važe. Zemlja određuje podrazumevani poreski period, valutu i stope PDV-a za sledeće korake.",
+  "f": {
+    "name": "Naziv preduzeća",
+    "country": "Zemlja",
+    "vatNo": "PIB",
+    "period": "Poreski period za PDV",
+    "currency": "Valuta",
+    "method": "Način povezivanja",
+    "freq": "Koliko često"
+  },
+  "countryHint": "Promena zemlje vraća poreski period i valutu na podrazumevane vrednosti te zemlje.",
+  "vatHint": "Izmišljen broj za demo; ništa se ne proverava.",
+  "period": {
+    "monthly": "Mesečno",
+    "quarterly": "Tromesečno"
+  },
+  "s1Title": "Veze",
+  "s1Lead": "Označite sisteme koje klijent već ima. Za svaki izaberite način i učestalost povezivanja, pa testirajte vezu.",
+  "simNote": "Simulacija: ništa se ne povezuje sa stvarnim sistemom. Svaki test daje unapred zadat rezultat, kako prvo povezivanje često i izgleda.",
+  "noPasswords": "Pristup daje klijent u svom sistemu (tehnički korisnik samo za čitanje ili token koji sam napravi). Ova stranica nikada ne traži lozinke.",
+  "sys": {
+    "bank": "Banka (izvodi)",
+    "sef": "SEF e-fakture"
+  },
+  "kind": {
+    "erp": "Knjigovodstvo ili ERP",
+    "bank": "Banka",
+    "sef": "E-fakture"
+  },
+  "method": {
+    "api": "API veza",
+    "file": "Izvoz fajla",
+    "schedule": "Zakazani uvoz"
+  },
+  "freq": {
+    "hourly": "Svakog sata",
+    "daily": "Dnevno",
+    "weekly": "Nedeljno",
+    "monthly": "Mesečno"
+  },
+  "testBtn": "Testiraj vezu",
+  "testing": "Test u toku…",
+  "notTested": "Još nije testirano.",
+  "notTestedTag": "Nije testirano",
+  "test": {
+    "okTag": "Veza radi",
+    "errTag": "Greška",
+    "ok": {
+      "erp": "Probno čitanje: 20 faktura i kontni plan, ništa nije menjano.",
+      "bank": "Probno čitanje: poslednji izvod, 31 stavka.",
+      "sef": "Probno čitanje: 14 e-faktura iz poslednjih 7 dana."
+    },
+    "noRead": "{{system}}: korisnik nema pravo čitanja faktura.",
+    "noReadFix": "Zamolite administratora klijenta da tehničkom korisniku da pravo čitanja faktura, pa testirajte ponovo.",
+    "noFile": "{{system}}: u dogovorenoj fascikli nema nijednog fajla.",
+    "noFileFix": "Zamolite klijenta da prvi izvoz sačuva u zajedničku fasciklu, pa testirajte ponovo."
+  },
+  "s2Title": "Mapiranje",
+  "s2Lead": "Poreske šifre i konta klijenta, povezani sa našim standardnim. Jasna poklapanja se primenjuju sama; nejasna čekaju vas.",
+  "mapGuard": "AI predlaže svako poklapanje sa razlogom i pouzdanošću. Ispod 80% predlog se ne primenjuje dok ga čovek ne potvrdi ili ne izabere drugu šifru.",
+  "kAuto": "Povezano automatski",
+  "kToConfirm": "Za potvrdu",
+  "kTemplate": "Šablon",
+  "family": {
+    "sap": "SAP poreske šifre",
+    "bc": "Knjižne grupe iz Business Central-a",
+    "generic": "Kolone tabele"
+  },
+  "mc": {
+    "theirs": "Njihova šifra",
+    "status": "Stanje",
+    "reason": "Zašto",
+    "ours": "Naša šifra"
+  },
+  "mst": {
+    "open": "Za potvrdu",
+    "auto": "Predloženo",
+    "confirmed": "Potvrđeno",
+    "changed": "Izmenjeno"
+  },
+  "reason": {
+    "same": "Isti naziv i ista vrsta konta kao kod nas.",
+    "rate": "Ista stopa i isti smer (nabavka ili prodaja).",
+    "ambig": "Klijent ima dva tekuća računa; ovaj može biti bilo koji od njih.",
+    "foreign": "Nema direktnog poklapanja: šifra obuhvata promet sa inostranstvom ili bez PDV-a."
+  },
+  "confirm": "Potvrdi",
+  "std": {
+    "pv20": "Prethodni PDV 20%",
+    "pv10": "Prethodni PDV 10%",
+    "ov20": "Obračunati PDV 20%",
+    "ov10": "Obračunati PDV 10%",
+    "rc": "Interni obračun PDV-a",
+    "ex0": "Oslobođeno ili bez PDV-a",
+    "cust": "Kupci u zemlji",
+    "supp": "Dobavljači u zemlji",
+    "bank": "Tekući račun",
+    "rev": "Prihodi od prodaje u zemlji"
+  },
+  "s3Title": "Poreska pravila",
+  "s3Lead": "Paket zemlje važi onako kako je objavljen. Ako klijent ima poseban dogovor, unesite odstupanje: prikazuje se pored podrazumevane vrednosti koju zamenjuje.",
+  "packTitle": "Paket zemlje: {{country}}",
+  "packLead": "Svako odstupanje menja samo obračune ovog klijenta; sam paket ostaje onakav kakav je objavljen.",
+  "ovr": {
+    "standard": "Opšta stopa PDV-a",
+    "reduced": "Posebna stopa PDV-a",
+    "rounding": "Zaokruživanje PDV-a"
+  },
+  "round": {
+    "invoice": "Po fakturi",
+    "line": "Po stavci"
+  },
+  "defaultIs": "Podrazumevano: {{v}}",
+  "clientValue": "Za ovog klijenta",
+  "useDefault": "Podrazumevano ({{v}})",
+  "overrideTag": "Odstupanje",
+  "replaces": "{{v}} umesto {{d}}",
+  "filing": "Poreski period",
+  "packSays": "podrazumevano u paketu: {{v}}",
+  "vatReturn": "PDV prijava",
+  "vatReads": "Kada sačuvate, brojke ovog klijenta na ovom ekranu se preračunavaju po ovim pravilima:",
+  "vatLaterNew": "Novi klijent: ekran za PDV preuzima ova pravila kada se proknjiži prvi period.",
+  "demoRates": "Stope su demo podaci, a ne poreski savet.",
+  "s4Title": "Pregled",
+  "s4Lead": "Šta je podešeno za ovog klijenta, šta je još otvoreno i odakle će svaki ekran demoa čitati podatke.",
+  "kSteps": "Sačuvani koraci",
+  "kTests": "Uspešno testirane veze",
+  "kOverrides": "Poreska odstupanja",
+  "readyYes": "Spremno: klijent može da počne",
+  "readyNo": "Još otvoreno pre početka rada",
+  "openStep": "Sačuvajte korak „{{step}}“",
+  "openNoSystems": "Izaberite bar jedan sistem",
+  "openUntested_one": "{{count}} veza još nije testirana",
+  "openUntested_few": "{{count}} veze još nisu testirane",
+  "openUntested_other": "{{count}} veza još nije testirano",
+  "openFailed_one": "{{count}} test veze nije prošao",
+  "openFailed_few": "{{count}} testa veze nisu prošla",
+  "openFailed_other": "{{count}} testova veze nije prošlo",
+  "openRows_one": "{{count}} red mapiranja za potvrdu",
+  "openRows_few": "{{count}} reda mapiranja za potvrdu",
+  "openRows_other": "{{count}} redova mapiranja za potvrdu",
+  "noSystems": "Još nije izabran nijedan sistem.",
+  "mapSum": "{{n}} redova iz šablona „{{family}}“, od toga {{open}} još za potvrdu.",
+  "taxSum": "Paket zemlje: {{country}}.",
+  "noOverrides": "Nema odstupanja: paket važi onako kako je objavljen.",
+  "readsTitle": "Odakle čita svaki ekran",
+  "readsLead": "Isti ekrani za svakog klijenta; razlikuju se samo izvori. Gde izvor nedostaje, podaci se unose ručno.",
+  "rc": {
+    "screen": "Ekran",
+    "from": "Čita iz",
+    "rules": "Poreska pravila"
+  },
+  "byHand": "{{what}}: ručni unos",
+  "rulesYes_one": "Paket {{country}}, {{count}} odstupanje",
+  "rulesYes_few": "Paket {{country}}, {{count}} odstupanja",
+  "rulesYes_other": "Paket {{country}}, {{count}} odstupanja",
+  "rulesNo": "Ne koristi",
+  "audit": {
+    "title": "Dnevnik odluka",
+    "lead": "Svaki sačuvan korak i svaki test veze, sa onim što je izmenjeno. Najnovije prvo.",
+    "empty": "Još ništa nije sačuvano.",
+    "saved": "Sačuvano",
+    "tested": "Testirano",
+    "noChange": "sačuvano bez izmena"
+  }
+}

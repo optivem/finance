@@ -12,7 +12,7 @@
   "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
   "summary": {
     "title": "En un coup d'œil",
-    "intro": "Douze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "intro": "Quatorze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
       "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
@@ -84,6 +84,16 @@
         "does": "Donne à chaque client une vue simple sur téléphone : ce qu'il doit envoyer et approuver, ses chiffres clés et les questions de la comptable.",
         "ai": "Aucune : les mêmes données des deux côtés.",
         "gain": "Moins d'allers-retours par e-mail ; le client sait toujours où il en est."
+      },
+      "client-setup": {
+        "does": "Paramètre un client étape par étape : société, connexions à ses systèmes, correspondance des comptes et des codes TVA, dérogations aux règles fiscales.",
+        "ai": "Propose la correspondance des comptes et des codes TVA ; les cas incertains attendent une personne.",
+        "gain": "Un nouveau client relève du paramétrage de la base standard, pas d'un projet de développement."
+      },
+      "client-onboarding": {
+        "does": "Suit chaque nouveau client à travers six étapes, de la lettre de mission signée au premier mois clôturé, avec responsables, échéances et ce qui attend le client.",
+        "ai": "Aucune : une liste de contrôle avec responsables et échéances.",
+        "gain": "L'intégration devient un processus reproductible au statut clair, pas une pile d'e-mails."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -293,6 +303,36 @@
       "value": [
         "Relancer un client par e-mail pour des justificatifs et des approbations prend environ une heure par semaine et par client. Ici, ce sont quelques gestes pour le client et une seule boîte pour la comptable.",
         "Les relances aux clients ne partent qu'après l'accord du client, et chaque approbation est consignée avec son heure."
+      ]
+    },
+    "client-setup": {
+      "title": "Paramétrage client",
+      "what": [
+        "Un court assistant par client : la société et son pays, les systèmes qu'elle utilise déjà et le mode de connexion de chacun, la correspondance de ses comptes et codes TVA avec les nôtres, et tout accord fiscal particulier. Une synthèse montre d'où chaque écran lira ses données.",
+        "C'est important parce qu'un nouveau client doit relever du paramétrage d'une base standard, pas d'un développement sur mesure. Les mêmes écrans servent alors un client sous SAP comme un petit client sur tableur."
+      ],
+      "auto": [
+        "Logiciel : propose les systèmes du schéma des intégrations, teste chaque connexion (simulée ici), suggère les correspondances et applique le pack pays avec les dérogations du client.",
+        "Personne : choisit les systèmes, confirme les correspondances incertaines et décide des dérogations. Chaque étape enregistrée va au journal des décisions."
+      ],
+      "value": [
+        "Paramétrer un client par e-mail et tableurs prend des jours et favorise les erreurs. Ici, ce sont cinq étapes, avec une liste claire de ce qui reste ouvert.",
+        "Une dérogation définie ici, comme un taux réduit particulier, modifie aussitôt les chiffres de TVA de ce client sur l'écran TVA."
+      ]
+    },
+    "client-onboarding": {
+      "title": "Intégration des clients",
+      "what": [
+        "Comment le cabinet accueille un nouveau client, de la lettre de mission signée au premier mois clôturé, en un seul déroulé suivi : mission, vigilance (LCB-FT/KYC), reprise du dossier de l'ancien comptable, documents du client, paramétrage des systèmes et premier mois.",
+        "C'est important parce que l'intégration vit d'ordinaire dans les e-mails et les mémoires. Ici chaque tâche a un responsable et une échéance, et chacun voit ce qui est en retard et ce qui attend le client."
+      ],
+      "auto": [
+        "Logiciel : calcule les échéances à partir de la date de début, signale les tâches en retard ou bloquées, affiche les demandes de documents dans l'espace du client et marque le client comme intégré quand la dernière tâche est faite.",
+        "Personne : coche les tâches, les bloque avec un motif, les réattribue et fixe le niveau de risque. Chaque changement va au journal des décisions."
+      ],
+      "value": [
+        "Une intégration type dure environ deux mois. Voir toutes les tâches ouvertes au même endroit réduit l'attente, surtout pour les documents du client.",
+        "Le cabinet peut montrer pour chaque client qui a vérifié les bénéficiaires et les listes de sanctions, et quand."
       ]
     },
     "overview": {

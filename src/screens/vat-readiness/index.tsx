@@ -24,6 +24,7 @@ import { ApiScreen } from "@/components/ApiScreen";
 import type { Diff, Pair } from "./data";
 import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, effectOf, ledN, manualMin, netAll, openOf, ready, rulesOf, sefN, totalN, type VatExtra, type VatLog } from "./logic";
 import { Privacy } from "./Privacy";
+import { overridesOf } from "@/screens/client-setup/logic";
 import "./style.css";
 
 const NS = "vat-readiness";
@@ -460,6 +461,10 @@ function Readiness({ dto }: { dto: VatDto }) {
   return <ModulePage title={t("appName")} helpTo="/vat-readiness/help/" steps={steps} />;
 }
 
+// Client overrides come from the client setup (#84): an override saved there changes this client's figures here.
+const load = () => Promise.all([api.vatReadiness.get(), api.clientSetup.get()])
+  .then(([dto, setup]): VatDto => ({ ...dto, data: { ...dto.data, OVERRIDES: overridesOf(setup) } }));
+
 export default function VatReadiness() {
-  return moduleRoutes("vat-readiness", <ApiScreen load={api.vatReadiness.get}>{(dto) => <Readiness dto={dto} />}</ApiScreen>);
+  return moduleRoutes("vat-readiness", <ApiScreen load={load}>{(dto) => <Readiness dto={dto} />}</ApiScreen>);
 }
