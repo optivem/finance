@@ -40,7 +40,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const sgn = (n: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
   const M = (n: number, signed = false) => `${signed ? sgn(n / 1e6, 1) : nf(n / 1e6, 1)} ${sr ? "мил." : "M"}`;
-  const hh = (n: number) => `${nf(n, 1)} ${sr ? "х" : "h"}`;
+  const hh = (n: number) => `${nf(n, 1)} ${sr ? "ч" : "h"}`;
   const unitPp = sr ? "п.п." : "pp", unitD = sr ? "дана" : "days";
   const month = (i: number) => t(`months.${i}`);
   const shown = (k: Kpi, v: number) => (k.key === "gm" ? `${nf(v, 1)}%` : k.kind === "d" ? `${nf(v)} ${unitD}` : M(v));

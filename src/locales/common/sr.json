@@ -21,18 +21,18 @@
     "pay": "Obaveze",
     "cash": "Gotovina i banka",
     "tax": "Porezi",
-    "close": "Zaključenje",
+    "close": "Zaključak",
     "ctrl": "Kontroling"
   },
   "modules": {
     "supplier-invoices": "Ulazne fakture",
-    "bank-reconciliation": "Usklađivanje izvoda",
+    "bank-reconciliation": "Usaglašavanje izvoda",
     "expense-checks": "Putni nalozi i troškovi",
     "vat-readiness": "Spremnost PDV prijave",
-    "month-end-close": "Praćenje zatvaranja meseca",
+    "month-end-close": "Praćenje zaključka meseca",
     "journal-entry-testing": "Testiranje knjiženja",
     "roles": "Uloge i limiti odobravanja",
-    "cfo-dashboard": "Dashboard za CFO",
+    "cfo-dashboard": "Kontrolna tabla finansijskog direktora",
     "automation-map": "Mapa automatizacije"
   },
   "clients": {

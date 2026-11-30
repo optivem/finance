@@ -1,24 +1,24 @@
 {
-  "appName": "Praćenje zatvaranja meseca",
+  "appName": "Praćenje zaključka meseca",
   "steps": [
     "Klijenti",
     "Lista zadataka",
     "Prepreke i AI predlozi",
     "Rezultat"
   ],
-  "s0Title": "Zatvaranje novembra 2026 po klijentima",
-  "s0Lead": "Za svakog klijenta vidite koliko je zadataka završeno, koje prepreke stoje na putu i kog radnog dana (RD) se mesec realno zatvara. Cilj je RD+5, a pre automatizacije zatvaranje je trajalo do RD+9.",
+  "s0Title": "Zaključak novembra 2026 po klijentima",
+  "s0Lead": "Za svakog klijenta vidite koliko je zadataka završeno, koje prepreke stoje na putu i kog radnog dana (RD) se mesec realno zaključuje. Cilj je RD+5, a pre automatizacije zaključak meseca je trajao do RD+9.",
   "s0Note": "Stanje na dan 28.11.2026. Radni dani se računaju od 1.12. (RD+1). Zadaci vezani za druge demo module uzimaju status iz njihovih podataka.",
   "kTasks": "Završenih zadataka",
   "kBlockers": "Otvorenih prepreka",
   "kForecast": "Najkasniji klijent",
   "kOnTarget": "Klijenata u cilju",
-  "ovTitle": "Klijenti i zatvaranje meseca",
+  "ovTitle": "Klijenti i zaključak meseca",
   "ovCols": {
     "client": "Klijent",
     "progress": "Napredak",
     "blockers": "Prepreke",
-    "forecast": "Procena zatvaranja",
+    "forecast": "Procena zaključka",
     "before": "Pre automatizacije",
     "status": "Status"
   },
@@ -28,7 +28,7 @@
   },
   "openBtn": "Otvori listu",
   "nextBtn": "Dalje",
-  "s1Title": "Lista zadataka zatvaranja",
+  "s1Title": "Lista zadataka za zaključak",
   "s1Lead": "Zadaci su grupisani po oblastima, svaki ima zaduženo lice (izmišljene uloge), rok u radnim danima i status. Zadaci iz drugih modula vode do tog modula.",
   "kBefore": "Pre automatizacije",
   "areas": {
@@ -57,7 +57,7 @@
   "linkOpen": "Otvori modul",
   "seeBlocker": "Vidi prepreku",
   "s2Title": "Prepreke i AI predlozi, čovek odlučuje",
-  "s2Lead": "AI sažima svaku prepreku i predlaže sledeći korak, sa razlogom i pouzdanošću. Potvrda pomera procenu zatvaranja, odbijanje traži razlog. Svaka odluka ulazi u dnevnik.",
+  "s2Lead": "AI sažima svaku prepreku i predlaže sledeći korak, sa razlogom i pouzdanošću. Potvrda pomera procenu zaključka, odbijanje traži razlog. Svaka odluka ulazi u dnevnik.",
   "guard": "AI ništa ne knjiži i ništa ne šalje. Predlaže korak, a čovek ga potvrđuje ili odbija.",
   "noBlockers": "Nema otvorenih prepreka za ovog klijenta.",
   "allDone": "Sve prepreke imaju odluku.",
@@ -92,11 +92,11 @@
     "undone": "Poništeno"
   },
   "by": "Ana Petrović",
-  "s3Title": "Rezultat: dani zatvaranja pre i posle",
-  "s3Lead": "Poređenje zatvaranja pre automatizacije (RD+9) sa trenutnom procenom po klijentu, uz cilj RD+5. Mesečna ušteda je broj radnih dana ranije po klijentu.",
+  "s3Title": "Rezultat: dani zaključka pre i posle",
+  "s3Lead": "Poređenje zaključka meseca pre automatizacije (RD+9) sa trenutnom procenom po klijentu, uz cilj RD+5. Mesečna ušteda je broj radnih dana ranije po klijentu.",
   "kDecided": "Prepreka sa odlukom",
   "kAvg": "Prosečna procena",
-  "chartTitle": "Dan zatvaranja po klijentu",
+  "chartTitle": "Dan zaključka po klijentu",
   "legBefore": "Pre automatizacije",
   "legNow": "Trenutna procena",
   "legTarget": "Cilj RD+5",
@@ -107,7 +107,7 @@
     "saved": "Ušteda"
   },
   "insTitle": "Pregled u jednoj rečenici",
-  "insClose": "Zatvaranje",
+  "insClose": "Zaključak",
   "insBlock": "Prepreke",
   "insBasis": {
     "open": "Otvorene prepreke",
@@ -140,7 +140,7 @@
     "steps": [
       {
         "t": "Pogledajte klijente",
-        "d": "Za svakog klijenta vidite napredak, otvorene prepreke i procenu dana zatvaranja prema cilju RD+5."
+        "d": "Za svakog klijenta vidite napredak, otvorene prepreke i procenu dana zaključka prema cilju RD+5."
       },
       {
         "t": "Otvorite listu zadataka",
@@ -152,12 +152,12 @@
       },
       {
         "t": "Proverite rezultat i izvezite",
-        "d": "Pogledajte dane zatvaranja pre i posle, dnevnik odluka i izvezite CSV."
+        "d": "Pogledajte dane zaključka pre i posle, dnevnik odluka i izvezite CSV."
       }
     ],
     "cheat": [
-      "Cilj je zatvaranje do RD+5, a pre automatizacije je trajalo do RD+9.",
-      "Procena zatvaranja je osnovnih 4 dana plus dani koje donose otvorene prepreke.",
+      "Cilj je zaključak meseca do RD+5, a pre automatizacije je trajao do RD+9.",
+      "Procena zaključka je osnovnih 4 dana plus dani koje donose otvorene prepreke.",
       "Potvrda predloga uklanja prepreku iz procene, odbijanje je ostavlja.",
       "Pouzdanost ispod 70% znači da odluku mora pažljivo da proveri čovek.",
       "Poništavanje vraća prepreku na čekanje i takođe se beleži.",
@@ -174,7 +174,7 @@
       },
       {
         "q": "Odakle statusi bankarskog izvoda, faktura i PDV-a?",
-        "a": "Iz podataka modula Usklađivanje izvoda, Ulazne fakture i Spremnost PDV prijave, pa se priča poklapa."
+        "a": "Iz podataka modula Usaglašavanje izvoda, Ulazne fakture i Spremnost PDV prijave, pa se priča poklapa."
       },
       {
         "q": "Gde vidim ko je šta odlučio?",
@@ -183,17 +183,17 @@
     ]
   },
   "wd": "RD+{{n}}",
-  "impact": "Ako potvrdite, procena zatvaranja ide sa {{from}} na {{to}}.",
-  "impactAfter": "Procena zatvaranja za ovog klijenta: {{day}}.",
+  "impact": "Ako potvrdite, procena zaključka ide sa {{from}} na {{to}}.",
+  "impactAfter": "Procena zaključka za ovog klijenta: {{day}}.",
   "forecastChange": "procena {{from}} → {{to}}",
   "perMonth": "Ukupno {{n}} radnih dana ranije za šest klijenata u ovom mesecu.",
   "daysUnit_one": "{{count}} dan",
   "daysUnit_few": "{{count}} dana",
   "daysUnit_other": "{{count}} dana",
-  "insCloseText": "Procena je da se {{onTarget}} od 6 klijenata zatvara do cilja RD+5, a najkasniji klijent je {{latest}}. Ušteda je {{saved}} radnih dana u odnosu na RD+9.",
+  "insCloseText": "Procena je da se {{onTarget}} od 6 klijenata zaključuje do cilja RD+5, a najkasniji klijent je {{latest}}. Ušteda je {{saved}} radnih dana u odnosu na RD+9.",
   "insBlockText": "Otvorenih prepreka ima {{open}}, a {{pending}} od njih čeka odluku čoveka.",
   "tasks": {
-    "b1": "Uskladiti bankarske izvode",
+    "b1": "Usaglasiti bankarske izvode",
     "b2": "Proknjižiti bankarske naknade i kamate",
     "s1": "Proknjižiti ulazne fakture (SEF, mejl, skeniranje)",
     "s2": "Uporediti izvode dobavljača sa knjigom",
@@ -213,14 +213,14 @@
     "accA": "Računovođa A",
     "accB": "Računovođa B",
     "senior": "Stariji računovođa",
-    "controller": "Kontrolor"
+    "controller": "Kontroler"
   },
   "blockers": {
     "bank_wait": {
       "title": "Izvod banke nije stigao",
       "next": "Zamoliti klijenta da preuzme izvod iz e-bankinga i pošalje ga.",
-      "why": "Banka nije isporučila izvod. To je isti klijent koji u usklađivanju izvoda čeka izvod.",
-      "summary": "Novembarski izvod banke {{bank}} nije stigao, pa usklađivanje ne može da počne."
+      "why": "Banka nije isporučila izvod. To je isti klijent koji u usaglašavanju izvoda čeka izvod.",
+      "summary": "Novembarski izvod banke {{bank}} nije stigao, pa usaglašavanje ne može da počne."
     },
     "bank_open": {
       "title": "Mnogo otvorenih stavki izvoda",

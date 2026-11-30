@@ -1,6 +1,6 @@
 // Serbian Latin -> Serbian Cyrillic transliteration (port of app/shared/cyrillic.js).
 // Serbian strings are stored in Latin script in the locale JSON files and shown in Cyrillic.
-// Tokens with digits (invoice numbers, amounts) and the names in KEEP stay in Latin script.
+// Tokens with digits (invoice numbers, amounts) and the names in KEEP stay in Latin script. KEEP holds only foreign acronyms, product and company names and the SI unit symbols h and min used by code-built durations; every other word must be real Serbian (scripts/check-i18n.mjs rejects English words).
 const KEEP = new Set(["PDF", "XML", "UBL", "MOD", "CSV", "ERP", "OCR", "API", "SAP", "EUR", "RSD", "OData",
   "Excel", "Power", "Automate", "BI", "Teams", "Approvals", "Claude", "SharePoint", "GmbH", "Labortechnik", "Weber", "Optivem", "h", "min"]);
 const DI: Record<string, string> = { Lj: "Љ", LJ: "Љ", lj: "љ", Nj: "Њ", NJ: "Њ", nj: "њ", "Dž": "Џ", "DŽ": "Џ", "dž": "џ" };

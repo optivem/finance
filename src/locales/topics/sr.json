@@ -9,7 +9,7 @@
   "title": "O ovim temama",
   "close": "Zatvori",
   "menu": "Teme",
-  "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u evidenciju izmena.",
+  "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u dnevnik odluka.",
   "summary": {
     "title": "Ukratko",
     "intro": "Devet demoa finansijske službe knjigovodstvene agencije, grupisanih po pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
@@ -18,17 +18,17 @@
       "pay": "Plaćanje obaveza: ulazne fakture stižu, proveravaju se prema narudžbini i plaćaju na vreme. Putni nalozi i troškovi zaposlenih proveravaju se pre isplate.",
       "cash": "Znati gde je novac: svaka stavka izvoda se svakog dana povezuje sa fakturom ili uplatom.",
       "tax": "PDV na vreme i tačno: prijava do 15. u mesecu, sa iznosima koji se slažu sa fakturama.",
-      "close": "Zatvaranje knjiga svakog meseca i provera da knjiženja izdrže reviziju.",
+      "close": "Zaključivanje knjiga svakog meseca i provera da knjiženja izdrže reviziju.",
       "ctrl": "Upravljanje poslovanjem: upravljački pokazatelji, ko šta sme da odobri i gde se automatizacija prvo isplati."
     },
     "lDoes": "Radi",
     "lAi": "AI",
-    "lGain": "Dobit",
+    "lGain": "Korist",
     "modules": {
       "supplier-invoices": {
         "does": "Čita e-fakture (SEF), PDF-ove i skenove; proverava svaku prema narudžbini i stopi PDV-a.",
         "ai": "Čita skenove, predlaže knjiženje, označava neslaganja.",
-        "gain": "6 min → 30 s po fakturi; ~120 h rada mesečno."
+        "gain": "6 min → 30 s po fakturi; ~120 č rada mesečno."
       },
       "expense-checks": {
         "does": "Proverava svaku stavku putnog naloga po šest pravila: dnevnica, kilometraža, računi, duplikati, interna pravila.",
@@ -38,7 +38,7 @@
       "bank-reconciliation": {
         "does": "Povezuje stavke izvoda sa fakturama po pozivu na broj i iznosu; izdvaja ostatak.",
         "ai": "Predlaže uparivanje neobičnih stavki, npr. jedna uplata za dve fakture.",
-        "gain": "~2 h 48 min po izvodu ručno → samo ostatak."
+        "gain": "~2 č 48 min po izvodu ručno → samo ostatak."
       },
       "vat-readiness": {
         "does": "Poredi knjige sa prijavom, izdvaja svaku razliku, priprema nacrt prijave.",
@@ -46,9 +46,9 @@
         "gain": "Upozorenje nedeljama ranije, a ne 14. u mesecu."
       },
       "month-end-close": {
-        "does": "Prati zadatke zatvaranja po klijentu, izdvaja blokade, predviđa dan zatvaranja.",
+        "does": "Prati zadatke zaključka po klijentu, izdvaja blokade, predviđa dan zaključka meseca.",
         "ai": "Sažima svaku blokadu i predlaže sledeći korak.",
-        "gain": "Zatvaranje 5. radnog dana umesto 9."
+        "gain": "Zaključak meseca 5. radnog dana umesto 9."
       },
       "journal-entry-testing": {
         "does": "Primenjuje pravila na svako knjiženje: okrugli iznosi, knjiženja vikendom, nedostaje odobrenje.",
@@ -76,7 +76,7 @@
       "Vreme: rutinske provere prelaze na softver, pa ljudi troše sate na slučajeve koji traže procenu.",
       "Manje grešaka: nema prepisivanja, a proverava se svaki dokument, ne uzorak.",
       "Ranije upozorenje: problemi se vide istog dana, a ne na kraju meseca ili u reviziji.",
-      "Kontrola: limite i odobrenja sprovodi sistem, a svaka odluka je u evidenciji izmena.",
+      "Kontrola: limite i odobrenja sprovodi sistem, a svaka odluka je u dnevniku odluka.",
       "Rast: isti tim može da opslužuje više klijenata bez dužeg radnog dana."
     ],
     "hAi": "Kako se koristi AI",
@@ -90,11 +90,11 @@
     "hNumbers": "Brojke za pamćenje",
     "numbers": [
       "Unos fakture: 6 min ručno → 30 s provere.",
-      "Izvod sa 42 stavke: ~2 h 48 min ručno, po klijentu, svaki dan.",
+      "Izvod sa 42 stavke: ~2 č 48 min ručno, po klijentu, svaki dan.",
       "Provera PDV-a: ~2,5 min po fakturi ručno; prijava do 15. u mesecu.",
-      "Zatvaranje meseca: 9. radni dan → cilj 5. radni dan.",
+      "Zaključak meseca: 9. radni dan → cilj 5. radni dan.",
       "Provera putnog naloga: 12 min → ~1 min plus 2,5 min po oznaci.",
-      "Prva tri za automatizaciju: ulazne fakture (~120 h mesečno), banka (~80 h), PDV (~50 h).",
+      "Prva tri za automatizaciju: ulazne fakture (~120 č mesečno), banka (~80 č), PDV (~50 č).",
       "Limit odobravanja u demou: 200.000 RSD; prag pouzdanosti AI: 70%."
     ]
   },
@@ -115,7 +115,7 @@
       ]
     },
     "bank-reconciliation": {
-      "title": "Usklađivanje izvoda",
+      "title": "Usaglašavanje izvoda",
       "what": [
         "Svakog dana se bankovni izvod poredi sa onim što piše u knjigama: koja uplata pripada kojoj fakturi. Ko to radi, štriklira stavku po stavku.",
         "Važno je jer propuštena ili dupla uplata ostaju skrivene dok neko ne uporedi oba spiska, a tada je mesec možda već zatvoren."
@@ -126,7 +126,7 @@
       ],
       "value": [
         "Ručno, jedan izvod sa 42 stavke traje oko 2 sata i 48 minuta, po klijentu, svakog dana. Automatsko uparivanje ostavlja čoveku samo retke stavke.",
-        "Neuparen novac se označi isto jutro, pa se greške hvataju rano, a zatvaranje meseca je mirnije."
+        "Neuparen novac se označi isto jutro, pa se greške hvataju rano, a zaključak meseca protiče mirnije."
       ]
     },
     "vat-readiness": {
@@ -145,17 +145,17 @@
       ]
     },
     "month-end-close": {
-      "title": "Zatvaranje meseca",
+      "title": "Zaključak meseca",
       "what": [
         "Na kraju svakog meseca knjige moraju da se zatvore: svaka stavka izvoda uparena, svaka faktura proknjižena, PDV proveren. Praćenje po klijentu pokazuje koji zadaci su gotovi i šta zastaje.",
-        "Važno je jer jedna otvorena prepreka odlaže celo zatvaranje, a izveštaji i porezi čekaju na njega."
+        "Važno je jer jedna otvorena prepreka odlaže ceo zaključak meseca, a izveštaji i porezi čekaju na njega."
       ],
       "auto": [
-        "Softver: preuzima status zadataka iz drugih demoa, izlistava otvorene prepreke i predviđa radni dan zatvaranja meseca.",
-        "Čovek: odlučuje kako se otklanja svaka prepreka i potvrđuje zatvaranje."
+        "Softver: preuzima status zadataka iz drugih demoa, izlistava otvorene prepreke i predviđa radni dan zaključka meseca.",
+        "Čovek: odlučuje kako se otklanja svaka prepreka i potvrđuje zaključak meseca."
       ],
       "value": [
-        "Pre automatizacije zatvaranje je trajalo do 9. radnog dana, a cilj je 5. Prepreke se vide prvog dana, a ne poslednjeg.",
+        "Pre automatizacije zaključak meseca je trajao do 9. radnog dana, a cilj je 5. Prepreke se vide prvog dana, a ne poslednjeg.",
         "Tim troši dane na odluke, a ne na jurenje statusa."
       ]
     },
@@ -190,7 +190,7 @@
       ]
     },
     "cfo-dashboard": {
-      "title": "Dashboard za CFO",
+      "title": "Kontrolna tabla finansijskog direktora",
       "what": [
         "Mesečni pregled za upravu po klijentu: glavni iznosi prema budžetu i prema prošlom mesecu, sa semaforom za svaki.",
         "Važno je jer vlasnik želi za nekoliko minuta da vidi šta se promenilo i zašto, bez čitanja cele glavne knjige."
@@ -215,7 +215,7 @@
         "Čovek: bira šta se gradi prvo, prema prioritetima kancelarije."
       ],
       "value": [
-        "U demou su ulazne fakture (oko 120 sati mesečno), usklađivanje izvoda (oko 80) i PDV (oko 50) na prvom mestu, jer spajaju mnogo sati, greške i dobre podatke.",
+        "U demou su ulazne fakture (oko 120 sati mesečno), usaglašavanje izvoda (oko 80) i PDV (oko 50) na prvom mestu, jer spajaju mnogo sati, greške i dobre podatke.",
         "Novac se troši tamo gde se najviše vraća."
       ]
     },
@@ -237,7 +237,7 @@
     "overview": {
       "title": "Celina",
       "what": [
-        "Demoi se uklapaju u pet oblasti finansijske kancelarije: obaveze prema dobavljačima, novac i banka, porezi, zatvaranje i kontroling. Dijagram pokazuje ko šta koristi i gde AI pomaže.",
+        "Demoi se uklapaju u pet oblasti finansijske kancelarije: obaveze prema dobavljačima, novac i banka, porezi, zaključak meseca i kontroling. Dijagram pokazuje ko šta koristi i gde AI pomaže.",
         "AI je uvek pomoćnik sa strane: predlaže, a čovek odlučuje."
       ]
     },

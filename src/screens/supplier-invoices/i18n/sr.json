@@ -58,7 +58,7 @@
   "s4Title": "4. Izuzeci: AI predlaže, računovođa odlučuje",
   "s4Lead": "Za fakture koje nisu prošle proveru AI predlaže rešenje, navodi razlog i pouzdanost. Ništa se ne knjiži bez odobrenja.",
   "guard": "AI samo predlaže. Svaka odluka se beleži: ko, kada i zašto.",
-  "auditTitle": "Evidencija odluka",
+  "auditTitle": "Dnevnik odluka",
   "auditLead": "Svaka odluka se beleži: vreme, korisnik, klijent i faktura. AI nikad ne knjiži sam.",
   "auditEmpty": "Još nema odluka. Odobrite ili odbijte predlog na prethodnom ekranu.",
   "undone": "Poništeno",
@@ -76,7 +76,7 @@
   "timeTitle": "Vreme za novembar (6 klijenata)",
   "timeManual": "Ručno",
   "timeNote": "Procena: ~6 min po ručno unetoj fakturi; ~0,5 min po automatskoj (kontrola uzorka), ~3 min po AI predlogu, ~8 min po ručnom izuzetku.",
-  "perMonth": "≈ {{h}} h mesečno, ≈ {{c}} h po klijentu",
+  "perMonth": "≈ {{h}} č mesečno, ≈ {{c}} č po klijentu",
   "readyTitle": "Spremnost za PDV prijavu (rok 15.12.)",
   "caughtTitle": "Uhvaćene greške",
   "postTitle": "Knjiženje koje odobrenje kreira",
@@ -212,7 +212,7 @@
         "then": "odluka se beleži sa korisnikom i vremenom, može se poništiti, a knjiži se samo odobreno."
       },
       {
-        "who": "Kao voditelj agencije želim izvoz u ERP.",
+        "who": "Kao šef agencije želim izvoz u ERP.",
         "given": "su sve fakture obrađene",
         "when": "izvezem rezultat",
         "then": "dobijam datoteku za knjiženje u dogovorenom rasporedu polja."
@@ -227,7 +227,7 @@
     "hExample": "Primer",
     "excel": "Zamenjuje Excel radni list „Ulazne_nov“, kolone A–H: Datum, Dobavljač, PIB, Broj fakture, Osnovica, PDV, Konto, Napomena.",
     "gwt": [
-      "Dato",
+      "Ako",
       "Kada",
       "Onda"
     ]
@@ -290,28 +290,28 @@
     "lead": "Šest koraka kroz demo. Svaki korak vodi na odgovarajući ekran.",
     "steps": [
       {
-        "t": "Pregledaj prijem",
-        "d": "Vidi koliko je faktura stiglo za svakog klijenta i kojim kanalom (SEF, PDF, sken)."
+        "t": "Pregledajte prijem",
+        "d": "Vidite koliko je faktura stiglo za svakog klijenta i kojim kanalom (SEF, PDF, sken)."
       },
       {
-        "t": "Pogledaj kako AI čita",
-        "d": "Izaberi uzorak i pogledaj izdvojena polja. Polje ispod 75% je označeno."
+        "t": "Pogledajte kako AI čita",
+        "d": "Izaberite uzorak i pogledajte izdvojena polja. Polje ispod 75% je označeno."
       },
       {
-        "t": "Pregledaj provere",
+        "t": "Pregledajte provere",
         "d": "Pravila proveravaju PIB, PDV, duplikat, SEF i narudžbenicu. Kvačica znači da je prošlo."
       },
       {
-        "t": "Odluči o izuzecima",
-        "d": "Pročitaj predlog i razlog, pa klikni Odobri ili Odbij. Ništa se ne knjiži bez odobrenja."
+        "t": "Odlučite o izuzecima",
+        "d": "Pročitajte predlog i razlog, pa kliknite Odobri ili Odbij. Ništa se ne knjiži bez odobrenja."
       },
       {
-        "t": "Proveri rezultat i evidenciju",
-        "d": "Pogledaj ušteđeno vreme, efekat od puštanja u rad i evidenciju odluka."
+        "t": "Proverite rezultat i dnevnik",
+        "d": "Pogledaj ušteđeno vreme, efekat od puštanja u rad i dnevnik odluka."
       },
       {
-        "t": "Izvezi",
-        "d": "Na ekranu Rezultat klikni „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
+        "t": "Izvezite",
+        "d": "Na ekranu Rezultat kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
       }
     ],
     "cheat": [
@@ -343,11 +343,11 @@
     "faq": [
       {
         "q": "Šta da radim kad AI nije siguran?",
-        "a": "Stavka sa pouzdanošću ispod 75% je označena i ne knjiži se sama. Otvori originalni dokument, uporedi polje, pa odobri, ispravi ili odbij. Ako ne možeš da odlučiš, ostavi je otvorenom i dodeli je klijentu ili poreskom savetniku."
+        "a": "Stavka sa pouzdanošću ispod 75% je označena i ne knjiži se sama. Otvorite originalni dokument, uporedite polje, pa odobrite, ispravite ili odbijte. Ako ne možete da odlučite, ostavite je otvorenom i dodelite je klijentu ili poreskom savetniku."
       },
       {
         "q": "Kako da poništim odobrenje?",
-        "a": "Na kartici izuzetka klikni „Poništi“ pored oznake „Odobreno“. Stavka se vraća na čekanje, a poništavanje se upisuje u evidenciju odluka."
+        "a": "Na kartici izuzetka kliknite „Poništi“ pored oznake „Odobreno“. Stavka se vraća na čekanje, a poništavanje se upisuje u dnevnik odluka."
       },
       {
         "q": "Može li AI da proknjiži fakturu sam?",
@@ -355,7 +355,7 @@
       },
       {
         "q": "Gde vidim ko je šta odobrio?",
-        "a": "Na ekranu Rezultat, u evidenciji odluka: vreme, korisnik, klijent i faktura."
+        "a": "Na ekranu Rezultat, u dnevniku odluka: vreme, korisnik, klijent i faktura."
       },
       {
         "q": "Zašto se SEF fakture ne šalju AI-ju?",

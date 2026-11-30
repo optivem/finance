@@ -47,7 +47,7 @@ const TPL: Tpl[] = [
   { dr: "2040", cr: "6140", lo: 60000, hi: 880000, w: 5, en: "Sales invoice to customer", sr: "Izlazna faktura kupcu" },
   { dr: "5130", cr: "4350", lo: 30000, hi: 240000, w: 3, en: "Fuel and energy invoice", sr: "Faktura za gorivo i energiju" },
   { dr: "5320", cr: "4350", lo: 25000, hi: 310000, w: 3, en: "Services invoice", sr: "Faktura za usluge" },
-  { dr: "2700", cr: "4350", lo: 5000, hi: 60000, w: 3, en: "Input VAT on supplier invoice", sr: "Ulazni PDV na fakturi dobavljača" },
+  { dr: "2700", cr: "4350", lo: 5000, hi: 60000, w: 3, en: "Input VAT on supplier invoice", sr: "Prethodni PDV na fakturi dobavljača" },
   { dr: "4350", cr: "2410", lo: 40000, hi: 420000, w: 4, en: "Payment to supplier", sr: "Plaćanje dobavljaču" },
   { dr: "2410", cr: "2040", lo: 50000, hi: 700000, w: 4, en: "Customer receipt", sr: "Uplata kupca" },
 ];

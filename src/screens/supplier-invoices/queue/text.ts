@@ -78,10 +78,10 @@ export const PRIVACY = {
     title: "Zaštita podataka: šta AI vidi",
     leaves: "Šta napušta kancelariju", leavesText: "AI koraku idu samo pseudonimizovana polja. Izvorni dokumenti, izvodi i knjige ostaju u sistemima kancelarije.",
     masked: "Maskirano pre AI koraka",
-    where: "Gde se obrađuje", whereText: "U sopstvenom cloud okruženju kancelarije u EU. AI ulazi se ne čuvaju i ne koriste za obuku.",
+    where: "Gde se obrađuje", whereText: "U sopstvenom oblaku kancelarije u EU. AI ulazi se ne čuvaju i ne koriste za obuku.",
     retention: "Čuvanje", retentionText: "Dnevnik odluka se čuva u zakonskom roku, zatim se briše.",
-    access: "Ko vidi dnevnik odluka", accessText: "Odgovorni za klijenta i kontrolor. Klijent dobija izvoz na zahtev.",
+    access: "Ko vidi dnevnik odluka", accessText: "Odgovorni za klijenta i kontroler. Klijent dobija izvoz na zahtev.",
     rule: "AI nikad ne knjiži. Svako knjiženje odobrava čovek i ono se beleži.",
-    f: { name: "Imena osoba i firmi → šifra", iban: "Brojevi računa (IBAN) → samo poslednje 4 cifre", pib: "Poreski identifikatori (PIB, JMBG) → šifra", email: "Email adrese → uklonjene" },
+    f: { name: "Imena osoba i firmi → šifra", iban: "Brojevi računa (IBAN) → samo poslednje 4 cifre", pib: "Poreski identifikatori (PIB, JMBG) → šifra", email: "Adrese e-pošte → uklonjene" },
   },
 };

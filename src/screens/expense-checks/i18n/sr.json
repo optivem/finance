@@ -34,7 +34,7 @@
     "km": "Kilometraža iznad cene",
     "od": "Račun van datuma puta",
     "mr": "Nedostaje račun",
-    "du": "Duplirana stavka",
+    "du": "Dupla stavka",
     "pl": "Iznad limita klijenta",
     "ai": "AI: privatno ili nejasno"
   },
@@ -142,14 +142,14 @@
   "timeManual": "Ručno",
   "timeAuto": "Uz ove provere",
   "timeNote": "Ručno: 12 min po putnom nalogu. Ovde: 1 min po nalogu plus 2,5 min po oznaci.",
-  "perMonth": "Oko {{h}} h uštede mesečno za sve klijente.",
+  "perMonth": "Oko {{h}} č uštede mesečno za sve klijente.",
   "clientTimeTitle": "Ušteda vremena po klijentu mesečno",
   "tCols": {
     "client": "Klijent",
     "orders": "Naloga",
     "manual": "Ručno (min)",
     "auto": "Ovde (min)",
-    "saved": "Ušteda (h)"
+    "saved": "Ušteda (č)"
   },
   "ruleTitle": "Nalazi po pravilu",
   "rCols": {

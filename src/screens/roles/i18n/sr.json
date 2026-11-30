@@ -1,17 +1,17 @@
 {
   "title": "Uloge i limiti odobravanja",
   "lead": "Ko sme šta da radi u finansijskim demo prikazima. Uloge i limit su izmišljeni, a AI asistent uopšte nema pravo odobravanja.",
-  "note": "Uloga koju izaberete čuva se samo u ovom pregledaču. Ulazne fakture i usklađivanje izvoda je čitaju, pa vidite šta koja uloga sme, a šta ne.",
+  "note": "Uloga koju izaberete čuva se samo u ovom pregledaču. Ulazne fakture i usaglašavanje izvoda je čitaju, pa vidite šta koja uloga sme, a šta ne.",
   "helpSum": "Kako se čita ova stranica",
   "matrixTitle": "Uloge po radnjama",
   "help": [
     "Svaki red je uloga, svaka kolona radnja. Kvačica znači da uloga sme, a iks da ne sme.",
     "Odobravanje plaćanja ima limit po plaćanju. Iznad njega mora da potpiše i drugi odobravalac.",
-    "Izaberite Probajte kao, pa otvorite demo: dugmad koju uloga ne sme da koristi je zasivljena, a razlog je pored nje, i svaki odbijeni pokušaj upisuje se u evidenciju odluka.",
+    "Izaberite Probajte kao, pa otvorite demo: dugmad koju uloga ne sme da koristi je zasivljena, a razlog je pored nje, i svaki odbijeni pokušaj upisuje se u dnevnik odluka.",
     "AI asistent samo predlaže. Nikad ne odobrava, pa svaki predlog čeka čoveka."
   ],
   "open": "Otvori ulazne fakture",
-  "open2": "Otvori usklađivanje izvoda",
+  "open2": "Otvori usaglašavanje izvoda",
   "aiNote": "AI asistent nema pravo odobravanja. Predlaže knjiženja i uparivanja, a odlučuje čovek sa odgovarajućom ulogom.",
   "footer": "Valentina Jemuović, Optivem",
   "names": {

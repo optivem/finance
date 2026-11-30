@@ -1,8 +1,8 @@
 {
-  "appName": "Usklađivanje izvoda",
+  "appName": "Usaglašavanje izvoda",
   "s0Title": "Izvodi po klijentima",
-  "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi, a svaki ima rok do kog mora biti usklađen pre zatvaranja meseca i PDV prijave.",
-  "clientsTitle": "Izvodi za usklađivanje, 27.11.2026",
+  "s0Lead": "Kancelarija vodi knjige za više klijenata. Svakog jutra stižu izvodi, a svaki ima rok do kog mora biti usaglašen pre zaključka meseca i PDV prijave.",
+  "clientsTitle": "Izvodi za usaglašavanje, 27.11.2026",
   "kStatements": "Izvoda",
   "kOpen": "Stavki za pregled",
   "kDue": "Najbliži rok",
@@ -26,7 +26,7 @@
   "beforeHide": "Sakrij prikaz Excela",
   "beforeTitle": "Pre: Excel tabela sa ručnim štikliranjem",
   "beforeLead": "Izvod br. 214 u Excelu. Računovođa red po red upoređuje uplate sa otvorenim stavkama i štiklira.",
-  "beforeTime": "Ručno: oko 2 h 48 min po izvodu (42 transakcije × 4 min), po jednom klijentu, svakog dana.",
+  "beforeTime": "Ručno: oko 2 č 48 min po izvodu (42 transakcije × 4 min), po jednom klijentu, svakog dana.",
   "shCols": [
     "Datum",
     "Uplatilac",
@@ -71,7 +71,7 @@
   "erpBadge": "ERP",
   "erpTitle": "Otvorene stavke kupaca",
   "erpMeta": "Izvoz 27.11.2026 · 58 stavki · SAP format",
-  "runBtn": "Pokreni usklađivanje →",
+  "runBtn": "Pokreni usaglašavanje →",
   "s2Title": "3. Automatska uparivanja",
   "s2Lead": "Jasni slučajevi se uparuju pravilima, bez AI-ja. Pravila su predvidiva i lako se proveravaju.",
   "rulesTitle": "Pravila uparivanja",
@@ -109,11 +109,11 @@
     "reason": "Razlog",
     "owner": "Dodeljeno"
   },
-  "perMonth": "≈ {{h}} h mesečno",
+  "perMonth": "≈ {{h}} č mesečno",
   "need": {
     "title": "Od potrebe do zahteva",
     "needLabel": "Poslovna potreba",
-    "need": "Kancelarija mora svakog jutra da uskladi izvod svakog klijenta sa otvorenim stavkama u ERP-u, pre zatvaranja meseca i PDV prijave, bez sati ručnog štikliranja u Excelu.",
+    "need": "Kancelarija mora svakog jutra da usaglasi izvod svakog klijenta sa otvorenim stavkama u ERP-u, pre zaključka meseca i PDV prijave, bez sati ručnog štikliranja u Excelu.",
     "storiesLabel": "Korisničke priče i kriterijumi prihvatanja",
     "gL": "Ako",
     "wL": "Kada",
@@ -122,7 +122,7 @@
       {
         "s": "Kao računovođa želim da se jasni slučajevi upare sami, da bih pregledao samo izuzetke.",
         "g": "izvod ima uplatu sa tačnim pozivom na broj i iznosom otvorene fakture",
-        "w": "pokrenem usklađivanje",
+        "w": "pokrenem usaglašavanje",
         "t": "uplata je uparena pravilom i prikazana sa brojem pravila"
       },
       {
@@ -138,9 +138,9 @@
         "t": "stavka se vraća na čekanje, a obe odluke su u dnevniku sa vremenom i korisnikom"
       },
       {
-        "s": "Kao kontrolor želim da vidim koje stavke idu na ručnu obradu i ko ih vodi, da bi se rok ispoštovao.",
+        "s": "Kao kontroler želim da vidim koje stavke idu na ručnu obradu i ko ih vodi, da bi se rok ispoštovao.",
         "g": "AI ne može pouzdano da reši stavku",
-        "w": "se usklađivanje završi",
+        "w": "se usaglašavanje završi",
         "t": "stavka je na listi ručne obrade sa razlogom i zaduženim licem"
       },
       {
@@ -189,11 +189,11 @@
   },
   "sol": {
     "title": "Kartica rešenja",
-    "name": "Usklađivanje izvoda v1.3",
+    "name": "Usaglašavanje izvoda v1.3",
     "ownerLabel": "Vlasnik",
     "owner": "Šef knjigovodstva",
     "processLabel": "Proces",
-    "process": "Dnevno usklađivanje izvoda sa otvorenim stavkama kupaca",
+    "process": "Dnevno usaglašavanje izvoda sa otvorenim stavkama kupaca",
     "partsLabel": "Sadržaj",
     "parts": "3 pravila uparivanja i jedan AI korak sa odobrenjem čoveka",
     "versionLabel": "Verzija",
@@ -283,7 +283,7 @@
       },
       {
         "t": "Proverite uvoz",
-        "d": "Uporedite izvod banke i otvorene stavke iz ERP-a, pa pokrenite usklađivanje."
+        "d": "Uporedite izvod banke i otvorene stavke iz ERP-a, pa pokrenite usaglašavanje."
       },
       {
         "t": "Pregledajte automatska uparivanja",

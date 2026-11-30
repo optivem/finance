@@ -34,14 +34,14 @@
     "rd": "Okrugao iznos",
     "pr": "Neuobičajen par konta",
     "rp": "Ručno knjiženje retkog korisnika",
-    "cl": "Poslednja 2 dana pre zatvaranja"
+    "cl": "Poslednja 2 dana pre zaključka meseca"
   },
   "ruleDesc": {
     "wk": "Datum knjiženja je subota, nedelja ili državni praznik u Srbiji (11. novembar, Dan primirja).",
     "rd": "Iznos je 50.000 RSD ili veći, ceo broj i završava se sa 0000.",
     "pr": "Konto duguje i konto potražuje čine par koji redovna knjiženja ovog klijenta ne koriste.",
     "rp": "Ručno knjiženje korisnika koji je ovog meseca knjižio 2 puta ili manje.",
-    "cl": "Datirano 27. ili 28. novembra, poslednja 2 dana pre roka za zatvaranje 30. novembra."
+    "cl": "Datirano 27. ili 28. novembra, poslednja 2 dana pre roka za zaključak meseca, 30. novembra."
   },
   "ruleCount": "označeno: {{n}}",
   "popTitle": "Knjiženja u dnevniku",
@@ -73,7 +73,7 @@
     "rd": "okrugao iznos",
     "pr": "par konta koji se ne viđa u redovnim knjiženjima",
     "rp": "ručno knjiženje retkog korisnika",
-    "cl": "knjiženo neposredno pre zatvaranja"
+    "cl": "knjiženo neposredno pre zaključka meseca"
   },
   "dr": "Dug.",
   "cr": "Pot.",
@@ -84,7 +84,7 @@
   "dRare_one": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} put.",
   "dRare_few": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} puta.",
   "dRare_other": "Ručno knjiženje korisnika {{u}}, koji je ovog meseca knjižio {{count}} puta.",
-  "dClose": "Datirano {{date}}; rok za zatvaranje je 30. novembar.",
+  "dClose": "Datirano {{date}}; rok za zaključak meseca je 30. novembar.",
   "days": [
     "nedelja",
     "ponedeljak",
@@ -140,7 +140,7 @@
   "timeManual": "Ručno uzorkovanje",
   "timeAuto": "Ovaj test",
   "timeNote": "Ručno: 20 knjiženja po klijentu po 8 min. Ovde: 5 min pripreme po klijentu plus 3 min po oznaci.",
-  "perMonth": "Oko {{h}} h uštede na zatvaranju ovog meseca.",
+  "perMonth": "Oko {{h}} č uštede pri zaključku ovog meseca.",
   "rai": [
     "Pravila odlučuju šta se označava. AI samo dodaje ocenu i razlog.",
     "Svaku oznaku rešava čovek. Ništa se ne menja i ne knjiži automatski.",
