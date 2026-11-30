@@ -1,0 +1,28 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DEMO_RESET_EVENT } from "./api";
+
+/** Loads data from the API on mount and again after "Reset demo data". `set` replaces the data (e.g. with a mutation's response). */
+export function useApi<T>(load: () => Promise<T>) {
+  const [data, setData] = useState<T | null>(null);
+  const [error, setError] = useState<Error | null>(null);
+  const loadRef = useRef(load);
+  loadRef.current = load;
+  const seq = useRef(0);
+
+  const reload = useCallback(() => {
+    const n = ++seq.current;
+    loadRef.current().then(
+      (d) => { if (n === seq.current) { setData(d); setError(null); } },
+      (e: unknown) => { if (n === seq.current) setError(e instanceof Error ? e : new Error(String(e))); },
+    );
+  }, []);
+  const set = useCallback((d: T) => { seq.current++; setData(d); }, []);
+
+  useEffect(() => {
+    reload();
+    window.addEventListener(DEMO_RESET_EVENT, reload);
+    return () => window.removeEventListener(DEMO_RESET_EVENT, reload);
+  }, [reload]);
+
+  return { data, error, set, reload };
+}

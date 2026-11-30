@@ -5,8 +5,12 @@ import "./i18n";
 import "./styles/index.css";
 import { Shell } from "./shell/Shell";
 import { screens } from "./router-data";
+import { startMocks } from "./mocks/browser";
 
 const routes = screens.map((s) => ({ ...s, Component: lazy(s.load) }));
+
+// The mock API answers /api in the demo; wait for it so no screen fetches before the worker is ready.
+await startMocks();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

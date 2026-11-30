@@ -9,7 +9,12 @@
     "modules": "Modules",
     "steps": "Steps",
     "language": "Language",
-    "close": "Close"
+    "close": "Close",
+    "reset": "Reset demo data",
+    "resetTitle": "Reset demo data?",
+    "resetBody": "All decisions you made in the demo are removed and the screens return to the starting data.",
+    "resetConfirm": "Reset",
+    "resetCancel": "Cancel"
   },
   "areas": { "pay": "Payables", "cash": "Cash & bank", "tax": "Tax", "close": "Close", "ctrl": "Controlling" },
   "modules": {

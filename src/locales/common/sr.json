@@ -9,7 +9,12 @@
     "modules": "Moduli",
     "steps": "Koraci",
     "language": "Jezik",
-    "close": "Zatvori"
+    "close": "Zatvori",
+    "reset": "Vrati početne podatke",
+    "resetTitle": "Vratiti početne podatke?",
+    "resetBody": "Sve odluke koje ste doneli u demou biće uklonjene, a ekrani se vraćaju na početne podatke.",
+    "resetConfirm": "Vrati",
+    "resetCancel": "Otkaži"
   },
   "areas": { "pay": "Obaveze", "cash": "Gotovina i banka", "tax": "Porezi", "close": "Zaključenje", "ctrl": "Kontroling" },
   "modules": {

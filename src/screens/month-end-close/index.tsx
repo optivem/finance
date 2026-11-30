@@ -15,20 +15,19 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
-import { useDecisions } from "@/module-template/useDecisions";
 import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
 import { forecast, isOpen, openCount, pendingCount, taskStatus, tasksDone, blockersOf } from "./logic";
 import { Help } from "./Help";
+import { useCloseState } from "./useCloseState";
 import "./style.css";
 
 const NS = "month-end-close";
-interface Meta { before: number; after: number }
 
 function Tracker() {
   const { t } = useTranslation("month-end-close");
   const { tx, locale } = useTx();
   const [cur, setCur] = useState<ClientId>("c4"); // the client with the most blockers is the most interesting default
-  const { decisions: dec, log, decide } = useDecisions<Meta>();
+  const { ready, error, decisions: dec, log, decide } = useCloseState();
 
   const idx = (id: ClientId) => CLIENTS.findIndex((c) => c.id === id);
   const wd = (n: number) => t("wd", { n });
@@ -264,6 +263,9 @@ function Tracker() {
     });
     return rows;
   };
+
+  if (error) throw error;
+  if (!ready) return null; // waiting for /api/month-end-close
 
   const labels = t("steps", { returnObjects: true }) as string[];
   const steps = [overview, checklist, blockersStep, result].map((render, n) => ({ label: labels[n], render }));

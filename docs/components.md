@@ -24,7 +24,19 @@ shadcn/ui style `Button` (variants via `buttonVariants`) and `Dialog`.
 
 ## Shell (`src/shell/`)
 
-`Shell` (sidebar, top bar and drawer on phones), `LangSwitch`, `ClientStrip`, `ExplainerDialog` (topic panel, address bar carries `#topics/<id>`), `ModuleLink` and `Flags`.
+`Shell` (sidebar, top bar and drawer on phones), `LangSwitch`, `ClientStrip`, `ExplainerDialog` (topic panel, address bar carries `#topics/<id>`), `ResetDemoButton` (confirmation dialog), `ModuleLink` and `Flags`.
+
+## API client, mocks and persistence (`src/lib/api.ts`, `src/mocks/`)
+
+Screens never import their data modules for state; they call `/api/...` through the typed client.
+
+- `src/lib/api.ts`: `api.<screen>.<call>()`, one method per endpoint; shapes live in `src/lib/contracts.ts`. `useApi(load)` (`src/lib/useApi.ts`) loads on mount and reloads after "Reset demo data"; it returns `null` data while loading.
+- `src/mocks/handlers.ts`: MSW handlers answering the same paths in the browser (a later backend, #59, keeps the contract). A catch-all `/api/*` handler answers 404, so MSW never warns; non-`/api` requests are bypassed.
+- `src/mocks/seed.ts` + `storage.ts`: one slice per screen in a typed `Db`; the whole database is kept in localStorage under `finance-demo:v1` as `{ version, data }`. A version bump (`SCHEMA_VERSION`), unreadable data or a slice that fails its `valid` check falls back to the seed.
+- `src/main.tsx` awaits `startMocks()` before rendering, so no fetch races the worker. The worker file is `public/mockServiceWorker.js` (from `npx msw init public`), shipped in production too.
+- `ResetDemoButton` (`src/shell/`) in the top bar asks in a dialog, calls `POST /api/demo/reset` and fires `DEMO_RESET_EVENT`, which makes every `useApi` reload.
+
+To move a screen over: add its slice to `seed.ts`, endpoints to `api.ts`, handlers to `handlers.ts`, and read/write through `useApi` (see `src/screens/month-end-close/useCloseState.ts`). Smoke tests start each test with empty storage.
 
 ## Styles (`src/styles/`)
 

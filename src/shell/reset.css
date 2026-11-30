@@ -1,0 +1,7 @@
+/* "Reset demo data" button (top bar) and its confirmation dialog. Tokens only. */
+.shell-bar .shell-reset { margin-left: 0; }
+.tp-dialog.rs-dialog { width: min(420px, calc(100vw - 32px)); height: auto; max-height: calc(100dvh - 32px); padding: 20px; gap: 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); top: 50%; left: 50%; transform: translate(-50%, -50%); overflow: auto; }
+.rs-title { margin: 0; font-size: 18px; }
+.rs-body { margin: 0; color: var(--t-ink-2); }
+.rs-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.rs-actions button { min-height: 44px; }
