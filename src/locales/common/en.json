@@ -43,7 +43,8 @@
     "start": "Sign in as",
     "admin": "Administration",
     "compliance-calendar": "Compliance calendar",
-    "financial-statements": "Financial statements"
+    "financial-statements": "Financial statements",
+    "document-intake": "Document intake"
   },
   "clients": {
     "c1": {

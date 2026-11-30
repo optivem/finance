@@ -106,3 +106,8 @@ export type ComplianceDto = ScreenDto<ComplianceData, ComplianceState>;
 /** Financial statements: the mock trial balance of three clients, bank balances and the confidence of the explanation drafts. */
 export type FsData = DataOf<typeof import("@/screens/financial-statements/data")>;
 export type FsDto = ScreenDto<FsData, DecisionsState<FsDec, FsLogRow>>;
+
+// ---- Document intake by email (#111) ----
+/** Document intake: the clients' intake addresses, the scripted emails and documents, and what SEF already holds. */
+export type IntakeData = DataOf<typeof import("@/screens/document-intake/data")>;
+export type IntakeDto = ScreenDto<IntakeData, DecisionsState<import("@/screens/document-intake/logic").Dec, import("@/screens/document-intake/logic").LogRow>>;

@@ -109,6 +109,11 @@
         "does": "Sastavlja bilans stanja, bilans uspeha i tokove gotovine iz bruto bilansa, sa prikazom konta i proverama slaganja.",
         "ai": "Piše nacrt objašnjenja za svako veće odstupanje u odnosu na prošlu godinu.",
         "gain": "Dan rada u tabelama po klijentu → izveštaji odmah, vreme ide na objašnjenja."
+      },
+      "document-intake": {
+        "does": "Čita svaku e-poruku i svako otpremanje koje klijenti pošalju na svoju adresu za prijem, razvrstava svaki dokument i šalje ga u pravi red za obradu.",
+        "ai": "Čita vrstu, klijenta i ključna polja svakog dokumenta, sa pouzdanošću, i prepoznaje duplikate, i one koji su već u SEF-u.",
+        "gain": "Niko ne razvrstava sanduče ručno; samo nejasni dokumenti stižu do čoveka."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -416,6 +421,21 @@
       "value": [
         "Ručno, izveštaji i napomene o odstupanjima traže oko jednog dana rada u tabelama po klijentu. Ovde su izveštaji odmah spremni, a vreme ide na objašnjenja.",
         "Zbirovi se uvek slažu, svaka veća promena je objašnjena pre nego što je klijent vidi, a svaka odluka se beleži."
+      ]
+    },
+    "document-intake": {
+      "title": "Prijem dokumenata",
+      "what": [
+        "Klijenti šalju dokumente na sve moguće načine: ulazne fakture, fiskalne račune, izvode banke, ugovore i podatke za platu, često nekoliko u jednoj e-poruci sa \"u prilogu\". Prikupljanje i razvrstavanje je najveći izvor ručnog rada u knjigovodstvenoj agenciji.",
+        "Ovde svaki klijent ima jednu adresu e-pošte (i otpremanje u prikazu za klijenta). Šta god stigne, pročita se, razvrsta i pošalje u red u kome se radi."
+      ],
+      "auto": [
+        "Softver: čita svaki prilog, prepoznaje klijenta, vrstu i ključna polja (dobavljač, PIB, datum, iznos, PDV), traži duplikate, i u SEF-u, i šalje jasne dokumente dalje.",
+        "Čovek: odlučuje o nejasnim: potvrđuje, menja vrstu ili klijenta, deli sken sa više dokumenata, odbacuje duplikat ili pita klijenta."
+      ],
+      "value": [
+        "Ručno razvrstavanje jednog dokumenta traje oko 4 minuta (pretpostavka demonstracije). Jasni dokumenti idu sami, pa se to vreme oslobađa svaki dan.",
+        "Kopije faktura koje su već u SEF-u prepoznaju se pre nego što ih neko dvaput proknjiži."
       ]
     }
   },

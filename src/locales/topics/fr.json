@@ -109,6 +109,11 @@
         "does": "Établit le bilan, le compte de résultat et le tableau des flux à partir de la balance générale, avec le détail des comptes et des contrôles de concordance.",
         "ai": "Rédige une explication pour chaque variation importante par rapport à l'an dernier.",
         "gain": "Une journée de tableurs par client → états immédiats, le temps va aux explications."
+      },
+      "document-intake": {
+        "does": "Lit chaque e-mail et chaque dépôt que les clients envoient à leur adresse de réception, classe chaque document et l'envoie dans la bonne file.",
+        "ai": "Lit le type, le client et les champs clés de chaque document, avec un niveau de confiance, et reconnaît les doublons, y compris ceux déjà dans SEF.",
+        "gain": "Personne ne trie la boîte de réception à la main ; seuls les documents peu clairs arrivent chez une personne."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -416,6 +421,21 @@
       "value": [
         "À la main, les états et les notes d'écarts demandent environ une journée par client dans des tableurs. Ici, les états sont prêts tout de suite et le temps va aux explications.",
         "Les totaux concordent toujours, chaque variation importante est expliquée avant que le client la voie, et chaque décision est consignée."
+      ]
+    },
+    "document-intake": {
+      "title": "Réception des documents",
+      "what": [
+        "Les clients envoient leurs documents de toutes les manières possibles : factures fournisseurs, tickets, relevés bancaires, contrats et éléments de paie, souvent plusieurs dans un seul e-mail « voir pièces jointes ». Les collecter et les trier est la plus grande source de travail manuel d'un cabinet.",
+        "Ici, chaque client a une adresse e-mail (et le dépôt dans la vue client). Ce qui arrive est lu, classé et envoyé dans la file où le travail se fait."
+      ],
+      "auto": [
+        "Logiciel : lit chaque pièce jointe, reconnaît le client, le type et les champs clés (fournisseur, PIB, date, montant, TVA), cherche les doublons, y compris dans SEF, et envoie les documents clairs.",
+        "Personne : décide des cas peu clairs : confirme, change le type ou le client, découpe un scan de plusieurs documents, écarte un doublon ou interroge le client."
+      ],
+      "value": [
+        "Trier un document à la main prend environ 4 minutes (hypothèse de la démo). Les documents clairs partent seuls : ce temps est libéré chaque jour.",
+        "Les copies de factures déjà présentes dans SEF sont repérées avant que quelqu'un les comptabilise deux fois."
       ]
     }
   },

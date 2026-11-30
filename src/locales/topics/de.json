@@ -109,6 +109,11 @@
         "does": "Erstellt Bilanz, GuV und Kapitalflussrechnung aus der Summen- und Saldenliste, mit Drill-down auf die Konten und Abstimmungsprüfungen.",
         "ai": "Entwirft eine Erläuterung für jede große Veränderung zum Vorjahr.",
         "gain": "Ein Tag Tabellenarbeit je Mandant → Berichte sofort, die Zeit geht in die Erläuterungen."
+      },
+      "document-intake": {
+        "does": "Liest jede E-Mail und jeden Upload, den Mandanten an ihre Eingangsadresse senden, ordnet jeden Beleg ein und leitet ihn in die richtige Warteschlange.",
+        "ai": "Liest Art, Mandant und Schlüsselfelder jedes Belegs mit einer Sicherheit und erkennt Duplikate, auch solche, die schon in SEF sind.",
+        "gain": "Niemand sortiert das Postfach von Hand; nur unklare Belege landen bei einem Menschen."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -416,6 +421,21 @@
       "value": [
         "Von Hand kosten Berichte und Abweichungsnotizen etwa einen Tag je Mandant in Tabellen. Hier sind die Berichte sofort fertig, und die Zeit geht in die Erläuterungen.",
         "Die Summen gehen immer auf, jede große Veränderung ist erläutert, bevor der Mandant sie sieht, und jede Entscheidung wird protokolliert."
+      ]
+    },
+    "document-intake": {
+      "title": "Belegeingang",
+      "what": [
+        "Mandanten senden ihre Belege auf jede erdenkliche Weise: Eingangsrechnungen, Quittungen, Kontoauszüge, Verträge und Lohndaten, oft mehrere in einer E-Mail mit \"siehe Anhang\". Sie einzusammeln und zu sortieren ist die größte Quelle manueller Arbeit in einer Kanzlei.",
+        "Hier hat jeder Mandant eine E-Mail-Adresse (und den Upload in der Mandantenansicht). Was ankommt, wird gelesen, eingeordnet und in die Warteschlange geschickt, in der die Arbeit passiert."
+      ],
+      "auto": [
+        "Software: liest jeden Anhang, erkennt Mandant, Art und Schlüsselfelder (Lieferant, PIB, Datum, Betrag, MwSt.), prüft auf Duplikate, auch gegen SEF, und leitet die klaren Belege weiter.",
+        "Mensch: entscheidet die unklaren: bestätigt, ändert Art oder Mandant, teilt einen Scan mit mehreren Belegen, verwirft ein Duplikat oder fragt den Mandanten."
+      ],
+      "value": [
+        "Einen Beleg von Hand zu sortieren dauert etwa 4 Minuten (Annahme der Demo). Die klaren Belege laufen von selbst, diese Zeit wird jeden Tag frei.",
+        "Kopien von Rechnungen, die schon in SEF sind, werden erkannt, bevor jemand sie doppelt bucht."
       ]
     }
   },

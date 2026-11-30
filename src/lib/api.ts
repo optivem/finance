@@ -6,6 +6,7 @@ import type {
 import type { SefDto } from "./contracts";
 import type { ComplianceDto } from "./contracts";
 import type { FsDto } from "./contracts";
+import type { IntakeDto } from "./contracts";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -52,6 +53,7 @@ export const api = {
   /** Every screen's saved decision log, keyed by screen slug (read-only; the admin's system audit log, #89). */
   systemLog: { get: () => request<Record<string, unknown[]>>("GET", "/api/system-log") },
   financialStatements: stateful<FsDto>("financial-statements"),
+  documentIntake: stateful<IntakeDto>("document-intake"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

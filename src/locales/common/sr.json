@@ -43,7 +43,8 @@
     "start": "Prijava kao",
     "admin": "Administracija",
     "compliance-calendar": "Kalendar obaveza",
-    "financial-statements": "Finansijski izveštaji"
+    "financial-statements": "Finansijski izveštaji",
+    "document-intake": "Prijem dokumenata"
   },
   "clients": {
     "c1": {

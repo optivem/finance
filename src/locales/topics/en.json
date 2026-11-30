@@ -109,6 +109,11 @@
         "does": "Builds the balance sheet, income statement and cash flow from the trial balance, with drill-down to the accounts and tie checks.",
         "ai": "Drafts an explanation for each large change against last year.",
         "gain": "A day of spreadsheets per client → statements at once, time goes to the explanations."
+      },
+      "document-intake": {
+        "does": "Reads every email and upload that clients send to their intake address, classifies each document and routes it to the right queue.",
+        "ai": "Reads the type, client and key fields of each document, with a confidence, and recognises duplicates, also those already in SEF.",
+        "gain": "Nobody sorts the mailbox by hand; only unclear documents reach a person."
       }
     },
     "hWhy": "Why automate",
@@ -416,6 +421,21 @@
       "value": [
         "By hand, the statements and variance notes take about a day per client in spreadsheets. Here the statements are ready at once and the time goes to the explanations.",
         "Totals always tie, every large change is explained before the client sees it, and every decision is logged."
+      ]
+    },
+    "document-intake": {
+      "title": "Document intake",
+      "what": [
+        "Clients send their documents in every possible way: supplier invoices, receipts, bank statements, contracts and payroll inputs, often several in one email with \"please see attached\". Collecting and sorting them is the biggest source of manual work in an accounting firm.",
+        "Here each client has one email address (and the upload in the client view). Whatever arrives is read, classified and sent to the queue where the work happens."
+      ],
+      "auto": [
+        "Software: reads each attachment, recognises the client, the type and the key fields (supplier, PIB, date, amount, VAT), checks for duplicates, also against SEF, and routes the clear ones.",
+        "Person: decides the unclear ones: confirms, changes the type or client, splits a scan with several documents, discards a duplicate or asks the client."
+      ],
+      "value": [
+        "Sorting one document by hand takes about 4 minutes (demo assumption). Routing the clear ones by themselves frees that time every day.",
+        "Copies of invoices that are already in SEF are caught before anyone books them twice."
       ]
     }
   },

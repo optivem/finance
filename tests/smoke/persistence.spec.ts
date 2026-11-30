@@ -169,3 +169,21 @@ test('sign in: start screen, client company, admin connector retry and view-as a
     .toBe(['retried', 'signedIn', 'signedIn', 'viewAs', 'viewAsEnd'].sort().join(','));
   expect(errors).toEqual([]);
 });
+
+// Document intake (#111): a duplicate is discarded and a document routed; both persist across a reload and are reset.
+test('document intake: a decision persists across a reload and is reset to the seed', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+  await page.goto('/document-intake/', { waitUntil: 'networkidle' });
+  expect(await store(page)).toBeNull();
+  const b = page.locator('button[data-discard=d1]'); await reachStep(page, b); await b.click();
+  const size = async () => Object.keys((await store(page))?.data['document-intake']?.decisions ?? {}).length;
+  await expect.poll(size).toBe(1);
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await size()).toBe(1);
+  await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
+  await expect(page.getByRole('alertdialog')).toBeHidden();
+  await expect.poll(async () => await store(page)).toBeNull();
+  expect(errors).toEqual([]);
+});

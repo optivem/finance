@@ -43,7 +43,8 @@
     "start": "Anmelden als",
     "admin": "Administration",
     "compliance-calendar": "Fristenkalender",
-    "financial-statements": "Finanzberichte"
+    "financial-statements": "Finanzberichte",
+    "document-intake": "Belegeingang"
   },
   "clients": {
     "c1": {

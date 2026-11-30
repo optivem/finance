@@ -43,7 +43,8 @@
     "start": "Se connecter en tant que",
     "admin": "Administration",
     "compliance-calendar": "Calendrier des obligations",
-    "financial-statements": "États financiers"
+    "financial-statements": "États financiers",
+    "document-intake": "Réception des documents"
   },
   "clients": {
     "c1": {

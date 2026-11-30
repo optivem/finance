@@ -1,0 +1,55 @@
+/* Document intake only; shared page parts live in src/styles/template.css. */
+.di .di-sim { margin: 0 0 12px; color: var(--t-muted); }
+.di .di-addr { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; font-size: 14px; }
+.di .di-addr li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 4px 0; border-bottom: 1px solid var(--t-border); min-width: 0; }
+.di .mono { overflow-wrap: anywhere; }
+
+/* Inbox: one card per email, one line per attachment */
+.di .di-mails { display: grid; gap: 12px; margin: 12px 0; }
+.di .di-mail .ai-kind { text-transform: none; letter-spacing: 0; }
+.di .di-subj { margin: 2px 0; overflow-wrap: anywhere; }
+.di .di-docs { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.di .di-doc { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); }
+.di .di-doc.flag { border-left: 4px solid var(--t-warn); }
+.di .di-doc-main { min-width: 0; flex: 1; }
+.di .di-doc-main p { margin: 4px 0 0; }
+.di .di-doc-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; max-width: 45%; text-align: right; }
+.di .di-file { overflow-wrap: anywhere; }
+.di .di-why { color: var(--t-warn); font-weight: 600; }
+.di .di-fields { overflow-wrap: anywhere; }
+.di .di-q { font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; min-height: 40px; }
+
+/* Review cards */
+.di .di-card .ai-main { min-width: 0; }
+.di .di-card .ai-line { overflow-wrap: anywhere; }
+.di .di-card .ai-kind { text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.di .di-card .ai-side { width: 200px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.di .di-whys { margin: 6px 0; padding-left: 18px; font-size: 14px; }
+.di .di-whys li { margin: 2px 0; }
+.di .di-sug { margin-top: 4px; }
+.di .di-parts { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.di .di-parts li { padding: 8px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); font-size: 14px; }
+.di .di-parts li p { display: inline; }
+.di .di-form { margin-top: 10px; border-top: 1px solid var(--t-border); padding-top: 10px; }
+.di .di-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.di .di-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; }
+.di .di-grid select, .di .di-grid input, .di .di-ask textarea { min-height: 44px; font: inherit; padding: 6px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; box-sizing: border-box; }
+.di [aria-invalid="true"] { border-color: var(--t-danger); }
+.di .di-btns { margin-top: 10px; justify-content: flex-start; flex-wrap: wrap; }
+.di .di-btns button, .di .di-ask button { min-height: 44px; }
+.di .di-ask { margin-top: 10px; }
+
+/* Check message: what was seen and what was expected (#108) */
+.di .di-check { margin-top: 10px; padding: 8px 12px; border-radius: var(--t-radius-btn); background: var(--t-danger-bg); color: var(--t-ink); font-size: 14px; }
+.di .di-check p { margin: 4px 0; color: var(--t-danger); }
+.di .di-check dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 6px; }
+.di .di-check dt { font-weight: 600; }
+.di .di-check dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .di .di-doc { flex-direction: column; }
+  .di .di-doc-side { align-items: flex-start; max-width: none; text-align: left; flex-direction: row; flex-wrap: wrap; }
+  .di .di-card .ai-row { flex-direction: column; gap: 10px; }
+  .di .di-card .ai-side { width: auto; align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+}
+.di .stack-table .num { white-space: nowrap; }
