@@ -22,7 +22,7 @@ import { api } from "@/lib/api";
 import type { VatDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Diff, Pair } from "./data";
-import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, effectOf, ledN, manualMin, netAll, openOf, ready, rulesOf, sefN, totalN, type VatExtra, type VatLog } from "./logic";
+import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, docGap, effectOf, ledN, manualMin, needsRecord, netAll, openOf, ready, recAmount, recBox, recDone, recSummary, recordsOf, rulesOf, sefN, sumKey, totalN, type VatExtra, type VatLog } from "./logic";
 import { Privacy } from "./Privacy";
 import { overridesOf } from "@/screens/client-setup/logic";
 import "./style.css";
@@ -35,7 +35,7 @@ function Readiness({ dto }: { dto: VatDto }) {
   const { t } = useTranslation("vat-readiness");
   const { tx, locale } = useTx();
   const [sel, setSel] = useState<ClientId>("c1");
-  const store = useDecisionStore<Decision, VatLog, VatExtra>({ saved: dto.state, save: api.vatReadiness.save }, { country: HOME_COUNTRY });
+  const store = useDecisionStore<Decision, VatLog, VatExtra>({ saved: dto.state, save: api.vatReadiness.save }, { country: HOME_COUNTRY, rec: {} });
   const { decisions: dec, log, update } = store;
   const decide = (id: string, action: LogAction) => {
     const entry = (): VatLog => ({ at: new Date(), id, action });
@@ -44,6 +44,10 @@ function Readiness({ dto }: { dto: VatDto }) {
   // The country whose pack the screen calculates with; every switch is logged.
   const country: CountryCode = isCountry(store.state.country) ? store.state.country : HOME_COUNTRY;
   const setCountry = (to: CountryCode) => update((s) => ({ ...s, country: to, log: [{ at: new Date(), id: "country", action: "country", meta: { from: s.country ?? HOME_COUNTRY, to } }, ...s.log] }));
+  const rec = store.state.rec ?? {};
+  const setRec = (key: string, on: boolean) => update((s) => ({ ...s, rec: { ...s.rec, [key]: on }, log: [{ at: new Date(), id: key, action: on ? "recSubmit" : "recWithdraw" }, ...s.log] }));
+  /** The VAT records step exists for Serbia only (evidencija PDV on SEF). */
+  const isRS = country === "RS";
   const pack = countryRules(country);
   const cur = pack.currency;
 
@@ -327,6 +331,90 @@ function Readiness({ dto }: { dto: VatDto }) {
     );
   };
 
+  // ---- Step: VAT records on SEF (Serbia only) ----
+  const records = () => {
+    const withRec = D_CLIENTS_WITH();
+    const indiv = DIFFS.filter(needsRecord);
+    const rulesFor1 = (d: Diff) => rulesOf(d.client, country);
+    const amtOf = (d: Diff) => recAmount(d, rulesFor1(d));
+    const doneN = indiv.filter((d) => recDone(rec, d.id)).length;
+    const sumDone = withRec.filter((c) => recDone(rec, sumKey(c.id))).length;
+    const gaps = DIFFS.filter((d) => docGap(d, dec, rec)).length;
+    const vatTot = indiv.reduce((s, d) => s + amtOf(d)[1], 0);
+    const tag = (on: boolean) => <span className={`tag ${on ? "approved" : "info"}`}>{on ? t("rec.submitted") : t("rec.prepared")}</span>;
+    const act = (key: string, on: boolean, blocked?: string) => (
+      <>
+        <Button variant={on ? "default" : "primary"} disabled={!on && !!blocked} onClick={() => setRec(key, !on)}>{on ? t("rec.withdraw") : t("rec.submit")}</Button>
+        {!on && blocked && <small className="vr-sub">{blocked}</small>}
+      </>
+    );
+    const fix = (d: Diff) => (needsRecord(d) ? t(d.type === "rc" ? "rec.fixRc" : "rec.fixMs") : t(`diffs.${d.id}.suggestion`));
+    const state = (d: Diff) => {
+      const g = docGap(d, dec, rec);
+      return g ? <span className="tag warn">{t(g === "record" ? "rec.gapRecord" : "rec.gapDiff")}</span> : <span className="tag approved">{t("rec.noGap")}</span>;
+    };
+    const recCell = (d: Diff) => (needsRecord(d) ? <>{money(amtOf(d)[0])} / {money(amtOf(d)[1])}<small className="vr-sub">{recDone(rec, d.id) ? t("rec.submitted") : t("rec.prepared")}</small></> : <span className="muted">{t("rec.viaEinvoice")}</span>);
+    return (
+      <>
+        <StepHeading title={t("rec.title")} lead={t("rec.lead")} />
+        <ResponsibleAiNote>{t("rec.note")}</ResponsibleAiNote>
+        <div className="vr-banner" role="note">{t("rec.banner")}</div>
+        <div className="vr-kpis"><KpiTiles items={[
+          { label: t("rec.kIndiv"), value: indiv.length }, { label: t("rec.kSum"), value: withRec.length },
+          { label: t("rec.kDone"), value: `${doneN + sumDone} / ${indiv.length + withRec.length}`, tone: "ai" },
+          { label: t("rec.kGaps"), value: gaps, tone: gaps ? "warn" : "good" }, { label: `${t("rec.kVat")} (${cur})`, value: money(vatTot) },
+        ]} /></div>
+        <div className="card vr-rec">
+          <h3>{t("rec.indivTitle")}</h3>
+          <p className="muted small">{t("rec.indivLead")}</p>
+          <StackTable
+            className="vr-rec"
+            columns={[{ label: t("cols.client") }, { label: t("cols.doc"), role: "party" }, { label: t("rec.colType") }, { label: t("box") },
+              { label: `${t("base")} / ${t("vat")}`, role: "amount", className: "num" }, { label: t("rec.colStatus"), role: "status" }, { label: "", role: "act" }]}
+            rows={indiv.map((d) => {
+              const bx = pack.vatReturn.boxes[SLOT[recBox(d)].slot];
+              const on = recDone(rec, d.id);
+              return { key: d.id, cells: [nm(d.client), doc(d), t(`rec.kind.${d.type}`), <span className="mono">{bx.code}</span>, `${money(amtOf(d)[0])} / ${money(amtOf(d)[1])}`, tag(on), act(d.id, on)] };
+            })}
+          />
+          <div className="vr-rec-act">
+            <Button variant="primary" disabled={doneN === indiv.length} onClick={() => update((s) => ({
+              ...s, rec: { ...s.rec, ...Object.fromEntries(indiv.map((d) => [d.id, true])) },
+              log: [...indiv.filter((d) => !recDone(s.rec, d.id)).map((d): VatLog => ({ at: new Date(), id: d.id, action: "recSubmit" })).reverse(), ...s.log],
+            }))}>{t("rec.submitAll")}</Button>
+          </div>
+        </div>
+        <div className="card vr-rec">
+          <h3>{t("rec.sumTitle")}</h3>
+          <p className="muted small">{t("rec.sumLead")}</p>
+          <StackTable
+            className="vr-rec"
+            columns={[{ label: t("cols.client"), role: "party" }, { label: t("rec.colN") }, { label: `${t("base")} / ${t("vat")}`, role: "amount", className: "num" }, { label: t("rec.colStatus"), role: "status" }, { label: "", role: "act" }]}
+            rows={withRec.map((c) => {
+              const [b, v] = recSummary(c.id, rulesOf(c.id, country));
+              const items = recordsOf(c.id), n = items.filter((d) => recDone(rec, d.id)).length;
+              const on = recDone(rec, sumKey(c.id));
+              return { key: c.id, cells: [nm(c.id), items.length, `${money(b)} / ${money(v)}`, tag(on), act(sumKey(c.id), on, n < items.length ? t("rec.sumBlocked", { n, all: items.length }) : undefined)] };
+            })}
+          />
+          {VAT_CLIENTS.length > withRec.length && <p className="muted small">{t("rec.noneFor", { names: VAT_CLIENTS.filter((c) => !withRec.includes(c)).map((c) => nm(c.id)).join(", ") })}</p>}
+        </div>
+        <div className="card">
+          <h3>{t("rec.cmpTitle")}</h3>
+          <p className="muted small">{t("rec.cmpLead")}</p>
+          <StackTable
+            className="vr-rec vr-diffs"
+            columns={[{ label: t("cols.client") }, { label: t("cols.doc"), role: "party" }, { label: t("cols.ledAmt"), className: "num" }, { label: t("cols.sefAmt"), className: "num" },
+              { label: t("rec.colRec"), role: "amount", className: "num" }, { label: t("rec.colStatus"), role: "status" }]}
+            rows={DIFFS.map((d) => ({ key: d.id, cells: [nm(d.client), <>{doc(d)}<small className="vr-sub vr-fix">{t("rec.fix")}: {fix(d)}</small></>, amt(d.led), amt(d.sef), recCell(d), state(d)] }))}
+          />
+        </div>
+        <StepActions />
+      </>
+    );
+  };
+  const D_CLIENTS_WITH = () => VAT_CLIENTS.filter((c) => recordsOf(c.id).length > 0);
+
   // ---- Step 5: result ----
   const countryFlow = (e: VatLog) => `${e.meta?.from ?? HOME_COUNTRY} → ${e.meta?.to ?? country}`;
   const logRows = (): AuditRow[] => log.map((e, n) => {
@@ -334,6 +422,13 @@ function Readiness({ dto }: { dto: VatDto }) {
       return {
         key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t("countryLog"), tone: "info",
         title: t("countryTitle"), change: `${countryName(e.meta?.from ?? HOME_COUNTRY)} → ${countryName(e.meta?.to ?? country)}`, by: tx(USER),
+      };
+    }
+    if (e.action === "recSubmit" || e.action === "recWithdraw") {
+      const sum = e.id.startsWith("sum:"), a = sum ? null : DIFFS.find((x) => x.id === e.id)!;
+      return {
+        key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw"), tone: e.action === "recSubmit" ? "approved" : "info",
+        title: nm((sum ? e.id.slice(4) : a!.client) as ClientId), subject: sum ? t("rec.sumTitle") : `${a!.doc} · ${t("rec.indivShort")}`, by: tx(USER),
       };
     }
     const a = DIFFS.find((x) => x.id === e.id)!;
@@ -347,6 +442,9 @@ function Readiness({ dto }: { dto: VatDto }) {
       by: tx(USER),
     };
   });
+
+  const recTotal = () => DIFFS.filter(needsRecord).length + D_CLIENTS_WITH().length;
+  const recCount = () => DIFFS.filter((d) => needsRecord(d) && recDone(rec, d.id)).length + D_CLIENTS_WITH().filter((c) => recDone(rec, sumKey(c.id))).length;
 
   const result = () => {
     const c = counts();
@@ -367,6 +465,7 @@ function Readiness({ dto }: { dto: VatDto }) {
           { label: t("kOpen"), value: c.rejected + c.pending, tone: "warn" }, { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, tone: "warn" },
           { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
           { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}`, tone: "ai" },
+          ...(isRS ? [{ label: t("rec.kDoneShort"), value: `${recCount()} / ${recTotal()}`, tone: "ai" as const }] : []),
         ]} /></div>
         <div className="grid2">
           <div className="card">
@@ -445,11 +544,28 @@ function Readiness({ dto }: { dto: VatDto }) {
       const rules = rulesOf(c.id, country), r = calc(c.id, true, dec, rules);
       rows.push([clientById(c.id).name, ready(c, dec) + "%", r.out.toFixed(2), r.inp.toFixed(2), r.net.toFixed(2), "DRAFT for review, never filed", `${country} (demo rates, check current law)`, rules.currency, rules.overridden.join(", ")]);
     });
+    if (isRS) {
+      rows.push([]);
+      rows.push(["vat_record", "client", "document", "popdv_box", "base_rsd", "vat_rsd", "status"]);
+      DIFFS.filter(needsRecord).forEach((d) => {
+        const [b, v] = recAmount(d, rulesOf(d.client, country));
+        rows.push(["individual", clientById(d.client).name, d.doc, pack.vatReturn.boxes[SLOT[recBox(d)].slot].code, b.toFixed(2), v.toFixed(2), recDone(rec, d.id) ? "submitted (simulated)" : "prepared"]);
+      });
+      D_CLIENTS_WITH().forEach((c) => {
+        const [b, v] = recSummary(c.id, rulesOf(c.id, country));
+        rows.push(["summary", clientById(c.id).name, "", "", b.toFixed(2), v.toFixed(2), recDone(rec, sumKey(c.id)) ? "submitted (simulated)" : "prepared"]);
+      });
+    }
     rows.push([]);
     rows.push(["client", "document", "", "", "", "action", "user", "timestamp"]);
     log.slice().reverse().forEach((e) => {
       const stamp = e.at.toISOString().replace("T", " ").slice(0, 19);
       if (e.action === "country") { rows.push(["", "country_rules", "", "", "", `${en("countryLog")}: ${countryFlow(e)}`, USER, stamp]); return; }
+      if (e.action === "recSubmit" || e.action === "recWithdraw") {
+        const sum = e.id.startsWith("sum:"), a = sum ? null : DIFFS.find((x) => x.id === e.id)!;
+        rows.push([clientById((sum ? e.id.slice(4) : a!.client) as ClientId).name, a?.doc ?? "summary", "", "", "", `${en(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw")}`, USER, stamp]);
+        return;
+      }
       const a = DIFFS.find((x) => x.id === e.id)!;
       rows.push([clientById(a.client).name, a.doc, "", "", "", e.action === "undone" ? en("undone") : e.action === "confirmed" ? en("approved") : en("rejected"), USER, stamp]);
     });
@@ -457,7 +573,11 @@ function Readiness({ dto }: { dto: VatDto }) {
   };
 
   const labels = t("steps", { returnObjects: true }) as string[];
-  const steps = [overview, matching, suggestions, draft, result].map((render, n) => ({ label: labels[n], render }));
+  const steps = [
+    { label: labels[0], render: overview }, { label: labels[1], render: matching }, { label: labels[2], render: suggestions }, { label: labels[3], render: draft },
+    ...(isRS ? [{ label: t("rec.step"), render: records }] : []),
+    { label: labels[4], render: result },
+  ];
   return <ModulePage title={t("appName")} helpTo="/vat-readiness/help/" steps={steps} />;
 }
 

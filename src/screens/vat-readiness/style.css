@@ -56,3 +56,8 @@
 .vr-boxes td:nth-child(2) { white-space: normal; }
 .vr-code { display: inline-block; min-width: 3.2em; }
 .vr-pppdv th { white-space: normal; }
+
+/* VAT records (SEF) step */
+.vr-rec td:first-child { white-space: normal; }
+.vr-rec .vr-fix { margin-top: 4px; }
+.vr-rec-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }

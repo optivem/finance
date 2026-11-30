@@ -66,6 +66,21 @@ export function effectOf(d: Diff, r: CountryRules) {
 }
 
 // ---- Audit log: decisions plus country switches ----
-export interface VatLog { at: Date; id: string; action: LogAction | "country"; reason?: number; meta?: { from: CountryCode; to: CountryCode } }
-/** Saved view settings next to the decisions: the country whose rules the screen calculates with. */
-export interface VatExtra { country: CountryCode }
+export interface VatLog { at: Date; id: string; action: LogAction | "country" | "recSubmit" | "recWithdraw"; reason?: number; meta?: { from: CountryCode; to: CountryCode } }
+/** Saved view settings next to the decisions: the country whose rules the screen calculates with, and the VAT records marked as submitted (simulated; key = document id or "sum:<client>"). */
+export interface VatExtra { country: CountryCode; rec?: Record<string, boolean> }
+
+// ---- VAT records on SEF (evidencija PDV, Serbia only): built from ledger lines that have no e-invoice ----
+/** A ledger line without an e-invoice in SEF (booked from a PDF, an import, a foreign supplier) needs an individual VAT record. */
+export const needsRecord = (d: Diff) => d.sef === null && d.led !== null;
+export const recordsOf = (cid: ClientId) => diffsOf(cid).filter(needsRecord);
+export const sumKey = (cid: ClientId) => `sum:${cid}`;
+/** POPDV box of the record: reverse charge goes to the reverse-charge input box, the rest to purchases at the standard rate. */
+export const recBox = (d: Diff): Box => (d.type === "rc" ? "b8e" : "b8a");
+/** [base, VAT] of an individual record: the ledger figures; reverse charge has no VAT in the ledger, so it takes the calculated VAT at the client's rules. */
+export const recAmount = (d: Diff, r: CountryRules): Pair => [d.led![0], d.led![1] > 0 ? d.led![1] : effectOf(d, r).inp];
+export const recSummary = (cid: ClientId, r: CountryRules): Pair => recordsOf(cid).reduce<Pair>((s, d) => { const [b, v] = recAmount(d, r); return [s[0] + b, s[1] + v]; }, [0, 0]);
+export const recDone = (rec: Record<string, boolean> | undefined, key: string) => !!rec?.[key];
+/** Open gap of one document across ledger, SEF and VAT records: a record is missing, or the existing difference is not yet approved. */
+export const docGap = (d: Diff, dec: Decisions, rec: Record<string, boolean> | undefined): "record" | "diff" | null =>
+  needsRecord(d) ? (recDone(rec, d.id) ? null : "record") : dec[d.id]?.action === "confirmed" ? null : "diff";
