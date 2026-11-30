@@ -1,8 +1,6 @@
-import { useCallback, useState } from "react";
 import type { ClientId } from "@/lib/clients";
 import { CLIENTS } from "@/lib/clients";
 import type { JournalData } from "@/lib/contracts";
-import { reviveDates, usePersist, type Wire } from "@/lib/wire";
 import type { Entry, Flag } from "./data";
 
 /** The screen's reference data from GET /api/journal-entry-testing with the entry/flag links restored. Bound before rendering. */
@@ -25,8 +23,8 @@ export function bindData(w: JournalData) {
   samplePct = Math.round((sampled / D.ENTRIES.length) * 100);
 }
 
-// Decisions on flags: keep as a finding (with a note) or clear (with a reason). The template's confirm/reject queue
-// does not fit here (the decision is per flag and has its own form), so the decision state lives in this screen.
+// Decisions on flags: keep as a finding (with a note) or clear (with a reason). The state itself is the shared
+// useDecisionStore (src/module-template/useDecisions.ts).
 export type Kind = "finding" | "clear";
 export type State = Kind | "open";
 export interface Dec { kind: Kind; note: string }
@@ -35,24 +33,6 @@ export interface LogRow { at: Date; id: string; action: Kind | "undone"; before:
 
 export const stOf = (d: Decs, f: Flag): State => d[f.id]?.kind ?? "open";
 
-/** Decisions plus the audit log (newest first). A person decides every flag; every decision and undo is logged. */
-export function useFlagDecisions(persist: { saved: Wire<{ decs: Decs; log: LogRow[] }> | null; save: (s: Wire<{ decs: Decs; log: LogRow[] }>) => Promise<unknown> }) {
-  const [st, setSt] = useState<{ decs: Decs; log: LogRow[] }>(() => (persist.saved ? reviveDates(persist.saved) : { decs: {}, log: [] }));
-  usePersist(persist.save, st);
-  const decide = useCallback((id: string, kind: Kind, note: string) => {
-    setSt(({ decs, log }) => ({
-      decs: { ...decs, [id]: { kind, note } },
-      log: [{ at: new Date(), id, action: kind, before: decs[id]?.kind ?? "open", after: kind, note }, ...log],
-    }));
-  }, []);
-  const undo = useCallback((id: string) => {
-    setSt(({ decs, log }) => {
-      const next = { ...decs }; delete next[id];
-      return { decs: next, log: [{ at: new Date(), id, action: "undone", before: decs[id]?.kind ?? "open", after: "open", note: "" }, ...log] };
-    });
-  }, []);
-  return { decs: st.decs, log: st.log, decide, undo };
-}
 
 /** Figures for one client, or for all clients when `client` is null. */
 export function stats(d: Decs, client: ClientId | null) {

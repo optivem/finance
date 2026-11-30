@@ -10,7 +10,7 @@ test('month-end close decisions persist and can be reset', async ({ page }) => {
   expect(await blockers()).toBeNull();
 
   await page.evaluate(async () => {
-    await fetch('/api/month-end-close/decisions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'c4-bank_open', action: 'confirmed', meta: { before: 9, after: 8 } }) });
+    await fetch('/api/month-end-close/state', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ decisions: { 'c4-bank_open': { action: 'confirmed', meta: { before: 9, after: 8 } } }, log: [] }) });
   });
   await page.reload({ waitUntil: 'networkidle' });
   expect((await blockers()).data['month-end-close'].decisions['c4-bank_open'].action).toBe('confirmed');
@@ -43,12 +43,12 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
   { slug: 'vat-readiness', key: 'vat-readiness', field: 'decisions', change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
-  { slug: 'cfo-dashboard', key: 'cfo-dashboard', field: 'dec', change: async (page) => {
+  { slug: 'cfo-dashboard', key: 'cfo-dashboard', field: 'decisions', change: async (page) => {
     const b = page.getByRole('button', { name: /^(Accept|Prihvati|Прихвати)$/ }); await reachStep(page, b); await b.first().click(); } },
-  { slug: 'expense-checks', key: 'expense-checks', field: 'decs', change: async (page) => {
+  { slug: 'expense-checks', key: 'expense-checks', field: 'decisions', change: async (page) => {
     const b = page.locator('button.ok[data-open]'); await reachStep(page, b); await b.first().click(); // accept with a reason
     await page.getByRole('button', { name: /Save decision|Sačuvaj|Сачувај/ }).first().click(); } },
-  { slug: 'journal-entry-testing', key: 'journal-entry-testing', field: 'decs', change: async (page) => {
+  { slug: 'journal-entry-testing', key: 'journal-entry-testing', field: 'decisions', change: async (page) => {
     const b = page.locator('[data-open]'); await reachStep(page, b); await b.nth(1).click();
     await page.getByRole('button', { name: /Save decision|Sačuvaj|Сачувај/ }).first().click(); } },
 ];

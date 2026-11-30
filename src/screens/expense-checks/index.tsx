@@ -6,6 +6,8 @@ import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { ClientPicker } from "@/module-template/ClientPicker";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -16,7 +18,7 @@ import { api } from "@/lib/api";
 import type { ExpenseDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Flag, Order } from "./data";
-import { D, bindData, catOf, stats, stOf, useFlagDecisions, type Dec, type How, type Kind, type State } from "./logic";
+import { D, bindData, catOf, stats, stOf, type Dec, type How, type Kind, type LogRow, type State } from "./logic";
 import { Help } from "./Help";
 import "./style.css";
 
@@ -168,14 +170,14 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
   const [cur, setCur] = useState<ClientId>("c1"); // client being reviewed
   const [hideDone, setHideDone] = useState(false);
   const [openForm, setOpenForm] = useState<{ id: string; kind: FormKind } | null>(null);
-  const { decs, log, decide, undo } = useFlagDecisions({ saved: dto.state, save: api.expenseChecks.save });
+  const { decisions: decs, log, decide, undo } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.expenseChecks.save });
   const focus = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
 
   const stName = (k: State) => t({ open: "tOpen", returned: "tReturned", accepted: "tAccepted", business: "tBusiness", private: "tPrivate", query: "tQuery" }[k]);
   const pick = (c: ClientId) => { setCur(c); setOpenForm(null); };
 
-  const doSave = (id: string, kind: Kind, note: string, how: How) => { setOpenForm(null); decide(id, kind, note, how); focus(`[data-undo="${id}"]`); };
-  const doUndo = (id: string) => { undo(id); focus(`[data-open="${id}"]`); };
+  const doSave = (id: string, kind: Kind, note: string, how: How) => { setOpenForm(null); decide(id, { kind, note, how }, (prev) => ({ at: new Date(), id, action: kind, before: prev?.kind ?? "open", after: kind, note, how })); focus(`[data-undo="${id}"]`); };
+  const doUndo = (id: string) => { undo(id, (prev) => ({ at: new Date(), id, action: "undone", before: prev?.kind ?? "open", after: "open", note: "", how: "" })); focus(`[data-open="${id}"]`); };
 
   const orderTags = (o: Order) => {
     const fl = o.lines.flatMap((l) => l.rflags);
@@ -380,26 +382,16 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
           />
         </div>
         <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((x) => <li key={x}>{x}</li>)}</ul></div>
-        <div className="card">
-          <h3>{t("auditTitle")}</h3>
-          <p className="muted small">{t("auditLead")}</p>
-          <ul className="audit" aria-live="polite">
-            {log.length === 0 && <li className="muted">{t("auditEmpty")}</li>}
-            {log.map((e, n) => {
-              const f = D.FLAGS.find((x) => x.id === e.id)!, l = f.line;
-              const how = e.how ? t(`auditHow.${e.how}`) : "";
-              return (
-                <li key={`${n}-${e.id}`}>
-                  <span className="mono">{e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}</span>{" "}
-                  <span className={`tag ${e.action === "undone" ? "" : "dec"}`}>{t(`auditAct.${e.action}`)}</span>{" "}
-                  <strong>{l.order.id}</strong> · {t(`rule.${f.rule}`)} · {tx(clientById(l.client).name)}, {money(l.amount)} RSD{" "}
-                  <small className="muted">{t("auditUser")}</small> <span className="aud-chg">{stName(e.before)} → {stName(e.after)}</span>
-                  {how && <> <span className="aud-note">{how}</span></>}{e.note && <> <span className="aud-note">{e.note}</span></>}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <AuditLog rows={log.map((e, n): AuditRow => {
+          const f = D.FLAGS.find((x) => x.id === e.id)!, l = f.line;
+          return {
+            key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }),
+            action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "undone" ? "" : "dec",
+            title: l.order.id, subject: `${t(`rule.${f.rule}`)} · ${tx(clientById(l.client).name)}, ${money(l.amount)} RSD`, by: t("auditUser"),
+            change: `${stName(e.before)} → ${stName(e.after)}`, reason: [e.how ? t(`auditHow.${e.how}`) : "", e.note].filter(Boolean).join(" · ") || undefined,
+          };
+        })} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+
         <StepActions extra={<CsvExportButton label={t("export")} filename="provera-troskova-2026-11.csv" rows={csvRows} />} />
       </>
     );

@@ -1,7 +1,7 @@
 // Typed client for the demo API. Screens call /api/...; in the demo the requests are answered in the browser by
 // Mock Service Worker (src/mocks/), later by a real backend behind the same paths.
 import type {
-  AutomationMapDto, BankDto, CfoDto, CloseDecisionRequest, CloseStateDto, ExpenseDto, InvoiceDto, JournalDto, RolesDto, VatDto,
+  AutomationMapDto, BankDto, CfoDto, CloseDto, ExpenseDto, InvoiceDto, JournalDto, RolesDto, VatDto,
 } from "./contracts";
 
 export class ApiError extends Error {
@@ -27,10 +27,7 @@ const readOnly = <Dto>(slug: string) => ({ get: () => request<Dto>("GET", `/api/
 
 /** One method per endpoint. Add the next screen's endpoints here (and the matching handlers in src/mocks/handlers.ts). */
 export const api = {
-  monthEndClose: {
-    get: () => request<CloseStateDto>("GET", "/api/month-end-close"),
-    decide: (req: CloseDecisionRequest) => request<CloseStateDto>("POST", "/api/month-end-close/decisions", req),
-  },
+  monthEndClose: stateful<CloseDto>("month-end-close"),
   bankReconciliation: stateful<BankDto>("bank-reconciliation"),
   supplierInvoices: stateful<InvoiceDto>("supplier-invoices"),
   cfoDashboard: stateful<CfoDto>("cfo-dashboard"),

@@ -5,6 +5,8 @@ import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useDecisionStore } from "@/module-template/useDecisions";
 import { ClientPicker } from "@/module-template/ClientPicker";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
@@ -15,8 +17,7 @@ import { ConfidenceChip } from "@/module-template/SuggestionQueue";
 import { api } from "@/lib/api";
 import type { CfoDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
-import { reviveDates, usePersist } from "@/lib/wire";
-import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decisions, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
+import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decision, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
 import { GmChart, RevChart } from "./Charts";
 import { Help } from "./Help";
 import "./style.css";
@@ -32,9 +33,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   const sr = lang === "sr";
   const [cur, setCur] = useState<ClientId>("c1");
   const [editing, setEditing] = useState<string | null>(null);
-  const [st, setSt] = useState<{ dec: Decisions; log: LogEntry[] }>(() => (dto.state ? reviveDates(dto.state) : { dec: {}, log: [] })); // log: newest first
-  const { dec, log } = st;
-  usePersist(api.cfoDashboard.save, st);
+  const { decisions: dec, log, decide: put, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first
 
   const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const sgn = (n: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
@@ -49,13 +48,9 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   const textOf = (f: Flag) => dec[f.id]?.text ?? t(`comments.${f.id}.text`);
 
   const record = (id: string, action: Action, after: Status, text?: string) => {
-    const before = stOf(dec, id);
-    setSt(({ dec: d, log: l }) => {
-      const next = { ...d };
-      if (after === "pending") delete next[id];
-      else next[id] = { status: after, text: text ?? d[id]?.text };
-      return { dec: next, log: [{ at: new Date(), id, action, before, after }, ...l] };
-    });
+    const entry = (prev?: Decision): LogEntry => ({ at: new Date(), id, action, before: prev?.status ?? "pending", after });
+    if (after === "pending") drop(id, entry);
+    else put(id, { status: after, text: text ?? dec[id]?.text }, entry);
   };
   const decide = (id: string, action: "accepted" | "rejected" | "undone") => {
     record(id, action, action === "undone" ? "pending" : action);
@@ -297,24 +292,16 @@ function Dashboard({ dto }: { dto: CfoDto }) {
             <ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
-        <div className="card">
-          <h3>{t("auditTitle")}</h3>
-          <p className="muted small">{t("auditLead")}</p>
-          <ul className="audit" aria-live="polite">
-            {log.length === 0 && <li className="muted">{t("auditEmpty")}</li>}
-            {log.map((e, n) => {
-              const f = findFlag(e.id);
-              return (
-                <li key={`${n}-${e.id}`}>
-                  <span className="mono">{e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}</span>{" "}
-                  <span className={`tag ${e.action === "rejected" ? "rejected" : e.action === "undone" ? "" : "approved"}`}>{t(`auditAct.${e.action}`)}</span>{" "}
-                  <strong>{name(f.c.id)}</strong> · {t(`lines.${f.line}`)}, {M(f.diff, true)} RSD <small className="muted">{t("auditUser")}</small>{" "}
-                  <span className="aud-chg">{t(`status.${e.before}`)} → {t(`status.${e.after}`)}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <AuditLog rows={log.map((e, n): AuditRow => {
+          const f = findFlag(e.id);
+          return {
+            key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }),
+            action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "rejected" ? "rejected" : e.action === "undone" ? "" : "approved",
+            title: name(f.c.id), subject: `${t(`lines.${f.line}`)}, ${M(f.diff, true)} RSD`, by: t("auditUser"),
+            change: `${t(`status.${e.before}`)} → ${t(`status.${e.after}`)}`,
+          };
+        })} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+
         <StepActions extra={<CsvExportButton label={t("export")} filename="cfo-pack-nov-2026.csv" rows={csvRows} />} />
       </>
     );

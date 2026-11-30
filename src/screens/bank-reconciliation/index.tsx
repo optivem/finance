@@ -5,15 +5,17 @@ import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/SuggestionQueue";
-import { AllClear, AuditList, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, SysLine, sysText } from "@/screens/supplier-invoices/queue/parts";
-import { reason as reasonOf } from "@/screens/supplier-invoices/queue/roles";
+import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "@/screens/supplier-invoices/queue/parts";
+import { reason as reasonOf, useRole } from "@/screens/supplier-invoices/queue/roles";
 import { q } from "@/screens/supplier-invoices/queue/text";
-import { useQueue } from "@/screens/supplier-invoices/queue/useQueue";
+import { queueRules } from "@/screens/supplier-invoices/queue/entries";
 import { api } from "@/lib/api";
 import type { BankDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -30,8 +32,9 @@ function Tracker({ dto }: { dto: BankDto }) {
   const { lang, locale, tx } = useTx();
   const [openPost, setOpenPost] = useState<Set<string>>(new Set());
   const [beforeOpen, setBeforeOpen] = useState(false);
-  const Q = useQueue<AiItem>(AI, { rsd: (a) => a.amount, label: (a) => a.payer }, { saved: dto.state, save: api.bankReconciliation.save });
-  const { items, decisions, log, counts: c, role } = Q;
+  const role = useRole();
+  const Q = useQueueDecisions({ saved: dto.state, save: api.bankReconciliation.save }, AI, queueRules<AiItem>({ rsd: (a) => a.amount, label: (a) => a.payer }));
+  const { items, decisions, log, counts: c } = Q;
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
@@ -301,17 +304,15 @@ function Tracker({ dto }: { dto: BankDto }) {
         </div>
       );
     };
-    const rowsLog = log.map((e, n) => {
-      if (e.kind !== "decision") return <SysLine key={n} e={e} />;
+    const rowsLog = log.map((e, n): AuditRow => {
+      if (e.kind !== "decision") return sysRow(e, lang, String(n));
       const a = items.find((x) => x.id === e.id)!;
-      return (
-        <li key={n}>
-          <span className="mono">{e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}</span>{" "}
-          <span className={`tag ${e.action === "undone" ? "" : e.action}`}>{t(`auditAct.${e.action}`)}</span>{" "}
-          <strong>{t(`data.ai.${textKey(a.id)}.kind`)}</strong> · {tx(a.payer)}, {money(a.amount)} RSD <small className="muted">{t("auditUser")}</small>{" "}
-          <span className="aud-chg">{changeText(e.before, e.after, lang)}</span>{e.bulk && <> <span className="tag">{q(lang, "bulk")}</span></>}
-        </li>
-      );
+      return {
+        key: String(n), time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }),
+        action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
+        title: t(`data.ai.${textKey(a.id)}.kind`), subject: `${tx(a.payer)}, ${money(a.amount)} RSD`, by: t("auditUser"),
+        change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
+      };
     });
     return (
       <>
@@ -371,11 +372,8 @@ function Tracker({ dto }: { dto: BankDto }) {
             </tbody>
           </table>
         </div>
-        <div className="card">
-          <h3>{t("auditTitle")}</h3>
-          <p className="muted small">{t("auditLead")}</p>
-          <AuditList plain empty={t("auditEmpty")}>{rowsLog}</AuditList>
-        </div>
+        <AuditLog rows={rowsLog} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+
         <Actions back={4} extra={<CsvExportButton label={t("export")} filename="uskladjivanje-izvod-214.csv" rows={csvRows} />} />
       </>
     );

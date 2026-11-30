@@ -1,13 +1,14 @@
 // Parts of the AI suggestion queue that the module template does not have yet: role bar, bulk bar, all-clear card,
 // approve/reject/undo buttons that respect the role, audit lines for refusals and the data protection panel.
 // Shared by supplier invoices and bank reconciliation.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTx } from "@/i18n/useTx";
 import { Button } from "@/components/ui/button";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { check, reason, refusedText, ROLES, setRole, type Role } from "./roles";
 import { PRIVACY, clock, q, roleName, show } from "./text";
-import { type Decision, type Entry } from "./useQueue";
+import type { AuditRow } from "@/module-template/AuditLog";
+import type { Decision, Entry } from "./entries";
 import "./shared.css";
 
 /** "Working as" strip with the "Try it as" buttons. The role is stored under the same localStorage key as the roles page. */
@@ -130,17 +131,10 @@ export function DecisionButtons({ decision, role, amount, labels, onApprove, onR
   );
 }
 
-/** Audit line for entries without a suggestion behind them: the queue reached all clear, or a role check refused an attempt. */
-export function SysLine({ e }: { e: Extract<Entry, { kind: "clear" | "refused" }> }) {
-  const { lang } = useTx();
+/** Audit row for entries without a suggestion behind them: the queue reached all clear, or a role check refused an attempt. */
+export function sysRow(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: "en" | "sr", key: string): AuditRow {
   const refused = e.kind === "refused";
-  return (
-    <li className="sys">
-      <time className="mono">{clock(e.at, lang)}</time>
-      <span className={`tag ${refused ? "rejected" : "approved"}`}>{q(lang, refused ? "refused" : "cleared")}</span>
-      <span className="aud-what">{sysText(e, lang)}</span>
-    </li>
-  );
+  return { key, time: clock(e.at, lang), action: e.kind, actionLabel: q(lang, refused ? "refused" : "cleared"), tone: refused ? "rejected" : "approved", subject: sysText(e, lang) };
 }
 
 export function sysText(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: "en" | "sr"): string {
@@ -151,11 +145,6 @@ export function sysText(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: 
 export function changeText(before: string, after: string, lang: "en" | "sr") {
   const w = (s: string) => q(lang, s as "pending" | "approved" | "rejected");
   return `${w(before)} → ${w(after)}`;
-}
-
-/** Audit list: newest first, with an empty line. */
-export function AuditList({ empty, children, plain }: { empty: string; children: ReactNode[]; plain?: boolean }) {
-  return <ul className={plain ? "audit" : "audit q-audit"} aria-live="polite">{children.length ? children : <li className="empty muted">{empty}</li>}</ul>;
 }
 
 /** "Data protection: what the AI sees" panel (port of app/shared/privacy.js). */

@@ -1,20 +1,17 @@
 // Shapes sent over /api/... Shared by the client (src/lib/api.ts), the mock handlers (src/mocks/) and, later, the real backend.
-import type { Decisions, LogAction } from "@/module-template/useDecisions";
+import type { Decision, DecisionsState, LogEntry } from "@/module-template/useDecisions";
 
-/** Month-end close: the decisions made on blockers plus the audit log (newest first). Timestamps are ISO strings on the wire. */
-export interface CloseLogEntryDto { at: string; id: string; action: LogAction; reason?: number; meta: { before: number; after: number } }
-export interface CloseStateDto { decisions: Decisions; log: CloseLogEntryDto[] }
-export interface CloseDecisionRequest { id: string; action: LogAction; reason?: number; meta: { before: number; after: number } }
+/** Month-end close: what a decision changes in the forecast close day (shown in the audit log). */
+export interface CloseMeta { before: number; after: number }
 
 // ---- Screens moved over in #60: reference data (read-only) plus the viewer's saved state ----
 import type { ScreenDto } from "./wire";
-import type { State as QueueState } from "@/screens/supplier-invoices/queue/useQueue";
+import type { State as QueueState } from "@/screens/supplier-invoices/queue/entries";
 import type { AiItem as BankAiItem } from "@/screens/bank-reconciliation/data";
 import type { AiItem as InvoiceAiItem } from "@/screens/supplier-invoices/data";
-import type { Decisions as CfoDecisions, LogEntry as CfoLogEntry } from "@/screens/cfo-dashboard/logic";
-import type { Decs as ExpenseDecs, LogRow as ExpenseLogRow } from "@/screens/expense-checks/logic";
-import type { Decs as JournalDecs, LogRow as JournalLogRow } from "@/screens/journal-entry-testing/logic";
-import type { Decisions as VatDecisions, LogEntry as VatLogEntry } from "@/module-template/useDecisions";
+import type { Decision as CfoDecision, LogEntry as CfoLogEntry } from "@/screens/cfo-dashboard/logic";
+import type { Dec as ExpenseDec, LogRow as ExpenseLogRow } from "@/screens/expense-checks/logic";
+import type { Dec as JournalDec, LogRow as JournalLogRow } from "@/screens/journal-entry-testing/logic";
 import type { Process } from "@/screens/automation-map/data";
 import type { Order, Line, Flag as ExpenseFlag } from "@/screens/expense-checks/data";
 import type { Entry, Flag as JournalFlag } from "@/screens/journal-entry-testing/data";
@@ -44,9 +41,10 @@ export interface RolesData { limit: number; perms: Record<RoleOrAi, Record<RoleA
 
 export type BankDto = ScreenDto<BankData, QueueState<BankAiItem>>;
 export type InvoiceDto = ScreenDto<InvoiceData, QueueState<InvoiceAiItem>>;
-export type CfoDto = ScreenDto<CfoData, { dec: CfoDecisions; log: CfoLogEntry[] }>;
-export type VatDto = ScreenDto<VatData, { decisions: VatDecisions; log: VatLogEntry[] }>;
-export type ExpenseDto = ScreenDto<ExpenseData, { decs: ExpenseDecs; log: ExpenseLogRow[] }>;
-export type JournalDto = ScreenDto<JournalData, { decs: JournalDecs; log: JournalLogRow[] }>;
+export type CfoDto = ScreenDto<CfoData, DecisionsState<CfoDecision, CfoLogEntry>>;
+export type VatDto = ScreenDto<VatData, DecisionsState<Decision, LogEntry>>;
+export type ExpenseDto = ScreenDto<ExpenseData, DecisionsState<ExpenseDec, ExpenseLogRow>>;
+export type JournalDto = ScreenDto<JournalData, DecisionsState<JournalDec, JournalLogRow>>;
+export type CloseDto = ScreenDto<Record<string, never>, DecisionsState<Decision, LogEntry<CloseMeta>>>;
 export type AutomationMapDto = ScreenDto<AutomationMapData>;
 export type RolesDto = ScreenDto<RolesData>;

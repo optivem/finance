@@ -13,9 +13,9 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 | `KpiTiles` | Row of tiles (`good`, `warn`, `ai` tones) |
 | `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`) |
 | `SuggestionQueue`, `ConfidenceChip` | AI suggestions with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged |
-| `useDecisions` | State of the decisions and the log behind the queue and the audit log |
+| `useDecisions` | The one decision hook: decide / undo / audit entries / persistence. `useDecisions` (confirm / reject / undo with `meta`), `useDecisionStore` (own decision and log shapes, e.g. expense checks, CFO dashboard) and `useQueueDecisions` (AI queue with bulk approval and all-clear; role rules passed in as `rules`). State is always `{ decisions, log, ...extras }`; the hook only sees `persist: { saved, save }`, so the transport can change without touching screens |
 | `InsightLines` | AI comments with the numbers they are based on |
-| `AuditLog` | Table of the decision log |
+| `AuditLog` | List of the decision log; every screen with decisions renders it from `AuditRow`s (`tone`, `change`, `reason`, `badge` are optional) |
 | `CsvExportButton` | Downloads the given rows as CSV |
 
 ## UI primitives (`src/components/ui/`)
@@ -39,7 +39,7 @@ Screens never import their data modules for state; they call `/api/...` through 
 All screens are moved over (#60). Each screen has `GET /api/<slug>` returning `{ data, state }`: `data` is its reference data (from the typed `data.ts`, imported only by `src/mocks/seed.ts`), `state` the viewer's saved decisions and audit log (`null` = untouched, start from the seed). Stateful screens save with `PUT /api/<slug>/state` (`api.<screen>.save`); automation map and roles are read-only (no state). Records that point at each other (expense checks, journal entries) travel with ids and are re-linked in the screen's `logic.ts` (`bindData`, which also exposes the loaded data to the helpers there as `D`).
 
 - `ApiScreen` (`src/components/ApiScreen.tsx`) loads a screen, renders nothing while loading and a short `shell.apiError` message (EN + SR) if the call fails; it remounts its children after "Reset demo data" so local state restarts from the seed.
-- `usePersist` / `reviveDates` / `Wire` (`src/lib/wire.ts`) save a state object whenever it changes and turn ISO timestamps back into Dates. `useQueue` and `useDecisions` take an optional `persist: { saved, save }`.
+- `usePersist` / `reviveDates` / `Wire` (`src/lib/wire.ts`) save a state object whenever it changes and turn ISO timestamps back into Dates. `useDecisions`, `useDecisionStore` and `useQueueDecisions` take `persist: { saved, save }`; saved state without `decisions` and `log` is ignored (start from the seed). Month-end close is a stateful screen like the others (`api.monthEndClose.get` / `.save`).
 - The "Try it as" role keeps its own `demo-role` localStorage key: it is a viewer preference, not demo data, so reset does not touch it.
 
 To move another screen over: add its data to `DATA` (and a slug to `STATE_SLUGS` if it has state) in `seed.ts`, its DTO to `contracts.ts` and client methods to `api.ts`; the handlers are generated from `DATA`. Wrap the screen in `ApiScreen` (see `src/screens/bank-reconciliation/index.tsx`). Smoke tests start each test with empty storage.

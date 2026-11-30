@@ -1,15 +1,17 @@
-import type { LogAction } from "./useDecisions";
-
 export interface AuditRow {
   key: string;
   time: string;
-  action: LogAction;
+  action: string;
   actionLabel: string;
-  title: string;
-  subject: string;
-  by: string;
+  title?: string;
+  subject?: string;
+  by?: string;
   change?: string;
   reason?: string;
+  /** Overrides the colour of the action tag (e.g. "rejected" for a refused attempt). */
+  tone?: string;
+  /** Extra small tag after the change (e.g. "bulk"). */
+  badge?: string;
 }
 
 /** Audit log: every confirmation, rejection and undo with time, subject, reason and the figures before and after. Newest first. */
@@ -23,9 +25,10 @@ export function AuditLog({ rows, title, lead, empty }: { rows: AuditRow[]; title
         {rows.map((r) => (
           <li key={r.key}>
             <span className="mono">{r.time}</span>{" "}
-            <span className={`tag ${r.action === "confirmed" ? "approved" : r.action === "rejected" ? "rejected" : ""}`}>{r.actionLabel}</span>{" "}
-            <strong>{r.title}</strong> · {r.subject} <small className="muted">{r.by}</small>
+            <span className={`tag ${r.tone ?? (r.action === "confirmed" ? "approved" : r.action === "rejected" ? "rejected" : "")}`}>{r.actionLabel}</span>{" "}
+            {r.title && <strong>{r.title}</strong>}{r.title && r.subject && " · "}{r.subject}{r.by && <> <small className="muted">{r.by}</small></>}
             {r.change && <> <span className="aud-chg">{r.change}</span></>}
+            {r.badge && <> <span className="tag">{r.badge}</span></>}
             {r.reason && <> <small className="muted">{r.reason}</small></>}
           </li>
         ))}

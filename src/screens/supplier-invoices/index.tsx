@@ -6,6 +6,8 @@ import { useTx } from "@/i18n/useTx";
 import { clientById, CLIENTS } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { ModuleLink } from "@/shell/ModuleLink";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
@@ -17,10 +19,10 @@ import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem } from "./data";
 import { checks, EUR_RSD } from "./logic";
 import { Help } from "./Help";
-import { AllClear, AuditList, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, SysLine, sysText } from "./queue/parts";
-import { reason as reasonOf } from "./queue/roles";
+import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "./queue/parts";
+import { reason as reasonOf, useRole } from "./queue/roles";
 import { q } from "./queue/text";
-import { useQueue, type Decision } from "./queue/useQueue";
+import { queueRules, type Decision } from "./queue/entries";
 import "./style.css";
 
 const NS = "supplier-invoices"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -37,8 +39,12 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   const { t } = useTranslation("supplier-invoices");
   const { lang, locale, tx } = useTx();
   const [sample, setSample] = useState(2);
-  const Q = useQueue<AiItem>(AI, { rsd, label: (a) => `${clientById(a.client).name} · ${a.invoice}` }, { saved: dto.state, save: api.supplierInvoices.save });
-  const { items, decisions, log, counts: c, role } = Q;
+  const role = useRole();
+  const Q = useQueueDecisions(
+    { saved: dto.state, save: api.supplierInvoices.save }, AI,
+    queueRules<AiItem>({ rsd, label: (a) => `${clientById(a.client).name} · ${a.invoice}` }),
+  );
+  const { items, decisions, log, counts: c } = Q;
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
@@ -284,19 +290,14 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     const reasons = t("impact.reasons", { returnObjects: true }) as { r: string; n: string; fix: string }[];
     const num = (v: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
     const caught = items.filter((a) => a.flag);
-    const rows = log.map((e, n) => {
-      if (e.kind !== "decision") return <SysLine key={n} e={e} />;
+    const rows = log.map((e, n): AuditRow => {
+      if (e.kind !== "decision") return sysRow(e, lang, String(n));
       const a = items.find((x) => x.id === e.id)!;
-      return (
-        <li key={n}>
-          <time className="mono">{new Date(e.at).toLocaleTimeString(locale, { hour12: false })}</time>
-          <span className={`tag ${e.action === "undone" ? "" : e.action}`}>{t(e.action)}</span>
-          <span className="aud-who">{tx(USER)}</span>
-          <span className="aud-what"><strong>{cname(a.client)}</strong> · <span className="mono">{a.invoice}</span></span>
-          <span className="aud-chg">{changeText(e.before, e.after, lang)}</span>
-          {e.bulk && <span className="tag">{q(lang, "bulk")}</span>}
-        </li>
-      );
+      return {
+        key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(e.action),
+        tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
+        title: cname(a.client), subject: a.invoice, by: tx(USER), change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
+      };
     });
     return (
       <>
@@ -352,11 +353,8 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
             <ul className="caught">{caught.map((a) => <li key={a.id}><strong>{t(`data.ai.${textKey(a.id)}.kind`)}</strong> · {cname(a.client)}, {money(a.amount)} {cur(a)}</li>)}</ul>
           </div>
         </div>
-        <div className="card">
-          <h3>{t("auditTitle")}</h3>
-          <p className="muted small">{t("auditLead")}</p>
-          <AuditList empty={t("auditEmpty")}>{rows}</AuditList>
-        </div>
+        <AuditLog rows={rows} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+
         <div className="card si-impact">
           <h3>{I("title")}</h3>
           <p className="muted small">{I("lead")}</p>

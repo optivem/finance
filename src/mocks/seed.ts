@@ -2,7 +2,7 @@
 // The reference data of every screen (the typed modules in src/screens/*/data.ts) is imported here and only here;
 // screens get it from GET /api/<screen>. Only the viewer's saved state (decisions, audit log, ...) is stored (storage.ts).
 import type {
-  AutomationMapData, BankData, CfoData, CloseStateDto, ExpenseData, InvoiceData, JournalData, RolesData, VatData,
+  AutomationMapData, BankData, CfoData, ExpenseData, InvoiceData, JournalData, RolesData, VatData,
 } from "@/lib/contracts";
 import { LIMIT, PERMS } from "@/screens/roles/roles";
 import * as bank from "@/screens/bank-reconciliation/data";
@@ -16,18 +16,13 @@ import { PROCESSES } from "@/screens/automation-map/data";
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
-export type Db = { "month-end-close": CloseStateDto } & { [K in StateSlug]: Record<string, unknown> | null };
+export type Db = { [K in StateSlug]: Record<string, unknown> | null };
 
 /** `seed` builds a fresh copy; `valid` rejects stored data of the wrong shape (then the seed is used). */
 export const SLICES: { [K in keyof Db]: { seed: () => Db[K]; valid: (v: unknown) => boolean } } = {
-  // The tracker starts with no decisions; its tasks and blockers are the typed data in src/screens/month-end-close/data.ts.
-  "month-end-close": {
-    seed: () => ({ decisions: {}, log: [] }),
-    valid: (v) => isObj(v) && isObj(v.decisions) && Array.isArray(v.log),
-  },
   ...(Object.fromEntries(STATE_SLUGS.map((k) => [k, { seed: () => null, valid: (v: unknown) => v === null || isObj(v) }])) as unknown as {
     [K in StateSlug]: { seed: () => Db[K]; valid: (v: unknown) => boolean };
   }),
@@ -50,6 +45,8 @@ const journalData = (): JournalData => ({
 
 /** Reference data per screen: the same on every request, never stored. JSON has no Infinity, so "no limit" is null. */
 export const DATA = {
+  // The tracker's tasks and blockers are the typed data in src/screens/month-end-close/data.ts; only its decisions are saved.
+  "month-end-close": (): Record<string, never> => ({}),
   "bank-reconciliation": (): BankData => ({ ...bank }),
   "supplier-invoices": (): InvoiceData => ({ ...invoices }),
   "cfo-dashboard": (): CfoData => ({ ...cfo }),

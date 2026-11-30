@@ -1,7 +1,5 @@
-import { useCallback, useState } from "react";
 import type { ClientId } from "@/lib/clients";
 import type { ExpenseData } from "@/lib/contracts";
-import { reviveDates, usePersist, type Wire } from "@/lib/wire";
 import type { Flag, Line, Order } from "./data";
 
 /** The screen's reference data from GET /api/expense-checks with the order/line/flag links restored. Bound before rendering. */
@@ -22,8 +20,8 @@ export function bindData(w: ExpenseData) {
   D = { ...w, ORDERS: orders, LINES: lines, FLAGS: flags };
 }
 
-// Decisions on flags. The template's confirm/reject queue does not fit here (a flag is returned, accepted,
-// or an AI suggestion is confirmed or changed, each with its own form), so the decision state lives in this screen.
+// Decisions on flags: a flag is returned, accepted, or an AI suggestion is confirmed or changed, each with its own form.
+// The state itself is the shared useDecisionStore (src/module-template/useDecisions.ts).
 export type Kind = "returned" | "accepted" | "business" | "private" | "query";
 export type State = Kind | "open";
 export type How = "" | "confirmed" | "changed";
@@ -34,25 +32,6 @@ export interface LogRow { at: Date; id: string; action: Kind | "undone"; before:
 export const stOf = (d: Decs, f: Flag): State => d[f.id]?.kind ?? "open";
 /** AI "unclear" maps to the category "ask the employee". */
 export const catOf = (s: string): Kind => (s === "unclear" ? "query" : (s as Kind));
-
-/** Decisions plus the audit log (newest first). A person decides every flag; every decision and undo is logged. */
-export function useFlagDecisions(persist: { saved: Wire<{ decs: Decs; log: LogRow[] }> | null; save: (s: Wire<{ decs: Decs; log: LogRow[] }>) => Promise<unknown> }) {
-  const [st, setSt] = useState<{ decs: Decs; log: LogRow[] }>(() => (persist.saved ? reviveDates(persist.saved) : { decs: {}, log: [] }));
-  usePersist(persist.save, st);
-  const decide = useCallback((id: string, kind: Kind, note: string, how: How) => {
-    setSt(({ decs, log }) => ({
-      decs: { ...decs, [id]: { kind, note, how } },
-      log: [{ at: new Date(), id, action: kind, before: decs[id]?.kind ?? "open", after: kind, note, how }, ...log],
-    }));
-  }, []);
-  const undo = useCallback((id: string) => {
-    setSt(({ decs, log }) => {
-      const next = { ...decs }; delete next[id];
-      return { decs: next, log: [{ at: new Date(), id, action: "undone", before: decs[id]?.kind ?? "open", after: "open", note: "", how: "" }, ...log] };
-    });
-  }, []);
-  return { decs: st.decs, log: st.log, decide, undo };
-}
 
 /** Money that a decision holds back from reimbursement. */
 export function held(d: Decs, f: Flag): number {

@@ -18,17 +18,19 @@ import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQu
 import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
 import { forecast, isOpen, openCount, pendingCount, taskStatus, tasksDone, blockersOf } from "./logic";
 import { Help } from "./Help";
-import { ApiError } from "@/components/ApiScreen";
-import { useCloseState } from "./useCloseState";
+import { ApiScreen } from "@/components/ApiScreen";
+import { api } from "@/lib/api";
+import type { CloseDto, CloseMeta } from "@/lib/contracts";
+import { useDecisions } from "@/module-template/useDecisions";
 import "./style.css";
 
 const NS = "month-end-close";
 
-function Tracker() {
+function Tracker({ dto }: { dto: CloseDto }) {
   const { t } = useTranslation("month-end-close");
   const { tx, locale } = useTx();
   const [cur, setCur] = useState<ClientId>("c4"); // the client with the most blockers is the most interesting default
-  const { ready, error, decisions: dec, log, decide } = useCloseState();
+  const { decisions: dec, log, decide } = useDecisions<CloseMeta>({ saved: dto.state, save: api.monthEndClose.save });
 
   const idx = (id: ClientId) => CLIENTS.findIndex((c) => c.id === id);
   const wd = (n: number) => t("wd", { n });
@@ -265,9 +267,6 @@ function Tracker() {
     return rows;
   };
 
-  if (error) return <ApiError />;
-  if (!ready) return null; // waiting for /api/month-end-close
-
   const labels = t("steps", { returnObjects: true }) as string[];
   const steps = [overview, checklist, blockersStep, result].map((render, n) => ({ label: labels[n], render }));
   return <ModulePage title={t("appName")} helpTo="/month-end-close/help/" steps={steps} />;
@@ -276,7 +275,7 @@ function Tracker() {
 export default function MonthEndClose() {
   return (
     <Routes>
-      <Route index element={<Tracker />} />
+      <Route index element={<ApiScreen load={api.monthEndClose.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );
