@@ -64,6 +64,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     await page.locator('select[data-act=owner]').first().selectOption('Nikola Jovanović'); } },
   { slug: 'financial-statements', key: 'financial-statements', field: 'decisions', change: async (page) => {
     const b = page.locator('button[data-accept]'); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'payroll', key: 'payroll', field: 'decisions', change: async (page) => {
+    await page.locator('button[data-confirm]').first().click(); } }, // confirm the first open payroll check
 ];
 
 for (const m of modules) {

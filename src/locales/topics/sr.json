@@ -114,6 +114,11 @@
         "does": "Čita svaku e-poruku i svako otpremanje koje klijenti pošalju na svoju adresu za prijem, razvrstava svaki dokument i šalje ga u pravi red za obradu.",
         "ai": "Čita vrstu, klijenta i ključna polja svakog dokumenta, sa pouzdanošću, i prepoznaje duplikate, i one koji su već u SEF-u.",
         "gain": "Niko ne razvrstava sanduče ručno; samo nejasni dokumenti stižu do čoveka."
+      },
+      "payroll": {
+        "does": "Vodi mesečni obračun zarada za dva klijenta: od sati do bruto zarade, porez i doprinosi, neto zarada, provere, platni listići, pregled PPP-PD i spisak plaćanja.",
+        "ai": "Nema: stope dolaze iz paketa pravila zemlje, a provere su stalna pravila.",
+        "gain": "Odstupanja uočena pre isplate; platni listići i plaćanja spremni čim se obračun odobri."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -436,6 +441,21 @@
       "value": [
         "Ručno razvrstavanje jednog dokumenta traje oko 4 minuta (pretpostavka demonstracije). Jasni dokumenti idu sami, pa se to vreme oslobađa svaki dan.",
         "Kopije faktura koje su već u SEF-u prepoznaju se pre nego što ih neko dvaput proknjiži."
+      ]
+    },
+    "payroll": {
+      "title": "Obračun zarada",
+      "what": [
+        "Agencija svakog meseca obračunava zarade zaposlenih kod svojih klijenata: od sati i ugovorene bruto zarade do poreza, doprinosa za PIO, zdravstveno osiguranje i za slučaj nezaposlenosti, neto zarade i troška poslodavca. Zatim podnosi poresku prijavu PPP-PD i priprema plaćanja za dan isplate.",
+        "Važno je jer svaki zaposleni odmah primeti pogrešnu zaradu, a zakasnela ili pogrešna prijava znači kaznu za klijenta."
+      ],
+      "auto": [
+        "Softver: obračunava svaku zaradu po stopama iz paketa pravila zemlje, označava evidenciju sati koja nedostaje, neto zaradu promenjenu za više od 15% i zaradu ispod minimalne, i priprema platne listiće, pregled prijave i spisak plaćanja.",
+        "Čovek: računovođa ispravlja podatak ili sa klijentom potvrđuje oznaku, pa odobrava ili vraća obračun; svaki korak se beleži."
+      ],
+      "value": [
+        "Ručno, obračun za nekoliko zaposlenih traje oko sat vremena po klijentu u tabelama, uz provere. Ovde je obračun gotov odmah, a vreme ide na oznake.",
+        "Nijedna zarada se ne isplaćuje pre nego što čovek pogleda svako odstupanje, a stope se menjaju na jednom mestu, u paketu pravila zemlje."
       ]
     }
   },

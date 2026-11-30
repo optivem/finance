@@ -44,7 +44,8 @@
     "admin": "Administration",
     "compliance-calendar": "Fristenkalender",
     "financial-statements": "Finanzberichte",
-    "document-intake": "Belegeingang"
+    "document-intake": "Belegeingang",
+    "payroll": "Lohnabrechnung"
   },
   "clients": {
     "c1": {

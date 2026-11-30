@@ -1,0 +1,230 @@
+{
+  "appName": "Lohnabrechnung",
+  "steps": ["Eingaben und Prüfungen", "Berechnung", "Lohnzettel und Zahlungen"],
+  "countryLabel": "Sätze aus dem Länderpaket",
+  "none": {
+    "title": "Lohnsätze für {{country}} sind nicht in dieser Demo",
+    "body": "Nur das serbische Länderpaket hat einen Lohnteil. Die Abrechnung wird mit serbischen Sätzen berechnet; ein anderes Land funktioniert hier, sobald sein Paket einen Lohnteil erhält.",
+    "back": "Zurück zu {{country}}"
+  },
+  "s1Title": "Stunden und Lohn für {{month}}",
+  "s1Lead": "{{client}} zahlt die Löhne am {{date}}. Der Mandant hat die Stunden für ein Soll von {{fund}} Stunden geschickt; die Prüfungen markieren, was vor der Freigabe anzusehen ist.",
+  "k": {
+    "employees": "Beschäftigte",
+    "gross": "Bruttolohn ({{cur}})",
+    "cost": "Arbeitgeberkosten ({{cur}})",
+    "open": "Offene Prüfungen",
+    "status": "Status der Abrechnung"
+  },
+  "status": {
+    "draft": "Entwurf",
+    "approved": "Freigegeben",
+    "rejected": "An Mandanten zurück"
+  },
+  "statusLine": {
+    "draft": "Noch nicht freigegeben.",
+    "approved": "Freigegeben am {{date}} von {{by}}.",
+    "rejected": "An den Mandanten zurückgegeben mit der Begründung:"
+  },
+  "empTitle": "Beschäftigte und Stunden",
+  "cols": {
+    "employee": "Beschäftigte Person",
+    "base": "Vereinbartes Brutto ({{cur}})",
+    "hours": "Stunden",
+    "checks": "Prüfungen",
+    "act": "Aktion",
+    "gross": "Brutto",
+    "tax": "Steuer",
+    "ee": "Arbeitnehmerbeiträge",
+    "net": "Nettolohn",
+    "er": "Arbeitgeberbeiträge",
+    "cost": "Arbeitgeberkosten"
+  },
+  "hoursLine": "{{h}} h gearbeitet · {{s}} h krank · {{o}} h Überstunden",
+  "noTimesheet": "Kein Stundenzettel",
+  "corrected": "Korrigiert",
+  "noFlags": "Keine Markierung",
+  "flag": {
+    "missingHours": "Fehlende Stunden",
+    "netChange": "Nettolohn um mehr als 15% verändert",
+    "minWage": "Unter dem Mindestlohn"
+  },
+  "seenL": "Gesehen",
+  "expectedL": "Erwartet",
+  "seenNone": "nichts: der Mandant hat den Stundenzettel nicht geschickt",
+  "seen": {
+    "missingHours": "{{n}} h Arbeit und Krankheit",
+    "netChange": "{{n}}% gegenüber dem Vormonat",
+    "minWage": "{{n}} netto pro Stunde für den vereinbarten Lohn"
+  },
+  "exp": {
+    "missingHours": "{{n}} h, das Stundensoll des Monats",
+    "netChange": "eine Veränderung von höchstens {{n}}% nach oben oder unten",
+    "minWage": "mindestens {{n}} netto pro Stunde (Demo-Satz, aktuelles Recht prüfen)"
+  },
+  "checksTitle": "Zu klärende Prüfungen",
+  "checksLead": "Fehlende Stunden, ein Nettolohn, der sich gegenüber dem Vormonat um mehr als {{n}}% verändert hat, Lohn unter dem Mindestlohn. Korrigieren Sie die Eingabe oder bestätigen Sie mit dem Mandanten, dass sie stimmt. Die Abrechnung kann freigegeben werden, wenn keine Prüfung offen ist.",
+  "noChecks": "Keine offenen Prüfungen. Die Abrechnung kann im nächsten Schritt freigegeben werden.",
+  "correct": "Eingaben korrigieren",
+  "correctShort": "Korrigieren",
+  "confirm": "Als richtig bestätigen",
+  "onlyCorrect": "Ein fehlender Stundenzettel kann nicht bestätigt werden: geben Sie die Stunden vom Mandanten ein.",
+  "lockedHint": "Die Abrechnung ist freigegeben. Öffnen Sie sie im nächsten Schritt erneut, um eine Eingabe zu ändern.",
+  "editTitle": "Eingaben korrigieren: {{name}}",
+  "editLead": "Arbeits- und Krankheitsstunden zusammen bis zum Soll von {{fund}} h; Überstunden bis {{max}} h im Monat. Jede Änderung geht ins Entscheidungsprotokoll.",
+  "field": {
+    "base": "Vereinbartes Brutto ({{cur}})",
+    "hours": "Arbeitsstunden",
+    "sick": "Krankheitsstunden",
+    "overtime": "Überstunden"
+  },
+  "save": "Korrektur speichern",
+  "nothing": "nichts",
+  "err": {
+    "nan": "{{field}} ist keine Zahl.",
+    "nanExp": "eine Zahl, zum Beispiel 168",
+    "range": "{{field}} liegt außerhalb des zulässigen Bereichs.",
+    "rangeExp": "von {{min}} bis {{max}}",
+    "sum": "Arbeits- und Krankheitsstunden zusammen übersteigen das Stundensoll.",
+    "sumSeen": "{{n}} h zusammen",
+    "sumExp": "höchstens {{max}} h zusammen",
+    "reason_short": "Die Begründung ist zu kurz.",
+    "reason_long": "Die Begründung ist zu lang.",
+    "reasonSeen": "{{n}} Zeichen",
+    "reasonExp": "{{min}} bis {{max}} Zeichen"
+  },
+  "toCalc": "Berechnung →",
+  "s2Title": "Berechnung für {{month}}",
+  "s2Lead": "Brutto aus den Stunden, dann Steuer und Beiträge mit den Sätzen des Pakets {{country}}, Nettolohn und Arbeitgeberkosten.",
+  "rulesTitle": "Verwendete Sätze: {{country}}",
+  "demoRates": "Demo-Sätze: prüfen Sie vor echtem Einsatz das aktuelle Recht.",
+  "r": {
+    "tax": "Lohnsteuer {{pct}}% auf das Brutto abzüglich des steuerfreien Betrags von {{amt}}",
+    "ee": "Arbeitnehmerbeiträge: Rente {{p}}%, Kranken {{h}}%, Arbeitslosen {{u}}%",
+    "er": "Arbeitgeberbeiträge: Rente {{p}}%, Kranken {{h}}%, Arbeitslosen {{u}}%",
+    "base": "Beiträge auf eine Bemessungsgrundlage zwischen {{min}} und {{max}}",
+    "pay": "Krankheit mit {{sick}}% des Stundensatzes bezahlt, Überstunden mit {{ot}}% Zuschlag",
+    "min": "Mindestlohn {{amt}} netto pro Stunde"
+  },
+  "calcTitle": "Löhne von {{client}}",
+  "openN_one": "{{count}} Prüfung offen",
+  "openN_other": "{{count}} Prüfungen offen",
+  "total": "Summe",
+  "calcNote": "Beträge in {{cur}}. Auf dem Telefon tippen Sie auf \"Weitere Details\" für Brutto, Steuer und Beiträge.",
+  "decTitle": "Abrechnung freigeben",
+  "decLead": "Eine Person gibt die Abrechnung frei. Die Freigabe erzeugt die Lohnzettel, die Übersicht der Meldung {{form}} und die Zahlungsliste.",
+  "blocked_one": "{{count}} Prüfung ist noch offen. Klären Sie sie vor der Freigabe im ersten Schritt.",
+  "blocked_other": "{{count}} Prüfungen sind noch offen. Klären Sie sie vor der Freigabe im ersten Schritt.",
+  "approve": "Abrechnung freigeben",
+  "reject": "An Mandanten zurückgeben",
+  "reopen": "Abrechnung erneut öffnen",
+  "rejectLabel": "Warum geht die Abrechnung zurück? Der Mandant sieht diese Begründung.",
+  "rejectSave": "Abrechnung zurückgeben",
+  "simulated": "Simuliert: Freigabe oder Rückgabe sendet nichts an die Steuerverwaltung, die Bank oder den Mandanten.",
+  "toOut": "Lohnzettel und Zahlungen →",
+  "s3Title": "Lohnzettel und Zahlungen",
+  "s3Lead": "Lohnzettel, die Übersicht der Meldung {{form}} und die am {{date}} fälligen Zahlungen aus der freigegebenen Abrechnung.",
+  "notApprovedTitle": "Die Abrechnung ist noch nicht freigegeben",
+  "notApproved": "Lohnzettel, die Übersicht {{form}} und die Zahlungsliste entstehen aus der freigegebenen Abrechnung. Geben Sie sie im vorigen Schritt frei.",
+  "toDecide": "Zur Freigabe",
+  "slipTitle": "Lohnzettel",
+  "slipPick": "Beschäftigte Person",
+  "slip": {
+    "period": "Lohnzettel für {{month}}",
+    "account": "Konto",
+    "regular": "Regulärer Lohn ({{h}} h)",
+    "sick": "Krankheit ({{h}} h zu {{pct}}%)",
+    "overtime": "Überstunden ({{h}} h, +{{pct}}%)",
+    "gross": "Bruttolohn",
+    "deductions": "Abzüge",
+    "tax": "Lohnsteuer ({{pct}}%)",
+    "c": {
+      "pension": "Rentenversicherung ({{pct}}%)",
+      "health": "Krankenversicherung ({{pct}}%)",
+      "unemployment": "Arbeitslosenversicherung ({{pct}}%)"
+    },
+    "net": "Nettolohn ({{cur}})",
+    "employer": "Zusätzlich vom Arbeitgeber bezahlt",
+    "er": "Arbeitgeberbeiträge",
+    "cost": "Arbeitgeberkosten",
+    "paid": "Ausgezahlt am {{date}}."
+  },
+  "pppTitle": "Übersicht der Meldung {{form}}",
+  "pppLead": "Die Zeilen der Meldung mit ihren Bezeichnungen aus dem Länderpaket: nur Bezeichnungen, nicht das vollständige XML-Formular. Nichts wird eingereicht.",
+  "ppp": {
+    "code": "Einkunftsart-Code",
+    "period": "Zeitraum",
+    "due": "Einzureichen und zu zahlen am",
+    "split": "(Arbeitnehmer {{ee}} + Arbeitgeber {{er}})"
+  },
+  "payTitle": "Zahlungsliste",
+  "payLead": "Nettolohn an jede beschäftigte Person sowie Steuer und Beiträge auf das Konto {{acct}}, alles fällig am {{date}}.",
+  "pay": {
+    "payee": "Empfänger",
+    "amount": "Betrag ({{cur}})",
+    "purpose": "Zweck",
+    "due": "Fälligkeit",
+    "account": "Konto",
+    "authority": "Steuerverwaltung"
+  },
+  "purpose": {
+    "net": "Nettolohn, {{month}}",
+    "tax": "Lohnsteuer",
+    "pension": "Rentenbeiträge",
+    "health": "Krankenversicherungsbeiträge",
+    "unemployment": "Arbeitslosenversicherungsbeiträge"
+  },
+  "paySim": "Simuliert: kein Zahlungsauftrag geht an die Bank. Die CSV-Datei enthält dieselbe Liste.",
+  "netTotal": "netto {{amt}}",
+  "auditTitle": "Entscheidungsprotokoll",
+  "auditLead": "Jede Korrektur, bestätigte Prüfung, Freigabe, Rückgabe und jeder Länderwechsel, mit Zeit und Person. Neueste zuerst.",
+  "auditEmpty": "Noch keine Änderungen. Korrigieren Sie eine Eingabe oder bestätigen Sie eine Prüfung im ersten Schritt.",
+  "audit": {
+    "corrected": "Korrigiert",
+    "confirmed": "Prüfung bestätigt",
+    "approved": "Freigegeben",
+    "rejected": "Zurückgegeben",
+    "reopened": "Erneut geöffnet",
+    "country": "Länderpaket"
+  },
+  "data": {
+    "jobs": {
+      "operator": "Maschinenführer",
+      "admin": "Büroverwaltung",
+      "agronomist": "Agronom",
+      "storekeeper": "Lagerist",
+      "driver": "Fahrer",
+      "clerk": "Sachbearbeiterin",
+      "seasonal": "Saisonarbeiter",
+      "receptionist": "Rezeption",
+      "chef": "Koch",
+      "housekeeper": "Zimmerreinigung",
+      "waiter": "Kellner",
+      "manager": "Hoteldirektorin",
+      "maintenance": "Haustechnik"
+    }
+  },
+  "help": {
+    "title": "So funktioniert es: Lohnabrechnung",
+    "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      { "t": "Eingaben prüfen", "d": "Wählen Sie einen Mandanten, sehen Sie die Stunden an und klären Sie jede Prüfung: Eingabe korrigieren oder mit dem Mandanten bestätigen." },
+      { "t": "Berechnung prüfen und entscheiden", "d": "Brutto, Steuer, Beiträge, Nettolohn und Kosten pro Person mit den Sätzen des Länderpakets; dann die Abrechnung freigeben oder mit Begründung an den Mandanten zurückgeben." },
+      { "t": "Lohnzettel und Zahlungen", "d": "Nach der Freigabe: ein Lohnzettel pro Person, die Übersicht der Meldung PPP-PD und die Zahlungsliste; klicken Sie auf \"Nach Excel exportieren (CSV)\" für die Zahlungen." }
+    ],
+    "cheat": [
+      ["Fehlende Stunden", "Arbeits- plus Krankheitsstunden unter dem Monatssoll, oder kein Stundenzettel"],
+      ["Nettolohn verändert", "mehr als 15% nach oben oder unten gegenüber dem Vormonat"],
+      ["Mindestlohn", "der vereinbarte Lohn nach Steuer und Beiträgen, pro Stunde des Solls"],
+      ["Freigeben", "nur ohne offene Prüfung; erzeugt Lohnzettel, Meldungsübersicht und Zahlungen"],
+      ["An Mandanten zurückgeben", "braucht eine Begründung mit 10 bis 280 Zeichen"],
+      ["Erneut öffnen", "nimmt die Freigabe zurück, damit eine Eingabe geändert werden kann; wird protokolliert"]
+    ],
+    "faq": [
+      { "q": "Woher kommen die Sätze?", "a": "Aus dem Lohnteil des Länderpakets. In dieser Demo hat nur Serbien einen, mit Demo-Sätzen: prüfen Sie vor echtem Einsatz das aktuelle Recht." },
+      { "q": "Warum sind die Beiträge bei niedrigem Brutto höher als erwartet?", "a": "Beiträge werden mindestens auf die niedrigste Bemessungsgrundlage des Pakets gezahlt, auch wenn das Brutto darunter liegt." },
+      { "q": "Wird etwas eingereicht oder gezahlt?", "a": "Nein. Die Freigabe erzeugt die Dokumente auf dem Bildschirm; nichts geht an die Steuerverwaltung oder die Bank." },
+      { "q": "Warum wird eine Korrektur abgelehnt?", "a": "Die Meldung zeigt, was eingegeben wurde und was erwartet wird, zum Beispiel Arbeits- und Krankheitsstunden zusammen bis zum Stundensoll." }
+    ]
+  }
+}

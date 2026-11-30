@@ -44,7 +44,8 @@
     "admin": "Administration",
     "compliance-calendar": "Compliance calendar",
     "financial-statements": "Financial statements",
-    "document-intake": "Document intake"
+    "document-intake": "Document intake",
+    "payroll": "Payroll"
   },
   "clients": {
     "c1": {

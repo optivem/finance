@@ -44,7 +44,8 @@
     "admin": "Administracija",
     "compliance-calendar": "Kalendar obaveza",
     "financial-statements": "Finansijski izveštaji",
-    "document-intake": "Prijem dokumenata"
+    "document-intake": "Prijem dokumenata",
+    "payroll": "Obračun zarada"
   },
   "clients": {
     "c1": {

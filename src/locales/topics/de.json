@@ -114,6 +114,11 @@
         "does": "Liest jede E-Mail und jeden Upload, den Mandanten an ihre Eingangsadresse senden, ordnet jeden Beleg ein und leitet ihn in die richtige Warteschlange.",
         "ai": "Liest Art, Mandant und Schlüsselfelder jedes Belegs mit einer Sicherheit und erkennt Duplikate, auch solche, die schon in SEF sind.",
         "gain": "Niemand sortiert das Postfach von Hand; nur unklare Belege landen bei einem Menschen."
+      },
+      "payroll": {
+        "does": "Führt die monatliche Lohnabrechnung zweier Mandanten: Stunden zu Brutto, Steuer und Beiträge, Netto, Prüfungen, Lohnzettel, PPP-PD-Übersicht und Zahlungsliste.",
+        "ai": "Keine: die Sätze kommen aus dem Länderpaket, die Prüfungen sind feste Regeln.",
+        "gain": "Auffälligkeiten vor der Zahlung erkannt; Lohnzettel und Zahlungen sind mit der Freigabe fertig."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -436,6 +441,21 @@
       "value": [
         "Einen Beleg von Hand zu sortieren dauert etwa 4 Minuten (Annahme der Demo). Die klaren Belege laufen von selbst, diese Zeit wird jeden Tag frei.",
         "Kopien von Rechnungen, die schon in SEF sind, werden erkannt, bevor jemand sie doppelt bucht."
+      ]
+    },
+    "payroll": {
+      "title": "Lohnabrechnung",
+      "what": [
+        "Jeden Monat berechnet die Kanzlei die Löhne der Beschäftigten ihrer Mandanten: von den Stunden und dem vereinbarten Bruttolohn zu Lohnsteuer, Renten-, Kranken- und Arbeitslosenversicherung, Nettolohn und Arbeitgeberkosten. Dann reicht sie die Lohnsteuermeldung ein (in Serbien PPP-PD) und bereitet die Zahlungen zum Zahltag vor.",
+        "Das ist wichtig, weil jede beschäftigte Person einen falschen Lohn sofort bemerkt und eine verspätete oder falsche Meldung eine Strafe für den Mandanten bedeutet."
+      ],
+      "auto": [
+        "Software: berechnet jeden Lohn mit den Sätzen des Länderpakets, markiert einen fehlenden Stundenzettel, einen um mehr als 15% veränderten Nettolohn und Lohn unter dem Mindestlohn und erstellt Lohnzettel, Meldungsübersicht und Zahlungsliste.",
+        "Person: die Buchhaltung korrigiert eine Eingabe oder bestätigt eine Markierung mit dem Mandanten und gibt die Abrechnung frei oder lehnt sie ab; jeder Schritt wird protokolliert."
+      ],
+      "value": [
+        "Von Hand dauert eine Abrechnung für wenige Beschäftigte etwa eine Stunde pro Mandant in Tabellen, plus Prüfungen. Hier ist die Berechnung sofort da, und die Zeit geht in die Markierungen.",
+        "Kein Lohn wird gezahlt, bevor eine Person jede Auffälligkeit angesehen hat, und die Sätze ändern sich an einer Stelle, im Länderpaket."
       ]
     }
   },

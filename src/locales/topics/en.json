@@ -114,6 +114,11 @@
         "does": "Reads every email and upload that clients send to their intake address, classifies each document and routes it to the right queue.",
         "ai": "Reads the type, client and key fields of each document, with a confidence, and recognises duplicates, also those already in SEF.",
         "gain": "Nobody sorts the mailbox by hand; only unclear documents reach a person."
+      },
+      "payroll": {
+        "does": "Runs the monthly salaries of two clients: hours to gross, tax and contributions, net pay, checks, payslips, the PPP-PD summary and the payment list.",
+        "ai": "None: rates come from the country pack and the checks are fixed rules.",
+        "gain": "Anomalies caught before payment; payslips and payments ready the moment the run is approved."
       }
     },
     "hWhy": "Why automate",
@@ -436,6 +441,21 @@
       "value": [
         "Sorting one document by hand takes about 4 minutes (demo assumption). Routing the clear ones by themselves frees that time every day.",
         "Copies of invoices that are already in SEF are caught before anyone books them twice."
+      ]
+    },
+    "payroll": {
+      "title": "Payroll",
+      "what": [
+        "Every month the firm calculates the salaries of its clients' employees: from the hours and the agreed gross pay to tax, pension, health and unemployment contributions, net pay and the cost to the employer. Then it files the payroll tax return (PPP-PD in Serbia) and prepares the payments for payday.",
+        "It matters because every employee notices a wrong salary at once, and a late or wrong return means a penalty for the client."
+      ],
+      "auto": [
+        "Software: calculates every salary with the rates of the country pack, flags a missing timesheet, net pay that changed by more than 15% and pay below the minimum wage, and prepares the payslips, the return summary and the payment list.",
+        "Person: the accountant corrects an input or confirms a flag with the client, then approves or rejects the run; every step is logged."
+      ],
+      "value": [
+        "By hand, a run for a few employees takes about an hour per client in spreadsheets, plus the checks. Here the calculation is instant and the time goes to the flags.",
+        "No salary is paid before a person has looked at every anomaly, and the rates change in one place, the country pack."
       ]
     }
   },

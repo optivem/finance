@@ -1,0 +1,232 @@
+{
+  "appName": "Obračun zarada",
+  "steps": ["Podaci i provere", "Obračun", "Platni listići i plaćanja"],
+  "countryLabel": "Stope iz paketa pravila zemlje",
+  "none": {
+    "title": "Stope za zarade za zemlju {{country}} nisu u ovom demo prikazu",
+    "body": "Samo srpski paket pravila ima deo za zarade. Obračun se radi po srpskim stopama; druga zemlja radi ovde čim njen paket dobije deo za zarade.",
+    "back": "Nazad na {{country}}"
+  },
+  "s1Title": "Sati i zarade za {{month}}",
+  "s1Lead": "{{client}} isplaćuje zarade {{date}}. Klijent je poslao sate za fond od {{fund}} sati; provere označavaju šta treba pogledati pre odobrenja obračuna.",
+  "k": {
+    "employees": "Zaposleni",
+    "gross": "Bruto zarade ({{cur}})",
+    "cost": "Trošak poslodavca ({{cur}})",
+    "open": "Otvorene provere",
+    "status": "Status obračuna"
+  },
+  "status": {
+    "draft": "Nacrt",
+    "approved": "Odobren",
+    "rejected": "Vraćen klijentu"
+  },
+  "statusLine": {
+    "draft": "Još nije odobren.",
+    "approved": "Odobren {{date}}, odobrio/la {{by}}.",
+    "rejected": "Vraćen klijentu sa razlogom:"
+  },
+  "empTitle": "Zaposleni i sati",
+  "cols": {
+    "employee": "Zaposleni",
+    "base": "Ugovorena bruto zarada ({{cur}})",
+    "hours": "Sati",
+    "checks": "Provere",
+    "act": "Radnja",
+    "gross": "Bruto",
+    "tax": "Porez",
+    "ee": "Doprinosi na teret zaposlenog",
+    "net": "Neto zarada",
+    "er": "Doprinosi na teret poslodavca",
+    "cost": "Trošak poslodavca"
+  },
+  "hoursLine": "{{h}} h rad · {{s}} h bolovanje · {{o}} h prekovremeno",
+  "noTimesheet": "Nema evidencije sati",
+  "corrected": "Ispravljeno",
+  "noFlags": "Bez oznaka",
+  "flag": {
+    "missingHours": "Nedostaju sati",
+    "netChange": "Neto zarada promenjena za više od 15%",
+    "minWage": "Ispod minimalne zarade"
+  },
+  "seenL": "Uneto",
+  "expectedL": "Očekivano",
+  "seenNone": "ništa: klijent nije poslao evidenciju sati",
+  "seen": {
+    "missingHours": "{{n}} h rada i bolovanja",
+    "netChange": "{{n}}% u odnosu na prošli mesec",
+    "minWage": "{{n}} neto po satu za ugovorenu zaradu"
+  },
+  "exp": {
+    "missingHours": "{{n}} h, fond sati za mesec",
+    "netChange": "promena od najviše {{n}}% naviše ili naniže",
+    "minWage": "najmanje {{n}} neto po satu (demo stopa, proverite važeći propis)"
+  },
+  "checksTitle": "Provere koje treba rešiti",
+  "checksLead": "Nedostaju sati, neto zarada promenjena za više od {{n}}% u odnosu na prošli mesec, zarada ispod minimalne. Ispravite podatak ili sa klijentom potvrdite da je tačan. Obračun može da se odobri kada nijedna provera nije otvorena.",
+  "noChecks": "Nema otvorenih provera. Obračun može da se odobri u sledećem koraku.",
+  "correct": "Ispravi podatke",
+  "correctShort": "Ispravi",
+  "confirm": "Potvrdi kao tačno",
+  "onlyCorrect": "Evidencija sati koja nedostaje ne može da se potvrdi: unesite sate koje je dao klijent.",
+  "lockedHint": "Obračun je odobren. Ponovo ga otvorite u sledećem koraku da biste promenili podatak.",
+  "editTitle": "Ispravka podataka: {{name}}",
+  "editLead": "Sati rada i bolovanja zajedno do fonda od {{fund}} h; prekovremeni rad do {{max}} h mesečno. Svaka promena ide u dnevnik odluka.",
+  "field": {
+    "base": "Ugovorena bruto zarada ({{cur}})",
+    "hours": "Sati rada",
+    "sick": "Sati bolovanja",
+    "overtime": "Prekovremeni sati"
+  },
+  "save": "Sačuvaj ispravku",
+  "nothing": "ništa",
+  "err": {
+    "nan": "{{field}}: vrednost nije broj.",
+    "nanExp": "broj, na primer 168",
+    "range": "{{field}}: vrednost je van dozvoljenog opsega.",
+    "rangeExp": "od {{min}} do {{max}}",
+    "sum": "Sati rada i bolovanja zajedno prelaze fond sati.",
+    "sumSeen": "ukupno {{n}} h",
+    "sumExp": "ukupno najviše {{max}} h",
+    "reason_short": "Razlog je prekratak.",
+    "reason_long": "Razlog je predugačak.",
+    "reasonSeen": "{{n}} znakova",
+    "reasonExp": "od {{min}} do {{max}} znakova"
+  },
+  "toCalc": "Obračun →",
+  "s2Title": "Obračun za {{month}}",
+  "s2Lead": "Bruto iz sati, zatim porez i doprinosi po stopama iz paketa za zemlju {{country}}, neto zarada i trošak poslodavca.",
+  "rulesTitle": "Stope u primeni: {{country}}",
+  "demoRates": "Demo stope: proverite važeći propis pre stvarne upotrebe.",
+  "r": {
+    "tax": "Porez na zarade {{pct}}% na bruto umanjen za neoporezivi iznos od {{amt}}",
+    "ee": "Doprinosi na teret zaposlenog: PIO {{p}}%, zdravstveno {{h}}%, nezaposlenost {{u}}%",
+    "er": "Doprinosi na teret poslodavca: PIO {{p}}%, zdravstveno {{h}}%, nezaposlenost {{u}}%",
+    "base": "Doprinosi na osnovicu između {{min}} i {{max}}",
+    "pay": "Bolovanje se plaća {{sick}}% satnice, prekovremeni rad sa uvećanjem od {{ot}}%",
+    "min": "Minimalna zarada {{amt}} neto po satu"
+  },
+  "calcTitle": "Zarade: {{client}}",
+  "openN_one": "{{count}} otvorena provera",
+  "openN_few": "{{count}} otvorene provere",
+  "openN_other": "{{count}} otvorenih provera",
+  "total": "Ukupno",
+  "calcNote": "Iznosi u {{cur}}. Na telefonu dodirnite \"Više detalja\" za bruto, porez i doprinose.",
+  "decTitle": "Odobrenje obračuna",
+  "decLead": "Čovek odobrava obračun. Odobrenje pravi platne listiće, pregled prijave {{form}} i spisak plaćanja.",
+  "blocked_one": "Još {{count}} provera je otvorena. Rešite je u prvom koraku pre odobrenja.",
+  "blocked_few": "Još {{count}} provere su otvorene. Rešite ih u prvom koraku pre odobrenja.",
+  "blocked_other": "Još {{count}} provera je otvoreno. Rešite ih u prvom koraku pre odobrenja.",
+  "approve": "Odobri obračun",
+  "reject": "Vrati klijentu",
+  "reopen": "Ponovo otvori obračun",
+  "rejectLabel": "Zašto se obračun vraća? Klijent vidi ovaj razlog.",
+  "rejectSave": "Vrati obračun",
+  "simulated": "Simulacija: odobrenje ili vraćanje obračuna ništa ne šalje Poreskoj upravi, banci ni klijentu.",
+  "toOut": "Platni listići i plaćanja →",
+  "s3Title": "Platni listići i plaćanja",
+  "s3Lead": "Platni listići, pregled prijave {{form}} i plaćanja sa rokom {{date}}, iz odobrenog obračuna.",
+  "notApprovedTitle": "Obračun još nije odobren",
+  "notApproved": "Platni listići, pregled prijave {{form}} i spisak plaćanja prave se iz odobrenog obračuna. Odobrite ga u prethodnom koraku.",
+  "toDecide": "Idi na odobrenje",
+  "slipTitle": "Platni listić",
+  "slipPick": "Zaposleni",
+  "slip": {
+    "period": "Platni listić za {{month}}",
+    "account": "Račun",
+    "regular": "Redovan rad ({{h}} h)",
+    "sick": "Bolovanje ({{h}} h, {{pct}}%)",
+    "overtime": "Prekovremeni rad ({{h}} h, +{{pct}}%)",
+    "gross": "Bruto zarada",
+    "deductions": "Obustave",
+    "tax": "Porez na zarade ({{pct}}%)",
+    "c": {
+      "pension": "Doprinos za PIO ({{pct}}%)",
+      "health": "Doprinos za zdravstveno osiguranje ({{pct}}%)",
+      "unemployment": "Doprinos za slučaj nezaposlenosti ({{pct}}%)"
+    },
+    "net": "Neto zarada ({{cur}})",
+    "employer": "Poslodavac plaća povrh toga",
+    "er": "Doprinosi na teret poslodavca",
+    "cost": "Trošak poslodavca",
+    "paid": "Isplaćeno {{date}}."
+  },
+  "pppTitle": "Pregled prijave {{form}}",
+  "pppLead": "Redovi prijave sa nazivima iz paketa pravila zemlje: samo nazivi, ne ceo XML obrazac. Ništa se ne podnosi.",
+  "ppp": {
+    "code": "Oznaka vrste prihoda",
+    "period": "Period",
+    "due": "Podnosi se i plaća",
+    "split": "(zaposleni {{ee}} + poslodavac {{er}})"
+  },
+  "payTitle": "Spisak plaćanja",
+  "payLead": "Neto zarada svakom zaposlenom, a porez i doprinosi na račun {{acct}}, sve sa rokom plaćanja {{date}}.",
+  "pay": {
+    "payee": "Primalac",
+    "amount": "Iznos ({{cur}})",
+    "purpose": "Svrha",
+    "due": "Rok plaćanja",
+    "account": "Račun",
+    "authority": "Poreska uprava"
+  },
+  "purpose": {
+    "net": "Neto zarada, {{month}}",
+    "tax": "Porez na zarade",
+    "pension": "Doprinosi za PIO",
+    "health": "Doprinosi za zdravstveno osiguranje",
+    "unemployment": "Doprinosi za slučaj nezaposlenosti"
+  },
+  "paySim": "Simulacija: nijedan nalog za plaćanje se ne šalje banci. CSV sadrži isti spisak.",
+  "netTotal": "neto {{amt}}",
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Svaka ispravka, potvrđena provera, odobrenje, vraćanje i promena zemlje, sa vremenom i osobom. Najnovije prvo.",
+  "auditEmpty": "Još nema promena. Ispravite podatak ili potvrdite proveru u prvom koraku.",
+  "audit": {
+    "corrected": "Ispravljeno",
+    "confirmed": "Provera potvrđena",
+    "approved": "Odobreno",
+    "rejected": "Vraćeno",
+    "reopened": "Ponovo otvoreno",
+    "country": "Paket pravila"
+  },
+  "data": {
+    "jobs": {
+      "operator": "Rukovalac mehanizacijom",
+      "admin": "Administrator kancelarije",
+      "agronomist": "Agronom",
+      "storekeeper": "Magacioner",
+      "driver": "Vozač",
+      "clerk": "Referent",
+      "seasonal": "Sezonski radnik",
+      "receptionist": "Recepcioner",
+      "chef": "Kuvar",
+      "housekeeper": "Sobarica",
+      "waiter": "Konobar",
+      "manager": "Upravnik hotela",
+      "maintenance": "Radnik na održavanju"
+    }
+  },
+  "help": {
+    "title": "Kako se koristi: obračun zarada",
+    "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      { "t": "Proverite podatke", "d": "Izaberite klijenta, pogledajte sate i rešite svaku proveru: ispravite podatak ili ga potvrdite sa klijentom." },
+      { "t": "Proverite obračun i odlučite", "d": "Bruto, porez, doprinosi, neto zarada i trošak po zaposlenom po stopama iz paketa pravila zemlje, pa odobrite obračun ili ga vratite klijentu sa razlogom." },
+      { "t": "Platni listići i plaćanja", "d": "Posle odobrenja: platni listić za svakog zaposlenog, pregled prijave PPP-PD i spisak plaćanja; kliknite \"Izvezi u Excel (CSV)\" za plaćanja." }
+    ],
+    "cheat": [
+      ["Nedostaju sati", "sati rada i bolovanja ispod fonda sati za mesec, ili nema evidencije sati"],
+      ["Promena neto zarade", "više od 15% naviše ili naniže u odnosu na prošli mesec"],
+      ["Minimalna zarada", "ugovorena zarada posle poreza i doprinosa, po satu fonda"],
+      ["Odobri", "samo kada nijedna provera nije otvorena; pravi platne listiće, pregled prijave i plaćanja"],
+      ["Vrati klijentu", "traži razlog od 10 do 280 znakova"],
+      ["Ponovo otvori", "povlači odobrenje da bi se podatak mogao promeniti; beleži se"]
+    ],
+    "faq": [
+      { "q": "Odakle dolaze stope?", "a": "Iz dela za zarade u paketu pravila zemlje. U ovom demo prikazu ga ima samo Srbija, sa demo stopama: proverite važeći propis pre stvarne upotrebe." },
+      { "q": "Zašto su doprinosi kod niske bruto zarade veći od očekivanog?", "a": "Doprinosi se plaćaju najmanje na najnižu osnovicu iz paketa, i kada je bruto zarada niža." },
+      { "q": "Da li se išta podnosi ili plaća?", "a": "Ne. Odobrenje pravi dokumente na ekranu; ništa ne ide Poreskoj upravi ni banci." },
+      { "q": "Zašto je ispravka odbijena?", "a": "Poruka pokazuje šta je uneto i šta se očekuje, na primer sati rada i bolovanja zajedno do fonda sati." }
+    ]
+  }
+}

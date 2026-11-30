@@ -47,6 +47,46 @@ export interface CountryRules {
   filing: Filing;
   /** The VAT return: its name, the name of its detail part and the box per slot. */
   vatReturn: { name: string; detail: string; boxes: Record<BoxSlot, BoxLabel> };
+  /** Payroll tax and social contributions (#91). Optional: a pack without it shows "not in this demo" on the payroll screen. */
+  payroll?: PayrollRules;
+}
+
+/** Social contributions on a salary, in percent of the contribution base. */
+export type ContributionKind = "pension" | "health" | "unemployment";
+export const CONTRIBUTIONS: ContributionKind[] = ["pension", "health", "unemployment"];
+/** The lines of the payroll return summary the screen fills (labels only, no full form). */
+export type PayrollSlot = "persons" | "gross" | "taxBase" | "tax" | "contribBase" | "pension" | "health" | "unemployment";
+export const PAYROLL_SLOTS: PayrollSlot[] = ["persons", "gross", "taxBase", "tax", "contribBase", "pension", "health", "unemployment"];
+
+/** Payroll rates of a country. Every amount is a demo value ("demo rate, check current law"), in the pack's currency. */
+export interface PayrollRules {
+  /** Name of the payroll tax return, shown as-is (e.g. "PPP-PD"). */
+  returnName: string;
+  /** Income-type code of a regular salary on the return, shown as-is. */
+  incomeCode: string;
+  /** Income tax on salary, percent of (gross - non-taxable amount). */
+  taxPct: number;
+  /** Monthly non-taxable amount taken off the gross before tax. */
+  nonTaxable: number;
+  /** Contributions withheld from the employee's gross, percent. */
+  employee: Record<ContributionKind, number>;
+  /** Contributions the employer pays on top of the gross, percent (0 = none). */
+  employer: Record<ContributionKind, number>;
+  /** Lowest and highest monthly contribution base. */
+  minBase: number;
+  maxBase: number;
+  /** Minimum wage, net per hour. */
+  minNetHourly: number;
+  /** Sick leave paid by the employer, percent of the regular hourly rate. */
+  sickPayPct: number;
+  /** Premium on overtime hours, percent on top of the regular hourly rate. */
+  overtimePct: number;
+  /** Most overtime hours a month the screen accepts. */
+  maxOvertime: number;
+  /** Account the tax and contributions are paid to, shown as-is. */
+  taxAccount: string;
+  /** Label of each summary line of the return, in the country's language. */
+  boxes: Record<PayrollSlot, string>;
 }
 
 /**

@@ -111,3 +111,6 @@ export type FsDto = ScreenDto<FsData, DecisionsState<FsDec, FsLogRow>>;
 /** Document intake: the clients' intake addresses, the scripted emails and documents, and what SEF already holds. */
 export type IntakeData = DataOf<typeof import("@/screens/document-intake/data")>;
 export type IntakeDto = ScreenDto<IntakeData, DecisionsState<import("@/screens/document-intake/logic").Dec, import("@/screens/document-intake/logic").LogRow>>;
+/** Payroll (#91): the employees of two clients with this month's hours; rates come from the country pack. */
+export type PayrollData = DataOf<typeof import("@/screens/payroll/data")>;
+export type PayrollDto = ScreenDto<PayrollData, DecisionsState<import("@/screens/payroll/logic").Dec, import("@/screens/payroll/logic").LogRow>>;

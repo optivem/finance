@@ -1,0 +1,230 @@
+{
+  "appName": "Payroll",
+  "steps": ["Inputs and checks", "Calculation", "Payslips and payments"],
+  "countryLabel": "Rates from the country pack",
+  "none": {
+    "title": "Payroll rates for {{country}} are not in this demo",
+    "body": "Only the Serbian country pack has a payroll block. The run is calculated with Serbian rates; another country works here once its pack gets a payroll block.",
+    "back": "Back to {{country}}"
+  },
+  "s1Title": "Hours and pay for {{month}}",
+  "s1Lead": "{{client}} pays salaries on {{date}}. The client sent the hours for a fund of {{fund}} hours; the checks flag what needs a look before the run is approved.",
+  "k": {
+    "employees": "Employees",
+    "gross": "Gross pay ({{cur}})",
+    "cost": "Cost to employer ({{cur}})",
+    "open": "Checks open",
+    "status": "Run status"
+  },
+  "status": {
+    "draft": "Draft",
+    "approved": "Approved",
+    "rejected": "Returned to client"
+  },
+  "statusLine": {
+    "draft": "Not approved yet.",
+    "approved": "Approved on {{date}} by {{by}}.",
+    "rejected": "Returned to the client with the reason:"
+  },
+  "empTitle": "Employees and hours",
+  "cols": {
+    "employee": "Employee",
+    "base": "Agreed gross ({{cur}})",
+    "hours": "Hours",
+    "checks": "Checks",
+    "act": "Action",
+    "gross": "Gross",
+    "tax": "Tax",
+    "ee": "Employee contributions",
+    "net": "Net pay",
+    "er": "Employer contributions",
+    "cost": "Cost to employer"
+  },
+  "hoursLine": "{{h}} h worked · {{s}} h sick · {{o}} h overtime",
+  "noTimesheet": "No timesheet",
+  "corrected": "Corrected",
+  "noFlags": "No flags",
+  "flag": {
+    "missingHours": "Missing hours",
+    "netChange": "Net pay changed by more than 15%",
+    "minWage": "Below the minimum wage"
+  },
+  "seenL": "Seen",
+  "expectedL": "Expected",
+  "seenNone": "nothing: the client has not sent the timesheet",
+  "seen": {
+    "missingHours": "{{n}} h worked and sick leave",
+    "netChange": "{{n}}% against last month",
+    "minWage": "{{n}} net per hour for the agreed salary"
+  },
+  "exp": {
+    "missingHours": "{{n}} h, the hours fund of the month",
+    "netChange": "a change of at most {{n}}% either way",
+    "minWage": "at least {{n}} net per hour (demo rate, check current law)"
+  },
+  "checksTitle": "Checks to clear",
+  "checksLead": "Missing hours, net pay that changed by more than {{n}}% against last month, pay below the minimum wage. Correct the input, or confirm with the client that it is right. The run can be approved when no check is open.",
+  "noChecks": "No open checks. The run can be approved in the next step.",
+  "correct": "Correct inputs",
+  "correctShort": "Correct",
+  "confirm": "Confirm as correct",
+  "onlyCorrect": "A missing timesheet cannot be confirmed: enter the hours from the client.",
+  "lockedHint": "The run is approved. Reopen it in the next step to change an input.",
+  "editTitle": "Correct the inputs of {{name}}",
+  "editLead": "Worked and sick hours together up to the fund of {{fund}} h; overtime up to {{max}} h a month. Each change goes to the decision log.",
+  "field": {
+    "base": "Agreed gross ({{cur}})",
+    "hours": "Hours worked",
+    "sick": "Sick-leave hours",
+    "overtime": "Overtime hours"
+  },
+  "save": "Save correction",
+  "nothing": "nothing",
+  "err": {
+    "nan": "{{field}} is not a number.",
+    "nanExp": "a number, for example 168",
+    "range": "{{field}} is out of range.",
+    "rangeExp": "from {{min}} to {{max}}",
+    "sum": "Worked and sick hours together are more than the hours fund.",
+    "sumSeen": "{{n}} h together",
+    "sumExp": "at most {{max}} h together",
+    "reason_short": "The reason is too short.",
+    "reason_long": "The reason is too long.",
+    "reasonSeen": "{{n}} characters",
+    "reasonExp": "{{min}} to {{max}} characters"
+  },
+  "toCalc": "Calculation →",
+  "s2Title": "Calculation for {{month}}",
+  "s2Lead": "Gross from the hours, then tax and contributions with the rates of the {{country}} pack, net pay and the cost to the employer.",
+  "rulesTitle": "Rates in use: {{country}}",
+  "demoRates": "Demo rates: check current law before real use.",
+  "r": {
+    "tax": "Income tax {{pct}}% on gross minus the non-taxable amount of {{amt}}",
+    "ee": "Employee contributions: pension {{p}}%, health {{h}}%, unemployment {{u}}%",
+    "er": "Employer contributions: pension {{p}}%, health {{h}}%, unemployment {{u}}%",
+    "base": "Contributions on a base between {{min}} and {{max}}",
+    "pay": "Sick leave paid at {{sick}}% of the hourly rate, overtime with a {{ot}}% premium",
+    "min": "Minimum wage {{amt}} net per hour"
+  },
+  "calcTitle": "Salaries of {{client}}",
+  "openN_one": "{{count}} check open",
+  "openN_other": "{{count}} checks open",
+  "total": "Total",
+  "calcNote": "Amounts in {{cur}}. On a phone, tap \"More details\" for gross, tax and contributions.",
+  "decTitle": "Approve the run",
+  "decLead": "A person approves the run. Approving produces the payslips, the {{form}} return summary and the payment list.",
+  "blocked_one": "{{count}} check is still open. Clear it in the first step before approving.",
+  "blocked_other": "{{count}} checks are still open. Clear them in the first step before approving.",
+  "approve": "Approve run",
+  "reject": "Return to client",
+  "reopen": "Reopen run",
+  "rejectLabel": "Why is the run returned? The client sees this reason.",
+  "rejectSave": "Return the run",
+  "simulated": "Simulated: approving or returning the run sends nothing to the Tax Administration, the bank or the client.",
+  "toOut": "Payslips and payments →",
+  "s3Title": "Payslips and payments",
+  "s3Lead": "Payslips, the {{form}} return summary and the payments due on {{date}}, from the approved run.",
+  "notApprovedTitle": "The run is not approved yet",
+  "notApproved": "The payslips, the {{form}} summary and the payment list are produced from the approved run. Approve it in the previous step.",
+  "toDecide": "Go to the approval",
+  "slipTitle": "Payslip",
+  "slipPick": "Employee",
+  "slip": {
+    "period": "Payslip for {{month}}",
+    "account": "Account",
+    "regular": "Regular pay ({{h}} h)",
+    "sick": "Sick leave ({{h}} h at {{pct}}%)",
+    "overtime": "Overtime ({{h}} h, +{{pct}}%)",
+    "gross": "Gross pay",
+    "deductions": "Deductions",
+    "tax": "Income tax ({{pct}}%)",
+    "c": {
+      "pension": "Pension insurance ({{pct}}%)",
+      "health": "Health insurance ({{pct}}%)",
+      "unemployment": "Unemployment insurance ({{pct}}%)"
+    },
+    "net": "Net pay ({{cur}})",
+    "employer": "Paid by the employer on top",
+    "er": "Employer contributions",
+    "cost": "Cost to employer",
+    "paid": "Paid on {{date}}."
+  },
+  "pppTitle": "{{form}} return summary",
+  "pppLead": "The lines of the return with their labels from the country pack: labels only, not the full XML form. Nothing is filed.",
+  "ppp": {
+    "code": "Income type code",
+    "period": "Period",
+    "due": "Filed and paid on",
+    "split": "(employee {{ee}} + employer {{er}})"
+  },
+  "payTitle": "Payment list",
+  "payLead": "Net pay to each employee, and tax and contributions to the account {{acct}}, all due on {{date}}.",
+  "pay": {
+    "payee": "Payee",
+    "amount": "Amount ({{cur}})",
+    "purpose": "Purpose",
+    "due": "Due date",
+    "account": "Account",
+    "authority": "Tax Administration"
+  },
+  "purpose": {
+    "net": "Net pay, {{month}}",
+    "tax": "Income tax on salaries",
+    "pension": "Pension contributions",
+    "health": "Health contributions",
+    "unemployment": "Unemployment contributions"
+  },
+  "paySim": "Simulated: no payment order is sent to the bank. The CSV holds the same list.",
+  "netTotal": "net {{amt}}",
+  "auditTitle": "Decision log",
+  "auditLead": "Every correction, confirmed check, approval, return and country switch, with time and person. Newest first.",
+  "auditEmpty": "No changes yet. Correct an input or confirm a check in the first step.",
+  "audit": {
+    "corrected": "Corrected",
+    "confirmed": "Check confirmed",
+    "approved": "Approved",
+    "rejected": "Returned",
+    "reopened": "Reopened",
+    "country": "Country pack"
+  },
+  "data": {
+    "jobs": {
+      "operator": "Machine operator",
+      "admin": "Office administrator",
+      "agronomist": "Agronomist",
+      "storekeeper": "Storekeeper",
+      "driver": "Driver",
+      "clerk": "Clerk",
+      "seasonal": "Seasonal worker",
+      "receptionist": "Receptionist",
+      "chef": "Chef",
+      "housekeeper": "Housekeeper",
+      "waiter": "Waiter",
+      "manager": "Hotel manager",
+      "maintenance": "Maintenance worker"
+    }
+  },
+  "help": {
+    "title": "How to use this: payroll",
+    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      { "t": "Check the inputs", "d": "Pick a client, look at the hours and clear each check: correct the input or confirm it with the client." },
+      { "t": "Check the calculation and decide", "d": "Gross, tax, contributions, net pay and cost per employee with the rates of the country pack, then approve the run or return it to the client with a reason." },
+      { "t": "Payslips and payments", "d": "After approval: a payslip per employee, the PPP-PD return summary and the payment list, and click \"Export to Excel (CSV)\" for the payments." }
+    ],
+    "cheat": [
+      ["Missing hours", "worked plus sick hours below the hours fund of the month, or no timesheet"],
+      ["Net pay changed", "more than 15% up or down against last month"],
+      ["Minimum wage", "the agreed salary, after tax and contributions, per hour of the fund"],
+      ["Approve", "only when no check is open; produces payslips, the return summary and payments"],
+      ["Return to client", "needs a reason of 10 to 280 characters"],
+      ["Reopen", "takes the approval back so an input can be changed; logged"]
+    ],
+    "faq": [
+      { "q": "Where do the rates come from?", "a": "From the payroll block of the country pack. Only Serbia has one in this demo, with demo rates: check the current law before real use." },
+      { "q": "Why are contributions higher than the salary share for a low gross?", "a": "Contributions are paid on at least the lowest contribution base of the pack, even when the gross is lower." },
+      { "q": "Is anything filed or paid?", "a": "No. Approving produces the documents on screen; nothing goes to the Tax Administration or the bank." },
+      { "q": "Why is a correction rejected?", "a": "The message shows what was entered and what is expected, for example worked and sick hours together up to the hours fund." }
+    ]
+  }
+}

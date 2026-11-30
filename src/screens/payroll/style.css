@@ -1,0 +1,65 @@
+/* Payroll only; shared page parts live in src/styles/template.css. */
+.pr .pr-top { display: grid; gap: 4px; margin-bottom: 8px; min-width: 0; }
+.pr .pr-clients { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.pr .pr-l { font-weight: 600; font-size: 14px; }
+.pr .pr-clients .tabs { margin-bottom: 4px; }
+.pr .pr-status { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 0 0 16px; overflow-wrap: anywhere; }
+.pr .pr-status q { font-style: italic; }
+.pr .pr-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pr .pr-tags .tag { white-space: normal; }
+.pr .pr-miss, .pr .pr-warn { color: var(--t-warn); font-weight: 600; }
+.pr .pr-demo { color: var(--t-warn); font-weight: 600; margin: 0 0 8px; }
+.pr .pr-rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.pr .pr-clear { color: var(--t-success); font-weight: 600; margin: 0; }
+.pr .pr-flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pr .pr-flags li { border: 1px solid var(--t-border); border-left: 4px solid var(--t-warn); border-radius: var(--t-radius-btn); padding: 10px 12px; display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.pr .pr-flags p { margin: 0; }
+.pr .pr-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 0; font-size: 14px; }
+.pr .pr-dl dt { color: var(--t-muted); }
+.pr .pr-dl dd { margin: 0; overflow-wrap: anywhere; }
+.pr .pr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr .pr-btns .mini { margin: 0; min-height: 44px; }
+.pr .pr-btns .mini:disabled, .pr .stack-table .mini:disabled { opacity: .45; cursor: not-allowed; }
+.pr .stack-table .mini { margin: 0; }
+.pr .pr-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; margin-bottom: 10px; }
+.pr .pr-fields label, .pr .pr-form > label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0; }
+.pr input, .pr textarea, .pr .picker select { font: inherit; font-weight: 400; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.pr input[aria-invalid="true"], .pr textarea[aria-invalid="true"] { border-color: var(--t-danger); }
+.pr .pr-edit { border-color: var(--t-primary); }
+.pr .pr-form { display: grid; gap: 8px; max-width: 560px; margin-top: 12px; }
+.pr .pr-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; margin-bottom: 10px; color: var(--t-ink); }
+.pr .pr-check p { margin: 0 0 6px; color: var(--t-danger); }
+.pr .pr-sim { margin: 12px 0 0; }
+.pr .pr-none h3 { margin-top: 0; }
+.pr .num { text-align: right; font-variant-numeric: tabular-nums; }
+.pr .pr-calc td, .pr .pr-calc th { font-size: 14px; }
+.pr .pr-calc tr:last-child td { border-top: 2px solid var(--t-border); }
+
+/* Payslip and return summary: label left, amount right, readable at 360px */
+.pr .pr-slip { border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 14px 16px; max-width: 560px; background: var(--t-surface); }
+.pr .pr-slip header { border-bottom: 1px solid var(--t-border); padding-bottom: 8px; margin-bottom: 8px; }
+.pr .pr-slip header p, .pr .pr-slip h4 { margin: 0; overflow-wrap: anywhere; }
+.pr .pr-slip h4 { font-size: 18px; margin: 2px 0; }
+.pr .pr-slip dl, .pr .pr-ppp { margin: 0; display: grid; }
+.pr .pr-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 14px; border-bottom: 1px dashed var(--t-border); min-width: 0; }
+.pr .pr-row dt { min-width: 0; overflow-wrap: anywhere; }
+.pr .pr-row dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr .pr-ppp .pr-row dd { white-space: normal; }
+.pr .pr-row.sum { font-weight: 700; }
+.pr .pr-row.net { font-weight: 700; font-size: 16px; background: var(--t-success-bg); color: var(--t-success); padding: 6px 8px; border-radius: 6px; border: 0; margin: 4px 0; }
+.pr .pr-row.head { border: 0; padding-top: 10px; color: var(--t-muted); font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.pr .pr-ppp { max-width: 640px; }
+.pr .pr-ppp small { display: block; }
+
+/* Phone cards: the hours line and the check tags get a full line each, so the name keeps its width. */
+@media (max-width: 480px) {
+  .pr table.stack-table tr { grid-template-areas: "party amount" "date date" "status status" "more more" "act act"; }
+  .pr table.stack-table td.st-date { text-align: left; }
+  .pr table.stack-table td.st-status { padding-top: 4px; }
+  .pr .pr-calc td.st-date::before { content: attr(data-label) ": "; }
+}
+.pr .sub-line { display: block; font-size: 13px; color: var(--t-muted); font-weight: 400; }
+.pr .stack-table .st-act .mini { white-space: nowrap; }
+.pr .pr-calc th { white-space: normal; vertical-align: bottom; }
+.pr .pr-calc th, .pr .pr-calc td { padding-left: 6px; padding-right: 6px; }
+@media (max-width: 1023px) { .pr .pr-calc th, .pr .pr-calc td { font-size: 13px; padding-left: 4px; padding-right: 4px; } .pr .pr-calc th { letter-spacing: 0; } }

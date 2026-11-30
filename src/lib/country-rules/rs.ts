@@ -23,5 +23,32 @@ const rules: CountryRules = {
       inTotal: { code: "9", label: "Ukupan prethodni PDV" },
     },
   },
+  // Payroll (#91): Zakon o porezu na dohodak građana and Zakon o doprinosima. Demo values: check the current law
+  // (the non-taxable amount, the lowest and highest contribution base and the minimum wage change every year).
+  payroll: {
+    returnName: "PPP-PD",
+    incomeCode: "101 000 000",
+    taxPct: 10,
+    nonTaxable: 28423,
+    employee: { pension: 14, health: 5.15, unemployment: 0.75 },
+    employer: { pension: 10, health: 5.15, unemployment: 0 },
+    minBase: 45950,
+    maxBase: 656425,
+    minNetHourly: 308,
+    sickPayPct: 65,
+    overtimePct: 26,
+    maxOvertime: 32,
+    taxAccount: "840-4848-37",
+    boxes: {
+      persons: "Broj lica",
+      gross: "Bruto prihod",
+      taxBase: "Osnovica za porez",
+      tax: "Porez",
+      contribBase: "Osnovica za doprinose",
+      pension: "Doprinos za PIO",
+      health: "Doprinos za zdravstveno osiguranje",
+      unemployment: "Doprinos za slučaj nezaposlenosti",
+    },
+  },
 };
 export default rules;

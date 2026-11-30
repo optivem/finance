@@ -114,6 +114,11 @@
         "does": "Lit chaque e-mail et chaque dépôt que les clients envoient à leur adresse de réception, classe chaque document et l'envoie dans la bonne file.",
         "ai": "Lit le type, le client et les champs clés de chaque document, avec un niveau de confiance, et reconnaît les doublons, y compris ceux déjà dans SEF.",
         "gain": "Personne ne trie la boîte de réception à la main ; seuls les documents peu clairs arrivent chez une personne."
+      },
+      "payroll": {
+        "does": "Gère la paie mensuelle de deux clients : des heures au brut, impôt et cotisations, net à payer, contrôles, bulletins de paie, synthèse PPP-PD et liste des paiements.",
+        "ai": "Aucune : les taux viennent du pack pays et les contrôles sont des règles fixes.",
+        "gain": "Anomalies repérées avant le paiement ; bulletins et paiements prêts dès l'approbation de la paie."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -436,6 +441,21 @@
       "value": [
         "Trier un document à la main prend environ 4 minutes (hypothèse de la démo). Les documents clairs partent seuls : ce temps est libéré chaque jour.",
         "Les copies de factures déjà présentes dans SEF sont repérées avant que quelqu'un les comptabilise deux fois."
+      ]
+    },
+    "payroll": {
+      "title": "Paie",
+      "what": [
+        "Chaque mois, le cabinet calcule les salaires des employés de ses clients : des heures et du brut convenu à l'impôt, aux cotisations retraite, santé et chômage, au net à payer et au coût employeur. Il dépose ensuite la déclaration sur les salaires (PPP-PD en Serbie) et prépare les paiements du jour de paie.",
+        "C'est important, car chaque employé remarque aussitôt un salaire erroné, et une déclaration tardive ou fausse entraîne une pénalité pour le client."
+      ],
+      "auto": [
+        "Logiciel : calcule chaque salaire avec les taux du pack pays, signale une feuille d'heures manquante, un net qui varie de plus de 15 % et un salaire sous le minimum, et prépare les bulletins, la synthèse de la déclaration et la liste des paiements.",
+        "Personne : le comptable corrige une donnée ou confirme un signal avec le client, puis approuve ou rejette la paie ; chaque étape est consignée."
+      ],
+      "value": [
+        "À la main, une paie de quelques employés prend environ une heure par client dans des tableurs, contrôles en plus. Ici, le calcul est immédiat et le temps va aux signaux.",
+        "Aucun salaire n'est payé avant qu'une personne ait examiné chaque anomalie, et les taux changent à un seul endroit, le pack pays."
       ]
     }
   },

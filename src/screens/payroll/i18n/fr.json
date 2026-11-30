@@ -1,0 +1,230 @@
+{
+  "appName": "Paie",
+  "steps": ["Données et contrôles", "Calcul", "Bulletins et paiements"],
+  "countryLabel": "Taux du pack pays",
+  "none": {
+    "title": "Les taux de paie pour {{country}} ne sont pas dans cette démo",
+    "body": "Seul le pack pays serbe contient un volet paie. La paie est calculée avec les taux serbes ; un autre pays fonctionnera ici dès que son pack aura un volet paie.",
+    "back": "Revenir à {{country}}"
+  },
+  "s1Title": "Heures et salaires de {{month}}",
+  "s1Lead": "{{client}} verse les salaires le {{date}}. Le client a envoyé les heures pour une base de {{fund}} heures ; les contrôles signalent ce qu'il faut examiner avant d'approuver la paie.",
+  "k": {
+    "employees": "Employés",
+    "gross": "Salaires bruts ({{cur}})",
+    "cost": "Coût employeur ({{cur}})",
+    "open": "Contrôles ouverts",
+    "status": "Statut de la paie"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "approved": "Approuvée",
+    "rejected": "Renvoyée au client"
+  },
+  "statusLine": {
+    "draft": "Pas encore approuvée.",
+    "approved": "Approuvée le {{date}} par {{by}}.",
+    "rejected": "Renvoyée au client avec le motif :"
+  },
+  "empTitle": "Employés et heures",
+  "cols": {
+    "employee": "Employé",
+    "base": "Brut convenu ({{cur}})",
+    "hours": "Heures",
+    "checks": "Contrôles",
+    "act": "Action",
+    "gross": "Brut",
+    "tax": "Impôt",
+    "ee": "Cotisations salariales",
+    "net": "Net à payer",
+    "er": "Cotisations patronales",
+    "cost": "Coût employeur"
+  },
+  "hoursLine": "{{h}} h travaillées · {{s}} h maladie · {{o}} h sup.",
+  "noTimesheet": "Pas de feuille d'heures",
+  "corrected": "Corrigé",
+  "noFlags": "Aucun signal",
+  "flag": {
+    "missingHours": "Heures manquantes",
+    "netChange": "Net modifié de plus de 15 %",
+    "minWage": "Sous le salaire minimum"
+  },
+  "seenL": "Constaté",
+  "expectedL": "Attendu",
+  "seenNone": "rien : le client n'a pas envoyé la feuille d'heures",
+  "seen": {
+    "missingHours": "{{n}} h de travail et de maladie",
+    "netChange": "{{n}} % par rapport au mois dernier",
+    "minWage": "{{n}} net par heure pour le salaire convenu"
+  },
+  "exp": {
+    "missingHours": "{{n}} h, la base horaire du mois",
+    "netChange": "une variation d'au plus {{n}} % à la hausse ou à la baisse",
+    "minWage": "au moins {{n}} net par heure (taux de démo, vérifiez la loi en vigueur)"
+  },
+  "checksTitle": "Contrôles à régler",
+  "checksLead": "Heures manquantes, net qui varie de plus de {{n}} % par rapport au mois dernier, salaire sous le minimum. Corrigez la donnée ou confirmez avec le client qu'elle est juste. La paie peut être approuvée quand aucun contrôle n'est ouvert.",
+  "noChecks": "Aucun contrôle ouvert. La paie peut être approuvée à l'étape suivante.",
+  "correct": "Corriger les données",
+  "correctShort": "Corriger",
+  "confirm": "Confirmer comme juste",
+  "onlyCorrect": "Une feuille d'heures manquante ne peut pas être confirmée : saisissez les heures fournies par le client.",
+  "lockedHint": "La paie est approuvée. Rouvrez-la à l'étape suivante pour modifier une donnée.",
+  "editTitle": "Corriger les données : {{name}}",
+  "editLead": "Heures travaillées et de maladie ensemble jusqu'à la base de {{fund}} h ; heures supplémentaires jusqu'à {{max}} h par mois. Chaque modification va au journal des décisions.",
+  "field": {
+    "base": "Brut convenu ({{cur}})",
+    "hours": "Heures travaillées",
+    "sick": "Heures de maladie",
+    "overtime": "Heures supplémentaires"
+  },
+  "save": "Enregistrer la correction",
+  "nothing": "rien",
+  "err": {
+    "nan": "{{field}} n'est pas un nombre.",
+    "nanExp": "un nombre, par exemple 168",
+    "range": "{{field}} est hors de la plage admise.",
+    "rangeExp": "de {{min}} à {{max}}",
+    "sum": "Les heures travaillées et de maladie dépassent ensemble la base horaire.",
+    "sumSeen": "{{n}} h au total",
+    "sumExp": "au plus {{max}} h au total",
+    "reason_short": "Le motif est trop court.",
+    "reason_long": "Le motif est trop long.",
+    "reasonSeen": "{{n}} caractères",
+    "reasonExp": "de {{min}} à {{max}} caractères"
+  },
+  "toCalc": "Calcul →",
+  "s2Title": "Calcul de {{month}}",
+  "s2Lead": "Le brut à partir des heures, puis l'impôt et les cotisations aux taux du pack {{country}}, le net à payer et le coût employeur.",
+  "rulesTitle": "Taux appliqués : {{country}}",
+  "demoRates": "Taux de démo : vérifiez la loi en vigueur avant tout usage réel.",
+  "r": {
+    "tax": "Impôt sur le salaire {{pct}} % sur le brut moins l'abattement de {{amt}}",
+    "ee": "Cotisations salariales : retraite {{p}} %, santé {{h}} %, chômage {{u}} %",
+    "er": "Cotisations patronales : retraite {{p}} %, santé {{h}} %, chômage {{u}} %",
+    "base": "Cotisations sur une assiette comprise entre {{min}} et {{max}}",
+    "pay": "Maladie payée à {{sick}} % du taux horaire, heures supplémentaires majorées de {{ot}} %",
+    "min": "Salaire minimum {{amt}} net par heure"
+  },
+  "calcTitle": "Salaires de {{client}}",
+  "openN_one": "{{count}} contrôle ouvert",
+  "openN_other": "{{count}} contrôles ouverts",
+  "total": "Total",
+  "calcNote": "Montants en {{cur}}. Sur un téléphone, touchez « Plus de détails » pour le brut, l'impôt et les cotisations.",
+  "decTitle": "Approuver la paie",
+  "decLead": "Une personne approuve la paie. L'approbation produit les bulletins, la synthèse de la déclaration {{form}} et la liste des paiements.",
+  "blocked_one": "{{count}} contrôle est encore ouvert. Réglez-le à la première étape avant d'approuver.",
+  "blocked_other": "{{count}} contrôles sont encore ouverts. Réglez-les à la première étape avant d'approuver.",
+  "approve": "Approuver la paie",
+  "reject": "Renvoyer au client",
+  "reopen": "Rouvrir la paie",
+  "rejectLabel": "Pourquoi la paie est-elle renvoyée ? Le client voit ce motif.",
+  "rejectSave": "Renvoyer la paie",
+  "simulated": "Simulation : approuver ou renvoyer la paie n'envoie rien à l'administration fiscale, à la banque ni au client.",
+  "toOut": "Bulletins et paiements →",
+  "s3Title": "Bulletins et paiements",
+  "s3Lead": "Les bulletins, la synthèse de la déclaration {{form}} et les paiements dus le {{date}}, issus de la paie approuvée.",
+  "notApprovedTitle": "La paie n'est pas encore approuvée",
+  "notApproved": "Les bulletins, la synthèse {{form}} et la liste des paiements sont produits à partir de la paie approuvée. Approuvez-la à l'étape précédente.",
+  "toDecide": "Aller à l'approbation",
+  "slipTitle": "Bulletin de paie",
+  "slipPick": "Employé",
+  "slip": {
+    "period": "Bulletin de {{month}}",
+    "account": "Compte",
+    "regular": "Salaire de base ({{h}} h)",
+    "sick": "Maladie ({{h}} h à {{pct}} %)",
+    "overtime": "Heures supplémentaires ({{h}} h, +{{pct}} %)",
+    "gross": "Salaire brut",
+    "deductions": "Retenues",
+    "tax": "Impôt sur le salaire ({{pct}} %)",
+    "c": {
+      "pension": "Assurance retraite ({{pct}} %)",
+      "health": "Assurance santé ({{pct}} %)",
+      "unemployment": "Assurance chômage ({{pct}} %)"
+    },
+    "net": "Net à payer ({{cur}})",
+    "employer": "Payé en plus par l'employeur",
+    "er": "Cotisations patronales",
+    "cost": "Coût employeur",
+    "paid": "Versé le {{date}}."
+  },
+  "pppTitle": "Synthèse de la déclaration {{form}}",
+  "pppLead": "Les lignes de la déclaration avec leurs libellés du pack pays : libellés seulement, pas le formulaire XML complet. Rien n'est déposé.",
+  "ppp": {
+    "code": "Code du type de revenu",
+    "period": "Période",
+    "due": "À déposer et payer le",
+    "split": "(salarié {{ee}} + employeur {{er}})"
+  },
+  "payTitle": "Liste des paiements",
+  "payLead": "Le net à chaque employé, l'impôt et les cotisations sur le compte {{acct}}, le tout dû le {{date}}.",
+  "pay": {
+    "payee": "Bénéficiaire",
+    "amount": "Montant ({{cur}})",
+    "purpose": "Objet",
+    "due": "Échéance",
+    "account": "Compte",
+    "authority": "Administration fiscale"
+  },
+  "purpose": {
+    "net": "Salaire net, {{month}}",
+    "tax": "Impôt sur les salaires",
+    "pension": "Cotisations retraite",
+    "health": "Cotisations santé",
+    "unemployment": "Cotisations chômage"
+  },
+  "paySim": "Simulation : aucun ordre de paiement n'est envoyé à la banque. Le CSV contient la même liste.",
+  "netTotal": "net {{amt}}",
+  "auditTitle": "Journal des décisions",
+  "auditLead": "Chaque correction, contrôle confirmé, approbation, renvoi et changement de pays, avec l'heure et la personne. Le plus récent en premier.",
+  "auditEmpty": "Aucune modification pour l'instant. Corrigez une donnée ou confirmez un contrôle à la première étape.",
+  "audit": {
+    "corrected": "Corrigé",
+    "confirmed": "Contrôle confirmé",
+    "approved": "Approuvée",
+    "rejected": "Renvoyée",
+    "reopened": "Rouverte",
+    "country": "Pack pays"
+  },
+  "data": {
+    "jobs": {
+      "operator": "Conducteur d'engins",
+      "admin": "Assistante administrative",
+      "agronomist": "Agronome",
+      "storekeeper": "Magasinier",
+      "driver": "Chauffeur",
+      "clerk": "Employée de bureau",
+      "seasonal": "Saisonnier",
+      "receptionist": "Réceptionniste",
+      "chef": "Chef cuisinier",
+      "housekeeper": "Femme de chambre",
+      "waiter": "Serveur",
+      "manager": "Directrice d'hôtel",
+      "maintenance": "Agent de maintenance"
+    }
+  },
+  "help": {
+    "title": "Mode d'emploi : paie",
+    "lead": "Trois étapes à travers la démo. Chaque étape ouvre l'écran correspondant.",
+    "steps": [
+      { "t": "Vérifier les données", "d": "Choisissez un client, examinez les heures et réglez chaque contrôle : corrigez la donnée ou confirmez-la avec le client." },
+      { "t": "Vérifier le calcul et décider", "d": "Brut, impôt, cotisations, net et coût par employé aux taux du pack pays, puis approuvez la paie ou renvoyez-la au client avec un motif." },
+      { "t": "Bulletins et paiements", "d": "Après l'approbation : un bulletin par employé, la synthèse de la déclaration PPP-PD et la liste des paiements ; cliquez sur « Exporter vers Excel (CSV) » pour les paiements." }
+    ],
+    "cheat": [
+      ["Heures manquantes", "heures travaillées et de maladie sous la base du mois, ou pas de feuille d'heures"],
+      ["Net modifié", "plus de 15 % à la hausse ou à la baisse par rapport au mois dernier"],
+      ["Salaire minimum", "le salaire convenu, après impôt et cotisations, par heure de la base"],
+      ["Approuver", "seulement sans contrôle ouvert ; produit bulletins, synthèse de déclaration et paiements"],
+      ["Renvoyer au client", "demande un motif de 10 à 280 caractères"],
+      ["Rouvrir", "retire l'approbation pour pouvoir modifier une donnée ; consigné"]
+    ],
+    "faq": [
+      { "q": "D'où viennent les taux ?", "a": "Du volet paie du pack pays. Dans cette démo, seule la Serbie en a un, avec des taux de démo : vérifiez la loi en vigueur avant tout usage réel." },
+      { "q": "Pourquoi les cotisations sont-elles plus élevées que prévu pour un brut faible ?", "a": "Les cotisations sont dues au moins sur l'assiette minimale du pack, même si le brut est inférieur." },
+      { "q": "Quelque chose est-il déposé ou payé ?", "a": "Non. L'approbation produit les documents à l'écran ; rien ne part à l'administration fiscale ni à la banque." },
+      { "q": "Pourquoi une correction est-elle refusée ?", "a": "Le message montre ce qui a été saisi et ce qui est attendu, par exemple les heures travaillées et de maladie ensemble jusqu'à la base horaire." }
+    ]
+  }
+}
