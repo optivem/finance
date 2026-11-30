@@ -1,0 +1,35 @@
+// The integrations diagram (#81): what a client already runs, how it connects, and the one shared data layer.
+// Labels live in i18n/<lang>.json; product names are plain text here and never translated or transliterated.
+import type { ClientId } from "@/lib/clients";
+
+/** One box in a client-system group: a translated label (`key` under systems.*) and/or product names shown as-is. */
+export interface SystemBox { key?: string; names?: string; own?: boolean }
+export interface SystemGroup { id: string; items: SystemBox[] }
+
+export const GROUPS: readonly SystemGroup[] = [
+  { id: "erp", items: [
+    { names: "SAP S/4HANA" }, { names: "SAP Business One" }, { names: "Microsoft Dynamics NAV / Business Central" },
+    { names: "Odoo" }, { names: "Pantheon" }, { key: "sheets", names: "Excel / CSV" },
+  ] },
+  { id: "bank", items: [{ key: "statements" }, { key: "cards" }] },
+  { id: "tax", items: [{ key: "sef", own: true }, { key: "portal", names: "ePorezi · ELSTER · impots.gouv" }, { key: "fiscal" }] },
+  { id: "reg", items: [{ key: "register" }, { key: "rates" }] },
+  { id: "people", items: [{ key: "payroll" }, { key: "social" }] },
+  { id: "sales", items: [{ key: "shop" }, { key: "crm" }] },
+  { id: "docs", items: [{ key: "inbox" }, { key: "scans" }, { key: "storage" }] },
+];
+
+/** How a connector reaches a system. */
+export const CONNECTORS = ["api", "file", "schedule"] as const;
+
+/** The shared data model every screen reads. */
+export const ENTITIES = ["customers", "suppliers", "invoices", "bank", "ledger", "vat"] as const;
+
+/** Extension points on the standard layer; country rules are #82. */
+export const EXTENSIONS = ["fields", "mapping", "country"] as const;
+
+/** Two invented clients of the firm: same screens, different connectors. */
+export const EXAMPLES: readonly { client: ClientId; runs: string; connectors: (typeof CONNECTORS)[number][] }[] = [
+  { client: "c1", runs: "SAP S/4HANA", connectors: ["api", "schedule"] },
+  { client: "c3", runs: "Business Central + Excel", connectors: ["api", "file"] },
+];

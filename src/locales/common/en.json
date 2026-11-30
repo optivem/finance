@@ -34,7 +34,8 @@
     "journal-entry-testing": "Journal entry testing",
     "roles": "Roles and approval limits",
     "cfo-dashboard": "CFO dashboard",
-    "automation-map": "Automation map"
+    "automation-map": "Automation map",
+    "integrations": "Integrations"
   },
   "clients": {
     "c1": {

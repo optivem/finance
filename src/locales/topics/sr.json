@@ -12,14 +12,14 @@
   "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u dnevnik odluka.",
   "summary": {
     "title": "Ukratko",
-    "intro": "Deset demoa finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
+    "intro": "Jedanaest demoa finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
     "hProcesses": "Procesi i moduli",
     "processes": {
       "pay": "Plaćanje obaveza: ulazne fakture stižu, proveravaju se prema narudžbini i plaćaju na vreme. Putni nalozi i troškovi zaposlenih proveravaju se pre isplate.",
       "cash": "Znati gde je novac: svaka stavka izvoda se svakog dana uparuje sa fakturom ili uplatom, a kupci koji kasne dobijaju opomenu na vreme.",
       "tax": "Tačna PDV prijava na vreme, do 15. u mesecu, sa iznosima koji se slažu sa fakturama.",
       "close": "Zaključivanje knjiga svakog meseca i provera da knjiženja izdrže reviziju.",
-      "ctrl": "Upravljanje poslovanjem: upravljački pokazatelji, ko šta sme da odobri i gde se automatizacija prvo isplati."
+      "ctrl": "Upravljanje poslovanjem: upravljački pokazatelji, ko šta sme da odobri i gde se automatizacija prvo isplati, kao i kako se sistem povezuje sa onim što svaki klijent već koristi."
     },
     "lDoes": "Šta radi",
     "lAi": "AI",
@@ -74,6 +74,11 @@
         "does": "Ocenjuje svaki finansijski posao po satima, greškama i spremnosti podataka; rangira po odnosu koristi i uloženog truda.",
         "ai": "Nema: jednostavan model ocenjivanja.",
         "gain": "Novac ide tamo gde se najviše vraća: prvo fakture, banka i PDV."
+      },
+      "integrations": {
+        "does": "Pokazuje kako se ekrani preko jednog standardnog sloja podataka povezuju sa ERP-om, bankama, SEF-om, zaradama i dokumentima klijenta.",
+        "ai": "Nema: slika veza.",
+        "gain": "Novi klijent traži nove konektore, a ne nove ekrane."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -253,6 +258,21 @@
       "value": [
         "U demou je limit 200.000 RSD po plaćanju. Provera ne oduzima vreme i niko ne mora da pamti limit.",
         "Rizična plaćanja dobijaju drugi par očiju pre nego što novac ode."
+      ]
+    },
+    "integrations": {
+      "title": "Povezivanje sa sistemima",
+      "what": [
+        "Slika toga kako se sistem povezuje sa onim što klijent već koristi: ERP, banka, SEF i Poreska uprava, obračun zarada, internet prodavnica i poštansko sanduče. Svaki sistem dobija konektor, a svi podaci stižu u jedan standardni sloj koji čita svaki ekran.",
+        "Ovo je važno jer svaki klijent koristi nešto drugo. Kada bi se ekrani menjali za svakog klijenta, svaki novi klijent bio bi novi projekat."
+      ],
+      "auto": [
+        "Softver: konektori čitaju sisteme svakog klijenta preko API-ja, izvoza fajla ili zakazanog uvoza i prevode podatke u jedan zajednički model.",
+        "Čovek: za svakog klijenta odlučuje koje sisteme povezati i kako se njegov kontni plan mapira na naš."
+      ],
+      "value": [
+        "Isti ekrani služe klijenta na SAP-u i klijenta sa drugim ERP-om i tabelama; razlikuju se samo konektori.",
+        "Polja klijenta, mapiranje konta i pravila po zemlji podešavaju se jednom, a ne ugrađuju u ekrane."
       ]
     },
     "overview": {

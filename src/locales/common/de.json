@@ -34,7 +34,8 @@
     "journal-entry-testing": "Prüfung von Buchungssätzen",
     "roles": "Rollen und Freigabelimits",
     "cfo-dashboard": "CFO-Dashboard",
-    "automation-map": "Automatisierungslandkarte"
+    "automation-map": "Automatisierungslandkarte",
+    "integrations": "Integrationen"
   },
   "clients": {
     "c1": {

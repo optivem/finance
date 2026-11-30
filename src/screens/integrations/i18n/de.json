@@ -1,0 +1,73 @@
+{
+  "title": "Integrationen",
+  "lead": "Wie sich dieses System an das anbindet, was ein Mandant bereits nutzt: ein Konnektor pro System, eine einheitliche Datenschicht und dieselben Ansichten für jeden Mandanten.",
+  "footer": "Valentina Jemuović, Optivem",
+  "diagramLabel": "Integrationsdiagramm: Systeme des Mandanten, Konnektoren, einheitliche Datenschicht und unsere Ansichten",
+  "info": "Anbindung an Ihre Systeme",
+  "close": "Schließen",
+  "cols": {
+    "client": "Systeme des Mandanten",
+    "clientSub": "Was der Mandant bereits nutzt. Jede Gruppe nennt typische Systeme.",
+    "conn": "Konnektoren",
+    "connSub": "Einer pro System des Mandanten, auf einem von drei Wegen.",
+    "std": "Einheitliche Datenschicht",
+    "stdSub": "Ein gemeinsames Datenmodell, das jede Ansicht liest.",
+    "screens": "Unsere Ansichten",
+    "screensSub": "Für jeden Mandanten gleich."
+  },
+  "groups": {
+    "erp": "ERP und Buchhaltung",
+    "bank": "Banken und Zahlungen",
+    "tax": "E-Rechnung und Finanzverwaltung",
+    "reg": "Register und Referenzdaten",
+    "people": "Personal",
+    "sales": "Vertrieb und Betrieb",
+    "docs": "Belege"
+  },
+  "systems": {
+    "sheets": "Tabellen",
+    "statements": "Kontoauszüge (Datei oder API, z. B. Exporte aus dem Online-Banking)",
+    "cards": "Zahlungskarten und Zahlungsdienstleister",
+    "sef": "SEF: das E-Rechnungssystem (Serbien)",
+    "portal": "Portal der Finanzverwaltung für Umsatzsteuer- und Lohnsteuermeldungen",
+    "fiscal": "Fiskalkassen (ESIR) für Mandanten im Einzelhandel",
+    "register": "Unternehmensregister (APR): Abfrage von Firma und USt-IdNr.",
+    "rates": "Wechselkurse der Zentralbank (NBS, EZB)",
+    "payroll": "Lohn- und Personalsysteme",
+    "social": "Anmeldung zur Sozialversicherung (CROSO)",
+    "shop": "Webshop und Kasse",
+    "crm": "CRM (Kundenbeziehungsmanagement)",
+    "inbox": "E-Mail-Postfach für Rechnungen",
+    "scans": "Gescannte oder fotografierte Belege (OCR)",
+    "storage": "Dokumentenablage"
+  },
+  "connectors": {
+    "api": { "t": "API", "d": "Eine Live-Verbindung: Daten werden gelesen, sobald sie sich ändern." },
+    "file": { "t": "Dateiexport", "d": "Das System exportiert eine Datei (XML, CSV, Kontoauszugsdatei), die eingelesen wird." },
+    "schedule": { "t": "Geplanter Import", "d": "Daten werden zu einer festen Zeit abgeholt, zum Beispiel jede Nacht." }
+  },
+  "connNote": "Jeder Mandant erhält nur die Konnektoren für die Systeme, die er nutzt.",
+  "entities": {
+    "customers": "Kunden",
+    "suppliers": "Lieferanten",
+    "invoices": "Rechnungen",
+    "bank": "Bankumsätze",
+    "ledger": "Buchungen",
+    "vat": "Umsatzsteuer"
+  },
+  "extTag": "Erweiterungspunkt",
+  "ext": {
+    "fields": { "t": "Mandantenfelder", "d": "Zusätzliche Felder, die ein Mandant braucht, etwa eine Projektnummer oder eine Kostenstelle." },
+    "mapping": { "t": "Kontenzuordnung", "d": "Der Kontenplan des Mandanten, auf unseren abgebildet." },
+    "country": { "t": "Länderregeln", "d": "Steuersätze, Formulare und Fristen je Land." }
+  },
+  "ex": {
+    "title": "Beispiel: zwei Mandanten",
+    "runs": "Nutzt",
+    "conn": "Konnektoren",
+    "screens": "Ansichten",
+    "same_one": "Dieselbe {{count}} Ansicht",
+    "same_other": "Dieselben {{count}} Ansichten",
+    "note": "Dieselben Ansichten, andere Konnektoren. Ein neuer Mandant bedeutet neue Konnektoren, nicht neue Ansichten."
+  }
+}

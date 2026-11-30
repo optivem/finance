@@ -12,14 +12,14 @@
   "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
   "summary": {
     "title": "At a glance",
-    "intro": "Ten demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
+    "intro": "Eleven demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
     "hProcesses": "Processes and modules",
     "processes": {
       "pay": "Paying what the firm owes: supplier invoices come in, get checked against the order and paid on time. Employees' travel and expense claims are checked before they are reimbursed.",
       "cash": "Knowing where the money is: every bank line is matched to an invoice or payment, every day, and customers who pay late are reminded on time.",
       "tax": "Filing VAT (PDV) on time and correctly: the return by the 15th, with figures that match the invoices.",
       "close": "Closing the books each month and making sure the entries hold up before the audit.",
-      "ctrl": "Steering the business: management figures, who may approve what, and where automation pays off first."
+      "ctrl": "Steering the business: management figures, who may approve what, and where automation pays off first, and how the system connects to what each client already runs."
     },
     "lDoes": "Does",
     "lAi": "AI",
@@ -74,6 +74,11 @@
         "does": "Scores every finance routine on hours, errors and data readiness; ranks by benefit against effort.",
         "ai": "None: a simple scoring model.",
         "gain": "Money goes where it returns the most: invoices, bank, VAT first."
+      },
+      "integrations": {
+        "does": "Shows how the screens connect to a client's ERP, banks, SEF, payroll and documents through one standard data layer.",
+        "ai": "None: a picture of the connections.",
+        "gain": "A new client needs new connectors, not new screens."
       }
     },
     "hWhy": "Why automate",
@@ -253,6 +258,21 @@
       "value": [
         "In the demo the limit is 200,000 RSD per payment. Checking it takes no time at all and nobody has to remember it.",
         "Risky payments get a second pair of eyes before the money leaves."
+      ]
+    },
+    "integrations": {
+      "title": "Integrations",
+      "what": [
+        "A picture of how the system plugs into what a client already runs: the ERP, the bank, SEF and the tax authority, payroll, the web shop and the email inbox. Each system gets a connector, and all data lands in one standard layer that every screen reads.",
+        "It matters because every client runs something different. If the screens had to change per client, each new client would be a new project."
+      ],
+      "auto": [
+        "Software: connectors read each client's systems through an API, a file export or a scheduled import, and map the data to one shared model.",
+        "Person: decides per client which systems to connect, and how their chart of accounts maps to ours."
+      ],
+      "value": [
+        "The same screens serve a client on SAP and a client on Business Central with spreadsheets; only the connectors differ.",
+        "Client-specific fields, account mapping and country rules are set up once, not built into the screens."
       ]
     },
     "overview": {

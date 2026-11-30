@@ -1,0 +1,73 @@
+{
+  "title": "Intégrations",
+  "lead": "Comment ce système se branche sur ce que le client utilise déjà : un connecteur par système, une couche de données standard et les mêmes écrans pour chaque client.",
+  "footer": "Valentina Jemuović, Optivem",
+  "diagramLabel": "Schéma des intégrations : systèmes du client, connecteurs, couche de données standard et nos écrans",
+  "info": "Connexion à vos systèmes",
+  "close": "Fermer",
+  "cols": {
+    "client": "Systèmes du client",
+    "clientSub": "Ce que le client utilise déjà. Chaque groupe cite des systèmes courants.",
+    "conn": "Connecteurs",
+    "connSub": "Un par système du client, selon l'un de trois modes.",
+    "std": "Couche de données standard",
+    "stdSub": "Un modèle de données commun que lit chaque écran.",
+    "screens": "Nos écrans",
+    "screensSub": "Les mêmes pour chaque client."
+  },
+  "groups": {
+    "erp": "ERP et comptabilité",
+    "bank": "Banques et paiements",
+    "tax": "Facture électronique et administration fiscale",
+    "reg": "Registres et données de référence",
+    "people": "Personnel",
+    "sales": "Ventes et exploitation",
+    "docs": "Documents"
+  },
+  "systems": {
+    "sheets": "Tableurs",
+    "statements": "Relevés bancaires (fichier ou API, p. ex. exports de la banque en ligne)",
+    "cards": "Cartes de paiement et prestataires de paiement",
+    "sef": "SEF : le système de facture électronique (Serbie)",
+    "portal": "Portail de l'administration fiscale pour les déclarations de TVA et de paie",
+    "fiscal": "Caisses enregistreuses fiscales (ESIR) pour les clients du commerce de détail",
+    "register": "Registre des entreprises (APR) : recherche de la société et du numéro de TVA",
+    "rates": "Taux de change de la banque centrale (NBS, BCE)",
+    "payroll": "Systèmes de paie et RH",
+    "social": "Déclaration à la sécurité sociale (CROSO)",
+    "shop": "Boutique en ligne et point de vente",
+    "crm": "CRM (gestion de la relation client)",
+    "inbox": "Boîte e-mail pour les factures",
+    "scans": "Justificatifs scannés ou photographiés (OCR)",
+    "storage": "Stockage des documents"
+  },
+  "connectors": {
+    "api": { "t": "API", "d": "Une liaison en direct : les données sont lues dès qu'elles changent." },
+    "file": { "t": "Export de fichier", "d": "Le système exporte un fichier (XML, CSV, relevé) qui est importé." },
+    "schedule": { "t": "Import planifié", "d": "Les données sont récupérées à heure fixe, par exemple chaque nuit." }
+  },
+  "connNote": "Chaque client ne reçoit que les connecteurs des systèmes qu'il utilise.",
+  "entities": {
+    "customers": "Clients",
+    "suppliers": "Fournisseurs",
+    "invoices": "Factures",
+    "bank": "Lignes bancaires",
+    "ledger": "Écritures",
+    "vat": "TVA"
+  },
+  "extTag": "Point d'extension",
+  "ext": {
+    "fields": { "t": "Champs du client", "d": "Des champs supplémentaires dont le client a besoin, comme un code projet ou un centre de coûts." },
+    "mapping": { "t": "Correspondance des comptes", "d": "Le plan comptable du client rapproché du nôtre." },
+    "country": { "t": "Règles par pays", "d": "Taux de TVA, formulaires et échéances de chaque pays." }
+  },
+  "ex": {
+    "title": "Exemple : deux clients",
+    "runs": "Utilise",
+    "conn": "Connecteurs",
+    "screens": "Écrans",
+    "same_one": "Le même écran ({{count}})",
+    "same_other": "Les mêmes {{count}} écrans",
+    "note": "Mêmes écrans, connecteurs différents. Un nouveau client, ce sont de nouveaux connecteurs, pas de nouveaux écrans."
+  }
+}

@@ -34,7 +34,8 @@
     "journal-entry-testing": "Testiranje knjiženja",
     "roles": "Uloge i limiti odobravanja",
     "cfo-dashboard": "Kontrolna tabla finansijskog direktora",
-    "automation-map": "Mapa automatizacije"
+    "automation-map": "Mapa automatizacije",
+    "integrations": "Povezivanje sa sistemima"
   },
   "clients": {
     "c1": {

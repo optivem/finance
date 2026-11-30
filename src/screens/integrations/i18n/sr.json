@@ -1,0 +1,74 @@
+{
+  "title": "Povezivanje sa sistemima",
+  "lead": "Kako se ovaj sistem povezuje sa onim što klijent već koristi: jedan konektor po sistemu, jedan standardni sloj podataka i isti ekrani za svakog klijenta.",
+  "footer": "Valentina Jemuović, Optivem",
+  "diagramLabel": "Dijagram povezivanja: sistemi klijenta, konektori, standardni sloj podataka i naši ekrani",
+  "info": "Kako se povezuje sa vašim sistemima",
+  "close": "Zatvori",
+  "cols": {
+    "client": "Sistemi klijenta",
+    "clientSub": "Ono što klijent već koristi. Svaka grupa navodi uobičajene sisteme.",
+    "conn": "Konektori",
+    "connSub": "Po jedan za svaki sistem klijenta, na jedan od tri načina.",
+    "std": "Standardni sloj podataka",
+    "stdSub": "Jedan zajednički model podataka koji čita svaki ekran.",
+    "screens": "Naši ekrani",
+    "screensSub": "Isti za svakog klijenta."
+  },
+  "groups": {
+    "erp": "ERP i knjigovodstvo",
+    "bank": "Banke i plaćanja",
+    "tax": "E-fakture i Poreska uprava",
+    "reg": "Registri i referentni podaci",
+    "people": "Zaposleni",
+    "sales": "Prodaja i poslovanje",
+    "docs": "Dokumenta"
+  },
+  "systems": {
+    "sheets": "Tabele",
+    "statements": "Izvodi banke (fajl ili API, npr. izvoz iz elektronskog bankarstva)",
+    "cards": "Platne kartice i pružaoci platnih usluga",
+    "sef": "SEF: Sistem e-faktura (Srbija)",
+    "portal": "Portal Poreske uprave za PDV prijave i prijave za zarade",
+    "fiscal": "Fiskalne kase (ESIR) za klijente u maloprodaji",
+    "register": "Registar privrednih subjekata (APR): provera firme i PIB-a",
+    "rates": "Kursevi centralne banke (NBS, ECB)",
+    "payroll": "Sistemi za obračun zarada i kadrovsku evidenciju",
+    "social": "Prijava na obavezno socijalno osiguranje (CROSO)",
+    "shop": "Internet prodavnica i prodajno mesto",
+    "crm": "CRM (upravljanje odnosima sa kupcima)",
+    "inbox": "Poštansko sanduče za fakture",
+    "scans": "Skenirani ili fotografisani računi (OCR)",
+    "storage": "Arhiva dokumenata"
+  },
+  "connectors": {
+    "api": { "t": "API", "d": "Direktna veza: podaci se čitaju čim se promene." },
+    "file": { "t": "Izvoz fajla", "d": "Sistem izvozi fajl (XML, CSV, izvod) koji se učitava." },
+    "schedule": { "t": "Zakazani uvoz", "d": "Podaci se preuzimaju u zadato vreme, na primer svake noći." }
+  },
+  "connNote": "Svaki klijent dobija samo konektore za sisteme koje koristi.",
+  "entities": {
+    "customers": "Kupci",
+    "suppliers": "Dobavljači",
+    "invoices": "Fakture",
+    "bank": "Stavke izvoda",
+    "ledger": "Knjiženja",
+    "vat": "PDV"
+  },
+  "extTag": "Tačka proširenja",
+  "ext": {
+    "fields": { "t": "Polja klijenta", "d": "Dodatna polja koja su klijentu potrebna, na primer šifra projekta ili troškovno mesto." },
+    "mapping": { "t": "Mapiranje konta", "d": "Kontni plan klijenta povezan sa našim." },
+    "country": { "t": "Pravila po zemlji", "d": "Poreske stope, obrasci i rokovi za svaku zemlju." }
+  },
+  "ex": {
+    "title": "Primer: dva klijenta",
+    "runs": "Koristi",
+    "conn": "Konektori",
+    "screens": "Ekrani",
+    "same_one": "Isti {{count}} ekran",
+    "same_few": "Ista {{count}} ekrana",
+    "same_other": "Istih {{count}} ekrana",
+    "note": "Isti ekrani, različiti konektori. Novi klijent znači nove konektore, a ne nove ekrane."
+  }
+}

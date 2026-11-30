@@ -12,14 +12,14 @@
   "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
   "summary": {
     "title": "En un coup d'œil",
-    "intro": "Dix démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "intro": "Onze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
       "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
       "cash": "Savoir où est l'argent : chaque ligne bancaire est rapprochée d'une facture ou d'un paiement, chaque jour, et les débiteurs en retard sont relancés à temps.",
       "tax": "Déclarer la TVA (PDV) à temps et correctement : la déclaration avant le 15, avec des chiffres qui concordent avec les factures.",
       "close": "Clôturer les comptes chaque mois et s'assurer que les écritures résistent à l'audit.",
-      "ctrl": "Piloter l'activité : indicateurs de gestion, qui peut approuver quoi, et où l'automatisation rapporte le plus vite."
+      "ctrl": "Piloter l'activité : indicateurs de gestion, qui peut approuver quoi, et où l'automatisation rapporte le plus vite, et comment le système se branche sur ce que chaque client utilise déjà."
     },
     "lDoes": "Fait",
     "lAi": "IA",
@@ -74,6 +74,11 @@
         "does": "Note chaque routine financière selon les heures, les erreurs et la disponibilité des données ; classe selon le bénéfice par rapport à l'effort.",
         "ai": "Aucune : un modèle de notation simple.",
         "gain": "L'argent va là où il rapporte le plus : factures, banque, TVA d'abord."
+      },
+      "integrations": {
+        "does": "Montre comment les écrans se connectent à l'ERP, aux banques, au SEF, à la paie et aux documents du client via une couche de données standard.",
+        "ai": "Aucune : un schéma des connexions.",
+        "gain": "Un nouveau client demande de nouveaux connecteurs, pas de nouveaux écrans."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -253,6 +258,21 @@
       "value": [
         "Dans la démo, le plafond est de 200 000 RSD par paiement. Le contrôle ne prend aucun temps et personne n'a à s'en souvenir.",
         "Les paiements à risque obtiennent un second regard avant que l'argent ne parte."
+      ]
+    },
+    "integrations": {
+      "title": "Intégrations",
+      "what": [
+        "Un schéma de la façon dont le système se branche sur ce que le client utilise déjà : l'ERP, la banque, le SEF et l'administration fiscale, la paie, la boutique en ligne et la boîte e-mail. Chaque système reçoit un connecteur, et toutes les données arrivent dans une couche standard que lit chaque écran.",
+        "C'est important parce que chaque client utilise des outils différents. Si les écrans devaient changer pour chaque client, chaque nouveau client serait un nouveau projet."
+      ],
+      "auto": [
+        "Logiciel : les connecteurs lisent les systèmes de chaque client par API, export de fichier ou import planifié, et ramènent les données à un modèle commun.",
+        "Personne : décide pour chaque client quels systèmes connecter et comment son plan comptable correspond au nôtre."
+      ],
+      "value": [
+        "Les mêmes écrans servent un client sous SAP et un client sous Business Central avec des tableurs ; seuls les connecteurs changent.",
+        "Les champs propres au client, la correspondance des comptes et les règles par pays sont paramétrés une fois, pas intégrés aux écrans."
       ]
     },
     "overview": {

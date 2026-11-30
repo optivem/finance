@@ -12,14 +12,14 @@
   "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
   "summary": {
     "title": "Auf einen Blick",
-    "intro": "Zehn Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "intro": "Elf Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
     "hProcesses": "Prozesse und Module",
     "processes": {
       "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
       "cash": "Wissen, wo das Geld ist: Jede Bankposition wird täglich einer Rechnung oder Zahlung zugeordnet, und säumige Kunden werden rechtzeitig erinnert.",
       "tax": "Die Umsatzsteuer (PDV) pünktlich und korrekt melden: die Voranmeldung bis zum 15., mit Zahlen, die zu den Rechnungen passen.",
       "close": "Die Bücher jeden Monat abschließen und sicherstellen, dass die Buchungen der Prüfung standhalten.",
-      "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf und wo sich Automatisierung zuerst auszahlt."
+      "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf und wo sich Automatisierung zuerst auszahlt, und wie das System an das anbindet, was jeder Mandant bereits nutzt."
     },
     "lDoes": "Macht",
     "lAi": "KI",
@@ -74,6 +74,11 @@
         "does": "Bewertet jede Finanzroutine nach Stunden, Fehlern und Datenreife; reiht nach Nutzen gegenüber Aufwand.",
         "ai": "Keine: ein einfaches Bewertungsmodell.",
         "gain": "Das Geld fließt dorthin, wo es am meisten bringt: zuerst Rechnungen, Bank, USt."
+      },
+      "integrations": {
+        "does": "Zeigt, wie die Ansichten über eine einheitliche Datenschicht an ERP, Banken, SEF, Lohnsystem und Belege des Mandanten angebunden sind.",
+        "ai": "Keine: ein Bild der Anbindungen.",
+        "gain": "Ein neuer Mandant braucht neue Konnektoren, keine neuen Ansichten."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -253,6 +258,21 @@
       "value": [
         "In der Demo liegt das Limit bei 200.000 RSD pro Zahlung. Die Prüfung kostet keine Zeit, und niemand muss sich das Limit merken.",
         "Riskante Zahlungen bekommen ein zweites Augenpaar, bevor das Geld das Haus verlässt."
+      ]
+    },
+    "integrations": {
+      "title": "Integrationen",
+      "what": [
+        "Ein Bild davon, wie sich das System an das anbindet, was ein Mandant bereits nutzt: ERP, Bank, SEF und Finanzverwaltung, Lohnabrechnung, Webshop und E-Mail-Postfach. Jedes System erhält einen Konnektor, und alle Daten landen in einer einheitlichen Schicht, die jede Ansicht liest.",
+        "Das ist wichtig, weil jeder Mandant etwas anderes nutzt. Müssten sich die Ansichten je Mandant ändern, wäre jeder neue Mandant ein neues Projekt."
+      ],
+      "auto": [
+        "Software: Konnektoren lesen die Systeme jedes Mandanten über eine API, einen Dateiexport oder einen geplanten Import und bilden die Daten auf ein gemeinsames Modell ab.",
+        "Person: entscheidet je Mandant, welche Systeme angebunden werden und wie sein Kontenplan auf unseren abgebildet wird."
+      ],
+      "value": [
+        "Dieselben Ansichten dienen einem Mandanten mit SAP und einem mit Business Central und Tabellen; nur die Konnektoren unterscheiden sich.",
+        "Mandantenfelder, Kontenzuordnung und Länderregeln werden einmal eingerichtet, nicht in die Ansichten eingebaut."
       ]
     },
     "overview": {

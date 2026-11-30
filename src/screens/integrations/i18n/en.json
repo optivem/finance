@@ -1,0 +1,73 @@
+{
+  "title": "Integrations",
+  "lead": "How this system plugs into whatever a client already runs: one connector per system, one standard data layer, and the same screens for every client.",
+  "footer": "Valentina Jemuović, Optivem",
+  "diagramLabel": "Integrations diagram: client systems, connectors, standard data layer and our screens",
+  "info": "How it connects to your systems",
+  "close": "Close",
+  "cols": {
+    "client": "Client systems",
+    "clientSub": "What the client already runs. Each group lists typical systems.",
+    "conn": "Connectors",
+    "connSub": "One per system the client has, in one of three ways.",
+    "std": "Standard data layer",
+    "stdSub": "One shared data model that every screen reads.",
+    "screens": "Our screens",
+    "screensSub": "The same for every client."
+  },
+  "groups": {
+    "erp": "ERP and bookkeeping",
+    "bank": "Banks and payments",
+    "tax": "E-invoicing and tax authority",
+    "reg": "Registers and reference data",
+    "people": "People",
+    "sales": "Sales and operations",
+    "docs": "Documents"
+  },
+  "systems": {
+    "sheets": "Spreadsheets",
+    "statements": "Bank statements (file or API, e.g. e-banking exports)",
+    "cards": "Payment cards and payment service providers",
+    "sef": "SEF: the e-invoicing system (Serbia)",
+    "portal": "Tax authority portal for VAT and payroll returns",
+    "fiscal": "Fiscal cash registers (ESIR) for retail clients",
+    "register": "Business register (APR): company and VAT number lookup",
+    "rates": "Central bank exchange rates (NBS, ECB)",
+    "payroll": "Payroll and HR systems",
+    "social": "Social insurance registration (CROSO)",
+    "shop": "Web shop and point of sale",
+    "crm": "CRM (customer relationship management)",
+    "inbox": "Email inbox for invoices",
+    "scans": "Scanned or photographed receipts (OCR)",
+    "storage": "Document storage"
+  },
+  "connectors": {
+    "api": { "t": "API", "d": "A live link: data is read as soon as it changes." },
+    "file": { "t": "File export", "d": "The system exports a file (XML, CSV, statement file) that is read in." },
+    "schedule": { "t": "Scheduled import", "d": "Data is fetched at a set time, for example every night." }
+  },
+  "connNote": "Each client gets only the connectors for the systems they have.",
+  "entities": {
+    "customers": "Customers",
+    "suppliers": "Suppliers",
+    "invoices": "Invoices",
+    "bank": "Bank lines",
+    "ledger": "Ledger entries",
+    "vat": "VAT"
+  },
+  "extTag": "Extension point",
+  "ext": {
+    "fields": { "t": "Client fields", "d": "Extra fields a client needs, such as a project code or a cost centre." },
+    "mapping": { "t": "Account mapping", "d": "The client's chart of accounts mapped to ours." },
+    "country": { "t": "Country rules", "d": "VAT rates, forms and deadlines per country." }
+  },
+  "ex": {
+    "title": "Example: two clients",
+    "runs": "Runs",
+    "conn": "Connectors",
+    "screens": "Screens",
+    "same_one": "The same {{count}} screen",
+    "same_other": "The same {{count}} screens",
+    "note": "Same screens, different connectors. A new client means new connectors, not new screens."
+  }
+}

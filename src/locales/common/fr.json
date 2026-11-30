@@ -34,7 +34,8 @@
     "journal-entry-testing": "Contrôle des écritures comptables",
     "roles": "Rôles et plafonds d'approbation",
     "cfo-dashboard": "Tableau de bord du DAF",
-    "automation-map": "Carte d'automatisation"
+    "automation-map": "Carte d'automatisation",
+    "integrations": "Intégrations"
   },
   "clients": {
     "c1": {
