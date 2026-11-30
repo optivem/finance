@@ -1,4 +1,4 @@
-// Supplier invoices: typed data. All data is invented. Text lives in i18n/en.json and i18n/sr.json (data.*, need, aisetup, impact, help).
+// Supplier invoices: typed data. All data is invented. Text lives in i18n/{en,de,fr,sr}.json (data.*, need, aisetup, impact, help).
 // Clients come from src/lib/clients.ts and are referred to by id; supplier names and invoice lines are raw strings shown through tx().
 import type { ClientId } from "@/lib/clients";
 

@@ -1,0 +1,370 @@
+{
+  "what": "Was es ist",
+  "auto": "Was automatisiert wird",
+  "value": "Nutzen der Automatisierung",
+  "ai": "Wie KI eingesetzt wird",
+  "open": "Demo öffnen",
+  "who": "Wer macht was",
+  "process": "Prozess",
+  "title": "Über diese Themen",
+  "close": "Schließen",
+  "menu": "Themen",
+  "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
+  "summary": {
+    "title": "Auf einen Blick",
+    "intro": "Neun Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "hProcesses": "Prozesse und Module",
+    "processes": {
+      "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
+      "cash": "Wissen, wo das Geld ist: Jede Bankposition wird täglich einer Rechnung oder Zahlung zugeordnet.",
+      "tax": "Die Umsatzsteuer (PDV) pünktlich und korrekt melden: die Voranmeldung bis zum 15., mit Zahlen, die zu den Rechnungen passen.",
+      "close": "Die Bücher jeden Monat abschließen und sicherstellen, dass die Buchungen der Prüfung standhalten.",
+      "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf und wo sich Automatisierung zuerst auszahlt."
+    },
+    "lDoes": "Macht",
+    "lAi": "KI",
+    "lGain": "Gewinn",
+    "modules": {
+      "supplier-invoices": {
+        "does": "Liest E-Rechnungen (SEF), PDFs und Scans; prüft jede gegen die Bestellung und den USt-Satz.",
+        "ai": "Liest Scans, schlägt die Buchung vor, markiert Abweichungen.",
+        "gain": "6 Min. → 30 Sek. pro Rechnung; ca. 120 Std./Monat Arbeit."
+      },
+      "expense-checks": {
+        "does": "Prüft jede Zeile einer Reisekostenabrechnung gegen sechs Regeln: Tagegeld, Kilometergeld, Belege, Duplikate, Richtlinie.",
+        "ai": "Markiert Ausgaben, die privat oder unklar wirken.",
+        "gain": "12 Min. → ca. 1 Min. pro Abrechnung, plus die Markierungen."
+      },
+      "bank-reconciliation": {
+        "does": "Ordnet Auszugspositionen Rechnungen nach Referenz und Betrag zu; listet die Reste auf.",
+        "ai": "Schlägt eine Zuordnung für die Sonderfälle vor, etwa eine Zahlung für zwei Rechnungen.",
+        "gain": "ca. 2 Std. 48 Min. pro Kontoauszug von Hand → nur noch die Reste."
+      },
+      "vat-readiness": {
+        "does": "Vergleicht die Buchhaltung mit der Voranmeldung, listet jede Differenz auf, entwirft die Voranmeldung.",
+        "ai": "Schlägt für jede Differenz eine Korrektur vor, mit Begründung und Konfidenz.",
+        "gain": "Wochen an Vorwarnung statt Überraschung am 14."
+      },
+      "month-end-close": {
+        "does": "Verfolgt die Abschlussaufgaben pro Mandant, listet Blocker auf, prognostiziert den Abschlusstag.",
+        "ai": "Fasst jeden Blocker zusammen und schlägt den nächsten Schritt vor.",
+        "gain": "Abschluss am 5. statt am 9. Arbeitstag."
+      },
+      "journal-entry-testing": {
+        "does": "Wendet Regeln auf jeden Buchungssatz an: runde Beträge, Buchungen am Wochenende, fehlende Freigabe.",
+        "ai": "Ergänzt jede Markierung um einen Risikowert.",
+        "gain": "Alle Buchungen geprüft, nicht nur eine Stichprobe; Befunde vor der Prüfung."
+      },
+      "cfo-dashboard": {
+        "does": "Zeigt die wichtigsten Kennzahlen pro Mandant gegenüber Budget und Vormonat, mit Ampel.",
+        "ai": "Entwirft einen Kommentar für jede große Abweichung.",
+        "gain": "Stunden gespart beim Monatsbericht; Inhaber sehen Zahlen und Gründe auf einer Seite."
+      },
+      "roles": {
+        "does": "Legt fest, wer was erfassen, freigeben oder exportieren darf; blockiert Aktionen außerhalb der Rolle.",
+        "ai": "Keine: bewusst einfache Regeln.",
+        "gain": "Zweiter Freigeber ab 200.000 RSD, automatisch."
+      },
+      "automation-map": {
+        "does": "Bewertet jede Finanzroutine nach Stunden, Fehlern und Datenreife; reiht nach Nutzen gegenüber Aufwand.",
+        "ai": "Keine: ein einfaches Bewertungsmodell.",
+        "gain": "Das Geld fließt dorthin, wo es am meisten bringt: zuerst Rechnungen, Bank, USt."
+      }
+    },
+    "hWhy": "Warum automatisieren",
+    "why": [
+      "Zeit: Die routinemäßige Prüfung wandert in die Software, sodass die Mitarbeitenden ihre Stunden für die Fälle nutzen, die Urteilsvermögen erfordern.",
+      "Weniger Fehler: kein Abtippen, und jedes Dokument wird geprüft, nicht nur eine Stichprobe.",
+      "Frühere Warnung: Probleme zeigen sich am Tag ihres Entstehens, nicht erst beim Monatsabschluss oder in der Prüfung.",
+      "Kontrolle: Limits und Freigaben werden vom System durchgesetzt, und jede Entscheidung steht im Protokoll.",
+      "Skalierung: Dasselbe Team kann mehr Mandanten betreuen, ohne länger zu arbeiten."
+    ],
+    "hAi": "Wie KI eingesetzt wird",
+    "aiPoints": [
+      "Die KI liest Dokumente und erkennt Muster, die einfache Regeln übersehen: Scans, unklare Ausgaben, auffällige Bankpositionen, ungewöhnliche Buchungen.",
+      "Sie macht nur Vorschläge, mit einer Begründung in einem Satz und einer Konfidenz; alles unter 70 % wird zur genaueren Prüfung markiert.",
+      "Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab. Die KI bucht, zahlt oder meldet nie etwas von sich aus.",
+      "Zuerst Regeln, dann KI: Wo eine einfache Regel genügt (Freigabelimits, USt-Sätze), kommt keine KI zum Einsatz.",
+      "Jede Entscheidung wird protokolliert, sodass die Kanzlei einem Prüfer zeigen kann, wer was und warum freigegeben hat."
+    ],
+    "hNumbers": "Zahlen zum Merken",
+    "numbers": [
+      "Rechnungserfassung: 6 Min. von Hand → 30 Sek. zur Prüfung.",
+      "Kontoauszug mit 42 Positionen: ca. 2 Std. 48 Min. von Hand, pro Mandant, pro Tag.",
+      "USt-Prüfung: ca. 2,5 Min. pro Rechnung von Hand; Voranmeldung fällig bis zum 15.",
+      "Monatsabschluss: 9. Arbeitstag → Ziel 5. Arbeitstag.",
+      "Prüfung einer Reisekostenabrechnung: 12 Min. → ca. 1 Min. plus 2,5 Min. pro Markierung.",
+      "Die drei wichtigsten Kandidaten: Eingangsrechnungen (ca. 120 Std./Monat), Bank (ca. 80 Std.), USt (ca. 50 Std.).",
+      "Freigabelimit für Zahlungen in der Demo: 200.000 RSD; Konfidenzschwelle der KI: 70 %."
+    ]
+  },
+  "items": {
+    "supplier-invoices": {
+      "title": "Eingangsrechnungen",
+      "what": [
+        "Jeder Lieferant schickt Rechnungen, und jemand muss sie lesen, gegen die Bestellung prüfen und in der Buchhaltung erfassen. Meist erledigt das ein Sachbearbeiter von Hand.",
+        "Das ist wichtig, weil eine verspätete Rechnung ein Skonto oder eine Strafe kosten kann und eine falsche Rechnung zu Doppelzahlung oder Überzahlung führen kann."
+      ],
+      "auto": [
+        "Software: liest E-Rechnungen direkt aus dem staatlichen System (SEF), liest PDFs und Scans und prüft jede gegen die Bestellung und den USt-Satz.",
+        "Person: entscheidet die unklaren Fälle, etwa einen Betrag, der von der Bestellung abweicht, und gibt die Zahlung frei."
+      ],
+      "value": [
+        "Eine Rechnung von Hand zu erfassen dauert etwa 6 Minuten; eine automatisch erfasste zu prüfen etwa eine halbe Minute. Bei einer Kanzlei mit rund 120 Stunden Rechnungsarbeit im Monat kommt der größte Teil dieser Zeit zurück.",
+        "Weniger Tippfehler, und Probleme wie eine falsche Menge zeigen sich am Tag des Rechnungseingangs, nicht erst beim Monatsabschluss."
+      ]
+    },
+    "bank-reconciliation": {
+      "title": "Bankabstimmung",
+      "what": [
+        "Jeden Tag wird der Kontoauszug mit der Buchhaltung verglichen: Welche Zahlung gehört zu welcher Rechnung? Wer das macht, hakt die Positionen einzeln ab.",
+        "Das ist wichtig, weil eine übersehene oder doppelte Zahlung verborgen bleibt, bis jemand beides vergleicht, und dann ist der Monat womöglich schon abgeschlossen."
+      ],
+      "auto": [
+        "Software: ordnet die eindeutigen Positionen nach Referenz und Betrag zu und listet auf, was übrig bleibt.",
+        "Person: prüft die Reste und entscheidet, zum Beispiel bei einer Zahlung, die zwei Rechnungen abdeckt."
+      ],
+      "value": [
+        "Von Hand dauert ein Kontoauszug mit 42 Positionen etwa 2 Stunden 48 Minuten, pro Mandant, jeden Tag. Die automatische Zuordnung lässt nur die Sonderfälle für eine Person übrig.",
+        "Nicht zugeordnetes Geld wird noch am selben Morgen markiert, sodass Fehler früh auffallen und der Monatsabschluss ruhiger verläuft."
+      ]
+    },
+    "vat-readiness": {
+      "title": "USt-Bereitschaft (PDV)",
+      "what": [
+        "Die Umsatzsteuer (in Serbien PDV) wird von der Kanzlei vereinnahmt und abgeführt. Jeden Monat muss die Voranmeldung bis zum 15. eingereicht werden, und ihre Zahlen müssen zu den Rechnungen passen.",
+        "Ist die Voranmeldung verspätet oder falsch, kann das Finanzamt einen Zuschlag erheben, und ein falscher Vorsteuerabzug kann versagt werden."
+      ],
+      "auto": [
+        "Software: vergleicht die Buchhaltung mit den Zahlen der Voranmeldung, listet jede Differenz auf und erstellt einen Entwurf der Voranmeldung.",
+        "Person: der Buchhalter entscheidet jede Differenz und reicht die Voranmeldung ein."
+      ],
+      "value": [
+        "Von Hand dauert es etwa 2,5 Minuten pro Rechnung. Wenn die Differenzen bereits gefunden sind, fließt die Zeit in Entscheidungen statt in die Suche.",
+        "Sie sehen Wochen im Voraus, welche Mandanten bereit sind und welche nicht, statt es erst am 14. zu erfahren."
+      ]
+    },
+    "month-end-close": {
+      "title": "Monatsabschluss",
+      "what": [
+        "Am Ende jedes Monats müssen die Bücher abgeschlossen werden: jede Bankposition zugeordnet, jede Rechnung gebucht, die USt geprüft. Ein Tracker zeigt pro Mandant, welche Aufgaben erledigt sind und was hängt.",
+        "Das ist wichtig, weil ein offener Blocker den gesamten Abschluss verzögert und Berichte und Steuerzahlen darauf warten."
+      ],
+      "auto": [
+        "Software: übernimmt den Aufgabenstatus aus den anderen Demos, listet die offenen Blocker auf und prognostiziert den Arbeitstag, an dem der Monat abgeschlossen wird.",
+        "Person: entscheidet, wie jeder Blocker aufgelöst wird, und bestätigt den Abschluss."
+      ],
+      "value": [
+        "Vor der Automatisierung dauerte der Abschluss bis zum 9. Arbeitstag; das Ziel ist der 5. Arbeitstag. Blocker werden am ersten Tag erkannt, nicht am letzten.",
+        "Das Team verbringt die Tage mit Entscheidungen statt mit der Jagd nach dem Status."
+      ]
+    },
+    "journal-entry-testing": {
+      "title": "Prüfung von Buchungssätzen",
+      "what": [
+        "Vor der Prüfung kontrolliert das Finanzteam jeden Eintrag des Journals anhand weniger Regeln, etwa runde Beträge, Buchungen am Wochenende oder fehlende Freigabe.",
+        "Das ist wichtig, weil der Prüfer nach ungewöhnlichen Buchungen fragen wird und es besser ist, sie zuerst selbst zu finden und zu erklären. Die Prüfung selbst bleibt unabhängig."
+      ],
+      "auto": [
+        "Software: wendet die Regeln auf jede Buchung an, und die KI ergänzt jede Markierung um einen Risikowert.",
+        "Person: prüft jede Markierung und gibt jede Korrektur frei oder lehnt sie ab."
+      ],
+      "value": [
+        "Eine Stichprobe von Hand erfasst die meisten Buchungen nicht. Alle zu testen dauert Minuten, und die Person schaut nur auf die Markierungen.",
+        "Befunde liegen vor der Prüfung vor, nicht erst währenddessen."
+      ]
+    },
+    "expense-checks": {
+      "title": "Prüfung von Reisekostenabrechnungen",
+      "what": [
+        "Mitarbeitende reisen beruflich und fordern die Kosten über eine Reisekostenabrechnung (putni nalog) zurück: Tagegeld (dnevnica), Kilometergeld für den Privatwagen, Hotel, Verpflegung und Belege. Jemand muss jede Zeile prüfen, bevor gezahlt wird.",
+        "Das ist wichtig, weil ein Tagegeld über dem steuerfreien Limit, ein fehlender Beleg oder ein eingeschmuggelter privater Einkauf später Steuer- und Prüfungsprobleme verursachen. Es geht um die eigenen Abrechnungen der Mitarbeitenden, nicht um Rechnungen von Lieferanten."
+      ],
+      "auto": [
+        "Software: prüft jede Zeile gegen sechs Regeln (Tagegeldlimit, Kilometersatz, Belegdaten, fehlende Belege, Duplikate, Richtlinienlimits des Mandanten). Die KI markiert nur Ausgaben, die privat oder unklar wirken, mit Begründung und Konfidenz.",
+        "Person: der Freigeber gibt eine Zeile zurück, akzeptiert sie mit Begründung oder bestätigt den KI-Vorschlag. Jede Entscheidung wird protokolliert."
+      ],
+      "value": [
+        "Von Hand dauert die Prüfung einer Reisekostenabrechnung etwa 12 Minuten. Hier sind es etwa 1 Minute plus 2,5 Minuten je Markierung, sodass jeden Monat und pro Mandant der größte Teil der Zeit zurückkommt.",
+        "Fehler werden vor der Zahlung gefunden, nicht erst in der Prüfung."
+      ]
+    },
+    "cfo-dashboard": {
+      "title": "CFO-Dashboard",
+      "what": [
+        "Eine monatliche Management-Ansicht pro Mandant: die wichtigsten Kennzahlen gegenüber Budget und Vormonat, jeweils mit Ampel.",
+        "Das ist wichtig, weil der Inhaber in Minuten sehen muss, was sich verändert hat und warum, ohne das gesamte Hauptbuch zu lesen."
+      ],
+      "auto": [
+        "Software: vergleicht die Zahlen, und die KI entwirft einen Kommentar für jede große Abweichung.",
+        "Person: der Buchhalter akzeptiert, bearbeitet oder lehnt jeden Kommentar ab, bevor der Bericht an den Inhaber geht."
+      ],
+      "value": [
+        "Die Abweichungskommentare von Hand zu schreiben ist der langsame Teil des Monatsberichts. Ein Entwurf, der nur geprüft wird, spart jeden Monat Stunden.",
+        "Inhaber sehen die Zahlen und die Gründe auf einer Seite."
+      ]
+    },
+    "automation-map": {
+      "title": "Automatisierungslandkarte",
+      "what": [
+        "Eine kurze Liste aller Finanzroutinen der Kanzlei, mit einer groben Bewertung, wie viel Zeit sie kostet, wie oft sie schiefgeht und wie bereit ihre Daten sind.",
+        "Das ist wichtig, weil das Budget begrenzt ist. Mit dem falschen Prozess zu beginnen, vergeudet Monate."
+      ],
+      "auto": [
+        "Software: reiht die Prozesse nach Nutzen gegenüber Aufwand.",
+        "Person: wählt anhand der eigenen Prioritäten der Kanzlei, was zuerst umgesetzt wird."
+      ],
+      "value": [
+        "In der Demo kommen Eingangsrechnungen (rund 120 Stunden im Monat), Bankabstimmung (rund 80) und USt (rund 50) zuerst, weil sie viele Stunden mit Fehlern und guten Daten verbinden.",
+        "Sie investieren dort, wo es am meisten zurückbringt."
+      ]
+    },
+    "roles": {
+      "title": "Rollen und Freigabelimits",
+      "what": [
+        "Wer in der Kanzlei was erfassen, freigeben oder exportieren darf. Zum Beispiel darf eine Person Zahlungen nur bis zu einem festgelegten Betrag freigeben.",
+        "Das ist wichtig, weil ohne klare Limits ein einziger Fehler oder ein einziger Böswilliger viel Geld bewegen kann."
+      ],
+      "auto": [
+        "Software: blockiert eine Aktion, die die Rolle nicht ausführen darf, und nennt den Grund. Über dem Limit verlangt sie einen zweiten Freigeber.",
+        "Person: der Inhaber legt die Rollen und die Limits fest."
+      ],
+      "value": [
+        "In der Demo liegt das Limit bei 200.000 RSD pro Zahlung. Die Prüfung kostet keine Zeit, und niemand muss sich das Limit merken.",
+        "Riskante Zahlungen bekommen ein zweites Augenpaar, bevor das Geld das Haus verlässt."
+      ]
+    },
+    "overview": {
+      "title": "Das Gesamtbild",
+      "what": [
+        "Die Demos verteilen sich auf fünf Bereiche eines Finanzbüros: Kreditoren, Liquidität und Bank, Steuern, Abschluss und Controlling. Das Diagramm zeigt, wer welchen Bereich nutzt und wo die KI hilft.",
+        "Die KI ist immer ein Helfer im Hintergrund: Sie schlägt vor, und eine Person entscheidet."
+      ]
+    },
+    "ai": {
+      "title": "Wie KI hier eingesetzt wird",
+      "what": [
+        "Die KI ist ein Helfer, der Dokumente liest und Muster erkennt. In diesen Demos liest sie Rechnungen und Scans, schlägt eine Zuordnung oder Korrektur vor und begründet das in einem Satz.",
+        "Sie ist kein Entscheider. Sie kann falsch liegen, deshalb bleibt eine Person verantwortlich."
+      ],
+      "auto": [
+        "KI: liest, macht Vorschläge, gibt eine Konfidenz an, etwa 92 %, und markiert alles unter 70 % zur genaueren Prüfung.",
+        "Person: gibt frei oder lehnt ab. Die KI bucht, zahlt oder meldet nie etwas von sich aus."
+      ],
+      "value": [
+        "Sie bearbeitet die unklaren Fälle, an denen einfache Regeln scheitern, sodass eine Person einen Vorschlag in etwa 2 bis 3 Minuten prüft, statt ihn in 8 Minuten von Grund auf zu erarbeiten.",
+        "Weil jede Entscheidung protokolliert wird, kann die Kanzlei einem Prüfer zeigen, wer was und warum freigegeben hat."
+      ]
+    }
+  },
+  "glossary": {
+    "title": "Glossar",
+    "intro": "Wichtige Begriffe aus Buchhaltung und Steuern in diesen Demos, mit dem entsprechenden serbischen Begriff.",
+    "terms": {
+      "posting": {
+        "term": "Buchung",
+        "def": "Das Erfassen eines Geschäftsvorfalls auf den Konten der Buchhaltung."
+      },
+      "journalEntry": {
+        "term": "Buchungssatz",
+        "def": "Der Beleg, der die Soll- und Haben-Zeilen einer Buchung aufführt."
+      },
+      "generalLedger": {
+        "term": "Hauptbuch",
+        "def": "Die Gesamtheit aller Konten eines Unternehmens mit sämtlichen Buchungen darauf."
+      },
+      "chartOfAccounts": {
+        "term": "Kontenplan",
+        "def": "Die Kontenliste des Unternehmens, aufgebaut auf dem gesetzlich vorgeschriebenen Rahmen (kontni okvir)."
+      },
+      "debitCredit": {
+        "term": "Soll / Haben",
+        "def": "Die beiden Seiten jedes Kontos; jede Buchung belastet ein Konto im Soll und erkennt ein anderes im Haben um denselben Betrag."
+      },
+      "trialBalance": {
+        "term": "Saldenliste",
+        "def": "Eine Liste aller Konten mit ihren Soll- und Haben-Summen, mit der die Buchhaltung vor dem Abschluss geprüft wird."
+      },
+      "bankStatement": {
+        "term": "Kontoauszug",
+        "def": "Die tägliche Aufstellung der Zahlungseingänge und -ausgänge eines Kontos durch die Bank."
+      },
+      "reconciliation": {
+        "term": "Abstimmung",
+        "def": "Jede Zeile des Kontoauszugs wird einer Rechnung oder Buchung in der Buchhaltung zugeordnet."
+      },
+      "supplierInvoice": {
+        "term": "Eingangsrechnung",
+        "def": "Eine von einem Lieferanten erhaltene Rechnung, für den Mandanten ein Aufwand oder Einkauf."
+      },
+      "salesInvoice": {
+        "term": "Ausgangsrechnung",
+        "def": "Eine Rechnung, die der Mandant an seinen Kunden stellt."
+      },
+      "sef": {
+        "term": "SEF",
+        "def": "Das serbische E-Rechnungssystem (Sistem e-faktura), über das Unternehmen Rechnungen senden und empfangen."
+      },
+      "vat": {
+        "term": "USt.",
+        "def": "Umsatzsteuer, die auf Verkäufe erhoben und auf Einkäufe gezahlt wird."
+      },
+      "vatReturn": {
+        "term": "USt-Voranmeldung",
+        "def": "Die periodische USt-Meldung an die Steuerverwaltung: die Erklärung PPPDV mit dem ausführlichen Formular POPDV."
+      },
+      "inputVat": {
+        "term": "Vorsteuer",
+        "def": "Beim Einkauf gezahlte USt., die das Unternehmen von seiner USt-Schuld abziehen darf."
+      },
+      "outputVat": {
+        "term": "Umsatzsteuer",
+        "def": "Die USt., die das Unternehmen auf seine eigenen Verkäufe berechnet."
+      },
+      "reverseCharge": {
+        "term": "Reverse-Charge",
+        "def": "Der Leistungsempfänger, nicht der Lieferant, berechnet und meldet die USt., zum Beispiel bei aus dem Ausland bezogenen Leistungen."
+      },
+      "taxAuthority": {
+        "term": "Steuerverwaltung (Poreska uprava)",
+        "def": "Die staatliche Stelle, die Steuererklärungen entgegennimmt und Steuerpflichtige prüft."
+      },
+      "monthEndClose": {
+        "term": "Monatsabschluss",
+        "def": "Die Prüfungen und Buchungen, die die Buchhaltung eines Monats vor der Berichterstattung abschließen."
+      },
+      "accruals": {
+        "term": "Abgrenzungen",
+        "def": "Aufwendungen oder Erträge, die zu dieser Periode gehören, aber in einer anderen berechnet oder bezahlt werden."
+      },
+      "fixedAssets": {
+        "term": "Anlagevermögen",
+        "def": "Langlebige Vermögenswerte wie Maschinen und Fahrzeuge, die länger als ein Jahr genutzt werden."
+      },
+      "depreciation": {
+        "term": "Abschreibung",
+        "def": "Die Verteilung der Anschaffungskosten eines Anlageguts auf seine Nutzungsdauer."
+      },
+      "relatedParties": {
+        "term": "Verbundene Unternehmen",
+        "def": "Unternehmen unter gemeinsamem Eigentum oder gemeinsamer Kontrolle, deren Geschäfte untereinander gesondert geprüft werden."
+      },
+      "openItems": {
+        "term": "Offene Posten",
+        "def": "Rechnungen, die noch nicht vollständig bezahlt oder eingezogen sind."
+      },
+      "dailyAllowance": {
+        "term": "Tagegeld (Verpflegungspauschale)",
+        "def": "Ein fester Tagesbetrag für Mitarbeitende auf Dienstreise, der oberhalb der gesetzlichen Grenze steuerpflichtig ist."
+      },
+      "confidence": {
+        "term": "Konfidenz",
+        "def": "Wie sicher sich die KI bei ihrem Vorschlag ist; in jedem Fall prüft ein Mensch jeden Vorschlag."
+      },
+      "decisionLog": {
+        "term": "Entscheidungsprotokoll",
+        "def": "Die Aufzeichnung, wer welchen Vorschlag wann freigegeben oder abgelehnt hat."
+      }
+    }
+  }
+}

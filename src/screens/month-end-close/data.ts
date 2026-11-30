@@ -1,4 +1,4 @@
-// Month-end close tracker: typed data. All data is invented. Text lives in i18n/en.json and i18n/sr.json.
+// Month-end close tracker: typed data. All data is invented. Text lives in i18n/{en,de,fr,sr}.json.
 // Clients come from src/lib/clients.ts and are referred to by id.
 import type { ClientId } from "@/lib/clients";
 

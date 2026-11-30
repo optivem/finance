@@ -21,3 +21,23 @@ export function FlagSR() {
     </svg>
   );
 }
+
+export function FlagDE() {
+  return (
+    <svg className="shell-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false">
+      <rect width="60" height="13.4" fill="#000" />
+      <rect y="13.3" width="60" height="13.4" fill="#DD0000" />
+      <rect y="26.6" width="60" height="13.4" fill="#FFCE00" />
+    </svg>
+  );
+}
+
+export function FlagFR() {
+  return (
+    <svg className="shell-flag" viewBox="0 0 60 40" width="22" height="15" aria-hidden="true" focusable="false">
+      <rect width="20" height="40" fill="#002654" />
+      <rect x="20" width="20" height="40" fill="#fff" />
+      <rect x="40" width="20" height="40" fill="#CE1126" />
+    </svg>
+  );
+}

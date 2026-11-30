@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
+import { novDate } from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -34,8 +35,8 @@ function useFmt() {
     lang, locale, tx,
     money: (n: number) => nf(0).format(n),
     dec1: (n: number) => nf(1).format(n),
-    dateStr: (d: number) => (lang === "sr" ? `${d}.11.2026.` : `${d} Nov 2026`),
-    range: (a: number, b: number) => (lang === "sr" ? `${a}–${b}.11.2026.` : `${a}–${b} Nov 2026`),
+    dateStr: (d: number) => novDate(d, lang),
+    range: (a: number, b: number) => novDate(`${a}–${b}`, lang),
   };
 }
 

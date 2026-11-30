@@ -13,6 +13,8 @@
 :root { color-scheme: light dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--t-bg); color: var(--t-ink); line-height: 1.5; font-family: var(--t-font); font-size: 15px; }
+/* German and French compounds ("Automatisierungslandkarte") must not push headings past a phone screen: hyphenate by <html lang>. */
+h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
 body::before { content: ""; display: block; height: 6px; background: var(--t-topbar); }
 button { font: inherit; cursor: pointer; }
 main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 40px; }

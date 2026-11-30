@@ -1,0 +1,254 @@
+{
+  "appName": "Contrôle des notes de frais",
+  "steps": [
+    "Clients",
+    "Règles",
+    "Revue",
+    "Résultat"
+  ],
+  "s0Title": "Contrôle des ordres de mission, novembre 2026",
+  "s0Lead": "Chaque ordre de mission (putni nalog) est contrôlé selon six règles avant son remboursement. L'IA ne signale que les achats qui semblent privés ou peu clairs. Un approbateur décide de chaque signalement.",
+  "frame": "Les contrôles et les chiffres sont fictifs. La limite de l'indemnité journalière (dnevnica) et le barème kilométrique sont des exemples, pas les montants légaux.",
+  "clientsTitle": "Ordres de mission contrôlés, 28 nov. 2026",
+  "kOrders": "Ordres de mission",
+  "kFlags": "Signalements",
+  "kDecided": "Signalements traités",
+  "cCols": {
+    "client": "Client",
+    "orders": "Ordres",
+    "claimed": "Réclamé (RSD)",
+    "decided": "Traité",
+    "saved": "Temps gagné",
+    "flags": "Signalements"
+  },
+  "openBtn": "Commencer par le premier client →",
+  "s1Title": "2. Règles et ordres de mission",
+  "s1Lead": "Six règles simples s'appliquent à chaque ligne de chaque ordre de mission. Aucun échantillonnage : toutes les lignes sont contrôlées.",
+  "kOrdersC": "Ordres de mission",
+  "kLines": "Lignes contrôlées",
+  "kClaimed": "Réclamé (RSD)",
+  "kFlagsC": "Signalements",
+  "rulesTitle": "Les six règles et le contrôle par l'IA",
+  "rule": {
+    "da": "Indemnité journalière au-dessus de la limite",
+    "km": "Barème kilométrique dépassé",
+    "od": "Justificatif hors des dates du déplacement",
+    "mr": "Justificatif manquant",
+    "du": "Ligne en double",
+    "pl": "Au-dessus de la limite du client",
+    "ai": "IA : privé ou peu clair"
+  },
+  "ruleDesc": {
+    "da": "L'indemnité journalière réclamée par jour dépasse la limite exonérée de {{limit}} RSD (fictive).",
+    "km": "Les frais kilométriques en voiture personnelle sont réclamés à plus de {{limit}} RSD par km (barème fictif).",
+    "od": "Le justificatif est daté avant le début ou après la fin du déplacement.",
+    "mr": "Une ligne de frais n'a pas de justificatif. Les indemnités et les frais kilométriques n'en nécessitent pas.",
+    "du": "Le même collaborateur, jour, type et montant apparaissent deux fois sur un ordre de mission.",
+    "pl": "Ce client autorise jusqu'à {{hotelCap}} RSD par nuit d'hôtel et {{mealCap}} RSD par repas.",
+    "ai": "L'IA lit la description et suggère professionnel, privé ou peu clair. Elle ne fait que suggérer ; une personne décide."
+  },
+  "ruleCount": "{{n}} signalé(s)",
+  "popTitle": "Ordres de mission",
+  "cols": {
+    "no": "Ordre",
+    "who": "Collaborateur",
+    "trip": "Déplacement",
+    "dates": "Dates",
+    "allow": "Indemnité (RSD)",
+    "total": "Réclamé (RSD)",
+    "flags": "Signalements"
+  },
+  "noFlags": "Aucun signalement",
+  "nights_one": "{{count}} nuit",
+  "nights_other": "{{count}} nuits",
+  "s2Title": "3. Revue des signalements",
+  "s2Lead": "Chaque signalement indique le motif. Renvoyez la ligne au collaborateur avec une note, ou acceptez-la avec un motif. Pour les signalements de l'IA, examinez la suggestion et confirmez-la ou décidez autrement.",
+  "guard": "L'IA se contente de signaler et d'expliquer. Elle n'approuve, ne rejette ni ne paie jamais une note de frais. Les suggestions à faible niveau de confiance sont mises en évidence : interrogez le collaborateur ou vérifiez le justificatif.",
+  "hideDone": "Masquer les signalements traités",
+  "showDone": "Afficher les signalements traités",
+  "lowConf": "Faible niveau de confiance : vérifiez le justificatif ou interrogez le collaborateur avant de décider.",
+  "aiSays": "Suggestion de l'IA : {{s}}. {{r}}",
+  "sugg": {
+    "business": "professionnel",
+    "private": "privé",
+    "unclear": "peu clair"
+  },
+  "cat": {
+    "business": "Frais professionnels",
+    "private": "Privé, non remboursé",
+    "query": "Peu clair, interroger le collaborateur"
+  },
+  "aiWhy": {
+    "aiP1": "Les articles de pharmacie sont rarement des frais professionnels.",
+    "aiP2": "Les courses alimentaires du foyer ne correspondent pas à un déplacement professionnel.",
+    "aiP3": "Un dîner pour quatre lors d'un déplacement d'une seule personne semble privé.",
+    "aiG": "Un cadeau peut être destiné à un client ou au collaborateur.",
+    "aiU": "La description ne dit rien de l'objet de la dépense.",
+    "aiB": "Ressemble à des fournitures de bureau, mais le magasin n'est pas typique pour ce déplacement."
+  },
+  "dr": {
+    "da": "{{d}} jours à {{r}} RSD par jour. La limite exonérée est de {{limit}} RSD.",
+    "km": "{{km}} km à {{r}} RSD par km. Le barème exonéré est de {{limit}} RSD.",
+    "od": "Justificatif daté du {{d}}, alors que le déplacement va du {{a}} au {{b}}.",
+    "mr": "Aucun justificatif n'est joint à cette ligne de frais.",
+    "du": "Même jour, type et montant qu'une ligne précédente de cet ordre.",
+    "pl": "{{what}} : {{v}} RSD pour une limite du client de {{cap}} RSD."
+  },
+  "plHotel": "Nuit d'hôtel",
+  "plMeal": "Repas",
+  "btnReturn": "Renvoyer au collaborateur",
+  "btnAccept": "Accepter avec motif",
+  "btnConfirm": "Examiner et confirmer",
+  "btnOther": "Décider autrement",
+  "noteLabel": "Note pour le collaborateur",
+  "notePh": "Ce qu'il faut corriger ou compléter",
+  "noteErr": "Rédigez d'abord une courte note.",
+  "reasonLabel": "Motif de l'acceptation",
+  "acceptReasons": [
+    "Approuvé par écrit par le responsable",
+    "Justificatif fourni par la suite",
+    "Exception à la politique du client accordée",
+    "Vérifié par rapport à la réservation, correct",
+    "Le doublon correspondait à un second achat réel"
+  ],
+  "catLabel": "Catégorie",
+  "catPh": "Choisir une catégorie",
+  "catErr": "Choisissez d'abord une catégorie.",
+  "noteDiffLabel": "Note (obligatoire si vous modifiez la suggestion de l'IA)",
+  "noteDiffErr": "Rédigez une courte note pour expliquer pourquoi vous avez décidé autrement.",
+  "save": "Enregistrer la décision",
+  "tReturned": "Renvoyé",
+  "tAccepted": "Accepté",
+  "tOpen": "Ouvert",
+  "tConfirmed": "Suggestion de l'IA confirmée",
+  "tChanged": "Décidé autrement",
+  "tBusiness": "Professionnel",
+  "tPrivate": "Privé",
+  "tQuery": "Interroger le collaborateur",
+  "doneTitle": "Tous les signalements sont traités",
+  "doneText": "Chaque signalement de ce client a fait l'objet d'une décision. Il n'y a plus rien à examiner ici.",
+  "doneGo": "Voir le résultat",
+  "s3Title": "4. Résultat",
+  "s3Lead": "Chiffres par client, temps gagné par client et par mois, constats par règle et journal des décisions que vous pouvez remettre à l'associé gérant ou aux auditeurs.",
+  "kChecked": "Ordres contrôlés",
+  "kClaimedR": "Réclamé (RSD)",
+  "kFlagsR": "Signalements",
+  "kDecidedR": "Signalements traités",
+  "kHeld": "Retenu (RSD)",
+  "kOpenR": "Signalements encore ouverts",
+  "kHours": "Heures gagnées par mois",
+  "timeTitle": "Temps par mois, tous clients",
+  "timeManual": "À la main",
+  "timeAuto": "Avec ces contrôles",
+  "timeNote": "À la main : 12 min par ordre de mission. Ici : 1 min par ordre plus 2,5 min par signalement.",
+  "perMonth": "Environ {{h}} h gagnées par mois pour l'ensemble des clients.",
+  "clientTimeTitle": "Temps gagné par client et par mois",
+  "tCols": {
+    "client": "Client",
+    "orders": "Ordres",
+    "manual": "À la main (min)",
+    "auto": "Ici (min)",
+    "saved": "Gagné (h)"
+  },
+  "ruleTitle": "Constats par règle",
+  "rCols": {
+    "rule": "Contrôle",
+    "flagged": "Signalé",
+    "held": "Retenu",
+    "accepted": "Accepté",
+    "open": "Ouvert"
+  },
+  "rai": [
+    "Les règles déterminent ce qui est signalé. L'IA se contente de suggérer privé, professionnel ou peu clair, avec un motif et un niveau de confiance.",
+    "Une personne décide de chaque signalement. Aucune note de frais n'est approuvée, rejetée ou payée automatiquement.",
+    "Les suggestions à faible niveau de confiance sont mises en évidence et renvoient au justificatif ou au collaborateur.",
+    "Seuls la description, le montant et la date d'une ligne sont transmis à l'IA. Aucun nom et aucune donnée bancaire.",
+    "Chaque décision et chaque annulation est consignée avec l'heure, l'utilisateur et la note."
+  ],
+  "auditLead": "Chaque décision et chaque annulation est consignée avec l'heure, l'utilisateur et la note. Les plus récentes en premier.",
+  "auditEmpty": "Aucune décision pour l'instant. Traitez un signalement à l'étape 3.",
+  "auditAct": {
+    "returned": "Renvoyé",
+    "accepted": "Accepté",
+    "business": "Professionnel",
+    "private": "Privé",
+    "query": "Interroger le collaborateur",
+    "undone": "Annulé"
+  },
+  "auditUser": "Jovana Ilić (approbatrice)",
+  "auditHow": {
+    "confirmed": "Suggestion de l'IA confirmée",
+    "changed": "fixé par la personne"
+  },
+  "ins": {
+    "orders": "{{n}} ordres de mission de six clients, {{o}} lignes et {{v}} RSD ont été contrôlés ligne par ligne.",
+    "flags": "{{f}} signalements ont été émis. {{d}} sont traités et {{o}} sont encore ouverts.",
+    "held": "{{v}} RSD de demandes sont retenus jusqu'à présent. Environ {{h}} heures par mois sont gagnées."
+  },
+  "insLabel": {
+    "orders": "Contrôlé",
+    "flags": "Signalements",
+    "held": "Retenu"
+  },
+  "insBasis": {
+    "orders": "Ordres de mission",
+    "lines": "Lignes",
+    "value": "Réclamé (RSD)",
+    "flags": "Signalements",
+    "dec": "Traités",
+    "open": "Ouverts",
+    "held": "Retenu (RSD)",
+    "hours": "Heures gagnées par mois"
+  },
+  "help": {
+    "title": "Mode d'emploi",
+    "lead": "Quatre étapes pour parcourir la démo, un aide-mémoire d'une page et des réponses aux questions fréquentes.",
+    "steps": [
+      {
+        "t": "Choisir un client",
+        "d": "La vue d'ensemble montre les six clients avec ordres, signalements, décisions et temps gagné."
+      },
+      {
+        "t": "Examiner les règles",
+        "d": "Six règles contrôlent chaque ligne de chaque ordre de mission. Consultez chaque ordre et ses signalements."
+      },
+      {
+        "t": "Traiter chaque signalement",
+        "d": "Renvoyez une ligne avec une note ou acceptez-la avec un motif. Pour les signalements de l'IA, cliquez sur Examiner et confirmer, ou décidez autrement."
+      },
+      {
+        "t": "Vérifier le résultat et exporter",
+        "d": "Consultez le temps gagné par client, les constats par règle et le journal des décisions, puis exportez le CSV."
+      }
+    ],
+    "cheat": [
+      "Les règles signalent, l'IA suggère privé ou peu clair, une personne décide.",
+      "Une ligne peut porter plusieurs signalements. Chaque signalement fait l'objet d'une décision distincte.",
+      "Renvoyer exige une note. Accepter exige un motif.",
+      "Modifier la suggestion de l'IA exige une note.",
+      "Les suggestions à faible niveau de confiance sont mises en évidence : vérifiez le justificatif.",
+      "Annuler remet le signalement à ouvert et est consigné.",
+      "Export CSV : point-virgule, UTF-8, s'ouvre dans Excel.",
+      "La limite de l'indemnité et le barème kilométrique sont fictifs."
+    ],
+    "faq": [
+      {
+        "q": "Les limites sont-elles les limites légales ?",
+        "a": "Non. La limite de l'indemnité journalière et le barème kilométrique sont fictifs pour cette démo. En situation réelle, ils découlent de la réglementation en vigueur."
+      },
+      {
+        "q": "Est-ce différent des factures fournisseurs ?",
+        "a": "Oui. Il s'agit ici des ordres de mission et des frais avancés par les collaborateurs, pas des factures de fournisseurs."
+      },
+      {
+        "q": "Que se passe-t-il si l'IA n'est pas sûre ?",
+        "a": "Les suggestions à faible niveau de confiance sont mises en évidence. Vérifiez le justificatif ou interrogez le collaborateur, et ne confirmez pas au hasard."
+      },
+      {
+        "q": "Où voir qui a décidé quoi ?",
+        "a": "À l'étape 4, dans le journal des décisions. Les mêmes données figurent dans l'export CSV."
+      }
+    ]
+  },
+  "footer": "Démo avec des données fictives. La limite de l'indemnité et le barème kilométrique sont fictifs, pas les montants légaux."
+}

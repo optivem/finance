@@ -3,7 +3,24 @@
 // Bank reconciliation imports these parts from here too (the template has no equivalent yet).
 import { toCyrillic } from "@/i18n/cyrillic";
 
-export type Lang = "en" | "sr";
+import { localeOf, type Lang } from "@/i18n";
+export type { Lang };
+
+// de/fr verbs hold a "{w}" slot for the object; undo's slot takes a preposition ("zu X" / "sur X") or nothing.
+const fill = (v: string, what: string, prep: string) =>
+  v.includes("Entscheidung{w}") || v.includes("décision{w}")
+    ? v.replace("{w}", what ? prep + what : "")
+    : v.replace("{w}", what).replace(/\s{2,}/g, " ").trim();
+
+// de/fr forms of the nouns callers pass as [en singular, en plural, sr genitive].
+const NOUNS: Record<string, Record<"de" | "fr", [string, string]>> = {
+  suggestion: { de: ["Vorschlag", "Vorschläge"], fr: ["suggestion", "suggestions"] },
+  match: { de: ["Zuordnung", "Zuordnungen"], fr: ["rapprochement", "rapprochements"] },
+};
+const nounOf = (lang: "de" | "fr", noun: string[], n: number) => {
+  const f = NOUNS[noun[0]]?.[lang] ?? [noun[0], noun[1]];
+  return lang === "fr" ? (n < 2 ? f[0] : f[1]) : (n === 1 ? f[0] : f[1]);
+};
 
 const S = {
   en: {
@@ -25,6 +42,46 @@ const S = {
     limitText: (l: string) => `Needs a second approver: over the ${l} RSD limit per payment.`,
     verbs: { approve: "approve", reject: "reject", undo: "undo a decision on", bulk: "bulk approve" },
     refused: "Refused", refusedLine: (r: string, v: string, what: string, why: string) => `${r} tried to ${v}${what ? " " + what : ""}. ${why}`,
+  },
+  de: {
+    high: "Hoch", med: "Mittel", low: "Niedrig", pending: "Offen", approved: "Freigegeben", rejected: "Abgelehnt",
+    bulk: "Sammel", review: (n: number) => `${n} prüfen und bestätigen`, confirm: (n: number) => `Bestätigen: ${n} freigeben`, cancel: "Abbrechen",
+    title: (n: number, noun: string[], total: string) => `${n} ${nounOf("de", noun, n)} mit hoher Konfidenz, gesamt ${total}`,
+    sumTitle: (n: number, total: string) => `Sie sind dabei, ${n} ${n === 1 ? "Position" : "Positionen"} freizugeben, gesamt ${total}.`,
+    sumNote: "Es sind nur Positionen mit hoher Konfidenz enthalten. Mittlere und niedrige Positionen bleiben zur Einzelprüfung. Jede Position wird einzeln protokolliert und kann rückgängig gemacht werden.",
+    bar: "Positionen mit hoher Konfidenz gesammelt freigeben",
+    held: (n: number) => `${n} ${n === 1 ? "Position" : "Positionen"} mit hoher Konfidenz zurückgehalten: markiert, bitte einzeln prüfen.`,
+    clearTitle: "Alles erledigt",
+    clearChecked: (n: number, a: number, r: number) => `Geprüft: ${n} KI-${n === 1 ? "Vorschlag" : "Vorschläge"}, ${a} freigegeben und ${r} abgelehnt durch eine Person. Es wurde nichts ohne Person gebucht.`,
+    clearWhen: (t: string) => `Erledigt um ${t}.`, clearNext: "Weiter", sample: "Beispielposition laden", sampleNote: "Fügt einen erfundenen Vorschlag hinzu, damit Sie die Warteschlange erneut ausprobieren können.",
+    clearLog: (n: number, a: number, r: number) => `Warteschlange erledigt: alle ${n} Vorschläge entschieden (${a} freigegeben, ${r} abgelehnt).`, cleared: "Alles erledigt",
+    names: { owner: "Inhaber", accountant: "Buchhalter", approver: "Freigeber", advisor: "Berater (nur Lesezugriff)" },
+    tryAs: "Ausprobieren als", workingAs: "Sie arbeiten als", link: "Rollen und Freigabelimits",
+    noApprove: (r: string) => `${r} darf keine Zahlungen freigeben. Wechseln Sie die Rolle zum Ausprobieren.`,
+    noDecide: (r: string) => `${r} darf nur ansehen: keine Entscheidungen zu Vorschlägen.`,
+    limitText: (l: string) => `Zweite Freigabe erforderlich: über dem Limit von ${l} RSD pro Zahlung.`,
+    verbs: { approve: "{w} freizugeben", reject: "{w} abzulehnen", undo: "eine Entscheidung{w} rückgängig zu machen", bulk: "{w} gesammelt freizugeben" },
+    refused: "Abgelehnt", refusedLine: (r: string, v: string, what: string, why: string) => `${r} hat versucht, ${fill(v, what, " zu ")}. ${why}`,
+  },
+  fr: {
+    high: "Élevée", med: "Moyenne", low: "Faible", pending: "En attente", approved: "Approuvé", rejected: "Rejeté",
+    bulk: "En lot", review: (n: number) => `Vérifier et confirmer ${n}`, confirm: (n: number) => `Confirmer : approuver ${n}`, cancel: "Annuler",
+    title: (n: number, noun: string[], total: string) => `${n} ${nounOf("fr", noun, n)} à niveau de confiance élevé, total ${total}`,
+    sumTitle: (n: number, total: string) => `Vous êtes sur le point d'approuver ${n} ${n === 1 ? "élément" : "éléments"}, total ${total}.`,
+    sumNote: "Seuls les éléments à niveau de confiance élevé sont inclus. Les éléments moyens et faibles restent à examiner un par un. Chaque élément est consigné séparément et peut être annulé.",
+    bar: "Approuver en lot les éléments à niveau de confiance élevé",
+    held: (n: number) => `${n} ${n === 1 ? "élément" : "éléments"} à niveau de confiance élevé retenu${n === 1 ? "" : "s"} : signalé${n === 1 ? "" : "s"}, à examiner un par un.`,
+    clearTitle: "Tout est traité",
+    clearChecked: (n: number, a: number, r: number) => `Contrôlé : ${n} ${n === 1 ? "suggestion" : "suggestions"} de l'IA, ${a} approuvée${a === 1 ? "" : "s"} et ${r} rejetée${r === 1 ? "" : "s"} par une personne. Rien n'a été comptabilisé sans elle.`,
+    clearWhen: (t: string) => `Traité à ${t}.`, clearNext: "Suivant", sample: "Charger un élément d'exemple", sampleNote: "Ajoute une suggestion fictive pour que vous puissiez réessayer la file.",
+    clearLog: (n: number, a: number, r: number) => `File traitée : les ${n} suggestions ont reçu une décision (${a} approuvée${a === 1 ? "" : "s"}, ${r} rejetée${r === 1 ? "" : "s"}).`, cleared: "Tout est traité",
+    names: { owner: "Associé gérant", accountant: "Comptable", approver: "Approbateur", advisor: "Conseiller (lecture seule)" },
+    tryAs: "Essayer en tant que", workingAs: "Vous travaillez en tant que", link: "Rôles et plafonds d'approbation",
+    noApprove: (r: string) => `${r} ne peut pas approuver de paiements. Changez de rôle pour essayer.`,
+    noDecide: (r: string) => `${r} peut seulement consulter : aucune décision sur les suggestions.`,
+    limitText: (l: string) => `Second approbateur requis : au-delà du plafond de ${l} RSD par paiement.`,
+    verbs: { approve: "d'approuver {w}", reject: "de rejeter {w}", undo: "d'annuler une décision{w}", bulk: "d'approuver en lot {w}" },
+    refused: "Refusé", refusedLine: (r: string, v: string, what: string, why: string) => `${r} a tenté ${fill(v, what, " sur ")}. ${why}`,
   },
   sr: {
     high: "Visoka", med: "Srednja", low: "Niska", pending: "Na čekanju", approved: "Odobreno", rejected: "Odbijeno",
@@ -61,7 +118,7 @@ export function q<K extends Exclude<keyof Strings, "names" | "verbs">>(lang: Lan
 export const verbOf = (lang: Lang, v: keyof Strings["verbs"]) => S[lang].verbs[v];
 export const roleName = (lang: Lang, r: keyof Strings["names"]) => show(lang, S[lang].names[r]);
 
-export const clock = (d: Date, lang: Lang) => d.toLocaleTimeString(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { hour12: false });
+export const clock = (d: Date, lang: Lang) => d.toLocaleTimeString(localeOf(lang), { hour12: false });
 
 export const PRIVACY = {
   en: {
@@ -73,6 +130,26 @@ export const PRIVACY = {
     access: "Who can see the decision log", accessText: "The client lead and the reviewer. The client gets an export on request.",
     rule: "The AI never posts. Every posting is approved by a person and logged.",
     f: { name: "Names of people and companies → a code", iban: "Account numbers (IBAN) → last 4 digits only", pib: "Tax IDs (PIB, JMBG) → a code", email: "Email addresses → removed" },
+  },
+  de: {
+    title: "Datenschutz: was die KI sieht",
+    leaves: "Was die Kanzlei verlässt", leavesText: "Nur pseudonymisierte Felder gehen an den KI-Schritt. Originalbelege, Bankdateien und Bücher bleiben in den Systemen der Kanzlei.",
+    masked: "Vor dem KI-Schritt maskiert",
+    where: "Wo es läuft", whereText: "Im eigenen Cloud-Tenant der Kanzlei in der EU. KI-Eingaben werden nicht gespeichert und nicht für Trainingszwecke verwendet.",
+    retention: "Aufbewahrung", retentionText: "Das Protokoll der Entscheidungen wird für die gesetzliche Aufbewahrungsfrist geführt und danach gelöscht.",
+    access: "Wer das Entscheidungsprotokoll sieht", accessText: "Die Mandantenverantwortlichen und der Prüfer. Der Mandant erhält auf Anfrage einen Export.",
+    rule: "Die KI bucht nie. Jede Buchung wird von einer Person freigegeben und protokolliert.",
+    f: { name: "Namen von Personen und Firmen → ein Code", iban: "Kontonummern (IBAN) → nur die letzten 4 Ziffern", pib: "Steuernummern (PIB, JMBG) → ein Code", email: "E-Mail-Adressen → entfernt" },
+  },
+  fr: {
+    title: "Protection des données : ce que voit l'IA",
+    leaves: "Ce qui quitte le cabinet", leavesText: "Seuls des champs pseudonymisés sont transmis à l'étape IA. Les documents sources, fichiers bancaires et registres restent dans les systèmes du cabinet.",
+    masked: "Masqué avant l'étape IA",
+    where: "Où cela s'exécute", whereText: "Dans le tenant cloud propre au cabinet, dans l'UE. Les données soumises à l'IA ne sont pas conservées ni utilisées pour l'entraînement.",
+    retention: "Conservation", retentionText: "Le journal des décisions est conservé pendant la durée légale de conservation, puis supprimé.",
+    access: "Qui peut consulter le journal des décisions", accessText: "Le responsable du client et le réviseur. Le client reçoit un export sur demande.",
+    rule: "L'IA ne comptabilise jamais. Chaque écriture est approuvée par une personne et consignée.",
+    f: { name: "Noms de personnes et de sociétés → un code", iban: "Numéros de compte (IBAN) → 4 derniers chiffres uniquement", pib: "Identifiants fiscaux (PIB, JMBG) → un code", email: "Adresses e-mail → supprimées" },
   },
   sr: {
     title: "Zaštita podataka: šta AI vidi",

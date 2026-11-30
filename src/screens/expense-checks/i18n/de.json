@@ -1,0 +1,254 @@
+{
+  "appName": "Prüfung von Reisekostenabrechnungen",
+  "steps": [
+    "Mandanten",
+    "Regeln",
+    "Prüfung",
+    "Ergebnis"
+  ],
+  "s0Title": "Prüfung der Reiseaufträge, November 2026",
+  "s0Lead": "Jeder Reiseauftrag (putni nalog) wird vor der Erstattung anhand von sechs Regeln geprüft. Die KI markiert nur Ausgaben, die privat oder unklar wirken. Jede Markierung entscheidet ein Freigeber.",
+  "frame": "Die Prüfungen und die Zahlen sind erfunden. Das Tagegeld (dnevnica) und der Kilometersatz sind Beispiele, nicht die gesetzlichen Beträge.",
+  "clientsTitle": "Geprüfte Reiseaufträge, 28. Nov. 2026",
+  "kOrders": "Reiseaufträge",
+  "kFlags": "Markierungen",
+  "kDecided": "Entschiedene Markierungen",
+  "cCols": {
+    "client": "Mandant",
+    "orders": "Aufträge",
+    "claimed": "Geltend gemacht (RSD)",
+    "decided": "Entschieden",
+    "saved": "Zeitersparnis",
+    "flags": "Markierungen"
+  },
+  "openBtn": "Mit dem ersten Mandanten beginnen →",
+  "s1Title": "2. Regeln und Reiseaufträge",
+  "s1Lead": "Sechs einfache Regeln laufen über jede Zeile jedes Reiseauftrags. Es gibt keine Stichproben: Alle Zeilen werden geprüft.",
+  "kOrdersC": "Reiseaufträge",
+  "kLines": "Geprüfte Zeilen",
+  "kClaimed": "Geltend gemacht (RSD)",
+  "kFlagsC": "Markierungen",
+  "rulesTitle": "Die sechs Regeln und die KI-Prüfung",
+  "rule": {
+    "da": "Tagegeld über dem Limit",
+    "km": "Kilometersatz überschritten",
+    "od": "Beleg außerhalb des Reisezeitraums",
+    "mr": "Beleg fehlt",
+    "du": "Doppelte Zeile",
+    "pl": "Über dem Limit des Mandanten",
+    "ai": "KI: privat oder unklar"
+  },
+  "ruleDesc": {
+    "da": "Das pro Tag geltend gemachte Tagegeld liegt über dem steuerfreien Limit von {{limit}} RSD (erfunden).",
+    "km": "Die Fahrten mit dem Privat-Pkw werden mit mehr als {{limit}} RSD pro km abgerechnet (erfundener Satz).",
+    "od": "Der Beleg ist vor Reisebeginn oder nach Reiseende datiert.",
+    "mr": "Bei einer Kostenzeile fehlt der Beleg. Tagegeld und Kilometergeld brauchen keinen.",
+    "du": "Derselbe Mitarbeiter, Tag, Typ und Betrag erscheinen zweimal in einem Reiseauftrag.",
+    "pl": "Dieser Mandant erlaubt bis zu {{hotelCap}} RSD pro Hotelnacht und {{mealCap}} RSD pro Mahlzeit.",
+    "ai": "Die KI liest die Beschreibung und schlägt geschäftlich, privat oder unklar vor. Sie schlägt nur vor; eine Person entscheidet."
+  },
+  "ruleCount": "{{n}} markiert",
+  "popTitle": "Reiseaufträge",
+  "cols": {
+    "no": "Auftrag",
+    "who": "Mitarbeiter",
+    "trip": "Reise",
+    "dates": "Datum",
+    "allow": "Tagegeld (RSD)",
+    "total": "Geltend gemacht (RSD)",
+    "flags": "Markierungen"
+  },
+  "noFlags": "Keine Markierungen",
+  "nights_one": "{{count}} Nacht",
+  "nights_other": "{{count}} Nächte",
+  "s2Title": "3. Markierungen prüfen",
+  "s2Lead": "Jede Markierung zeigt den Grund. Geben Sie die Zeile mit einer Notiz an den Mitarbeiter zurück oder akzeptieren Sie sie mit einer Begründung. Bei KI-Markierungen prüfen Sie den Vorschlag und bestätigen ihn oder entscheiden anders.",
+  "guard": "Die KI markiert und erklärt nur. Sie gibt nie eine Abrechnung frei, lehnt sie ab oder zahlt sie aus. Vorschläge mit niedriger Konfidenz sind hervorgehoben: Fragen Sie den Mitarbeiter oder prüfen Sie den Beleg.",
+  "hideDone": "Entschiedene Markierungen ausblenden",
+  "showDone": "Entschiedene Markierungen anzeigen",
+  "lowConf": "Niedrige Konfidenz: Prüfen Sie den Beleg oder fragen Sie den Mitarbeiter, bevor Sie entscheiden.",
+  "aiSays": "KI-Vorschlag: {{s}}. {{r}}",
+  "sugg": {
+    "business": "geschäftlich",
+    "private": "privat",
+    "unclear": "unklar"
+  },
+  "cat": {
+    "business": "Betriebliche Kosten",
+    "private": "Privat, nicht erstattet",
+    "query": "Unklar, Mitarbeiter fragen"
+  },
+  "aiWhy": {
+    "aiP1": "Apothekenartikel sind selten betriebliche Kosten.",
+    "aiP2": "Lebensmittel für den Haushalt passen nicht zu einer Dienstreise.",
+    "aiP3": "Ein Essen für vier Personen auf einer Reise einer einzelnen Person wirkt privat.",
+    "aiG": "Ein Geschenk könnte für einen Kunden oder für den Mitarbeiter sein.",
+    "aiU": "Die Beschreibung sagt nichts über den Zweck.",
+    "aiB": "Wirkt wie Büromaterial, aber das Geschäft ist für die Reise nicht typisch."
+  },
+  "dr": {
+    "da": "{{d}} Tage zu {{r}} RSD pro Tag. Das steuerfreie Limit beträgt {{limit}} RSD.",
+    "km": "{{km}} km zu {{r}} RSD pro km. Der steuerfreie Satz beträgt {{limit}} RSD.",
+    "od": "Beleg datiert auf {{d}}, die Reise dauert aber von {{a}} bis {{b}}.",
+    "mr": "Bei dieser Kostenzeile ist kein Beleg angehängt.",
+    "du": "Gleicher Tag, Typ und Betrag wie bei einer früheren Zeile dieses Auftrags.",
+    "pl": "{{what}}: {{v}} RSD gegenüber dem Limit des Mandanten von {{cap}} RSD."
+  },
+  "plHotel": "Hotelnacht",
+  "plMeal": "Mahlzeit",
+  "btnReturn": "An Mitarbeiter zurückgeben",
+  "btnAccept": "Mit Begründung akzeptieren",
+  "btnConfirm": "Prüfen und bestätigen",
+  "btnOther": "Anders entscheiden",
+  "noteLabel": "Notiz für den Mitarbeiter",
+  "notePh": "Was zu korrigieren oder zu ergänzen ist",
+  "noteErr": "Schreiben Sie zuerst eine kurze Notiz.",
+  "reasonLabel": "Begründung für die Akzeptanz",
+  "acceptReasons": [
+    "Schriftlich vom Vorgesetzten genehmigt",
+    "Beleg nachgereicht",
+    "Ausnahme von der Richtlinie des Mandanten genehmigt",
+    "Mit der Buchung abgeglichen, korrekt",
+    "Das Duplikat war ein zweiter echter Einkauf"
+  ],
+  "catLabel": "Kategorie",
+  "catPh": "Kategorie wählen",
+  "catErr": "Wählen Sie zuerst eine Kategorie.",
+  "noteDiffLabel": "Notiz (erforderlich, wenn Sie den KI-Vorschlag ändern)",
+  "noteDiffErr": "Schreiben Sie eine kurze Notiz, warum Sie anders entschieden haben.",
+  "save": "Entscheidung speichern",
+  "tReturned": "Zurückgegeben",
+  "tAccepted": "Akzeptiert",
+  "tOpen": "Offen",
+  "tConfirmed": "KI-Vorschlag bestätigt",
+  "tChanged": "Anders entschieden",
+  "tBusiness": "Geschäftlich",
+  "tPrivate": "Privat",
+  "tQuery": "Mitarbeiter fragen",
+  "doneTitle": "Alle Markierungen entschieden",
+  "doneText": "Zu jeder Markierung dieses Mandanten liegt eine Entscheidung vor. Hier ist nichts mehr zu prüfen.",
+  "doneGo": "Ergebnis ansehen",
+  "s3Title": "4. Ergebnis",
+  "s3Lead": "Zahlen je Mandant, Zeitersparnis je Mandant und Monat, Feststellungen nach Regel und das Entscheidungsprotokoll, das Sie dem Inhaber oder den Prüfern übergeben können.",
+  "kChecked": "Geprüfte Aufträge",
+  "kClaimedR": "Geltend gemacht (RSD)",
+  "kFlagsR": "Markierungen",
+  "kDecidedR": "Entschiedene Markierungen",
+  "kHeld": "Einbehalten (RSD)",
+  "kOpenR": "Noch offene Markierungen",
+  "kHours": "Eingesparte Stunden pro Monat",
+  "timeTitle": "Zeit pro Monat, alle Mandanten",
+  "timeManual": "Von Hand",
+  "timeAuto": "Mit diesen Prüfungen",
+  "timeNote": "Von Hand: 12 Min. pro Reiseauftrag. Hier: 1 Min. pro Auftrag plus 2,5 Min. pro Markierung.",
+  "perMonth": "Rund {{h}} Std. pro Monat über alle Mandanten eingespart.",
+  "clientTimeTitle": "Zeitersparnis je Mandant und Monat",
+  "tCols": {
+    "client": "Mandant",
+    "orders": "Aufträge",
+    "manual": "Von Hand (Min.)",
+    "auto": "Hier (Min.)",
+    "saved": "Eingespart (Std.)"
+  },
+  "ruleTitle": "Feststellungen nach Regel",
+  "rCols": {
+    "rule": "Prüfung",
+    "flagged": "Markiert",
+    "held": "Einbehalten",
+    "accepted": "Akzeptiert",
+    "open": "Offen"
+  },
+  "rai": [
+    "Regeln bestimmen, was markiert wird. Die KI schlägt nur privat, geschäftlich oder unklar vor, mit Begründung und Konfidenz.",
+    "Eine Person entscheidet jede Markierung. Keine Abrechnung wird automatisch freigegeben, abgelehnt oder bezahlt.",
+    "Vorschläge mit niedriger Konfidenz sind hervorgehoben und verweisen auf den Beleg oder den Mitarbeiter.",
+    "An die KI gehen nur Beschreibung, Betrag und Datum einer Zeile. Keine Namen und keine Bankdaten.",
+    "Jede Entscheidung und jedes Rückgängigmachen wird mit Zeit, Benutzer und Notiz protokolliert."
+  ],
+  "auditLead": "Jede Entscheidung und jedes Rückgängigmachen wird mit Zeit, Benutzer und Notiz protokolliert. Neueste zuerst.",
+  "auditEmpty": "Noch keine Entscheidungen. Entscheiden Sie eine Markierung in Schritt 3.",
+  "auditAct": {
+    "returned": "Zurückgegeben",
+    "accepted": "Akzeptiert",
+    "business": "Geschäftlich",
+    "private": "Privat",
+    "query": "Mitarbeiter fragen",
+    "undone": "Rückgängig gemacht"
+  },
+  "auditUser": "Jovana Ilić (Freigeberin)",
+  "auditHow": {
+    "confirmed": "KI-Vorschlag bestätigt",
+    "changed": "von der Person festgelegt"
+  },
+  "ins": {
+    "orders": "{{n}} Reiseaufträge von sechs Mandanten, {{o}} Zeilen und {{v}} RSD wurden Zeile für Zeile geprüft.",
+    "flags": "{{f}} Markierungen wurden gesetzt. {{d}} sind entschieden und {{o}} noch offen.",
+    "held": "Bisher sind Forderungen über {{v}} RSD einbehalten. Rund {{h}} Stunden pro Monat werden eingespart."
+  },
+  "insLabel": {
+    "orders": "Geprüft",
+    "flags": "Markierungen",
+    "held": "Einbehalten"
+  },
+  "insBasis": {
+    "orders": "Reiseaufträge",
+    "lines": "Zeilen",
+    "value": "Geltend gemacht (RSD)",
+    "flags": "Markierungen",
+    "dec": "Entschieden",
+    "open": "Offen",
+    "held": "Einbehalten (RSD)",
+    "hours": "Eingesparte Stunden pro Monat"
+  },
+  "help": {
+    "title": "So verwenden Sie diese Anwendung",
+    "lead": "Vier Schritte durch die Demo, ein einseitiger Spickzettel und Antworten auf häufige Fragen.",
+    "steps": [
+      {
+        "t": "Mandanten wählen",
+        "d": "Die Übersicht zeigt alle sechs Mandanten mit Aufträgen, Markierungen, Entscheidungen und Zeitersparnis."
+      },
+      {
+        "t": "Regeln ansehen",
+        "d": "Sechs Regeln prüfen jede Zeile jedes Reiseauftrags. Sehen Sie sich jeden Auftrag und seine Markierungen an."
+      },
+      {
+        "t": "Jede Markierung entscheiden",
+        "d": "Geben Sie eine Zeile mit einer Notiz zurück oder akzeptieren Sie sie mit einer Begründung. Bei KI-Markierungen klicken Sie auf Prüfen und bestätigen oder entscheiden anders."
+      },
+      {
+        "t": "Ergebnis prüfen und exportieren",
+        "d": "Sehen Sie die Zeitersparnis je Mandant, die Feststellungen nach Regel und das Entscheidungsprotokoll, und exportieren Sie dann die CSV-Datei."
+      }
+    ],
+    "cheat": [
+      "Regeln markieren, die KI schlägt privat oder unklar vor, eine Person entscheidet.",
+      "Eine Zeile kann mehrere Markierungen tragen. Jede Markierung erhält eine eigene Entscheidung.",
+      "Zurückgeben braucht eine Notiz. Akzeptieren braucht eine Begründung.",
+      "Für die Änderung des KI-Vorschlags ist eine Notiz nötig.",
+      "Vorschläge mit niedriger Konfidenz sind hervorgehoben: Prüfen Sie den Beleg.",
+      "Rückgängig machen setzt die Markierung auf offen und wird protokolliert.",
+      "CSV-Export: Semikolon, UTF-8, öffnet sich in Excel.",
+      "Das Tagegeld-Limit und der Kilometersatz sind erfunden."
+    ],
+    "faq": [
+      {
+        "q": "Sind die Limits die gesetzlichen?",
+        "a": "Nein. Das Tagegeld-Limit und der Kilometersatz sind für diese Demo erfunden. In der Praxis stammen sie aus den aktuellen Vorschriften."
+      },
+      {
+        "q": "Unterscheidet sich das von den Eingangsrechnungen?",
+        "a": "Ja. Hier geht es um Reiseaufträge und ausgelegte Kosten von Mitarbeitern, nicht um Rechnungen von Lieferanten."
+      },
+      {
+        "q": "Was, wenn die KI unsicher ist?",
+        "a": "Vorschläge mit niedriger Konfidenz sind hervorgehoben. Prüfen Sie den Beleg oder fragen Sie den Mitarbeiter, und bestätigen Sie nicht aus dem Bauch heraus."
+      },
+      {
+        "q": "Wo sehe ich, wer was entschieden hat?",
+        "a": "In Schritt 4, im Entscheidungsprotokoll. Dieselben Daten stehen im CSV-Export."
+      }
+    ]
+  },
+  "footer": "Demo mit erfundenen Daten. Das Tagegeld-Limit und der Kilometersatz sind erfunden, nicht die gesetzlichen Werte."
+}

@@ -15,7 +15,8 @@ span.shell-item { color: var(--t-muted); cursor: default; }
 .shell-lang button { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; border: 1px solid var(--t-border); background: transparent; color: var(--t-ink-2); cursor: pointer; padding: 6px 10px; }
 .shell-flag { flex: none; width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
 .shell-lang button:first-child { border-radius: 10px 0 0 10px; }
-.shell-lang button:last-child { border-radius: 0 10px 10px 0; border-left: 0; }
+.shell-lang button + button { border-left: 0; }
+.shell-lang button:last-child { border-radius: 0 10px 10px 0; }
 .shell-lang button.on { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
 .shell-scrim, .shell-menu, .shell-bar .shell-brand { display: none; }
 .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
@@ -108,6 +109,16 @@ button.blocked, .ai-btns button.blocked, .bulk-btns button.blocked { opacity: .5
 .why { margin: 6px 0 0; color: var(--t-warn); font-weight: 600; overflow-wrap: anywhere; flex-basis: 100%; }
 .ai-side .why { text-align: left; }
 /* ===== end #25 / #27 ===== */
+/* Below 360 px the four language buttons do not fit next to the menu, about and reset buttons: the switch moves into the side menu. */
+.shell-side-lang { display: none; }
+@media (max-width: 360px) {
+  .shell-bar .shell-bar-lang { display: none; }
+  .shell-side .shell-side-lang { display: flex; margin: 0 8px 12px; }
+}
+/* Four languages: on phones the switch shows codes only, the flags would push the bar wider than the screen. */
+@media (max-width: 560px) {
+  .shell-lang .shell-flag { display: none; }
+}
 @media (max-width: 400px) {
   .shell-bar { gap: 6px; padding: 0 8px; }
   .shell-bar .shell-logo { display: none; }

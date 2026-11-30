@@ -1,4 +1,4 @@
-// Bank reconciliation: typed data. All data is invented. Text lives in i18n/en.json and i18n/sr.json (data.*).
+// Bank reconciliation: typed data. All data is invented. Text lives in i18n/{en,de,fr,sr}.json (data.*).
 // Clients come from src/lib/clients.ts and are referred to by id; payer and customer names are raw strings shown through tx().
 import type { ClientId } from "@/lib/clients";
 

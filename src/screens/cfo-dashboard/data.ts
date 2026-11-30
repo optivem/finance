@@ -1,5 +1,5 @@
 // CFO dashboard: typed data. All data is invented. Amounts are written in millions of RSD and converted to RSD below.
-// Text lives in i18n/en.json and i18n/sr.json. Clients come from src/lib/clients.ts and are referred to by id.
+// Text lives in i18n/{en,de,fr,sr}.json. Clients come from src/lib/clients.ts and are referred to by id.
 import type { ClientId } from "@/lib/clients";
 
 export const THR = { pct: 10, rsd: 500000 }; // a variance gets an AI comment when it is above both

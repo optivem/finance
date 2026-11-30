@@ -54,10 +54,11 @@ export function Shell() {
           <i aria-hidden="true">ⓘ</i><span>{t("shell.about")}</span>
         </button>
         <ResetDemoButton />
-        <LangSwitch />
+        <LangSwitch className="shell-bar-lang" />
       </header>
       <aside className="shell-side" id="shellSide" ref={side}>
         {brand}
+        <LangSwitch className="shell-side-lang" />
         <nav className="shell-nav" aria-label={t("shell.modules")}>
           <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/" end>{t("shell.overview")}</NavLink>
           {AREAS.map((a) => (

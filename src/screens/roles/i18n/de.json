@@ -1,0 +1,44 @@
+{
+  "title": "Rollen und Freigabelimits",
+  "lead": "Wer in den Finanz-Demos was tun darf. Die Rollen und das Limit sind erfunden, und der KI-Assistent hat überhaupt kein Freigaberecht.",
+  "note": "Die gewählte Rolle wird nur in diesem Browser gespeichert. Eingangsrechnungen und Bankabstimmung lesen sie aus, sodass Sie sehen, was jede Rolle tun darf und was nicht.",
+  "helpSum": "So lesen Sie diese Seite",
+  "matrixTitle": "Rollen nach Aktion",
+  "help": [
+    "Jede Zeile ist eine Rolle, jede Spalte eine Aktion. Ein Häkchen bedeutet, dass die Rolle die Aktion ausführen darf; ein Kreuz bedeutet, dass sie es nicht darf.",
+    "Die Freigabe einer Zahlung hat ein Limit pro Zahlung. Darüber muss zusätzlich ein zweiter Freigeber unterschreiben.",
+    "Wählen Sie „Ausprobieren als“ und öffnen Sie dann eine Demo: Schaltflächen, die die Rolle nicht nutzen darf, sind ausgegraut und der Grund steht daneben; jeder abgelehnte Versuch wird im Protokoll festgehalten.",
+    "Der KI-Assistent macht nur Vorschläge. Er gibt nie etwas frei, daher wartet jeder Vorschlag auf eine Person."
+  ],
+  "open": "Eingangsrechnungen öffnen",
+  "open2": "Bankabstimmung öffnen",
+  "aiNote": "Der KI-Assistent hat kein Freigaberecht. Er schlägt Buchungen und Zuordnungen vor; eine Person mit der passenden Rolle entscheidet.",
+  "footer": "Valentina Jemuović, Optivem",
+  "names": {
+    "owner": "Inhaber",
+    "accountant": "Buchhalter",
+    "approver": "Freigeber",
+    "advisor": "Berater (nur Lesezugriff)",
+    "ai": "KI-Assistent"
+  },
+  "acts": {
+    "post": "Buchung erfassen",
+    "approve": "Zahlung freigeben",
+    "vat": "USt-Code ändern",
+    "export": "Exportieren"
+  },
+  "desc": {
+    "owner": "Leitet die Kanzlei. Darf alles, ohne Zahlungslimit.",
+    "accountant": "Bereitet Buchungen vor und bucht sie, korrigiert USt-Codes. Gibt keine Zahlungen frei; das übernimmt ein Freigeber.",
+    "approver": "Gibt Zahlungen bis zum Limit frei. Darüber muss zusätzlich ein zweiter Freigeber unterschreiben.",
+    "advisor": "Darf alles einsehen und nichts ändern.",
+    "ai": "Macht nur Vorschläge. Sie hat kein Freigaberecht, daher wartet jeder Vorschlag auf eine Person."
+  },
+  "yes": "Ja",
+  "no": "Nein",
+  "unlimited": "Ja, ohne Limit",
+  "upTo": "Bis zu {{limit}} RSD pro Zahlung",
+  "second": "darüber ein zweiter Freigeber",
+  "role": "Rolle",
+  "tryAs": "Ausprobieren als"
+}

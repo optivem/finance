@@ -1,0 +1,230 @@
+{
+  "appName": "Prüfung von Buchungssätzen",
+  "steps": [
+    "Mandanten",
+    "Regeln",
+    "Markierungen prüfen",
+    "Ergebnis"
+  ],
+  "s0Title": "Prüfung von Buchungssätzen, November 2026",
+  "s0Lead": "Vor der Abschlussprüfung testet das Finanzteam jeden Buchungssatz des Novemberjournals gegen fünf Regeln. Die KI ergänzt einen Risikowert. Ein Mensch entscheidet über jede Markierung.",
+  "frame": "Dies ist die eigene Vorprüfung des Finanzteams. Sie ersetzt nicht die Abschlussprüfung, die vom Finanzbereich unabhängig bleibt.",
+  "clientsTitle": "Geprüfte Journale, 28. Nov. 2026",
+  "kEntries": "Geprüfte Buchungssätze",
+  "kFlags": "Erzeugte Markierungen",
+  "kDecided": "Entschiedene Markierungen",
+  "cCols": {
+    "client": "Mandant",
+    "entries": "Buchungssätze",
+    "flagged": "Markiert",
+    "decided": "Entschieden",
+    "coverage": "Abdeckung",
+    "findings": "Feststellungen"
+  },
+  "openBtn": "Mit dem ersten Mandanten beginnen →",
+  "s1Title": "2. Regeln und Journal",
+  "s1Lead": "Fünf einfache Regeln laufen über jeden Buchungssatz des Novemberjournals des Mandanten. Es wird nicht stichprobenartig geprüft: Alle Buchungssätze werden getestet.",
+  "kEntriesC": "Buchungssätze",
+  "kValue": "Geprüfter Wert (RSD)",
+  "kFlaggedE": "Markierte Buchungssätze",
+  "kFlagsC": "Markierungen",
+  "rulesTitle": "Die fünf Regeln",
+  "rule": {
+    "wk": "Wochenende oder Feiertag",
+    "rd": "Runder Betrag",
+    "pr": "Ungewöhnliches Kontenpaar",
+    "rp": "Seltener Buchender, manuelle Buchung",
+    "cl": "Letzte 2 Tage vor Abschluss"
+  },
+  "ruleDesc": {
+    "wk": "Das Buchungsdatum ist ein Samstag, ein Sonntag oder ein serbischer Feiertag (11. Nov., Tag des Waffenstillstands).",
+    "rd": "Der Betrag beträgt 50.000 RSD oder mehr, ist eine ganze Zahl und endet auf 0000.",
+    "pr": "Soll- und Habenkonto bilden ein Paar, das die normalen Buchungen dieses Mandanten nicht verwenden.",
+    "rp": "Eine manuelle Buchung eines Benutzers, der in diesem Monat höchstens 2 Buchungen vorgenommen hat.",
+    "cl": "Datiert auf den 27. oder 28. Nov., die letzten 2 Tage vor dem Abschlussstichtag am 30. Nov."
+  },
+  "ruleCount": "{{n}} markiert",
+  "popTitle": "Buchungssätze",
+  "cols": {
+    "doc": "Buchungssatz",
+    "text": "Beschreibung",
+    "date": "Datum",
+    "amount": "Betrag (RSD)",
+    "accts": "Soll / Haben",
+    "user": "Gebucht von",
+    "flags": "Markierungen"
+  },
+  "noFlags": "Keine Markierungen",
+  "manual": "manuell",
+  "auto": "automatisch",
+  "showAll": "Alle Buchungssätze anzeigen",
+  "showFirst": "Weniger Buchungssätze anzeigen",
+  "shownOf": "{{a}} von {{b}} Buchungssätzen angezeigt.",
+  "s2Title": "3. Markierungen prüfen",
+  "s2Lead": "Jeder markierte Buchungssatz zeigt einen KI-Risikowert mit Begründung. Entscheiden Sie jede Markierung: als Feststellung mit Notiz beibehalten oder mit Begründung auflösen.",
+  "guard": "Die KI bewertet und erklärt nur. Sie ändert oder bucht niemals einen Buchungssatz. Werte mit niedriger Konfidenz sind markiert: Prüfen Sie die Quellbelege.",
+  "hideDone": "Entschiedene Markierungen ausblenden",
+  "showDone": "Entschiedene Markierungen anzeigen",
+  "risk": "KI-Risikowert",
+  "lowConf": "Niedrige Konfidenz: Prüfen Sie die Quellbelege, bevor Sie entscheiden.",
+  "riskReason": "Kombiniertes Risiko: {{list}}.",
+  "why": {
+    "wk": "außerhalb der Arbeitstage gebucht",
+    "rd": "runder Betrag",
+    "pr": "Kontenpaar, das in normalen Buchungen nicht vorkommt",
+    "rp": "manuelle Buchung eines seltenen Buchenden",
+    "cl": "kurz vor dem Abschluss gebucht"
+  },
+  "dr": "Soll",
+  "cr": "Haben",
+  "dWeekend": "Gebucht am {{day}}, {{date}}.",
+  "dHoliday": "Gebucht am {{date}}, Tag des Waffenstillstands (Feiertag).",
+  "dRound": "{{a}} RSD ist ein glatter, runder Betrag.",
+  "dPair": "Soll {{d}} gegen Haben {{c}} kommt in den normalen Buchungen dieses Mandanten nicht vor.",
+  "dRare_one": "Manuelle Buchung von {{u}}, der in diesem Monat {{count}} Buchung vorgenommen hat.",
+  "dRare_other": "Manuelle Buchung von {{u}}, der in diesem Monat {{count}} Buchungen vorgenommen hat.",
+  "dClose": "Datiert auf {{date}}; der Abschlussstichtag ist der 30. Nov.",
+  "days": [
+    "Sonntag",
+    "Montag",
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag"
+  ],
+  "btnFinding": "Als Feststellung beibehalten",
+  "btnClear": "Auflösen",
+  "noteLabel": "Notiz zur Feststellung",
+  "notePh": "Was nicht stimmt und wer nachverfolgt",
+  "noteErr": "Schreiben Sie zuerst eine kurze Notiz.",
+  "reasonLabel": "Grund für die Auflösung",
+  "clearReasons": [
+    "Schriftlich vom Inhaber freigegeben",
+    "Wiederkehrende Buchung nach vereinbartem Plan",
+    "Quellbeleg stützt den Betrag",
+    "Arbeit am Wochenende oder Feiertag war geplant",
+    "Vom Buchhalter mit der Quelle abgeglichen"
+  ],
+  "save": "Entscheidung speichern",
+  "tFinding": "Feststellung",
+  "tClear": "Aufgelöst",
+  "tOpen": "Offen",
+  "doneTitle": "Alle Markierungen entschieden",
+  "doneText": "Jede Markierung dieses Mandanten hat eine Entscheidung. Hier ist nichts mehr zu prüfen.",
+  "doneGo": "Zum Ergebnis",
+  "hasOpen": "Für diesen Mandanten sind noch {{n}} Markierungen offen.",
+  "s3Title": "4. Ergebnis",
+  "s3Lead": "Abdeckung, Feststellungen nach Regel, Zeitersparnis gegenüber manueller Stichprobe und das Entscheidungsprotokoll, das Sie den Prüfern übergeben können.",
+  "kTested": "Geprüfte Buchungssätze",
+  "kTestedV": "Geprüfter Wert (RSD)",
+  "kFlagsR": "Erzeugte Markierungen",
+  "kDecidedR": "Entschiedene Markierungen",
+  "kFindings": "Feststellungen",
+  "kFindingsV": "Wert der Feststellungen (RSD)",
+  "kOpenR": "Noch offene Markierungen",
+  "covTitle": "Abdeckung",
+  "covThis": "Dieser Test: alle Buchungssätze",
+  "covManual": "Manuelle Stichprobe: 20 je Mandant",
+  "covNote": "Eine manuelle Stichprobe von 20 Buchungssätzen je Mandant hätte etwa {{p}} % der {{n}} Buchungssätze erfasst.",
+  "ruleTitle": "Feststellungen nach Regel",
+  "rCols": {
+    "rule": "Regel",
+    "flagged": "Markiert",
+    "findings": "Feststellungen",
+    "cleared": "Aufgelöst",
+    "open": "Offen"
+  },
+  "timeTitle": "Zeit im Vergleich zur manuellen Stichprobe",
+  "timeManual": "Manuelle Stichprobe",
+  "timeAuto": "Dieser Test",
+  "timeNote": "Manuell: 20 Buchungssätze je Mandant à 8 min. Hier: 5 min Einrichtung je Mandant plus 3 min je Markierung.",
+  "perMonth": "Rund {{h}} h beim Abschluss dieses Monats gespart.",
+  "rai": [
+    "Regeln bestimmen, was markiert wird. Die KI ergänzt nur einen Wert und eine Begründung.",
+    "Ein Mensch entscheidet über jede Markierung. Nichts wird automatisch geändert oder gebucht.",
+    "Werte mit niedriger Konfidenz werden markiert und an die Quellbelege verwiesen.",
+    "Nur die für den Wert nötigen Felder werden an die KI gesendet: Konten, Betrag, Datum, Benutzer.",
+    "Jede Entscheidung wird mit Zeit, Benutzer und Notiz protokolliert."
+  ],
+  "auditLead": "Jede Entscheidung und Rücknahme wird mit Zeit, Benutzer und Notiz protokolliert. Neueste zuerst. Dieses Protokoll können Sie den Prüfern übergeben.",
+  "auditEmpty": "Noch keine Entscheidungen. Entscheiden Sie in Schritt 3 über eine Markierung.",
+  "auditAct": {
+    "finding": "Feststellung",
+    "clear": "Aufgelöst",
+    "undone": "Rückgängig gemacht"
+  },
+  "auditUser": "Jovana Ilić (Buchhalterin)",
+  "ins": {
+    "coverage": "Alle {{n}} Buchungssätze der sechs Mandanten im Wert von {{v}} RSD wurden geprüft. Eine manuelle Stichprobe hätte etwa {{p}} % davon erfasst.",
+    "flags": "Die Regeln haben {{f}} Markierungen auf {{e}} Buchungssätzen erzeugt. {{d}} sind entschieden, {{o}} sind noch offen.",
+    "findings": "{{k}} Markierungen wurden als Feststellungen beibehalten, auf Buchungssätzen im Wert von {{v}} RSD.",
+    "findingsNone": "Bisher wurde keine Markierung als Feststellung beibehalten."
+  },
+  "insLabel": {
+    "coverage": "Abdeckung",
+    "flags": "Markierungen",
+    "findings": "Feststellungen"
+  },
+  "insBasis": {
+    "entries": "Geprüfte Buchungssätze",
+    "value": "Geprüfter Wert (RSD)",
+    "sample": "Manuelle Stichprobe",
+    "flags": "Erzeugte Markierungen",
+    "ent": "Markierte Buchungssätze",
+    "dec": "Entschieden",
+    "open": "Offen",
+    "find": "Feststellungen",
+    "fv": "Wert der Feststellungen (RSD)"
+  },
+  "help": {
+    "title": "So verwenden Sie die Demo",
+    "lead": "Vier Schritte durch die Demo, ein Spickzettel auf einer Seite und Antworten auf häufige Fragen.",
+    "steps": [
+      {
+        "t": "Mandanten auswählen",
+        "d": "Die Übersicht zeigt alle sechs Mandanten mit Buchungssätzen, Markierungen und Entscheidungen."
+      },
+      {
+        "t": "Regeln ansehen",
+        "d": "Fünf Regeln prüfen jeden Buchungssatz des Novemberjournals. Sehen Sie sich die Buchungssätze und ihre Markierungen an."
+      },
+      {
+        "t": "Jede Markierung entscheiden",
+        "d": "Lesen Sie KI-Risikowert und Begründung, dann behalten Sie die Markierung als Feststellung mit Notiz bei oder lösen sie mit Begründung auf."
+      },
+      {
+        "t": "Ergebnis prüfen und exportieren",
+        "d": "Sehen Sie Abdeckung, Feststellungen nach Regel, die gesparte Zeit und das Entscheidungsprotokoll und exportieren Sie dann die CSV-Datei."
+      }
+    ],
+    "cheat": [
+      "Regeln markieren, die KI bewertet, ein Mensch entscheidet.",
+      "Ein Buchungssatz kann mehrere Markierungen tragen. Jede Markierung erhält ihre eigene Entscheidung.",
+      "Beibehalten als Feststellung braucht eine Notiz. Auflösen braucht eine Begründung.",
+      "Werte mit niedriger Konfidenz sind markiert: Prüfen Sie die Quellbelege.",
+      "Rückgängig machen setzt die Markierung auf offen zurück und wird protokolliert.",
+      "CSV-Export: Semikolon, UTF-8, öffnet sich in Excel.",
+      "Dies ist die Vorprüfung des Finanzteams, nicht die Abschlussprüfung."
+    ],
+    "faq": [
+      {
+        "q": "Ersetzt dies die Abschlussprüfung?",
+        "a": "Nein. Es ist die eigene Kontrolle des Finanzteams vor der Prüfung. Die Abschlussprüfung bleibt vom Finanzbereich unabhängig."
+      },
+      {
+        "q": "Was, wenn die KI unsicher ist?",
+        "a": "Werte mit niedriger Konfidenz sind markiert. Prüfen Sie die Quellbelege, bevor Sie entscheiden, und lösen Sie eine Markierung nicht aus dem Bauch heraus auf."
+      },
+      {
+        "q": "Kann die KI einen Buchungssatz ändern?",
+        "a": "Nein. Sie bewertet und erklärt nur. Buchungssätze werden hier nie geändert oder gebucht."
+      },
+      {
+        "q": "Wo sehe ich, wer was entschieden hat?",
+        "a": "In Schritt 4, im Entscheidungsprotokoll. Dieselben Daten stehen im CSV-Export."
+      }
+    ]
+  },
+  "footer": "Demo mit erfundenen Daten. Die Vorprüfung des Finanzteams; die Abschlussprüfung selbst bleibt unabhängig."
+}

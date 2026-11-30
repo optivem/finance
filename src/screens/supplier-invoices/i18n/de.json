@@ -1,0 +1,367 @@
+{
+  "appName": "Eingangsrechnungen",
+  "steps": [
+    "Eingang",
+    "KI-Erfassung",
+    "Prüfungen",
+    "Ausnahmen",
+    "Ergebnis"
+  ],
+  "s1Title": "1. Rechnungseingang für alle Mandanten",
+  "s1Lead": "Die Kanzlei führt die Bücher mehrerer Mandanten. Eingangsrechnungen kommen über SEF (das nationale E-Rechnungssystem), per E-Mail als PDF und als gescanntes Papier. Vor der USt-Voranmeldung (fällig am 15. Dez. 2026) muss jede Rechnung vom November gebucht und geprüft sein.",
+  "kInvoices": "Rechnungen im November",
+  "kSef": "Aus SEF",
+  "kEmail": "PDF per E-Mail",
+  "kScan": "Gescannt",
+  "inboxTitle": "Rechnungen je Mandant",
+  "runBtn": "Verarbeitung starten →",
+  "s2Title": "2. Die KI liest die Rechnungen",
+  "s2Lead": "SEF-E-Rechnungen werden direkt ohne KI gelesen. Bei PDFs und Scans extrahiert die KI die Felder und gibt für jedes Feld eine Konfidenz an.",
+  "sampleSef": "SEF-E-Rechnung",
+  "sampleEmail": "PDF aus E-Mail",
+  "sampleScan": "Gescanntes Papier",
+  "fieldsTitle": "Extrahierte Felder",
+  "srcSef": "Aus dem SEF-XML (UBL) gelesen, Konfidenz 100 %",
+  "srcAi": "Von der KI aus dem Dokument extrahiert",
+  "lowNote": "Ein Feld unter 75 % geht in die Prüfung und wird nicht automatisch gebucht.",
+  "f": {
+    "supplier": "Lieferant",
+    "pib": "Steuernummer (PIB)",
+    "invoice": "Rechnungsnr.",
+    "date": "Leistungsdatum",
+    "due": "Fälligkeitsdatum",
+    "net": "Netto",
+    "vat": "USt.",
+    "total": "Gesamt",
+    "ref": "Referenz"
+  },
+  "buyer": "Käufer",
+  "item": "Position",
+  "qty": "Menge",
+  "price": "Preis",
+  "sum": "Betrag",
+  "s3Title": "3. Automatische Prüfungen",
+  "s3Lead": "Regeln prüfen jede Rechnung. Sie sind vorhersehbar und für alle Mandanten gleich; was alle Prüfungen besteht, wird ohne manuelle Arbeit gebucht.",
+  "rulesTitle": "Regeln",
+  "rule1": "Steuernummer: gültige Prüfziffer (MOD 11,10) und der Lieferant ist in den Stammdaten vorhanden",
+  "rule2": "USt.: der USt-Betrag passt zum Nettobetrag und zum Satz (20 % oder 10 %)",
+  "rule3": "Dublette: gleicher Lieferant, Betrag und Datum, Rechnungsnummer ohne Leerzeichen und Bindestriche verglichen",
+  "rule4": "SEF: eine inländische Rechnung liegt in SEF vor (Voraussetzung für den Vorsteuerabzug)",
+  "rule5": "Bestellung: Menge und Preis stimmen mit der Bestellung und dem Wareneingang überein",
+  "passAll": "{{a}} von {{b}} Rechnungen haben alle Prüfungen bestanden. Es wird eine Stichprobe mit den Ausnahmen angezeigt.",
+  "chk": {
+    "ok": "✓",
+    "fail": "✗",
+    "na": "–",
+    "warn": "!"
+  },
+  "s4Title": "4. Ausnahmen: Die KI schlägt vor, der Buchhalter entscheidet",
+  "s4Lead": "Bei Rechnungen, die eine Prüfung nicht bestanden haben, schlägt die KI eine Lösung vor, mit Begründung und Konfidenz. Ohne Freigabe wird nichts gebucht.",
+  "guard": "Die KI schlägt nur vor. Jede Entscheidung wird protokolliert: wer, wann und warum.",
+  "auditTitle": "Protokoll",
+  "auditLead": "Jede Entscheidung wird erfasst: Zeit, Benutzer, Mandant und Rechnung. Die KI bucht nie selbstständig.",
+  "auditEmpty": "Noch keine Entscheidungen. Geben Sie auf dem vorherigen Bildschirm einen Vorschlag frei oder lehnen Sie ihn ab.",
+  "undone": "Rückgängig gemacht",
+  "auditTime": "Zeit",
+  "auditUser": "Benutzer",
+  "auditAction": "Entscheidung",
+  "suggestion": "Vorschlag",
+  "manualTitle": "Manuelle Bearbeitung",
+  "manualLead": "Weder Regeln noch KI können diese Fälle zuverlässig lösen. Sie gehen mit dem gesamten Kontext an eine Person.",
+  "s5Title": "5. Ergebnis",
+  "s5Lead": "Wir messen die Wirkung für die ganze Kanzlei: wie viel automatisch erledigt wurde, wie viel Zeit gespart wurde, welche Fehler gefunden wurden und wie bereit jeder Mandant für die USt-Voranmeldung ist.",
+  "kAuto": "Automatisch",
+  "kApproved": "Freigegeben",
+  "kManual": "Offen",
+  "timeTitle": "Zeit für November (6 Mandanten)",
+  "timeManual": "Manuell",
+  "timeNote": "Schätzung: ca. 6 Min. je manuell erfasster Rechnung; ca. 0,5 Min. je automatischer (Stichprobenprüfung), ca. 3 Min. je KI-Vorschlag, ca. 8 Min. je manueller Ausnahme.",
+  "perMonth": "≈ {{h}} Std. pro Monat, ≈ {{c}} Std. pro Mandant",
+  "readyTitle": "Bereit für die USt-Voranmeldung (fällig am 15. Dez.)",
+  "caughtTitle": "Gefundene Fehler",
+  "postTitle": "Buchung, die die Freigabe erzeugt",
+  "postLead": "Beispiel: Hotel Obala, Rechnung VB-2026-0871, gemischter Steuersatz.",
+  "postStatus": {
+    "pending": "Wartet auf Freigabe",
+    "approved": "Wird gebucht",
+    "rejected": "Wird nicht gebucht"
+  },
+  "acct": "Konto",
+  "debit": "Soll",
+  "credit": "Haben",
+  "nextLink": "Weiter: USt-Bereitschaft →",
+  "cols": {
+    "client": "Mandant",
+    "industry": "Branche",
+    "invoices": "Rechnungen",
+    "sef": "SEF",
+    "email": "PDF",
+    "scan": "Scan",
+    "supplier": "Lieferant",
+    "invoice": "Rechnung",
+    "total": "Gesamt",
+    "pib": "Steuernr.",
+    "vat": "USt.",
+    "dup": "Dubl.",
+    "po": "Best.",
+    "reason": "Grund",
+    "owner": "Zuständig",
+    "channel": "Kanal"
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "USt. passt nicht zum Steuersatz",
+        "suggestion": "Nettobetrag aufteilen: 96.000 zu 20 % und 24.000 zu 10 %",
+        "reason": "Die Positionen 3–5 sind Lebensmittel (ermäßigter Satz 10 %). Mit der Aufteilung geht die USt. genau auf: 19.200 + 2.400 = 21.600."
+      },
+      "a2": {
+        "kind": "Mögliche Dublette",
+        "suggestion": "Nicht buchen: Dublette der Rechnung F-1043, gebucht am 12. Nov.",
+        "reason": "Gleicher Lieferant, Betrag und Datum; die Nummer unterscheidet sich nur durch einen Bindestrich. Dieselbe Rechnung kam über SEF und per E-Mail."
+      },
+      "a3": {
+        "kind": "Nicht in SEF",
+        "suggestion": "Lieferanten bitten, die Rechnung über SEF auszustellen; bis dahin kein Vorsteuerabzug",
+        "reason": "Inländischer USt-Pflichtiger; das PDF kam per E-Mail, aber in SEF gibt es keine Rechnung mit dieser Nummer. Ohne E-Rechnung in SEF kann die Vorsteuer nicht abgezogen werden."
+      },
+      "a4": {
+        "kind": "Steuernummer besteht die Prüfziffer nicht",
+        "suggestion": "Steuernummer auf 108264938 korrigieren (aus den Lieferantenstammdaten)",
+        "reason": "Die gescannte Steuernummer 108284938 hat eine ungültige Prüfziffer. Name, Adresse und Bankkonto stimmen mit dem Lieferanten mit der Steuernummer 108264938 überein; der Scan hat sehr wahrscheinlich eine Ziffer falsch gelesen."
+      },
+      "a5": {
+        "kind": "Ausländischer Lieferant: Reverse-Charge-USt.",
+        "suggestion": "Mit 20 % Reverse-Charge-USt. buchen, NBS-Mittelkurs am Leistungsdatum 117,15",
+        "reason": "Gerätewartung aus dem Ausland, keine USt. auf der Rechnung. Der Leistungsempfänger schuldet die USt.; die KI schlägt Kurs und Konten vor, der Buchhalter bestätigt."
+      },
+      "a6": {
+        "kind": "Menge über der Bestellung",
+        "suggestion": "100 t gemäß Bestellung NAR-311 freigeben, Gutschrift über 20 t anfordern",
+        "reason": "Die Rechnung lautet auf 120 t; Bestellung und Wareneingang nennen 100 t. Der Preis je Tonne entspricht dem Vertrag. Niedrige Konfidenz: Die Abweichung könnte mündlich vereinbart worden sein."
+      }
+    },
+    "sample": {
+      "kind": "Beispiel: USt-Code",
+      "suggestion": "USt-Code 20 % für Büromaterial zuweisen",
+      "reason": "Erfundene Position zum Ausprobieren der Warteschlange: Die Positionen sind Papier und Toner, Regelsatz 20 %, und der Betrag geht auf."
+    },
+    "manual": [
+      {
+        "reason": "Gescannter Beleg: Datum und USt-Betrag sind unleserlich, das Original wird benötigt",
+        "owner": "Mandant"
+      },
+      {
+        "reason": "Keine Kostenstelle angegeben; die Leistung könnte für einen von zwei Betrieben sein",
+        "owner": "Mandant"
+      },
+      {
+        "reason": "Anzahlungsrechnung aus einem Vertrag: USt. auf die Anzahlung, Schlussrechnung später",
+        "owner": "Steuerberater"
+      }
+    ],
+    "posting": [
+      "Materialaufwand",
+      "Vorsteuer, Regelsatz",
+      "Vorsteuer, ermäßigter Satz",
+      "Inländische Lieferanten"
+    ],
+    "flow": [
+      "Auslöser: eine neue Rechnung in SEF (API) oder eine neue E-Mail im gemeinsamen Postfach",
+      "SEF-XML wird direkt gelesen; PDFs und Scans gehen an die KI-Feldextraktion (Claude)",
+      "Prüfungen: Steuernummer, USt., Dublette, SEF, Bestellung (Power-Automate-Ausdrücke + Stammdaten)",
+      "Ausnahmen gehen zur Freigabe an einen Buchhalter in Teams (Approvals)",
+      "Im ERP des Mandanten buchen + Entscheidungsprotokoll schreiben",
+      "Übersicht zur Bereitschaft für die USt-Voranmeldung je Mandant (Power BI)"
+    ],
+    "rai": [
+      "Die KI bucht nicht: Sie schlägt nur vor, ein Buchhalter gibt frei",
+      "SEF-E-Rechnungen gehen nicht an die KI; sie werden direkt gelesen",
+      "Die Daten eines Mandanten werden nie mit denen eines anderen vermischt",
+      "Jedes Feld und jeder Vorschlag hat eine Konfidenz; niedrige Konfidenz wird markiert",
+      "Entscheidungsprotokoll: wer freigegeben hat, wann und was gebucht wurde, prüfungsbereit"
+    ]
+  },
+  "need": {
+    "title": "Vom Bedarf zur Anforderung",
+    "need": "Die Buchhalter der Kanzlei tippen Eingangsrechnungen aus drei Kanälen in eine Tabelle und das ERP ab, verbringen jeden Monat Stunden damit und machen Fehler; Rechnungen müssen automatisch gelesen, geprüft und gebucht werden, wobei eine Person freigibt, wo etwas nicht passt.",
+    "storiesTitle": "User Stories",
+    "stories": [
+      {
+        "who": "Als Buchhalter möchte ich SEF-E-Rechnungen ohne Abtippen einlesen.",
+        "given": "eine E-Rechnung ist in SEF eingegangen",
+        "when": "ich die Verarbeitung starte",
+        "then": "werden alle Felder aus dem XML mit 100 % Konfidenz befüllt und es gibt keine manuelle Erfassung."
+      },
+      {
+        "who": "Als Buchhalter möchte ich, dass die KI die Felder aus PDFs und Scans extrahiert.",
+        "given": "eine Rechnung kam als PDF oder als Scan",
+        "when": "die KI das Dokument liest",
+        "then": "hat jedes Feld eine Konfidenz, und ein Feld unter 75 % wird markiert und nicht automatisch gebucht."
+      },
+      {
+        "who": "Als Buchhalter möchte ich, dass Regeln Fehler vor der Buchung erkennen.",
+        "given": "eine Rechnung hat eine ungültige Steuernummer, eine USt., die nicht zum Satz passt, oder ist eine Dublette",
+        "when": "die Prüfungen laufen",
+        "then": "wird die Rechnung mit klarer Begründung angehalten und geht in die Ausnahmen."
+      },
+      {
+        "who": "Als Buchhalter möchte ich über den KI-Vorschlag entscheiden.",
+        "given": "eine Rechnung steht mit einem Vorschlag auf der Ausnahmeliste",
+        "when": "ich auf Freigeben oder Ablehnen klicke",
+        "then": "wird die Entscheidung mit Benutzer und Zeit protokolliert, sie kann rückgängig gemacht werden, und nur freigegebene Positionen werden gebucht."
+      },
+      {
+        "who": "Als Leiter der Kanzlei möchte ich einen Export ins ERP.",
+        "given": "alle Rechnungen sind verarbeitet",
+        "when": "ich das Ergebnis exportiere",
+        "then": "erhalte ich eine Buchungsdatei im vereinbarten Feldlayout."
+      }
+    ],
+    "ioTitle": "Ein- und Ausgaben",
+    "inputs": "Eingaben: SEF-E-Rechnungen (XML, UBL), PDFs aus dem gemeinsamen Postfach, gescanntes Papier, Lieferantenstammdaten, Bestellungen und Wareneingänge.",
+    "outputs": "Ausgaben: eine Buchungsdatei für das ERP, das Entscheidungsprotokoll, eine Liste offener Posten je Mandant.",
+    "layoutTitle": "ERP-Buchungsdatei (eine Zeile je Buchungszeile)",
+    "hField": "Feld",
+    "hType": "Typ",
+    "hExample": "Beispiel",
+    "excel": "Ersetzt das Excel-Blatt \"Invoices_Nov\", Spalten A–H: Datum, Lieferant, Steuernummer, Rechnungsnr., Netto, USt., Konto, Anmerkung.",
+    "gwt": [
+      "Gegeben",
+      "Wenn",
+      "Dann"
+    ]
+  },
+  "aisetup": {
+    "title": "Wie die KI eingerichtet und getestet wird",
+    "promptTitle": "Die Anweisung, die der KI-Schritt erhält",
+    "prompt": "Sie helfen einem Buchhalter, eine Eingangsrechnung zu lesen. Extrahieren Sie diese Felder: Lieferant, Steuernummer, Rechnungsnummer, Leistungsdatum, Währung, Nettobetrag, USt., Gesamtbetrag und Referenz. Geben Sie jedem Feld eine Konfidenz von 0 bis 100. Wenn Sie unsicher sind, senken Sie die Konfidenz; raten Sie nicht. Wenn die Rechnung eine Prüfung nicht besteht, schlagen Sie eine Lösung vor und erklären Sie sie in einem Satz. Buchen Sie nie und ändern Sie nie Stammdaten: Der Buchhalter trifft die Entscheidung.",
+    "testTitle": "Test vor dem Go-live",
+    "testTag": "Vor dem Go-live getestet (kein Live-Modell)",
+    "testNote": "400 erfundene historische Fälle, verglichen mit der Entscheidung des Buchhalters.",
+    "kCases": "Fälle",
+    "kAcc": "Genauigkeit",
+    "kFp": "Falsch positive",
+    "kFn": "Falsch negative",
+    "fpNote": "Die KI hat einen Fehler gemeldet, aber der Buchhalter hat die Rechnung akzeptiert.",
+    "fnNote": "Die KI hat einen Fehler übersehen, den der Buchhalter gefunden hat.",
+    "sum": "{{c}} richtig + {{f}} falsch positive + {{n}} falsch negative = {{t}}",
+    "thr": "Konfidenzschwelle: unter {{p}} % geht eine Position zur Prüfung an eine Person."
+  },
+  "impact": {
+    "title": "Wirkung seit dem Go-live (Jun–Nov 2026)",
+    "lead": "Erfundene Daten für einen Pilot mit 6 Mandanten, Monat für Monat.",
+    "labels": {
+      "hours": "Eingesparte Stunden",
+      "errors": "Manuelle Fehlerquote",
+      "auto": "Automatisierter Anteil",
+      "override": "Übersteuerungsquote (eine Person lehnt den KI-Vorschlag ab)"
+    },
+    "reasonsTitle": "Die 3 häufigsten Übersteuerungsgründe",
+    "improveTitle": "Vorgeschlagene Verbesserung",
+    "reasons": [
+      {
+        "r": "Falsches Konto bei Leistungen für mehrere Zwecke",
+        "n": "38%",
+        "fix": "Eine Kontoregel je Lieferant und Kostenstelle hinzufügen."
+      },
+      {
+        "r": "Der vorgeschlagene Kurs galt nicht am Leistungsdatum",
+        "n": "27%",
+        "fix": "Den NBS-Mittelkurs strikt am Leistungsdatum verwenden."
+      },
+      {
+        "r": "Lieferant einem ähnlich benannten zugeordnet",
+        "n": "21%",
+        "fix": "Lieferanten nur über die Steuernummer zuordnen, nie über den Namen."
+      }
+    ],
+    "months": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov"
+    ]
+  },
+  "help": {
+    "title": "So nutzen Sie das: Eingangsrechnungen",
+    "lead": "Sechs Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      {
+        "t": "Eingang prüfen",
+        "d": "Sehen Sie, wie viele Rechnungen je Mandant und über welchen Kanal (SEF, PDF, Scan) eingegangen sind."
+      },
+      {
+        "t": "Sehen, wie die KI liest",
+        "d": "Wählen Sie ein Beispiel und sehen Sie sich die extrahierten Felder an. Ein Feld unter 75 % wird markiert."
+      },
+      {
+        "t": "Prüfungen ansehen",
+        "d": "Regeln prüfen Steuernummer, USt., Dubletten, SEF und die Bestellung. Ein Häkchen bedeutet bestanden."
+      },
+      {
+        "t": "Über die Ausnahmen entscheiden",
+        "d": "Lesen Sie Vorschlag und Begründung und klicken Sie dann auf Freigeben oder Ablehnen. Ohne Freigabe wird nichts gebucht."
+      },
+      {
+        "t": "Ergebnis und Protokoll prüfen",
+        "d": "Sehen Sie die gesparte Zeit, die Wirkung seit dem Go-live und das Protokoll."
+      },
+      {
+        "t": "Export",
+        "d": "Klicken Sie auf dem Ergebnisbildschirm auf \"Nach Excel exportieren (CSV)\" für eine durch Semikolon getrennte Datei."
+      }
+    ],
+    "cheat": [
+      [
+        "Konfidenzfarben",
+        "grün ab 90 %, blau 75–89 %, gelb unter 75 % (geht an eine Person)"
+      ],
+      [
+        "Prüfzeichen",
+        "✓ bestanden, ✗ nicht bestanden, ! prüfen, – nicht anwendbar"
+      ],
+      [
+        "Freigeben / Ablehnen",
+        "Freigeben übernimmt den Vorschlag, Ablehnen lässt ihn offen"
+      ],
+      [
+        "Rückgängig",
+        "Setzt die Entscheidung auf offen zurück; das Rückgängigmachen wird protokolliert"
+      ],
+      [
+        "Export",
+        "CSV mit Semikolons, öffnet sich in Excel"
+      ],
+      [
+        "Frist",
+        "USt-Voranmeldung fällig am 15. Dez. 2026"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Was tue ich, wenn die KI unsicher ist?",
+        "a": "Eine Position mit Konfidenz unter 75 % wird markiert und nie von selbst gebucht. Öffnen Sie das Originaldokument, vergleichen Sie das Feld und geben Sie dann frei, korrigieren Sie oder lehnen Sie ab. Wenn Sie sich nicht entscheiden können, lassen Sie die Position offen und weisen Sie sie dem Mandanten oder dem Steuerberater zu."
+      },
+      {
+        "q": "Wie mache ich eine Freigabe rückgängig?",
+        "a": "Klicken Sie auf der Ausnahmekarte neben dem Kennzeichen \"Freigegeben\" auf \"Rückgängig\". Die Position geht zurück auf offen und das Rückgängigmachen wird im Protokoll festgehalten."
+      },
+      {
+        "q": "Kann die KI eine Rechnung selbstständig buchen?",
+        "a": "Nein. Die KI schlägt nur vor; ein Buchhalter gibt jede Buchung frei."
+      },
+      {
+        "q": "Wo sehe ich, wer was freigegeben hat?",
+        "a": "Auf dem Ergebnisbildschirm im Protokoll: Zeit, Benutzer, Mandant und Rechnung."
+      },
+      {
+        "q": "Warum werden SEF-Rechnungen nicht an die KI gesendet?",
+        "a": "Sie werden direkt aus dem XML gelesen und sind daher ohne KI exakt."
+      }
+    ]
+  },
+  "raiTitle": "Verantwortungsvoller Einsatz von KI"
+}

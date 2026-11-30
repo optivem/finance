@@ -1,0 +1,34 @@
+{
+  "title": "Arbeitsbereich November 2026",
+  "lead": "So steht es diesen Monat bei den sechs Mandanten der Kanzlei.",
+  "period": "Periode",
+  "periodValue": "Nov. 2026",
+  "deadline": "USt-Frist",
+  "deadlineValue": "15. Dez. 2026",
+  "daysLeft": "Tage verbleibend",
+  "clients": "Mandanten",
+  "modulesTitle": "Module nach Geschäftsbereich",
+  "modulesLead": "Jedes Modul folgt demselben Ablauf: Die KI schlägt vor, ein Mensch entscheidet, jede Entscheidung wird protokolliert.",
+  "open": "Öffnen",
+  "impact": {
+    "title": "Was das für Ihre Kanzlei bedeutet",
+    "lead": "Eingesparte Zeit bei Routinearbeiten wird zu Kapazität: Dasselbe Team kann ohne Neueinstellung mehr Mandanten betreuen. Passen Sie die Zahlen an Ihre Kanzlei an.",
+    "in": {
+      "team": "Buchhalter im Team",
+      "teamHours": "Mandantenstunden pro Buchhalter und Monat",
+      "clientHours": "Durchschnittliche Stunden pro Mandant und Monat",
+      "auto": "Automatisierte Routinearbeit (%)",
+      "fee": "Durchschnittliches Monatshonorar pro Mandant (RSD)"
+    },
+    "out": {
+      "capacity": "Mandanten, die das Team betreuen kann ({{from}} → {{to}} Std. pro Mandant)",
+      "extra": "Zusätzliche Mandanten, gleiches Team",
+      "month": "Zusätzliche Honorareinnahmen pro Monat",
+      "year": "Zusätzliche Honorareinnahmen pro Jahr"
+    },
+    "rsd": "RSD",
+    "arrow": "{{from}} → {{to}}",
+    "note": "Eine Schätzung, kein Versprechen. Der Buchhalter prüft weiterhin jeden KI-Vorschlag, und die Einsparung hängt davon ab, wie vollständig die Unterlagen der Mandanten sind. Die voreingestellten Stunden pro Mandant sind der Durchschnitt der geplanten Stunden der sechs Demo-Mandanten.",
+    "mio": "{{n}} Mio. RSD"
+  }
+}

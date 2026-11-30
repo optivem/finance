@@ -14,31 +14,33 @@ export interface Process {
   /** Planned: the GitHub issue URL. */
   issue?: string;
   en: string;
+  de: string;
+  fr: string;
   /** Serbian is stored in Latin and shown in Cyrillic. */
   sr: string;
 }
 
 export const PROCESSES: Process[] = [
   { id: "ap", hrs: 120, hours: 5, errors: 4, clarity: 4, data: 5, status: "built", slug: "supplier-invoices",
-    en: "AP intake (supplier invoices)", sr: "Prijem ulaznih faktura" },
+    en: "AP intake (supplier invoices)", de: "Eingangsrechnungen erfassen", fr: "Saisie des factures fournisseur", sr: "Prijem ulaznih faktura" },
   { id: "bank", hrs: 80, hours: 4, errors: 4, clarity: 5, data: 5, status: "built", slug: "bank-reconciliation",
-    en: "Bank reconciliation", sr: "Usaglašavanje bankovnih izvoda" },
+    en: "Bank reconciliation", de: "Bankabstimmung", fr: "Rapprochement bancaire", sr: "Usaglašavanje bankovnih izvoda" },
   { id: "vat", hrs: 50, hours: 3, errors: 5, clarity: 4, data: 4, status: "built", slug: "vat-readiness",
-    en: "VAT readiness", sr: "Spremnost PDV prijave" },
+    en: "VAT readiness", de: "USt-Bereitschaft", fr: "Préparation TVA", sr: "Spremnost PDV prijave" },
   { id: "payroll", hrs: 40, hours: 3, errors: 4, clarity: 5, data: 3, status: "idea",
-    en: "Payroll checks", sr: "Kontrola obračuna zarada" },
+    en: "Payroll checks", de: "Lohnabrechnungsprüfung", fr: "Contrôle de la paie", sr: "Kontrola obračuna zarada" },
   { id: "expense", hrs: 60, hours: 3, errors: 3, clarity: 3, data: 4, status: "built", slug: "expense-checks",
-    en: "Expense reports", sr: "Izveštaji o troškovima" },
+    en: "Expense reports", de: "Reisekostenabrechnungen", fr: "Notes de frais", sr: "Izveštaji o troškovima" },
   { id: "je", hrs: 25, hours: 2, errors: 4, clarity: 4, data: 4, status: "built", slug: "journal-entry-testing",
-    en: "Journal entry testing (pre-audit)", sr: "Testiranje knjiženja (pre revizije)" },
+    en: "Journal entry testing (pre-audit)", de: "Prüfung von Buchungssätzen (Vorprüfung)", fr: "Contrôle des écritures comptables (pré-audit)", sr: "Testiranje knjiženja (pre revizije)" },
   { id: "ic", hrs: 35, hours: 2, errors: 4, clarity: 2, data: 3, status: "idea",
-    en: "Intercompany", sr: "Knjiženja sa povezanim licima" },
+    en: "Intercompany", de: "Verbundene Unternehmen", fr: "Opérations intragroupe", sr: "Knjiženja sa povezanim licima" },
   { id: "accr", hrs: 30, hours: 2, errors: 3, clarity: 3, data: 2, status: "built", slug: "month-end-close",
-    en: "Month-end close and accruals", sr: "Zaključak meseca i razgraničenja" },
+    en: "Month-end close and accruals", de: "Monatsabschluss und Abgrenzungen", fr: "Clôture mensuelle et régularisations", sr: "Zaključak meseca i razgraničenja" },
   { id: "fa", hrs: 20, hours: 1, errors: 2, clarity: 4, data: 4, status: "idea",
-    en: "Fixed assets", sr: "Osnovna sredstva" },
+    en: "Fixed assets", de: "Anlagevermögen", fr: "Immobilisations", sr: "Osnovna sredstva" },
   { id: "pack", hrs: 45, hours: 4, errors: 3, clarity: 2, data: 2, status: "idea",
-    en: "Reporting pack", sr: "Izveštaj za upravu" },
+    en: "Reporting pack", de: "Berichtspaket", fr: "Dossier de reporting", sr: "Izveštaj za upravu" },
   { id: "fx", hrs: 15, hours: 1, errors: 3, clarity: 2, data: 3, status: "idea",
-    en: "FX revaluation", sr: "Preračun deviznih stavki" },
+    en: "FX revaluation", de: "Fremdwährungsbewertung", fr: "Réévaluation des devises", sr: "Preračun deviznih stavki" },
 ];

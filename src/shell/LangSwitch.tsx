@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { setLang, type Lang } from "@/i18n";
-import { FlagEN, FlagSR } from "./Flags";
+import { FlagDE, FlagEN, FlagFR, FlagSR } from "./Flags";
 
-/** Language switch: visible label "EN | SR", accessible names "EN English" and "SR Српски". */
+/** Language switch: visible label "EN | DE | FR | SR", accessible names in each language ("DE Deutsch", "SR Српски"). */
 export function LangSwitch({ className = "" }: { className?: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
@@ -14,6 +14,8 @@ export function LangSwitch({ className = "" }: { className?: string }) {
   return (
     <div className={`shell-lang ${className}`} role="group" aria-label={t("shell.language")}>
       {btn("en", "EN", "EN English", "en", <FlagEN />)}
+      {btn("de", "DE", "DE Deutsch", "de", <FlagDE />)}
+      {btn("fr", "FR", "FR Français", "fr", <FlagFR />)}
       {btn("sr", "SR", "SR Српски", "sr-Cyrl", <FlagSR />)}
     </div>
   );

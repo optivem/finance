@@ -6,7 +6,7 @@ import { useTx } from "@/i18n/useTx";
 import { DecisionButtons as DecisionButtonsBase } from "@/module-template/DecisionButtons";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { check, reason, refusedText, ROLES, setRole, type Role } from "./roles";
-import { PRIVACY, clock, q, roleName, show } from "./text";
+import { PRIVACY, clock, q, roleName, show, type Lang } from "./text";
 import type { AuditRow } from "@/module-template/AuditLog";
 import type { Decision, Entry } from "./entries";
 import "./shared.css";
@@ -123,17 +123,17 @@ export function DecisionButtons({ decision, role, amount, labels, onApprove, onR
 }
 
 /** Audit row for entries without a suggestion behind them: the queue reached all clear, or a role check refused an attempt. */
-export function sysRow(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: "en" | "sr", key: string): AuditRow {
+export function sysRow(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: Lang, key: string): AuditRow {
   const refused = e.kind === "refused";
   return { key, time: clock(e.at, lang), action: e.kind, actionLabel: q(lang, refused ? "refused" : "cleared"), tone: refused ? "rejected" : "approved", subject: sysText(e, lang) };
 }
 
-export function sysText(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: "en" | "sr"): string {
+export function sysText(e: Extract<Entry, { kind: "clear" | "refused" }>, lang: Lang): string {
   return e.kind === "clear" ? q(lang, "clearLog", e.n, e.approved, e.rejected) : refusedText(e, lang);
 }
 
 /** Status words of a decision before and after: "Pending → Approved". */
-export function changeText(before: string, after: string, lang: "en" | "sr") {
+export function changeText(before: string, after: string, lang: Lang) {
   const w = (s: string) => q(lang, s as "pending" | "approved" | "rejected");
   return `${w(before)} → ${w(after)}`;
 }

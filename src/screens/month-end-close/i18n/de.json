@@ -1,0 +1,270 @@
+{
+  "appName": "Monatsabschluss-Tracker",
+  "steps": [
+    "Mandanten",
+    "Checkliste",
+    "Blocker und KI-Vorschläge",
+    "Ergebnis"
+  ],
+  "s0Title": "Abschluss November 2026 nach Mandant",
+  "s0Lead": "Für jeden Mandanten sehen Sie, wie viele Aufgaben erledigt sind, welche Blocker im Weg stehen und an welchem Arbeitstag (WD) der Monat tatsächlich abgeschlossen wird. Das Ziel ist WD+5, vor der Automatisierung dauerte der Abschluss bis zu WD+9.",
+  "s0Note": "Stand 28. Nov. 2026. Die Arbeitstage zählen ab dem 1. Dez. (WD+1). Aufgaben, die zu anderen Demo-Modulen gehören, übernehmen ihren Status aus den Daten dieses Moduls.",
+  "kTasks": "Erledigte Aufgaben",
+  "kBlockers": "Offene Blocker",
+  "kForecast": "Spätester Mandant",
+  "kOnTarget": "Mandanten im Ziel",
+  "ovTitle": "Mandanten und Monatsabschluss",
+  "ovCols": {
+    "client": "Mandant",
+    "progress": "Fortschritt",
+    "blockers": "Blocker",
+    "forecast": "Prognose Abschluss",
+    "before": "Vor Automatisierung",
+    "status": "Status"
+  },
+  "ovStatus": {
+    "track": "Im Ziel",
+    "risk": "Verspätet"
+  },
+  "openBtn": "Checkliste öffnen",
+  "nextBtn": "Weiter",
+  "s1Title": "Abschluss-Checkliste",
+  "s1Lead": "Die Aufgaben sind nach Bereichen gruppiert. Jede hat einen Verantwortlichen (erfundene Rollen), einen Fälligkeits-Arbeitstag und einen Status. Aufgaben aus anderen Modulen verweisen auf dieses Modul.",
+  "kBefore": "Vor Automatisierung",
+  "areas": {
+    "bank": "Bank",
+    "sup": "Lieferanten",
+    "cus": "Kunden",
+    "acc": "Abgrenzungen",
+    "fa": "Anlagevermögen und Abschreibung",
+    "vat": "USt",
+    "ic": "Verbundene Unternehmen",
+    "rep": "Berichtswesen"
+  },
+  "cols": {
+    "task": "Aufgabe",
+    "owner": "Verantwortlich",
+    "due": "Fällig",
+    "status": "Status",
+    "act": ""
+  },
+  "st": {
+    "done": "Erledigt",
+    "progress": "In Bearbeitung",
+    "todo": "Wartet",
+    "blocked": "Blockiert"
+  },
+  "linkOpen": "Modul öffnen",
+  "seeBlocker": "Blocker ansehen",
+  "s2Title": "Blocker und KI-Vorschläge, eine Person entscheidet",
+  "s2Lead": "Die KI fasst jeden Blocker zusammen und schlägt den nächsten Schritt vor, mit Begründung und Konfidenz. Eine Bestätigung verschiebt den prognostizierten Abschlusstag, eine Ablehnung braucht eine Begründung. Jede Entscheidung geht ins Protokoll.",
+  "guard": "Die KI bucht nichts und sendet nichts. Sie schlägt einen Schritt vor, und eine Person bestätigt oder lehnt ihn ab.",
+  "noBlockers": "Keine offenen Blocker für diesen Mandanten.",
+  "allDone": "Zu jedem Blocker liegt eine Entscheidung vor.",
+  "lowFlag": "Niedrige Konfidenz: Eine Person muss entscheiden, prüfen Sie vor der Bestätigung.",
+  "taskLabel": "Aufgabe",
+  "nextLabel": "Vorgeschlagene nächste Maßnahme",
+  "whyLabel": "Begründung",
+  "actions": {
+    "chase": "Mandanten erinnern",
+    "reassign": "Aufgabe neu zuweisen",
+    "accrual": "Abgrenzungsschätzung vorbereiten"
+  },
+  "confirm": "Bestätigen",
+  "rejectWhy": "Begründung der Ablehnung",
+  "rejectPick": "Begründung wählen",
+  "rejectReasons": [
+    "Bereits außerhalb des Tools erledigt",
+    "Falscher Verantwortlicher oder falscher Mandant",
+    "Der vorgeschlagene Schritt ist nicht geeignet",
+    "Zuerst werden weitere Informationen benötigt"
+  ],
+  "rejectGo": "Vorschlag ablehnen",
+  "confirmed": "Bestätigt",
+  "pending": "Offen",
+  "rejectedNote": "Vorschlag abgelehnt: Der Blocker bleibt offen und die Prognose ändert sich nicht.",
+  "logTitle": "Entscheidungsprotokoll",
+  "logLead": "Jede Bestätigung, Ablehnung und jedes Rückgängigmachen wird mit Zeit, Mandant, Blocker, Begründung sowie der Prognose vorher und nachher protokolliert. Neueste zuerst.",
+  "logEmpty": "Noch keine Entscheidungen.",
+  "logAct": {
+    "confirmed": "Bestätigt",
+    "rejected": "Abgelehnt",
+    "undone": "Rückgängig gemacht"
+  },
+  "by": "Ana Petrović",
+  "s3Title": "Ergebnis: Abschlusstage vorher und nachher",
+  "s3Lead": "Abschluss vor der Automatisierung (WD+9) gegenüber der aktuellen Prognose je Mandant, mit dem Ziel WD+5. Die monatliche Einsparung ist die Zahl der Arbeitstage, um die der Abschluss je Mandant früher erfolgt.",
+  "kDecided": "Entschiedene Blocker",
+  "kAvg": "Durchschnittliche Prognose",
+  "chartTitle": "Abschlusstag je Mandant",
+  "legBefore": "Vor Automatisierung",
+  "legNow": "Aktuelle Prognose",
+  "legTarget": "Ziel WD+5",
+  "resCols": {
+    "client": "Mandant",
+    "before": "Vorher",
+    "now": "Jetzt",
+    "saved": "Eingespart"
+  },
+  "insTitle": "Zusammenfassung in einem Satz",
+  "insClose": "Abschluss",
+  "insBlock": "Blocker",
+  "insBasis": {
+    "open": "Offene Blocker",
+    "pending": "Warten auf Entscheidung",
+    "latest": "Spätester Mandant",
+    "target": "Ziel"
+  },
+  "rai": [
+    "Die KI bucht und versendet nichts, sie schlägt nur den nächsten Schritt vor",
+    "Jeder Vorschlag hat eine Begründung und eine Konfidenz",
+    "Vorschläge mit einer Konfidenz unter 70 % werden markiert",
+    "Eine Ablehnung braucht eine Begründung, und jede Entscheidung geht mit Benutzer und Zeit ins Protokoll",
+    "An die KI gehen nur Aufgabenstatus, Fälligkeitstag und Rolle, keine personenbezogenen Daten"
+  ],
+  "csvHead": [
+    "time",
+    "client",
+    "blocker",
+    "suggestion",
+    "confidence",
+    "decision",
+    "reason",
+    "forecast_before",
+    "forecast_after",
+    "user"
+  ],
+  "help": {
+    "title": "So verwenden Sie diese Anwendung",
+    "lead": "Vier Schritte durch die Demo, ein einseitiger Spickzettel und Antworten auf häufige Fragen.",
+    "steps": [
+      {
+        "t": "Mandanten ansehen",
+        "d": "Für jeden Mandanten sehen Sie Fortschritt, offene Blocker und den prognostizierten Abschlusstag im Vergleich zum Ziel WD+5."
+      },
+      {
+        "t": "Checkliste öffnen",
+        "d": "Die Aufgaben sind nach Bereichen gruppiert. Aufgaben aus anderen Modulen haben eine Schaltfläche, die dieses Modul öffnet."
+      },
+      {
+        "t": "Über die Blocker entscheiden",
+        "d": "Lesen Sie Zusammenfassung, Begründung und Konfidenz und bestätigen oder lehnen Sie dann den vorgeschlagenen Schritt ab."
+      },
+      {
+        "t": "Ergebnis prüfen und exportieren",
+        "d": "Sehen Sie die Abschlusstage vorher und nachher sowie das Entscheidungsprotokoll, und exportieren Sie die CSV-Datei."
+      }
+    ],
+    "cheat": [
+      "Das Ziel ist ein Abschluss bis WD+5, vor der Automatisierung dauerte er bis zu WD+9.",
+      "Die Prognose besteht aus einer Basis von 4 Tagen plus den Tagen, die offene Blocker hinzufügen.",
+      "Die Bestätigung eines Vorschlags nimmt den Blocker aus der Prognose, eine Ablehnung behält ihn.",
+      "Eine Konfidenz unter 70 % bedeutet, dass eine Person sorgfältig prüfen muss.",
+      "Rückgängig machen setzt den Blocker auf offen zurück und wird ebenfalls protokolliert.",
+      "CSV-Export: Semikolon, UTF-8, öffnet sich in Excel."
+    ],
+    "faq": [
+      {
+        "q": "Was, wenn ich mit einem Vorschlag nicht einverstanden bin?",
+        "a": "Lehnen Sie ihn ab und wählen Sie eine Begründung. Der Blocker bleibt offen, und Sie lösen ihn von Hand."
+      },
+      {
+        "q": "Sendet die KI selbstständig Nachrichten an den Mandanten?",
+        "a": "Nein. Die KI schlägt nur einen Schritt vor, zum Beispiel den Mandanten zu erinnern. Eine Person versendet die Nachricht."
+      },
+      {
+        "q": "Woher stammen die Status für Bank, Rechnungen und USt?",
+        "a": "Aus den Daten der Module Bankabstimmung, Eingangsrechnungen und USt-Bereitschaft, damit die Geschichte durchgängig dieselbe ist."
+      },
+      {
+        "q": "Wo sehe ich, wer was entschieden hat?",
+        "a": "Im Entscheidungsprotokoll in Schritt 3 und 4. Dieselben Daten gehen in den CSV-Export."
+      }
+    ]
+  },
+  "wd": "WD+{{n}}",
+  "impact": "Wenn Sie bestätigen, verschiebt sich der prognostizierte Abschluss von {{from}} auf {{to}}.",
+  "impactAfter": "Prognostizierter Abschluss für diesen Mandanten: {{day}}.",
+  "forecastChange": "Prognose {{from}} → {{to}}",
+  "perMonth": "Insgesamt {{n}} Arbeitstage früher über sechs Mandanten in diesem Monat.",
+  "daysUnit_one": "{{count}} Tag",
+  "daysUnit_other": "{{count}} Tage",
+  "insCloseText": "Bei {{onTarget}} von 6 Mandanten wird der Abschluss bis zum Ziel WD+5 prognostiziert, und der späteste Mandant schließt an {{latest}} ab. Das sind {{saved}} eingesparte Arbeitstage gegenüber WD+9.",
+  "insBlockText": "Es gibt {{open}} offene Blocker, und bei {{pending}} davon steht die Entscheidung einer Person noch aus.",
+  "tasks": {
+    "b1": "Kontoauszüge abstimmen",
+    "b2": "Bankgebühren und Zinsen buchen",
+    "s1": "Eingangsrechnungen buchen (SEF, E-Mail, Scans)",
+    "s2": "Lieferantenkontoauszüge mit dem Hauptbuch abstimmen",
+    "u1": "Kundenzahlungen offenen Rechnungen zuordnen",
+    "u2": "Überfällige Forderungen und Forderungsausfälle prüfen",
+    "a1": "Abgrenzungsschätzungen für fehlende Rechnungen buchen",
+    "a2": "Aktive Rechnungsabgrenzungen und Abgrenzungen auflösen",
+    "f1": "Monatliche Abschreibung ausführen",
+    "f2": "Anlagenzugänge und -abgänge erfassen",
+    "v1": "USt-Bereitschaft: SEF gegen Hauptbuch",
+    "v2": "POPDV-Entwurf vorbereiten",
+    "i1": "Salden mit verbundenen Unternehmen bestätigen",
+    "r1": "Saldenliste prüfen und freigeben",
+    "r2": "Managementbericht an den Mandanten senden"
+  },
+  "owners": {
+    "accA": "Buchhalter A",
+    "accB": "Buchhalter B",
+    "senior": "Senior-Buchhalter",
+    "controller": "Controller"
+  },
+  "blockers": {
+    "bank_wait": {
+      "title": "Kontoauszug nicht eingegangen",
+      "next": "Bitten Sie den Mandanten, den Kontoauszug aus dem E-Banking herunterzuladen und hochzuladen.",
+      "why": "Die Bank hat den Kontoauszug nicht geliefert. Es ist derselbe Mandant, der in der Bankabstimmung auf den Kontoauszug wartet.",
+      "summary": "Der Novemberauszug von {{bank}} ist nicht eingegangen, daher kann die Abstimmung nicht beginnen."
+    },
+    "bank_open": {
+      "title": "Viele offene Bankposten",
+      "next": "Weisen Sie die Hälfte der offenen Posten einem zweiten Buchhalter zu.",
+      "why": "Dieser Mandant hat den größten Kontoauszug (118 Transaktionen). Zwei Personen klären die offenen Posten an einem Tag.",
+      "summary": "{{n}} Bankposten sind nach der Zuordnung noch offen, mehr als eine Person bis WD+3 klärt."
+    },
+    "si_client": {
+      "title": "Rechnungen warten auf den Mandanten",
+      "next": "Senden Sie dem Mandanten eine Erinnerung mit der Liste der fehlenden Posten.",
+      "why": "In den Eingangsrechnungen steht der Posten auf der manuellen Liste mit dem Mandanten als Verantwortlichem, und der Mandant hat noch nicht geantwortet.",
+      "summary_one": "{{count}} Eingangsrechnung wartet auf einen Beleg oder eine Kostenstelle vom Mandanten.",
+      "summary_other": "{{count}} Eingangsrechnungen warten auf einen Beleg oder eine Kostenstelle vom Mandanten."
+    },
+    "si_advisor": {
+      "title": "Rechnung wartet auf den Steuerberater",
+      "next": "Bitten Sie den Steuerberater bis WD+2 um die Einschätzung.",
+      "why": "In den Eingangsrechnungen steht der Posten auf der manuellen Liste mit dem Steuerberater als Verantwortlichem. Die übliche Antwortzeit des Beraters beträgt zwei Tage, daher ist die Konfidenz nur mittel.",
+      "summary": "Eine Eingangsrechnung wartet auf eine Einschätzung des Steuerberaters des Mandanten."
+    },
+    "vat_low": {
+      "title": "USt-Differenzen brauchen einen Senior-Buchhalter",
+      "next": "Weisen Sie die USt-Prüfung dem Senior-Buchhalter zu.",
+      "why": "In der USt-Bereitschaft sind diese Differenzen mit niedriger Konfidenz markiert, zum Beispiel der Steuerzeitpunkt oder ein mögliches Duplikat. Die KI kann sie nicht allein klären.",
+      "summary_one": "{{count}} USt-Differenz hat eine KI-Konfidenz unter 70 % und braucht vor der Voranmeldung die Entscheidung einer Person.",
+      "summary_other": "{{count}} USt-Differenzen haben eine KI-Konfidenz unter 70 % und brauchen vor der Voranmeldung die Entscheidung einer Person."
+    },
+    "accrual": {
+      "title": "Netznutzung noch nicht fakturiert",
+      "next": "Bereiten Sie eine Entwurfsabgrenzung von 1.380.000 RSD vor (Oktober plus 2 %). Eine Person bucht sie.",
+      "why": "Derselbe Lieferant hat in den letzten vier Monaten jeweils 3 bis 6 Tage nach Monatsende fakturiert, die Schätzung ist daher verlässlich, aber nicht exakt.",
+      "summary": "Die Rechnung für die Netznutzung im November ist nicht eingegangen. Die Oktoberrechnung belief sich auf 1.350.000 RSD."
+    },
+    "ic": {
+      "title": "Saldo mit verbundenem Unternehmen weicht ab",
+      "next": "Fordern Sie von der Gegenpartei die Saldenbestätigung an.",
+      "why": "Die Buchungsdaten unterscheiden sich auf beiden Seiten. Die KI kann nicht sagen, welche Seite falsch ist, daher ist die Konfidenz niedrig.",
+      "summary": "Der Saldo mit einer Schwestergesellschaft weicht um 240.000 RSD ab. Die Gegenpartei hat ihre Seite nicht bestätigt."
+    },
+    "fa": {
+      "title": "Abschreibungslauf hat keinen Verantwortlichen",
+      "next": "Weisen Sie den Abschreibungslauf Buchhalter B zu.",
+      "why": "Buchhalter B hat die Abschreibung im letzten Monat für einen anderen Mandanten ausgeführt, und das Anlagenverzeichnis ist im gemeinsamen Ordner vollständig.",
+      "summary": "Der Verantwortliche für den Abschreibungslauf ist bis WD+4 im Urlaub, und der Lauf ist an WD+5 fällig."
+    }
+  },
+  "kSaved": "Eingesparte Arbeitstage"
+}

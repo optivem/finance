@@ -1,0 +1,152 @@
+{
+  "app": "Finance",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "shell": {
+    "overview": "Übersicht",
+    "soon": "bald",
+    "menu": "Menü",
+    "about": "Über diese Themen",
+    "modules": "Module",
+    "steps": "Schritte",
+    "language": "Sprache",
+    "close": "Schließen",
+    "reset": "Demo-Daten zurücksetzen",
+    "resetTitle": "Demo-Daten zurücksetzen?",
+    "resetBody": "Alle in der Demo getroffenen Entscheidungen werden entfernt und die Bildschirme kehren zu den Ausgangsdaten zurück.",
+    "apiError": "Die Demo-Daten konnten nicht geladen werden. Laden Sie die Seite neu oder setzen Sie die Demo-Daten zurück.",
+    "resetConfirm": "Zurücksetzen",
+    "resetCancel": "Abbrechen"
+  },
+  "areas": {
+    "pay": "Kreditoren",
+    "cash": "Liquidität & Bank",
+    "tax": "Steuern",
+    "close": "Abschluss",
+    "ctrl": "Controlling"
+  },
+  "modules": {
+    "supplier-invoices": "Eingangsrechnungen",
+    "bank-reconciliation": "Bankabstimmung",
+    "expense-checks": "Reisekostenabrechnungen",
+    "vat-readiness": "USt-Bereitschaft",
+    "month-end-close": "Monatsabschluss-Tracker",
+    "journal-entry-testing": "Prüfung von Buchungssätzen",
+    "roles": "Rollen und Freigabelimits",
+    "cfo-dashboard": "CFO-Dashboard",
+    "automation-map": "Automatisierungslandkarte"
+  },
+  "clients": {
+    "c1": {
+      "sector": "Landwirtschaft"
+    },
+    "c2": {
+      "sector": "Gesundheitswesen"
+    },
+    "c3": {
+      "sector": "Gastgewerbe"
+    },
+    "c4": {
+      "sector": "Energie"
+    },
+    "c5": {
+      "sector": "Bauwesen"
+    },
+    "c6": {
+      "sector": "Pharma"
+    }
+  },
+  "strip": {
+    "title": "Mandantenarbeit in diesem Monat",
+    "lead": "Status, Stunden gegenüber Budget und Verantwortliche pro Mandant.",
+    "st": {
+      "prog": "In Bearbeitung",
+      "review": "In Prüfung",
+      "wait": "Wartet auf Mandant",
+      "done": "Erledigt"
+    },
+    "near": "Nahe am Budget",
+    "over": "Budget um {{h}} Std. überschritten",
+    "h": "Std.",
+    "budget": "vom Budget"
+  },
+  "template": {
+    "confidence": "Konfidenz",
+    "band": {
+      "high": "Hoch",
+      "med": "Mittel",
+      "low": "Niedrig"
+    },
+    "confirm": "Bestätigen",
+    "reject": "Ablehnen",
+    "undo": "Rückgängig machen",
+    "confirmed": "Bestätigt",
+    "rejected": "Abgelehnt",
+    "undone": "Rückgängig gemacht",
+    "rejectWhy": "Grund der Ablehnung",
+    "rejectPick": "Grund auswählen",
+    "rejectGo": "Vorschlag ablehnen",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "moreDetails": "Weitere Details",
+    "clientLabel": "Mandant",
+    "helpLink": "So nutzen Sie diese Demo",
+    "print": "Spickzettel drucken"
+  },
+  "insight": {
+    "ai": "KI-Entwurf",
+    "confirmed": "Bestätigt",
+    "edited": "Bearbeitet",
+    "basis": "Grundlage anzeigen",
+    "confirm": "Bestätigen",
+    "edit": "Bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "editLabel": "Satz bearbeiten",
+    "logTitle": "Prüfprotokoll",
+    "logEmpty": "Noch nichts bestätigt.",
+    "logC": "Von der KI entworfen, vom Buchhalter bestätigt",
+    "logE": "Von der KI entworfen, vom Buchhalter bearbeitet",
+    "date": "28. Nov.",
+    "title": "Erkenntnisse in verständlicher Sprache",
+    "note": "Für diese Demo vorab geschrieben, nicht generiert. Ein Buchhalter bestätigt oder bearbeitet jede Zeile, bevor sie verwendet wird."
+  },
+  "kpi": {
+    "clients": "Mandanten",
+    "timeSaved": "Zeitersparnis",
+    "confidence": "Konfidenz"
+  },
+  "actions": {
+    "backArrow": "← Zurück",
+    "nextArrow": "Weiter →",
+    "export": "Nach Excel exportieren (CSV)",
+    "approve": "Freigeben",
+    "open": "Öffnen",
+    "exportLog": "Protokoll der Entscheidungen exportieren (CSV)"
+  },
+  "status": {
+    "approved": "Freigegeben",
+    "rejected": "Abgelehnt"
+  },
+  "time": {
+    "auto": "Mit Automatisierung"
+  },
+  "flow": {
+    "title": "Derselbe Ablauf in Power Automate"
+  },
+  "rai": {
+    "title": "Verantwortungsvolle KI"
+  },
+  "audit": {
+    "title": "Entscheidungsprotokoll"
+  },
+  "help": {
+    "open": "Demo öffnen",
+    "back": "← Zurück zur Demo",
+    "go": "Zum Schritt",
+    "stepsTitle": "Schritte",
+    "cheatTitle": "Spickzettel auf einer Seite",
+    "print": "Spickzettel drucken",
+    "faqTitle": "Häufig gestellte Fragen"
+  }
+}

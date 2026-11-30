@@ -1,5 +1,5 @@
 // The six invented clients of the accounting firm, defined once. Screens refer to a client by id.
-// Sector labels live in src/locales/common/{en,sr}.json under clients.<id>.sector.
+// Sector labels live in src/locales/common/{en,de,fr,sr}.json under clients.<id>.sector.
 export const CLIENT_IDS = ["c1", "c2", "c3", "c4", "c5", "c6"] as const;
 export type ClientId = (typeof CLIENT_IDS)[number];
 export type WorkStatus = "prog" | "review" | "wait" | "done";

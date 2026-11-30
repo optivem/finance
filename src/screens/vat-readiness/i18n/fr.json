@@ -1,0 +1,338 @@
+{
+  "appName": "Préparation de la déclaration de TVA",
+  "appSub": "Conseil fiscal · démo d'automatisation",
+  "steps": ["Clients", "SEF vs grand livre", "Suggestions de l'IA", "Projet de déclaration", "Résultat"],
+  "s1Title": "1. Préparation de la déclaration de TVA par client",
+  "s1Lead": "Pour novembre 2026, nous comparons le journal des achats et des ventes de chaque client avec SEF. La déclaration de TVA est due le 15 décembre 2026. Chaque écart doit être résolu avant l'établissement de la déclaration.",
+  "kDiffs": "Écarts",
+  "kReady": "Préparation moyenne",
+  "kDeadline": "Date limite de dépôt",
+  "overviewTitle": "Clients et période de TVA",
+  "runBtn": "Comparer avec SEF →",
+  "s2Title": "2. SEF vs grand livre : rapprochement par règles",
+  "s2Lead": "Des règles associent chaque document SEF à une écriture du grand livre. Ce qui ne correspond pas devient un écart de l'un des six types.",
+  "rulesTitle": "Règles de rapprochement",
+  "rule1": "Clé : numéro fiscal et numéro de facture, sans espaces ni tirets",
+  "rule2": "Montant : le net et la TVA concordent à 0,50 RSD près",
+  "rule3": "Période : la date de livraison et la date de facture tombent en novembre 2026",
+  "rule4": "Doublon : la même facture comptabilisée deux fois",
+  "rule5": "Autoliquidation : prestation d'un fournisseur étranger (EUR) sans TVA comptabilisée",
+  "matchTitle": "Rapprochement par client",
+  "diffTitle": "Écarts que les règles n'ont pas pu résoudre",
+  "matched": "Rapprochés",
+  "differs": "Écarts",
+  "s3Title": "3. Suggestions de l'IA sur les écarts",
+  "s3Lead": "Pour chaque écart, l'IA propose une résolution avec un motif et un niveau de confiance. La décision du comptable modifie la préparation du client et le projet de déclaration.",
+  "guard": "L'IA ne comptabilise rien et ne dépose rien. Les suggestions dont le niveau de confiance est inférieur à 70 % sont signalées pour vérification. Chaque décision est consignée.",
+  "suggestion": "Suggestion",
+  "check": "Vérifier",
+  "lowWarn": "Niveau de confiance inférieur à 70 % : vérifiez le document avant de décider.",
+  "effect": "Effet sur le projet",
+  "effIn": "TVA déductible",
+  "effOut": "TVA collectée",
+  "effNone": "aucun effet sur les chiffres",
+  "and": "et",
+  "s4Title": "4. Projet de déclaration de TVA par client",
+  "s4Lead": "Une synthèse PPPDV simplifiée et les principales cases POPDV, calculées à partir du grand livre et de vos décisions.",
+  "draftBanner": "Projet à relire, jamais déposé. Les libellés des cases sont simplifiés pour la démo.",
+  "pppdv": "Synthèse PPPDV (projet)",
+  "popdv": "Principales cases POPDV (projet)",
+  "rowOut": "TVA collectée",
+  "rowIn": "TVA déductible (déduction)",
+  "rowNet": "TVA à payer (moins = remboursement)",
+  "asBooked": "Tel que comptabilisé",
+  "draft": "Projet après décisions",
+  "box": "Case",
+  "descr": "Description",
+  "base": "Base",
+  "vat": "TVA",
+  "b32": "Livraisons au taux normal (20 %)",
+  "b34": "Livraisons au taux réduit (10 %)",
+  "b36": "Total de la TVA collectée (3.2 + 3.4 + 3a)",
+  "b3a": "Prestations de l'étranger, TVA autoliquidée par le preneur",
+  "b8a": "Achats nationaux, taux normal (20 %)",
+  "b8g": "Achats nationaux, taux réduit (10 %)",
+  "b8e": "Prestations de l'étranger, déduction de la TVA autoliquidée",
+  "b9": "Total de la TVA déductible (8a + 8g + 8e)",
+  "s5Title": "5. Résultat",
+  "s5Lead": "L'effet pour l'ensemble du cabinet : préparation de chaque client, temps gagné et journal des décisions prêt pour l'audit.",
+  "kDiffsAll": "Écarts",
+  "kApproved": "Suggestions de l'IA approuvées",
+  "kOpen": "À traiter manuellement",
+  "kCheck": "Signalés pour vérification",
+  "timeTitle": "Temps par client et par mois",
+  "timeManual": "Rapprochement manuel",
+  "timeNote": "Estimation pour la démo : 2.5 min par facture à la main, contre des règles, la revue des écarts et un projet de déclaration.",
+  "readyTitle": "Préparation par client",
+  "caughtTitle": "Risques détectés avant le dépôt",
+  "auditLead": "Chaque décision est consignée : heure, utilisateur, client et document. L'IA ne comptabilise ni ne dépose jamais d'elle-même.",
+  "auditEmpty": "Aucune décision pour l'instant. Approuvez ou rejetez une suggestion sur l'écran Suggestions de l'IA.",
+  "undone": "Annulée",
+  "needTitle": "Du besoin à l'exigence",
+  "needNeed": "Besoin métier",
+  "needStories": "User stories",
+  "gGiven": "Étant donné",
+  "gWhen": "Quand",
+  "gThen": "Alors",
+  "needIn": "Entrées",
+  "needOut": "Sorties",
+  "needLayout": "Format du fichier d'écritures ERP (CSV, UTF-8, séparateur ;)",
+  "fldName": "Champ",
+  "fldType": "Type",
+  "fldEx": "Exemple",
+  "needReplaces": "Remplace",
+  "aiSetTitle": "Comment l'IA est paramétrée et testée",
+  "promptTitle": "L'instruction reçue par l'étape IA",
+  "testTitle": "Testé avant la mise en production",
+  "testNote": "Test hors ligne sur des cas historiques, pas un modèle en production. Les cas sont fictifs.",
+  "tCases": "Cas du jeu de test",
+  "tAcc": "Exactitude par rapport à la décision du comptable",
+  "tCorrect": "Corrects",
+  "tFP": "Faux positifs (signalés, mais corrects)",
+  "tFN": "Faux négatifs (manqués)",
+  "impactTitle": "Impact depuis la mise en production",
+  "impactNote": "Juin à novembre 2026, chiffres fictifs pour la démo.",
+  "impReasons": "Principaux motifs pour lesquels une personne rejette une suggestion de l'IA",
+  "impReason": "Motif",
+  "impCount": "Fois",
+  "impFix": "Amélioration proposée",
+  "help": {
+    "title": "Comment utiliser cette démo",
+    "lead": "Six étapes, de la vue d'ensemble des clients à l'export. Chaque étape ouvre l'écran correspondant.",
+    "steps": [
+      { "t": "Ouvrir la vue d'ensemble des clients", "d": "Consultez chaque client, la période de TVA, l'échéance et l'état de préparation de la déclaration." },
+      { "t": "Lancer la comparaison avec SEF", "d": "Des règles associent chaque document SEF à une écriture du grand livre. Le reste devient des écarts." },
+      { "t": "Examiner chaque suggestion de l'IA", "d": "Lisez le motif et le niveau de confiance, puis approuvez ou rejetez. Les éléments sous 70 % sont signalés." },
+      { "t": "Vérifier le projet de déclaration", "d": "PPPDV et POPDV suivent vos décisions. Le projet n'est jamais déposé." },
+      { "t": "Lire le résultat", "d": "Consultez le temps gagné, les risques détectés et le journal des décisions." },
+      { "t": "Exporter vers Excel", "d": "Utilisez le bouton d'export de l'écran de résultat. Le CSV s'ouvre dans Excel avec le séparateur ;." }
+    ],
+    "cheat": [
+      ["Échéance", "La déclaration de TVA de novembre 2026 est due le 15 décembre 2026."],
+      ["Confiance", "70 % ou plus : normal. Sous 70 % : vérifiez d'abord le document."],
+      ["Approuver", "Applique la suggestion au projet et ajoute une ligne au journal des décisions."],
+      ["Rejeter", "Laisse l'élément tel que comptabilisé. Il reste ouvert pour un traitement manuel."],
+      ["Annuler", "Revient sur une décision. L'annulation est elle aussi consignée."],
+      ["Projet", "La déclaration est un projet à relire et n'est jamais déposée depuis cet outil."],
+      ["Export", "CSV avec les écarts, les chiffres du projet et le journal des décisions."]
+    ],
+    "faq": [
+      { "q": "Que faire quand l'IA n'est pas sûre ?", "a": "Les éléments dont le niveau de confiance est inférieur à 70 % sont signalés. Ouvrez le document, vérifiez le point mentionné dans le motif (par exemple la date de livraison ou les bons de livraison), puis approuvez, rejetez ou interrogez le client. N'approuvez jamais un élément signalé sans avoir consulté le document." },
+      { "q": "Comment annuler une approbation ?", "a": "Sur l'écran Suggestions de l'IA, cliquez sur Annuler à côté de la décision. Le projet de déclaration et la préparation reviennent aux chiffres comptabilisés, et l'annulation est ajoutée au journal des décisions." },
+      { "q": "L'IA dépose-t-elle la déclaration ?", "a": "Non. L'IA ne fait que suggérer. Le projet est marqué comme tel, et une personne dépose la déclaration en dehors de cette démo." },
+      { "q": "Où voir qui a décidé quoi ?", "a": "Sur l'écran de résultat, dans le journal des décisions : heure, utilisateur, client et document. L'export CSV le contient aussi." },
+      { "q": "Pourquoi vois-je un écart qui me semble correct ?", "a": "Les règles sont strictes. Rejetez la suggestion ; l'élément reste tel que comptabilisé et est compté comme ouvert pour un traitement manuel." }
+    ]
+  },
+  "cols": {
+    "client": "Client",
+    "period": "Période de TVA",
+    "deadline": "Échéance",
+    "ledger": "Documents du grand livre",
+    "sef": "Documents SEF",
+    "diffs": "Écarts",
+    "ready": "Préparation",
+    "doc": "Document",
+    "sefAmt": "SEF (net / TVA)",
+    "ledAmt": "Grand livre (net / TVA)",
+    "type": "Type d'écart",
+    "matched": "Rapprochés",
+    "differs": "Écarts"
+  },
+  "period": "Novembre 2026",
+  "deadlineVal": "15 déc. 2026",
+  "missing": "aucun",
+  "types": {
+    "ml": "Absent du grand livre",
+    "ms": "Absent de SEF",
+    "dup": "Doublon",
+    "mm": "Écart de montant / TVA",
+    "wp": "Mauvaise période",
+    "rc": "Autoliquidation (fournisseur EUR)"
+  },
+  "openNote": "{{o}} écarts sur {{n}} pour ce client ne sont pas encore approuvés. Ces éléments figurent au projet tels que comptabilisés.",
+  "openNoteNone": "Tous les écarts de ce client sont résolus par approbation.",
+  "perMonth": "Environ {{h}} h gagnées par mois pour le cabinet, {{avg}} h par client en moyenne.",
+  "tThr": "Sous {{n}} % de confiance, un élément est confié à une personne pour vérification.",
+  "ins": {
+    "diffsLabel": "Écarts",
+    "diffsText": "{{all}} écarts sur {{hit}} clients, {{open}} encore ouverts ; {{miss}} d'entre eux sont des factures présentes dans SEF et jamais comptabilisées.",
+    "bAll": "Tous les écarts",
+    "bOpen": "Encore ouverts",
+    "bMiss": "Dans SEF, non comptabilisés",
+    "bHit": "Clients avec écarts",
+    "readyLabel": "Préparation moyenne",
+    "readyText": "La préparation moyenne est de {{avg}} % ; chez la plupart des clients presque toutes les factures sont rapprochées, et les écarts se concentrent sur quelques-uns.",
+    "bAvg": "Moyenne"
+  },
+  "diffs": {
+    "d1": {
+      "suggestion": "Comptabiliser la facture en novembre et déduire la TVA.",
+      "reason": "Reçue via SEF le 18 nov., datée du 17 nov. Aucune écriture trouvée pour ce numéro fiscal et ce numéro de facture."
+    },
+    "d2": {
+      "suggestion": "Contre-passer la seconde écriture et conserver celle qui correspond à SEF.",
+      "reason": "Comptabilisée deux fois : une fois depuis SEF, une fois depuis un PDF reçu par e-mail avec le numéro écrit 'SV 3391'. Une livraison partielle pourrait aussi expliquer deux écritures ; vérifiez donc les bons de livraison."
+    },
+    "d3": {
+      "suggestion": "Reporter à décembre ; pas de déduction de TVA dans la déclaration de novembre.",
+      "reason": "Facture datée du 3 déc. mais comptabilisée en novembre. Les marchandises ont été livrées le 29 nov., le fait générateur pourrait donc être en novembre. Une personne doit trancher."
+    },
+    "d4": {
+      "suggestion": "Corriger le grand livre au montant SEF : net 1 240 000 et TVA 124 000.",
+      "reason": "Chiffres inversés lors de la saisie (1 420 000 au lieu de 1 240 000). La TVA de 10 % correspond au document SEF."
+    },
+    "d5": {
+      "suggestion": "Suspendre la déduction de TVA jusqu'à ce que le fournisseur émette la facture électronique SEF.",
+      "reason": "Comptabilisée à partir d'un PDF, mais aucune facture électronique n'existe dans SEF. La TVA déductible exige une facture dans SEF. Demandez au fournisseur de l'émettre."
+    },
+    "d6": {
+      "suggestion": "Comptabiliser l'autoliquidation : TVA collectée de 28 128 RSD et le même montant en TVA déductible.",
+      "reason": "Service d'hébergement d'un fournisseur EUR (1 200 EUR à 117,20), comptabilisé en charge sans TVA. Le client doit la TVA collectée et peut la déduire, le montant à payer ne change donc pas."
+    },
+    "d7": {
+      "suggestion": "Comptabiliser la facture client ; la TVA collectée à 10 % est ajoutée à la déclaration.",
+      "reason": "Facture d'hébergement émise via SEF le 24 nov. Absente du journal des ventes."
+    },
+    "d8": {
+      "suggestion": "Corriger la TVA du grand livre à 42 000 (20 %).",
+      "reason": "Comptabilisée avec 10 % de TVA, mais le document SEF indique le taux normal de 20 % pour ce service."
+    },
+    "d9": {
+      "suggestion": "Reporter à décembre et retirer les 370 000 de TVA déductible de la déclaration de novembre.",
+      "reason": "Facture datée du 1er déc., comptabilisée en novembre. La livraison du 28 nov. peut placer le fait générateur en novembre. Montant élevé : une personne doit confirmer."
+    },
+    "d10": {
+      "suggestion": "Suspendre la déduction de TVA jusqu'à l'apparition de la facture électronique dans SEF.",
+      "reason": "Comptabilisée à partir d'une facture papier numérisée. SEF ne contient aucune facture électronique correspondant à ce fournisseur et à ce numéro."
+    },
+    "d11": {
+      "suggestion": "Contre-passer la seconde écriture.",
+      "reason": "Même fournisseur, même numéro et même montant comptabilisés deux fois, à 5 jours d'intervalle. Deux livraisons de montants identiques sont possibles ; vérifiez donc les bons de livraison."
+    },
+    "d12": {
+      "suggestion": "Corriger la TVA du grand livre à 146 000.",
+      "reason": "Comptabilisée avec 10 % de TVA au lieu de 20 %. SEF indique 146 000 sur un net de 730 000."
+    },
+    "d13": {
+      "suggestion": "Comptabiliser la facture en novembre et déduire la TVA.",
+      "reason": "Dans SEF depuis le 26 nov., avec un bon de livraison signé au dossier. Pas encore dans le grand livre."
+    },
+    "d14": {
+      "suggestion": "Comptabiliser l'autoliquidation : TVA collectée de 79 696 RSD et le même montant en TVA déductible.",
+      "reason": "Service d'étalonnage d'équipements d'un fournisseur EUR (3 400 EUR à 117,20), comptabilisé sans TVA. La TVA collectée est due et déductible, le montant à payer ne change donc pas."
+    },
+    "d15": {
+      "suggestion": "Corriger la TVA collectée du grand livre à 115 000 (10 %).",
+      "reason": "Les médicaments sont taxés à 10 %, le grand livre a appliqué 20 %. La facture SEF indique 115 000."
+    },
+    "d16": {
+      "suggestion": "Reporter à octobre et vérifier si la déclaration d'octobre doit être rectifiée.",
+      "reason": "Facture datée du 28 oct. mais comptabilisée en novembre. Une TVA collectée sur le mauvais mois est un risque. La déclaration d'octobre est peut-être déjà déposée."
+    }
+  },
+  "flow": [
+    "Déclencheur : récurrence le 1er jour ouvré du mois",
+    "Boucle : pour chaque client",
+    "Récupérer les données du grand livre et du POPDV (ERP) et les documents SEF",
+    "Contrôles par règles : numéro fiscal, numéro de facture, montant et période (expressions Power Automate)",
+    "Étape IA : explique chaque anomalie et donne un niveau de confiance (Claude)",
+    "Étape d'approbation : le fiscaliste approuve ou rejette (Teams)",
+    "Écrire la décision dans le journal des décisions (liste SharePoint)",
+    "Informer le responsable du client (message Teams)"
+  ],
+  "rai": [
+    "L'IA ne comptabilise ni ne dépose jamais de déclaration, elle ne fait que suggérer.",
+    "Chaque suggestion comporte un motif et un niveau de confiance.",
+    "Sous 70 % de confiance, une suggestion est signalée pour vérification du document.",
+    "Chaque décision est consignée : qui, quand, quoi.",
+    "Le projet est clairement identifié et n'est jamais déposé depuis cet outil."
+  ],
+  "need": {
+    "need": "Chaque mois, les comptables comparent à la main le grand livre de chaque client avec SEF ; les écarts devraient être détectés par des règles, l'IA devrait proposer une résolution, et un comptable devrait toujours décider.",
+    "stories": [
+      {
+        "s": "En tant que comptable, je veux voir chaque écart entre SEF et le grand livre, par client.",
+        "g": "un client a des factures dans SEF et dans le grand livre pour novembre",
+        "w": "je lance la comparaison",
+        "t": "je vois les documents rapprochés et une liste des écarts avec leur type"
+      },
+      {
+        "s": "En tant que comptable, je veux une résolution suggérée avec un motif et un niveau de confiance.",
+        "g": "il existe un écart",
+        "w": "j'ouvre les suggestions de l'IA",
+        "t": "chaque suggestion indique un motif, l'effet sur le projet et un niveau de confiance"
+      },
+      {
+        "s": "En tant que comptable, je veux que les éléments à faible confiance soient vérifiés par une personne.",
+        "g": "le niveau de confiance est inférieur à 70 %",
+        "w": "la suggestion s'affiche",
+        "t": "elle est signalée afin que le document soit vérifié avant que je décide"
+      },
+      {
+        "s": "En tant que fiscaliste, je veux un projet de déclaration qui évolue avec les décisions.",
+        "g": "j'approuve une suggestion",
+        "w": "j'ouvre le projet de déclaration",
+        "t": "les cases PPPDV et POPDV reflètent la modification approuvée, et le projet n'est jamais déposé"
+      },
+      {
+        "s": "En tant qu'auditeur, je veux un journal de chaque décision.",
+        "g": "un comptable approuve, rejette ou annule une suggestion",
+        "w": "j'ouvre le résultat",
+        "t": "je vois l'heure, l'utilisateur, le client et le document"
+      }
+    ],
+    "inputs": [
+      "Journal des achats et des ventes par client (export ERP)",
+      "Documents SEF de la période",
+      "Données de base : numéros fiscaux, taux de TVA"
+    ],
+    "outputs": [
+      "Liste des écarts avec une suggestion de l'IA",
+      "Projet de PPPDV et de POPDV",
+      "Fichier d'écritures pour l'ERP",
+      "Journal des décisions"
+    ],
+    "replaces": "Remplace le classeur Excel \"Contrôle TVA\", feuille \"Écarts\", colonnes A–G : Client, Facture, Montant SEF, Montant grand livre, Écart, Remarque, Statut."
+  },
+  "prompt": "Vous assistez un fiscaliste qui prépare une déclaration de TVA en Serbie. Vous recevez un écart entre SEF et le grand livre du client : les deux montants, le fournisseur, les dates et le type d'écart. Proposez une résolution en une phrase, donnez le motif en deux phrases au maximum et indiquez un niveau de confiance de 0 à 100. Si les documents ne permettent pas de trancher, dites ce qu'il faut vérifier et donnez un niveau de confiance inférieur à 70. Ne comptabilisez jamais, ne déposez jamais, ne modifiez jamais un document. Le comptable décide.",
+  "impact": {
+    "months": ["juin", "juil.", "août", "sept.", "oct.", "nov."],
+    "metrics": {
+      "hours": "Heures gagnées par mois",
+      "err": "Taux d'erreur manuelle",
+      "auto": "Part automatisée",
+      "ovr": "Taux de dérogation (une personne rejette l'IA)"
+    },
+    "reasons": [
+      { "reason": "La date de livraison, et non la date de facture, détermine la période de TVA", "fix": "Ajouter la date du bon de livraison aux données fournies à l'IA" },
+      { "reason": "Le fournisseur écrit les numéros de facture dans un autre format", "fix": "Normaliser les numéros de facture avant le rapprochement" },
+      { "reason": "Le montant est dans la tolérance d'arrondi", "fix": "Revoir la règle de tolérance de 0,50 RSD avec le comptable senior" }
+    ]
+  },
+  "sectors": {
+    "c1": "Agriculture",
+    "c2": "Santé",
+    "c3": "Hôtellerie",
+    "c4": "Énergie",
+    "c5": "Construction",
+    "c6": "Pharma"
+  },
+  "privacy": {
+    "title": "Protection des données : ce que voit l'IA",
+    "leaves": "Ce qui quitte le cabinet",
+    "leavesText": "Seuls des champs pseudonymisés sont transmis à l'étape IA. Les documents sources, les fichiers bancaires et les grands livres restent dans les systèmes du cabinet.",
+    "masked": "Masqué avant l'étape IA",
+    "where": "Où cela s'exécute",
+    "whereText": "Dans le tenant cloud propre du cabinet, dans l'UE. Les données transmises à l'IA ne sont pas conservées et ne servent pas à l'entraînement.",
+    "retention": "Conservation",
+    "retentionText": "Le journal des décisions est conservé pendant la durée légale de conservation, puis supprimé.",
+    "access": "Qui peut consulter le journal des décisions",
+    "accessText": "Le responsable du client et le réviseur. Le client reçoit un export sur demande.",
+    "rule": "L'IA ne comptabilise jamais. Chaque écriture est approuvée par une personne et consignée.",
+    "f": {
+      "name": "Noms de personnes et d'entreprises → un code",
+      "pib": "Numéros fiscaux (PIB, JMBG) → un code"
+    }
+  }
+}

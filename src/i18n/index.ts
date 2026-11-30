@@ -2,7 +2,9 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { toCyrillic } from "./cyrillic";
 
-export type Lang = "en" | "sr";
+export type Lang = "en" | "de" | "fr" | "sr";
+export const LANGS: Lang[] = ["en", "de", "fr", "sr"];
+const isLang = (v: unknown): v is Lang => LANGS.includes(v as Lang);
 export const LANG_KEY = "demo-lang"; // same localStorage key as the vanilla shell
 
 export const store = {
@@ -11,17 +13,17 @@ export const store = {
 };
 
 // Namespaces are discovered, so adding a screen needs no edit here:
-//   src/locales/<ns>/{en,sr}.json              shared namespaces (common, topics)
-//   src/screens/<screen>/i18n/{en,sr}.json     one namespace per screen, named after its folder
-const resources: Record<string, Record<string, Record<string, unknown>>> = { en: {}, sr: {} };
+//   src/locales/<ns>/{en,de,fr,sr}.json             shared namespaces (common, topics)
+//   src/screens/<screen>/i18n/{en,de,fr,sr}.json    one namespace per screen, named after its folder
+const resources: Record<string, Record<string, Record<string, unknown>>> = { en: {}, de: {}, fr: {}, sr: {} };
 const add = (files: Record<string, unknown>, re: RegExp) => {
   for (const [path, mod] of Object.entries(files)) {
     const m = re.exec(path);
     if (m) resources[m[2]][m[1]] = (mod as { default: Record<string, unknown> }).default;
   }
 };
-add(import.meta.glob("../locales/*/*.json", { eager: true }), /locales\/([^/]+)\/(en|sr)\.json$/);
-add(import.meta.glob("../screens/*/i18n/*.json", { eager: true }), /screens\/([^/]+)\/i18n\/(en|sr)\.json$/);
+add(import.meta.glob("../locales/*/*.json", { eager: true }), /locales\/([^/]+)\/(en|de|fr|sr)\.json$/);
+add(import.meta.glob("../screens/*/i18n/*.json", { eager: true }), /screens\/([^/]+)\/i18n\/(en|de|fr|sr)\.json$/);
 
 // Serbian is stored in Latin and shown in Cyrillic, exactly like the vanilla demos.
 i18n.use({
@@ -31,7 +33,8 @@ i18n.use({
 });
 i18n.use(initReactI18next);
 
-const initial: Lang = store.get(LANG_KEY) === "sr" ? "sr" : "en";
+const saved = store.get(LANG_KEY);
+const initial: Lang = isLang(saved) ? saved : "en";
 void i18n.init({
   resources,
   lng: initial,
@@ -43,7 +46,9 @@ void i18n.init({
   returnNull: false,
 });
 
-const syncDocument = (lng: string) => { document.documentElement.lang = lng === "sr" ? "sr-Cyrl" : "en"; };
+/** BCP 47 tag of the text shown (Serbian is shown in Cyrillic). */
+export const htmlLangOf = (lng: string) => (lng === "sr" ? "sr-Cyrl" : isLang(lng) ? lng : "en");
+const syncDocument = (lng: string) => { document.documentElement.lang = htmlLangOf(lng); };
 syncDocument(initial);
 i18n.on("languageChanged", syncDocument);
 
@@ -53,6 +58,13 @@ export function setLang(lng: Lang) {
 }
 
 /** Locale for number and date formatting. */
-export const localeOf = (lng: string) => (lng === "sr" ? "sr-Cyrl-RS" : "en-GB");
+const LOCALE: Record<Lang, string> = { en: "en-GB", de: "de-DE", fr: "fr-FR", sr: "sr-Cyrl-RS" };
+export const localeOf = (lng: string) => (isLang(lng) ? LOCALE[lng] : LOCALE.en);
+/** The active language as a Lang (English for anything unknown). */
+export const langOf = (lng: string): Lang => (isLang(lng) ? lng : "en");
 
 export default i18n;
+
+/** A day (or "3–5") in November 2026, the demo month: "3 Nov 2026", "3. Nov. 2026", "3 nov. 2026", "3.11.2026.". */
+export const novDate = (d: number | string, lng: Lang) =>
+  ({ en: `${d} Nov 2026`, de: `${d}. Nov. 2026`, fr: `${d} nov. 2026`, sr: `${d}.11.2026.` })[lng];

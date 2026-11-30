@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
+import { novDate } from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ function useFmt() {
     lang, locale, tx,
     money: (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n),
     int: (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n),
-    dateStr: (d: number) => (lang === "sr" ? `${d}.11.2026.` : `${d} Nov 2026`),
+    dateStr: (d: number) => novDate(d, lang),
   };
 }
 
@@ -286,7 +287,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
   const result = () => {
     const s = stats(decs, null), saved = Math.round((1 - autoMin / manualMin) * 100);
     const fmt = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
-    const rc = "rCols.", sample = `${D.MANUAL_SAMPLE} / ${tx(lang === "sr" ? "klijent" : "client")} = ${samplePct}%`;
+    const rc = "rCols.", sample = `${D.MANUAL_SAMPLE} / ${tx({ en: "client", de: "Mandant", fr: "client", sr: "klijent" }[lang])} = ${samplePct}%`;
     return (
       <>
         <StepHeading title={t("s3Title")} lead={t("s3Lead")} />

@@ -1,0 +1,152 @@
+{
+  "app": "Finance",
+  "footer": "Démo : Valentina Jemuović, Optivem",
+  "shell": {
+    "overview": "Vue d'ensemble",
+    "soon": "bientôt",
+    "menu": "Menu",
+    "about": "À propos de ces thèmes",
+    "modules": "Modules",
+    "steps": "Étapes",
+    "language": "Langue",
+    "close": "Fermer",
+    "reset": "Réinitialiser les données de démo",
+    "resetTitle": "Réinitialiser les données de démo ?",
+    "resetBody": "Toutes les décisions prises dans la démo sont supprimées et les écrans reviennent aux données de départ.",
+    "apiError": "Les données de démo n'ont pas pu être chargées. Rechargez la page ou réinitialisez les données de démo.",
+    "resetConfirm": "Réinitialiser",
+    "resetCancel": "Annuler"
+  },
+  "areas": {
+    "pay": "Fournisseurs",
+    "cash": "Trésorerie & banque",
+    "tax": "Fiscalité",
+    "close": "Clôture",
+    "ctrl": "Contrôle de gestion"
+  },
+  "modules": {
+    "supplier-invoices": "Factures fournisseur",
+    "bank-reconciliation": "Rapprochement bancaire",
+    "expense-checks": "Notes de frais",
+    "vat-readiness": "Préparation TVA",
+    "month-end-close": "Suivi de la clôture mensuelle",
+    "journal-entry-testing": "Contrôle des écritures comptables",
+    "roles": "Rôles et plafonds d'approbation",
+    "cfo-dashboard": "Tableau de bord du DAF",
+    "automation-map": "Carte d'automatisation"
+  },
+  "clients": {
+    "c1": {
+      "sector": "Agriculture"
+    },
+    "c2": {
+      "sector": "Santé"
+    },
+    "c3": {
+      "sector": "Hôtellerie-restauration"
+    },
+    "c4": {
+      "sector": "Énergie"
+    },
+    "c5": {
+      "sector": "Construction"
+    },
+    "c6": {
+      "sector": "Pharma"
+    }
+  },
+  "strip": {
+    "title": "Travaux clients ce mois-ci",
+    "lead": "Statut, heures par rapport au budget et responsable, par client.",
+    "st": {
+      "prog": "En cours",
+      "review": "En revue",
+      "wait": "En attente du client",
+      "done": "Terminé"
+    },
+    "near": "Proche du budget",
+    "over": "Budget dépassé de {{h}} h",
+    "h": "h",
+    "budget": "du budget"
+  },
+  "template": {
+    "confidence": "niveau de confiance",
+    "band": {
+      "high": "Élevé",
+      "med": "Moyen",
+      "low": "Faible"
+    },
+    "confirm": "Confirmer",
+    "reject": "Rejeter",
+    "undo": "Annuler",
+    "confirmed": "Confirmé",
+    "rejected": "Rejeté",
+    "undone": "Annulé",
+    "rejectWhy": "Motif du rejet",
+    "rejectPick": "Choisir un motif",
+    "rejectGo": "Rejeter la suggestion",
+    "cancel": "Annuler",
+    "back": "Retour",
+    "next": "Suivant",
+    "moreDetails": "Plus de détails",
+    "clientLabel": "Client",
+    "helpLink": "Comment utiliser cette démo",
+    "print": "Imprimer l'aide-mémoire"
+  },
+  "insight": {
+    "ai": "Rédigé par l'IA",
+    "confirmed": "Confirmé",
+    "edited": "Modifié",
+    "basis": "Afficher la base",
+    "confirm": "Confirmer",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "editLabel": "Modifier la phrase",
+    "logTitle": "Journal de revue",
+    "logEmpty": "Rien n'est encore confirmé.",
+    "logC": "Rédigé par l'IA, confirmé par le comptable",
+    "logE": "Rédigé par l'IA, modifié par le comptable",
+    "date": "28 nov.",
+    "title": "Analyses en langage clair",
+    "note": "Rédigées à l'avance pour cette démo, non générées. Un comptable confirme ou modifie chaque ligne avant son utilisation."
+  },
+  "kpi": {
+    "clients": "Clients",
+    "timeSaved": "Temps gagné",
+    "confidence": "Niveau de confiance"
+  },
+  "actions": {
+    "backArrow": "← Retour",
+    "nextArrow": "Suivant →",
+    "export": "Exporter vers Excel (CSV)",
+    "approve": "Approuver",
+    "open": "Ouvrir",
+    "exportLog": "Exporter le journal des décisions (CSV)"
+  },
+  "status": {
+    "approved": "Approuvé",
+    "rejected": "Rejeté"
+  },
+  "time": {
+    "auto": "Avec automatisation"
+  },
+  "flow": {
+    "title": "Le même flux dans Power Automate"
+  },
+  "rai": {
+    "title": "IA responsable"
+  },
+  "audit": {
+    "title": "Journal des décisions"
+  },
+  "help": {
+    "open": "Ouvrir la démo",
+    "back": "← Retour à la démo",
+    "go": "Aller à l'étape",
+    "stepsTitle": "Étapes",
+    "cheatTitle": "Aide-mémoire d'une page",
+    "print": "Imprimer l'aide-mémoire",
+    "faqTitle": "Questions fréquentes"
+  }
+}

@@ -1,5 +1,5 @@
 // VAT readiness: typed data. All data is invented. Clients come from src/lib/clients.ts and are referred to by id.
-// Text (suggestions, reasons, labels) lives in i18n/en.json and i18n/sr.json.
+// Text (suggestions, reasons, labels) lives in i18n/{en,de,fr,sr}.json.
 import type { ClientId } from "@/lib/clients";
 
 export const USER = "Ana Petrović"; // invented accountant

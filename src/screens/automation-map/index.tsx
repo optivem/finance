@@ -24,7 +24,7 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
   const { t } = useTranslation("automation-map");
   const { tx, lang, locale } = useTx();
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
-  const name = (p: Ranked) => (lang === "sr" ? p.sr : p.en); // Latin; t() and tx() show it in Cyrillic
+  const name = (p: Ranked) => p[lang]; // Latin; t() and tx() show it in Cyrillic
   const shown = (p: Ranked) => tx(name(p));
   const top = RANKED[0];
   const pct = Math.round((COVERED_HOURS / TOTAL_HOURS) * 100);

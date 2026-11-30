@@ -49,7 +49,7 @@ function Tracker({ dto }: { dto: BankDto }) {
     const stories = t("need.stories", { returnObjects: true }) as { s: string; g: string; w: string; t: string }[];
     const openActive = c.pending + c.rejected + MANUAL.length;
     const openOf = (x: (typeof CLIENT_ROWS)[number]) => (x.active ? openActive : x.open ?? 0);
-    const fmtD = (x: { d: number; m: number }) => (lang === "sr" ? `${x.d}.${x.m}.` : `${x.d} ${MON[x.m]}`);
+    const fmtD = (x: { d: number; m: number }) => (lang === "en" ? `${x.d} ${MON[x.m]}` : lang === "fr" ? `${x.d}/${String(x.m).padStart(2, "0")}` : `${x.d}.${x.m}.`);
     const k = (h: string) => t(`cCols.${h}`);
     const shCols = arr("shCols");
     return (

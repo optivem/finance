@@ -1,0 +1,422 @@
+{
+  "appName": "Bankabstimmung",
+  "s0Title": "Kontoauszüge je Mandant",
+  "s0Lead": "Die Kanzlei führt die Bücher für mehrere Mandanten. Jeden Morgen treffen Kontoauszüge ein, und jeder hat eine Frist: Er muss vor dem Monatsabschluss und der USt-Voranmeldung abgestimmt sein.",
+  "clientsTitle": "Abzustimmende Kontoauszüge, 27. Nov. 2026",
+  "kStatements": "Kontoauszüge",
+  "kOpen": "Zu prüfende Posten",
+  "kDue": "Nächste Frist",
+  "cCols": {
+    "client": "Mandant",
+    "bank": "Bank",
+    "stmt": "Kontoauszug",
+    "tx": "Transaktionen",
+    "status": "Status",
+    "open": "Zu prüfen",
+    "due": "Frist"
+  },
+  "st": {
+    "done": "Erledigt",
+    "review": "In Prüfung",
+    "ready": "Bereit zum Start",
+    "waiting": "Warten auf Kontoauszug"
+  },
+  "openBtn": "Kontoauszug Nr. 214 öffnen →",
+  "beforeShow": "So läuft es heute (Excel)",
+  "beforeHide": "Excel-Ansicht ausblenden",
+  "beforeTitle": "Vorher: eine Excel-Tabelle mit manuellen Häkchen",
+  "beforeLead": "Kontoauszug Nr. 214 in Excel. Der Buchhalter vergleicht Zahlungen Zeile für Zeile mit den offenen Posten und hakt sie ab.",
+  "beforeTime": "Von Hand: rund 2 h 48 min pro Kontoauszug (42 Transaktionen × 4 min), pro Mandant, jeden Tag.",
+  "shCols": [
+    "Datum",
+    "Zahler",
+    "Betrag",
+    "Rechnung",
+    "Abgehakt",
+    "Notiz"
+  ],
+  "postShow": "Buchung anzeigen",
+  "postHide": "Buchung ausblenden",
+  "postTitle": "Buchung, die die Freigabe erzeugt",
+  "postStatus": {
+    "pending": "Wartet auf Freigabe",
+    "approved": "Wird gebucht",
+    "rejected": "Wird nicht gebucht"
+  },
+  "postNone": "Es wird nichts gebucht, bevor der Vorschlag mit dem Kunden geklärt ist.",
+  "acct": "Konto",
+  "debit": "Soll",
+  "credit": "Haben",
+  "auditLead": "Jede Freigabe, Ablehnung und Rücknahme wird mit Zeit, Benutzer und Posten protokolliert. Neueste zuerst.",
+  "auditEmpty": "Noch keine Entscheidungen. Geben Sie in Schritt 4 einen Vorschlag frei oder lehnen Sie ihn ab.",
+  "auditAct": {
+    "approved": "Freigegeben",
+    "rejected": "Abgelehnt",
+    "undone": "Rückgängig gemacht"
+  },
+  "auditUser": "Jovana Ilić (Buchhalterin)",
+  "steps": [
+    "Mandanten",
+    "Import",
+    "Automatische Zuordnungen",
+    "KI-Vorschläge",
+    "Manuelle Bearbeitung",
+    "Ergebnis"
+  ],
+  "s1Title": "2. Kontoauszug und offene Posten importieren",
+  "s1Lead": "Jeden Morgen trifft ein Kontoauszug ein, und offene Kundenposten werden aus dem ERP exportiert. Sie von Hand zuzuordnen ist langsame, repetitive Arbeit.",
+  "bankBadge": "Bank",
+  "bankTitle": "Kontoauszug Nr. 214",
+  "bankMeta": "27. Nov. 2026 · 42 Transaktionen · CSV",
+  "erpBadge": "ERP",
+  "erpTitle": "Offene Kundenposten",
+  "erpMeta": "Export 27. Nov. 2026 · 58 Posten · SAP-Format",
+  "runBtn": "Abstimmung starten →",
+  "s2Title": "3. Automatische Zuordnungen",
+  "s2Lead": "Eindeutige Fälle werden regelbasiert zugeordnet, ohne KI. Regeln sind vorhersehbar und leicht zu prüfen.",
+  "rulesTitle": "Zuordnungsregeln",
+  "rule1": "Gleiche Zahlungsreferenz (Modell 97) und gleicher Betrag",
+  "rule2": "Gleicher Kunde (Steuernummer), gleicher Betrag, einzige offene Rechnung in dieser Höhe",
+  "rule3": "Bankzinsen und -gebühren gehen auf vordefinierte Hauptbuchkonten",
+  "shownOf": "{{a}} von {{b}} Zuordnungen angezeigt.",
+  "s3Title": "4. KI-Vorschläge — ein Mensch entscheidet",
+  "s3Lead": "Bei unklaren Fällen schlägt die KI eine Zuordnung vor und nennt Begründung und Konfidenz. Ohne Freigabe wird nichts gebucht.",
+  "guard": "Die KI schlägt nur vor. Jede Entscheidung wird protokolliert: wer, wann und warum.",
+  "s4Title": "5. Manuelle Bearbeitung",
+  "s4Lead": "Was weder Regeln noch KI zuverlässig klären können, geht an einen Buchhalter, mit dem gesamten Kontext an einer Stelle.",
+  "s5Title": "6. Ergebnis",
+  "s5Lead": "Wir messen die Wirkung: wie viel automatisch erledigt wurde, wie viel Zeit gespart wurde und welche Fehler gefunden wurden.",
+  "kTx": "Transaktionen",
+  "kAuto": "Automatisch",
+  "kAi": "KI-Vorschläge",
+  "kApproved": "Freigegeben",
+  "kManual": "Manuell",
+  "timeTitle": "Zeit pro Kontoauszug",
+  "timeManual": "Manuell",
+  "timeNote": "Schätzung: ca. 4 min pro manuell zugeordnetem Posten, ca. 2 min pro geprüftem Vorschlag.",
+  "caughtTitle": "Gefundene Fehler",
+  "cols": {
+    "date": "Datum",
+    "payer": "Zahler",
+    "ref": "Referenz",
+    "amount": "Betrag",
+    "doc": "Beleg-Nr.",
+    "customer": "Kunde",
+    "invoice": "Rechnung",
+    "due": "Fällig",
+    "rule": "Regel",
+    "status": "Status",
+    "reason": "Begründung",
+    "owner": "Zuständig"
+  },
+  "perMonth": "≈ {{h}} h pro Monat",
+  "need": {
+    "title": "Vom Bedarf zur Anforderung",
+    "needLabel": "Fachlicher Bedarf",
+    "need": "Jeden Morgen muss die Kanzlei den Kontoauszug jedes Mandanten mit den offenen ERP-Posten abstimmen, vor dem Monatsabschluss und der USt-Voranmeldung, ohne stundenlanges manuelles Abhaken in Excel.",
+    "storiesLabel": "User Stories und Akzeptanzkriterien",
+    "gL": "Gegeben",
+    "wL": "Wenn",
+    "tL": "Dann",
+    "stories": [
+      {
+        "s": "Als Buchhalter möchte ich, dass eindeutige Fälle automatisch zugeordnet werden, damit ich nur die Ausnahmen prüfe.",
+        "g": "der Kontoauszug eine Zahlung mit exakter Referenz und dem Betrag einer offenen Rechnung enthält",
+        "w": "ich die Abstimmung starte",
+        "t": "die Zahlung regelbasiert zugeordnet und mit der Regelnummer angezeigt wird"
+      },
+      {
+        "s": "Als Buchhalter möchte ich für unklare Zahlungen einen Vorschlag mit Begründung und Konfidenz, damit ich schnell entscheiden kann.",
+        "g": "eine Zahlung keine exakte Referenz hat",
+        "w": "der KI-Schritt sie verarbeitet",
+        "t": "ich einen Vorschlag mit Begründung und Konfidenz sehe und nichts gebucht wird"
+      },
+      {
+        "s": "Als Buchhalter möchte ich einen Vorschlag freigeben oder ablehnen und meine Entscheidung rückgängig machen können.",
+        "g": "ein Vorschlag auf eine Entscheidung wartet",
+        "w": "ich auf Freigeben und danach auf Rückgängig klicke",
+        "t": "der Posten wieder offen ist und beide Entscheidungen mit Zeit und Benutzer im Protokoll stehen"
+      },
+      {
+        "s": "Als Controller möchte ich sehen, welche Posten in die manuelle Bearbeitung gehen und wer dafür zuständig ist, damit die Frist eingehalten wird.",
+        "g": "die KI einen Posten nicht zuverlässig klären kann",
+        "w": "die Abstimmung abgeschlossen ist",
+        "t": "der Posten mit Begründung und Zuständigem auf der manuellen Liste steht"
+      },
+      {
+        "s": "Als Buchhalter möchte ich einen Buchungsexport für das ERP, damit ich keine Daten erneut erfassen muss.",
+        "g": "die Entscheidungen getroffen sind",
+        "w": "ich auf Exportieren klicke",
+        "t": "ich eine Datei mit den Buchungen im vereinbarten Feldlayout erhalte"
+      }
+    ],
+    "ioLabel": "Eingaben und Ausgaben",
+    "inLabel": "Eingaben",
+    "inputs": [
+      "Kontoauszug (CSV) für einen Tag und einen Mandanten",
+      "Offene Kundenposten aus dem ERP",
+      "Kundenstammdaten (Steuernummer, verbundene Unternehmen)"
+    ],
+    "outLabel": "Ausgaben",
+    "outputs": [
+      "Buchungsdatei für das ERP",
+      "Liste zur manuellen Bearbeitung mit Begründung und Zuständigem",
+      "Entscheidungsprotokoll und ein Excel-Export (CSV)"
+    ],
+    "layoutLabel": "Layout der ERP-Buchungsdatei",
+    "cols": {
+      "field": "Feld",
+      "type": "Typ",
+      "example": "Beispiel"
+    },
+    "excel": "Ersetzt die Excel-Tabelle \"Kontoauszug 214 – Häkchen\", Spalten A–F: Datum, Zahler, Betrag, Rechnung, Abgehakt, Notiz."
+  },
+  "ai": {
+    "title": "So wird die KI eingerichtet und getestet",
+    "promptLabel": "Die Anweisung, die der KI-Schritt erhält (Prompt)",
+    "prompt": "Du hilfst einem Buchhalter, Bankzahlungen offenen Kundenrechnungen zuzuordnen. Du erhältst eine Zahlung (Betrag, Datum, Referenz, Verwendungszweck) und die offenen Posten dieses Kunden. Schlage höchstens eine Zuordnung vor; sie kann einen Teil einer Rechnung oder mehrere Rechnungen abdecken. Nenne die Begründung in einem Satz und eine Konfidenz von 0 bis 100. Wenn du dir nicht sicher bist, sage es und senke die Konfidenz. Erfinde niemals Rechnungen. Buche niemals etwas: Ein Mensch entscheidet.",
+    "testBadge": "Vor dem Go-live getestet (kein Live-Modell)",
+    "testTitle": "Testdatensatz",
+    "testNote": "600 erfundene historische Fälle wurden mit der Entscheidung des Buchhalters verglichen.",
+    "kCases": "Fälle",
+    "kAcc": "Genauigkeit",
+    "kCorrect": "Korrekt",
+    "kFp": "Falsch positiv",
+    "kFn": "Falsch negativ",
+    "fpNote": "Falsch positiv: Die KI schlug eine Zuordnung vor, die der Buchhalter abgelehnt hat.",
+    "fnNote": "Falsch negativ: Die KI hat eine Zuordnung übersehen, die der Buchhalter gefunden hat.",
+    "thr": "Konfidenzschwelle: Unter {t} % wird ein Posten markiert und zur sorgfältigen Prüfung an einen Menschen weitergeleitet."
+  },
+  "sol": {
+    "title": "Lösungssteckbrief",
+    "name": "Bankabstimmung v1.3",
+    "ownerLabel": "Verantwortlich",
+    "owner": "Leiter Buchhaltung",
+    "processLabel": "Prozess",
+    "process": "Tägliche Abstimmung der Kontoauszüge mit offenen Kundenposten",
+    "partsLabel": "Inhalt",
+    "parts": "3 Zuordnungsregeln und ein KI-Schritt mit menschlicher Freigabe",
+    "versionLabel": "Version",
+    "version": "1.3, veröffentlicht am 14. Okt. 2026",
+    "usedLabel": "Genutzt von",
+    "used": "3 Mandanten in 3 Ländern",
+    "msg": "Eine zweite Gesellschaft übernimmt dieselbe Lösung und legt nur die lokalen Unterschiede fest, statt eine eigene von Grund auf zu bauen.",
+    "cols": {
+      "client": "Mandant",
+      "country": "Land",
+      "format": "Format des Kontoauszugs",
+      "cur": "Währung",
+      "tol": "Zuordnungstoleranz"
+    },
+    "rows": [
+      {
+        "c": "Agro Ravnica d.o.o.",
+        "k": "Serbien",
+        "f": "CSV, Semikolon, Dezimalkomma",
+        "cur": "RSD",
+        "tol": "1 RSD"
+      },
+      {
+        "c": "Jadran Terra d.o.o.",
+        "k": "Montenegro",
+        "f": "XML-Kontoauszug",
+        "cur": "EUR",
+        "tol": "0,01 EUR"
+      },
+      {
+        "c": "Zagorje Pak d.o.o.",
+        "k": "Kroatien",
+        "f": "CSV, Komma, Dezimalpunkt",
+        "cur": "EUR",
+        "tol": "0,02 EUR"
+      }
+    ]
+  },
+  "impact": {
+    "title": "Wirkung seit dem Go-live",
+    "period": "Jun–Nov 2026, drei Mandanten zusammen (erfundene Daten)",
+    "months": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Okt",
+      "Nov"
+    ],
+    "m": {
+      "hours": "Eingesparte Stunden pro Monat",
+      "err": "Quote manueller Fehler",
+      "auto": "Automatisierter Anteil",
+      "ovr": "Übersteuerungsquote (ein Mensch lehnt die KI ab)"
+    },
+    "reasonsTitle": "Die 3 häufigsten Gründe für Übersteuerung und die vorgeschlagenen Verbesserungen",
+    "rc": {
+      "reason": "Grund",
+      "share": "Anteil",
+      "fix": "Vorgeschlagene Verbesserung"
+    },
+    "reasons": [
+      {
+        "r": "Zahler ist ein verbundenes Unternehmen, das in den Stammdaten fehlt",
+        "p": "31",
+        "f": "Liste der verbundenen Unternehmen wöchentlich aus dem ERP synchronisieren"
+      },
+      {
+        "r": "Teilzahlung abzüglich Bankgebühr",
+        "p": "24",
+        "f": "Toleranzregel für Bankgebühren ergänzen"
+      },
+      {
+        "r": "Tippfehler in der Referenz mit mehreren Kandidaten",
+        "p": "19",
+        "f": "Die zwei besten Kandidaten statt nur einem anzeigen"
+      }
+    ]
+  },
+  "help": {
+    "title": "So verwenden Sie die Demo",
+    "lead": "Sechs Schritte durch die Demo, ein Spickzettel auf einer Seite und Antworten auf häufige Fragen.",
+    "steps": [
+      {
+        "t": "Mandanten auswählen",
+        "d": "Die Übersicht zeigt Kontoauszüge und Fristen. Öffnen Sie Kontoauszug Nr. 214."
+      },
+      {
+        "t": "Import prüfen",
+        "d": "Vergleichen Sie den Kontoauszug mit den offenen ERP-Posten und starten Sie dann die Abstimmung."
+      },
+      {
+        "t": "Automatische Zuordnungen prüfen",
+        "d": "Die Regeln sind einfach: Referenz und Betrag. Prüfen Sie eine Stichprobe."
+      },
+      {
+        "t": "Über die KI-Vorschläge entscheiden",
+        "d": "Lesen Sie Begründung und Konfidenz, dann geben Sie frei oder lehnen ab. Eine Entscheidung können Sie rückgängig machen."
+      },
+      {
+        "t": "Manuelle Posten bearbeiten",
+        "d": "Posten, die weder Regeln noch KI klären, haben eine Begründung und einen Zuständigen."
+      },
+      {
+        "t": "Ergebnis prüfen und exportieren",
+        "d": "Sehen Sie die gesparte Zeit und das Entscheidungsprotokoll und exportieren Sie die CSV-Datei."
+      }
+    ],
+    "cheat": [
+      "Regeln ordnen selbstständig zu, die KI schlägt nur vor, ein Mensch entscheidet.",
+      "Konfidenz unter der Schwelle wird markiert: mit dem Kunden klären.",
+      "Freigeben oder Ablehnen: Jede Entscheidung geht mit Zeit und Benutzer ins Protokoll.",
+      "Rückgängig machen setzt den Posten auf offen zurück und wird ebenfalls protokolliert.",
+      "Sie sehen die Buchung vor der Entscheidung: Schaltfläche „Buchung anzeigen“.",
+      "CSV-Export: Semikolon, UTF-8, öffnet sich in Excel.",
+      "Unsicher, was zu tun ist: Der Posten geht in die manuelle Bearbeitung, nicht aus dem Bauch heraus freigeben."
+    ],
+    "faq": [
+      {
+        "q": "Was tue ich, wenn die KI unsicher ist?",
+        "a": "Nicht freigeben. Posten mit niedriger Konfidenz werden markiert. Klären Sie es mit dem Kunden oder lehnen Sie den Posten ab und bearbeiten Sie ihn manuell."
+      },
+      {
+        "q": "Wie mache ich eine Freigabe rückgängig?",
+        "a": "Klicken Sie in Schritt 4 neben dem freigegebenen Posten auf Rückgängig. Der Posten wird wieder offen, und die Rücknahme steht im Protokoll."
+      },
+      {
+        "q": "Bucht die KI etwas selbstständig?",
+        "a": "Nein. Eine Buchung entsteht erst, nachdem ein Mensch freigegeben hat."
+      },
+      {
+        "q": "Wo sehe ich, wer was freigegeben hat?",
+        "a": "In Schritt 6, im Entscheidungsprotokoll. Dieselben Daten stehen im CSV-Export."
+      },
+      {
+        "q": "An wen wende ich mich, wenn etwas nicht funktioniert?",
+        "a": "An den Verantwortlichen der Lösung, den Leiter Buchhaltung."
+      }
+    ]
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "Teilzahlung",
+        "reason": "Gleiche Referenz, der Betrag beträgt genau 50 % der Rechnung. Vorschlag: 120.000,00 ausgleichen, der Rest bleibt offen."
+      },
+      "a2": {
+        "kind": "Tippfehler in der Referenz",
+        "reason": "Die Zahlung nennt 2026-0817, die nicht existiert. Rechnung 2026-0871 desselben Kunden hat denselben Betrag (vertauschte Ziffern)."
+      },
+      "a3": {
+        "kind": "Eine Zahlung, drei Rechnungen",
+        "reason": "Die drei offenen Rechnungen dieses Kunden (100.200 + 95.400 + 120.000) ergeben genau die Zahlung."
+      },
+      "a4": {
+        "kind": "Rechnungsnummer im Verwendungszweck",
+        "reason": "Die Referenz ist leer, aber der Verwendungszweck lautet \"payment for inv. 0688\". Der Betrag stimmt."
+      },
+      "a5": {
+        "kind": "Bankgebühr abgezogen",
+        "reason": "Auslandszahlung von EUR 2.480,00 für eine Rechnung über EUR 2.500,00. Die Differenz von 20 EUR entspricht einer ausländischen Bankgebühr."
+      },
+      "a6": {
+        "kind": "Abweichender Zahler",
+        "reason": "Der Zahler ist nicht der Kunde, steht aber in den Kundenstammdaten als verbundenes Unternehmen. Betrag und Fälligkeit stimmen."
+      },
+      "a7": {
+        "kind": "Mögliche Doppelzahlung",
+        "reason": "Dieselbe Zahlung mit gleichem Betrag und gleicher Referenz ging am selben Tag zweimal ein. Vorschlag: als Überzahlung buchen und den Kunden informieren."
+      },
+      "a8": {
+        "kind": "Falscher Betrag?",
+        "reason": "Die Referenz ist korrekt, aber es wurden 45.000 statt 54.000 gezahlt (vertauschte Ziffern). Niedrige Konfidenz — mit dem Kunden klären."
+      }
+    },
+    "sample": {
+      "kind": "Beispiel: Referenz",
+      "reason": "Erfundener Posten zum Ausprobieren der Warteschlange: Die Referenz weicht in einer Ziffer ab, und der Betrag passt zu genau einer offenen Rechnung."
+    },
+    "manual": [
+      {
+        "reason": "Keine Referenz, kein Verwendungszweck, Zahler nicht in den Stammdaten.",
+        "owner": "Buchhalter A"
+      },
+      {
+        "reason": "Eine Lieferantenerstattung, keine Kundenzahlung. Muss einer Gutschrift zugeordnet werden.",
+        "owner": "Buchhalter B"
+      },
+      {
+        "reason": "Die Rechnung wurde letzte Woche storniert. Prüfen, ob eine neue ausgestellt wurde.",
+        "owner": "Buchhalter A"
+      }
+    ],
+    "sheet": {
+      "0": "50 % der Rechnung?",
+      "1": "keine Rechnung 0817, nachfragen",
+      "2": "Summe von 3 Rechnungen",
+      "3": "doppelt?? prüfen",
+      "4": "nicht 54.000"
+    },
+    "flow": [
+      "Auslöser: neuer Kontoauszug in einem SharePoint-Ordner",
+      "Offene Posten aus dem ERP lesen (SAP OData oder Export)",
+      "Zuordnungsregeln (Excel- / Power-Automate-Ausdrücke)",
+      "KI-Schritt: Vorschläge für unklare Fälle (Claude)",
+      "Freigabe in Teams (Approvals)",
+      "Freigegebene Posten im ERP buchen + Protokoll schreiben",
+      "Wochenbericht an das Controlling"
+    ],
+    "rai": [
+      "Die KI bucht nicht — sie schlägt nur vor, ein Mensch gibt frei",
+      "Nur die für die Zuordnung nötigen Felder werden an die KI gesendet (Betrag, Datum, Referenz, Verwendungszweck)",
+      "Jeder Vorschlag hat eine Begründung und eine Konfidenz und ist daher leicht zu prüfen",
+      "Vorschläge mit niedriger Konfidenz werden markiert",
+      "Entscheidungsprotokoll: wer wann freigegeben hat und was gebucht wurde"
+    ],
+    "acct": {
+      "2040": "Inlandskunden",
+      "2050": "Auslandskunden",
+      "2410": "Bankkonto",
+      "4300": "Erhaltene Anzahlungen und Überzahlungen",
+      "5570": "Gebühren im Zahlungsverkehr"
+    }
+  },
+  "raiTitle": "Verantwortungsvoller Einsatz von KI"
+}

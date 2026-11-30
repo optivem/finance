@@ -27,21 +27,29 @@ import "./style.css";
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
 const focusSoon = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
 
+// Units written next to numbers (Serbian already in Cyrillic: these strings skip t()).
+const UNITS = {
+  en: { m: "M", h: "h", pp: "pp", d: "days" },
+  de: { m: "Mio.", h: "Std.", pp: "PP", d: "Tage" },
+  fr: { m: "M", h: "h", pp: "pts", d: "jours" },
+  sr: { m: "мил.", h: "ч", pp: "п.п.", d: "дана" },
+};
+
 function Dashboard({ dto }: { dto: CfoDto }) {
   bindData(dto.data);
   const { DATA, LOW_CONF } = dto.data;
   const { t } = useTranslation("cfo-dashboard");
   const { tx, locale, lang } = useTx();
-  const sr = lang === "sr";
+  const U = UNITS[lang];
   const [cur, setCur] = useState<ClientId>("c1");
   const [editing, setEditing] = useState<string | null>(null);
   const { decisions: dec, log, decide: put, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first
 
   const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const sgn = (n: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
-  const M = (n: number, signed = false) => `${signed ? sgn(n / 1e6, 1) : nf(n / 1e6, 1)} ${sr ? "мил." : "M"}`;
-  const hh = (n: number) => `${nf(n, 1)} ${sr ? "ч" : "h"}`;
-  const unitPp = sr ? "п.п." : "pp", unitD = sr ? "дана" : "days";
+  const M = (n: number, signed = false) => `${signed ? sgn(n / 1e6, 1) : nf(n / 1e6, 1)} ${U.m}`;
+  const hh = (n: number) => `${nf(n, 1)} ${U.h}`;
+  const unitPp = U.pp, unitD = U.d;
   const month = (i: number) => t(`months.${i}`);
   const shown = (k: Kpi, v: number) => (k.key === "gm" ? `${nf(v, 1)}%` : k.kind === "d" ? `${nf(v)} ${unitD}` : M(v));
   const delta = (k: Kpi, b: number) => (k.kind === "pct" ? `${sgn(((k.act - b) / Math.abs(b)) * 100, 1)}%` : k.kind === "pp" ? `${sgn(k.act - b, 1)} ${unitPp}` : `${sgn(k.act - b, 0)} ${unitD}`);

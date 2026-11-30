@@ -1,5 +1,5 @@
 // Fails the build when translations or the module lists are inconsistent:
-//  1. every namespace has en.json and sr.json with the same keys and no empty text;
+//  1. every namespace has en.json, de.json, fr.json and sr.json with the same keys and no empty text;
 //     and the Serbian is translated: not equal to the English, no English UI words (denylist);
 //  2. every literal t("key") in src/ exists in its namespace (English);
 //  3. every module in the registry is a React screen in src/screens/ and vice versa.
@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const src = path.join(root, "src");
 const errors = [];
+const LANGS = ["en", "de", "fr", "sr"]; // keep in sync with src/i18n/index.ts
 const PLURAL = /_(zero|one|two|few|many|other)$/;
 
 const flatten = (v, prefix = "", out = {}) => {
@@ -31,16 +32,20 @@ scan(path.join(src, "screens"), (ns, dir) => { if (fs.existsSync(path.join(dir, 
 const keys = {};
 for (const [ns, dir] of Object.entries(namespaces)) {
   const flat = {};
-  for (const lang of ["en", "sr"]) {
+  for (const lang of LANGS) {
     const file = path.join(dir, `${lang}.json`);
     if (!fs.existsSync(file)) { errors.push(`${ns}: missing ${path.relative(root, file)}`); continue; }
     flat[lang] = flatten(JSON.parse(fs.readFileSync(file, "utf8")));
     for (const [k, v] of Object.entries(flat[lang])) if (typeof v !== "string" || (v.trim() === "" && !/^cols\.|\.act$|^ovCols\.act$/.test(k))) errors.push(`${ns}/${lang}.json: empty or non-text value for "${k}"`);
   }
-  if (!flat.en || !flat.sr) continue;
-  const a = new Set(Object.keys(flat.en).map(base)), b = new Set(Object.keys(flat.sr).map(base));
-  for (const k of a) if (!b.has(k)) errors.push(`${ns}: "${k}" is in en.json but missing in sr.json`);
-  for (const k of b) if (!a.has(k)) errors.push(`${ns}: "${k}" is in sr.json but missing in en.json`);
+  if (!flat.en) continue;
+  const a = new Set(Object.keys(flat.en).map(base));
+  for (const lang of LANGS.slice(1)) {
+    if (!flat[lang]) continue;
+    const b = new Set(Object.keys(flat[lang]).map(base));
+    for (const k of a) if (!b.has(k)) errors.push(`${ns}: "${k}" is in en.json but missing in ${lang}.json`);
+    for (const k of b) if (!a.has(k)) errors.push(`${ns}: "${k}" is in ${lang}.json but missing in en.json`);
+  }
   keys[ns] = new Set(Object.keys(flat.en));
 }
 const has = (ns, key) => {

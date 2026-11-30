@@ -1,0 +1,367 @@
+{
+  "appName": "Factures fournisseurs",
+  "steps": [
+    "Réception",
+    "Lecture par l'IA",
+    "Contrôles",
+    "Exceptions",
+    "Résultat"
+  ],
+  "s1Title": "1. Réception des factures pour tous les clients",
+  "s1Lead": "Le cabinet tient la comptabilité de plusieurs clients. Les factures fournisseurs arrivent par SEF (le système national de facturation électronique), par e-mail en PDF et sous forme de papier numérisé. Avant la déclaration de TVA (échéance le 15 déc. 2026), chaque facture de novembre doit être comptabilisée et contrôlée.",
+  "kInvoices": "Factures en novembre",
+  "kSef": "Depuis SEF",
+  "kEmail": "PDF par e-mail",
+  "kScan": "Numérisées",
+  "inboxTitle": "Factures par client",
+  "runBtn": "Lancer le traitement →",
+  "s2Title": "2. L'IA lit les factures",
+  "s2Lead": "Les factures électroniques SEF sont lues directement, sans IA. Pour les PDF et les scans, l'IA extrait les champs et donne un niveau de confiance pour chacun.",
+  "sampleSef": "Facture électronique SEF",
+  "sampleEmail": "PDF reçu par e-mail",
+  "sampleScan": "Papier numérisé",
+  "fieldsTitle": "Champs extraits",
+  "srcSef": "Lu depuis le XML SEF (UBL), niveau de confiance 100 %",
+  "srcAi": "Extrait du document par l'IA",
+  "lowNote": "Un champ inférieur à 75 % part en vérification et n'est pas comptabilisé automatiquement.",
+  "f": {
+    "supplier": "Fournisseur",
+    "pib": "Identifiant fiscal (PIB)",
+    "invoice": "N° de facture",
+    "date": "Date de livraison",
+    "due": "Date d'échéance",
+    "net": "HT",
+    "vat": "TVA",
+    "total": "Total",
+    "ref": "Référence"
+  },
+  "buyer": "Acheteur",
+  "item": "Article",
+  "qty": "Qté",
+  "price": "Prix",
+  "sum": "Montant",
+  "s3Title": "3. Contrôles automatiques",
+  "s3Lead": "Des règles contrôlent chaque facture. Elles sont prévisibles et identiques pour tous les clients ; tout ce qui passe tous les contrôles est comptabilisé sans travail manuel.",
+  "rulesTitle": "Règles",
+  "rule1": "Identifiant fiscal : clé de contrôle valide (MOD 11,10) et fournisseur présent dans les données de base",
+  "rule2": "TVA : le montant de TVA correspond au montant HT et au taux (20 % ou 10 %)",
+  "rule3": "Doublon : même fournisseur, même montant et même date, numéro de facture comparé sans espaces ni tirets",
+  "rule4": "SEF : une facture nationale existe dans SEF (obligatoire pour déduire la TVA déductible)",
+  "rule5": "Bon de commande : la quantité et le prix correspondent à la commande et à la réception des marchandises",
+  "passAll": "{{a}} factures sur {{b}} ont passé tous les contrôles. Un échantillon avec les exceptions est affiché.",
+  "chk": {
+    "ok": "✓",
+    "fail": "✗",
+    "na": "–",
+    "warn": "!"
+  },
+  "s4Title": "4. Exceptions : l'IA suggère, le comptable décide",
+  "s4Lead": "Pour les factures qui ont échoué à un contrôle, l'IA suggère une résolution, avec le motif et un niveau de confiance. Rien n'est comptabilisé sans approbation.",
+  "guard": "L'IA ne fait que suggérer. Chaque décision est consignée : qui, quand et pourquoi.",
+  "auditTitle": "Journal des décisions",
+  "auditLead": "Chaque décision est enregistrée : heure, utilisateur, client et facture. L'IA ne comptabilise jamais seule.",
+  "auditEmpty": "Aucune décision pour l'instant. Approuvez ou rejetez une suggestion sur l'écran précédent.",
+  "undone": "Annulée",
+  "auditTime": "Heure",
+  "auditUser": "Utilisateur",
+  "auditAction": "Décision",
+  "suggestion": "Suggestion",
+  "manualTitle": "Traitement manuel",
+  "manualLead": "Ni les règles ni l'IA ne peuvent résoudre ces cas de façon fiable. Ils vont à une personne, avec tout le contexte au même endroit.",
+  "s5Title": "5. Résultat",
+  "s5Lead": "Nous mesurons l'effet pour l'ensemble du cabinet : ce qui a été fait automatiquement, le temps gagné, les erreurs détectées et le niveau de préparation de chaque client pour la déclaration de TVA.",
+  "kAuto": "Automatique",
+  "kApproved": "Approuvé",
+  "kManual": "En attente",
+  "timeTitle": "Temps pour novembre (6 clients)",
+  "timeManual": "Manuel",
+  "timeNote": "Estimation : ~6 min par facture saisie manuellement ; ~0,5 min par facture automatique (contrôle par sondage), ~3 min par suggestion de l'IA, ~8 min par exception manuelle.",
+  "perMonth": "≈ {{h}} h par mois, ≈ {{c}} h par client",
+  "readyTitle": "Prêt pour la déclaration de TVA (échéance le 15 déc.)",
+  "caughtTitle": "Erreurs détectées",
+  "postTitle": "Écriture créée par l'approbation",
+  "postLead": "Exemple : Hotel Obala, facture VB-2026-0871, taux de TVA partagé.",
+  "postStatus": {
+    "pending": "En attente d'approbation",
+    "approved": "Sera comptabilisée",
+    "rejected": "Ne sera pas comptabilisée"
+  },
+  "acct": "Compte",
+  "debit": "Débit",
+  "credit": "Crédit",
+  "nextLink": "Suivant : préparation TVA →",
+  "cols": {
+    "client": "Client",
+    "industry": "Secteur",
+    "invoices": "Factures",
+    "sef": "SEF",
+    "email": "PDF",
+    "scan": "Scan",
+    "supplier": "Fournisseur",
+    "invoice": "Facture",
+    "total": "Total",
+    "pib": "Id. fiscal",
+    "vat": "TVA",
+    "dup": "Doubl.",
+    "po": "BC",
+    "reason": "Motif",
+    "owner": "Assigné à",
+    "channel": "Canal"
+  },
+  "data": {
+    "ai": {
+      "a1": {
+        "kind": "La TVA ne correspond pas au taux",
+        "suggestion": "Scinder le montant HT : 96 000 à 20 % et 24 000 à 10 %",
+        "reason": "Les lignes 3 à 5 sont des produits alimentaires (taux réduit de 10 %). Avec la scission, la TVA est exacte : 19 200 + 2 400 = 21 600."
+      },
+      "a2": {
+        "kind": "Doublon possible",
+        "suggestion": "Ne pas comptabiliser : doublon de la facture F-1043 comptabilisée le 12 nov.",
+        "reason": "Même fournisseur, même montant et même date ; le numéro ne diffère que par un tiret. La même facture est arrivée par SEF et par e-mail."
+      },
+      "a3": {
+        "kind": "Absente de SEF",
+        "suggestion": "Demander au fournisseur d'émettre la facture via SEF ; pas de déduction de TVA d'ici là",
+        "reason": "Assujetti à la TVA national ; le PDF est arrivé par e-mail mais SEF ne contient aucune facture portant ce numéro. Sans la facture électronique dans SEF, la TVA déductible ne peut pas être déduite."
+      },
+      "a4": {
+        "kind": "L'identifiant fiscal échoue au contrôle de la clé",
+        "suggestion": "Corriger l'identifiant fiscal en 108264938 (d'après les données de base du fournisseur)",
+        "reason": "L'identifiant fiscal numérisé 108284938 a une clé de contrôle invalide. Le nom, l'adresse et le compte bancaire correspondent au fournisseur d'identifiant fiscal 108264938 ; le scan a très probablement mal lu un chiffre."
+      },
+      "a5": {
+        "kind": "Fournisseur étranger : TVA en autoliquidation",
+        "suggestion": "Comptabiliser avec 20 % de TVA en autoliquidation, taux moyen de la BNS à la date de livraison 117,15",
+        "reason": "Prestation d'équipement depuis l'étranger, sans TVA sur la facture. Le destinataire doit la TVA ; l'IA propose le taux et les comptes, le comptable confirme."
+      },
+      "a6": {
+        "kind": "Quantité supérieure au bon de commande",
+        "suggestion": "Approuver 100 t selon le bon de commande NAR-311, demander un avoir pour 20 t",
+        "reason": "La facture porte sur 120 t ; le bon de commande et la réception indiquent 100 t. Le prix à la tonne correspond au contrat. Niveau de confiance faible : l'écart a peut-être été convenu verbalement."
+      }
+    },
+    "sample": {
+      "kind": "Exemple : code TVA",
+      "suggestion": "Affecter le code TVA 20 % aux fournitures de bureau",
+      "reason": "Élément fictif pour essayer la file : les lignes sont du papier et du toner, taux normal de 20 %, et le montant est cohérent."
+    },
+    "manual": [
+      {
+        "reason": "Justificatif numérisé : la date et le montant de TVA sont illisibles, l'original est nécessaire",
+        "owner": "Client"
+      },
+      {
+        "reason": "Aucun centre de coûts indiqué ; la prestation pourrait concerner l'une de deux exploitations",
+        "owner": "Client"
+      },
+      {
+        "reason": "Facture d'acompte dans le cadre d'un contrat : TVA sur l'acompte, facture finale plus tard",
+        "owner": "Conseiller fiscal"
+      }
+    ],
+    "posting": [
+      "Charges de matières",
+      "TVA déductible, taux normal",
+      "TVA déductible, taux réduit",
+      "Fournisseurs nationaux"
+    ],
+    "flow": [
+      "Déclencheur : une nouvelle facture dans SEF (API) ou un nouvel e-mail dans une boîte partagée",
+      "Le XML SEF est lu directement ; les PDF et scans passent par l'extraction de champs par l'IA (Claude)",
+      "Contrôles : identifiant fiscal, TVA, doublon, SEF, bon de commande (expressions Power Automate + données de base)",
+      "Les exceptions vont à un comptable pour approbation dans Teams (Approvals)",
+      "Comptabiliser dans l'ERP du client + écrire le journal des décisions",
+      "Vue de la préparation à la déclaration de TVA par client (Power BI)"
+    ],
+    "rai": [
+      "L'IA ne comptabilise pas : elle suggère seulement, un comptable approuve",
+      "Les factures électroniques SEF ne vont pas à l'IA ; elles sont lues directement",
+      "Les données d'un client ne sont jamais mélangées avec celles d'un autre",
+      "Chaque champ et chaque suggestion a un niveau de confiance ; un niveau faible est signalé",
+      "Journal des décisions : qui a approuvé, quand et ce qui a été comptabilisé, prêt pour l'audit"
+    ]
+  },
+  "need": {
+    "title": "Du besoin à l'exigence",
+    "need": "Les comptables du cabinet ressaisissent les factures fournisseurs de trois canaux dans un tableur et dans l'ERP, y passent des heures chaque mois et font des erreurs ; les factures doivent être lues, contrôlées et comptabilisées automatiquement, avec une personne qui approuve dès que quelque chose ne colle pas.",
+    "storiesTitle": "User stories",
+    "stories": [
+      {
+        "who": "En tant que comptable, je veux que les factures électroniques SEF soient lues sans ressaisie.",
+        "given": "une facture électronique est arrivée dans SEF",
+        "when": "je lance le traitement",
+        "then": "tous les champs sont remplis depuis le XML avec un niveau de confiance de 100 % et il n'y a aucune saisie manuelle."
+      },
+      {
+        "who": "En tant que comptable, je veux que l'IA extraie les champs des PDF et des scans.",
+        "given": "une facture est arrivée en PDF ou en scan",
+        "when": "l'IA lit le document",
+        "then": "chaque champ a un niveau de confiance, et un champ inférieur à 75 % est signalé et non comptabilisé automatiquement."
+      },
+      {
+        "who": "En tant que comptable, je veux que des règles détectent les erreurs avant la comptabilisation.",
+        "given": "une facture a un identifiant fiscal invalide, une TVA qui ne correspond pas au taux, ou est un doublon",
+        "when": "les contrôles s'exécutent",
+        "then": "la facture est bloquée avec un motif clair et part dans les exceptions."
+      },
+      {
+        "who": "En tant que comptable, je veux décider de la suggestion de l'IA.",
+        "given": "une facture figure dans la liste des exceptions avec une suggestion",
+        "when": "je clique sur Approuver ou Rejeter",
+        "then": "la décision est consignée avec l'utilisateur et l'heure, elle peut être annulée, et seuls les éléments approuvés sont comptabilisés."
+      },
+      {
+        "who": "En tant que responsable du cabinet, je veux un export vers l'ERP.",
+        "given": "toutes les factures sont traitées",
+        "when": "j'exporte le résultat",
+        "then": "j'obtiens un fichier d'écritures dans la disposition de champs convenue."
+      }
+    ],
+    "ioTitle": "Entrées et sorties",
+    "inputs": "Entrées : factures électroniques SEF (XML, UBL), PDF de la boîte partagée, papier numérisé, données de base des fournisseurs, bons de commande et réceptions de marchandises.",
+    "outputs": "Sorties : un fichier d'écritures pour l'ERP, le journal des décisions, une liste des points en attente par client.",
+    "layoutTitle": "Fichier d'écritures ERP (une ligne par ligne d'écriture)",
+    "hField": "Champ",
+    "hType": "Type",
+    "hExample": "Exemple",
+    "excel": "Remplace la feuille Excel \"Invoices_Nov\", colonnes A–H : Date, Fournisseur, Identifiant fiscal, N° de facture, HT, TVA, Compte, Remarque.",
+    "gwt": [
+      "Étant donné",
+      "Quand",
+      "Alors"
+    ]
+  },
+  "aisetup": {
+    "title": "Comment l'IA est configurée et testée",
+    "promptTitle": "La consigne reçue par l'étape IA",
+    "prompt": "Vous aidez un comptable à lire une facture fournisseur. Extrayez ces champs : fournisseur, identifiant fiscal, numéro de facture, date de livraison, devise, montant HT, TVA, total et référence. Donnez à chaque champ un niveau de confiance de 0 à 100. Si vous avez un doute, baissez le niveau de confiance ; ne devinez pas. Si la facture échoue à un contrôle, suggérez une résolution et expliquez-la en une phrase. Ne comptabilisez jamais et ne modifiez jamais les données de base : c'est le comptable qui décide.",
+    "testTitle": "Test avant la mise en production",
+    "testTag": "Testé avant la mise en production (pas un modèle en production)",
+    "testNote": "400 cas historiques fictifs comparés à la décision du comptable.",
+    "kCases": "Cas",
+    "kAcc": "Exactitude",
+    "kFp": "Faux positifs",
+    "kFn": "Faux négatifs",
+    "fpNote": "L'IA a signalé une erreur, mais le comptable a accepté la facture.",
+    "fnNote": "L'IA a manqué une erreur que le comptable a détectée.",
+    "sum": "{{c}} corrects + {{f}} faux positifs + {{n}} faux négatifs = {{t}}",
+    "thr": "Seuil de confiance : en dessous de {{p}} %, un élément est soumis à une personne pour vérification."
+  },
+  "impact": {
+    "title": "Impact depuis la mise en production (juin–nov. 2026)",
+    "lead": "Données fictives pour un pilote avec 6 clients, mois par mois.",
+    "labels": {
+      "hours": "Heures gagnées",
+      "errors": "Taux d'erreur manuelle",
+      "auto": "Part automatisée",
+      "override": "Taux de contournement (une personne rejette la suggestion de l'IA)"
+    },
+    "reasonsTitle": "Les 3 principaux motifs de contournement",
+    "improveTitle": "Amélioration proposée",
+    "reasons": [
+      {
+        "r": "Mauvais compte pour des prestations à usages multiples",
+        "n": "38%",
+        "fix": "Ajouter une règle de compte par fournisseur et centre de coûts."
+      },
+      {
+        "r": "Le taux suggéré n'était pas celui de la date de livraison",
+        "n": "27%",
+        "fix": "Utiliser strictement le taux moyen de la BNS à la date de livraison."
+      },
+      {
+        "r": "Fournisseur rapproché d'un fournisseur au nom similaire",
+        "n": "21%",
+        "fix": "Rapprocher les fournisseurs uniquement par identifiant fiscal, jamais par nom."
+      }
+    ],
+    "months": [
+      "Juin",
+      "Juil.",
+      "Août",
+      "Sept.",
+      "Oct.",
+      "Nov."
+    ]
+  },
+  "help": {
+    "title": "Mode d'emploi : factures fournisseurs",
+    "lead": "Six étapes à travers la démo. Chaque étape ouvre l'écran correspondant.",
+    "steps": [
+      {
+        "t": "Examiner la réception",
+        "d": "Voyez combien de factures sont arrivées pour chaque client et par quel canal (SEF, PDF, scan)."
+      },
+      {
+        "t": "Voir comment l'IA lit",
+        "d": "Choisissez un exemple et regardez les champs extraits. Un champ inférieur à 75 % est signalé."
+      },
+      {
+        "t": "Examiner les contrôles",
+        "d": "Des règles contrôlent l'identifiant fiscal, la TVA, les doublons, SEF et le bon de commande. Une coche signifie réussi."
+      },
+      {
+        "t": "Décider des exceptions",
+        "d": "Lisez la suggestion et le motif, puis cliquez sur Approuver ou Rejeter. Rien n'est comptabilisé sans approbation."
+      },
+      {
+        "t": "Vérifier le résultat et le journal",
+        "d": "Consultez le temps gagné, l'impact depuis la mise en production et le journal des décisions."
+      },
+      {
+        "t": "Exporter",
+        "d": "Sur l'écran Résultat, cliquez sur \"Exporter vers Excel (CSV)\" pour obtenir un fichier séparé par des points-virgules."
+      }
+    ],
+    "cheat": [
+      [
+        "Couleurs de confiance",
+        "vert à partir de 90 %, bleu 75–89 %, orange en dessous de 75 % (part à une personne)"
+      ],
+      [
+        "Symboles de contrôle",
+        "✓ réussi, ✗ échoué, ! à vérifier, – non applicable"
+      ],
+      [
+        "Approuver / Rejeter",
+        "Approuver accepte la suggestion, Rejeter la laisse en attente"
+      ],
+      [
+        "Annuler",
+        "Remet la décision en attente ; l'annulation est consignée"
+      ],
+      [
+        "Export",
+        "CSV avec points-virgules, s'ouvre dans Excel"
+      ],
+      [
+        "Échéance",
+        "Déclaration de TVA à rendre le 15 déc. 2026"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Que faire quand l'IA a un doute ?",
+        "a": "Un élément dont le niveau de confiance est inférieur à 75 % est signalé et n'est jamais comptabilisé seul. Ouvrez le document d'origine, comparez le champ, puis approuvez, corrigez ou rejetez. Si vous ne pouvez pas décider, laissez l'élément en attente et assignez-le au client ou au conseiller fiscal."
+      },
+      {
+        "q": "Comment annuler une approbation ?",
+        "a": "Sur la carte d'exception, cliquez sur \"Annuler\" à côté de l'étiquette \"Approuvé\". L'élément repasse en attente et l'annulation est inscrite au journal des décisions."
+      },
+      {
+        "q": "L'IA peut-elle comptabiliser une facture toute seule ?",
+        "a": "Non. L'IA ne fait que suggérer ; un comptable approuve chaque écriture."
+      },
+      {
+        "q": "Où voir qui a approuvé quoi ?",
+        "a": "Sur l'écran Résultat, dans le journal des décisions : heure, utilisateur, client et facture."
+      },
+      {
+        "q": "Pourquoi les factures SEF ne sont-elles pas envoyées à l'IA ?",
+        "a": "Elles sont lues directement depuis le XML, donc exactes sans IA."
+      }
+    ]
+  },
+  "raiTitle": "Utilisation responsable de l'IA"
+}

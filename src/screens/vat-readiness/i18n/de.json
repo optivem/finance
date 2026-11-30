@@ -1,0 +1,338 @@
+{
+  "appName": "USt-Bereitschaft",
+  "appSub": "Steuerberatung · Automatisierungs-Demo",
+  "steps": ["Mandanten", "SEF vs. Hauptbuch", "KI-Vorschläge", "Entwurf der Voranmeldung", "Ergebnis"],
+  "s1Title": "1. USt-Bereitschaft je Mandant",
+  "s1Lead": "Für November 2026 vergleichen wir je Mandant das Einkaufs- und Verkaufsjournal mit SEF. Die USt-Voranmeldung ist am 15. Dezember 2026 fällig. Jede Differenz muss geklärt sein, bevor die Voranmeldung erstellt wird.",
+  "kDiffs": "Differenzen",
+  "kReady": "Ø Bereitschaft",
+  "kDeadline": "Abgabefrist",
+  "overviewTitle": "Mandanten und USt-Zeitraum",
+  "runBtn": "Mit SEF abgleichen →",
+  "s2Title": "2. SEF vs. Hauptbuch: Abgleich nach Regeln",
+  "s2Lead": "Regeln ordnen jedes SEF-Dokument einer Buchung im Hauptbuch zu. Was nicht passt, wird zu einer Differenz von einem von sechs Typen.",
+  "rulesTitle": "Abgleichsregeln",
+  "rule1": "Schlüssel: Steuer-ID und Rechnungsnummer, ohne Leerzeichen und Bindestriche",
+  "rule2": "Betrag: Netto und USt stimmen innerhalb von 0,50 RSD überein",
+  "rule3": "Zeitraum: Leistungsdatum und Rechnungsdatum liegen im November 2026",
+  "rule4": "Duplikat: dieselbe Rechnung doppelt gebucht",
+  "rule5": "Reverse-Charge: Leistung eines ausländischen (EUR) Lieferanten ohne verbuchte USt",
+  "matchTitle": "Abgleich je Mandant",
+  "diffTitle": "Differenzen, die die Regeln nicht klären konnten",
+  "matched": "Zugeordnet",
+  "differs": "Differenzen",
+  "s3Title": "3. KI-Vorschläge zu den Differenzen",
+  "s3Lead": "Zu jeder Differenz schlägt die KI eine Lösung mit Begründung und Konfidenz vor. Die Entscheidung des Buchhalters ändert die Bereitschaft des Mandanten und die Voranmeldung im Entwurf.",
+  "guard": "Die KI bucht nichts und reicht nichts ein. Vorschläge mit einer Konfidenz unter 70% werden zur Prüfung markiert. Jede Entscheidung wird protokolliert.",
+  "suggestion": "Vorschlag",
+  "check": "Prüfen",
+  "lowWarn": "Konfidenz unter 70%: Prüfen Sie den Beleg, bevor Sie entscheiden.",
+  "effect": "Auswirkung auf den Entwurf",
+  "effIn": "Vorsteuer",
+  "effOut": "Umsatzsteuer",
+  "effNone": "keine Auswirkung auf die Zahlen",
+  "and": "und",
+  "s4Title": "4. Entwurf der USt-Voranmeldung je Mandant",
+  "s4Lead": "Eine vereinfachte PPPDV-Zusammenfassung und die wichtigsten POPDV-Felder, berechnet aus dem Hauptbuch und Ihren Entscheidungen.",
+  "draftBanner": "Entwurf zur Prüfung, nie eingereicht. Die Feldbezeichnungen sind für die Demo vereinfacht.",
+  "pppdv": "PPPDV-Zusammenfassung (Entwurf)",
+  "popdv": "POPDV-Hauptfelder (Entwurf)",
+  "rowOut": "Umsatzsteuer",
+  "rowIn": "Vorsteuer (Abzug)",
+  "rowNet": "USt-Zahllast (minus = Erstattung)",
+  "asBooked": "Wie gebucht",
+  "draft": "Entwurf nach Entscheidungen",
+  "box": "Feld",
+  "descr": "Beschreibung",
+  "base": "Bemessungsgrundlage",
+  "vat": "USt",
+  "b32": "Lieferungen zum Normalsatz (20%)",
+  "b34": "Lieferungen zum ermäßigten Satz (10%)",
+  "b36": "Umsatzsteuer gesamt (3.2 + 3.4 + 3a)",
+  "b3a": "Leistungen aus dem Ausland, Leistungsempfänger schuldet die USt",
+  "b8a": "Inlandseinkäufe, Normalsatz (20%)",
+  "b8g": "Inlandseinkäufe, ermäßigter Satz (10%)",
+  "b8e": "Leistungen aus dem Ausland, Abzug der geschuldeten USt",
+  "b9": "Vorsteuer gesamt (8a + 8g + 8e)",
+  "s5Title": "5. Ergebnis",
+  "s5Lead": "Die Wirkung für die gesamte Kanzlei: Bereitschaft je Mandant, eingesparte Zeit und ein prüfungsfähiges Entscheidungsprotokoll.",
+  "kDiffsAll": "Differenzen",
+  "kApproved": "KI-Vorschläge freigegeben",
+  "kOpen": "Zur manuellen Bearbeitung",
+  "kCheck": "Zur Prüfung markiert",
+  "timeTitle": "Zeit je Mandant und Monat",
+  "timeManual": "Manueller Abgleich",
+  "timeNote": "Schätzung für die Demo: 2.5 Min. je Rechnung von Hand, gegenüber Regeln, Prüfung der Differenzen und einem Entwurf.",
+  "readyTitle": "Bereitschaft je Mandant",
+  "caughtTitle": "Vor der Einreichung erkannte Risiken",
+  "auditLead": "Jede Entscheidung wird protokolliert: Zeit, Benutzer, Mandant und Beleg. Die KI bucht oder reicht nie von sich aus ein.",
+  "auditEmpty": "Noch keine Entscheidungen. Geben Sie auf dem Bildschirm KI-Vorschläge einen Vorschlag frei oder lehnen Sie ihn ab.",
+  "undone": "Rückgängig gemacht",
+  "needTitle": "Vom Bedarf zur Anforderung",
+  "needNeed": "Fachlicher Bedarf",
+  "needStories": "User Stories",
+  "gGiven": "Gegeben",
+  "gWhen": "Wenn",
+  "gThen": "Dann",
+  "needIn": "Eingaben",
+  "needOut": "Ausgaben",
+  "needLayout": "Layout der ERP-Buchungsdatei (CSV, UTF-8, Trennzeichen ;)",
+  "fldName": "Feld",
+  "fldType": "Typ",
+  "fldEx": "Beispiel",
+  "needReplaces": "Ersetzt",
+  "aiSetTitle": "Wie die KI aufgesetzt und getestet wird",
+  "promptTitle": "Die Anweisung, die der KI-Schritt erhält",
+  "testTitle": "Vor dem Go-live getestet",
+  "testNote": "Offline-Test mit historischen Fällen, kein Live-Modell. Die Fälle sind erfunden.",
+  "tCases": "Fälle im Testdatensatz",
+  "tAcc": "Genauigkeit gegenüber der Entscheidung des Buchhalters",
+  "tCorrect": "Richtig",
+  "tFP": "Falsch positive (markiert, aber in Ordnung)",
+  "tFN": "Falsch negative (übersehen)",
+  "impactTitle": "Wirkung seit dem Go-live",
+  "impactNote": "Juni bis November 2026, erfundene Zahlen für die Demo.",
+  "impReasons": "Häufigste Gründe, warum eine Person einen KI-Vorschlag ablehnt",
+  "impReason": "Grund",
+  "impCount": "Anzahl",
+  "impFix": "Vorgeschlagene Verbesserung",
+  "help": {
+    "title": "So nutzen Sie diese Demo",
+    "lead": "Sechs Schritte von der Mandantenübersicht bis zum Export. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      { "t": "Mandantenübersicht öffnen", "d": "Sehen Sie jeden Mandanten, den USt-Zeitraum, die Frist und wie weit die Voranmeldung vorbereitet ist." },
+      { "t": "SEF-Abgleich starten", "d": "Regeln ordnen jedes SEF-Dokument einer Buchung im Hauptbuch zu. Der Rest wird zu Differenzen." },
+      { "t": "Jeden KI-Vorschlag prüfen", "d": "Lesen Sie Begründung und Konfidenz und geben Sie dann frei oder lehnen Sie ab. Positionen unter 70% sind markiert." },
+      { "t": "Entwurf der Voranmeldung prüfen", "d": "PPPDV und POPDV folgen Ihren Entscheidungen. Der Entwurf wird nie eingereicht." },
+      { "t": "Ergebnis lesen", "d": "Sehen Sie die eingesparte Zeit, die erkannten Risiken und das Entscheidungsprotokoll." },
+      { "t": "Nach Excel exportieren", "d": "Nutzen Sie die Export-Schaltfläche auf dem Ergebnisbildschirm. Die CSV-Datei öffnet sich in Excel mit dem Trennzeichen ;." }
+    ],
+    "cheat": [
+      ["Frist", "Die USt-Voranmeldung für November 2026 ist am 15. Dezember 2026 fällig."],
+      ["Konfidenz", "70% oder mehr: normal. Unter 70%: zuerst den Beleg prüfen."],
+      ["Freigeben", "Übernimmt den Vorschlag in den Entwurf und schreibt eine Zeile ins Entscheidungsprotokoll."],
+      ["Ablehnen", "Lässt die Position wie gebucht. Sie bleibt zur manuellen Bearbeitung offen."],
+      ["Rückgängig", "Nimmt eine Entscheidung zurück. Auch das wird protokolliert."],
+      ["Entwurf", "Die Voranmeldung ist ein Entwurf zur Prüfung und wird nie aus diesem Tool eingereicht."],
+      ["Export", "CSV mit den Differenzen, den Zahlen des Entwurfs und dem Entscheidungsprotokoll."]
+    ],
+    "faq": [
+      { "q": "Was tue ich, wenn die KI unsicher ist?", "a": "Positionen mit einer Konfidenz unter 70% sind markiert. Öffnen Sie den Beleg, prüfen Sie den Punkt aus der Begründung (zum Beispiel das Lieferdatum oder die Lieferscheine) und geben Sie dann frei, lehnen Sie ab oder fragen Sie den Mandanten. Geben Sie eine markierte Position nie frei, ohne den Beleg anzusehen." },
+      { "q": "Wie mache ich eine Freigabe rückgängig?", "a": "Klicken Sie auf dem Bildschirm KI-Vorschläge neben der Entscheidung auf Rückgängig. Die Voranmeldung im Entwurf und die Bereitschaft kehren zu den gebuchten Zahlen zurück, und das Rückgängigmachen wird dem Entscheidungsprotokoll hinzugefügt." },
+      { "q": "Reicht die KI die Voranmeldung ein?", "a": "Nein. Die KI schlägt nur vor. Der Entwurf ist als Entwurf gekennzeichnet, und eine Person reicht die Voranmeldung außerhalb dieser Demo ein." },
+      { "q": "Wo sehe ich, wer was entschieden hat?", "a": "Auf dem Ergebnisbildschirm im Entscheidungsprotokoll: Zeit, Benutzer, Mandant und Beleg. Der CSV-Export enthält es ebenfalls." },
+      { "q": "Warum sehe ich eine Differenz, die meiner Meinung nach in Ordnung ist?", "a": "Die Regeln sind streng. Lehnen Sie den Vorschlag ab; die Position bleibt wie gebucht und zählt als offen zur manuellen Bearbeitung." }
+    ]
+  },
+  "cols": {
+    "client": "Mandant",
+    "period": "USt-Zeitraum",
+    "deadline": "Frist",
+    "ledger": "Belege im Hauptbuch",
+    "sef": "SEF-Dokumente",
+    "diffs": "Differenzen",
+    "ready": "Bereitschaft",
+    "doc": "Beleg",
+    "sefAmt": "SEF (netto / USt)",
+    "ledAmt": "Hauptbuch (netto / USt)",
+    "type": "Differenztyp",
+    "matched": "Zugeordnet",
+    "differs": "Differenzen"
+  },
+  "period": "November 2026",
+  "deadlineVal": "15. Dez. 2026",
+  "missing": "keine",
+  "types": {
+    "ml": "Fehlt im Hauptbuch",
+    "ms": "Fehlt in SEF",
+    "dup": "Duplikat",
+    "mm": "Abweichung bei Betrag / USt",
+    "wp": "Falscher Zeitraum",
+    "rc": "Reverse-Charge (EUR-Lieferant)"
+  },
+  "openNote": "{{o}} von {{n}} Differenzen dieses Mandanten sind noch nicht freigegeben. Diese Positionen stehen im Entwurf wie gebucht.",
+  "openNoteNone": "Alle Differenzen dieses Mandanten sind durch Freigabe geklärt.",
+  "perMonth": "Rund {{h}} Std. Zeitersparnis pro Monat für die Kanzlei, im Schnitt {{avg}} Std. je Mandant.",
+  "tThr": "Unter {{n}}% Konfidenz geht eine Position zur Prüfung an eine Person.",
+  "ins": {
+    "diffsLabel": "Differenzen",
+    "diffsText": "{{all}} Differenzen bei {{hit}} Mandanten, {{open}} noch offen; {{miss}} davon sind Rechnungen in SEF, die nie gebucht wurden.",
+    "bAll": "Alle Differenzen",
+    "bOpen": "Noch offen",
+    "bMiss": "In SEF, nicht gebucht",
+    "bHit": "Mandanten mit Differenzen",
+    "readyLabel": "Ø Bereitschaft",
+    "readyText": "Die durchschnittliche Bereitschaft beträgt {{avg}}%; bei den meisten Mandanten ist fast jede Rechnung zugeordnet, die Differenzen konzentrieren sich auf wenige.",
+    "bAvg": "Durchschnitt"
+  },
+  "diffs": {
+    "d1": {
+      "suggestion": "Rechnung im November buchen und die Vorsteuer abziehen.",
+      "reason": "Am 18. Nov. über SEF eingegangen, datiert 17. Nov. Keine Buchung zu dieser Steuer-ID und Nummer gefunden."
+    },
+    "d2": {
+      "suggestion": "Zweite Buchung stornieren und die behalten, die zu SEF passt.",
+      "reason": "Doppelt gebucht: einmal aus SEF, einmal aus einer E-Mail-PDF mit der Nummer 'SV 3391'. Auch eine Teillieferung könnte zwei Buchungen erklären, prüfen Sie daher die Lieferscheine."
+    },
+    "d3": {
+      "suggestion": "Auf Dezember verschieben; kein Vorsteuerabzug in der USt-Voranmeldung für November.",
+      "reason": "Rechnung datiert 3. Dez., aber im November gebucht. Die Ware wurde am 29. Nov. geliefert, der Steuerzeitpunkt könnte also der November sein. Eine Person muss entscheiden."
+    },
+    "d4": {
+      "suggestion": "Hauptbuch auf den SEF-Betrag korrigieren: netto 1.240.000 und USt 124.000.",
+      "reason": "Beim Buchen Ziffern vertauscht (1.420.000 statt 1.240.000). Die USt von 10% entspricht dem SEF-Dokument."
+    },
+    "d5": {
+      "suggestion": "Vorsteuerabzug zurückhalten, bis der Lieferant die SEF-E-Rechnung ausstellt.",
+      "reason": "Aus einer PDF gebucht, aber in SEF existiert keine E-Rechnung. Für die Vorsteuer ist eine Rechnung in SEF nötig. Bitten Sie den Lieferanten, sie auszustellen."
+    },
+    "d6": {
+      "suggestion": "Reverse-Charge buchen: Umsatzsteuer 28.128 RSD und derselbe Betrag als Vorsteuer.",
+      "reason": "Hosting-Leistung eines EUR-Lieferanten (1.200 EUR zu 117,20), ohne USt als Aufwand gebucht. Der Mandant schuldet die Umsatzsteuer und kann sie als Vorsteuer abziehen, die Zahllast ändert sich also nicht."
+    },
+    "d7": {
+      "suggestion": "Ausgangsrechnung buchen; die Umsatzsteuer von 10% wird in die Voranmeldung aufgenommen.",
+      "reason": "Beherbergungsrechnung am 24. Nov. über SEF ausgestellt. Nicht im Verkaufsjournal."
+    },
+    "d8": {
+      "suggestion": "USt im Hauptbuch auf 42.000 (20%) korrigieren.",
+      "reason": "Mit 10% USt gebucht, aber das SEF-Dokument zeigt für diese Leistung den Normalsatz von 20%."
+    },
+    "d9": {
+      "suggestion": "Auf Dezember verschieben und die Vorsteuer von 370.000 aus der Voranmeldung für November entfernen.",
+      "reason": "Rechnung datiert 1. Dez., im November gebucht. Die Lieferung am 28. Nov. kann den Steuerzeitpunkt in den November legen. Hoher Betrag, daher sollte eine Person bestätigen."
+    },
+    "d10": {
+      "suggestion": "Vorsteuerabzug zurückhalten, bis die E-Rechnung in SEF erscheint.",
+      "reason": "Aus einer eingescannten Papierrechnung gebucht. SEF hat keine passende E-Rechnung zu diesem Lieferanten und dieser Nummer."
+    },
+    "d11": {
+      "suggestion": "Zweite Buchung stornieren.",
+      "reason": "Gleicher Lieferant, gleiche Nummer und gleicher Betrag zweimal gebucht, im Abstand von 5 Tagen. Zwei Lieferungen mit identischen Beträgen sind möglich, prüfen Sie daher die Lieferscheine."
+    },
+    "d12": {
+      "suggestion": "USt im Hauptbuch auf 146.000 korrigieren.",
+      "reason": "Mit 10% USt statt 20% gebucht. SEF zeigt 146.000 auf einen Nettobetrag von 730.000."
+    },
+    "d13": {
+      "suggestion": "Rechnung im November buchen und die Vorsteuer abziehen.",
+      "reason": "Seit 26. Nov. in SEF, ein unterschriebener Lieferschein liegt vor. Noch nicht im Hauptbuch."
+    },
+    "d14": {
+      "suggestion": "Reverse-Charge buchen: Umsatzsteuer 79.696 RSD und derselbe Betrag als Vorsteuer.",
+      "reason": "Kalibrierung von Geräten durch einen EUR-Lieferanten (3.400 EUR zu 117,20), ohne USt gebucht. Die Umsatzsteuer wird geschuldet und ist abziehbar, die Zahllast ändert sich also nicht."
+    },
+    "d15": {
+      "suggestion": "Umsatzsteuer im Hauptbuch auf 115.000 (10%) korrigieren.",
+      "reason": "Arzneimittel werden mit 10% besteuert, das Hauptbuch hat 20% verwendet. Die SEF-Rechnung zeigt 115.000."
+    },
+    "d16": {
+      "suggestion": "Auf Oktober verschieben und prüfen, ob die Voranmeldung für Oktober korrigiert werden muss.",
+      "reason": "Rechnung datiert 28. Okt., aber im November gebucht. Umsatzsteuer im falschen Monat ist ein Risiko. Die Voranmeldung für Oktober ist möglicherweise bereits eingereicht."
+    }
+  },
+  "flow": [
+    "Auslöser: Wiederholung am 1. Werktag des Monats",
+    "Schleife: für jeden Mandanten",
+    "Hauptbuch- und POPDV-Daten (ERP) und die SEF-Dokumente abrufen",
+    "Regelprüfungen: Steuer-ID, Rechnungsnummer, Betrag und Zeitraum (Power-Automate-Ausdrücke)",
+    "KI-Schritt: erklärt jede Auffälligkeit und gibt eine Konfidenz an (Claude)",
+    "Freigabeschritt: der Steuerberater gibt frei oder lehnt ab (Teams)",
+    "Entscheidung ins Entscheidungsprotokoll schreiben (SharePoint-Liste)",
+    "Mandantenverantwortlichen benachrichtigen (Teams-Nachricht)"
+  ],
+  "rai": [
+    "Die KI bucht oder reicht nie eine Voranmeldung ein, sie schlägt nur vor.",
+    "Jeder Vorschlag hat eine Begründung und eine Konfidenz.",
+    "Unter 70% Konfidenz wird ein Vorschlag zur Prüfung des Belegs markiert.",
+    "Jede Entscheidung wird protokolliert: wer, wann, was.",
+    "Der Entwurf ist klar gekennzeichnet und wird nie aus diesem Tool eingereicht."
+  ],
+  "need": {
+    "need": "Jeden Monat gleichen Buchhalter das Hauptbuch jedes Mandanten von Hand mit SEF ab; die Differenzen sollten durch Regeln gefunden werden, die KI sollte eine Lösung vorschlagen, und ein Buchhalter sollte immer die Entscheidung treffen.",
+    "stories": [
+      {
+        "s": "Als Buchhalter möchte ich jede Differenz zwischen SEF und Hauptbuch je Mandant sehen.",
+        "g": "ein Mandant hat Rechnungen in SEF und im Hauptbuch für November",
+        "w": "ich den Abgleich starte",
+        "t": "sehe ich die zugeordneten Belege und eine Liste der Differenzen mit ihrem Typ"
+      },
+      {
+        "s": "Als Buchhalter möchte ich einen Lösungsvorschlag mit Begründung und Konfidenz.",
+        "g": "es eine Differenz gibt",
+        "w": "ich die KI-Vorschläge öffne",
+        "t": "zeigt jeder Vorschlag eine Begründung, die Auswirkung auf den Entwurf und eine Konfidenz"
+      },
+      {
+        "s": "Als Buchhalter möchte ich, dass Positionen mit niedriger Konfidenz von einer Person geprüft werden.",
+        "g": "die Konfidenz unter 70% liegt",
+        "w": "der Vorschlag angezeigt wird",
+        "t": "ist er markiert, damit der Beleg geprüft wird, bevor ich entscheide"
+      },
+      {
+        "s": "Als Steuerberater möchte ich einen Entwurf der Voranmeldung, der sich mit den Entscheidungen ändert.",
+        "g": "ich einen Vorschlag freigebe",
+        "w": "ich den Entwurf der Voranmeldung öffne",
+        "t": "spiegeln die PPPDV- und POPDV-Felder die freigegebene Änderung wider, und der Entwurf wird nie eingereicht"
+      },
+      {
+        "s": "Als Prüfer möchte ich ein Protokoll jeder Entscheidung.",
+        "g": "ein Buchhalter einen Vorschlag freigibt, ablehnt oder rückgängig macht",
+        "w": "ich das Ergebnis öffne",
+        "t": "sehe ich Zeit, Benutzer, Mandant und Beleg"
+      }
+    ],
+    "inputs": [
+      "Einkaufs- und Verkaufsjournal je Mandant (ERP-Export)",
+      "SEF-Dokumente für den Zeitraum",
+      "Stammdaten: Steuer-IDs, USt-Sätze"
+    ],
+    "outputs": [
+      "Liste der Differenzen mit einem KI-Vorschlag",
+      "Entwurf PPPDV und POPDV",
+      "Buchungsdatei für das ERP",
+      "Entscheidungsprotokoll"
+    ],
+    "replaces": "Ersetzt die Excel-Arbeitsmappe \"USt-Kontrolle\", Blatt \"Differenzen\", Spalten A–G: Mandant, Rechnung, SEF-Betrag, Hauptbuch-Betrag, Differenz, Anmerkung, Status."
+  },
+  "prompt": "Sie unterstützen einen Steuerbuchhalter, der in Serbien eine USt-Voranmeldung erstellt. Sie erhalten eine Differenz zwischen SEF und dem Hauptbuch des Mandanten: beide Beträge, den Lieferanten, die Daten und den Differenztyp. Schlagen Sie eine Lösung in einem Satz vor, begründen Sie sie in höchstens zwei Sätzen und geben Sie eine Konfidenz von 0 bis 100 an. Wenn die Belege die Frage nicht klären, sagen Sie, was zu prüfen ist, und geben Sie eine Konfidenz unter 70 an. Buchen Sie nie, reichen Sie nie ein, ändern Sie nie einen Beleg. Der Buchhalter entscheidet.",
+  "impact": {
+    "months": ["Jun.", "Jul.", "Aug.", "Sep.", "Okt.", "Nov."],
+    "metrics": {
+      "hours": "Eingesparte Stunden pro Monat",
+      "err": "Quote manueller Fehler",
+      "auto": "Automatisierter Anteil",
+      "ovr": "Übersteuerungsquote (eine Person lehnt die KI ab)"
+    },
+    "reasons": [
+      { "reason": "Das Lieferdatum, nicht das Rechnungsdatum, bestimmt den USt-Zeitraum", "fix": "Das Datum des Lieferscheins in die KI-Eingabe aufnehmen" },
+      { "reason": "Der Lieferant schreibt Rechnungsnummern in einem anderen Format", "fix": "Rechnungsnummern vor dem Abgleich normalisieren" },
+      { "reason": "Der Betrag liegt innerhalb der Rundungstoleranz", "fix": "Die Toleranzregel von 0,50 RSD mit dem Senior-Buchhalter überprüfen" }
+    ]
+  },
+  "sectors": {
+    "c1": "Landwirtschaft",
+    "c2": "Gesundheitswesen",
+    "c3": "Gastgewerbe",
+    "c4": "Energie",
+    "c5": "Bauwesen",
+    "c6": "Pharma"
+  },
+  "privacy": {
+    "title": "Datenschutz: was die KI sieht",
+    "leaves": "Was die Kanzlei verlässt",
+    "leavesText": "Nur pseudonymisierte Felder gehen an den KI-Schritt. Quelldokumente, Bankdateien und Hauptbücher bleiben in den Systemen der Kanzlei.",
+    "masked": "Vor dem KI-Schritt maskiert",
+    "where": "Wo es läuft",
+    "whereText": "Im eigenen Cloud-Tenant der Kanzlei in der EU. KI-Eingaben werden nicht gespeichert und nicht für Trainings verwendet.",
+    "retention": "Aufbewahrung",
+    "retentionText": "Das Entscheidungsprotokoll wird für die gesetzliche Aufbewahrungsfrist aufbewahrt und danach gelöscht.",
+    "access": "Wer das Entscheidungsprotokoll sehen kann",
+    "accessText": "Der Mandantenverantwortliche und der Prüfer. Der Mandant erhält auf Anfrage einen Export.",
+    "rule": "Die KI bucht nie. Jede Buchung wird von einer Person freigegeben und protokolliert.",
+    "f": {
+      "name": "Namen von Personen und Unternehmen → ein Code",
+      "pib": "Steuer-IDs (PIB, JMBG) → ein Code"
+    }
+  }
+}

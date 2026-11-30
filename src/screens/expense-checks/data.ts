@@ -1,5 +1,5 @@
 // Expense report checks: typed data. All data is invented, including the allowance limit and the mileage rate.
-// Text lives in i18n/en.json and i18n/sr.json. Clients come from src/lib/clients.ts and are referred to by id.
+// Text lives in i18n/{en,de,fr,sr}.json. Clients come from src/lib/clients.ts and are referred to by id.
 import { CLIENTS, type ClientId } from "@/lib/clients";
 
 export const ALLOW_LIMIT = 3000; // RSD per day, "tax-free" limit in this demo
@@ -32,13 +32,13 @@ const PLAN: [number, Kind][][] = [
 export type Sugg = "business" | "private" | "unclear";
 export type AiKey = "aiP1" | "aiP2" | "aiP3" | "aiG" | "aiU" | "aiB";
 // Lines the AI looks at: description, amount, its suggestion, confidence (invented).
-const AI_LINES: Record<AiKey, { en: string; sr: string; amount: number; sugg: Sugg; conf: number }> = {
-  aiP1: { en: "Pharmacy purchase", sr: "Kupovina u apoteci", amount: 1890, sugg: "private", conf: 88 },
-  aiP2: { en: "Supermarket, household items", sr: "Supermarket, kućne potrepštine", amount: 3240, sugg: "private", conf: 91 },
-  aiP3: { en: "Family restaurant, table for four", sr: "Porodični restoran, sto za četvoro", amount: 5800, sugg: "private", conf: 79 },
-  aiG: { en: "Gift shop", sr: "Prodavnica poklona", amount: 2600, sugg: "unclear", conf: 58 },
-  aiU: { en: "Miscellaneous purchase, no description", sr: "Razna kupovina, bez opisa", amount: 1420, sugg: "unclear", conf: 52 },
-  aiB: { en: "Printing and office supplies", sr: "Štampa i kancelarijski materijal", amount: 1150, sugg: "business", conf: 66 },
+const AI_LINES: Record<AiKey, { en: string; de: string; fr: string; sr: string; amount: number; sugg: Sugg; conf: number }> = {
+  aiP1: { en: "Pharmacy purchase", de: "Einkauf in der Apotheke", fr: "Achat en pharmacie", sr: "Kupovina u apoteci", amount: 1890, sugg: "private", conf: 88 },
+  aiP2: { en: "Supermarket, household items", de: "Supermarkt, Haushaltswaren", fr: "Supermarché, articles ménagers", sr: "Supermarket, kućne potrepštine", amount: 3240, sugg: "private", conf: 91 },
+  aiP3: { en: "Family restaurant, table for four", de: "Familienrestaurant, Tisch für vier", fr: "Restaurant familial, table pour quatre", sr: "Porodični restoran, sto za četvoro", amount: 5800, sugg: "private", conf: 79 },
+  aiG: { en: "Gift shop", de: "Geschenkeladen", fr: "Boutique de cadeaux", sr: "Prodavnica poklona", amount: 2600, sugg: "unclear", conf: 58 },
+  aiU: { en: "Miscellaneous purchase, no description", de: "Sonstiger Einkauf, ohne Beschreibung", fr: "Achat divers, sans description", sr: "Razna kupovina, bez opisa", amount: 1420, sugg: "unclear", conf: 52 },
+  aiB: { en: "Printing and office supplies", de: "Druck und Büromaterial", fr: "Impression et fournitures de bureau", sr: "Štampa i kancelarijski materijal", amount: 1150, sugg: "business", conf: 66 },
 };
 
 function rng(seed: number) {
@@ -49,7 +49,7 @@ function rng(seed: number) {
 export interface AiInfo { key: AiKey; sugg: Sugg; conf: number }
 export type LineType = "allow" | "hotel" | "km" | "meal" | "other";
 export interface Line {
-  id: string; order: Order; client: ClientId; type: LineType; d: number; en: string; sr: string; amount: number; receipt: boolean;
+  id: string; order: Order; client: ClientId; type: LineType; d: number; en: string; de: string; fr: string; sr: string; amount: number; receipt: boolean;
   days?: number; rate?: number; nights?: number; night?: number; km?: number; ai?: AiInfo; rflags: Flag[];
 }
 export interface Order { id: string; client: ClientId; t: number; who: string; city: string; km1: number; d0: number; d1: number; nights: number; days: number; lines: Line[] }
@@ -70,26 +70,26 @@ CLIENTS.forEach((c, ci) => {
       o.lines.push(l); LINES.push(l); return l;
     };
     const rate = plan.includes("allow") ? 3400 + 100 * (ci % 3) : 2400 + 200 * ((ci + t) % 3);
-    add({ type: "allow", d: d0, en: `Daily allowance, ${days} days`, sr: `Dnevnice, ${days} dana`, days, rate, amount: days * rate, receipt: false });
+    add({ type: "allow", d: d0, en: `Daily allowance, ${days} days`, de: `Tagegeld, ${days} Tage`, fr: `Indemnité journalière, ${days} jours`, sr: `Dnevnice, ${days} dana`, days, rate, amount: days * rate, receipt: false });
     const night = plan.includes("policy") ? pol.hotelCap + 2100 : pol.hotelCap - 1500 - 250 * ((ci + t) % 3);
-    add({ type: "hotel", d: d0, en: `Hotel, ${nights} ${nights === 1 ? "night" : "nights"}`, sr: `Hotel, ${nights} ${nights === 1 ? "noć" : "noći"}`, nights, night, amount: night * nights, receipt: true });
+    add({ type: "hotel", d: d0, en: `Hotel, ${nights} ${nights === 1 ? "night" : "nights"}`, de: `Hotel, ${nights} ${nights === 1 ? "Nacht" : "Nächte"}`, fr: `Hôtel, ${nights} ${nights === 1 ? "nuit" : "nuits"}`, sr: `Hotel, ${nights} ${nights === 1 ? "noć" : "noći"}`, nights, night, amount: night * nights, receipt: true });
     if (t % 2 === 0) {
       const km = city[1] * 2, kr = plan.includes("km") ? 31 : 22;
-      add({ type: "km", d: d0, en: `Private car, ${km} km`, sr: `Privatni automobil, ${km} km`, km, rate: kr, amount: km * kr, receipt: false });
+      add({ type: "km", d: d0, en: `Private car, ${km} km`, de: `Privat-Pkw, ${km} km`, fr: `Voiture personnelle, ${km} km`, sr: `Privatni automobil, ${km} km`, km, rate: kr, amount: km * kr, receipt: false });
     } else {
-      add({ type: "other", d: d0, en: "Train tickets", sr: "Karte za voz", amount: 1800 + Math.round(r() * 24) * 100, receipt: true });
+      add({ type: "other", d: d0, en: "Train tickets", de: "Zugfahrkarten", fr: "Billets de train", sr: "Karte za voz", amount: 1800 + Math.round(r() * 24) * 100, receipt: true });
     }
     const meal = pol.mealCap - 700 - 100 * Math.round(r() * 3);
-    const m1 = add({ type: "meal", d: Math.min(d0 + 1, o.d1), en: "Business lunch", sr: "Poslovni ručak", amount: meal, receipt: true });
-    if (plan.includes("dup")) add({ type: "meal", d: m1.d, en: "Business lunch", sr: "Poslovni ručak", amount: meal, receipt: true });
-    if (plan.includes("missing")) add({ type: "other", d: Math.min(d0 + 1, o.d1), en: "Meal on the road", sr: "Obrok na putu", amount: 2100, receipt: false });
+    const m1 = add({ type: "meal", d: Math.min(d0 + 1, o.d1), en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d'affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
+    if (plan.includes("dup")) add({ type: "meal", d: m1.d, en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d'affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
+    if (plan.includes("missing")) add({ type: "other", d: Math.min(d0 + 1, o.d1), en: "Meal on the road", de: "Mahlzeit unterwegs", fr: "Repas en déplacement", sr: "Obrok na putu", amount: 2100, receipt: false });
     if (plan.includes("outside")) {
       const after = o.d1 + 2 <= 30;
-      add({ type: "other", d: after ? o.d1 + 2 : o.d0 - 1, en: "Taxi", sr: "Taksi", amount: 1650, receipt: true });
+      add({ type: "other", d: after ? o.d1 + 2 : o.d0 - 1, en: "Taxi", de: "Taxi", fr: "Taxi", sr: "Taksi", amount: 1650, receipt: true });
     }
     plan.filter((k): k is AiKey => k in AI_LINES).forEach((k) => {
       const a = AI_LINES[k];
-      add({ type: "other", d: Math.min(d0 + 1, o.d1), en: a.en, sr: a.sr, amount: a.amount, receipt: true, ai: { key: k, sugg: a.sugg, conf: a.conf } });
+      add({ type: "other", d: Math.min(d0 + 1, o.d1), en: a.en, de: a.de, fr: a.fr, sr: a.sr, amount: a.amount, receipt: true, ai: { key: k, sugg: a.sugg, conf: a.conf } });
     });
     ORDERS.push(o);
   }

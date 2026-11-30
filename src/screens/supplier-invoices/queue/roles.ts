@@ -1,3 +1,4 @@
+import { localeOf } from "@/i18n";
 // Invented roles and approval limits (#27). Port of app/shared/roles.js: the chosen "Try it as" role lives in
 // localStorage under the same key ("demo-role"), so the vanilla roles page and these screens agree.
 import { useEffect, useState } from "react";
@@ -47,7 +48,7 @@ export function check(role: Role, action: "approve" | "decide", amount = 0): { o
   return p.post || p.approve ? { ok: true, why: null } : { ok: false, why: "decide" };
 }
 
-const money = (n: number, lang: Lang) => new Intl.NumberFormat(lang === "sr" ? "sr-Cyrl-RS" : "en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+const money = (n: number, lang: Lang) => new Intl.NumberFormat(localeOf(lang), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
 
 /** Visible reason for a failed check. */
 export function reason(role: Role, why: RefusalWhy | null, lang: Lang): string {

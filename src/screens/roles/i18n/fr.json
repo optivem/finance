@@ -1,0 +1,44 @@
+{
+  "title": "Rôles et plafonds d'approbation",
+  "lead": "Qui peut faire quoi dans les démos financières. Les rôles et le plafond sont fictifs, et l'assistant IA n'a aucun droit d'approbation.",
+  "note": "Le rôle choisi n'est conservé que dans ce navigateur. Les factures fournisseur et le rapprochement bancaire le lisent, ce qui vous permet de voir ce que chaque rôle peut ou ne peut pas faire.",
+  "helpSum": "Comment lire cette page",
+  "matrixTitle": "Rôles par action",
+  "help": [
+    "Chaque ligne est un rôle, chaque colonne une action. Une coche signifie que le rôle peut l'effectuer ; une croix, qu'il ne le peut pas.",
+    "L'approbation d'un paiement a un plafond par paiement. Au-delà, un second approbateur doit également signer.",
+    "Utilisez « Essayer en tant que », puis ouvrez une démo : les boutons que le rôle ne peut pas utiliser sont grisés avec la raison à côté, et chaque tentative refusée est inscrite dans le journal d'audit.",
+    "L'assistant IA ne fait que des suggestions. Il n'approuve jamais rien : chaque suggestion attend donc une personne."
+  ],
+  "open": "Ouvrir les factures fournisseur",
+  "open2": "Ouvrir le rapprochement bancaire",
+  "aiNote": "L'assistant IA n'a aucun droit d'approbation. Il propose des écritures et des rapprochements ; une personne ayant le bon rôle décide.",
+  "footer": "Valentina Jemuović, Optivem",
+  "names": {
+    "owner": "Associé gérant",
+    "accountant": "Comptable",
+    "approver": "Approbateur",
+    "advisor": "Conseiller en lecture seule",
+    "ai": "Assistant IA"
+  },
+  "acts": {
+    "post": "Comptabiliser une écriture",
+    "approve": "Approuver un paiement",
+    "vat": "Modifier le code TVA",
+    "export": "Exporter"
+  },
+  "desc": {
+    "owner": "Dirige le cabinet. Peut tout faire, sans plafond de paiement.",
+    "accountant": "Prépare et comptabilise les écritures, corrige les codes TVA. Ne peut pas libérer de paiements ; c'est le rôle d'un approbateur.",
+    "approver": "Libère les paiements jusqu'au plafond. Au-delà, un second approbateur doit également signer.",
+    "advisor": "Peut tout consulter et ne rien modifier.",
+    "ai": "Ne fait que des suggestions. Elle n'a aucun droit d'approbation : chaque suggestion attend donc une personne."
+  },
+  "yes": "Oui",
+  "no": "Non",
+  "unlimited": "Oui, sans plafond",
+  "upTo": "Jusqu'à {{limit}} RSD par paiement",
+  "second": "au-delà, un second approbateur",
+  "role": "Rôle",
+  "tryAs": "Essayer en tant que"
+}

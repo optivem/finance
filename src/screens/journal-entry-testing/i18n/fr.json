@@ -1,0 +1,230 @@
+{
+  "appName": "Contrôle des écritures comptables",
+  "steps": [
+    "Clients",
+    "Règles",
+    "Examiner les alertes",
+    "Résultat"
+  ],
+  "s0Title": "Contrôle des écritures comptables, novembre 2026",
+  "s0Lead": "Avant l'audit, l'équipe financière teste chaque écriture du journal de novembre selon cinq règles. L'IA ajoute un score de risque. Une personne décide de chaque alerte.",
+  "frame": "Il s'agit du contrôle préalable propre à l'équipe financière. Il ne remplace pas l'audit, qui reste indépendant de la fonction finance.",
+  "clientsTitle": "Journaux contrôlés, 28 nov. 2026",
+  "kEntries": "Écritures contrôlées",
+  "kFlags": "Alertes émises",
+  "kDecided": "Alertes traitées",
+  "cCols": {
+    "client": "Client",
+    "entries": "Écritures",
+    "flagged": "Signalées",
+    "decided": "Traitées",
+    "coverage": "Couverture",
+    "findings": "Constats"
+  },
+  "openBtn": "Commencer par le premier client →",
+  "s1Title": "2. Règles et journal",
+  "s1Lead": "Cinq règles simples s'appliquent à chaque écriture du journal de novembre du client. Rien n'est échantillonné : toutes les écritures sont testées.",
+  "kEntriesC": "Écritures",
+  "kValue": "Valeur contrôlée (RSD)",
+  "kFlaggedE": "Écritures signalées",
+  "kFlagsC": "Alertes",
+  "rulesTitle": "Les cinq règles",
+  "rule": {
+    "wk": "Week-end ou jour férié",
+    "rd": "Montant rond",
+    "pr": "Paire de comptes inhabituelle",
+    "rp": "Saisisseur rare, écriture manuelle",
+    "cl": "2 derniers jours avant la clôture"
+  },
+  "ruleDesc": {
+    "wk": "La date de comptabilisation est un samedi, un dimanche ou un jour férié serbe (11 nov., jour de l'Armistice).",
+    "rd": "Le montant est de 50 000 RSD ou plus, est un nombre entier et se termine par 0000.",
+    "pr": "Les comptes au débit et au crédit forment une paire que les écritures normales de ce client n'utilisent pas.",
+    "rp": "Une écriture manuelle d'un utilisateur ayant saisi 2 écritures ou moins ce mois-ci.",
+    "cl": "Datée du 27 ou du 28 nov., les 2 derniers jours avant la date limite de clôture du 30 nov."
+  },
+  "ruleCount": "{{n}} signalées",
+  "popTitle": "Écritures comptables",
+  "cols": {
+    "doc": "Écriture",
+    "text": "Libellé",
+    "date": "Date",
+    "amount": "Montant (RSD)",
+    "accts": "Débit / crédit",
+    "user": "Saisie par",
+    "flags": "Alertes"
+  },
+  "noFlags": "Aucune alerte",
+  "manual": "manuelle",
+  "auto": "automatique",
+  "showAll": "Afficher toutes les écritures",
+  "showFirst": "Afficher moins d'écritures",
+  "shownOf": "{{a}} écritures affichées sur {{b}}.",
+  "s2Title": "3. Examiner les alertes",
+  "s2Lead": "Chaque écriture signalée affiche un score de risque de l'IA avec sa raison. Traitez chaque alerte : la conserver comme constat avec une note, ou la lever avec un motif.",
+  "guard": "L'IA ne fait que noter et expliquer. Elle ne modifie ni ne comptabilise jamais une écriture. Les scores à faible confiance sont marqués : vérifiez les pièces justificatives.",
+  "hideDone": "Masquer les alertes traitées",
+  "showDone": "Afficher les alertes traitées",
+  "risk": "Score de risque IA",
+  "lowConf": "Faible confiance : vérifiez les pièces justificatives avant de décider.",
+  "riskReason": "Risque combiné : {{list}}.",
+  "why": {
+    "wk": "comptabilisée en dehors des jours ouvrés",
+    "rd": "montant rond",
+    "pr": "paire de comptes absente des écritures normales",
+    "rp": "écriture manuelle d'un saisisseur rare",
+    "cl": "comptabilisée juste avant la clôture"
+  },
+  "dr": "Déb.",
+  "cr": "Créd.",
+  "dWeekend": "Comptabilisée le {{day}}, {{date}}.",
+  "dHoliday": "Comptabilisée le {{date}}, jour de l'Armistice (jour férié).",
+  "dRound": "{{a}} RSD est un chiffre rond.",
+  "dPair": "Le débit {{d}} contre le crédit {{c}} n'apparaît pas dans les écritures normales de ce client.",
+  "dRare_one": "Écriture manuelle de {{u}}, qui a saisi {{count}} écriture ce mois-ci.",
+  "dRare_other": "Écriture manuelle de {{u}}, qui a saisi {{count}} écritures ce mois-ci.",
+  "dClose": "Datée du {{date}} ; la date limite de clôture est le 30 nov.",
+  "days": [
+    "dimanche",
+    "lundi",
+    "mardi",
+    "mercredi",
+    "jeudi",
+    "vendredi",
+    "samedi"
+  ],
+  "btnFinding": "Conserver comme constat",
+  "btnClear": "Lever",
+  "noteLabel": "Note du constat",
+  "notePh": "Ce qui ne va pas et qui assure le suivi",
+  "noteErr": "Rédigez d'abord une courte note.",
+  "reasonLabel": "Motif de la levée",
+  "clearReasons": [
+    "Approuvée par écrit par l'associé gérant",
+    "Écriture récurrente selon un calendrier convenu",
+    "La pièce justificative confirme le montant",
+    "Le travail le week-end ou un jour férié était prévu",
+    "Vérifiée par le comptable par rapport à la source"
+  ],
+  "save": "Enregistrer la décision",
+  "tFinding": "Constat",
+  "tClear": "Levée",
+  "tOpen": "Ouverte",
+  "doneTitle": "Toutes les alertes sont traitées",
+  "doneText": "Chaque alerte de ce client a fait l'objet d'une décision. Il ne reste rien à examiner ici.",
+  "doneGo": "Voir le résultat",
+  "hasOpen": "{{n}} alertes sont encore ouvertes pour ce client.",
+  "s3Title": "4. Résultat",
+  "s3Lead": "Couverture, constats par règle, temps gagné par rapport à l'échantillonnage manuel et journal des décisions que vous pouvez remettre aux auditeurs.",
+  "kTested": "Écritures contrôlées",
+  "kTestedV": "Valeur contrôlée (RSD)",
+  "kFlagsR": "Alertes émises",
+  "kDecidedR": "Alertes traitées",
+  "kFindings": "Constats",
+  "kFindingsV": "Valeur des constats (RSD)",
+  "kOpenR": "Alertes encore ouvertes",
+  "covTitle": "Couverture",
+  "covThis": "Ce contrôle : toutes les écritures",
+  "covManual": "Échantillon manuel : 20 par client",
+  "covNote": "Un échantillon manuel de 20 écritures par client aurait examiné environ {{p}} % des {{n}} écritures.",
+  "ruleTitle": "Constats par règle",
+  "rCols": {
+    "rule": "Règle",
+    "flagged": "Signalées",
+    "findings": "Constats",
+    "cleared": "Levées",
+    "open": "Ouvertes"
+  },
+  "timeTitle": "Temps comparé à l'échantillonnage manuel",
+  "timeManual": "Échantillonnage manuel",
+  "timeAuto": "Ce contrôle",
+  "timeNote": "Manuel : 20 écritures par client à 8 min chacune. Ici : 5 min de configuration par client plus 3 min par alerte.",
+  "perMonth": "Environ {{h}} h gagnées sur la clôture de ce mois.",
+  "rai": [
+    "Les règles décident de ce qui est signalé. L'IA ajoute seulement un score et une raison.",
+    "Une personne décide de chaque alerte. Rien n'est modifié ni comptabilisé automatiquement.",
+    "Les scores à faible confiance sont marqués et renvoyés aux pièces justificatives.",
+    "Seuls les champs nécessaires au score sont envoyés à l'IA : comptes, montant, date, utilisateur.",
+    "Chaque décision est journalisée avec l'heure, l'utilisateur et la note."
+  ],
+  "auditLead": "Chaque décision et annulation est journalisée avec l'heure, l'utilisateur et la note. Les plus récentes en premier. Ce journal peut être remis aux auditeurs.",
+  "auditEmpty": "Aucune décision pour l'instant. Traitez une alerte à l'étape 3.",
+  "auditAct": {
+    "finding": "Constat",
+    "clear": "Levée",
+    "undone": "Annulé"
+  },
+  "auditUser": "Jovana Ilić (comptable)",
+  "ins": {
+    "coverage": "Les {{n}} écritures des six clients, d'une valeur de {{v}} RSD, ont été contrôlées. Un échantillon manuel en aurait couvert environ {{p}} %.",
+    "flags": "Les règles ont émis {{f}} alertes sur {{e}} écritures. {{d}} sont traitées et {{o}} sont encore ouvertes.",
+    "findings": "{{k}} alertes ont été conservées comme constats, sur des écritures d'une valeur de {{v}} RSD.",
+    "findingsNone": "Aucune alerte n'a encore été conservée comme constat."
+  },
+  "insLabel": {
+    "coverage": "Couverture",
+    "flags": "Alertes",
+    "findings": "Constats"
+  },
+  "insBasis": {
+    "entries": "Écritures contrôlées",
+    "value": "Valeur contrôlée (RSD)",
+    "sample": "Échantillon manuel",
+    "flags": "Alertes émises",
+    "ent": "Écritures signalées",
+    "dec": "Traitées",
+    "open": "Ouvertes",
+    "find": "Constats",
+    "fv": "Valeur des constats (RSD)"
+  },
+  "help": {
+    "title": "Mode d'emploi",
+    "lead": "Quatre étapes à travers la démo, un aide-mémoire d'une page et des réponses aux questions fréquentes.",
+    "steps": [
+      {
+        "t": "Choisir un client",
+        "d": "L'aperçu montre les six clients avec leurs écritures, alertes et décisions."
+      },
+      {
+        "t": "Examiner les règles",
+        "d": "Cinq règles testent chaque écriture du journal de novembre. Consultez les écritures et leurs alertes."
+      },
+      {
+        "t": "Traiter chaque alerte",
+        "d": "Lisez le score de risque de l'IA et sa raison, puis conservez l'alerte comme constat avec une note ou levez-la avec un motif."
+      },
+      {
+        "t": "Vérifier le résultat et exporter",
+        "d": "Consultez la couverture, les constats par règle, le temps gagné et le journal des décisions, puis exportez le CSV."
+      }
+    ],
+    "cheat": [
+      "Les règles signalent, l'IA note, une personne décide.",
+      "Une écriture peut porter plusieurs alertes. Chaque alerte reçoit sa propre décision.",
+      "Conserver comme constat exige une note. Lever exige un motif.",
+      "Les scores à faible confiance sont marqués : vérifiez les pièces justificatives.",
+      "Annuler remet l'alerte en statut ouvert et est journalisé.",
+      "Export CSV : point-virgule, UTF-8, s'ouvre dans Excel.",
+      "Il s'agit du contrôle préalable de l'équipe financière, pas de l'audit."
+    ],
+    "faq": [
+      {
+        "q": "Cela remplace-t-il l'audit ?",
+        "a": "Non. C'est le contrôle propre à l'équipe financière avant l'audit. L'audit reste indépendant de la fonction finance."
+      },
+      {
+        "q": "Et si l'IA n'est pas sûre ?",
+        "a": "Les scores à faible confiance sont marqués. Vérifiez les pièces justificatives avant de décider, et ne levez pas une alerte au hasard."
+      },
+      {
+        "q": "L'IA peut-elle modifier une écriture ?",
+        "a": "Non. Elle ne fait que noter et expliquer. Les écritures ne sont jamais modifiées ni comptabilisées ici."
+      },
+      {
+        "q": "Où voir qui a décidé quoi ?",
+        "a": "À l'étape 4, dans le journal des décisions. Les mêmes données figurent dans l'export CSV."
+      }
+    ]
+  },
+  "footer": "Démo avec des données inventées. Le contrôle préalable de l'équipe financière ; l'audit lui-même reste indépendant."
+}
