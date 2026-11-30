@@ -10,6 +10,94 @@
   "close": "Zatvori",
   "menu": "Teme",
   "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u evidenciju izmena.",
+  "summary": {
+    "title": "Ukratko",
+    "intro": "Devet demoa finansijske službe knjigovodstvene agencije, grupisanih po pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
+    "hProcesses": "Procesi i moduli",
+    "processes": {
+      "pay": "Plaćanje obaveza: ulazne fakture stižu, proveravaju se prema narudžbini i plaćaju na vreme. Putni nalozi i troškovi zaposlenih proveravaju se pre isplate.",
+      "cash": "Znati gde je novac: svaka stavka izvoda se svakog dana povezuje sa fakturom ili uplatom.",
+      "tax": "PDV na vreme i tačno: prijava do 15. u mesecu, sa iznosima koji se slažu sa fakturama.",
+      "close": "Zatvaranje knjiga svakog meseca i provera da knjiženja izdrže reviziju.",
+      "ctrl": "Upravljanje poslovanjem: upravljački pokazatelji, ko šta sme da odobri i gde se automatizacija prvo isplati."
+    },
+    "lDoes": "Radi",
+    "lAi": "AI",
+    "lGain": "Dobit",
+    "modules": {
+      "supplier-invoices": {
+        "does": "Čita e-fakture (SEF), PDF-ove i skenove; proverava svaku prema narudžbini i stopi PDV-a.",
+        "ai": "Čita skenove, predlaže knjiženje, označava neslaganja.",
+        "gain": "6 min → 30 s po fakturi; ~120 h rada mesečno."
+      },
+      "expense-checks": {
+        "does": "Proverava svaku stavku putnog naloga po šest pravila: dnevnica, kilometraža, računi, duplikati, interna pravila.",
+        "ai": "Označava kupovine koje deluju privatno ili nejasno.",
+        "gain": "12 min → ~1 min po nalogu, plus oznake."
+      },
+      "bank-reconciliation": {
+        "does": "Povezuje stavke izvoda sa fakturama po pozivu na broj i iznosu; izdvaja ostatak.",
+        "ai": "Predlaže uparivanje neobičnih stavki, npr. jedna uplata za dve fakture.",
+        "gain": "~2 h 48 min po izvodu ručno → samo ostatak."
+      },
+      "vat-readiness": {
+        "does": "Poredi knjige sa prijavom, izdvaja svaku razliku, priprema nacrt prijave.",
+        "ai": "Predlaže rešenje za svaku razliku, sa razlogom i pouzdanošću.",
+        "gain": "Upozorenje nedeljama ranije, a ne 14. u mesecu."
+      },
+      "month-end-close": {
+        "does": "Prati zadatke zatvaranja po klijentu, izdvaja blokade, predviđa dan zatvaranja.",
+        "ai": "Sažima svaku blokadu i predlaže sledeći korak.",
+        "gain": "Zatvaranje 5. radnog dana umesto 9."
+      },
+      "journal-entry-testing": {
+        "does": "Primenjuje pravila na svako knjiženje: okrugli iznosi, knjiženja vikendom, nedostaje odobrenje.",
+        "ai": "Dodaje ocenu rizika svakoj oznaci.",
+        "gain": "Testirana sva knjiženja, ne uzorak; nalazi pre revizije."
+      },
+      "cfo-dashboard": {
+        "does": "Prikazuje glavne pokazatelje po klijentu prema budžetu i prošlom mesecu, sa semaforom.",
+        "ai": "Piše nacrt komentara za svako veće odstupanje.",
+        "gain": "Sati ušteđeni na mesečnom izveštaju; vlasnik vidi brojke i razloge na jednoj strani."
+      },
+      "roles": {
+        "does": "Određuje ko sme da unosi, odobrava ili izvozi; blokira radnje van uloge.",
+        "ai": "Nema: obična pravila, namerno.",
+        "gain": "Drugi odobravalac iznad 200.000 RSD, automatski."
+      },
+      "automation-map": {
+        "does": "Ocenjuje svaki finansijski posao po satima, greškama i spremnosti podataka; rangira po koristi i trudu.",
+        "ai": "Nema: jednostavan model ocenjivanja.",
+        "gain": "Novac ide tamo gde se najviše vraća: fakture, banka, PDV prvo."
+      }
+    },
+    "hWhy": "Zašto automatizovati",
+    "why": [
+      "Vreme: rutinske provere prelaze na softver, pa ljudi troše sate na slučajeve koji traže procenu.",
+      "Manje grešaka: nema prepisivanja, a proverava se svaki dokument, ne uzorak.",
+      "Ranije upozorenje: problemi se vide istog dana, a ne na kraju meseca ili u reviziji.",
+      "Kontrola: limite i odobrenja sprovodi sistem, a svaka odluka je u evidenciji izmena.",
+      "Rast: isti tim može da opslužuje više klijenata bez dužeg radnog dana."
+    ],
+    "hAi": "Kako se koristi AI",
+    "aiPoints": [
+      "AI čita dokumente i uočava obrasce koje obična pravila propuštaju: skenove, nejasne kupovine, neobične stavke izvoda, neuobičajena knjiženja.",
+      "Samo predlaže, sa razlogom u jednoj rečenici i nivoom pouzdanosti; sve ispod 70% označava se za detaljniju proveru.",
+      "Čovek odobrava ili odbija svaki predlog. AI nikada sam ne knjiži, ne plaća i ne podnosi prijave.",
+      "Prvo pravila, pa AI: gde je dovoljno obično pravilo (limiti odobravanja, stope PDV-a), AI se ne koristi.",
+      "Svaka odluka se beleži, pa agencija može da pokaže revizoru ko je šta odobrio i zašto."
+    ],
+    "hNumbers": "Brojke za pamćenje",
+    "numbers": [
+      "Unos fakture: 6 min ručno → 30 s provere.",
+      "Izvod sa 42 stavke: ~2 h 48 min ručno, po klijentu, svaki dan.",
+      "Provera PDV-a: ~2,5 min po fakturi ručno; prijava do 15. u mesecu.",
+      "Zatvaranje meseca: 9. radni dan → cilj 5. radni dan.",
+      "Provera putnog naloga: 12 min → ~1 min plus 2,5 min po oznaci.",
+      "Prva tri za automatizaciju: ulazne fakture (~120 h mesečno), banka (~80 h), PDV (~50 h).",
+      "Limit odobravanja u demou: 200.000 RSD; prag pouzdanosti AI: 70%."
+    ]
+  },
   "items": {
     "supplier-invoices": {
       "title": "Ulazne fakture",

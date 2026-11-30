@@ -10,6 +10,94 @@
   "close": "Close",
   "menu": "Topics",
   "aiCommon": "AI only suggests, and shows how sure it is (a confidence level). A person approves or rejects every suggestion, and each decision is written to the audit log.",
+  "summary": {
+    "title": "At a glance",
+    "intro": "Nine demos of an accounting firm's finance office, grouped by the five processes every finance team runs. In each one, software does the routine checking, AI helps with the unclear cases, and a person makes every decision, which is logged.",
+    "hProcesses": "Processes and modules",
+    "processes": {
+      "pay": "Paying what the firm owes: supplier invoices come in, get checked against the order and paid on time. Employees' travel and expense claims are checked before they are reimbursed.",
+      "cash": "Knowing where the money is: every bank line is matched to an invoice or payment, every day.",
+      "tax": "Filing VAT (PDV) on time and correctly: the return by the 15th, with figures that match the invoices.",
+      "close": "Closing the books each month and making sure the entries hold up before the audit.",
+      "ctrl": "Steering the business: management figures, who may approve what, and where automation pays off first."
+    },
+    "lDoes": "Does",
+    "lAi": "AI",
+    "lGain": "Gain",
+    "modules": {
+      "supplier-invoices": {
+        "does": "Reads e-invoices (SEF), PDFs and scans; checks each against the order and the VAT rate.",
+        "ai": "Reads scans, proposes the posting, flags mismatches.",
+        "gain": "6 min → 30 s per invoice; ~120 h/month of work."
+      },
+      "expense-checks": {
+        "does": "Checks each travel order line against six rules: allowance, mileage, receipts, duplicates, policy.",
+        "ai": "Flags purchases that look private or unclear.",
+        "gain": "12 min → ~1 min per order, plus the flags."
+      },
+      "bank-reconciliation": {
+        "does": "Matches statement lines to invoices by reference and amount; lists the leftovers.",
+        "ai": "Proposes a match for the odd lines, such as one payment for two invoices.",
+        "gain": "~2 h 48 min per statement by hand → only the leftovers."
+      },
+      "vat-readiness": {
+        "does": "Compares the books with the return, lists each difference, drafts the return.",
+        "ai": "Suggests a fix for each difference, with a reason and a confidence.",
+        "gain": "Weeks of warning instead of finding out on the 14th."
+      },
+      "month-end-close": {
+        "does": "Tracks close tasks per client, lists blockers, forecasts the close day.",
+        "ai": "Summarises each blocker and suggests the next step.",
+        "gain": "Close on working day 5 instead of 9."
+      },
+      "journal-entry-testing": {
+        "does": "Runs rules on every journal entry: round amounts, weekend postings, missing approval.",
+        "ai": "Adds a risk score to each flag.",
+        "gain": "All entries tested, not a sample; findings before the audit."
+      },
+      "cfo-dashboard": {
+        "does": "Shows the main figures per client against budget and last month, with a traffic light.",
+        "ai": "Drafts a comment for each large variance.",
+        "gain": "Hours saved on the monthly pack; owners see figures and reasons on one page."
+      },
+      "roles": {
+        "does": "Sets who may enter, approve or export what; blocks actions outside the role.",
+        "ai": "None: plain rules, on purpose.",
+        "gain": "Second approver above 200,000 RSD, automatically."
+      },
+      "automation-map": {
+        "does": "Scores every finance routine on hours, errors and data readiness; ranks by benefit against effort.",
+        "ai": "None: a simple scoring model.",
+        "gain": "Money goes where it returns the most: invoices, bank, VAT first."
+      }
+    },
+    "hWhy": "Why automate",
+    "why": [
+      "Time: the routine checking moves to software, so people spend their hours on the cases that need judgement.",
+      "Fewer errors: no retyping, and every document is checked, not a sample.",
+      "Earlier warning: problems show up the day they happen, not at month-end or in the audit.",
+      "Control: limits and approvals are enforced by the system, and every decision is in the audit log.",
+      "Scale: the same team can serve more clients without working longer days."
+    ],
+    "hAi": "How AI is used",
+    "aiPoints": [
+      "AI reads documents and spots patterns that plain rules miss: scans, unclear purchases, odd bank lines, unusual entries.",
+      "It only suggests, with a reason in one sentence and a confidence level; anything under 70% is flagged for a closer look.",
+      "A person approves or rejects every suggestion. AI never posts, pays or files anything by itself.",
+      "Rules first, AI second: where a plain rule is enough (approval limits, VAT rates), no AI is used.",
+      "Every decision is logged, so the firm can show an auditor who approved what, and why."
+    ],
+    "hNumbers": "Numbers to remember",
+    "numbers": [
+      "Invoice entry: 6 min by hand → 30 s to check.",
+      "Bank statement of 42 lines: ~2 h 48 min by hand, per client, per day.",
+      "VAT check: ~2.5 min per invoice by hand; return due by the 15th.",
+      "Month-end close: working day 9 → target working day 5.",
+      "Travel order check: 12 min → ~1 min plus 2.5 min per flag.",
+      "Top three to automate: supplier invoices (~120 h/month), bank (~80 h), VAT (~50 h).",
+      "Payment approval limit in the demo: 200,000 RSD; AI confidence threshold: 70%."
+    ]
+  },
   "items": {
     "supplier-invoices": {
       "title": "Supplier invoices",
