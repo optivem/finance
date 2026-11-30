@@ -1,6 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
 
-const BASE = 'http://localhost:4173';
+const BASE = `http://localhost:${process.env.SMOKE_PORT || 4173}`;
 const SKIP_EXT = /\.(css|js|mjs|json|svg|png|jpe?g|ico|woff2?|txt|xml|pdf|zip|csv)$/i;
 
 function normalize(href: string, from: string): string | null {

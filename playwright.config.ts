@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const port = 4173;
+const port = Number(process.env.SMOKE_PORT || 4173);
 
 export default defineConfig({
   testDir: 'tests/smoke',
