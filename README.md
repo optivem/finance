@@ -6,14 +6,12 @@ The workspace opens on a home page for November 2026 (VAT deadline 15 Dec 2026):
 
 ## Structure
 
-The site is being moved from hand-written HTML/CSS/JS (`app/`) to **Vite + React + TypeScript + Tailwind + shadcn/ui** (`src/`), one screen at a time (#50). `npm run build` writes the React app to `dist/` and copies the screens not ported yet (listed in `src/registry/legacy-screens.ts`) plus `app/shared/` next to it, so every URL below keeps working during the move.
+The site is **Vite + React + TypeScript + Tailwind + shadcn/ui** (`src/`). `npm run build` writes it to `dist/`, and every URL below is a route of the one React app.
 
 - `src/registry/modules.ts`: the typed module list behind the home page and sidebar.
-- `src/screens/<screen>/`: a ported screen (`index.tsx`, typed `data.ts`, `i18n/en.json` + `sr.json`); routes and translations are picked up automatically.
+- `src/screens/<screen>/`: a screen (`index.tsx`, typed `data.ts`, `i18n/en.json` + `sr.json`); routes and translations are picked up automatically.
 - `scripts/check-i18n.mjs`: fails the build on a missing English or Serbian key.
 - `tests/smoke/` + `.github/workflows/ci.yml`: Playwright smoke test of every linked page (360/1280px, light/dark, EN/SR) on every push to `main`.
-
-Ported so far: home, `/month-end-close/`. Paths below are site URLs.
 
 | Path | What it is |
 |---|---|
@@ -27,7 +25,6 @@ Ported so far: home, `/month-end-close/`. Paths below are site URLs.
 | `/cfo-dashboard/` | Controlling: November 2026 management view for the six clients: revenue, gross margin, EBITDA, cash, DSO/DPO with traffic lights vs. budget and October, 12-month trend (inline SVG) and budget vs. actual by P&L line. AI variance comments (above ±10% and ±500,000 RSD) with the accounts behind them and a confidence, accept/edit/reject into the management pack notes, time saved per client, decision log, CSV export. |
 | `/roles/` | Controlling: invented roles and a per-payment approval limit, shown as a role-by-action matrix (post, approve, VAT, export); a "Try it as" switch kept in the browser that supplier invoices and bank reconciliation read, greying out buttons the role may not use and logging refused attempts; the AI assistant holds no approval right. |
 | `/automation-map/` | Planning: eleven finance processes of an invented firm scored 1-5 (hours, errors, rule clarity, data), an impact vs. effort quadrant matrix, a ranked list linking built demos and planned issues, CSV export. |
-| `/shared/` | Vanilla shell for the screens not ported yet: `shell.js` + `shell.css`, `theme.css` (tokens), `cyrillic.js`. |
 
 ## Screenshots
 

@@ -1,9 +1,6 @@
-import { LEGACY_SCREENS } from "./legacy-screens";
-
 // Every module of the workspace, once, grouped by business area (sidebar and home follow this order).
 // Titles live in common.json under modules.<slug>, explainer text in topics.json under items.<slug>.
-// Whether a module is still a vanilla page or already a React screen is not stored here:
-// it is legacy while it is in legacy-screens.ts, otherwise src/screens/<slug>/ serves it.
+// Every module is a React screen served from src/screens/<slug>/.
 export type Area = "pay" | "cash" | "tax" | "close" | "ctrl";
 
 export interface ModuleEntry { slug: string; area: Area }
@@ -21,5 +18,3 @@ export const MODULES: readonly ModuleEntry[] = [
 ];
 
 export const AREAS: readonly Area[] = ["pay", "cash", "tax", "close", "ctrl"];
-
-export const isLegacy = (slug: string) => LEGACY_SCREENS.includes(slug);

@@ -1,30 +1,31 @@
 # Shared components
 
-Each section is one shared file under `app/shared/`. Link it from the demo page after `theme.css` and `shell.css` and before the demo's own `style.css`. Shared files use only the `--t-*` tokens from `theme.css`; a demo keeps a local rule only where it really differs.
+The React building blocks every screen reuses. Styles use only the `--t-*` tokens from `src/styles/theme.css`; a screen keeps a local rule in its own `style.css` only where it really differs.
 
-## Base layout (app/shared/base.css)
+## Module template (`src/module-template/`)
 
-**Purpose.** The page skeleton every demo repeats: cards, panels, two-column grid, step navigation, screens, tabs, tags and small text helpers. One definition, so a spacing or colour fix lands in every demo.
+The flow shared by the module screens: steps, a queue of AI suggestions, human decision, audit log, CSV export.
 
-**How to use.**
+| Component | Use |
+| --- | --- |
+| `ModulePage`, `StepHeading`, `StepActions`, `CardTop`, `useStepNav` | Page with a title, step navigation and a help link; each step is `{ label, render }` |
+| `ClientPicker` | Select for one of the six invented clients |
+| `KpiTiles` | Row of tiles (`good`, `warn`, `ai` tones) |
+| `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`) |
+| `SuggestionQueue`, `ConfidenceChip` | AI suggestions with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged |
+| `useDecisions` | State of the decisions and the log behind the queue and the audit log |
+| `InsightLines` | AI comments with the numbers they are based on |
+| `AuditLog` | Table of the decision log |
+| `CsvExportButton` | Downloads the given rows as CSV |
 
-```html
-<link rel="stylesheet" href="../shared/theme.css">
-<link rel="stylesheet" href="../shared/shell.css">
-<link rel="stylesheet" href="../shared/base.css">
-<link rel="stylesheet" href="style.css">
-```
+## UI primitives (`src/components/ui/`)
 
-| Group | Classes | Use |
-| --- | --- | --- |
-| Text | `.lead`, `.muted`, `.small`, `.mono`, `.num` | Intro paragraph, secondary text, 13px text, monospace (account numbers), right-aligned tabular numbers |
-| Card and grid | `.card`, `.card-head`, `.grid2` | Surface with border and 20px padding; heading block inside it; two-column grid that becomes one column at 640px (cards inside lose their bottom margin) |
-| Panel | `.panel`, `.panel-body` | Collapsible `<details class="panel">` with a `<summary>`; content goes in `.panel-body` or a direct `<div>` |
-| Note and link | `.guard`, `.link` | Left-bordered responsible-AI note; text button styled as a link |
-| Tag | `.tag` (`.approved`, `.clear`, `.rejected`, `.warn`) | Small pill for a status |
-| Steps | `.steps`, `.screen` | Step navigation (buttons, `.on`, `.done`, number in `<i>`); `.screen.on` shows the active screen |
-| Tabs and heading | `.tabs`, `.sub` | Pill tabs inside a screen; sub-heading |
-| Help and filters | `.helpbar`, `.helplink`, `.picker`, `.legend` | Link to the help page; label plus select row; wrapped legend list |
-| Legacy header | `.top`, `.brand`, `.logo`, `.lang` | Old page header and language switch, kept for demos that still render it |
+shadcn/ui style `Button` (variants via `buttonVariants`) and `Dialog`.
 
-Demo-specific variations (hero lead, `.tag.finding`, legend swatches, `.io.grid2`) stay in the demo's `style.css`.
+## Shell (`src/shell/`)
+
+`Shell` (sidebar, top bar and drawer on phones), `LangSwitch`, `ClientStrip`, `ExplainerDialog` (topic panel, address bar carries `#topics/<id>`), `ModuleLink` and `Flags`.
+
+## Styles (`src/styles/`)
+
+`theme.css` (tokens), `base.css` (cards, panels, tags, tabs, text helpers), `shell.css`, `template.css`, `client-strip.css`, `insight.css`, `topics.css`.

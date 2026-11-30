@@ -1,7 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { AREAS, MODULES, isLegacy } from "@/registry/modules";
+import { AREAS, MODULES } from "@/registry/modules";
 import { screenSlugs } from "@/router-data";
 import { ExplainerDialog, topicForPath } from "./ExplainerDialog";
 import { LangSwitch } from "./LangSwitch";
@@ -63,7 +63,7 @@ export function Shell() {
               <div className="shell-group">{t(`areas.${a}`)}</div>
               {MODULES.filter((m) => m.area === a).map((m) => {
                 const here = seg === m.slug;
-                const exists = isLegacy(m.slug) || screenSlugs.includes(m.slug);
+                const exists = screenSlugs.includes(m.slug);
                 return exists
                   ? <ModuleLink key={m.slug} slug={m.slug} className={`shell-item${here ? " cur" : ""}`} aria-current={here ? "page" : undefined}>{t(`modules.${m.slug}`)}</ModuleLink>
                   : <span key={m.slug} className="shell-item" aria-disabled="true">{t(`modules.${m.slug}`)}<em className="shell-soon">{t("shell.soon")}</em></span>;

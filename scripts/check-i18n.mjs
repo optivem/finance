@@ -1,7 +1,7 @@
 // Fails the build when translations or the module lists are inconsistent:
 //  1. every namespace has en.json and sr.json with the same keys and no empty text;
 //  2. every literal t("key") in src/ exists in its namespace (English);
-//  3. every module in the registry is either a legacy screen or a React screen, never both and never neither.
+//  3. every module in the registry is a React screen in src/screens/ and vice versa.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -74,18 +74,13 @@ for (const file of files) {
 
 // 3. module lists
 const read = (f) => fs.readFileSync(path.join(src, f), "utf8");
-const legacy = [...read("registry/legacy-screens.ts").matchAll(/^\s*"([\w-]+)",/gm)].map((m) => m[1]);
 const modules = [...read("registry/modules.ts").matchAll(/slug: "([\w-]+)"/g)].map((m) => m[1]);
 const screens = fs.readdirSync(path.join(src, "screens"), { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(src, "screens", d.name, "index.tsx"))).map((d) => d.name);
-for (const s of legacy) {
-  if (!fs.existsSync(path.join(root, "app", s, "index.html"))) errors.push(`legacy-screens.ts: app/${s}/index.html does not exist`);
-  if (screens.includes(s)) errors.push(`${s} is both in legacy-screens.ts and a React screen in src/screens/: delete its legacy line`);
-}
-for (const m of modules) if (!legacy.includes(m) && !screens.includes(m)) errors.push(`module "${m}" is neither in legacy-screens.ts nor in src/screens/`);
-for (const s of [...legacy, ...screens.filter((x) => x !== "home")]) if (!modules.includes(s)) errors.push(`"${s}" is not in src/registry/modules.ts`);
+for (const m of modules) if (!screens.includes(m)) errors.push(`module "${m}" is not in src/screens/`);
+for (const s of screens.filter((x) => x !== "home")) if (!modules.includes(s)) errors.push(`"${s}" is not in src/registry/modules.ts`);
 
 if (errors.length) {
   console.error(`i18n/module check failed (${errors.length}):\n- ` + errors.join("\n- "));
   process.exit(1);
 }
-console.log(`i18n/module check ok: ${Object.keys(namespaces).length} namespaces, ${modules.length} modules (${legacy.length} legacy, ${modules.length - legacy.length} React)`);
+console.log(`i18n/module check ok: ${Object.keys(namespaces).length} namespaces, ${modules.length} modules`);
