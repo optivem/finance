@@ -6,18 +6,21 @@
 .shell-logo { width: 32px; height: 32px; border-radius: 9px; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-size: 17px; flex: none; }
 .shell-nav { flex: 1; }
 .shell-group { margin: 14px 0 4px; padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--t-muted); }
-.shell-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 8px; color: var(--t-ink-2); text-decoration: none; }
+.shell-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 8px; color: var(--t-ink-2); text-decoration: none; hyphens: auto; overflow-wrap: anywhere; }
 a.shell-item:hover { background: var(--t-primary-subtle); }
 a.shell-item.cur { background: var(--t-primary-subtle); color: var(--t-primary); font-weight: 600; }
 span.shell-item { color: var(--t-muted); cursor: default; }
 .shell-soon { font-size: 12px; font-style: normal; background: var(--t-info-bg); color: var(--t-info); border-radius: 99px; padding: 1px 8px; flex: none; }
-.shell-lang { display: flex; flex: none; }
-.shell-lang button { font: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; border: 1px solid var(--t-border); background: transparent; color: var(--t-ink-2); cursor: pointer; padding: 6px 10px; }
+.shell-lang { position: relative; flex: none; }
+.shell-lang-btn { font: inherit; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: transparent; color: var(--t-ink-2); cursor: pointer; }
+.shell-lang-btn:hover, .shell-lang-btn[aria-expanded="true"] { border-color: var(--t-primary); color: var(--t-primary); }
+.shell-lang-caret { font-size: 11px; }
 .shell-flag { flex: none; width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); }
-.shell-lang button:first-child { border-radius: 10px 0 0 10px; }
-.shell-lang button + button { border-left: 0; }
-.shell-lang button:last-child { border-radius: 0 10px 10px 0; }
-.shell-lang button.on { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
+.shell-lang-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; min-width: 180px; padding: 4px; display: flex; flex-direction: column; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.shell-lang-menu button { font: inherit; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--t-ink); text-align: left; cursor: pointer; }
+.shell-lang-menu button:hover, .shell-lang-menu button:focus-visible { background: var(--t-primary-subtle); }
+.shell-lang-menu button.on { font-weight: 700; color: var(--t-primary); }
+.shell-lang-code { width: 2.2em; color: var(--t-muted); font-size: 13px; }
 .shell-scrim, .shell-menu, .shell-bar .shell-brand { display: none; }
 .shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto 1fr; }
 .shell-side { align-self: start; grid-column: 1; grid-row: 1 / span 2; }
@@ -109,20 +112,9 @@ button.blocked, .ai-btns button.blocked, .bulk-btns button.blocked { opacity: .5
 .why { margin: 6px 0 0; color: var(--t-warn); font-weight: 600; overflow-wrap: anywhere; flex-basis: 100%; }
 .ai-side .why { text-align: left; }
 /* ===== end #25 / #27 ===== */
-/* Below 360 px the four language buttons do not fit next to the menu, about and reset buttons: the switch moves into the side menu. */
-.shell-side-lang { display: none; }
-@media (max-width: 360px) {
-  .shell-bar .shell-bar-lang { display: none; }
-  .shell-side .shell-side-lang { display: flex; margin: 0 8px 12px; }
-}
-/* Four languages: on phones the switch shows codes only, the flags would push the bar wider than the screen. */
-@media (max-width: 560px) {
-  .shell-lang .shell-flag { display: none; }
-}
 @media (max-width: 400px) {
   .shell-bar { gap: 6px; padding: 0 8px; }
   .shell-bar .shell-logo { display: none; }
-  .shell-lang button { padding: 6px 7px; gap: 4px; }
 }
 
 /* ===== #35 sr-only h1, #36 tap targets, #37 typography, #39 step tabs ===== */
