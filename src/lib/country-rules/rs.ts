@@ -3,6 +3,7 @@ import type { CountryRules } from "./types";
 
 const rules: CountryRules = {
   code: "RS",
+  region: "cee",
   currency: "RSD",
   vat: { rates: [{ category: "standard", pct: 20 }, { category: "reduced", pct: 10 }, { category: "exempt", pct: 0 }] },
   rounding: { mode: "invoice", decimals: 2 },

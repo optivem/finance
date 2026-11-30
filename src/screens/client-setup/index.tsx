@@ -132,7 +132,7 @@ function Wizard({ dto }: { dto: SetupDto }) {
           ))}
           {field("cs-cur", t("f.currency"), (
             <select id="cs-cur" value={c.currency} onChange={(e) => set({ currency: e.target.value as Company["currency"] })}>
-              {(["RSD", "EUR"] as const).map((x) => <option key={x} value={x}>{x}</option>)}
+              {[...new Set(["RSD", "EUR", ...COUNTRIES.map((x) => x.currency)])].map((x) => <option key={x} value={x}>{x}</option>)}
             </select>
           ))}
           {!valid && <p className="cs-err" role="alert">{t("required")}</p>}

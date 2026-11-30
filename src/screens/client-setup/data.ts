@@ -2,7 +2,7 @@
 // Text lives in i18n/{en,de,fr,sr}.json. Product names (SAP S/4HANA, Business Central, ...) are shown as-is, never translated.
 // The systems are the ones of the integrations diagram (#81); the country packs are #82 (src/lib/country-rules/).
 import type { AnyClientId } from "@/lib/clients";
-import type { CountryCode, FilingPeriod, RulesOverride } from "@/lib/country-rules";
+import type { CountryCode, CurrencyCode, FilingPeriod, RulesOverride } from "@/lib/country-rules";
 import { CONNECTORS, GROUPS } from "@/screens/integrations/data";
 
 export const USER = "Ana Petrović"; // invented accountant who sets the clients up
@@ -101,7 +101,7 @@ export const MAPPING: Record<Family, MapRow[]> = {
 export const RATE_CHOICES = [0, 5, 7, 8, 10, 13, 19, 20, 21];
 
 // ---- The setup of a client ----
-export interface Company { name: string; country: CountryCode; vatNo: string; period: FilingPeriod; currency: "RSD" | "EUR" }
+export interface Company { name: string; country: CountryCode; vatNo: string; period: FilingPeriod; currency: CurrencyCode }
 export interface Conn { method: Connector; freq: Freq }
 export interface Setup {
   company: Company;

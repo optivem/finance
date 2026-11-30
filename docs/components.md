@@ -91,7 +91,7 @@ To move another screen over: add its data to `DATA` (and a slug to `STATE_SLUGS`
 
 ## Country rules (`src/lib/country-rules/`)
 
-Tax rates and formulas come from a country pack, never from screen code. One file per country (`rs.ts`, `de.ts`, `fr.ts`, `at.ts`) exports a `CountryRules` object (`types.ts`):
+Tax rates and formulas come from a country pack, never from screen code. One file per country exports a `CountryRules` object (`types.ts`):
 
 | Field | Holds |
 | --- | --- |
@@ -102,7 +102,7 @@ Tax rates and formulas come from a country pack, never from screen code. One fil
 | `vatReturn` | Name of the return, its detail part and one box code + official label per line of the draft (labels only, no full forms) |
 | `payroll` (optional) | Payroll rates (#91): income tax and non-taxable amount, employee and employer contributions, lowest/highest contribution base, minimum net wage per hour, sick-pay share, overtime premium, tax account and the payroll return labels (`PPP-PD`); only Serbia has it, the payroll screen shows "not in this demo" for a pack without it |
 
-`index.ts` finds the packs by itself and gives the helpers: `rulesFor(country, override?)` (the pack with one client's `RulesOverride` applied, never changing the pack), `ratePct`, `vatOn(lines, pct, rounding)`, `interestPct`, `lateInterest(rules, amount, days)` and `filingDeadline(rules, "2026-11")`. `CountrySwitch` is the shared switch (country names from `Intl.DisplayNames`). VAT readiness recalculates its draft, KPIs and CSV with the chosen pack and shows a "Rules in use" panel; payment reminders take the default interest of the client's country pack. Each switch goes to the screen's audit log. A client override (e.g. VAT readiness `OVERRIDES`, a made-up reduced-rate agreement) is a `RulesOverride`; the client setup (`src/screens/client-setup/`, #84) stores these per client in its state, and VAT readiness loads them with `overridesOf(GET /api/client-setup)` before passing them to `rulesFor`, so an override saved in the wizard changes that client's VAT figures.
+`index.ts` finds the packs by itself and gives the helpers: `rulesFor(country, override?)` (the pack with one client's `RulesOverride` applied, never changing the pack), `ratePct`, `vatOn(lines, pct, rounding)`, `interestPct`, `lateInterest(rules, amount, days)` and `filingDeadline(rules, "2026-11")`. Fifteen countries have a pack: Western Europe (DE, FR, AT) and Central & Eastern Europe (RS, HR, SI, HU, RO, BG, BA, ME, CZ, SK, PL, AL), grouped by the pack's `region`; rates are demo values ("check current law") and rules not modelled say "not in this demo". `CountrySwitch` is the shared grouped select (country names from `Intl.DisplayNames`, currency code from the pack). VAT readiness recalculates its draft, KPIs and CSV with the chosen pack and shows a "Rules in use" panel; payment reminders take the default interest of the client's country pack. Each switch goes to the screen's audit log. A client override (e.g. VAT readiness `OVERRIDES`, a made-up reduced-rate agreement) is a `RulesOverride`; the client setup (`src/screens/client-setup/`, #84) stores these per client in its state, and VAT readiness loads them with `overridesOf(GET /api/client-setup)` before passing them to `rulesFor`, so an override saved in the wizard changes that client's VAT figures.
 
 ## New clients, setup and onboarding
 

@@ -1,7 +1,7 @@
 // The one shape every country pack has. A screen reads rates, rounding, interest, filing period and return labels from here,
 // never from its own code. Packs hold demo figures: every reference rate is a fixed "demo rate, check current law", not tax advice.
 
-/** ISO 3166-1 alpha-2 code of a country with a pack (RS, DE, FR, AT, ...). */
+/** ISO 3166-1 alpha-2 code of a country with a pack (RS, DE, ...). */
 export type CountryCode = string;
 
 /** VAT rate categories. `reduced` is the rate the screens use for "reduced-rate" lines; the others are listed in the rules panel. */
@@ -38,9 +38,15 @@ export const BOX_SLOTS: BoxSlot[] = ["salesStd", "salesRed", "outTotal", "rcOut"
 /** A box of the return: its code and its official label in the country's language. Labels only, no full forms. */
 export interface BoxLabel { code: string; label: string }
 
+/** Currencies the packs use (ISO 4217); names and symbols come from `Intl.NumberFormat`. */
+export type CurrencyCode = "RSD" | "EUR" | "HUF" | "RON" | "BAM" | "CZK" | "PLN" | "ALL";
+/** Group of the country switch: Western Europe (default when missing) or Central & Eastern Europe. */
+export type Region = "west" | "cee";
+
 export interface CountryRules {
   code: CountryCode;
-  currency: "RSD" | "EUR";
+  region?: Region;
+  currency: CurrencyCode;
   vat: { rates: VatRate[] };
   rounding: Rounding;
   interest: LateInterest;
