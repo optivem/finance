@@ -7,12 +7,14 @@ import { ExplainerDialog, topicForPath } from "./ExplainerDialog";
 import { LangSwitch } from "./LangSwitch";
 import { ModuleLink } from "./ModuleLink";
 import { ResetDemoButton } from "./ResetDemoDialog";
+import { useAutoUpdate } from "@/lib/autoUpdate";
 
 /** App shell: sidebar by business area on wide screens, top bar + drawer on phones. */
 export function Shell() {
   const { t } = useTranslation();
   const topics = useTranslation("topics").t("items", { returnObjects: true }) as Record<string, unknown>;
   const { pathname } = useLocation();
+  useAutoUpdate();
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<string | null>(() => /^#topics\/([\w-]+)/.exec(location.hash)?.[1] ?? null); // read before the panel clears the hash
   const menuBtn = useRef<HTMLButtonElement>(null);
