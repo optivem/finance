@@ -1,9 +1,14 @@
 import type { ClientId } from "@/lib/clients";
 import type { Decisions } from "@/module-template/useDecisions";
-import { DIFFS, RATE, VAT_CLIENTS, type Box, type Diff, type DiffType, type Pair, type VatClient } from "./data";
+import type { VatData } from "@/lib/contracts";
+import type { Box, Diff, DiffType, Pair, VatClient } from "./data";
 
-export const vatClient = (id: ClientId) => VAT_CLIENTS.find((c) => c.id === id)!;
-export const diffsOf = (cid: ClientId) => DIFFS.filter((d) => d.client === cid);
+/** The screen's reference data from GET /api/vat-readiness; the screen binds it before rendering and the helpers below read it. */
+export let D: VatData;
+export const bindData = (d: VatData) => { D = d; };
+
+export const vatClient = (id: ClientId) => D.VAT_CLIENTS.find((c) => c.id === id)!;
+export const diffsOf = (cid: ClientId) => D.DIFFS.filter((d) => d.client === cid);
 const count = (cid: ClientId, types: DiffType[]) => diffsOf(cid).filter((d) => types.includes(d.type)).length;
 export const sefN = (c: VatClient) => c.matched + count(c.id, ["ml", "mm", "wp", "dup"]);
 export const ledN = (c: VatClient) => c.matched + count(c.id, ["ms", "mm", "wp", "rc"]) + 2 * count(c.id, ["dup"]);
@@ -12,7 +17,7 @@ export const openOf = (cid: ClientId, dec: Decisions) => diffsOf(cid).filter((d)
 export const ready = (c: VatClient, dec: Decisions) => Math.floor(((totalN(c) - openOf(c.id, dec).length) / totalN(c)) * 100);
 export const manualMin = (c: VatClient) => totalN(c) * 2.5;
 export const autoMin = (c: VatClient) => Math.round(totalN(c) * 0.1 + diffsOf(c.id).length * 3 + 6);
-export const avgReady = (dec: Decisions) => Math.floor(VAT_CLIENTS.reduce((s, c) => s + ready(c, dec), 0) / VAT_CLIENTS.length);
+export const avgReady = (dec: Decisions) => Math.floor(D.VAT_CLIENTS.reduce((s, c) => s + ready(c, dec), 0) / D.VAT_CLIENTS.length);
 
 type Boxes = Record<string, Pair>;
 
@@ -20,7 +25,7 @@ type Boxes = Record<string, Pair>;
 export function calc(cid: ClientId, applied: boolean, dec: Decisions) {
   const c = vatClient(cid);
   const b: Boxes = {};
-  (Object.keys(RATE) as (keyof typeof RATE)[]).forEach((k) => { b[k] = [c.base[k], Math.round(c.base[k] * RATE[k])]; });
+  (Object.keys(D.RATE) as (keyof typeof D.RATE)[]).forEach((k) => { b[k] = [c.base[k], Math.round(c.base[k] * D.RATE[k])]; });
   b.b3a = [0, 0]; b.b8e = [0, 0];
   if (applied) {
     diffsOf(cid).filter((d) => dec[d.id]?.action === "confirmed").forEach((d) => {

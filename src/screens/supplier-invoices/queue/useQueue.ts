@@ -1,6 +1,7 @@
 // Decisions on AI suggestions with role limits, bulk approval, the all-clear moment and the audit log (#23, #25, #27).
 // Port of the state handling in app/supplier-invoices/app.js and app/bank-reconciliation/app.js.
 import { useCallback, useState } from "react";
+import { reviveDates, usePersist, type Wire } from "@/lib/wire";
 import { check, getRole, useRole, type RefusalWhy, type RefusedAction, type Role } from "./roles";
 
 export interface QItem { id: string; conf: number; amount: number; flag?: boolean }
@@ -15,7 +16,7 @@ export type Entry =
 /** Confidence bands: high >= 90, medium 70-89, low < 70. */
 export const band = (c: number) => (c >= 90 ? "high" : c >= 70 ? "med" : "low");
 
-interface State<T> { items: T[]; decisions: Record<string, Decision>; log: Entry[]; clearAt: Date | null; sampleN: number }
+export interface State<T> { items: T[]; decisions: Record<string, Decision>; log: Entry[]; clearAt: Date | null; sampleN: number }
 
 const countsOf = <T extends QItem>(s: State<T>) => {
   const v = Object.values(s.decisions);
@@ -23,10 +24,17 @@ const countsOf = <T extends QItem>(s: State<T>) => {
   return { approved, rejected, pending: s.items.length - approved - rejected };
 };
 
-/** `rsd` converts an item amount to RSD for the approval limit; `label` names an item in refusal lines. */
-export function useQueue<T extends QItem>(initial: T[], o: { rsd: (a: T) => number; label: (a: T) => string }) {
+/**
+ * `rsd` converts an item amount to RSD for the approval limit; `label` names an item in refusal lines.
+ * `persist.saved` is the state the API returned (null = start from `initial`); every change is saved through `persist.save`.
+ */
+export function useQueue<T extends QItem>(
+  initial: T[], o: { rsd: (a: T) => number; label: (a: T) => string },
+  persist: { saved: Wire<State<T>> | null; save: (s: Wire<State<T>>) => Promise<unknown> },
+) {
   const role = useRole();
-  const [s, setS] = useState<State<T>>({ items: initial, decisions: {}, log: [], clearAt: null, sampleN: 0 });
+  const [s, setS] = useState<State<T>>(() => (persist.saved ? reviveDates<State<T>>(persist.saved) : { items: initial, decisions: {}, log: [], clearAt: null, sampleN: 0 }));
+  usePersist(persist.save, s);
 
   const refused = (p: State<T>, id: string | null, action: RefusedAction, why: RefusalWhy): State<T> => {
     const a = id ? p.items.find((x) => x.id === id) : undefined;

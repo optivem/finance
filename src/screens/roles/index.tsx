@@ -2,10 +2,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { ModuleLink } from "@/shell/ModuleLink";
-import { ACTIONS, ALL, LIMIT, PERMS, ROLES, getRole, setRole, type Action, type Role, type RoleOrAi } from "./roles";
+import { api } from "@/lib/api";
+import type { RolesDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import { ACTIONS, ALL, ROLES, getRole, setRole, type Action, type Role, type RoleOrAi } from "./roles";
 import "./style.css";
 
-export default function Roles() {
+function Roles({ dto }: { dto: RolesDto }) {
+  const { limit: LIMIT, perms: PERMS } = dto.data;
   const { t } = useTranslation("roles");
   const { locale } = useTx();
   const [cur, setCur] = useState<Role>(getRole);
@@ -15,8 +19,8 @@ export default function Roles() {
   const cell = (r: RoleOrAi, a: Action) => {
     const p = PERMS[r][a];
     if (a !== "approve") return { ok: !!p, text: t(p ? "yes" : "no") };
+    if (p === null) return { ok: true, text: t("unlimited") };
     if (!p) return { ok: false, text: t("no") };
-    if (p === Infinity) return { ok: true, text: t("unlimited") };
     return { ok: true, text: t("upTo", { limit: money(LIMIT) }), sub: t("second") };
   };
   const yn = (c: { ok: boolean; text: string; sub?: string }) => (
@@ -77,4 +81,8 @@ export default function Roles() {
       <footer><span>{t("footer")}</span></footer>
     </>
   );
+}
+
+export default function RolesScreen() {
+  return <ApiScreen load={api.roles.get}>{(dto) => <Roles dto={dto} />}</ApiScreen>;
 }

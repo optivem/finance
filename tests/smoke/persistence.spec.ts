@@ -21,3 +21,68 @@ test('month-end close decisions persist and can be reset', async ({ page }) => {
   await expect.poll(async () => Object.keys((await blockers())?.data['month-end-close'].decisions ?? {}).length).toBe(0);
   expect(errors).toEqual([]);
 });
+
+// One change -> reload -> persists -> reset per module that has a mutation. Every module starts from seed data (nothing stored).
+const store = (page: import('@playwright/test').Page) => page.evaluate(() => JSON.parse(localStorage.getItem('finance-demo:v1') ?? 'null'));
+
+/** Opens the steps one by one until `target` is visible (the screen's decision step). */
+async function reachStep(page: import('@playwright/test').Page, target: import('@playwright/test').Locator) {
+  const steps = page.locator('nav#steps button');
+  const n = await steps.count();
+  for (let i = 0; i < n; i++) {
+    await steps.nth(i).click();
+    if (await target.first().isVisible()) return;
+  }
+  throw new Error('decision step not found');
+}
+
+const modules: { slug: string; key: string; field: string; change: (page: import('@playwright/test').Page) => Promise<void> }[] = [
+  { slug: 'bank-reconciliation', key: 'bank-reconciliation', field: 'decisions', change: async (page) => {
+    const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'supplier-invoices', key: 'supplier-invoices', field: 'decisions', change: async (page) => {
+    const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'vat-readiness', key: 'vat-readiness', field: 'decisions', change: async (page) => {
+    const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'cfo-dashboard', key: 'cfo-dashboard', field: 'dec', change: async (page) => {
+    const b = page.getByRole('button', { name: /^(Accept|Prihvati|Прихвати)$/ }); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'expense-checks', key: 'expense-checks', field: 'decs', change: async (page) => {
+    const b = page.locator('button.ok[data-open]'); await reachStep(page, b); await b.first().click(); // accept with a reason
+    await page.getByRole('button', { name: /Save decision|Sačuvaj|Сачувај/ }).first().click(); } },
+  { slug: 'journal-entry-testing', key: 'journal-entry-testing', field: 'decs', change: async (page) => {
+    const b = page.locator('[data-open]'); await reachStep(page, b); await b.nth(1).click();
+    await page.getByRole('button', { name: /Save decision|Sačuvaj|Сачувај/ }).first().click(); } },
+];
+
+for (const m of modules) {
+  test(`${m.slug}: a change persists across a reload and is reset to the seed`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+    await page.goto(`/${m.slug}/`, { waitUntil: 'networkidle' });
+    expect(await store(page)).toBeNull(); // seed data: nothing stored yet
+
+    await m.change(page);
+    const size = async () => Object.keys((await store(page))?.data[m.key]?.[m.field] ?? {}).length;
+    await expect.poll(size).toBeGreaterThan(0);
+
+    await page.reload({ waitUntil: 'networkidle' });
+    expect(await size()).toBeGreaterThan(0);
+
+    await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
+    await expect(page.getByRole('alertdialog')).toBeHidden();
+    await expect.poll(async () => await store(page)).toBeNull();
+    expect(errors).toEqual([]);
+  });
+}
+
+test('automation map and roles load from the API', async ({ page }) => {
+  await page.goto('/roles/', { waitUntil: 'networkidle' });
+  const roles = await page.evaluate(async () => (await fetch('/api/roles')).json());
+  expect(roles.data.limit).toBe(200000);
+  expect(roles.data.perms.owner.approve).toBeNull();
+  await expect(page.locator('table.matrix-t')).toBeVisible();
+  await page.goto('/automation-map/', { waitUntil: 'networkidle' });
+  expect((await page.evaluate(async () => (await fetch('/api/automation-map')).json())).data.processes.length).toBeGreaterThan(5);
+  await expect(page.locator('.matrix')).toBeVisible();
+  expect(await store(page)).toBeNull();
+});

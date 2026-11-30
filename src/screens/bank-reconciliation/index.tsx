@@ -14,19 +14,23 @@ import { AllClear, AuditList, BulkBar, changeText, DecisionButtons, Privacy, Rol
 import { reason as reasonOf } from "@/screens/supplier-invoices/queue/roles";
 import { q } from "@/screens/supplier-invoices/queue/text";
 import { useQueue } from "@/screens/supplier-invoices/queue/useQueue";
-import { AI, AI_LOW, AI_TEST, AUTO, BANK_PREVIEW, CLIENT_ROWS, ERP_PREVIEW, IMPACT, MANUAL, MON, POSTING, POST_FIELDS, SHEET, STATEMENT_TX, type AiItem } from "./data";
+import { api } from "@/lib/api";
+import type { BankDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import type { AiItem } from "./data";
 import { Help } from "./Help";
 import "./style.css";
 
 const NS = "bank-reconciliation";
 const Q_NOUN: [string, string, string] = ["match", "matches", "uparivanja"];
 
-function Tracker() {
+function Tracker({ dto }: { dto: BankDto }) {
+  const { AI, AI_LOW, AI_TEST, AUTO, BANK_PREVIEW, CLIENT_ROWS, ERP_PREVIEW, IMPACT, MANUAL, MON, POSTING, POST_FIELDS, SHEET, STATEMENT_TX } = dto.data;
   const { t } = useTranslation("bank-reconciliation");
   const { lang, locale, tx } = useTx();
   const [openPost, setOpenPost] = useState<Set<string>>(new Set());
   const [beforeOpen, setBeforeOpen] = useState(false);
-  const Q = useQueue<AiItem>(AI, { rsd: (a) => a.amount, label: (a) => a.payer });
+  const Q = useQueue<AiItem>(AI, { rsd: (a) => a.amount, label: (a) => a.payer }, { saved: dto.state, save: api.bankReconciliation.save });
   const { items, decisions, log, counts: c, role } = Q;
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
@@ -414,7 +418,7 @@ function Actions({ back, next, nextLabel, extra }: { back?: number; next?: numbe
 export default function BankReconciliation() {
   return (
     <Routes>
-      <Route index element={<Tracker />} />
+      <Route index element={<ApiScreen load={api.bankReconciliation.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

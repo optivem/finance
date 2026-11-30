@@ -13,6 +13,7 @@
     "reset": "Reset demo data",
     "resetTitle": "Reset demo data?",
     "resetBody": "All decisions you made in the demo are removed and the screens return to the starting data.",
+    "apiError": "The demo data could not be loaded. Reload the page or use Reset demo data.",
     "resetConfirm": "Reset",
     "resetCancel": "Cancel"
   },

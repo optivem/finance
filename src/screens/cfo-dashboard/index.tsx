@@ -12,8 +12,11 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/SuggestionQueue";
-import { DATA, LOW_CONF, dataOf } from "./data";
-import { BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decisions, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
+import { api } from "@/lib/api";
+import type { CfoDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import { reviveDates, usePersist } from "@/lib/wire";
+import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decisions, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
 import { GmChart, RevChart } from "./Charts";
 import { Help } from "./Help";
 import "./style.css";
@@ -21,14 +24,17 @@ import "./style.css";
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
 const focusSoon = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
 
-function Dashboard() {
+function Dashboard({ dto }: { dto: CfoDto }) {
+  bindData(dto.data);
+  const { DATA, LOW_CONF } = dto.data;
   const { t } = useTranslation("cfo-dashboard");
   const { tx, locale, lang } = useTx();
   const sr = lang === "sr";
   const [cur, setCur] = useState<ClientId>("c1");
   const [editing, setEditing] = useState<string | null>(null);
-  const [dec, setDec] = useState<Decisions>({});
-  const [log, setLog] = useState<LogEntry[]>([]); // newest first
+  const [st, setSt] = useState<{ dec: Decisions; log: LogEntry[] }>(() => (dto.state ? reviveDates(dto.state) : { dec: {}, log: [] })); // log: newest first
+  const { dec, log } = st;
+  usePersist(api.cfoDashboard.save, st);
 
   const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
   const sgn = (n: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
@@ -44,13 +50,12 @@ function Dashboard() {
 
   const record = (id: string, action: Action, after: Status, text?: string) => {
     const before = stOf(dec, id);
-    setDec((d) => {
+    setSt(({ dec: d, log: l }) => {
       const next = { ...d };
       if (after === "pending") delete next[id];
       else next[id] = { status: after, text: text ?? d[id]?.text };
-      return next;
+      return { dec: next, log: [{ at: new Date(), id, action, before, after }, ...l] };
     });
-    setLog((l) => [{ at: new Date(), id, action, before, after }, ...l]);
   };
   const decide = (id: string, action: "accepted" | "rejected" | "undone") => {
     record(id, action, action === "undone" ? "pending" : action);
@@ -339,7 +344,7 @@ function Dashboard() {
 export default function CfoDashboard() {
   return (
     <Routes>
-      <Route index element={<Dashboard />} />
+      <Route index element={<ApiScreen load={api.cfoDashboard.get}>{(dto) => <Dashboard dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

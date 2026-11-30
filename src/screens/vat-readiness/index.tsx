@@ -12,20 +12,24 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { useDecisions } from "@/module-template/useDecisions";
-import { DIFFS, FIELDS, METRICS, REASON_COUNTS, TEST, THRESHOLD, USER, VAT_CLIENTS, type Diff, type Pair } from "./data";
-import { autoMin, avgReady, calc, diffsOf, effectOf, ledN, manualMin, openOf, ready, sefN, totalN } from "./logic";
+import { api } from "@/lib/api";
+import type { VatDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import type { Diff, Pair } from "./data";
+import { bindData, autoMin, avgReady, calc, diffsOf, effectOf, ledN, manualMin, openOf, ready, sefN, totalN } from "./logic";
 import { Help } from "./Help";
 import { Privacy } from "./Privacy";
 import "./style.css";
 
 const NS = "vat-readiness";
-const lvl = (c: number) => (c >= 90 ? "high" : c >= THRESHOLD ? "mid" : "low");
-
-function Readiness() {
+function Readiness({ dto }: { dto: VatDto }) {
+  bindData(dto.data);
+  const { DIFFS, FIELDS, METRICS, REASON_COUNTS, TEST, THRESHOLD, USER, VAT_CLIENTS } = dto.data;
+  const lvl = (c: number) => (c >= 90 ? "high" : c >= THRESHOLD ? "mid" : "low");
   const { t } = useTranslation("vat-readiness");
   const { tx, locale } = useTx();
   const [sel, setSel] = useState<ClientId>("c1");
-  const { decisions: dec, log, decide } = useDecisions();
+  const { decisions: dec, log, decide } = useDecisions({ saved: dto.state, save: api.vatReadiness.save });
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const signed = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + money(Math.abs(n));
@@ -385,7 +389,7 @@ function Readiness() {
 export default function VatReadiness() {
   return (
     <Routes>
-      <Route index element={<Readiness />} />
+      <Route index element={<ApiScreen load={api.vatReadiness.get}>{(dto) => <Readiness dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

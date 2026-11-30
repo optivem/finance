@@ -36,7 +36,13 @@ Screens never import their data modules for state; they call `/api/...` through 
 - `src/main.tsx` awaits `startMocks()` before rendering, so no fetch races the worker. The worker file is `public/mockServiceWorker.js` (from `npx msw init public`), shipped in production too.
 - `ResetDemoButton` (`src/shell/`) in the top bar asks in a dialog, calls `POST /api/demo/reset` and fires `DEMO_RESET_EVENT`, which makes every `useApi` reload.
 
-To move a screen over: add its slice to `seed.ts`, endpoints to `api.ts`, handlers to `handlers.ts`, and read/write through `useApi` (see `src/screens/month-end-close/useCloseState.ts`). Smoke tests start each test with empty storage.
+All screens are moved over (#60). Each screen has `GET /api/<slug>` returning `{ data, state }`: `data` is its reference data (from the typed `data.ts`, imported only by `src/mocks/seed.ts`), `state` the viewer's saved decisions and audit log (`null` = untouched, start from the seed). Stateful screens save with `PUT /api/<slug>/state` (`api.<screen>.save`); automation map and roles are read-only (no state). Records that point at each other (expense checks, journal entries) travel with ids and are re-linked in the screen's `logic.ts` (`bindData`, which also exposes the loaded data to the helpers there as `D`).
+
+- `ApiScreen` (`src/components/ApiScreen.tsx`) loads a screen, renders nothing while loading and a short `shell.apiError` message (EN + SR) if the call fails; it remounts its children after "Reset demo data" so local state restarts from the seed.
+- `usePersist` / `reviveDates` / `Wire` (`src/lib/wire.ts`) save a state object whenever it changes and turn ISO timestamps back into Dates. `useQueue` and `useDecisions` take an optional `persist: { saved, save }`.
+- The "Try it as" role keeps its own `demo-role` localStorage key: it is a viewer preference, not demo data, so reset does not touch it.
+
+To move another screen over: add its data to `DATA` (and a slug to `STATE_SLUGS` if it has state) in `seed.ts`, its DTO to `contracts.ts` and client methods to `api.ts`; the handlers are generated from `DATA`. Wrap the screen in `ApiScreen` (see `src/screens/bank-reconciliation/index.tsx`). Smoke tests start each test with empty storage.
 
 ## Styles (`src/styles/`)
 

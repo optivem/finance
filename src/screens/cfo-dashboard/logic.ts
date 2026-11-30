@@ -1,5 +1,11 @@
 import type { ClientId } from "@/lib/clients";
-import { CONF, DATA, THR, dataOf, type BaseLine, type ClientData, type Pl } from "./data";
+import type { CfoData } from "@/lib/contracts";
+import type { BaseLine, ClientData, Pl } from "./data";
+
+/** The screen's reference data from GET /api/cfo-dashboard; the screen binds it before rendering and the helpers below read it. */
+export let D: CfoData;
+export const bindData = (d: CfoData) => { D = d; };
+export const dataOf = (id: ClientId) => D.DATA.find((c) => c.id === id)!;
 
 export type Line = BaseLine | "gp" | "ebitda";
 export const BASE: BaseLine[] = ["rev", "cogs", "staff", "other"];
@@ -21,10 +27,10 @@ export function flags(c: ClientData): Flag[] {
   return BASE.map((line) => {
     const bud = c.bud[line], act = c.act[line], diff = act - bud;
     return { id: `${c.id}-${line}`, c, line, bud, act, diff, pct: (diff / bud) * 100 };
-  }).filter((f) => Math.abs(f.pct) > THR.pct && Math.abs(f.diff) > THR.rsd);
+  }).filter((f) => Math.abs(f.pct) > D.THR.pct && Math.abs(f.diff) > D.THR.rsd);
 }
-export const allFlags = () => DATA.flatMap(flags);
-export const confOf = (id: string) => CONF[id];
+export const allFlags = () => D.DATA.flatMap(flags);
+export const confOf = (id: string) => D.CONF[id];
 export const stOf = (dec: Decisions, id: string): Status => dec[id]?.status ?? "pending";
 
 export function counts(dec: Decisions) {
@@ -59,7 +65,7 @@ export function hours(c: ClientData, dec: Decisions) {
   const before = c.hrs[0], after = c.hrs[1] + 0.25 * fl.length + 0.5 * rej;
   return { before, after, saved: before - after };
 }
-export const totalHours = (dec: Decisions) => DATA.reduce((s, c) => { const h = hours(c, dec); return { before: s.before + h.before, after: s.after + h.after, saved: s.saved + h.saved }; }, { before: 0, after: 0, saved: 0 });
+export const totalHours = (dec: Decisions) => D.DATA.reduce((s, c) => { const h = hours(c, dec); return { before: s.before + h.before, after: s.after + h.after, saved: s.saved + h.saved }; }, { before: 0, after: 0, saved: 0 });
 
 export const findFlag = (id: string) => allFlags().find((f) => f.id === id)!;
 export const clientData = (id: ClientId) => dataOf(id);

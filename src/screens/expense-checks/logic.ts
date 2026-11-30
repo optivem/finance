@@ -1,6 +1,26 @@
 import { useCallback, useState } from "react";
 import type { ClientId } from "@/lib/clients";
-import { FLAGS, LINES, MIN_FLAG, MIN_MANUAL, MIN_ORDER, ORDERS, type Flag } from "./data";
+import type { ExpenseData } from "@/lib/contracts";
+import { reviveDates, usePersist, type Wire } from "@/lib/wire";
+import type { Flag, Line, Order } from "./data";
+
+/** The screen's reference data from GET /api/expense-checks with the order/line/flag links restored. Bound before rendering. */
+export type ExpenseRuntime = Omit<ExpenseData, "ORDERS" | "LINES" | "FLAGS"> & { ORDERS: Order[]; LINES: Line[]; FLAGS: Flag[] };
+export let D: ExpenseRuntime;
+let boundFrom: ExpenseData | undefined;
+export function bindData(w: ExpenseData) {
+  if (w === boundFrom) return;
+  boundFrom = w;
+  const orders = w.ORDERS.map((o) => ({ ...o, lines: [] as Line[] }));
+  const oById = new Map(orders.map((o) => [o.id, o]));
+  const lines = w.LINES.map((l) => ({ ...l, order: oById.get(l.order)!, rflags: [] as Flag[] }));
+  const lById = new Map(lines.map((l) => [l.id, l]));
+  const flags: Flag[] = w.FLAGS.map((f) => ({ ...f, line: lById.get(f.line)! }));
+  const fById = new Map(flags.map((f) => [f.id, f]));
+  w.ORDERS.forEach((o, i) => { orders[i].lines = o.lines.map((id) => lById.get(id)!); });
+  w.LINES.forEach((l, i) => { lines[i].rflags = l.rflags.map((id) => fById.get(id)!); });
+  D = { ...w, ORDERS: orders, LINES: lines, FLAGS: flags };
+}
 
 // Decisions on flags. The template's confirm/reject queue does not fit here (a flag is returned, accepted,
 // or an AI suggestion is confirmed or changed, each with its own form), so the decision state lives in this screen.
@@ -16,8 +36,9 @@ export const stOf = (d: Decs, f: Flag): State => d[f.id]?.kind ?? "open";
 export const catOf = (s: string): Kind => (s === "unclear" ? "query" : (s as Kind));
 
 /** Decisions plus the audit log (newest first). A person decides every flag; every decision and undo is logged. */
-export function useFlagDecisions() {
-  const [st, setSt] = useState<{ decs: Decs; log: LogRow[] }>({ decs: {}, log: [] });
+export function useFlagDecisions(persist: { saved: Wire<{ decs: Decs; log: LogRow[] }> | null; save: (s: Wire<{ decs: Decs; log: LogRow[] }>) => Promise<unknown> }) {
+  const [st, setSt] = useState<{ decs: Decs; log: LogRow[] }>(() => (persist.saved ? reviveDates(persist.saved) : { decs: {}, log: [] }));
+  usePersist(persist.save, st);
   const decide = useCallback((id: string, kind: Kind, note: string, how: How) => {
     setSt(({ decs, log }) => ({
       decs: { ...decs, [id]: { kind, note, how } },
@@ -44,11 +65,11 @@ export function held(d: Decs, f: Flag): number {
 
 /** Figures for one client, or for all clients when `client` is null. */
 export function stats(d: Decs, client: ClientId | null) {
-  const os = ORDERS.filter((o) => client === null || o.client === client);
-  const ls = LINES.filter((l) => client === null || l.client === client);
-  const fl = FLAGS.filter((f) => client === null || f.line.client === client);
+  const os = D.ORDERS.filter((o) => client === null || o.client === client);
+  const ls = D.LINES.filter((l) => client === null || l.client === client);
+  const fl = D.FLAGS.filter((f) => client === null || f.line.client === client);
   const decided = fl.filter((f) => stOf(d, f) !== "open").length;
-  const manual = os.length * MIN_MANUAL, auto = os.length * MIN_ORDER + fl.length * MIN_FLAG;
+  const manual = os.length * D.MIN_MANUAL, auto = os.length * D.MIN_ORDER + fl.length * D.MIN_FLAG;
   return {
     orders: os.length, lines: ls.length, claimed: ls.reduce((s, l) => s + l.amount, 0), flags: fl.length, decided, open: fl.length - decided,
     held: fl.reduce((s, f) => s + held(d, f), 0), manual, auto, savedMin: manual - auto,

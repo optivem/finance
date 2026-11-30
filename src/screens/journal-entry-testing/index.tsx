@@ -12,8 +12,11 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/SuggestionQueue";
-import { ACCT, AI_LOW, ENTRIES, FLAGS, MANUAL_SAMPLE, RULES, USER, type Entry, type Flag } from "./data";
-import { autoMin, manualMin, samplePct, stats, stOf, useFlagDecisions, type Dec, type Kind, type State } from "./logic";
+import { api } from "@/lib/api";
+import type { JournalDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import type { Entry, Flag } from "./data";
+import { D, bindData, autoMin, manualMin, samplePct, stats, stOf, useFlagDecisions, type Dec, type Kind, type State } from "./logic";
 import { Help } from "./Help";
 import "./style.css";
 
@@ -114,14 +117,15 @@ function FlagForm({ kind, onCancel, onSave }: { kind: Kind; onCancel: () => void
   );
 }
 
-function Tracker() {
+function Tracker({ dto }: { dto: JournalDto }) {
+  bindData(dto.data);
   const { t } = useTranslation("journal-entry-testing");
   const { lang, locale, tx, money, int, dateStr } = useFmt();
   const [cur, setCur] = useState<ClientId>("c1"); // client being reviewed
   const [showAll, setShowAll] = useState(false);
   const [hideDone, setHideDone] = useState(false);
   const [openForm, setOpenForm] = useState<{ id: string; kind: Kind } | null>(null);
-  const { decs, log, decide, undo } = useFlagDecisions();
+  const { decs, log, decide, undo } = useFlagDecisions({ saved: dto.state, save: api.journalEntryTesting.save });
   const focus = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
   const stName = (k: State) => t({ open: "tOpen", finding: "tFinding", clear: "tClear" }[k]);
   const pick = (c: ClientId) => { setCur(c); setOpenForm(null); };
@@ -131,7 +135,7 @@ function Tracker() {
 
   const flagTags = (e: Entry) => (e.flags.length ? e.flags.map((f) => <span key={f.id} className="tag warn">{t(`rule.${f.rule}`)}</span>) : <span className="tag">{t("noFlags")}</span>);
   const acctLine = (e: Entry) => (
-    <>{t("dr")} <span className="mono">{e.dr}</span> {tx(ACCT[e.dr][lang])} · {t("cr")} <span className="mono">{e.cr}</span> {tx(ACCT[e.cr][lang])}</>
+    <>{t("dr")} <span className="mono">{e.dr}</span> {tx(D.ACCT[e.dr][lang])} · {t("cr")} <span className="mono">{e.cr}</span> {tx(D.ACCT[e.cr][lang])}</>
   );
 
   // ---- Step 0: clients ----
@@ -173,8 +177,8 @@ function Tracker() {
 
   // ---- Step 1: rules and journal ----
   const rules = () => {
-    const s = stats(decs, cur), mine = FLAGS.filter((f) => f.entry.client === cur);
-    const es = ENTRIES.filter((e) => e.client === cur), shown = showAll ? es : es.slice(0, SHOWN);
+    const s = stats(decs, cur), mine = D.FLAGS.filter((f) => f.entry.client === cur);
+    const es = D.ENTRIES.filter((e) => e.client === cur), shown = showAll ? es : es.slice(0, SHOWN);
     const k = "cols.";
     return (
       <>
@@ -187,7 +191,7 @@ function Tracker() {
         <div className="card">
           <h3>{t("rulesTitle")}</h3>
           <ol className="rules-list">
-            {RULES.map((r) => (
+            {D.RULES.map((r) => (
               <li key={r}>
                 <div className="rl-head"><strong>{t(`rule.${r}`)}</strong><span className="tag warn">{t("ruleCount", { n: mine.filter((f) => f.rule === r).length })}</span></div>
                 <p className="muted small">{t(`ruleDesc.${r}`)}</p>
@@ -220,8 +224,8 @@ function Tracker() {
 
   // ---- Step 2: review the flags ----
   const review = ({ go }: StepNav) => {
-    const es = ENTRIES.filter((e) => e.client === cur && e.flags.length).sort((a, b) => b.score - a.score);
-    const open = FLAGS.filter((f) => f.entry.client === cur && stOf(decs, f) === "open").length;
+    const es = D.ENTRIES.filter((e) => e.client === cur && e.flags.length).sort((a, b) => b.score - a.score);
+    const open = D.FLAGS.filter((f) => f.entry.client === cur && stOf(decs, f) === "open").length;
     const list = hideDone ? es.filter((e) => e.flags.some((f) => stOf(decs, f) === "open")) : es;
     return (
       <>
@@ -236,7 +240,7 @@ function Tracker() {
         )}
         <div className="je-list">
           {list.map((e) => {
-            const low = e.conf < AI_LOW, level = e.conf >= 90 ? "high" : low ? "low" : "mid";
+            const low = e.conf < D.AI_LOW, level = e.conf >= 90 ? "high" : low ? "low" : "mid";
             const why = t("riskReason", { list: e.flags.map((f) => t(`why.${f.rule}`)).join(", ") });
             const allDone = e.flags.every((f) => stOf(decs, f) !== "open");
             return (
@@ -279,7 +283,7 @@ function Tracker() {
   const result = () => {
     const s = stats(decs, null), saved = Math.round((1 - autoMin / manualMin) * 100);
     const fmt = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
-    const rc = "rCols.", sample = `${MANUAL_SAMPLE} / ${tx(lang === "sr" ? "klijent" : "client")} = ${samplePct}%`;
+    const rc = "rCols.", sample = `${D.MANUAL_SAMPLE} / ${tx(lang === "sr" ? "klijent" : "client")} = ${samplePct}%`;
     return (
       <>
         <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
@@ -323,8 +327,8 @@ function Tracker() {
               { label: t(rc + "rule"), role: "party" }, { label: t(rc + "flagged"), role: "amount", className: "num" }, { label: t(rc + "findings"), className: "num" },
               { label: t(rc + "cleared"), className: "num" }, { label: t(rc + "open"), role: "status", className: "num" },
             ]}
-            rows={RULES.map((ru) => {
-              const fl = FLAGS.filter((f) => f.rule === ru);
+            rows={D.RULES.map((ru) => {
+              const fl = D.FLAGS.filter((f) => f.rule === ru);
               const fi = fl.filter((f) => stOf(decs, f) === "finding").length, cl = fl.filter((f) => stOf(decs, f) === "clear").length, op = fl.length - fi - cl;
               return { key: ru, cells: [<strong>{t(`rule.${ru}`)}</strong>, fl.length, fi, cl, <span className={`tag ${op ? "" : "approved"}`}>{op}</span>] };
             })}
@@ -337,7 +341,7 @@ function Tracker() {
           <ul className="audit" aria-live="polite">
             {log.length === 0 && <li className="muted">{t("auditEmpty")}</li>}
             {log.map((e, n) => {
-              const f = FLAGS.find((x) => x.id === e.id)!, en = f.entry;
+              const f = D.FLAGS.find((x) => x.id === e.id)!, en = f.entry;
               return (
                 <li key={`${n}-${e.id}`}>
                   <span className="mono">{e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false })}</span>{" "}
@@ -363,13 +367,13 @@ function Tracker() {
     const iso = (d: number) => `2026-11-${String(d).padStart(2, "0")}`;
     const last: Record<string, (typeof log)[number]> = {};
     log.slice().reverse().forEach((x) => { last[x.id] = x; });
-    FLAGS.forEach((f) => {
+    D.FLAGS.forEach((f) => {
       const e = f.entry, d = decs[f.id], a = last[f.id];
-      rows.push(["flag", clientById(e.client).name, e.doc, iso(e.d), e.dr, e.cr, e.amount.toFixed(2), en(`rule.${f.rule}`), e.score, e.conf, d ? d.kind : "open", d ? d.note : "", d && a ? stamp(a.at) : "", d ? USER : ""]);
+      rows.push(["flag", clientById(e.client).name, e.doc, iso(e.d), e.dr, e.cr, e.amount.toFixed(2), en(`rule.${f.rule}`), e.score, e.conf, d ? d.kind : "open", d ? d.note : "", d && a ? stamp(a.at) : "", d ? D.USER : ""]);
     });
     log.slice().reverse().forEach((x) => {
-      const f = FLAGS.find((y) => y.id === x.id)!, e = f.entry;
-      rows.push(["audit_log", clientById(e.client).name, e.doc, iso(e.d), e.dr, e.cr, e.amount.toFixed(2), en(`rule.${f.rule}`), e.score, e.conf, `${x.action} (${x.before} -> ${x.after})`, x.note, stamp(x.at), USER]);
+      const f = D.FLAGS.find((y) => y.id === x.id)!, e = f.entry;
+      rows.push(["audit_log", clientById(e.client).name, e.doc, iso(e.d), e.dr, e.cr, e.amount.toFixed(2), en(`rule.${f.rule}`), e.score, e.conf, `${x.action} (${x.before} -> ${x.after})`, x.note, stamp(x.at), D.USER]);
     });
     return rows;
   };
@@ -382,7 +386,7 @@ function Tracker() {
 export default function JournalEntryTesting() {
   return (
     <Routes>
-      <Route index element={<Tracker />} />
+      <Route index element={<ApiScreen load={api.journalEntryTesting.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

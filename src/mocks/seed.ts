@@ -1,10 +1,25 @@
 // Seed data of the mock API, one slice per screen. A slice is what that screen's endpoints read and write.
-// To add a screen (#60): add its slice here (seed + shape check) and its handlers in handlers.ts.
-import type { CloseStateDto } from "@/lib/contracts";
+// The reference data of every screen (the typed modules in src/screens/*/data.ts) is imported here and only here;
+// screens get it from GET /api/<screen>. Only the viewer's saved state (decisions, audit log, ...) is stored (storage.ts).
+import type {
+  AutomationMapData, BankData, CfoData, CloseStateDto, ExpenseData, InvoiceData, JournalData, RolesData, VatData,
+} from "@/lib/contracts";
+import { LIMIT, PERMS } from "@/screens/roles/roles";
+import * as bank from "@/screens/bank-reconciliation/data";
+import * as cfo from "@/screens/cfo-dashboard/data";
+import * as expense from "@/screens/expense-checks/data";
+import * as journal from "@/screens/journal-entry-testing/data";
+import * as invoices from "@/screens/supplier-invoices/data";
+import * as vat from "@/screens/vat-readiness/data";
+import { PROCESSES } from "@/screens/automation-map/data";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
-export interface Db { "month-end-close": CloseStateDto }
+/** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
+export const STATE_SLUGS = ["bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing"] as const;
+export type StateSlug = (typeof STATE_SLUGS)[number];
+
+export type Db = { "month-end-close": CloseStateDto } & { [K in StateSlug]: Record<string, unknown> | null };
 
 /** `seed` builds a fresh copy; `valid` rejects stored data of the wrong shape (then the seed is used). */
 export const SLICES: { [K in keyof Db]: { seed: () => Db[K]; valid: (v: unknown) => boolean } } = {
@@ -13,6 +28,37 @@ export const SLICES: { [K in keyof Db]: { seed: () => Db[K]; valid: (v: unknown)
     seed: () => ({ decisions: {}, log: [] }),
     valid: (v) => isObj(v) && isObj(v.decisions) && Array.isArray(v.log),
   },
+  ...(Object.fromEntries(STATE_SLUGS.map((k) => [k, { seed: () => null, valid: (v: unknown) => v === null || isObj(v) }])) as unknown as {
+    [K in StateSlug]: { seed: () => Db[K]; valid: (v: unknown) => boolean };
+  }),
 };
 
-export const seedDb = (): Db => ({ "month-end-close": SLICES["month-end-close"].seed() });
+export const seedDb = (): Db => Object.fromEntries((Object.keys(SLICES) as (keyof Db)[]).map((k) => [k, SLICES[k].seed()])) as Db;
+
+// Records that point at each other (expense checks, journal entries) are sent with ids instead of references.
+const expenseData = (): ExpenseData => ({
+  ...expense,
+  ORDERS: expense.ORDERS.map((o) => ({ ...o, lines: o.lines.map((l) => l.id) })),
+  LINES: expense.LINES.map((l) => ({ ...l, order: l.order.id, rflags: l.rflags.map((f) => f.id) })),
+  FLAGS: expense.FLAGS.map((f) => ({ ...f, line: f.line.id })),
+});
+const journalData = (): JournalData => ({
+  ...journal,
+  ENTRIES: journal.ENTRIES.map((e) => ({ ...e, flags: e.flags.map((f) => f.id) })),
+  FLAGS: journal.FLAGS.map((f) => ({ ...f, entry: f.entry.id })),
+});
+
+/** Reference data per screen: the same on every request, never stored. JSON has no Infinity, so "no limit" is null. */
+export const DATA = {
+  "bank-reconciliation": (): BankData => ({ ...bank }),
+  "supplier-invoices": (): InvoiceData => ({ ...invoices }),
+  "cfo-dashboard": (): CfoData => ({ ...cfo }),
+  "vat-readiness": (): VatData => ({ ...vat }),
+  "expense-checks": expenseData,
+  "journal-entry-testing": journalData,
+  "automation-map": (): AutomationMapData => ({ processes: PROCESSES }),
+  roles: (): RolesData => ({
+    limit: LIMIT,
+    perms: Object.fromEntries(Object.entries(PERMS).map(([r, p]) => [r, { ...p, approve: Number.isFinite(p.approve) ? p.approve : null }])) as RolesData["perms"],
+  }),
+} as const;

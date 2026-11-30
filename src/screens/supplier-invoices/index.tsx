@@ -11,7 +11,10 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/SuggestionQueue";
-import { AI, AISETUP, CHECKED, ERP_LAYOUT, IMPACT_SERIES, INBOX, LOW_CONF, MANUAL, POSTING, SAMPLES, USER, type AiItem } from "./data";
+import { api } from "@/lib/api";
+import type { InvoiceDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import type { AiItem } from "./data";
 import { checks, EUR_RSD } from "./logic";
 import { Help } from "./Help";
 import { AllClear, AuditList, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, SysLine, sysText } from "./queue/parts";
@@ -23,17 +26,18 @@ import "./style.css";
 const NS = "supplier-invoices"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const cur = (r: { cur?: string }) => r.cur || "RSD";
 const total = (c: { sef: number; email: number; scan: number }) => c.sef + c.email + c.scan;
-const ALL = INBOX.reduce((s, c) => s + total(c), 0);
-const EXC = AI.length + MANUAL.length; // exceptions at load; invented sample items do not change the intake figures
-const AUTO = ALL - EXC;
 const rsd = (a: AiItem) => (a.cur === "EUR" ? a.amount * EUR_RSD : a.amount);
 const textKey = (id: string) => (id.startsWith("s") ? "sample" : id);
 
-function Tracker() {
+function Tracker({ dto }: { dto: InvoiceDto }) {
+  const { AI, AISETUP, CHECKED, ERP_LAYOUT, IMPACT_SERIES, INBOX, LOW_CONF, MANUAL, POSTING, SAMPLES, USER } = dto.data;
+  const ALL = INBOX.reduce((s, c) => s + total(c), 0);
+  const EXC = AI.length + MANUAL.length; // exceptions at load; invented sample items do not change the intake figures
+  const AUTO = ALL - EXC;
   const { t } = useTranslation("supplier-invoices");
   const { lang, locale, tx } = useTx();
   const [sample, setSample] = useState(2);
-  const Q = useQueue<AiItem>(AI, { rsd, label: (a) => `${clientById(a.client).name} · ${a.invoice}` });
+  const Q = useQueue<AiItem>(AI, { rsd, label: (a) => `${clientById(a.client).name} · ${a.invoice}` }, { saved: dto.state, save: api.supplierInvoices.save });
   const { items, decisions, log, counts: c, role } = Q;
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
@@ -424,7 +428,7 @@ function Actions({ back, next, extra }: { back?: number; next?: number; extra?: 
 export default function SupplierInvoices() {
   return (
     <Routes>
-      <Route index element={<Tracker />} />
+      <Route index element={<ApiScreen load={api.supplierInvoices.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

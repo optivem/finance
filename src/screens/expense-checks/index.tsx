@@ -12,8 +12,11 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { ConfidenceChip } from "@/module-template/SuggestionQueue";
 import { StackTable } from "@/module-template/StackTable";
-import { AI_LOW, ALLOW_LIMIT, FLAGS, KM_LIMIT, LINES, ORDERS, POLICY, RULES, USER, type Flag, type Order } from "./data";
-import { catOf, stats, stOf, useFlagDecisions, type Dec, type How, type Kind, type State } from "./logic";
+import { api } from "@/lib/api";
+import type { ExpenseDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import type { Flag, Order } from "./data";
+import { D, bindData, catOf, stats, stOf, useFlagDecisions, type Dec, type How, type Kind, type State } from "./logic";
 import { Help } from "./Help";
 import "./style.css";
 
@@ -44,8 +47,8 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
   const stName = (k: State) => t({ open: "tOpen", returned: "tReturned", accepted: "tAccepted", business: "tBusiness", private: "tPrivate", query: "tQuery" }[k]);
 
   const detail = () => {
-    if (f.rule === "da") return t("dr.da", { d: l.days, r: money(l.rate!), limit: money(ALLOW_LIMIT) });
-    if (f.rule === "km") return t("dr.km", { km: money(l.km!), r: money(l.rate!), limit: money(KM_LIMIT) });
+    if (f.rule === "da") return t("dr.da", { d: l.days, r: money(l.rate!), limit: money(D.ALLOW_LIMIT) });
+    if (f.rule === "km") return t("dr.km", { km: money(l.km!), r: money(l.rate!), limit: money(D.KM_LIMIT) });
     if (f.rule === "od") return t("dr.od", { d: dateStr(l.d), a: dateStr(o.d0), b: dateStr(o.d1) });
     if (f.rule === "mr") return t("dr.mr");
     if (f.rule === "du") return t("dr.du");
@@ -53,7 +56,7 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
   };
 
   const a = f.ai;
-  const low = !!a && a.conf < AI_LOW, level = !a ? "mid" : a.conf >= 90 ? "high" : low ? "low" : "mid";
+  const low = !!a && a.conf < D.AI_LOW, level = !a ? "mid" : a.conf >= 90 ? "high" : low ? "low" : "mid";
   const cls = d && (d.kind === "accepted" || d.kind === "business") ? "clear" : "dec";
   const how = d?.how === "confirmed" ? t("tConfirmed") : d?.how === "changed" ? t("tChanged") : "";
 
@@ -158,13 +161,14 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
   );
 }
 
-function Tracker() {
+function Tracker({ dto }: { dto: ExpenseDto }) {
+  bindData(dto.data);
   const { t } = useTranslation("expense-checks");
   const { lang, locale, tx, money, dec1, dateStr, range } = useFmt();
   const [cur, setCur] = useState<ClientId>("c1"); // client being reviewed
   const [hideDone, setHideDone] = useState(false);
   const [openForm, setOpenForm] = useState<{ id: string; kind: FormKind } | null>(null);
-  const { decs, log, decide, undo } = useFlagDecisions();
+  const { decs, log, decide, undo } = useFlagDecisions({ saved: dto.state, save: api.expenseChecks.save });
   const focus = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
 
   const stName = (k: State) => t({ open: "tOpen", returned: "tReturned", accepted: "tAccepted", business: "tBusiness", private: "tPrivate", query: "tQuery" }[k]);
@@ -176,7 +180,7 @@ function Tracker() {
   const orderTags = (o: Order) => {
     const fl = o.lines.flatMap((l) => l.rflags);
     if (!fl.length) return <span className="tag">{t("noFlags")}</span>;
-    return RULES.filter((r) => fl.some((f) => f.rule === r)).map((r) => {
+    return D.RULES.filter((r) => fl.some((f) => f.rule === r)).map((r) => {
       const open = fl.some((f) => f.rule === r && stOf(decs, f) === "open");
       return <span key={r} className={`tag ${open ? "warn" : ""}`}>{t(`rule.${r}`)}</span>;
     });
@@ -221,8 +225,8 @@ function Tracker() {
 
   // ---- Step 1: rules and travel orders ----
   const rules = () => {
-    const s = stats(decs, cur), mine = FLAGS.filter((f) => f.line.client === cur), pol = POLICY[cur];
-    const desc = (r: string) => t(`ruleDesc.${r}`, { limit: money(r === "km" ? KM_LIMIT : ALLOW_LIMIT), hotelCap: money(pol.hotelCap), mealCap: money(pol.mealCap) });
+    const s = stats(decs, cur), mine = D.FLAGS.filter((f) => f.line.client === cur), pol = D.POLICY[cur];
+    const desc = (r: string) => t(`ruleDesc.${r}`, { limit: money(r === "km" ? D.KM_LIMIT : D.ALLOW_LIMIT), hotelCap: money(pol.hotelCap), mealCap: money(pol.mealCap) });
     const k = "cols.";
     return (
       <>
@@ -235,7 +239,7 @@ function Tracker() {
         <div className="card">
           <h3>{t("rulesTitle")}</h3>
           <ol className="rules-list">
-            {RULES.map((r) => (
+            {D.RULES.map((r) => (
               <li key={r}>
                 <div className="rl-head"><strong>{t(`rule.${r}`)}</strong><span className="tag warn">{t("ruleCount", { n: mine.filter((f) => f.rule === r).length })}</span></div>
                 <p className="muted small">{desc(r)}</p>
@@ -250,7 +254,7 @@ function Tracker() {
               { label: t(k + "no") }, { label: t(k + "who"), role: "party" }, { label: t(k + "trip") }, { label: t(k + "dates"), role: "date" },
               { label: t(k + "allow"), className: "num" }, { label: t(k + "total"), role: "amount", className: "num" }, { label: t(k + "flags"), role: "status" },
             ]}
-            rows={ORDERS.filter((o) => o.client === cur).map((o) => ({
+            rows={D.ORDERS.filter((o) => o.client === cur).map((o) => ({
               key: o.id,
               cells: [
                 <span className="mono">{o.id}</span>, tx(o.who), <>{tx(o.city)} <small className="muted">{t("nights", { count: o.nights })}</small></>, range(o.d0, o.d1),
@@ -266,8 +270,8 @@ function Tracker() {
 
   // ---- Step 2: review the flags ----
   const review = ({ go }: StepNav) => {
-    const ls = LINES.filter((l) => l.client === cur && l.rflags.length);
-    const open = FLAGS.filter((f) => f.line.client === cur && stOf(decs, f) === "open").length;
+    const ls = D.LINES.filter((l) => l.client === cur && l.rflags.length);
+    const open = D.FLAGS.filter((f) => f.line.client === cur && stOf(decs, f) === "open").length;
     const list = hideDone ? ls.filter((l) => l.rflags.some((f) => stOf(decs, f) === "open")) : ls;
     return (
       <>
@@ -283,7 +287,7 @@ function Tracker() {
         <div className="je-list">
           {list.map((l) => {
             const allDone = l.rflags.every((f) => stOf(decs, f) !== "open");
-            const low = l.rflags.some((f) => f.rule === "ai" && f.ai!.conf < AI_LOW && stOf(decs, f) === "open");
+            const low = l.rflags.some((f) => f.rule === "ai" && f.ai!.conf < D.AI_LOW && stOf(decs, f) === "open");
             return (
               <article key={l.id} className={`je ${low ? "lowc" : ""} ${allDone ? "done" : ""}`}>
                 <div className="je-head">
@@ -368,8 +372,8 @@ function Tracker() {
               { label: t(rc + "rule"), role: "party" }, { label: t(rc + "flagged"), role: "amount", className: "num" }, { label: t(rc + "held"), className: "num" },
               { label: t(rc + "accepted"), className: "num" }, { label: t(rc + "open"), role: "status", className: "num" },
             ]}
-            rows={RULES.map((ru) => {
-              const fl = FLAGS.filter((f) => f.rule === ru);
+            rows={D.RULES.map((ru) => {
+              const fl = D.FLAGS.filter((f) => f.rule === ru);
               const he = fl.filter((f) => heldKinds.includes(stOf(decs, f))).length, ac = fl.filter((f) => okKinds.includes(stOf(decs, f))).length, op = fl.length - he - ac;
               return { key: ru, cells: [<strong>{t(`rule.${ru}`)}</strong>, fl.length, he, ac, <span className={`tag ${op ? "warn" : "approved"}`}>{op}</span>] };
             })}
@@ -382,7 +386,7 @@ function Tracker() {
           <ul className="audit" aria-live="polite">
             {log.length === 0 && <li className="muted">{t("auditEmpty")}</li>}
             {log.map((e, n) => {
-              const f = FLAGS.find((x) => x.id === e.id)!, l = f.line;
+              const f = D.FLAGS.find((x) => x.id === e.id)!, l = f.line;
               const how = e.how ? t(`auditHow.${e.how}`) : "";
               return (
                 <li key={`${n}-${e.id}`}>
@@ -414,13 +418,13 @@ function Tracker() {
       return [clientById(l.client).name, l.order.id, l.order.who, iso(l.d), l.en, l.amount.toFixed(2), en(`rule.${f.rule}`), f.ai ? f.ai.sugg : "", f.ai ? f.ai.conf : ""];
     };
     const how = (h: string) => (h ? en(`auditHow.${h}`) : "");
-    FLAGS.forEach((f) => {
+    D.FLAGS.forEach((f) => {
       const d = decs[f.id], a = last[f.id];
-      rows.push(["flag", ...base(f), d ? d.kind : "open", d ? [d.how === "confirmed" ? "AI suggestion confirmed" : d.how === "changed" ? "decided differently" : "", d.note].filter(Boolean).join(": ") : "", d && a ? stamp(a.at) : "", d ? USER : ""]);
+      rows.push(["flag", ...base(f), d ? d.kind : "open", d ? [d.how === "confirmed" ? "AI suggestion confirmed" : d.how === "changed" ? "decided differently" : "", d.note].filter(Boolean).join(": ") : "", d && a ? stamp(a.at) : "", d ? D.USER : ""]);
     });
     log.slice().reverse().forEach((x) => {
-      const f = FLAGS.find((y) => y.id === x.id)!;
-      rows.push(["audit_log", ...base(f), `${x.action} (${x.before} -> ${x.after})`, [how(x.how), x.note].filter(Boolean).join(": "), stamp(x.at), USER]);
+      const f = D.FLAGS.find((y) => y.id === x.id)!;
+      rows.push(["audit_log", ...base(f), `${x.action} (${x.before} -> ${x.after})`, [how(x.how), x.note].filter(Boolean).join(": "), stamp(x.at), D.USER]);
     });
     // Cells that start with = + - @ would be read as formulas by Excel.
     return rows.map((r) => r.map((v) => (/^[=+\-@]/.test(String(v)) ? `'${v}` : v)));
@@ -434,7 +438,7 @@ function Tracker() {
 export default function ExpenseChecks() {
   return (
     <Routes>
-      <Route index element={<Tracker />} />
+      <Route index element={<ApiScreen load={api.expenseChecks.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>} />
       <Route path="help" element={<Help />} />
     </Routes>
   );

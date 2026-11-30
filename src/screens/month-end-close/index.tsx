@@ -18,6 +18,7 @@ import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQu
 import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
 import { forecast, isOpen, openCount, pendingCount, taskStatus, tasksDone, blockersOf } from "./logic";
 import { Help } from "./Help";
+import { ApiError } from "@/components/ApiScreen";
 import { useCloseState } from "./useCloseState";
 import "./style.css";
 
@@ -264,7 +265,7 @@ function Tracker() {
     return rows;
   };
 
-  if (error) throw error;
+  if (error) return <ApiError />;
   if (!ready) return null; // waiting for /api/month-end-close
 
   const labels = t("steps", { returnObjects: true }) as string[];

@@ -6,10 +6,10 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { StackTable } from "@/module-template/StackTable";
 import { ModuleLink } from "@/shell/ModuleLink";
-import {
-  BIGGEST, BUILT, COVERED_HOURS, CSV_HEAD, RANKED, SITE, TOTAL_HOURS,
-  effort, impact, prio, quad, type Ranked,
-} from "./data";
+import { api } from "@/lib/api";
+import type { AutomationMapDto } from "@/lib/contracts";
+import { ApiScreen } from "@/components/ApiScreen";
+import { CSV_HEAD, SITE, effort, impact, prio, quad, rank, type Ranked } from "./logic";
 import "./style.css";
 
 const NS = "automation-map";
@@ -17,7 +17,8 @@ const KEYS = ["rank", "proc", "hrs", "impact", "effort", "prio", "quad", "status
 const NUM: string[] = ["rank", "hrs", "prio"];
 const ROLE = { proc: "party", hrs: "amount", status: "status" } as const;
 
-export default function AutomationMap() {
+function AutomationMap({ dto }: { dto: AutomationMapDto }) {
+  const { BIGGEST, BUILT, COVERED_HOURS, RANKED, TOTAL_HOURS } = rank(dto.data.processes);
   const { t } = useTranslation("automation-map");
   const { tx, lang, locale } = useTx();
   const int = (n: number) => new Intl.NumberFormat(locale).format(n);
@@ -102,4 +103,8 @@ export default function AutomationMap() {
       <footer><span>{t("footer")}</span></footer>
     </>
   );
+}
+
+export default function AutomationMapScreen() {
+  return <ApiScreen load={api.automationMap.get}>{(dto) => <AutomationMap dto={dto} />}</ApiScreen>;
 }

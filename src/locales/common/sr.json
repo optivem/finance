@@ -13,6 +13,7 @@
     "reset": "Vrati početne podatke",
     "resetTitle": "Vratiti početne podatke?",
     "resetBody": "Sve odluke koje ste doneli u demou biće uklonjene, a ekrani se vraćaju na početne podatke.",
+    "apiError": "Podaci demoa nisu učitani. Osvežite stranicu ili vratite početne podatke.",
     "resetConfirm": "Vrati",
     "resetCancel": "Otkaži"
   },

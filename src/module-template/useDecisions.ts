@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { reviveDates, usePersist, type Wire } from "@/lib/wire";
 
 export type DecisionAction = "confirmed" | "rejected";
 export type LogAction = DecisionAction | "undone";
@@ -15,20 +16,24 @@ export interface LogEntry<M = undefined> {
   meta: M;
 }
 
-/** Decisions on AI suggestions plus the audit log (newest first). A person decides; every change is logged. */
-export function useDecisions<M = undefined>() {
-  const [decisions, setDecisions] = useState<Decisions>({});
-  const [log, setLog] = useState<LogEntry<M>[]>([]);
+export interface DecisionsState<M = undefined> { decisions: Decisions; log: LogEntry<M>[] }
+
+/**
+ * Decisions on AI suggestions plus the audit log (newest first). A person decides; every change is logged.
+ * With `persist`, the state starts from `persist.saved` (what the API returned) and every change is saved through `persist.save`.
+ */
+export function useDecisions<M = undefined>(persist?: { saved: Wire<DecisionsState<M>> | null; save: (s: Wire<DecisionsState<M>>) => Promise<unknown> }) {
+  const [st, setSt] = useState<DecisionsState<M>>(() => (persist?.saved ? reviveDates<DecisionsState<M>>(persist.saved) : { decisions: {}, log: [] }));
+  usePersist(persist?.save ?? (() => Promise.resolve()), st);
 
   const decide = useCallback((id: string, action: LogAction, meta: M, reason?: number) => {
-    setDecisions((d) => {
-      const next = { ...d };
+    setSt(({ decisions, log }) => {
+      const next = { ...decisions };
       if (action === "undone") delete next[id];
       else next[id] = { action, reason };
-      return next;
+      return { decisions: next, log: [{ at: new Date(), id, action, reason, meta }, ...log] };
     });
-    setLog((l) => [{ at: new Date(), id, action, reason, meta }, ...l]);
   }, []);
 
-  return { decisions, log, decide };
+  return { decisions: st.decisions, log: st.log, decide };
 }
