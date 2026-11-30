@@ -34,7 +34,7 @@ function Roles({ dto }: { dto: RolesDto }) {
 
   return (
     <>
-      <main>
+      <main className="roles">
         <h1>{t("title")}</h1>
         <p className="lead">{t("lead")}</p>
         <div className="role-bar">
@@ -72,7 +72,7 @@ function Roles({ dto }: { dto: RolesDto }) {
               <article key={r} className={`rcard ${rowClass(r)}`}>
                 <h3>{t(`names.${r}`)}</h3>
                 <p>{t(`desc.${r}`)}</p>
-                <dl>{ACTIONS.map((a) => <div key={a} style={{ display: "contents" }}><dt>{t(`acts.${a}`)}</dt><dd>{yn(cell(r, a))}</dd></div>)}</dl>
+                <dl>{ACTIONS.map((a) => <div key={a} className="contents"><dt>{t(`acts.${a}`)}</dt><dd>{yn(cell(r, a))}</dd></div>)}</dl>
               </article>
             ))}
           </div>

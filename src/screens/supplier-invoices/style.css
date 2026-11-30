@@ -1,22 +1,22 @@
 /* Supplier invoices only; shared page parts live in src/styles/template.css and queue/shared.css. */
 .si .need { margin: 12px 0 0; }
 .si .plain { margin: 0; padding-left: 18px; }
-.si .scroll-x { overflow-x: auto; max-width: 100%; border: 1px solid var(--t-border); border-radius: 8px; }
+.si .ready .bar { grid-template-columns: 160px 1fr 70px; }
 .si .layout { min-width: 420px; }
 .si .layout td { white-space: nowrap; }
 .si .testset { margin: 12px 0 0; }
 .si .testset :is(h4, h3.sh) { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 
-/* The invoice document: a fixed light "paper" in both themes */
-.si .doc { background: #fff; color: #222; border-radius: 6px; padding: 18px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
-.si .doc.scan { background: #f3efe4; filter: contrast(.92); transform: rotate(-.6deg); }
+/* The invoice document, drawn with theme tokens only */
+.si .doc { background: var(--t-surface); color: var(--t-ink); border-radius: 6px; padding: 18px; font-size: 13px; box-shadow: 0 1px 4px var(--t-border); }
+.si .doc.scan { background: var(--t-bg); filter: contrast(.92); transform: rotate(-.6deg); }
 .si .doc.sef { border-top: 4px solid var(--t-success); }
-.si .doc-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
-.si .doc-head small, .si .doc-no small, .si .doc-buyer small { display: block; color: #666; font-size: 12px; }
+.si .doc-head { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--t-border); padding-bottom: 10px; }
+.si .doc-head small, .si .doc-no small, .si .doc-buyer small { display: block; color: var(--t-muted); font-size: 12px; }
 .si .doc-no { text-align: right; font-family: ui-monospace, Consolas, monospace; }
 .si .doc-buyer { margin: 10px 0; }
-.si .doc-lines th, .si .doc-lines td { color: #222; border-color: #ddd; padding: 5px 4px; font-size: 12px; }
-.si .doc-lines th { color: #555; }
+.si .doc-lines th, .si .doc-lines td { color: var(--t-ink); border-color: var(--t-border); padding: 5px 4px; font-size: 12px; }
+.si .doc-lines th { color: var(--t-muted); }
 .si .doc-tot { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; margin: 10px 0 0 auto; max-width: 240px; }
 .si .doc-tot dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -36,12 +36,11 @@
 .si .chk.warn { background: var(--t-warn-bg); color: var(--t-warn); }
 .si .chk.na { color: var(--t-muted); }
 
-.si .q-bars.ready .q-bar { grid-template-columns: 160px 1fr 70px; }
 @media (max-width: 640px) {
   .si .field { grid-template-columns: 1fr auto; }
   .si .field .conf { grid-column: 1 / -1; order: 3; }
   .si .field small { grid-row: 1; grid-column: 2; }
-  .si .q-bars.ready .q-bar { grid-template-columns: 1fr; gap: 4px; }
+  .si .ready .bar { grid-template-columns: 1fr; gap: 4px; }
 }
 
 .si .next { margin: 16px 0 0; text-align: right; }
@@ -54,39 +53,9 @@
 .si-impact .imp-col b { font-variant-numeric: tabular-nums; font-size: 12px; }
 .si-impact .imp-col small { color: var(--t-muted); }
 .si-impact .imp-bar { height: 56px; width: 100%; display: flex; align-items: flex-end; background: var(--t-bg); border-radius: 6px; overflow: hidden; }
-.si-impact .imp-bar span { display: block; width: 100%; background: var(--t-primary); border-radius: 4px 4px 0 0; }
+.si-impact .imp-bar span { display: block; width: 100%; height: var(--h); background: var(--t-primary); border-radius: 4px 4px 0 0; }
 .si-impact .imp-bar .imp-errors, .si-impact .imp-bar .imp-override { background: var(--t-warn); }
 .si-impact .imp-bar .imp-hours, .si-impact .imp-bar .imp-auto { background: var(--t-success); }
 .si-impact .reasons { padding-left: 20px; margin: 0; }
 .si-impact .reasons li { margin: 8px 0; }
 @media (max-width: 640px) { .si-impact .imp-col b { font-size: 11px; } }
-
-/* Help page */
-.si-help { max-width: 860px; }
-.si-help h1 { font-size: 24px; margin: 16px 0 4px; }
-.si-help h2 { font-size: 18px; margin: 28px 0 10px; }
-.si-help .lead { margin: 0 0 16px; }
-.si-help .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
-.si-help .hsteps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 10px; }
-.si-help .hsteps li { counter-increment: s; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 14px 16px 14px 56px; position: relative; }
-.si-help .hsteps li::before { content: counter(s); position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-weight: 700; }
-.si-help .hsteps strong { display: block; }
-.si-help .hsteps p { margin: 2px 0 8px; color: var(--t-muted); }
-.si-help .hsteps a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
-.si-help .cheat { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 6px 16px 14px; }
-.si-help .cheat dl { display: grid; grid-template-columns: 170px 1fr; gap: 6px 14px; margin: 10px 0 0; }
-.si-help .cheat dt { font-weight: 600; }
-.si-help .cheat dd { margin: 0; overflow-wrap: anywhere; }
-.si-help .cheat h2 { margin: 12px 0 0; }
-.si-help button.print { margin-top: 14px; min-height: 44px; padding: 0 18px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-primary); background: transparent; color: var(--t-primary); font-weight: 600; }
-.si-help details.faq { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); margin: 0 0 8px; }
-.si-help details.faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 8px 16px; font-weight: 600; }
-.si-help details.faq p { margin: 0; padding: 0 16px 14px; }
-@media (max-width: 640px) { .si-help .cheat dl { grid-template-columns: 1fr; gap: 0; } .si-help .cheat dd { margin-bottom: 8px; } }
-@media print {
-  .shell-bar, .shell-side, .shell-scrim, .noprint, footer { display: none !important; }
-  body { background: #fff; color: #000; font-size: 12pt; }
-  .si-help { max-width: none; padding: 0; }
-  .si-help .cheat { border: 0; padding: 0; }
-  .si-help .cheat dl { grid-template-columns: 160px 1fr; }
-}

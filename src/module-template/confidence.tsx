@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 /** The one confidence scale: 90% and over is high, 70-89% medium, under 70% low. */
@@ -18,7 +19,7 @@ export function ConfidenceMeter({ value, label }: { value: number; label?: strin
   const b = confidenceBand(value);
   return (
     <>
-      <div className={`conf ${b === "med" ? "mid" : b}`}><span style={{ width: `${value}%` }} /></div>
+      <div className={`conf ${b === "med" ? "mid" : b}`}><span style={{ "--w": `${value}%` } as CSSProperties} /></div>
       <small>{label ?? t("template.confidence")} {value}%</small>
     </>
   );

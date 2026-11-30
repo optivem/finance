@@ -1,8 +1,6 @@
-/* Roles only; the shared page parts live in src/styles. */
-.guard { margin: 14px 0 0; }
-h2 { font-size: 16px; margin: 0 0 12px; }
-.panel-body ul { margin: 0 0 8px; padding-left: 20px; }
-.panel-body a { color: var(--t-primary); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+/* Roles only; the shared page parts live in src/styles/template.css. */
+.roles h2 { font-size: 16px; margin: 0 0 12px; }
+.roles .panel-body a { color: var(--t-primary); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
 .matrix-t { width: 100%; border-collapse: collapse; }
 .matrix-t th, .matrix-t td { text-align: left; padding: 10px; border-bottom: 1px solid var(--t-border); vertical-align: top; }
 .matrix-t thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); }

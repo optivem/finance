@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -297,7 +298,7 @@ function Tracker({ dto }: { dto: BankDto }) {
         <div className="imp" key={key}>
           <h4>{I(`m.${key}`)}</h4>
           <ol className="imp-cols">
-            {v.map((x, i) => <li key={i}><span className={`imp-bar ${cls}`} style={{ height: `${Math.max(6, Math.round((x / max) * 100)) * 0.55}px` }} /><b>{nf(x)}{unit}</b><small>{months[i]}</small></li>)}
+            {v.map((x, i) => <li key={i}><span className={`imp-bar ${cls}`} style={{ "--h": `${Math.max(6, Math.round((x / max) * 100)) * 0.55}px` } as CSSProperties} /><b>{nf(x)}{unit}</b><small>{months[i]}</small></li>)}
           </ol>
         </div>
       );
@@ -323,9 +324,9 @@ function Tracker({ dto }: { dto: BankDto }) {
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
-            <div className="q-bars">
-              <div className="q-bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(manualMin)}</b></div>
-              <div className="q-bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
+            <div className="bars">
+              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(manualMin)}</b></div>
+              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: Math.round(((manualMin - autoMin) * 22) / 60) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>

@@ -37,23 +37,18 @@
 .charts .tc-dot { fill: var(--t-primary); }
 .charts text { fill: var(--t-muted); font-size: 11px; font-family: var(--t-font); }
 .charts text.tv { fill: var(--t-ink); font-weight: 700; }
-.cf-legend { align-items: center; }
+.cf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .cf-legend i { display: inline-block; vertical-align: middle; margin-right: 4px; }
 .sw-bar { width: 12px; height: 12px; background: var(--t-primary); border-radius: 2px; }
 .sw-line { width: 16px; height: 0; border-top: 2px solid var(--t-primary); }
 .sw-bud { width: 16px; height: 0; border-top: 2px dashed var(--t-primary); }
 
 tr.sum td { font-weight: 600; }
-td.fav { color: var(--t-success); }
-td.unfav { color: var(--t-danger); }
 td small { font-weight: 400; }
 table.stack-table td.fav, table.stack-table td.unfav { white-space: nowrap; }
 
 .ai-text { color: var(--t-ink) !important; font-size: 15px !important; margin: 6px 0 !important; overflow-wrap: anywhere; }
 .ai-reason { margin: 6px 0 0 !important; overflow-wrap: anywhere; }
-.ai-main { min-width: 0; flex: 1; }
-.ai-btns .alt { background: transparent; color: var(--t-primary); border: 1px solid var(--t-primary); padding: 9px 16px; min-height: 40px; border-radius: var(--t-radius-btn); }
-.ai.accepted, .ai.edited { border-color: var(--t-success); }
 .why { color: var(--t-warn) !important; font-weight: 600; margin: 8px 0 0 !important; }
 .ai textarea, .ins-edit-l + textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--t-border); border-radius: 8px; background: var(--t-bg); color: var(--t-ink); }
 .ed-l { display: block; font-size: 13px; color: var(--t-muted); margin-top: 6px; }
@@ -67,7 +62,6 @@ table.stack-table td.fav, table.stack-table td.unfav { white-space: nowrap; }
 .notes li { margin: 6px 0 10px; padding-left: 12px; border-left: 3px solid var(--t-success); }
 .notes p { margin: 2px 0 0; overflow-wrap: anywhere; }
 .note-h { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-.bars + table { margin-top: 14px; }
 .aud-chg { color: var(--t-muted); font-size: 13px; }
 .audit .tag { margin: 0 4px; }
 
@@ -76,10 +70,8 @@ table.stack-table td.fav, table.stack-table td.unfav { white-space: nowrap; }
   .charts { grid-template-columns: minmax(0, 1fr); }
   .krs.wide { padding: 4px 14px; grid-template-columns: minmax(0, 1fr); }
   .kr-top b { font-size: 17px; }
-  .ai-btns .ok, .ai-btns .no, .ai-btns .alt { flex: 1 1 auto; }
   .actions { flex-wrap: wrap; }
 }
-
 
 /* budget table: the flagged line gets a warn bar; fav/unfav colours */
 .hotmark { display: none; }
@@ -87,48 +79,3 @@ tr:has(.hotmark) td:first-child { box-shadow: inset 3px 0 0 var(--t-warn); }
 @media (max-width: 480px) { table.stack-table tr:has(.hotmark) { box-shadow: inset 3px 0 0 var(--t-warn); padding-left: 10px; } table.stack-table tr:has(.hotmark) td:first-child { box-shadow: none; } }
 .fav { color: var(--t-success); }
 .unfav { color: var(--t-danger); }
-.cf-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.ai-side > .link { margin-top: 2px; }
-.ai-btns .alt { min-height: 44px; }
-.ai-btns .ok, .ai-btns .no { min-height: 44px; }
-
-/* time bars (own names: the month-end screen has similar bars) */
-.cf-bars { display: grid; gap: 10px; }
-.cf-bar { display: grid; grid-template-columns: 140px 1fr 90px; gap: 10px; align-items: center; }
-.cf-bar > div { height: 14px; background: var(--t-bg); border-radius: 99px; overflow: hidden; }
-.cf-bar span { display: block; height: 100%; border-radius: 99px; }
-.cf-bar b { text-align: right; font-variant-numeric: tabular-nums; }
-.cf-manual { background: var(--t-muted); }
-.cf-auto { background: var(--t-success); }
-@media (max-width: 640px) { .cf-bar { grid-template-columns: 1fr; gap: 4px; } .cf-bar b { text-align: left; } }
-
-/* Help page */
-.help-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
-.help-steps li { display: grid; grid-template-columns: 32px 1fr; gap: 4px 12px; align-items: start; }
-.help-steps li::before { counter-increment: s; content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--t-primary); color: var(--t-on-primary); display: grid; place-items: center; font-weight: 700; grid-row: span 2; }
-.help-steps strong { align-self: end; }
-.help-steps p { margin: 0; color: var(--t-muted); font-size: 14px; }
-.help-steps a, .btnlink { display: flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
-.cheat { margin: 0; padding-left: 20px; }
-.cheat li { margin: 6px 0; }
-details.faq { border-bottom: 1px solid var(--t-border); }
-details.faq:last-child { border-bottom: 0; }
-details.faq summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
-details.faq p { margin: 0 0 12px; color: var(--t-muted); }
-.printbtn { border: 1px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); padding: 10px 18px; min-height: 44px; min-width: 44px; border-radius: var(--t-radius-btn); margin-top: 12px; }
-.help-title { margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; font-size: 26px; line-height: 1.25; }
-.help-title + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
-@media (max-width: 640px) { .help-title { padding: 20px 18px 4px; font-size: 22px; } .help-title + .lead { padding: 4px 18px 20px; } }
-@media print {
-  .shell-bar, .shell-side, .shell-scrim, .noprint, footer, .helpbar { display: none !important; }
-  .shell { display: block !important; }
-  .shell-main { margin: 0 !important; padding: 0 !important; }
-  body::before { display: none; }
-  body { background: #fff; color: #000; font-size: 12pt; }
-  .help-title, .help-title + .lead { background: none !important; color: #000 !important; padding: 0 !important; }
-  .card { border: 0; padding: 0; break-inside: avoid; overflow: visible; }
-  body.print-cheat main > *:not(#cheatCard) { display: none !important; }
-}
-.flow { margin: 0; padding-left: 20px; }
-.flow li { margin: 4px 0; }
-.cf-bars + table { margin-top: 14px; }

@@ -20,7 +20,7 @@ export default function Home() {
         <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip /></div>
         <div className="card">
           <h2 className="as-h3">{t("modulesTitle")}</h2>
-          <p className="lead" style={{ margin: "0 0 12px" }}>{t("modulesLead")}</p>
+          <p className="lead tight">{t("modulesLead")}</p>
           {AREAS.map((a) => (
             <section key={a}>
               <h3 className="area-h">{common(`areas.${a}`)}</h3>

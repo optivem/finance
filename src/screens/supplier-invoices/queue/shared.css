@@ -1,20 +1,4 @@
 /* Parts shared by supplier invoices and bank reconciliation (queue/ folder). Tokens only. */
-.q-bars { display: grid; gap: 10px; }
-.q-bar { display: grid; grid-template-columns: 140px 1fr 90px; gap: 10px; align-items: center; }
-.q-bar > div { height: 14px; background: var(--t-bg); border-radius: 99px; overflow: hidden; }
-.q-bar span { display: block; height: 100%; border-radius: 99px; }
-.q-bar b { text-align: right; font-variant-numeric: tabular-nums; }
-.b-manual { background: var(--t-muted); }
-.b-auto { background: var(--t-success); }
-.b-ai { background: var(--t-primary); }
-.per-month { margin: 4px 0 0; font-weight: 600; color: var(--t-success); }
-.caught { margin: 0; padding-left: 18px; }
-.caught li { margin: 6px 0; }
-.rules, .flow { margin: 0; padding-left: 20px; }
-.rules li, .flow li { margin: 4px 0; }
-.ai-side > .link { margin-top: 2px; }
-.ai .ai-sug { color: var(--t-ink); margin-bottom: 4px; }
-.ai-btns .link.blocked, .ai-btns button { min-height: 40px; }
 
 /* Audit log entries written by the queue */
 .audit.q-audit li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -24,8 +8,6 @@
 
 /* Tables that turn into cards on phones */
 @media (max-width: 640px) {
-  .q-bar { grid-template-columns: 1fr; gap: 4px; }
-  .q-bar b { text-align: left; }
   table.q-stack thead { display: none; }
   table.q-stack, table.q-stack tbody, table.q-stack tr, table.q-stack td { display: block; width: 100%; }
   table.q-stack tr { border-bottom: 1px solid var(--t-border); padding: 8px 0; }
@@ -48,34 +30,5 @@ table.q-post { font-size: 13px; }
   table.q-post td.num:empty::after { content: "\2013"; color: var(--t-muted); }
 }
 
-/* Panels: need to requirement, AI setup */
-.q-panel :is(h4, h3.sh) { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); margin: 16px 0 6px; }
-.q-panel > :is(h4, h3.sh):first-child { margin-top: 0; }
-.stories { padding-left: 20px; margin: 0; }
-.stories > li { margin: 0 0 12px; }
-.stories p { margin: 0 0 4px; font-weight: 600; }
-.gwt { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 0; font-size: 14px; }
-.gwt dt { color: var(--t-primary); font-weight: 600; }
-.gwt dd { margin: 0; overflow-wrap: anywhere; }
-.tscroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--t-border); border-radius: 8px; }
 table.q-fields { min-width: 420px; font-size: 13px; }
 table.q-fields td, table.q-fields th { white-space: nowrap; }
-blockquote.prompt { margin: 0; padding: 12px 16px; border-left: 3px solid var(--t-primary); background: var(--t-primary-subtle); border-radius: 0 var(--t-radius-card) var(--t-radius-card) 0; font-style: italic; overflow-wrap: anywhere; }
-.testcard { margin-top: 16px; padding: 14px; border: 1px dashed var(--t-border); border-radius: var(--t-radius-card); }
-.testcard :is(h4, h3.sh) { margin-top: 8px; }
-.testcard .kpis { margin: 10px 0; }
-.thr { margin: 8px 0 0; font-weight: 600; color: var(--t-ink-2); }
-@media (max-width: 640px) { .gwt { grid-template-columns: 1fr; } }
-
-/* Data protection panel */
-.privacy { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); margin: 0 0 16px; color: var(--t-ink); }
-.privacy > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 10px 18px; font-weight: 600; color: var(--t-primary); list-style-position: inside; }
-.privacy > summary::-webkit-details-marker { margin-right: 8px; }
-.privacy[open] > summary { border-bottom: 1px solid var(--t-border); }
-.privacy-body { padding: 14px 18px 16px; }
-.privacy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 20px; margin: 0; }
-.privacy-list dt { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); font-weight: 600; margin-bottom: 2px; }
-.privacy-list dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
-.privacy-list ul { margin: 0; padding-left: 18px; }
-.privacy-rule { margin: 14px 0 0; padding: 8px 12px; border-radius: var(--t-radius-btn); background: var(--t-success-bg); color: var(--t-success); font-weight: 600; font-size: 14px; }
-@media print { .privacy > summary { display: none; } .privacy { border: 0; } }

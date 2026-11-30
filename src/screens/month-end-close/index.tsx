@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,7 +39,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
   const name = (id: ClientId) => tx(clientById(id).name);
   const tagFor = (s: TaskStatus) => <span className={`tag ${s === "done" ? "approved" : s === "blocked" ? "rejected" : s === "progress" ? "prog" : ""}`}>{t(`st.${s}`)}</span>;
   const bar = (done: number, total: number) => (
-    <><span className="pbar" role="img" aria-label={`${done} / ${total}`}><span style={{ width: `${Math.round((done / total) * 100)}%` }} /></span> <span className="pnum">{done} / {total}</span></>
+    <><span className="pbar" role="img" aria-label={`${done} / ${total}`}><span style={{ "--w": `${Math.round((done / total) * 100)}%` } as CSSProperties} /></span> <span className="pnum">{done} / {total}</span></>
   );
 
   const change = (id: string, action: "confirmed" | "rejected" | "undone", reason?: number) => {
@@ -228,7 +229,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
             {CLIENTS.map((c, i) => (
               <div className="crow" key={c.id}>
                 <label>{tx(c.name)}</label>
-                <div className="ctrack"><span className="tmark" style={{ left: `${pct(TARGET_DAY)}%` }} /><span className="cb b-manual" style={{ width: `${pct(BEFORE_DAY)}%` }} /><span className="cb b-auto" style={{ width: `${pct(f[i])}%` }} /></div>
+                <div className="ctrack"><span className="tmark" style={{ "--l": `${pct(TARGET_DAY)}%` } as CSSProperties} /><span className="cb b-manual" style={{ "--w": `${pct(BEFORE_DAY)}%` } as CSSProperties} /><span className="cb b-auto" style={{ "--w": `${pct(f[i])}%` } as CSSProperties} /></div>
                 <b>{wd(f[i])}</b>
               </div>
             ))}

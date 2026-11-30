@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -347,8 +348,8 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
         <div className="card">
           <h3>{t("timeTitle")}</h3>
           <div className="bars">
-            <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(s.manual)}</b></div>
-            <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ width: `${(s.auto / s.manual) * 100}%` }} /></div><b>{fmt(s.auto)}</b></div>
+            <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(s.manual)}</b></div>
+            <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ "--w": `${(s.auto / s.manual) * 100}%` } as CSSProperties} /></div><b>{fmt(s.auto)}</b></div>
             <p className="per-month">{t("perMonth", { h })}</p>
           </div>
           <p className="muted small">{t("timeNote")}</p>

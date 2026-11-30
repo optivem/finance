@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -75,7 +76,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
             <h3 className="sh">{N("ioTitle")}</h3>
             <ul className="plain"><li>{N("inputs")}</li><li>{N("outputs")}</li></ul>
             <h3 className="sh">{N("layoutTitle")}</h3>
-            <div className="scroll-x" tabIndex={0}>
+            <div className="tscroll" tabIndex={0}>
               <table className="layout">
                 <thead><tr><th>{N("hField")}</th><th>{N("hType")}</th><th>{N("hExample")}</th></tr></thead>
                 <tbody>{ERP_LAYOUT.map(([f, ty, ex]) => <tr key={f}><td className="mono">{f}</td><td className="mono">{ty}</td><td className="mono">{ex}</td></tr>)}</tbody>
@@ -166,7 +167,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                 return (
                   <div className={`field ${level}`} key={k}>
                     <span>{f(k)}</span><b className={k === "pib" || k === "invoice" ? "mono" : ""}>{vals[k]}</b>
-                    <div className={`conf ${level}`}><span style={{ width: `${cf}%` }} /></div><small>{cf}%</small>
+                    <div className={`conf ${level}`}><span style={{ "--w": `${cf}%` } as CSSProperties} /></div><small>{cf}%</small>
                   </div>
                 );
               })}
@@ -311,22 +312,22 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
-            <div className="q-bars">
-              <div className="q-bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(manualMin)}</b></div>
-              <div className="q-bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
+            <div className="bars">
+              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(manualMin)}</b></div>
+              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: int(Math.round(savedH)), c: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(savedH / CLIENTS.length) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>
           </div>
           <div className="card">
             <h3>{t("readyTitle")}</h3>
-            <div className="q-bars ready">
+            <div className="bars ready">
               {CLIENTS.map((cl) => {
                 const inb = INBOX.find((x) => x.client === cl.id)!;
                 const ex = items.filter((a) => a.client === cl.id);
                 const open = MANUAL.filter((m) => m.client === cl.id).length + ex.filter((a) => decisions[a.id] !== "approved").length;
                 const pct = Math.floor(((total(inb) - open) / total(inb)) * 100);
-                return <div className="q-bar" key={cl.id}><label>{tx(cl.name)}</label><div><span className={open ? "b-ai" : "b-auto"} style={{ width: `${pct}%` }} /></div><b>{pct}%{open ? ` · ${open}` : " ✓"}</b></div>;
+                return <div className="bar" key={cl.id}><label>{tx(cl.name)}</label><div><span className={open ? "b-ai" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{pct}%{open ? ` · ${open}` : " ✓"}</b></div>;
               })}
             </div>
           </div>
@@ -365,7 +366,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                 <div className="imp-cols">
                   {s.v.map((v, i) => (
                     <div className="imp-col" key={i}>
-                      <div className="imp-bar"><span className={`imp-${s.key}`} style={{ height: `${Math.max(6, (v / max) * 100)}%` }} /></div>
+                      <div className="imp-bar"><span className={`imp-${s.key}`} style={{ "--h": `${Math.max(6, (v / max) * 100)}%` } as CSSProperties} /></div>
                       <b>{num(v, s.dec)}{s.unit}</b><small>{months[i]}</small>
                     </div>
                   ))}

@@ -1,12 +1,10 @@
 /* Automation map only; the shared page parts live in src/styles/template.css. */
-h2.as-h3 { font-size: 15px; margin: 0 0 8px; }
-.muted { margin: 2px 0 12px; }
-.tag { text-decoration: none; }
-a.tag.built { background: var(--t-success-bg); color: var(--t-success); font-weight: 600; }
-a.tag.planned { background: var(--t-primary-subtle); color: var(--t-primary); }
-a.tag:hover { text-decoration: underline; }
-td.c-impact, td.c-effort, td.c-quad { white-space: nowrap; }
-main.amap .num { font-variant-numeric: tabular-nums; }
+.amap .muted { margin: 2px 0 12px; }
+.amap .tag { text-decoration: none; }
+.amap a.tag.built { background: var(--t-success-bg); color: var(--t-success); font-weight: 600; }
+.amap a.tag.planned { background: var(--t-primary-subtle); color: var(--t-primary); }
+.amap a.tag:hover { text-decoration: underline; }
+.amap td.c-impact, td.c-effort, td.c-quad { white-space: nowrap; }
 
 /* Impact x effort matrix: a CSS grid of four quadrants, dots positioned in percent */
 .ylab, .xlab { font-size: 12px; color: var(--t-muted); font-weight: 600; }
@@ -23,10 +21,9 @@ main.amap .num { font-variant-numeric: tabular-nums; }
 .q-win span, .q-fill span { left: 8px; }
 .q-bet span, .q-not span { right: 8px; text-align: right; }
 .dot { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; border: 2px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); flex: none; }
-.dot.built { background: var(--t-success); border-color: var(--t-success); color: #fff; }
-@media (prefers-color-scheme: dark) { .dot.built { color: #0b1626; } }
+.dot.built { background: var(--t-success); border-color: var(--t-success); color: var(--t-surface); }
 .dot.planned { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); }
-.matrix .dot { position: absolute; transform: translate(-50%, -50%); }
+.matrix .dot { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
 main.amap .legend { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; }
 main.amap .legend li { display: flex; gap: 10px; align-items: center; font-size: 14px; }
 main.amap .legend .dot { width: 24px; height: 24px; font-size: 12px; }

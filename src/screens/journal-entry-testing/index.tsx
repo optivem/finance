@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -257,7 +258,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
                 </div>
                 <div className="je-ai">
                   <div className="je-score"><b>{t("risk")} {e.score}/100</b><ConfidenceChip value={e.conf} /></div>
-                  <div className={`conf ${level}`}><span style={{ width: `${e.score}%` }} /></div>
+                  <div className={`conf ${level}`}><span style={{ "--w": `${e.score}%` } as CSSProperties} /></div>
                   <p className="muted small">{why} <span className="mono">{t("common:template.confidence")} {e.conf}%</span></p>
                   {low && <p className="lowwarn small">{t("lowConf")}</p>}
                 </div>
@@ -307,16 +308,16 @@ function Tracker({ dto }: { dto: JournalDto }) {
           <div className="card">
             <h3>{t("covTitle")}</h3>
             <div className="bars">
-              <div className="bar"><label>{t("covThis")}</label><div><span className="b-auto" style={{ width: "100%" }} /></div><b>100%</b></div>
-              <div className="bar"><label>{t("covManual")}</label><div><span className="b-manual" style={{ width: `${samplePct}%` }} /></div><b>{samplePct}%</b></div>
+              <div className="bar"><label>{t("covThis")}</label><div><span className="b-auto" /></div><b>100%</b></div>
+              <div className="bar"><label>{t("covManual")}</label><div><span className="b-manual" style={{ "--w": `${samplePct}%` } as CSSProperties} /></div><b>{samplePct}%</b></div>
             </div>
             <p className="muted small">{t("covNote", { n: s.entries, p: samplePct })}</p>
           </div>
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="bars">
-              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" style={{ width: "100%" }} /></div><b>{fmt(manualMin)}</b></div>
-              <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ width: `${(autoMin / manualMin) * 100}%` }} /></div><b>{fmt(autoMin)}</b></div>
+              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(manualMin)}</b></div>
+              <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: Math.round((manualMin - autoMin) / 60) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>

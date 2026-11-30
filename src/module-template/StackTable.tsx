@@ -27,7 +27,7 @@ export function StackTable({ columns, rows, className = "" }: { columns: StackCo
             {more.length > 0 && (
               <td className="st-more-cell">
                 <details><summary>{t("template.moreDetails")}</summary>
-                  <dl>{more.map(({ c, i }) => <div key={i} style={{ display: "contents" }}><dt>{c.label}</dt><dd>{r.cells[i]}</dd></div>)}</dl>
+                  <dl>{more.map(({ c, i }) => <div key={i} className="contents"><dt>{c.label}</dt><dd>{r.cells[i]}</dd></div>)}</dl>
                 </details>
               </td>
             )}

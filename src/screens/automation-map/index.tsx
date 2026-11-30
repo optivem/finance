@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -70,7 +71,7 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
             {/* Impact 2..10 maps onto 1.5..11.5 (high at the top), effort 2..10 onto 0.5..10.5 (low on the left), so dots never sit on the frame. */}
             {RANKED.map((p) => (
               <span key={p.id} className={`dot ${p.status}`} title={shown(p)}
-                style={{ left: `${((effort(p) - 0.5) / 10) * 100}%`, top: `${((11.5 - impact(p)) / 10) * 100}%` }}>{p.rank}</span>
+                style={{ "--x": `${((effort(p) - 0.5) / 10) * 100}%`, "--y": `${((11.5 - impact(p)) / 10) * 100}%` } as CSSProperties}>{p.rank}</span>
             ))}
           </div>
           <div className="xlab">{t("xAxis")}</div>

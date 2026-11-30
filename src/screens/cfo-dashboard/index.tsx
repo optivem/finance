@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -260,9 +261,9 @@ function Dashboard({ dto }: { dto: CfoDto }) {
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
-            <div className="cf-bars">
-              <div className="cf-bar"><label>{t("timeBefore")}</label><div><span className="cf-manual" style={{ width: "100%" }} /></div><b>{hh(th.before)}</b></div>
-              <div className="cf-bar"><label>{t("timeAfter")}</label><div><span className="cf-auto" style={{ width: `${(th.after / th.before) * 100}%` }} /></div><b>{hh(th.after)}</b></div>
+            <div className="bars">
+              <div className="bar"><label>{t("timeBefore")}</label><div><span className="b-manual" /></div><b>{hh(th.before)}</b></div>
+              <div className="bar"><label>{t("timeAfter")}</label><div><span className="b-auto" style={{ "--w": `${(th.after / th.before) * 100}%` } as CSSProperties} /></div><b>{hh(th.after)}</b></div>
             </div>
             <StackTable
               className="cf-time"

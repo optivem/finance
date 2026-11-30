@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceMeter } from "@/module-template/confidence";
 import { useState } from "react";
@@ -57,10 +58,10 @@ function Readiness({ dto }: { dto: VatDto }) {
         <div className="panel-body">
           <h3 className="sh">{t("needNeed")}</h3><p>{N.need}</p>
           <h3 className="sh">{t("needStories")}</h3>
-          <ol className="vr-stories">
+          <ol className="stories">
             {N.stories.map((s) => (
               <li key={s.s}><b>{s.s}</b>
-                <dl className="vr-gwt"><dt>{t("gGiven")}</dt><dd>{s.g}</dd><dt>{t("gWhen")}</dt><dd>{s.w}</dd><dt>{t("gThen")}</dt><dd>{s.t}</dd></dl>
+                <dl className="gwt"><dt>{t("gGiven")}</dt><dd>{s.g}</dd><dt>{t("gWhen")}</dt><dd>{s.w}</dd><dt>{t("gThen")}</dt><dd>{s.t}</dd></dl>
               </li>
             ))}
           </ol>
@@ -89,10 +90,10 @@ function Readiness({ dto }: { dto: VatDto }) {
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
         {needPanel()}
-        <KpiTiles items={[
+        <div className="vr-kpis"><KpiTiles items={[
           { label: t("common:kpi.clients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, tone: "warn" },
           { label: t("kReady"), value: `${avg}%`, tone: "good" }, { label: t("kDeadline"), value: t("deadlineVal") },
-        ]} />
+        ]} /></div>
         <InsightLines items={[
           { id: "diffs", label: t("ins.diffsLabel"), text: t("ins.diffsText", { all: DIFFS.length, hit, open, miss }),
             basis: [[t("ins.bAll"), DIFFS.length], [t("ins.bOpen"), open], [t("ins.bMiss"), miss], [t("ins.bHit"), `${hit} / ${VAT_CLIENTS.length}`]] },
@@ -129,9 +130,9 @@ function Readiness({ dto }: { dto: VatDto }) {
         </div>
         <div className="card">
           <h3>{t("matchTitle")}</h3>
-          <div className="vr-bars vr-match">
+          <div className="bars vr-match">
             {VAT_CLIENTS.map((c) => (
-              <div className="vr-bar" key={c.id}><label>{nm(c.id)}</label><div><span className="vr-auto" style={{ width: `${(c.matched / totalN(c)) * 100}%` }} /></div><b>{c.matched} / {totalN(c)}</b></div>
+              <div className="bar" key={c.id}><label>{nm(c.id)}</label><div><span className="b-auto" style={{ "--w": `${(c.matched / totalN(c)) * 100}%` } as CSSProperties} /></div><b>{c.matched} / {totalN(c)}</b></div>
             ))}
           </div>
         </div>
@@ -163,20 +164,20 @@ function Readiness({ dto }: { dto: VatDto }) {
   const aiSetup = () => {
     const pct = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format((n / TEST.cases) * 100) + "%";
     const row = (label: string, n: number, cls: string) => (
-      <div className="vr-bar"><label>{label}</label><div><span className={cls} style={{ width: `${(n / TEST.cases) * 100}%` }} /></div><b>{n} · {pct(n)}</b></div>
+      <div className="bar"><label>{label}</label><div><span className={cls} style={{ "--w": `${(n / TEST.cases) * 100}%` } as CSSProperties} /></div><b>{n} · {pct(n)}</b></div>
     );
     return (
       <details className="card panel">
         <summary>{t("aiSetTitle")}</summary>
         <div className="panel-body">
           <h3 className="sh">{t("promptTitle")}</h3>
-          <blockquote className="vr-prompt">{t("prompt")}</blockquote>
-          <div className="vr-testcard">
+          <blockquote className="prompt">{t("prompt")}</blockquote>
+          <div className="testcard">
             <span className="tag info">{t("testTitle")}</span>
             <p className="muted small">{t("testNote")}</p>
             <KpiTiles items={[{ label: t("tCases"), value: TEST.cases }, { label: t("tAcc"), value: pct(TEST.correct), tone: "good" }]} />
-            <div className="vr-bars vr-testbars">{row(t("tCorrect"), TEST.correct, "vr-auto")}{row(t("tFP"), TEST.fp, "vr-manual")}{row(t("tFN"), TEST.fn, "vr-bad")}</div>
-            <p className="vr-thr"><b>{t("tThr", { n: THRESHOLD })}</b></p>
+            <div className="bars testbars">{row(t("tCorrect"), TEST.correct, "b-auto")}{row(t("tFP"), TEST.fp, "b-manual")}{row(t("tFN"), TEST.fn, "b-bad")}</div>
+            <p className="thr"><b>{t("tThr", { n: THRESHOLD })}</b></p>
           </div>
         </div>
       </details>
@@ -283,35 +284,35 @@ function Readiness({ dto }: { dto: VatDto }) {
     return (
       <>
         <StepHeading title={t("s5Title")} lead={t("s5Lead")} />
-        <KpiTiles items={[
+        <div className="vr-kpis"><KpiTiles items={[
           { label: t("kDiffsAll"), value: DIFFS.length }, { label: t("kApproved"), value: `${c.approved} / ${DIFFS.length}`, tone: "ai" },
           { label: t("kOpen"), value: c.rejected + c.pending, tone: "warn" }, { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, tone: "warn" },
           { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
-        ]} />
+        ]} /></div>
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
-            <div className="vr-bars vr-time">
+            <div className="bars vr-time">
               {VAT_CLIENTS.map((x) => (
-                <div className="vr-bar" key={x.id}><label>{nm(x.id)}</label><div><span className="vr-auto" style={{ width: `${(autoMin(x) / manualMin(x)) * 100}%` }} /></div><b>{fmt(manualMin(x))} → {fmt(autoMin(x))}</b></div>
+                <div className="bar" key={x.id}><label>{nm(x.id)}</label><div><span className="b-auto" style={{ "--w": `${(autoMin(x) / manualMin(x)) * 100}%` } as CSSProperties} /></div><b>{fmt(manualMin(x))} → {fmt(autoMin(x))}</b></div>
               ))}
-              <p className="vr-permonth">{t("perMonth", { h: fl((mTot - aTot) / 60), avg: fl((mTot - aTot) / 60 / VAT_CLIENTS.length) })}</p>
+              <p className="per-month">{t("perMonth", { h: fl((mTot - aTot) / 60), avg: fl((mTot - aTot) / 60 / VAT_CLIENTS.length) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>
           </div>
           <div className="card">
             <h3>{t("readyTitle")}</h3>
-            <div className="vr-bars vr-ready">
+            <div className="bars vr-ready">
               {VAT_CLIENTS.map((cl) => {
                 const o = openOf(cl.id, dec).length, pct = ready(cl, dec);
-                return <div className="vr-bar" key={cl.id}><label>{nm(cl.id)}</label><div><span className={o ? "vr-ai" : "vr-auto"} style={{ width: `${pct}%` }} /></div><b>{pct}%{o ? ` · ${o}` : " ✓"}</b></div>;
+                return <div className="bar" key={cl.id}><label>{nm(cl.id)}</label><div><span className={o ? "b-ai" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{pct}%{o ? ` · ${o}` : " ✓"}</b></div>;
               })}
             </div>
           </div>
         </div>
         <div className="card">
           <h3>{t("caughtTitle")}</h3>
-          <ul className="vr-caught">
+          <ul className="caught">
             {caught.map((d) => <li key={d.id}><strong>{types(d.type)}</strong> · {nm(d.client)}, {tx(d.party)}{d.conf < THRESHOLD && <> <span className="tag warn">⚠ {t("check")}</span></>}</li>)}
           </ul>
         </div>
@@ -344,7 +345,7 @@ function Readiness({ dto }: { dto: VatDto }) {
         </div>
         <AuditLog rows={logRows()} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
         <div className="grid2">
-          <div className="card"><h3>{t("common:flow.title")}</h3><ol className="vr-flow">{(t("flow", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ol></div>
+          <div className="card"><h3>{t("common:flow.title")}</h3><ol className="flow">{(t("flow", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ol></div>
           <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "pib"]} />
