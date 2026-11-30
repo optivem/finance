@@ -134,7 +134,8 @@
     "undone": "Undone",
     "stages": "Stages changed",
     "auto": "Skipped automatically",
-    "country": "Rules switched"
+    "country": "Rules switched",
+    "clientApproved": "Client approved"
   },
   "runStart": "Reminder run prepared",
   "system": "System",
@@ -235,5 +236,6 @@
   "countryLabel": "Clients' country rules",
   "countryTitle": "Country rules",
   "feeText": "Plus a flat fee of {{fee}} per overdue invoice.",
-  "feeLine": "Flat fee: {{amount}}"
+  "feeLine": "Flat fee: {{amount}}",
+  "clientApproved": "Client approved"
 }

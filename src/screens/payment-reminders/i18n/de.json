@@ -134,7 +134,8 @@
     "undone": "Rückgängig",
     "stages": "Stufen geändert",
     "auto": "Automatisch übersprungen",
-    "country": "Regeln gewechselt"
+    "country": "Regeln gewechselt",
+    "clientApproved": "Vom Mandanten freigegeben"
   },
   "runStart": "Mahnlauf vorbereitet",
   "system": "System",
@@ -235,5 +236,6 @@
   "countryLabel": "Länderregeln der Mandanten",
   "countryTitle": "Länderregeln",
   "feeText": "Zuzüglich einer Pauschale von {{fee}} je überfälliger Rechnung.",
-  "feeLine": "Pauschale: {{amount}}"
+  "feeLine": "Pauschale: {{amount}}",
+  "clientApproved": "Vom Mandanten freigegeben"
 }

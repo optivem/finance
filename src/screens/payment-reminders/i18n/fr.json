@@ -134,7 +134,8 @@
     "undone": "Annulée",
     "stages": "Niveaux modifiés",
     "auto": "Ignorées automatiquement",
-    "country": "Règles changées"
+    "country": "Règles changées",
+    "clientApproved": "Approuvé par le client"
   },
   "runStart": "Campagne de relance préparée",
   "system": "Système",
@@ -235,5 +236,6 @@
   "countryLabel": "Règles du pays des clients",
   "countryTitle": "Règles du pays",
   "feeText": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
-  "feeLine": "Indemnité forfaitaire : {{amount}}"
+  "feeLine": "Indemnité forfaitaire : {{amount}}",
+  "clientApproved": "Approuvé par le client"
 }

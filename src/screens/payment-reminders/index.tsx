@@ -16,7 +16,8 @@ import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
-import type { ReminderDto } from "@/lib/contracts";
+import type { ClientViewDto, ReminderDto } from "@/lib/contracts";
+import { CLIENT as VIEW_CLIENT } from "@/screens/client-view/data";
 import { ApiScreen } from "@/components/ApiScreen";
 import {
   COLLECT_14D, DEFAULT_STAGE_DAYS, EUR_RSD, SKIP_REASONS, STAGES, USER,
@@ -34,7 +35,7 @@ const NS = "payment-reminders"; // i18n namespace (the same literal is passed to
 const BAR: Record<Bucket, string> = { notDue: "b-auto", d1: "b-ai", d16: "pr-warn", d31: "pr-warn", d61: "b-bad" };
 const TONE: Partial<Record<Status, string>> = { sent: "approved", skipped: "warn", paused: "warn", plan: "warn", dispute: "rejected", pending: "prog" };
 
-function Tracker({ dto }: { dto: ReminderDto }) {
+function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
   bindData(dto.data);
   const { t } = useTranslation("payment-reminders");
   const { locale, tx } = useTx();
@@ -58,6 +59,11 @@ function Tracker({ dto }: { dto: ReminderDto }) {
   const cname = (r: Row) => tx(clientById(r.inv.client).name);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const statusTag = (s: Status) => <span className={`tag ${TONE[s] ?? ""}`}>{t(`status.${s}`)}</span>;
+  // Invoices the client OK'd in the Client view (#83): its records `rem:<invoice>`, read from /api/client-view.
+  const clientOk = new Map<string, Date>();
+  for (const [k, d] of Object.entries(cv.state?.decisions ?? {})) if (k.startsWith("rem:") && d.kind === "approved") clientOk.set(k.slice(4), new Date(d.at));
+  const approverName = tx(clientById(VIEW_CLIENT).name);
+  const okChip = (r: Row) => clientOk.has(r.inv.id) && <span className="tag approved pr-ok" data-testid="client-approved">{t("clientApproved")}</span>;
   const stagesText = (s: StageDays) => STAGES.map((x) => s[x]).join(" / ");
 
   // ---- Decisions (each one goes to the decision log) ----
@@ -218,7 +224,7 @@ function Tracker({ dto }: { dto: ReminderDto }) {
               <article key={r.inv.id} className={`ai pr-card ${r.status === "sent" ? "approved" : ""} ${r.inv.note ? "flag" : ""}`} data-inv={r.inv.id}>
                 <div className="ai-row">
                   <div className="ai-main">
-                    <div className="ai-kind">{t(`stage.${r.stage}`)} · {statusTag(r.status)}</div>
+                    <div className="ai-kind">{t(`stage.${r.stage}`)} · {statusTag(r.status)} {okChip(r)}</div>
                     <div className="ai-line"><strong>{cust(r.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="pr-amt">{money(r.inv.amount, r.inv.cur)}</b></div>
                     <p className="small">{cname(r)} · {t("dueLine", { due: date(r.inv.due), days: r.days })}</p>
                     <p className="small">{t("why", { days: r.days, from: stages[r.stage!] })}</p>
@@ -307,6 +313,10 @@ function Tracker({ dto }: { dto: ReminderDto }) {
         reason: e.reason ? t(`skip.${e.reason}`) : undefined,
       };
     });
+    for (const [id, at] of clientOk) {
+      const r = list.find((x) => x.inv.id === id);
+      if (r) out.push({ key: `ok:${id}`, time: time(at), action: "clientApproved", actionLabel: t("audit.clientApproved"), tone: "approved", by: approverName, title: cust(r.customer), subject: r.inv.number, change: t("clientApproved") });
+    }
     const auto = list.filter((r) => r.status === "plan" || r.status === "dispute");
     out.push({ key: "run", time: "07:00:00", action: "auto", actionLabel: t("audit.auto"), title: t("runStart"),
       subject: auto.map((r) => `${r.inv.number} (${t(`status.${r.status}`)})`).join(", "), by: t("system") });
@@ -369,5 +379,6 @@ function Actions({ back, extra }: { back: number; extra: React.ReactNode }) {
 }
 
 export default function PaymentReminders() {
-  return moduleRoutes("payment-reminders", <ApiScreen load={api.paymentReminders.get}>{(dto) => <Tracker dto={dto} />}</ApiScreen>);
+  const load = () => Promise.all([api.paymentReminders.get(), api.clientView.get()]);
+  return moduleRoutes("payment-reminders", <ApiScreen load={load}>{([dto, cv]) => <Tracker dto={dto} cv={cv} />}</ApiScreen>);
 }

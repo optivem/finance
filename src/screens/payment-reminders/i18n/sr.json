@@ -136,7 +136,8 @@
     "undone": "Poništeno",
     "stages": "Nivoi promenjeni",
     "auto": "Automatski preskočeno",
-    "country": "Promena pravila"
+    "country": "Promena pravila",
+    "clientApproved": "Klijent odobrio"
   },
   "runStart": "Pripremljeno slanje opomena",
   "system": "Sistem",
@@ -237,5 +238,6 @@
   "countryLabel": "Pravila zemlje klijenata",
   "countryTitle": "Pravila zemlje",
   "feeText": "Uz to paušalna naknada od {{fee}} po fakturi u docnji.",
-  "feeLine": "Paušalna naknada: {{amount}}"
+  "feeLine": "Paušalna naknada: {{amount}}",
+  "clientApproved": "Klijent odobrio"
 }
