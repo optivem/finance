@@ -48,7 +48,7 @@ for (const route of routes) {
         for (const lang of langs) {
           const label = `${route} ${viewport.width}px ${colorScheme} ${lang}`;
           const context = await browser.newContext({ viewport, colorScheme });
-          await context.addInitScript(l => { try { localStorage.removeItem('finance-demo:v1'); localStorage.setItem('demo-lang', l); } catch {} }, lang);
+          await context.addInitScript(l => { try { localStorage.removeItem('finance-demo:v2'); localStorage.setItem('demo-lang', l); } catch {} }, lang);
           const page = await context.newPage();
           const errors: string[] = [];
           page.on('console', m => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });

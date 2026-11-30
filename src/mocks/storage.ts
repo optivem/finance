@@ -2,8 +2,8 @@
 // A version bump, unreadable data or a slice of the wrong shape falls back to the seed.
 import { SLICES, isObj, seedDb, type Db } from "./seed";
 
-export const STORAGE_KEY = "finance-demo:v1";
-export const SCHEMA_VERSION = 1; // bump when a slice's shape changes; old stored data is then dropped
+export const STORAGE_KEY = "finance-demo:v2";
+export const SCHEMA_VERSION = 2; // bump when a slice's shape changes; old stored data is then dropped
 
 export function loadDb(): Db {
   const db = seedDb();

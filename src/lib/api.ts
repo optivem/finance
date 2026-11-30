@@ -1,7 +1,7 @@
 // Typed client for the demo API. Screens call /api/...; in the demo the requests are answered in the browser by
 // Mock Service Worker (src/mocks/), later by a real backend behind the same paths.
 import type {
-  AutomationMapDto, BankDto, CfoDto, CloseDto, ExpenseDto, InvoiceDto, JournalDto, RolesDto, VatDto,
+  AutomationMapDto, BankDto, CfoDto, CloseDto, DecisionRequest, ExpenseDto, InvoiceDto, JournalDto, RolesDto, VatDto,
 } from "./contracts";
 
 export class ApiError extends Error {
@@ -18,10 +18,13 @@ async function request<T>(method: "GET" | "POST" | "PUT", path: string, body?: u
   return (await res.json()) as T;
 }
 
-/** A screen's endpoints: GET /api/<slug> (data + saved state) and PUT /api/<slug>/state (save the state). */
+/**
+ * A decision screen's endpoints: GET /api/<slug> (data + saved state) and POST /api/<slug>/decisions (record a decision or
+ * undo with its audit entry; returns the new state). `save` is that POST, the name the decision hooks take as `persist.save`.
+ */
 const stateful = <Dto extends { state: unknown }>(slug: string) => ({
   get: () => request<Dto>("GET", `/api/${slug}`),
-  save: (state: NonNullable<Dto["state"]>) => request<{ ok: true }>("PUT", `/api/${slug}/state`, state),
+  save: (d: DecisionRequest) => request<NonNullable<Dto["state"]>>("POST", `/api/${slug}/decisions`, d),
 });
 const readOnly = <Dto>(slug: string) => ({ get: () => request<Dto>("GET", `/api/${slug}`) });
 

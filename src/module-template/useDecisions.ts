@@ -1,8 +1,10 @@
 import { useCallback, useRef, useState } from "react";
-import { reviveDates, usePersist, type Wire } from "@/lib/wire";
+import { reviveDates, useSyncDecisions, type Wire } from "@/lib/wire";
+import type { DecisionRequest } from "@/lib/contracts";
 
 // The one decision hook of every module: decide / undo / audit entries / persistence.
-// Transport-agnostic: the hook only knows `persist.saved` (what the API returned) and `persist.save` (how a change is sent back).
+// Transport-agnostic: the hook only knows `persist.saved` (what the API returned) and `persist.save` (sends one decision: POST /api/<slug>/decisions,
+// which records it with its audit entry and returns the new state). A change shows locally first, is then sent, and the server's answer replaces the local state.
 
 export type DecisionAction = "confirmed" | "rejected";
 export type LogAction = DecisionAction | "undone";
@@ -22,7 +24,7 @@ export interface LogEntry<M = undefined> {
 /** The saved state of a decision screen. `X` holds screen-specific extras (e.g. the queue's items). */
 export type DecisionsState<D = Decision, L = LogEntry, X extends object = object> = { decisions: Record<string, D>; log: L[] } & X;
 
-export interface Persist<S> { saved: Wire<S> | null; save: (s: Wire<S>) => Promise<unknown> }
+export interface Persist<S> { saved: Wire<S> | null; save: (d: DecisionRequest) => Promise<Wire<S>> }
 
 const isSaved = (v: unknown): boolean =>
   typeof v === "object" && v !== null && typeof (v as { decisions?: unknown }).decisions === "object" && Array.isArray((v as { log?: unknown }).log);
@@ -34,8 +36,9 @@ const isSaved = (v: unknown): boolean =>
  */
 export function useDecisionStore<D = Decision, L = LogEntry, X extends object = object>(persist: Persist<DecisionsState<D, L, X>>, extra?: X) {
   type S = DecisionsState<D, L, X>;
-  const [st, setSt] = useState<S>(() => (isSaved(persist.saved) ? reviveDates<S>(persist.saved) : ({ decisions: {}, log: [], ...extra } as S)));
-  usePersist<S>(persist.save, st);
+  const fresh = { decisions: {}, log: [], ...extra } as S;
+  const [st, setSt] = useState<S>(() => (isSaved(persist.saved) ? { ...fresh, ...reviveDates<S>(persist.saved) } : fresh));
+  useSyncDecisions(persist.save, st, (saved) => { if (isSaved(saved)) setSt({ ...fresh, ...reviveDates<S>(saved) }); });
 
   /** Free-form change of the whole state (always saved). */
   const update = useCallback((fn: (s: S) => S) => setSt(fn), []);

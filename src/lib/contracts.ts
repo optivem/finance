@@ -1,6 +1,18 @@
 // Shapes sent over /api/... Shared by the client (src/lib/api.ts), the mock handlers (src/mocks/) and, later, the real backend.
 import type { Decision, DecisionsState, LogEntry } from "@/module-template/useDecisions";
 
+/**
+ * POST /api/<slug>/decisions: one decision (or undo, `action: "undone"`) and its audit entry; the response is the screen's new state.
+ * `id`/`action`/`note` describe the main decision; `meta` carries what the server stores: the decisions that changed
+ * (`null` = taken back), the audit entries to put in front of the log, and other state keys to set (e.g. a queue's clearAt).
+ */
+export interface DecisionRequest {
+  id: string;
+  action: string;
+  note?: string;
+  meta?: { decisions?: Record<string, unknown>; entries?: unknown[]; patch?: Record<string, unknown> };
+}
+
 /** Month-end close: what a decision changes in the forecast close day (shown in the audit log). */
 export interface CloseMeta { before: number; after: number }
 

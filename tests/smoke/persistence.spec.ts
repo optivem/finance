@@ -6,11 +6,11 @@ test('month-end close decisions persist and can be reset', async ({ page }) => {
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.text()); });
   await page.goto('/month-end-close/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /Open|Otvori/ }).first().click();
-  const blockers = () => page.evaluate(() => JSON.parse(localStorage.getItem('finance-demo:v1') ?? 'null'));
+  const blockers = () => page.evaluate(() => JSON.parse(localStorage.getItem('finance-demo:v2') ?? 'null'));
   expect(await blockers()).toBeNull();
 
   await page.evaluate(async () => {
-    await fetch('/api/month-end-close/state', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ decisions: { 'c4-bank_open': { action: 'confirmed', meta: { before: 9, after: 8 } } }, log: [] }) });
+    await fetch('/api/month-end-close/decisions', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'c4-bank_open', action: 'confirmed', meta: { decisions: { 'c4-bank_open': { action: 'confirmed' } }, entries: [{ id: 'c4-bank_open', action: 'confirmed', meta: { before: 9, after: 8 } }] } }) });
   });
   await page.reload({ waitUntil: 'networkidle' });
   expect((await blockers()).data['month-end-close'].decisions['c4-bank_open'].action).toBe('confirmed');
@@ -23,7 +23,7 @@ test('month-end close decisions persist and can be reset', async ({ page }) => {
 });
 
 // One change -> reload -> persists -> reset per module that has a mutation. Every module starts from seed data (nothing stored).
-const store = (page: import('@playwright/test').Page) => page.evaluate(() => JSON.parse(localStorage.getItem('finance-demo:v1') ?? 'null'));
+const store = (page: import('@playwright/test').Page) => page.evaluate(() => JSON.parse(localStorage.getItem('finance-demo:v2') ?? 'null'));
 
 /** Opens the steps one by one until `target` is visible (the screen's decision step). */
 async function reachStep(page: import('@playwright/test').Page, target: import('@playwright/test').Locator) {
