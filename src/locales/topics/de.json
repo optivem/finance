@@ -12,7 +12,7 @@
   "aiCommon": "Die KI macht nur Vorschläge und zeigt, wie sicher sie ist (Konfidenz). Eine Person gibt jeden Vorschlag frei oder lehnt ihn ab, und jede Entscheidung wird im Protokoll festgehalten.",
   "summary": {
     "title": "Auf einen Blick",
-    "intro": "Vierzehn Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
+    "intro": "Demos aus dem Finanzbereich einer Buchhaltungskanzlei, gegliedert nach den fünf Prozessen, die jedes Finanzteam durchläuft. In jeder Demo übernimmt Software die routinemäßige Prüfung, die KI hilft bei den unklaren Fällen, und eine Person trifft jede Entscheidung, die protokolliert wird.",
     "hProcesses": "Prozesse und Module",
     "processes": {
       "pay": "Bezahlen, was die Kanzlei schuldet: Eingangsrechnungen kommen herein, werden gegen die Bestellung geprüft und fristgerecht bezahlt. Reise- und Spesenabrechnungen der Mitarbeitenden werden vor der Erstattung geprüft.",
@@ -94,6 +94,11 @@
         "does": "Begleitet jeden neuen Mandanten durch sechs Phasen, vom unterschriebenen Auftrag bis zum ersten abgeschlossenen Monat, mit Zuständigen, Fristen und dem, was beim Mandanten offen ist.",
         "ai": "Keine: eine Checkliste mit Zuständigen und Fristen.",
         "gain": "Die Aufnahme ist ein wiederholbarer Ablauf mit klarem Stand, kein Stapel E-Mails."
+      },
+      "sef": {
+        "does": "Verfolgt jede ausgehende E-Rechnung durch SEF und listet eingehende auf, die vor Fristablauf anzunehmen oder abzulehnen sind, abgeglichen mit der Bestellung.",
+        "ai": "Gleicht jede Eingangsrechnung mit Bestellung und Wareneingang ab und schlägt Annahme oder Ablehnung vor.",
+        "gain": "Keine verpassten Fristen; abgelehnte Rechnungen am selben Tag korrigiert."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -355,6 +360,21 @@
       "value": [
         "Sie bearbeitet die unklaren Fälle, an denen einfache Regeln scheitern, sodass eine Person einen Vorschlag in etwa 2 bis 3 Minuten prüft, statt ihn in 8 Minuten von Grund auf zu erarbeiten.",
         "Weil jede Entscheidung protokolliert wird, kann die Kanzlei einem Prüfer zeigen, wer was und warum freigegeben hat."
+      ]
+    },
+    "sef": {
+      "title": "SEF-E-Rechnungen",
+      "what": [
+        "In Serbien läuft jede Rechnung zwischen Unternehmen über SEF, das staatliche E-Rechnungssystem. Der Verkäufer sendet sie aus seinem ERP; der Käufer muss sie in SEF innerhalb einer Frist annehmen oder ablehnen, und eine abgelehnte Rechnung muss korrigiert werden.",
+        "Das ist wichtig, weil eine nicht rechtzeitig beantwortete Rechnung oder eine unbemerkte Ablehnung zu einem MwSt.-Problem oder einem unbezahlten Verkauf wird. Die Kanzlei behält das für alle Mandanten an einer Stelle im Blick."
+      ],
+      "auto": [
+        "Software: liest den Status jeder Rechnung aus SEF, zeigt ihren Verlauf, zählt die Tage bis zur Frist herunter und gleicht jede Eingangsrechnung mit Bestellung und Wareneingang im ERP des Mandanten ab.",
+        "Mensch: sendet Entwürfe, korrigiert abgelehnte Rechnungen mit einer korrigierten Rechnung oder einer Gutschrift, nimmt Eingangsrechnungen mit Begründung an oder lehnt sie ab und bucht sie im ERP."
+      ],
+      "value": [
+        "SEF Mandant für Mandant zu prüfen dauert etwa 10 Minuten pro Mandant und Tag. Hier stehen die wartenden Rechnungen und die nahen Fristen auf einem Bildschirm.",
+        "Jeder SEF-Status ist einem Standardstatus zugeordnet, sodass sich E-Rechnungssysteme anderer Länder später ohne neue Bildschirme ergänzen lassen."
       ]
     }
   },

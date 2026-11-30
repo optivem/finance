@@ -38,7 +38,8 @@
     "integrations": "Povezivanje sa sistemima",
     "client-view": "Pogled klijenta",
     "client-setup": "Podešavanje klijenta",
-    "client-onboarding": "Uvođenje klijenata"
+    "client-onboarding": "Uvođenje klijenata",
+    "sef": "SEF e-fakture"
   },
   "clients": {
     "c1": {

@@ -1,0 +1,177 @@
+{
+  "appName": "SEF-E-Rechnungen",
+  "steps": ["Ausgang", "Eingang", "Protokoll und Export"],
+  "s1Title": "Ausgehende E-Rechnungen",
+  "s1Lead": "Ausgangsrechnungen der Mandanten der Kanzlei, im ERP des jeweiligen Mandanten erstellt und über SEF versendet, Stand 30. November 2026. Rechnungen, die einen Schritt von Ihnen brauchen, stehen oben.",
+  "plainTitle": "SEF einfach erklärt",
+  "plain": [
+    "SEF (Sistem elektronskih faktura) ist das staatliche E-Rechnungssystem Serbiens. Rechnungen zwischen Unternehmen und an öffentliche Stellen müssen darüber laufen; ein PDF per E-Mail genügt nicht.",
+    "Der Verkäufer erstellt die Rechnung in seinem ERP (hier SAP, Business Central oder NAV) und sendet sie an SEF. SEF stellt sie in den SEF-Posteingang des Käufers zu.",
+    "Der Käufer nimmt sie dort an oder lehnt sie mit Begründung ab. Eine abgelehnte Rechnung ersetzt der Verkäufer durch eine korrigierte Rechnung; eine angenommene lässt sich nur mit einer Gutschrift mindern.",
+    "PIB ist die serbische Steuernummer eines Unternehmens. Jeder SEF-Status ist zusätzlich einem Standardstatus zugeordnet, damit derselbe Bildschirm später auch Systeme anderer Länder abbilden kann."
+  ],
+  "kWaiting": "Eingang, wartet auf Entscheidung",
+  "kDue3": "Entscheidung fällig in {{n}} Tagen",
+  "kRejected": "Abgelehnt in diesem Monat",
+  "kToPost": "Angenommen, noch im ERP zu buchen",
+  "kToFix": "Ausgang, braucht einen Schritt",
+  "fromErp": "aus {{erp}}",
+  "issuedLine": "Ausgestellt {{date}} · netto {{net}} · MwSt. {{vat}}",
+  "timeline": "Statusverlauf in SEF",
+  "buyerReason": "Begründung des Käufers",
+  "buyerRemark": "Hinweis des Käufers",
+  "note": "Hinweis",
+  "data": {
+    "reason": {
+      "s6": "8 Paletten berechnet, nur 6 geliefert (Lieferschein OT-1188).",
+      "s7": "Es fehlt der Rabatt von 5 % aus dem Rahmenvertrag.",
+      "s8": "Nach Annahme der Rechnung hat der Käufer 3 t Weizen minderer Qualität zurückgegeben; der Preis dafür ist zu mindern.",
+      "s9": "Vom Verkäufer vor der Entscheidung des Käufers zurückgezogen: mit falscher PIB des Käufers versendet, neu versendet als MN-26-1230.",
+      "s10": "Nach der Annahme storniert: Die gesamte Lieferung wurde einvernehmlich abgesagt, die MwSt. wird im selben Zeitraum korrigiert."
+    }
+  },
+  "fix": {
+    "corrected": {
+      "title": "Lösung: korrigierte Rechnung.",
+      "how": "Korrigieren Sie sie im ERP und senden Sie eine neue Rechnung an SEF. Die abgelehnte bleibt in SEF als abgelehnt und zählt nicht für die MwSt.",
+      "btn": "Korrigierte Rechnung senden"
+    },
+    "credit": {
+      "title": "Lösung: Gutschrift.",
+      "how": "Die Rechnung ist angenommen und lässt sich nicht mehr ändern. Eine Gutschrift (knjižno odobrenje) über {{amount}} mindert sie; der Käufer nimmt sie in SEF wie eine Rechnung an.",
+      "btn": "Gutschrift ausstellen"
+    }
+  },
+  "done": {
+    "corrected": "Korrigierte Rechnung {{number}} an SEF gesendet",
+    "credit": "Gutschrift {{number}} an SEF gesendet"
+  },
+  "sendBtn": "An SEF senden",
+  "mapTitle": "SEF-Status und ihre Bedeutung",
+  "mapLead": "Jeder Status, den SEF meldet, ist genau einem Standardstatus zugeordnet. Das E-Rechnungssystem eines anderen Landes ergänzt eigene Zeilen in dieser Tabelle; die Bildschirme arbeiten weiter mit den Standardstatus.",
+  "cols": {
+    "sefStatus": "SEF-Status",
+    "std": "Standardstatus",
+    "meaning": "Bedeutung",
+    "code": "Code in SEF",
+    "reason": "Grund"
+  },
+  "sefStatus": {
+    "Draft": "Entwurf",
+    "Sent": "Gesendet",
+    "New": "Neu",
+    "Seen": "Angesehen",
+    "Approved": "Angenommen",
+    "Rejected": "Abgelehnt",
+    "Cancelled": "Zurückgezogen",
+    "Storno": "Storniert"
+  },
+  "std": {
+    "draft": "Entwurf",
+    "sent": "Gesendet",
+    "delivered": "Zugestellt",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt",
+    "cancelled": "Zurückgezogen",
+    "reversed": "Storniert"
+  },
+  "meaning": {
+    "Draft": "In SEF gespeichert, noch nicht gesendet.",
+    "Sent": "In den SEF-Posteingang des Käufers gesendet.",
+    "New": "Im Posteingang des Käufers, noch nicht geöffnet.",
+    "Seen": "Der Käufer hat sie geöffnet.",
+    "Approved": "Der Käufer hat sie angenommen. Sie ist endgültig; nur eine Gutschrift kann sie mindern.",
+    "Rejected": "Der Käufer hat sie mit Begründung abgelehnt. Der Verkäufer sendet eine korrigierte Rechnung.",
+    "Cancelled": "Vom Verkäufer vor der Entscheidung des Käufers zurückgezogen.",
+    "Storno": "Vom Verkäufer nach der Annahme storniert; sie gilt nicht mehr."
+  },
+  "toInbox": "Zum Eingang",
+  "s2Title": "Eingehende E-Rechnungen annehmen oder ablehnen",
+  "s2Lead": "Lieferantenrechnungen, die in SEF für die Mandanten der Kanzlei eingegangen sind. Jede muss innerhalb von {{days}} Tagen nach Eingang angenommen oder abgelehnt werden; angenommene werden danach im ERP des Mandanten gebucht.",
+  "guard": "Die Software gleicht jede Rechnung mit Bestellung und Wareneingang im ERP ab und schlägt Annahme oder Ablehnung mit einer Sicherheit vor. Ein Mensch entscheidet; Annahme, Ablehnung und Buchung sind simuliert, und jede Entscheidung wird protokolliert.",
+  "demoValue": "Demo-Wert",
+  "deadlineNote": "Frist von {{days}} Tagen ab Eingang in SEF: Bitte prüfen Sie vor dem echten Einsatz die geltende Rechtslage.",
+  "allDone": "Über alle eingehenden Rechnungen ist entschieden.",
+  "toLog": "Zum Entscheidungsprotokoll",
+  "receivedLine": "In SEF eingegangen {{date}} · PIB des Lieferanten {{pib}}",
+  "lapsed": "Frist abgelaufen",
+  "leftN_one": "Noch {{count}} Tag",
+  "leftN_other": "Noch {{count}} Tage",
+  "deadlineOn": "letzter Tag {{date}}",
+  "warnText": "bitte jetzt entscheiden",
+  "match": {
+    "ok": { "title": "Passt zu Bestellung und Wareneingang.", "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Beträge und Mengen stimmen überein." },
+    "diff": { "title": "Weicht von der Bestellung ab.", "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Es ist mehr berechnet als eingegangen." },
+    "none": { "title": "Keine Bestellung nötig.", "text": "Eine Dienstleistung oder Vertragskosten ohne Bestellung in {{erp}}; geprüft gegen Vertrag und Vormonate." },
+    "dup": { "title": "Mögliche Doppelrechnung.", "text": "Derselbe Lieferant, dieselbe Nummer und derselbe Betrag sind in diesem Monat bereits in {{erp}} gebucht." }
+  },
+  "suggest": "Vorschlag: {{what}}",
+  "suggestWhat": { "accept": "annehmen", "reject": "ablehnen" },
+  "rejectReason": {
+    "amount": "Betrag oder Menge weicht von der Bestellung ab",
+    "noOrder": "Keine Bestellung und kein Wareneingang",
+    "duplicate": "Doppel einer bereits erhaltenen Rechnung",
+    "buyer": "Falsche Käuferdaten (Name, PIB)",
+    "other": "Anderer Grund"
+  },
+  "postedIn": "In {{erp}} gebucht (simuliert)",
+  "acceptBtn": "Annehmen",
+  "rejectBtn": "Ablehnen",
+  "postBtn": "In {{erp}} buchen",
+  "rejectWhy": "Warum wird sie abgelehnt? Der Lieferant sieht diesen Grund in SEF.",
+  "rejectPick": "Grund wählen",
+  "rejectNote": "Der Lieferant sendet danach eine korrigierte Rechnung.",
+  "rejectGo": "In SEF ablehnen",
+  "logState": {
+    "posted": "Im ERP gebucht",
+    "sent": "An SEF gesendet",
+    "corrected": "Korrigierte Rechnung gesendet",
+    "credit": "Gutschrift gesendet"
+  },
+  "audit": {
+    "sent": "An SEF gesendet",
+    "corrected": "Korrigierte Rechnung",
+    "credit": "Gutschrift",
+    "accepted": "Angenommen",
+    "rejected": "Abgelehnt",
+    "posted": "Im ERP gebucht",
+    "undone": "Rückgängig gemacht"
+  },
+  "dirOut": "Ausgang",
+  "dirIn": "Eingang",
+  "s3Title": "Entscheidungsprotokoll und Export",
+  "s3Lead": "Jeder Ihrer Schritte in SEF, der neueste zuerst, und die Rechnungen beider Richtungen nach Standardstatus.",
+  "stdTitle": "Rechnungen nach Standardstatus",
+  "auditTitle": "Entscheidungsprotokoll",
+  "auditLead": "Wer was wann gesendet, angenommen, abgelehnt oder gebucht hat.",
+  "auditEmpty": "Noch keine Entscheidungen.",
+  "raiTitle": "Wer entscheidet",
+  "rai": [
+    "Die Software liest SEF, gleicht jede eingehende Rechnung mit Bestellung und Wareneingang ab und schlägt Annahme oder Ablehnung vor, mit Begründung und Sicherheit.",
+    "Ein Mensch nimmt an, lehnt ab, sendet und bucht; in SEF und im ERP passiert nichts ohne Klick.",
+    "Jede Entscheidung und jedes Rückgängigmachen steht im Entscheidungsprotokoll und im Export."
+  ],
+  "help": {
+    "title": "So funktioniert es: SEF-E-Rechnungen",
+    "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      { "t": "Ausgangsrechnungen verfolgen", "d": "Sehen Sie den Status jeder Ausgangsrechnung in SEF und ihren Verlauf. Senden Sie die Entwürfe und lösen Sie abgelehnte mit einer korrigierten Rechnung." },
+      { "t": "Über Eingangsrechnungen entscheiden", "d": "Behalten Sie den Countdown bis zur Frist im Blick, lesen Sie den Abgleich mit Bestellung und Wareneingang und nehmen Sie an oder lehnen Sie mit Grund ab. Buchen Sie angenommene Rechnungen im ERP." },
+      { "t": "Protokoll prüfen und exportieren", "d": "Sehen Sie das Entscheidungsprotokoll und die Rechnungen nach Standardstatus und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolons." }
+    ],
+    "cheat": [
+      ["SEF", "das staatliche serbische System, über das jede Rechnung zwischen Unternehmen läuft"],
+      ["Annehmen / ablehnen", "die Antwort des Käufers in SEF; eine Ablehnung braucht einen Grund"],
+      ["Frist", "15 Tage ab Eingang (Demo-Wert, geltende Rechtslage prüfen)"],
+      ["Korrigierte Rechnung", "ersetzt eine abgelehnte Rechnung"],
+      ["Gutschrift", "mindert eine bereits angenommene Rechnung"],
+      ["Storno", "der Verkäufer hebt eine angenommene Rechnung auf"]
+    ],
+    "faq": [
+      { "q": "Wird wirklich etwas an SEF gesendet?", "a": "Nein. Senden, Annehmen, Ablehnen und Buchen sind simuliert und werden im Entscheidungsprotokoll festgehalten." },
+      { "q": "Warum haben die Status zwei Namen?", "a": "Der erste ist der eigene Status von SEF, der zweite der Standardstatus, dem er zugeordnet ist. E-Rechnungssysteme anderer Länder werden denselben Standardstatus zugeordnet." },
+      { "q": "Was passiert, wenn die Frist abläuft?", "a": "Die Demo warnt nur ab 3 Tagen vorher. Was das Gesetz für eine unbeantwortete Rechnung vorsieht, ändert sich; bitte prüfen Sie die geltende Rechtslage." },
+      { "q": "Woher kommt der Abgleich mit der Bestellung?", "a": "Aus dem ERP des Mandanten: Bestellung und Wareneingang werden nach Lieferant, Betrag und Mengen mit der Rechnung abgeglichen." }
+    ]
+  }
+}

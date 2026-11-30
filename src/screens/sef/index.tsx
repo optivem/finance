@@ -1,0 +1,284 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
+import { useTx } from "@/i18n/useTx";
+import { clientById } from "@/lib/clients";
+import { Button } from "@/components/ui/button";
+import { ApiScreen } from "@/components/ApiScreen";
+import { api } from "@/lib/api";
+import type { SefDto } from "@/lib/contracts";
+import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { useDecisionStore } from "@/module-template/useDecisions";
+import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { KpiTiles } from "@/module-template/KpiTiles";
+import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { moduleRoutes } from "@/module-template/moduleRoutes";
+import { StackTable } from "@/module-template/StackTable";
+import { ConfidenceChip } from "@/module-template/confidence";
+import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { REJECT_REASONS, STD_STATUSES, USER, WARN_DAYS, type RejectReason, type StdStatus } from "./data";
+import { D, bindData, inRows, kpis, mappingOf, outRows, postKey, suggestedReason, systemOf, type Dec, type InRow, type LogRow, type OutRow } from "./logic";
+import "./style.css";
+
+const NS = "sef"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+const TONE: Record<StdStatus, string> = { draft: "", sent: "prog", delivered: "prog", accepted: "approved", rejected: "rejected", cancelled: "warn", reversed: "warn" };
+
+function Sef({ dto }: { dto: SefDto }) {
+  bindData(dto.data);
+  const { t } = useTranslation("sef");
+  const { locale, tx, lang } = useTx();
+  const { decisions, log, decide: put, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.sef.save });
+  const [rejecting, setRejecting] = useState<string | null>(null);
+  const [why, setWhy] = useState<RejectReason | "">("");
+  const [whyErr, setWhyErr] = useState(false);
+
+  const outs = outRows(decisions), ins = inRows(decisions), K = kpis(outs, ins);
+  const money = (n: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} RSD`;
+  const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
+  const stamp = (local: string) => `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(local.slice(0, 10) + "T00:00:00Z"))} ${local.slice(11, 16)}`;
+  const arr = (k: string) => t(k, { returnObjects: true }) as string[];
+  const cname = (c: Parameters<typeof clientById>[0]) => tx(clientById(c).name);
+  /** A status: the translated SEF name, the standard status it maps to, and (outside Serbian) SEF's own word. */
+  const status = (system: Parameters<typeof systemOf>[0], code: string) => {
+    const m = mappingOf(system, code);
+    return (
+      <span className="sef-st">
+        <span className={`tag ${TONE[m.std]}`}>{t(`sefStatus.${code}`)}</span>
+        {lang !== "sr" && <small className="muted" lang="sr-Latn"> {systemOf(system).name}: „{m.native}“</small>}
+      </span>
+    );
+  };
+
+  // ---- Decisions (each one goes to the decision log) ----
+  const now = () => new Date();
+  const sendOut = (r: OutRow) => put(r.inv.id, { action: "sent", at: now() }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "Draft", after: "Sent" }));
+  const fixOut = (r: OutRow) => {
+    const action = r.inv.fix === "credit" ? "credit" : "corrected";
+    put(r.inv.id, { action, at: now() }, () => ({ at: now(), id: r.inv.id, action, before: r.code, after: action }));
+  };
+  const undoOut = (r: OutRow) => drop(r.inv.id, (prev) => ({ at: now(), id: r.inv.id, action: "undone", before: prev?.action, after: r.inv.code }));
+  const accept = (r: InRow) => put(r.inv.id, { action: "accepted", at: now() }, () => ({ at: now(), id: r.inv.id, action: "accepted", before: r.inv.code, after: "Approved" }));
+  const reject = (r: InRow, reason: RejectReason) => put(r.inv.id, { action: "rejected", at: now(), reason }, () => ({ at: now(), id: r.inv.id, action: "rejected", before: r.inv.code, after: "Rejected", reason }));
+  const undoIn = (r: InRow) => drop(r.inv.id, () => ({ at: now(), id: r.inv.id, action: "undone", before: r.code, after: r.inv.code }));
+  const post = (r: InRow) => put(postKey(r.inv.id), { action: "posted", at: now() }, () => ({ at: now(), id: postKey(r.inv.id), action: "posted", before: "Approved", after: "posted" }));
+  const unpost = (r: InRow) => drop(postKey(r.inv.id), () => ({ at: now(), id: postKey(r.inv.id), action: "undone", before: "posted", after: "Approved" }));
+  const openReject = (r: InRow) => { setRejecting(r.inv.id); setWhy(r.suggest === "reject" ? suggestedReason(r) : ""); setWhyErr(false); };
+  const confirmReject = (r: InRow) => { if (!why) { setWhyErr(true); return; } reject(r, why); setRejecting(null); };
+
+  const kpiTiles = () => (
+    <KpiTiles items={[
+      { label: t("kWaiting"), value: <span data-kpi="waiting">{K.waiting}</span>, tone: "ai" },
+      { label: t("kDue3", { n: WARN_DAYS }), value: <span data-kpi="due3">{K.due3}</span>, tone: "warn" },
+      { label: t("kRejected"), value: <span data-kpi="rejected">{K.rejectedMonth}</span> },
+      { label: t("kToPost"), value: <span data-kpi="toPost">{K.toPost}</span>, tone: "good" },
+      { label: t("kToFix"), value: <span data-kpi="toFix">{K.toFix}</span> },
+    ]} />
+  );
+
+  const sef = systemOf("sef");
+
+  // ---- Step 1: outgoing invoices ----
+  const outgoing = ({ go }: StepNav) => (
+    <>
+      <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+      <div className="card sef-plain">
+        <h3>{t("plainTitle")}</h3>
+        <ul className="rai">{arr("plain").map((s) => <li key={s}>{s}</li>)}</ul>
+      </div>
+      {kpiTiles()}
+      <div className="ai-list">
+        {outs.map((r) => {
+          const done = r.dec && r.dec.action !== "sent";
+          return (
+            <article key={r.inv.id} className={`ai sef-card ${r.open ? "flag" : ""} ${r.std === "accepted" ? "approved" : ""}`} data-out={r.inv.id}>
+              <div className="ai-row">
+                <div className="ai-main">
+                  <div className="ai-kind">{cname(r.inv.client)} · <span className="sef-erp">{t("fromErp", { erp: D.CLIENT_ERP[r.inv.client] })}</span></div>
+                  <div className="ai-line"><strong>{tx(r.inv.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
+                  <p className="small">{t("issuedLine", { date: date(r.inv.issued), net: money(r.inv.net), vat: money(r.inv.vat) })}</p>
+                  <ol className="sef-tl" aria-label={t("timeline")}>
+                    {r.timeline.map(([code, at], i) => (
+                      <li key={i} className={i === r.timeline.length - 1 ? "now" : ""}><b>{t(`sefStatus.${code}`)}</b> <small>{stamp(at)}</small></li>
+                    ))}
+                  </ol>
+                  {r.inv.reason && (
+                    <p className={r.std === "rejected" ? "lowflag" : "small"}>
+                      {t(r.std === "rejected" ? "buyerReason" : r.inv.fix === "credit" ? "buyerRemark" : "note")}: {t(`data.reason.${r.inv.id}`)}
+                    </p>
+                  )}
+                  {r.inv.fix && <p className="small sef-fix"><b>{t(`fix.${r.inv.fix}.title`)}</b> {t(`fix.${r.inv.fix}.how`, { amount: money((r.inv.creditNet ?? 0) + (r.inv.creditVat ?? 0)) })}</p>}
+                  {done && <p className="small"><span className="tag approved">{t(`done.${r.dec!.action}`, { number: `${r.inv.number}-${r.dec!.action === "credit" ? "KO" : "K"}1` })}</span></p>}
+                </div>
+                <div className="ai-side">
+                  {status(r.inv.system, r.code)}
+                  <div className="ai-btns">
+                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} onClick={() => sendOut(r)}>{t("sendBtn")}</Button>}
+                    {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
+                    {r.dec && <Button variant="link" onClick={() => undoOut(r)}>{t("common:template.undo")}</Button>}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <div className="card">
+        <h3>{t("mapTitle")}</h3>
+        <p className="muted small">{t("mapLead")}</p>
+        <StackTable
+          columns={[
+            { label: t("cols.sefStatus"), role: "party" }, { label: t("cols.std"), role: "status" },
+            { label: t("cols.meaning") }, { label: t("cols.code") },
+          ]}
+          rows={D.STATUS_MAP.map((m) => ({
+            key: `${m.system}-${m.code}`,
+            cells: [<span><strong>{t(`sefStatus.${m.code}`)}</strong>{lang !== "sr" && <small className="muted" lang="sr-Latn"> „{m.native}“</small>}</span>,
+              <span className={`tag ${TONE[m.std]}`}>{t(`std.${m.std}`)}</span>, t(`meaning.${m.code}`), <span className="mono">{systemOf(m.system).name} · {m.code}</span>],
+          }))}
+        />
+      </div>
+      <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toInbox")}</Button></div>
+    </>
+  );
+
+  // ---- Step 2: incoming inbox ----
+  const incoming = ({ go }: StepNav) => (
+    <>
+      <StepHeading title={t("s2Title")} lead={t("s2Lead", { days: sef.deadlineDays })} />
+      <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
+      <p className="small sef-law"><span className="tag warn">{t("demoValue")}</span> {t("deadlineNote", { days: sef.deadlineDays })}</p>
+      {kpiTiles()}
+      {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(2)}>{t("toLog")}</Button></div>}
+      <div className="ai-list">
+        {ins.map((r) => {
+          const erp = D.CLIENT_ERP[r.inv.client];
+          return (
+            <article key={r.inv.id} className={`ai sef-card ${r.warn ? "flag" : ""} ${r.dec?.action === "accepted" ? "approved" : r.dec?.action === "rejected" ? "rejected" : ""}`} data-in={r.inv.id}>
+              <div className="ai-row">
+                <div className="ai-main">
+                  <div className="ai-kind">{cname(r.inv.client)} · <span className="sef-erp">{erp}</span></div>
+                  <div className="ai-line"><strong>{tx(r.inv.supplier)}</strong> · <span className="mono">{r.inv.invoice}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
+                  <p className="small">{t("receivedLine", { date: date(r.inv.received), pib: r.inv.pib })}</p>
+                  {r.waiting && (
+                    <p className={`sef-count ${r.warn ? "sef-warn" : ""}`} data-countdown={r.left}>
+                      {r.warn && <span aria-hidden="true">⚠ </span>}
+                      <b>{r.left < 0 ? t("lapsed") : t("leftN", { count: r.left })}</b> · {t("deadlineOn", { date: date(r.deadline) })}
+                      {r.warn && <> · {t("warnText")}</>}
+                    </p>
+                  )}
+                  <p className="small">
+                    <b>{t(`match.${r.inv.match}.title`)}</b>{" "}
+                    {t(`match.${r.inv.match}.text`, { po: r.inv.po ?? "", grn: r.inv.grn ?? "", erp })}
+                  </p>
+                  {r.waiting && (
+                    <p className="small sef-sug">{t("suggest", { what: t(`suggestWhat.${r.suggest}`) })}{r.suggest === "reject" && <> ({t(`rejectReason.${suggestedReason(r)}`)})</>}</p>
+                  )}
+                  {r.dec?.reason && <p className="small">{t("cols.reason")}: {t(`rejectReason.${r.dec.reason}`)}</p>}
+                  {r.posted && <p className="small"><span className="tag approved" data-posted={r.inv.id}>{t("postedIn", { erp })}</span></p>}
+                </div>
+                <div className="ai-side">
+                  {status(r.inv.system, r.code)}
+                  {r.waiting && <ConfidenceChip value={r.inv.conf} />}
+                  <div className="ai-btns">
+                    {r.waiting && <>
+                      <Button variant="ok" data-accept={r.inv.id} onClick={() => accept(r)}>{t("acceptBtn")}</Button>
+                      <Button variant="no" data-reject={r.inv.id} aria-expanded={rejecting === r.inv.id} onClick={() => openReject(r)}>{t("rejectBtn")}</Button>
+                    </>}
+                    {r.dec?.action === "accepted" && !r.posted && <Button variant="ok" data-post={r.inv.id} onClick={() => post(r)}>{t("postBtn", { erp })}</Button>}
+                    {r.dec && !r.posted && <Button variant="link" onClick={() => undoIn(r)}>{t("common:template.undo")}</Button>}
+                    {r.posted && <Button variant="link" onClick={() => unpost(r)}>{t("common:template.undo")}</Button>}
+                  </div>
+                </div>
+              </div>
+              {rejecting === r.inv.id && r.waiting && (
+                <div className="rej">
+                  <label htmlFor={`why-${r.inv.id}`}>{t("rejectWhy")}</label>
+                  <select id={`why-${r.inv.id}`} value={why} aria-invalid={whyErr} onChange={(e) => { setWhy(e.target.value as RejectReason); setWhyErr(false); }}>
+                    <option value="">{t("rejectPick")}</option>
+                    {REJECT_REASONS.map((k) => <option key={k} value={k}>{t(`rejectReason.${k}`)}</option>)}
+                  </select>
+                  <p className="muted small">{t("rejectNote")}</p>
+                  <div className="rej-btns">
+                    <Button data-confirm-reject={r.inv.id} onClick={() => confirmReject(r)}>{t("rejectGo")}</Button>
+                    <Button variant="no" onClick={() => setRejecting(null)}>{t("common:template.cancel")}</Button>
+                  </div>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      <div className="actions">
+        <Button onClick={() => go(0)}>{t("common:actions.backArrow")}</Button>
+        <Button variant="primary" onClick={() => go(2)}>{t("common:actions.nextArrow")}</Button>
+      </div>
+    </>
+  );
+
+  // ---- Step 3: decision log and export ----
+  const sefName = (v?: string) => (!v ? "" : D.STATUS_MAP.some((m) => m.code === v) ? t(`sefStatus.${v}`) : t(`logState.${v}`));
+  const auditRows = (): AuditRow[] => {
+    const time = (d: Date) => new Date(d).toLocaleTimeString(locale, { hour12: false });
+    return log.map((e, n): AuditRow => {
+      const id = e.id.startsWith("post:") ? e.id.slice(5) : e.id;
+      const o = D.OUTGOING.find((x) => x.id === id), i = D.INCOMING.find((x) => x.id === id);
+      const tone = e.action === "rejected" ? "rejected" : e.action === "undone" ? "warn" : "approved";
+      return {
+        key: String(n), time: time(e.at), action: e.action, actionLabel: t(`audit.${e.action}`), tone, by: tx(USER),
+        title: o ? tx(o.customer) : i ? tx(i.supplier) : id, subject: o ? `${t("dirOut")} · ${o.number}` : i ? `${t("dirIn")} · ${i.invoice}` : undefined,
+        change: `${sefName(e.before)} → ${sefName(e.after)}`, reason: e.reason ? t(`rejectReason.${e.reason}`) : undefined,
+      };
+    });
+  };
+
+  // The CSV is always English, whatever the display language.
+  const csvRows = () => {
+    const en = i18n.getFixedT("en", NS);
+    const ts = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
+    const out: (string | number)[][] = [["direction", "system", "client", "erp", "partner", "partner_pib", "invoice", "date", "net", "vat", "total", "currency", "sef_status", "sef_status_sr", "standard_status", "deadline", "days_left", "match", "decision", "reason", "posted_to_erp", "decided_by"]];
+    outs.forEach((r) => {
+      const m = mappingOf(r.inv.system, r.code);
+      out.push(["outgoing", systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.customer, r.inv.pib, r.inv.number, r.inv.issued,
+        r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, "", "", "",
+        r.dec ? en(`audit.${r.dec.action}`) : "", r.inv.reason ? en(`data.reason.${r.inv.id}`) : "", "", r.dec ? USER : ""]);
+    });
+    ins.forEach((r) => {
+      const m = mappingOf(r.inv.system, r.code);
+      out.push(["incoming", systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.supplier, r.inv.pib, r.inv.invoice, r.inv.received,
+        r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, r.deadline, r.waiting ? r.left : "", en(`match.${r.inv.match}.title`),
+        r.dec ? en(`audit.${r.dec.action}`) : "", r.dec?.reason ? en(`rejectReason.${r.dec.reason}`) : "", r.posted ? "yes" : "no", r.dec ? USER : ""]);
+    });
+    log.slice().reverse().forEach((e) => {
+      out.push(["audit_log", "SEF", "", "", "", "", e.id, ts(e.at), "", "", "", "", e.before ?? "", "", e.after ?? "", "", "", "", en(`audit.${e.action}`), e.reason ? en(`rejectReason.${e.reason}`) : "", "", USER]);
+    });
+    return out;
+  };
+
+  const result = ({ go }: StepNav) => (
+    <>
+      <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+      {kpiTiles()}
+      <div className="card">
+        <h3>{t("stdTitle")}</h3>
+        <StackTable
+          columns={[{ label: t("cols.std"), role: "party" }, { label: t("dirOut"), role: "amount", className: "num" }, { label: t("dirIn"), role: "status", className: "num" }]}
+          rows={STD_STATUSES.map((s) => ({ key: s, cells: [<span className={`tag ${TONE[s]}`}>{t(`std.${s}`)}</span>, outs.filter((r) => r.std === s).length, ins.filter((r) => r.std === s).length] }))}
+        />
+      </div>
+      <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
+      <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
+      <div className="actions">
+        <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
+        <CsvExportButton label={t("common:actions.export")} filename="sef-2026-11-30.csv" rows={csvRows} />
+      </div>
+    </>
+  );
+
+  const labels = arr("steps");
+  const steps = [outgoing, incoming, result].map((render, n) => ({ label: labels[n], render }));
+  return <div className="sef"><ModulePage title={t("appName")} helpTo="/sef/help/" steps={steps} /></div>;
+}
+
+export default function SefScreen() {
+  return moduleRoutes("sef", <ApiScreen load={api.sef.get}>{(dto) => <Sef dto={dto} />}</ApiScreen>);
+}

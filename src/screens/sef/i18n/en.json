@@ -1,0 +1,177 @@
+{
+  "appName": "SEF e-invoices",
+  "steps": ["Outgoing", "Incoming", "Log and export"],
+  "s1Title": "Outgoing e-invoices",
+  "s1Lead": "Sales invoices of the firm's clients, created in each client's ERP and sent through SEF, on 30 November 2026. The ones that need a step from you come first.",
+  "plainTitle": "SEF in plain words",
+  "plain": [
+    "SEF (Sistem elektronskih faktura) is the Serbian state's e-invoicing system. Invoices between businesses, and to public bodies, must go through it; a PDF by email is not enough.",
+    "The seller creates the invoice in its ERP (here SAP, Business Central or NAV) and sends it to SEF. SEF delivers it to the buyer's SEF inbox.",
+    "The buyer accepts or rejects it there, giving a reason for a rejection. A rejected invoice is fixed by the seller with a corrected invoice; an accepted one can only be reduced with a credit note.",
+    "PIB is a Serbian company's tax number. Each SEF status is also mapped to a standard status, so the same screen can serve other countries' systems later."
+  ],
+  "kWaiting": "Incoming, waiting for a decision",
+  "kDue3": "Due for a decision within {{n}} days",
+  "kRejected": "Rejected this month",
+  "kToPost": "Accepted, still to post in the ERP",
+  "kToFix": "Outgoing, needs a step",
+  "fromErp": "from {{erp}}",
+  "issuedLine": "Issued {{date}} · net {{net}} · VAT {{vat}}",
+  "timeline": "Status history in SEF",
+  "buyerReason": "Buyer's reason",
+  "buyerRemark": "Buyer's remark",
+  "note": "Note",
+  "data": {
+    "reason": {
+      "s6": "8 pallets invoiced, only 6 delivered (delivery note OT-1188).",
+      "s7": "The 5% discount from the framework contract is missing.",
+      "s8": "After accepting the invoice, the buyer returned 3 t of wheat of lower quality; the price for it is to be reduced.",
+      "s9": "Withdrawn by the seller before the buyer decided: sent with the wrong buyer PIB, sent again as MN-26-1230.",
+      "s10": "Reversed after acceptance: the whole delivery was called off by agreement, so the VAT is reversed in the same period."
+    }
+  },
+  "fix": {
+    "corrected": {
+      "title": "Fix: corrected invoice.",
+      "how": "Correct it in the ERP and send a new invoice to SEF. The rejected one stays in SEF as rejected and does not count for VAT.",
+      "btn": "Send corrected invoice"
+    },
+    "credit": {
+      "title": "Fix: credit note.",
+      "how": "The invoice is accepted, so it cannot be changed. A credit note (knjižno odobrenje) of {{amount}} reduces it; the buyer accepts it in SEF like an invoice.",
+      "btn": "Issue credit note"
+    }
+  },
+  "done": {
+    "corrected": "Corrected invoice {{number}} sent to SEF",
+    "credit": "Credit note {{number}} sent to SEF"
+  },
+  "sendBtn": "Send to SEF",
+  "mapTitle": "SEF statuses and what they mean",
+  "mapLead": "Each status SEF reports is mapped to one standard status. Another country's e-invoicing system adds its own rows to this table; the screens keep working with the standard statuses.",
+  "cols": {
+    "sefStatus": "SEF status",
+    "std": "Standard status",
+    "meaning": "What it means",
+    "code": "Code in SEF",
+    "reason": "Reason"
+  },
+  "sefStatus": {
+    "Draft": "Draft",
+    "Sent": "Sent",
+    "New": "New",
+    "Seen": "Seen",
+    "Approved": "Accepted",
+    "Rejected": "Rejected",
+    "Cancelled": "Cancelled",
+    "Storno": "Storno (reversed)"
+  },
+  "std": {
+    "draft": "Draft",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "reversed": "Reversed"
+  },
+  "meaning": {
+    "Draft": "Saved in SEF, not sent yet.",
+    "Sent": "Sent to the buyer's SEF inbox.",
+    "New": "In the buyer's inbox, not opened yet.",
+    "Seen": "The buyer has opened it.",
+    "Approved": "The buyer accepted it. It is final; only a credit note can reduce it.",
+    "Rejected": "The buyer refused it, with a reason. The seller sends a corrected invoice.",
+    "Cancelled": "Withdrawn by the seller before the buyer decided.",
+    "Storno": "Reversed by the seller after acceptance; it no longer counts."
+  },
+  "toInbox": "To the incoming inbox",
+  "s2Title": "Incoming e-invoices to accept or reject",
+  "s2Lead": "Supplier invoices that arrived in SEF for the firm's clients. Each must be accepted or rejected within {{days}} days of arrival; accepted ones are then posted in the client's ERP.",
+  "guard": "The software checks each invoice against the purchase order and goods receipt in the ERP and suggests accept or reject with a confidence level. A person decides; accepting, rejecting and posting are simulated, and every decision is logged.",
+  "demoValue": "Demo value",
+  "deadlineNote": "Deadline of {{days}} days from arrival in SEF: check current law before real use.",
+  "allDone": "Every incoming invoice is decided.",
+  "toLog": "See the decision log",
+  "receivedLine": "Arrived in SEF {{date}} · supplier PIB {{pib}}",
+  "lapsed": "Deadline passed",
+  "leftN_one": "{{count}} day left",
+  "leftN_other": "{{count}} days left",
+  "deadlineOn": "last day {{date}}",
+  "warnText": "decide now",
+  "match": {
+    "ok": { "title": "Matches order and receipt.", "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: amounts and quantities agree." },
+    "diff": { "title": "Differs from the order.", "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: more is invoiced than was received." },
+    "none": { "title": "No order needed.", "text": "A service or contract cost without a purchase order in {{erp}}; checked against the contract and earlier months." },
+    "dup": { "title": "Possible duplicate.", "text": "The same supplier, number and amount is already posted in {{erp}} this month." }
+  },
+  "suggest": "Suggested: {{what}}",
+  "suggestWhat": { "accept": "accept", "reject": "reject" },
+  "rejectReason": {
+    "amount": "Amount or quantity differs from the order",
+    "noOrder": "No order or goods receipt",
+    "duplicate": "Duplicate of an invoice already received",
+    "buyer": "Wrong buyer data (name, PIB)",
+    "other": "Other reason"
+  },
+  "postedIn": "Posted in {{erp}} (simulated)",
+  "acceptBtn": "Accept",
+  "rejectBtn": "Reject",
+  "postBtn": "Post in {{erp}}",
+  "rejectWhy": "Why is it rejected? The supplier sees this reason in SEF.",
+  "rejectPick": "Choose a reason",
+  "rejectNote": "The supplier then sends a corrected invoice.",
+  "rejectGo": "Reject in SEF",
+  "logState": {
+    "posted": "Posted in the ERP",
+    "sent": "Sent to SEF",
+    "corrected": "Corrected invoice sent",
+    "credit": "Credit note sent"
+  },
+  "audit": {
+    "sent": "Sent to SEF",
+    "corrected": "Corrected invoice",
+    "credit": "Credit note",
+    "accepted": "Accepted",
+    "rejected": "Rejected",
+    "posted": "Posted in the ERP",
+    "undone": "Undone"
+  },
+  "dirOut": "Outgoing",
+  "dirIn": "Incoming",
+  "s3Title": "Decision log and export",
+  "s3Lead": "Every step you took in SEF, newest first, and the invoices of both directions by standard status.",
+  "stdTitle": "Invoices by standard status",
+  "auditTitle": "Decision log",
+  "auditLead": "Who sent, accepted, rejected or posted what, and when.",
+  "auditEmpty": "No decisions yet.",
+  "raiTitle": "Who decides",
+  "rai": [
+    "The software reads SEF, matches each incoming invoice to the order and receipt and suggests accept or reject, with a reason and a confidence level.",
+    "A person accepts, rejects, sends and posts; nothing happens in SEF or the ERP without a click.",
+    "Every decision, and every undo, is in the decision log and in the export."
+  ],
+  "help": {
+    "title": "How to use this: SEF e-invoices",
+    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      { "t": "Follow outgoing invoices", "d": "See each sales invoice's status in SEF and its history. Send the drafts, and fix the rejected ones with a corrected invoice." },
+      { "t": "Decide on incoming invoices", "d": "Watch the countdown to the deadline, read the match to the order and receipt, then accept or reject with a reason. Post accepted invoices in the ERP." },
+      { "t": "Check the log and export", "d": "See the decision log and the invoices by standard status, and click \"Export to Excel (CSV)\" for a semicolon-separated file." }
+    ],
+    "cheat": [
+      ["SEF", "the Serbian state system every invoice between businesses goes through"],
+      ["Accept / reject", "the buyer's answer in SEF; a rejection needs a reason"],
+      ["Deadline", "15 days from arrival (demo value, check current law)"],
+      ["Corrected invoice", "replaces a rejected invoice"],
+      ["Credit note", "reduces an invoice that was already accepted"],
+      ["Storno", "the seller reverses an accepted invoice"]
+    ],
+    "faq": [
+      { "q": "Is anything really sent to SEF?", "a": "No. Sending, accepting, rejecting and posting are simulated and written to the decision log." },
+      { "q": "Why do the statuses have two names?", "a": "The first is SEF's own status, the second the standard status it maps to. Other countries' e-invoicing systems map to the same standard statuses." },
+      { "q": "What happens when the deadline passes?", "a": "The demo only warns from 3 days before. What the law says about an invoice nobody answered changes, so check current law." },
+      { "q": "Where does the order match come from?", "a": "From the client's ERP: the purchase order and goods receipt are matched with the invoice by supplier, amount and quantities." }
+    ]
+  }
+}

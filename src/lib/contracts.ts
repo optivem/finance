@@ -82,3 +82,9 @@ export type RolesDto = ScreenDto<RolesData>;
 export type SetupDto = ScreenDto<SetupData, SetupState>;
 /** Client onboarding: task changes, KYC answers and onboarded marks per client, with one decision log. */
 export type OnbDto = ScreenDto<OnbData, OnbState>;
+
+// ---- SEF e-invoice lifecycle (#94) ----
+import type { Dec as SefDec, LogRow as SefLogRow } from "@/screens/sef/logic";
+/** SEF: e-invoicing systems and their status mapping, the clients' ERPs, outgoing and incoming invoices. */
+export type SefData = DataOf<typeof import("@/screens/sef/data")>;
+export type SefDto = ScreenDto<SefData, DecisionsState<SefDec, SefLogRow>>;

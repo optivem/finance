@@ -1,0 +1,178 @@
+{
+  "appName": "SEF e-fakture",
+  "steps": ["Izlazne", "Ulazne", "Dnevnik i izvoz"],
+  "s1Title": "Izlazne e-fakture",
+  "s1Lead": "Izlazne fakture klijenata agencije, napravljene u ERP-u svakog klijenta i poslate preko SEF-a, na dan 30. novembra 2026. Prvo su navedene one koje traže vaš korak.",
+  "plainTitle": "SEF ukratko",
+  "plain": [
+    "SEF (Sistem elektronskih faktura) je državni sistem za elektronske fakture u Srbiji. Fakture između preduzeća i prema javnom sektoru moraju ići kroz njega; PDF poslat mejlom nije dovoljan.",
+    "Prodavac pravi fakturu u svom ERP-u (ovde SAP, Business Central ili NAV) i šalje je u SEF. SEF je dostavlja u SEF prijemno sanduče kupca.",
+    "Kupac je tamo prihvata ili odbija, a uz odbijanje navodi razlog. Odbijenu fakturu prodavac ispravlja novom, ispravljenom fakturom; prihvaćena se može umanjiti samo knjižnim odobrenjem.",
+    "PIB je poreski identifikacioni broj preduzeća. Svaki status iz SEF-a preslikan je i na standardni status, pa isti ekran kasnije može da služi i sistemima drugih zemalja."
+  ],
+  "kWaiting": "Ulazne, čekaju odluku",
+  "kDue3": "Rok za odluku u narednih {{n}} dana",
+  "kRejected": "Odbijene ovog meseca",
+  "kToPost": "Prihvaćene, za knjiženje u ERP-u",
+  "kToFix": "Izlazne, traže korak",
+  "fromErp": "iz {{erp}}",
+  "issuedLine": "Izdata {{date}} · osnovica {{net}} · PDV {{vat}}",
+  "timeline": "Istorija statusa u SEF-u",
+  "buyerReason": "Razlog kupca",
+  "buyerRemark": "Napomena kupca",
+  "note": "Napomena",
+  "data": {
+    "reason": {
+      "s6": "Fakturisano 8 paleta, isporučeno samo 6 (otpremnica OT-1188).",
+      "s7": "Nedostaje popust od 5% iz okvirnog ugovora.",
+      "s8": "Posle prihvatanja fakture kupac je vratio 3 t pšenice slabijeg kvaliteta; cenu za tu količinu treba umanjiti.",
+      "s9": "Prodavac ju je otkazao pre odluke kupca: poslata sa pogrešnim PIB-om kupca, ponovo poslata kao MN-26-1230.",
+      "s10": "Stornirana posle prihvatanja: cela isporuka je sporazumno otkazana, pa se PDV stornira u istom poreskom periodu."
+    }
+  },
+  "fix": {
+    "corrected": {
+      "title": "Rešenje: ispravljena faktura.",
+      "how": "Ispravite je u ERP-u i pošaljite novu fakturu u SEF. Odbijena ostaje u SEF-u kao odbijena i ne ulazi u PDV.",
+      "btn": "Pošalji ispravljenu fakturu"
+    },
+    "credit": {
+      "title": "Rešenje: knjižno odobrenje.",
+      "how": "Faktura je prihvaćena, pa se ne može menjati. Knjižno odobrenje od {{amount}} je umanjuje; kupac ga u SEF-u prihvata kao fakturu.",
+      "btn": "Izdaj knjižno odobrenje"
+    }
+  },
+  "done": {
+    "corrected": "Ispravljena faktura {{number}} poslata u SEF",
+    "credit": "Knjižno odobrenje {{number}} poslato u SEF"
+  },
+  "sendBtn": "Pošalji u SEF",
+  "mapTitle": "Statusi u SEF-u i šta znače",
+  "mapLead": "Svaki status koji SEF javlja preslikan je na jedan standardni status. Sistem za e-fakture druge zemlje dodaje svoje redove u ovu tabelu; ekrani i dalje rade sa standardnim statusima.",
+  "cols": {
+    "sefStatus": "Status u SEF-u",
+    "std": "Standardni status",
+    "meaning": "Šta znači",
+    "code": "Šifra u SEF-u",
+    "reason": "Razlog"
+  },
+  "sefStatus": {
+    "Draft": "Nacrt",
+    "Sent": "Poslato",
+    "New": "Novo",
+    "Seen": "Pregledano",
+    "Approved": "Prihvaćeno",
+    "Rejected": "Odbijeno",
+    "Cancelled": "Otkazano",
+    "Storno": "Stornirano"
+  },
+  "std": {
+    "draft": "Nacrt",
+    "sent": "Poslato",
+    "delivered": "Dostavljeno",
+    "accepted": "Prihvaćeno",
+    "rejected": "Odbijeno",
+    "cancelled": "Otkazano",
+    "reversed": "Stornirano"
+  },
+  "meaning": {
+    "Draft": "Sačuvano u SEF-u, još nije poslato.",
+    "Sent": "Poslato u SEF prijemno sanduče kupca.",
+    "New": "U prijemnom sandučetu kupca, još nije otvoreno.",
+    "Seen": "Kupac ju je otvorio.",
+    "Approved": "Kupac ju je prihvatio. Konačna je; umanjiti je može samo knjižno odobrenje.",
+    "Rejected": "Kupac ju je odbio, uz razlog. Prodavac šalje ispravljenu fakturu.",
+    "Cancelled": "Prodavac ju je povukao pre odluke kupca.",
+    "Storno": "Prodavac ju je stornirao posle prihvatanja; više ne važi."
+  },
+  "toInbox": "Na ulazne fakture",
+  "s2Title": "Ulazne e-fakture za prihvatanje ili odbijanje",
+  "s2Lead": "Fakture dobavljača koje su stigle u SEF za klijente agencije. Svaku treba prihvatiti ili odbiti u roku od {{days}} dana od prijema; prihvaćene se zatim knjiže u ERP-u klijenta.",
+  "guard": "Softver upoređuje svaku fakturu sa narudžbenicom i prijemnicom u ERP-u i predlaže prihvatanje ili odbijanje, uz pouzdanost. Čovek odlučuje; prihvatanje, odbijanje i knjiženje su simulirani, a svaka odluka se beleži.",
+  "demoValue": "Demo vrednost",
+  "deadlineNote": "Rok od {{days}} dana od prijema u SEF: pre stvarne upotrebe proverite važeći propis.",
+  "allDone": "Odluka je doneta za sve ulazne fakture.",
+  "toLog": "Pogledaj dnevnik odluka",
+  "receivedLine": "Stigla u SEF {{date}} · PIB dobavljača {{pib}}",
+  "lapsed": "Rok je istekao",
+  "leftN_one": "Još {{count}} dan",
+  "leftN_few": "Još {{count}} dana",
+  "leftN_other": "Još {{count}} dana",
+  "deadlineOn": "poslednji dan {{date}}",
+  "warnText": "odlučite sada",
+  "match": {
+    "ok": { "title": "Slaže se sa narudžbenicom i prijemnicom.", "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: iznosi i količine se slažu." },
+    "diff": { "title": "Odstupa od narudžbenice.", "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: fakturisano je više nego što je primljeno." },
+    "none": { "title": "Narudžbenica nije potrebna.", "text": "Usluga ili trošak po ugovoru bez narudžbenice u {{erp}}; provereno prema ugovoru i ranijim mesecima." },
+    "dup": { "title": "Moguć duplikat.", "text": "Isti dobavljač, broj i iznos već su proknjiženi u {{erp}} ovog meseca." }
+  },
+  "suggest": "Predlog: {{what}}",
+  "suggestWhat": { "accept": "prihvatiti", "reject": "odbiti" },
+  "rejectReason": {
+    "amount": "Iznos ili količina odstupa od narudžbenice",
+    "noOrder": "Nema narudžbenice ni prijemnice",
+    "duplicate": "Duplikat već primljene fakture",
+    "buyer": "Pogrešni podaci o kupcu (naziv, PIB)",
+    "other": "Drugi razlog"
+  },
+  "postedIn": "Proknjiženo u {{erp}} (simulirano)",
+  "acceptBtn": "Prihvati",
+  "rejectBtn": "Odbij",
+  "postBtn": "Proknjiži u {{erp}}",
+  "rejectWhy": "Zašto se odbija? Dobavljač vidi ovaj razlog u SEF-u.",
+  "rejectPick": "Izaberite razlog",
+  "rejectNote": "Dobavljač zatim šalje ispravljenu fakturu.",
+  "rejectGo": "Odbij u SEF-u",
+  "logState": {
+    "posted": "Proknjiženo u ERP-u",
+    "sent": "Poslato u SEF",
+    "corrected": "Poslata ispravljena faktura",
+    "credit": "Poslato knjižno odobrenje"
+  },
+  "audit": {
+    "sent": "Poslato u SEF",
+    "corrected": "Ispravljena faktura",
+    "credit": "Knjižno odobrenje",
+    "accepted": "Prihvaćeno",
+    "rejected": "Odbijeno",
+    "posted": "Proknjiženo u ERP-u",
+    "undone": "Poništeno"
+  },
+  "dirOut": "Izlazne",
+  "dirIn": "Ulazne",
+  "s3Title": "Dnevnik odluka i izvoz",
+  "s3Lead": "Svaki vaš korak u SEF-u, najnoviji prvi, i fakture u oba smera po standardnom statusu.",
+  "stdTitle": "Fakture po standardnom statusu",
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Ko je šta poslao, prihvatio, odbio ili proknjižio, i kada.",
+  "auditEmpty": "Još nema odluka.",
+  "raiTitle": "Ko odlučuje",
+  "rai": [
+    "Softver čita SEF, upoređuje svaku ulaznu fakturu sa narudžbenicom i prijemnicom i predlaže prihvatanje ili odbijanje, uz razlog i pouzdanost.",
+    "Čovek prihvata, odbija, šalje i knjiži; ništa se ne dešava u SEF-u ni u ERP-u bez klika.",
+    "Svaka odluka i svako poništavanje su u dnevniku odluka i u izvozu."
+  ],
+  "help": {
+    "title": "Kako se koristi: SEF e-fakture",
+    "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      { "t": "Pratite izlazne fakture", "d": "Pogledajte status svake izlazne fakture u SEF-u i njenu istoriju. Pošaljite nacrte, a odbijene rešite ispravljenom fakturom." },
+      { "t": "Odlučite o ulaznim fakturama", "d": "Pratite odbrojavanje do roka, pročitajte poređenje sa narudžbenicom i prijemnicom, pa prihvatite ili odbijte uz razlog. Prihvaćene proknjižite u ERP-u." },
+      { "t": "Proverite dnevnik i izvezite", "d": "Pogledajte dnevnik odluka i fakture po standardnom statusu, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom." }
+    ],
+    "cheat": [
+      ["SEF", "državni sistem kroz koji idu sve fakture između preduzeća"],
+      ["Prihvatanje / odbijanje", "odgovor kupca u SEF-u; odbijanje traži razlog"],
+      ["Rok", "15 dana od prijema (demo vrednost, proverite važeći propis)"],
+      ["Ispravljena faktura", "zamenjuje odbijenu fakturu"],
+      ["Knjižno odobrenje", "umanjuje već prihvaćenu fakturu"],
+      ["Storno", "prodavac poništava prihvaćenu fakturu"]
+    ],
+    "faq": [
+      { "q": "Da li se nešto zaista šalje u SEF?", "a": "Ne. Slanje, prihvatanje, odbijanje i knjiženje su simulirani i upisani u dnevnik odluka." },
+      { "q": "Zašto statusi imaju dva naziva?", "a": "Prvi je status iz SEF-a, drugi standardni status na koji se preslikava. Sistemi za e-fakture drugih zemalja preslikavaju se na iste standardne statuse." },
+      { "q": "Šta se dešava kada rok istekne?", "a": "Demo samo upozorava od 3 dana pre roka. Propis o fakturi na koju niko nije odgovorio se menja, pa proverite važeći propis." },
+      { "q": "Odakle dolazi poređenje sa narudžbenicom?", "a": "Iz ERP-a klijenta: narudžbenica i prijemnica se upoređuju sa fakturom po dobavljaču, iznosu i količinama." }
+    ]
+  }
+}

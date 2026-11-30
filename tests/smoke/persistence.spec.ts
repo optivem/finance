@@ -57,6 +57,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.locator('[data-save] button'); await reachStep(page, b); await b.first().click(); } },
   { slug: 'client-onboarding', key: 'client-onboarding', field: 'decisions', change: async (page) => {
     const b = page.locator('input[data-tick]'); await reachStep(page, b); await b.first().click(); } },
+  { slug: 'sef', key: 'sef', field: 'decisions', change: async (page) => {
+    const b = page.locator('button[data-accept]'); await reachStep(page, b); await b.first().click(); } },
 ];
 
 for (const m of modules) {

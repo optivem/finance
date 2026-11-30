@@ -38,7 +38,8 @@
     "integrations": "Integrations",
     "client-view": "Client view",
     "client-setup": "Client setup",
-    "client-onboarding": "Client onboarding"
+    "client-onboarding": "Client onboarding",
+    "sef": "SEF e-invoices"
   },
   "clients": {
     "c1": {

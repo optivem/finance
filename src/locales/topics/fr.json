@@ -12,7 +12,7 @@
   "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
   "summary": {
     "title": "En un coup d'œil",
-    "intro": "Quatorze démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "intro": "Des démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
       "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
@@ -94,6 +94,11 @@
         "does": "Suit chaque nouveau client à travers six étapes, de la lettre de mission signée au premier mois clôturé, avec responsables, échéances et ce qui attend le client.",
         "ai": "Aucune : une liste de contrôle avec responsables et échéances.",
         "gain": "L'intégration devient un processus reproductible au statut clair, pas une pile d'e-mails."
+      },
+      "sef": {
+        "does": "Suit chaque e-facture émise dans SEF et liste les factures reçues à accepter ou rejeter avant le délai, rapprochées de la commande.",
+        "ai": "Rapproche chaque facture reçue de la commande et de la réception et propose de l'accepter ou de la rejeter.",
+        "gain": "Aucun délai manqué ; factures rejetées corrigées le jour même."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -355,6 +360,21 @@
       "value": [
         "Elle traite les cas peu clairs que de simples règles ne savent pas gérer, de sorte qu'une personne examine une suggestion en 2 à 3 minutes environ, au lieu de la reconstituer de zéro en 8.",
         "Comme chaque décision est consignée, le cabinet peut montrer à un auditeur qui a approuvé quoi, et pourquoi."
+      ]
+    },
+    "sef": {
+      "title": "E-factures SEF",
+      "what": [
+        "En Serbie, toute facture entre entreprises passe par SEF, le système public de facturation électronique. Le vendeur l'envoie depuis son ERP ; l'acheteur doit l'accepter ou la rejeter dans SEF dans un délai donné, et une facture rejetée doit être corrigée.",
+        "C'est important, car une facture sans réponse à temps, ou un rejet passé inaperçu, se transforme en problème de TVA ou en vente impayée. Le cabinet suit cela pour tous ses clients au même endroit."
+      ],
+      "auto": [
+        "Logiciel : lit le statut de chaque facture dans SEF, affiche son historique, décompte les jours jusqu'au délai et rapproche chaque facture reçue de la commande et de la réception dans l'ERP du client.",
+        "Personne : envoie les brouillons, régularise les factures rejetées par une facture corrigée ou un avoir, accepte ou rejette les factures reçues avec un motif et les comptabilise dans l'ERP."
+      ],
+      "value": [
+        "Vérifier SEF client par client prend environ 10 minutes par client et par jour. Ici, les factures en attente et les délais proches tiennent sur un seul écran.",
+        "Chaque statut SEF est rattaché à un statut standard : les systèmes de facturation électronique d'autres pays pourront être ajoutés plus tard sans nouvel écran."
       ]
     }
   },

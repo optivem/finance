@@ -3,6 +3,7 @@
 import type {
   AutomationMapDto, BankDto, CfoDto, ClientViewDto, CloseDto, DecisionRequest, ExpenseDto, InvoiceDto, JournalDto, OnbDto, ReminderDto, RolesDto, SetupDto, VatDto,
 } from "./contracts";
+import type { SefDto } from "./contracts";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -43,6 +44,7 @@ export const api = {
   clientOnboarding: stateful<OnbDto>("client-onboarding"),
   automationMap: readOnly<AutomationMapDto>("automation-map"),
   roles: readOnly<RolesDto>("roles"),
+  sef: stateful<SefDto>("sef"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

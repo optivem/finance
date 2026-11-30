@@ -12,7 +12,7 @@
   "aiCommon": "AI samo predlaže i pokazuje koliko je siguran (nivo pouzdanosti). Čovek odobrava ili odbija svaki predlog, a svaka odluka se upisuje u dnevnik odluka.",
   "summary": {
     "title": "Ukratko",
-    "intro": "Četrnaest demoa finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
+    "intro": "Demo prikazi finansijske službe knjigovodstvene agencije, grupisanih u pet procesa koje vodi svaki finansijski tim. U svakom softver radi rutinske provere, AI pomaže kod nejasnih slučajeva, a čovek donosi svaku odluku, koja se beleži.",
     "hProcesses": "Procesi i moduli",
     "processes": {
       "pay": "Plaćanje obaveza: ulazne fakture stižu, proveravaju se prema narudžbini i plaćaju na vreme. Putni nalozi i troškovi zaposlenih proveravaju se pre isplate.",
@@ -94,6 +94,11 @@
         "does": "Prati svakog novog klijenta kroz šest faza, od potpisanog ugovora do prvog zaključenog meseca, sa zaduženim licima, rokovima i onim što čeka klijenta.",
         "ai": "Nema: kontrolna lista sa zaduženim licima i rokovima.",
         "gain": "Uvođenje je ponovljiv proces sa jasnim stanjem, a ne gomila mejlova."
+      },
+      "sef": {
+        "does": "Prati svaku izlaznu e-fakturu kroz SEF i prikazuje ulazne koje treba prihvatiti ili odbiti pre roka, upoređene sa narudžbenicom.",
+        "ai": "Upoređuje svaku ulaznu fakturu sa narudžbenicom i prijemnicom i predlaže prihvatanje ili odbijanje.",
+        "gain": "Nijedan propušten rok; odbijene fakture ispravljene istog dana."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -355,6 +360,21 @@
       "value": [
         "Rešava nejasne slučajeve koje obična pravila ne mogu, pa čovek pregleda predlog za oko 2 do 3 minuta umesto da ga rešava ispočetka za 8.",
         "Pošto se svaka odluka beleži, agencija može da pokaže revizoru ko je šta odobrio i zašto."
+      ]
+    },
+    "sef": {
+      "title": "SEF e-fakture",
+      "what": [
+        "U Srbiji svaka faktura između preduzeća ide kroz SEF, državni sistem elektronskih faktura. Prodavac je šalje iz svog ERP-a; kupac mora da je prihvati ili odbije u SEF-u u roku, a odbijenu fakturu treba ispraviti.",
+        "To je važno jer faktura na koju se ne odgovori na vreme, ili odbijanje koje niko ne primeti, postaje problem sa PDV-om ili nenaplaćena prodaja. Agencija to prati za sve klijente na jednom mestu."
+      ],
+      "auto": [
+        "Softver: čita status svake fakture iz SEF-a, prikazuje njenu istoriju, odbrojava dane do roka i upoređuje svaku ulaznu fakturu sa narudžbenicom i prijemnicom u ERP-u klijenta.",
+        "Čovek: šalje nacrte, rešava odbijene fakture ispravljenom fakturom ili knjižnim odobrenjem, prihvata ili odbija ulazne uz razlog i knjiži ih u ERP-u."
+      ],
+      "value": [
+        "Provera SEF-a klijent po klijent traje oko 10 minuta po klijentu dnevno. Ovde su fakture koje čekaju i bliski rokovi na jednom ekranu.",
+        "Svaki status iz SEF-a preslikan je na standardni status, pa se sistemi za e-fakture drugih zemalja mogu kasnije dodati bez novih ekrana."
       ]
     }
   },
