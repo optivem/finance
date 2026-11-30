@@ -33,7 +33,7 @@ export const PROCESSES: Process[] = [
     en: "Journal entry testing (pre-audit)", sr: "Testiranje knjiženja (pre revizije)" },
   { id: "ic", hrs: 35, hours: 2, errors: 4, clarity: 2, data: 3, status: "idea",
     en: "Intercompany", sr: "Međukompanijska knjiženja" },
-  { id: "accr", hrs: 30, hours: 2, errors: 3, clarity: 3, data: 2, status: "planned", issue: "https://github.com/optivem/finance/issues/4",
+  { id: "accr", hrs: 30, hours: 2, errors: 3, clarity: 3, data: 2, status: "built", slug: "month-end-close",
     en: "Month-end close and accruals", sr: "Zatvaranje meseca i razgraničenja" },
   { id: "fa", hrs: 20, hours: 1, errors: 2, clarity: 4, data: 4, status: "idea",
     en: "Fixed assets", sr: "Osnovna sredstva" },
