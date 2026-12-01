@@ -1,5 +1,7 @@
 # demo — project rules
 
+This repo follows the demo-app standard in [optivem/demo](https://github.com/optivem/demo#the-demo-app-standard).
+
 ## Decisions: work autonomously (for now)
 
 For now, make every decision yourself in refinement and coding: domain questions (VAT/PDV, POPDV boxes, postings, what a finance audience expects), design, scope and naming. Do not ask the owner. Follow your recommendation and record each decision as a "**Decision:**" comment on the issue. Only stop for something irreversible: deleting data, force-push, spending money, or naming a real employer or client.

@@ -2,6 +2,8 @@
 
 One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
+Part of [Optivem demos](https://demo.optivem.com). This repo follows the [demo-app standard](https://github.com/optivem/demo#the-demo-app-standard).
+
 The workspace opens on a home page for November 2026 (VAT deadline 15 Dec 2026): key facts, the six invented clients and the modules grouped by the accountant's month. A left sidebar (a top bar and drawer on phones) holds the same groups. UI text lives in i18n JSON files; Serbian is stored in Latin script and shown in Cyrillic.
 
 ## Structure
