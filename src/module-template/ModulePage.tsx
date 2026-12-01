@@ -19,7 +19,7 @@ export function ModulePage({ title, steps, helpTo }: { title: string; steps: Ste
   const [step, setStep] = useState(() => Math.min(fromHash() ?? 0, steps.length - 1));
 
   const labels = steps.map((s) => s.label);
-  const go = (n: number) => { setStep(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const go = (n: number) => { setStep(n); history.replaceState(history.state, "", `${location.pathname}${location.search}#step-${n + 1}`); window.scrollTo({ top: 0, behavior: "smooth" }); };
   useEffect(() => {
     const onHash = () => { const h = fromHash(); if (h !== null && h < steps.length) { setStep(h); window.scrollTo(0, 0); } };
     window.addEventListener("hashchange", onHash);
