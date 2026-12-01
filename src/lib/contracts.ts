@@ -114,3 +114,6 @@ export type IntakeDto = ScreenDto<IntakeData, DecisionsState<import("@/screens/d
 /** Payroll (#91): the employees of two clients with this month's hours; rates come from the country pack. */
 export type PayrollData = DataOf<typeof import("@/screens/payroll/data")>;
 export type PayrollDto = ScreenDto<PayrollData, DecisionsState<import("@/screens/payroll/logic").Dec, import("@/screens/payroll/logic").LogRow>>;
+/** Connector configuration (#93, #110): the system schemas (systems/*.ts); state = saved configurations, checklist ticks and the log. */
+export type ConnectorsData = DataOf<typeof import("@/screens/connectors/data")>;
+export type ConnectorsDto = ScreenDto<ConnectorsData, DecisionsState<import("@/screens/connectors/logic").Dec, import("@/screens/connectors/logic").LogRow>>;

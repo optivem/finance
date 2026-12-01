@@ -45,7 +45,8 @@
     "compliance-calendar": "Calendrier des obligations",
     "financial-statements": "États financiers",
     "document-intake": "Réception des documents",
-    "payroll": "Paie"
+    "payroll": "Paie",
+    "connectors": "Connexions"
   },
   "clients": {
     "c1": {

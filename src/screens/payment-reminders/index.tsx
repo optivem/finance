@@ -17,7 +17,6 @@ import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { ClientViewDto, ReminderDto } from "@/lib/contracts";
-import { CLIENT as VIEW_CLIENT } from "@/screens/client-view/data";
 import { ApiScreen } from "@/components/ApiScreen";
 import {
   COLLECT_14D, DEFAULT_STAGE_DAYS, EUR_RSD, SKIP_REASONS, STAGES, USER,
@@ -60,10 +59,11 @@ function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const statusTag = (s: Status) => <span className={`tag ${TONE[s] ?? ""}`}>{t(`status.${s}`)}</span>;
   // Invoices the client OK'd in the Client view (#83): its records `rem:<invoice>`, read from /api/client-view.
-  const clientOk = new Map<string, Date>();
-  for (const [k, d] of Object.entries(cv.state?.decisions ?? {})) if (k.startsWith("rem:") && d.kind === "approved") clientOk.set(k.slice(4), new Date(d.at));
-  const approverName = tx(clientById(VIEW_CLIENT).name);
-  const okChip = (r: Row) => clientOk.has(r.inv.id) && <span className="tag approved pr-ok" data-testid="client-approved">{t("clientApproved")}</span>;
+  // The approver is the client the reminder belongs to, and the person there who OK'd it (#116).
+  const clientOk = new Map<string, { at: Date; by?: string }>();
+  for (const [k, d] of Object.entries(cv.state?.decisions ?? {})) if (k.startsWith("rem:") && d.kind === "approved") clientOk.set(k.slice(4), { at: new Date(d.at), by: typeof d.by === "string" ? d.by : undefined });
+  const approverOf = (r: Row) => { const by = clientOk.get(r.inv.id)?.by; return by ? `${tx(by)} · ${cname(r)}` : cname(r); };
+  const okChip = (r: Row) => clientOk.has(r.inv.id) && <><span className="tag approved pr-ok" data-testid="client-approved">{t("clientApproved")}</span> <small className="muted pr-approver" data-approver={r.inv.client}>{approverOf(r)}</small></>;
   const stagesText = (s: StageDays) => STAGES.map((x) => s[x]).join(" / ");
 
   // ---- Decisions (each one goes to the decision log) ----
@@ -313,9 +313,9 @@ function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
         reason: e.reason ? t(`skip.${e.reason}`) : undefined,
       };
     });
-    for (const [id, at] of clientOk) {
+    for (const [id, { at }] of clientOk) {
       const r = list.find((x) => x.inv.id === id);
-      if (r) out.push({ key: `ok:${id}`, time: time(at), action: "clientApproved", actionLabel: t("audit.clientApproved"), tone: "approved", by: approverName, title: cust(r.customer), subject: r.inv.number, change: t("clientApproved") });
+      if (r) out.push({ key: `ok:${id}`, time: time(at), action: "clientApproved", actionLabel: t("audit.clientApproved"), tone: "approved", by: approverOf(r), title: cust(r.customer), subject: r.inv.number, change: t("clientApproved") });
     }
     const auto = list.filter((r) => r.status === "plan" || r.status === "dispute");
     out.push({ key: "run", time: "07:00:00", action: "auto", actionLabel: t("audit.auto"), title: t("runStart"),

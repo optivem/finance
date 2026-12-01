@@ -70,5 +70,7 @@
     "same_few": "Ista {{count}} ekrana",
     "same_other": "Istih {{count}} ekrana",
     "note": "Isti ekrani, različiti konektori. Novi klijent znači nove konektore, a ne nove ekrane."
-  }
+  },
+  "catalogLink": "Otvori katalog veza →",
+  "configure": "Podesi ovu vezu →"
 }

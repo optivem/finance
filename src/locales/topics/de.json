@@ -119,6 +119,11 @@
         "does": "Führt die monatliche Lohnabrechnung zweier Mandanten: Stunden zu Brutto, Steuer und Beiträge, Netto, Prüfungen, Lohnzettel, PPP-PD-Übersicht und Zahlungsliste.",
         "ai": "Keine: die Sätze kommen aus dem Länderpaket, die Prüfungen sind feste Regeln.",
         "gain": "Auffälligkeiten vor der Zahlung erkannt; Lohnzettel und Zahlungen sind mit der Freigabe fertig."
+      },
+      "connectors": {
+        "does": "Ein Katalog aller Systeme, die ein Mandant anbinden kann, und ein Konfigurationsformular je Mandant und System: was gelesen wird, wie oft, wie die Anmeldung erfolgt und wie die Felder auf unsere Standardebene abgebildet werden.",
+        "ai": "Keine: Formulare, Tests und Importe sind feste, vorbereitete Regeln.",
+        "gain": "SAP oder Navision anzubinden ist eine Konfigurationsmaske, kein Entwicklungsprojekt."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -456,6 +461,21 @@
       "value": [
         "Von Hand dauert eine Abrechnung für wenige Beschäftigte etwa eine Stunde pro Mandant in Tabellen, plus Prüfungen. Hier ist die Berechnung sofort da, und die Zeit geht in die Markierungen.",
         "Kein Lohn wird gezahlt, bevor eine Person jede Auffälligkeit angesehen hat, und die Sätze ändern sich an einer Stelle, im Länderpaket."
+      ]
+    },
+    "connectors": {
+      "title": "Verbindungen",
+      "what": [
+        "Jeder Mandant hat eigene Systeme: ein ERP wie SAP oder Business Central, eine oder mehrere Banken, SEF, Lohn, Tabellen. Bevor ein Bildschirm arbeiten kann, muss jedes davon angebunden sein: was gelesen wird, woher, wie oft und welches seiner Felder in welchem unserer Felder landet.",
+        "Das ist wichtig, weil eine falsche, verspätete oder abgelaufene Verbindung danach überall falsche oder fehlende Zahlen bedeutet."
+      ],
+      "auto": [
+        "Software: ein Formular je Systemtyp, eine Vorschau der Feldzuordnung mit Beispielwerten, ein Verbindungstest, der erste Import, der Zeitplan und der Zugriffsstatus mit Ablaufdatum.",
+        "Mensch: die Buchhalterin oder die IT des Mandanten füllt das Formular aus, hakt die einmalige Einrichtung ab, erneuert den Zugriff vor dem Ablauf und entscheidet, wann der erste Import startet; jeder Schritt wird protokolliert."
+      ],
+      "value": [
+        "Eine neue Verbindung ist ein in Minuten ausgefülltes Formular statt eines IT-Projekts. Der Ablauf jedes Tokens ist Wochen vorher sichtbar.",
+        "Geheimnisse werden hier nie eingegeben oder angezeigt: Sie bleiben im Tresor der Kanzlei, und die Maske zeigt nur, ob eines hinterlegt ist."
       ]
     }
   },

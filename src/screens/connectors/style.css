@@ -1,0 +1,62 @@
+/* Connections (#93, #110): catalog cards and the configuration form. Phone first, tokens only. */
+.cn h1 { overflow-wrap: anywhere; }
+.cn h2 { font-size: 18px; margin: 0 0 10px; }
+.cn h3 { font-size: 15px; margin: 14px 0 6px; }
+.cn-name, .cn-id { overflow-wrap: anywhere; word-break: break-word; }
+.cn-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.cn-chip i { font-style: normal; }
+
+/* Catalog */
+.cn-search { display: grid; gap: 6px; max-width: 480px; margin: 0 0 16px; }
+.cn-search label, .cn-connect label { font-weight: 600; }
+.cn-search input, .cn-connect select, .cn-field input, .cn-field select {
+  font: inherit; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn);
+  background: var(--t-surface); color: var(--t-ink); box-sizing: border-box; min-width: 0;
+}
+.cn-group { margin: 0 0 20px; }
+.cn-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.cn-card { display: flex; flex-direction: column; gap: 8px; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 14px 16px; min-width: 0; }
+.cn-card p { margin: 0; }
+.cn-card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cn-sysname { margin-right: auto; overflow-wrap: anywhere; font-size: 16px; }
+.cn-hows { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-users { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cn-users li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cn-users a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; overflow-wrap: anywhere; }
+.cn-connect { display: grid; gap: 8px; }
+.cn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cn-btn { min-height: 44px; }
+.cn-card > .cn-btn { align-self: flex-start; }
+
+/* Configuration */
+.cn-back { margin: 0 0 4px; }
+.cn-back a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
+.cn-statusbar { margin-top: 12px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 10px; }
+.cn-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 4px 16px; }
+.cn-field { display: grid; gap: 6px; margin: 8px 0 0; min-width: 0; border: 0; padding: 0; align-content: start; }
+.cn-field label, .cn-field legend { font-weight: 600; padding: 0; }
+.cn-field input[aria-invalid="true"], .cn-multi[aria-invalid="true"] .cn-checks { outline: 2px solid var(--t-danger); outline-offset: 2px; border-radius: var(--t-radius-btn); }
+.cn-multi { grid-column: 1 / -1; }
+.cn-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0 12px; }
+.cn-check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; overflow-wrap: anywhere; }
+.cn-check input { width: 22px; height: 22px; flex: none; accent-color: var(--t-primary); }
+.cn-err { margin: 0; color: var(--t-danger); font-weight: 600; overflow-wrap: anywhere; }
+.cn-auth .cn-method { margin-top: 0; }
+.cn-auth p { overflow-wrap: anywhere; }
+.cn-dl { display: grid; gap: 6px; margin: 8px 0 10px; }
+.cn-dl > div { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 10px; }
+.cn-dl dt { color: var(--t-muted); overflow-wrap: anywhere; }
+.cn-dl dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.cn-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cn-novault { margin: 12px 0 0; padding: 8px 12px; border-radius: var(--t-radius-btn); background: var(--t-info-bg); }
+.cn-map code { background: none; padding: 0; }
+.cn-save { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); margin: 0 0 8px; }
+.cn-flash { min-height: 1.2em; margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-btn); font-weight: 600; overflow-wrap: anywhere; }
+.cn-flash:empty { min-height: 0; padding: 0; }
+.cn-flash.ok { background: var(--t-success-bg); color: var(--t-success); }
+.cn-flash.err { background: var(--t-danger-bg); color: var(--t-danger); }
+
+@media (max-width: 480px) {
+  .cn-dl > div { grid-template-columns: 1fr; gap: 2px; }
+  .cn-save .cn-btn, .cn-row .cn-btn, .cn-card > .cn-btn { flex: 1 1 100%; align-self: stretch; }
+}

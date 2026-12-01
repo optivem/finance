@@ -29,11 +29,13 @@ import * as intake from "@/screens/document-intake/data";
 import type { IntakeData } from "@/lib/contracts";
 import * as payroll from "@/screens/payroll/data";
 import type { PayrollData } from "@/lib/contracts";
+import * as connectors from "@/screens/connectors/data";
+import type { ConnectorsData } from "@/lib/contracts";
 
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "admin", "sef", "compliance-calendar", "financial-statements", "document-intake", "payroll"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "admin", "sef", "compliance-calendar", "financial-statements", "document-intake", "payroll", "connectors"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -86,4 +88,5 @@ export const DATA = {
   "financial-statements": (): FsData => ({ ...fs }),
   "document-intake": (): IntakeData => ({ ...intake }),
   payroll: (): PayrollData => ({ ...payroll }),
+  connectors: (): ConnectorsData => ({ ...connectors }),
 } as const;

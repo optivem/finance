@@ -69,5 +69,7 @@
     "same_one": "Le même écran ({{count}})",
     "same_other": "Les mêmes {{count}} écrans",
     "note": "Mêmes écrans, connecteurs différents. Un nouveau client, ce sont de nouveaux connecteurs, pas de nouveaux écrans."
-  }
+  },
+  "catalogLink": "Ouvrir le catalogue des connexions →",
+  "configure": "Configurer cette connexion →"
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { clientById } from "@/lib/clients";
 import { useTx } from "@/i18n/useTx";
@@ -85,6 +86,7 @@ export function IntegrationsDiagram({ onNavigate, idBase = "ig" }: { onNavigate?
             ))}
           </ul>
           <p className="ig-note">{t("connNote")}</p>
+          <p className="ig-cfg"><Link to="/connectors/" onClick={onNavigate} data-catalog>{t("catalogLink")}</Link></p>
         </div>
         <Arrow />
         <div className="ig-col ig-std">
@@ -124,6 +126,7 @@ export function IntegrationsDiagram({ onNavigate, idBase = "ig" }: { onNavigate?
                 <dt>{t("ex.conn")}</dt><dd>{ex.connectors.map((c) => t(`connectors.${c}.t`)).join(" · ")}</dd>
                 <dt>{t("ex.screens")}</dt><dd>{t("ex.same", { count: screens.length })}</dd>
               </dl>
+              <p className="ig-cfg"><Link to={`/connectors/${ex.client}/${ex.config}/`} onClick={onNavigate} data-configure={ex.client}>{t("configure")}</Link></p>
             </div>
           ))}
         </div>

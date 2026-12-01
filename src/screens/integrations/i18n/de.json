@@ -69,5 +69,7 @@
     "same_one": "Dieselbe {{count}} Ansicht",
     "same_other": "Dieselben {{count}} Ansichten",
     "note": "Dieselben Ansichten, andere Konnektoren. Ein neuer Mandant bedeutet neue Konnektoren, nicht neue Ansichten."
-  }
+  },
+  "catalogLink": "Verbindungskatalog öffnen →",
+  "configure": "Diese Verbindung konfigurieren →"
 }

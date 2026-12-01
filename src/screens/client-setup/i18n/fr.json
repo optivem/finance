@@ -180,5 +180,8 @@
     "saved": "Enregistré",
     "tested": "Testé",
     "noChange": "enregistré sans modification"
-  }
+  },
+  "liveStatus": "État actuel",
+  "liveNone": "pas encore connecté",
+  "configure": "Configurer la connexion"
 }

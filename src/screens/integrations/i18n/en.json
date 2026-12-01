@@ -69,5 +69,7 @@
     "same_one": "The same {{count}} screen",
     "same_other": "The same {{count}} screens",
     "note": "Same screens, different connectors. A new client means new connectors, not new screens."
-  }
+  },
+  "catalogLink": "Open the connections catalog →",
+  "configure": "Configure this connection →"
 }

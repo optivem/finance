@@ -112,12 +112,18 @@
     "msg": {
       "noRead": "The connection user in {{system}} has no read rights for the invoices, so the import stops.",
       "late": "The last bank statement file arrived late and only part of it could be read.",
-      "onboarding": "Paused while the client is being taken on: the SEF connection starts once onboarding is finished."
+      "onboarding": "Paused while the client is being taken on: the SEF connection starts once onboarding is finished.",
+      "accessMissing": "The connection to {{system}} has no valid access yet, so nothing can be imported.",
+      "accessExpired": "The access to {{system}} has expired, so the import stops.",
+      "accessSoon": "The access to {{system}} expires soon; after that the import stops."
     },
     "fixes": {
       "noRead": "Ask the client's {{system}} administrator to grant read rights for the invoices, then use Retry now.",
       "late": "Ask the client to export the full statement again, or use Retry now to read the file again.",
-      "onboarding": "Resume it when the client's onboarding is complete."
+      "onboarding": "Resume it when the client's onboarding is complete.",
+      "accessMissing": "Finish the one-time setup on the connector page (for example publish the web services or grant consent), then use Retry now.",
+      "accessExpired": "Open the connector and use Renew; the client's IT may need to confirm it.",
+      "accessSoon": "Open the connector and use Renew before it expires."
     },
     "retry": "Retry now",
     "resume": "Resume",

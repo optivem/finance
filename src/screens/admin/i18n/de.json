@@ -112,12 +112,18 @@
     "msg": {
       "noRead": "Der Verbindungsnutzer in {{system}} hat keine Leserechte für die Rechnungen, daher bricht der Import ab.",
       "late": "Die letzte Kontoauszugsdatei kam verspätet und konnte nur teilweise gelesen werden.",
-      "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach dem Onboarding."
+      "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach dem Onboarding.",
+      "accessMissing": "Die Verbindung zu {{system}} hat noch keinen gültigen Zugang, daher kann nichts importiert werden.",
+      "accessExpired": "Der Zugang zu {{system}} ist abgelaufen, daher stoppt der Import.",
+      "accessSoon": "Der Zugang zu {{system}} läuft bald ab; danach stoppt der Import."
     },
     "fixes": {
       "noRead": "Bitten Sie den {{system}}-Administrator des Mandanten, Leserechte für die Rechnungen zu vergeben, dann „Jetzt erneut versuchen“.",
       "late": "Bitten Sie den Mandanten, den vollständigen Auszug erneut zu exportieren, oder lesen Sie die Datei mit „Jetzt erneut versuchen“ neu ein.",
-      "onboarding": "Fortsetzen, sobald das Onboarding des Mandanten abgeschlossen ist."
+      "onboarding": "Fortsetzen, sobald das Onboarding des Mandanten abgeschlossen ist.",
+      "accessMissing": "Schließen Sie die einmalige Einrichtung auf der Verbindungsseite ab (z. B. Webdienste veröffentlichen oder Zustimmung erteilen) und wählen Sie dann Erneut versuchen.",
+      "accessExpired": "Öffnen Sie die Verbindung und wählen Sie Erneuern; die IT des Mandanten muss dies eventuell bestätigen.",
+      "accessSoon": "Öffnen Sie die Verbindung und wählen Sie Erneuern, bevor der Zugang abläuft."
     },
     "retry": "Jetzt erneut versuchen",
     "resume": "Fortsetzen",

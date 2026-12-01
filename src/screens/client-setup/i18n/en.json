@@ -180,5 +180,8 @@
     "saved": "Saved",
     "tested": "Tested",
     "noChange": "saved without changes"
-  }
+  },
+  "liveStatus": "Live status",
+  "liveNone": "not connected yet",
+  "configure": "Configure connection"
 }

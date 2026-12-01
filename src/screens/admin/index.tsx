@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { api } from "@/lib/api";
 import type { AdminDto, AdminLogRow } from "@/lib/contracts";
 import { CLIENTS, NEW_CLIENTS, clientName, isAnyClient, type AnyClientId } from "@/lib/clients";
-import { connKey, connViews, failedLast24h, retryRun, TRANSLATED_SYSTEMS, type ConnState, type ConnStatus, type ConnView } from "@/lib/connectors";
+import { configPath, connKey, connViews, failedLast24h, retryRun, TRANSLATED_SYSTEMS, type ConnState, type ConnStatus, type ConnView } from "@/lib/connectors";
 import { ADMIN_PERSON, landingOf, startViewAs, useSession } from "@/lib/session";
 import { usersNow, userKey, whoOf, type User, type UserChange } from "@/lib/users";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -176,6 +176,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
                     {v.state === "paused"
                       ? <Button className="ad-mini" onClick={() => connAct(v, "resumed")} data-resume={v.id}>{t("conn.resume")}</Button>
                       : <Button className="ad-mini" onClick={() => connAct(v, "paused")} data-pause={v.id}>{t("conn.pause")}</Button>}
+                    <span className="ad-links"><Link to={configPath(v.client, v.system)} data-config={v.id}>{common("modules.connectors")} →</Link></span>
                   </div>
                   <h4 className="ad-h4">{t("conn.runs")}</h4>
                   <div className="table-scroll" data-scroll>

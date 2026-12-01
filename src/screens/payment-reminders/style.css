@@ -39,3 +39,4 @@
 
 .pr .stack-table .mono, .pr .stack-table .num { white-space: nowrap; }
 .pr-rule-src { margin-bottom: 4px; overflow-wrap: anywhere; }
+.pr-approver { overflow-wrap: anywhere; }

@@ -119,6 +119,11 @@
         "does": "Vodi mesečni obračun zarada za dva klijenta: od sati do bruto zarade, porez i doprinosi, neto zarada, provere, platni listići, pregled PPP-PD i spisak plaćanja.",
         "ai": "Nema: stope dolaze iz paketa pravila zemlje, a provere su stalna pravila.",
         "gain": "Odstupanja uočena pre isplate; platni listići i plaćanja spremni čim se obračun odobri."
+      },
+      "connectors": {
+        "does": "Katalog svih sistema koje klijent može da poveže i jedan obrazac za podešavanje po klijentu i sistemu: šta se čita, koliko često, kako se prijavljuje i kako se polja preslikavaju na naš standardni sloj.",
+        "ai": "Nema: obrasci, provere i uvozi su stalna, unapred pripremljena pravila.",
+        "gain": "Povezivanje sa SAP-om ili drugim ERP-om je ekran za podešavanje, a ne razvojni projekat."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -456,6 +461,21 @@
       "value": [
         "Ručno, obračun za nekoliko zaposlenih traje oko sat vremena po klijentu u tabelama, uz provere. Ovde je obračun gotov odmah, a vreme ide na oznake.",
         "Nijedna zarada se ne isplaćuje pre nego što čovek pogleda svako odstupanje, a stope se menjaju na jednom mestu, u paketu pravila zemlje."
+      ]
+    },
+    "connectors": {
+      "title": "Veze sa sistemima",
+      "what": [
+        "Svaki klijent radi u svojim sistemima: ERP kao što je SAP, jedna ili više banaka, SEF, obračun zarada, tabele. Pre nego što bilo koji ekran može da radi, svaki od njih mora biti povezan: šta se čita, odakle, koliko često i koje njihovo polje ide u koje naše.",
+        "Važno je jer pogrešna, zakasnela ili istekla veza znači pogrešne ili nedostajuće brojeve svuda posle nje."
+      ],
+      "auto": [
+        "Softver: jedan obrazac po vrsti sistema, pregled preslikavanja polja sa primerima vrednosti, provera veze, prvi uvoz, raspored i stanje pristupa sa rokom važenja.",
+        "Čovek: računovođa ili IT služba klijenta popunjava obrazac, štiklira jednokratno podešavanje, obnavlja pristup pre isteka i odlučuje kada počinje prvi uvoz; svaki korak se beleži."
+      ],
+      "value": [
+        "Nova veza je obrazac popunjen za nekoliko minuta umesto IT projekta. Istek svakog pristupnog ključa vidi se nedeljama unapred.",
+        "Tajni podaci se ovde nikada ne unose niti prikazuju: ostaju u sefu agencije, a ekran pokazuje samo da li je podatak postavljen."
       ]
     }
   },

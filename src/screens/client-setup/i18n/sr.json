@@ -184,5 +184,8 @@
     "saved": "Sačuvano",
     "tested": "Testirano",
     "noChange": "sačuvano bez izmena"
-  }
+  },
+  "liveStatus": "Trenutno stanje",
+  "liveNone": "još nije povezano",
+  "configure": "Podesi vezu"
 }

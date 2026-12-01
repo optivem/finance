@@ -189,3 +189,18 @@ test('document intake: a decision persists across a reload and is reset to the s
   await expect.poll(async () => await store(page)).toBeNull();
   expect(errors).toEqual([]);
 });
+
+// Connector configuration (#93, #110): saving and renewing persist in this screen's state and in the shared connector store (admin).
+test('connectors: save and renew persist and update the admin connector store', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+  await page.goto('/connectors/c3/dynamics/', { waitUntil: 'networkidle' });
+  await page.locator('#cn-sched').selectOption('hourly');
+  await page.locator('[data-save-btn]').click();
+  await page.locator('[data-renew]').click();
+  await expect.poll(async () => Object.keys((await store(page))?.data.connectors?.decisions ?? {}).length).toBeGreaterThan(0);
+  await expect.poll(async () => (await store(page))?.data.admin?.decisions?.['conn:k06']?.access?.expires ?? '').toBe('2027-11-30');
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('[data-access]')).toHaveAttribute('data-access', 'valid');
+  expect(errors).toEqual([]);
+});

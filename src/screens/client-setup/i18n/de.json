@@ -180,5 +180,8 @@
     "saved": "Gespeichert",
     "tested": "Getestet",
     "noChange": "ohne Änderungen gespeichert"
-  }
+  },
+  "liveStatus": "Aktueller Status",
+  "liveNone": "noch nicht verbunden",
+  "configure": "Verbindung konfigurieren"
 }

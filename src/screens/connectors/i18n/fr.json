@@ -1,0 +1,321 @@
+{
+  "title": "Connexions",
+  "lead": "Tous les systèmes qu'un client peut connecter, regroupés par type : comment ils se connectent et combien de clients les utilisent. Choisissez Connecter, puis le client, et remplissez le formulaire de ce système.",
+  "simNote": "Simulé : toutes les valeurs sont inventées, rien ne se connecte à un vrai système, les tests et imports donnent des résultats préparés.",
+  "footer": "Démo : Valentina Jemuović, Optivem",
+  "search": "Rechercher un système",
+  "searchPh": "p. ex. SAP, banque, fichier",
+  "noMatch": "Aucun système ne correspond à « {{q}} ».",
+  "group": {
+    "erp": "ERP et comptabilité",
+    "bank": "Banques",
+    "einv": "Facturation électronique",
+    "payroll": "Paie",
+    "file": "Excel et CSV"
+  },
+  "howLabel": "Mode de connexion",
+  "how": {
+    "api": "API",
+    "file": "Fichier",
+    "schedule": "Import planifié"
+  },
+  "usedBy_one": "Utilisé par {{count}} client",
+  "usedBy_other": "Utilisé par {{count}} clients",
+  "connect": "Connecter",
+  "pickClient": "Client",
+  "pickPh": "Choisir un client",
+  "already": "connecté",
+  "openCfg": "Ouvrir la configuration",
+  "cancel": "Annuler",
+  "catalogNote": "Les connexions d'un client s'ouvrent aussi depuis la configuration du client (étape Connexions), l'onglet Connecteurs de l'administration et la page Intégrations.",
+  "sys": {
+    "bank": "Relevés bancaires",
+    "sef": "Factures électroniques SEF",
+    "payroll": "Export paie et RH"
+  },
+  "st": {
+    "ok": "OK",
+    "warning": "Avertissement",
+    "error": "Erreur",
+    "paused": "En pause"
+  },
+  "back": "← Toutes les connexions",
+  "notConnected": "Pas encore connecté",
+  "vault": "Identifiants dans le coffre du cabinet",
+  "vaultSet": "présents",
+  "vaultMissing": "manquants",
+  "next": "Prochaine exécution",
+  "noNext": "aucune (en pause ou manuel)",
+  "cfgLead": "Ce que nous lisons, d'où, à quelle fréquence et comment cela correspond à nos champs standard. Les identifiants ne sont jamais saisis ici : ils sont dans le coffre du cabinet.",
+  "secConn": "Connexion",
+  "f": {
+    "sid": "ID système",
+    "clientNo": "Numéro de mandant",
+    "companyCodes": "Société(s)",
+    "connType": "Type de connexion",
+    "objects": "Objets à lire",
+    "companyDb": "Base de la société",
+    "serviceLayer": "API",
+    "company": "Nom de la société",
+    "env": "Environnement",
+    "database": "Base de données",
+    "channel": "Canal d'import",
+    "format": "Format",
+    "consultantNo": "Numéro de conseiller",
+    "account": "Compte (4 derniers chiffres)",
+    "regNo": "Numéro d'immatriculation",
+    "docs": "Documents",
+    "template": "Modèle",
+    "folder": "Dossier de dépôt",
+    "sheet": "Nom de la feuille"
+  },
+  "opt": {
+    "gl": "Grand livre",
+    "vendors": "Fournisseurs",
+    "customers": "Clients",
+    "openItems": "Postes ouverts",
+    "vatCodes": "Codes TVA",
+    "bankStatements": "Relevés bancaires",
+    "bcOnline": "en ligne (API cloud)",
+    "bcOnPrem": "sur site",
+    "nav": "services web",
+    "navFile": "version ancienne, export de fichiers uniquement",
+    "bankApi": "API bancaire (consentement)",
+    "sftp": "Dossier de dépôt (SFTP)",
+    "emailIn": "E-mail à l'adresse de réception",
+    "upload": "Dépôt manuel",
+    "incoming": "Factures reçues",
+    "outgoing": "Factures émises",
+    "tplStandard": "Notre modèle standard",
+    "tplOwn": "Présentation propre du client"
+  },
+  "example": "Exemple",
+  "secSched": "Planification et premier import",
+  "schedule": "Planification",
+  "sched": {
+    "realtime": "Temps réel (toutes les 5 minutes)",
+    "hourly": "Toutes les heures",
+    "daily": "Tous les jours",
+    "manual": "Manuel uniquement"
+  },
+  "from": "Premier import à partir du",
+  "secAuth": "Comment il s'authentifie",
+  "authV": {
+    "user": "Utilisateur",
+    "location": "Emplacement du cloud connector",
+    "folder": "Dossier de dépôt",
+    "arrangement": "Accord de communication",
+    "commUser": "Utilisateur de communication",
+    "host": "Adresse",
+    "server": "Serveur",
+    "service": "Service web",
+    "tenant": "ID du locataire (tenant)",
+    "environment": "Environnement",
+    "appId": "ID de l'application (client)",
+    "consent": "Consentement administrateur",
+    "consentId": "ID du consentement",
+    "keyName": "Nom de la clé"
+  },
+  "consentYes": "accordé",
+  "consentNo": "pas encore accordé",
+  "accessLabel": "Accès",
+  "acc": {
+    "notYet": "pas encore configuré",
+    "missing": "manquant",
+    "folder": "valide (accès au dossier, sans expiration)",
+    "valid": "valide jusqu'au {{date}}",
+    "soon_one": "expire dans {{count}} jour ({{date}})",
+    "soon_other": "expire dans {{count}} jours ({{date}})",
+    "expired": "expiré le {{date}}",
+    "until": "valide jusqu'au {{date}}"
+  },
+  "auth": {
+    "bcOnline": {
+      "title": "[2] identifiants client ([1])",
+      "how": "Une application du cabinet est enregistrée dans [1] avec des autorisations d'API pour [3]. L'administrateur du client donne son consentement une fois ; ensuite la connexion obtient seule un jeton de courte durée.",
+      "note": "Le secret de l'application expire, en général après 6 à 24 mois. Renouvelez-le ici avant l'échéance ; le nouveau secret va directement dans le coffre du cabinet.",
+      "steps": [
+        "Enregistrer l'application du cabinet dans [1] (locataire du client)",
+        "Ajouter les autorisations d'API pour [3]",
+        "L'administrateur du client donne son consentement",
+        "Ajouter l'application dans [3] avec des ensembles d'autorisations en lecture seule"
+      ]
+    },
+    "bcOnPrem": {
+      "title": "[3] sur site : [1] ou clé d'accès au service web",
+      "how": "Le serveur [3] du client est lu par des services web [2]. Le connecteur s'authentifie via [1] ou comme utilisateur dédié avec une clé d'accès au service web.",
+      "note": "Un serveur sur site n'est pas sur Internet : le client ouvre une passerelle ou un VPN pour le connecteur.",
+      "steps": [
+        "Publier les services web [2] pour les pages à lire",
+        "Créer un utilisateur en lecture seule avec une clé d'accès au service web, ou enregistrer l'application dans [1]",
+        "Ouvrir une passerelle ou un VPN vers le serveur"
+      ]
+    },
+    "nav": {
+      "title": "[1] : services web publiés, connexion [4] ou clé d'accès",
+      "how": "[3] publie des pages ou des codeunits comme services web [2] sur le serveur NAV. Le connecteur s'authentifie avec la connexion [4] d'un utilisateur de service ou une clé d'accès au service web.",
+      "note": "Un serveur NAV sur site n'est joignable que par une passerelle ou un VPN côté client. Tant que les services web ne sont pas publiés, l'accès reste manquant.",
+      "steps": [
+        "Publier les services web (pages et codeunits) sur le serveur NAV",
+        "Créer un utilisateur de service [4] ou une clé d'accès au service web",
+        "Ouvrir une passerelle ou un VPN vers le serveur"
+      ]
+    },
+    "sapOauth": {
+      "title": "Accord de communication avec [1]",
+      "how": "Un accord de communication dans SAP donne à un utilisateur de communication un accès en lecture aux API financières. Le connecteur s'authentifie avec [1] et le système est joint par le [2].",
+      "note": "L'accord peut aussi utiliser un utilisateur technique avec certificat. Sa validité est indiquée ici ; renouvelez avant l'expiration.",
+      "steps": [
+        "Créer un système et un utilisateur de communication",
+        "Créer l'accord de communication pour les API financières",
+        "Installer et connecter le [2]",
+        "Autoriser les chemins des API financières dans le [2]"
+      ]
+    },
+    "sapRfc": {
+      "title": "Utilisateur technique [1] via le [2]",
+      "how": "Un utilisateur technique en lecture seule appelle les modules fonction [1] ; le système est joint par le [2].",
+      "note": "L'informatique du client change régulièrement le mot de passe de l'utilisateur technique ; sa validité est indiquée ici.",
+      "steps": [
+        "Créer un utilisateur technique avec des autorisations en lecture seule",
+        "Autoriser les modules fonction [1] pour cet utilisateur",
+        "Installer et connecter le [2]",
+        "Autoriser les ressources [1] dans le [2]"
+      ]
+    },
+    "sapB1": {
+      "title": "Utilisateur du [1]",
+      "how": "Un utilisateur dédié en lecture seule se connecte au [1] de la base de la société du client et obtient une session à chaque exécution.",
+      "note": "Le [1] tourne sur le serveur du client : il est joint en [2] par une passerelle.",
+      "steps": [
+        "Activer le [1] sur le serveur du client",
+        "Créer un utilisateur en lecture seule pour la base de la société",
+        "Ouvrir l'accès [2] au [1] par une passerelle"
+      ]
+    },
+    "apiKey": {
+      "title": "Clé d'API d'un utilisateur technique",
+      "how": "Un utilisateur technique dans [1], en lecture seule, reçoit une clé d'API ; le connecteur l'envoie avec chaque requête.",
+      "note": "Une clé d'API peut avoir une date d'expiration ; renouvelez-la à temps.",
+      "steps": [
+        "Créer un utilisateur technique en lecture seule dans [1]",
+        "Générer une clé d'API pour cet utilisateur et la placer dans le coffre du cabinet"
+      ]
+    },
+    "sefKey": {
+      "title": "Clé d'API [1]",
+      "how": "Le compte [1] du client délivre une clé d'API pour le logiciel du cabinet. Le connecteur s'en sert pour lire les factures électroniques reçues et émises.",
+      "note": "La clé est générée sur le portail [1] par la personne habilitée du client ; une nouvelle clé remplace l'ancienne.",
+      "steps": [
+        "La personne habilitée du client génère une clé d'API sur le portail [1]",
+        "La clé est transmise par le coffre du cabinet, jamais par e-mail"
+      ]
+    },
+    "bankConsent": {
+      "title": "Consentement bancaire ([1])",
+      "how": "Le client donne à la banque son consentement pour que le cabinet lise les relevés. Le consentement a une date de fin et le client le renouvelle.",
+      "note": "Avec [1], un consentement doit en général être renouvelé tous les 180 jours.",
+      "steps": [
+        "Le client donne son consentement dans la banque en ligne",
+        "La banque confirme le consentement pour le cabinet"
+      ]
+    },
+    "file": {
+      "title": "Canal fichier : dossier de dépôt, sans jeton",
+      "how": "Le système exporte des fichiers selon un planning vers un dossier de dépôt ([1]) ou les envoie à l'adresse de réception du client. Il n'y a pas de jeton : l'accès porte seulement sur le dossier.",
+      "note": "Les systèmes anciens sans API utilisent ce canal. L'accès au dossier est présent ou manquant ; il n'expire pas.",
+      "steps": [
+        "Mettre en place l'export planifié dans le système du client",
+        "Donner à l'export l'accès au dossier de dépôt ([1]) ou à l'adresse de réception"
+      ]
+    }
+  },
+  "checklist": "Ce que l'informatique du client fait une fois",
+  "ticksSim": "Les coches sont simulées : elles notent ce que l'informatique du client a confirmé ; rien n'est vérifié.",
+  "setUp": "Configurer l'accès",
+  "renew": "Renouveler",
+  "renewSim": "Simulé : aucun secret n'est créé ni affiché.",
+  "noSecrets": "Les secrets ne sont jamais affichés ni saisis ici. Seulement si le coffre du cabinet en contient un : présent ou manquant.",
+  "needTicks": "{{done}} étapes sur {{all}} cochées ; les {{all}} sont nécessaires avant de configurer l'accès.",
+  "setUpFlash": "Accès configuré (simulé), valide jusqu'au {{date}}.",
+  "renewFlash": "Accès renouvelé (simulé), valide désormais jusqu'au {{date}}.",
+  "secMap": "Aperçu de la correspondance des champs",
+  "mapLead": "Leur champ → notre champ standard, avec une valeur d'exemple inventée.",
+  "cols": {
+    "theirs": "Leur champ",
+    "ours": "Notre champ standard",
+    "sample": "Valeur d'exemple"
+  },
+  "std": {
+    "company": "Société",
+    "account": "Compte",
+    "partnerId": "ID du partenaire",
+    "vatId": "Numéro fiscal (PIB)",
+    "docNo": "Numéro de pièce",
+    "docDate": "Date de pièce",
+    "dueDate": "Échéance",
+    "amount": "Montant",
+    "vatCode": "Code TVA",
+    "text": "Libellé",
+    "currency": "Devise",
+    "partner": "Partenaire",
+    "iban": "IBAN",
+    "bookingDate": "Date de comptabilisation",
+    "status": "Statut",
+    "employee": "Salarié",
+    "gross": "Salaire brut",
+    "net": "Salaire net",
+    "costCentre": "Centre de coût"
+  },
+  "secRun": "Test et premier import",
+  "test": "Tester la connexion",
+  "firstImport": "Lancer le premier import",
+  "runSim": "Simulé : aucun système n'est joint ; le résultat est préparé et met à jour l'état sur la page d'administration.",
+  "lastRun": "Dernière exécution",
+  "runRes": {
+    "ok": "OK",
+    "partial": "Partiel",
+    "error": "Échec"
+  },
+  "res": {
+    "testOk": "Test de connexion réussi (simulé).",
+    "importOk_one": "Premier import terminé (simulé) : {{count}} enregistrement lu à partir du {{from}}.",
+    "importOk_other": "Premier import terminé (simulé) : {{count}} enregistrements lus à partir du {{from}}.",
+    "noAccess": "Échec : le coffre du cabinet ne contient aucun accès valide pour cette connexion. Configurez ou renouvelez d'abord l'accès.",
+    "noRead": "Échec : l'utilisateur de connexion dans [1] n'a pas de droits de lecture sur les factures. Demandez-les à l'administrateur du client, puis testez à nouveau.",
+    "records_one": "{{count}} enregistrement",
+    "records_other": "{{count}} enregistrements",
+    "okShort": "OK",
+    "errorShort": "échec : pas de droits de lecture",
+    "noAccessShort": "échec : pas d'accès valide"
+  },
+  "unsaved": "Modifications pas encore enregistrées.",
+  "savedAt": "Enregistré {{at}}.",
+  "save": "Enregistrer la configuration",
+  "savedFlash": "Configuration enregistrée ; la planification sur la page d'administration la suit.",
+  "savedNew": "Configuration enregistrée ; la connexion apparaît maintenant sur la page d'administration.",
+  "fixFirst_one": "{{count}} champ doit être corrigé avant l'enregistrement.",
+  "fixFirst_other": "{{count}} champs doivent être corrigés avant l'enregistrement.",
+  "err": {
+    "pattern": "{{field}} : vu « [1] », attendu une valeur comme [2].",
+    "multi": "{{field}} : rien de choisi, au moins un attendu.",
+    "from": "{{field}} : vu « [1] », attendu un jour entre [2].",
+    "empty": "(vide)"
+  },
+  "act": {
+    "saved": "Enregistré",
+    "tested": "Testé",
+    "imported": "Premier import",
+    "renewed": "Renouvelé",
+    "setUp": "Accès configuré",
+    "ticked": "Étape cochée",
+    "unticked": "Étape décochée"
+  },
+  "newConn": "nouvelle connexion",
+  "stepN": "étape {{n}}",
+  "logTitle": "Journal des décisions",
+  "logLead": "Chaque enregistrement, test, import, renouvellement et coche pour cette connexion ; il apparaît aussi dans le journal système de l'administration.",
+  "logEmpty": "Rien n'a encore changé.",
+  "notFound": "Connexion introuvable",
+  "notFoundLead": "Il n'y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un."
+}

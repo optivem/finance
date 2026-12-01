@@ -119,6 +119,11 @@
         "does": "Runs the monthly salaries of two clients: hours to gross, tax and contributions, net pay, checks, payslips, the PPP-PD summary and the payment list.",
         "ai": "None: rates come from the country pack and the checks are fixed rules.",
         "gain": "Anomalies caught before payment; payslips and payments ready the moment the run is approved."
+      },
+      "connectors": {
+        "does": "A catalog of every system a client can connect, and one configuration form per client and system: what is read, how often, how it signs in and how the fields map to our standard layer.",
+        "ai": "None: the forms, tests and imports are fixed, scripted rules.",
+        "gain": "Connecting SAP or Navision is a configuration screen, not a development project."
       }
     },
     "hWhy": "Why automate",
@@ -456,6 +461,21 @@
       "value": [
         "By hand, a run for a few employees takes about an hour per client in spreadsheets, plus the checks. Here the calculation is instant and the time goes to the flags.",
         "No salary is paid before a person has looked at every anomaly, and the rates change in one place, the country pack."
+      ]
+    },
+    "connectors": {
+      "title": "Connections",
+      "what": [
+        "Every client runs its own systems: an ERP such as SAP or Business Central, one or more banks, SEF, payroll, spreadsheets. Before any screen can work, each of them has to be connected: what is read, from where, how often, and which of their fields lands in which of ours.",
+        "It matters because a connection that is wrong, late or expired means wrong or missing numbers everywhere after it."
+      ],
+      "auto": [
+        "Software: one form per system type, a field mapping preview with sample values, a connection test, the first import, the schedule and the access status with its expiry.",
+        "Person: the accountant or the client's IT fills in the form, ticks off the one-time setup, renews access before it expires and decides when to start the first import; every step is logged."
+      ],
+      "value": [
+        "A new connection is a form filled in within minutes instead of an IT project. The expiry of every token is visible weeks ahead.",
+        "Secrets are never typed in or shown here: they stay in the firm's vault, and the screen only shows whether one is set."
       ]
     }
   },

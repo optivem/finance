@@ -45,7 +45,8 @@
     "compliance-calendar": "Kalendar obaveza",
     "financial-statements": "Finansijski izveštaji",
     "document-intake": "Prijem dokumenata",
-    "payroll": "Obračun zarada"
+    "payroll": "Obračun zarada",
+    "connectors": "Veze sa sistemima"
   },
   "clients": {
     "c1": {

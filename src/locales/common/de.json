@@ -45,7 +45,8 @@
     "compliance-calendar": "Fristenkalender",
     "financial-statements": "Finanzberichte",
     "document-intake": "Belegeingang",
-    "payroll": "Lohnabrechnung"
+    "payroll": "Lohnabrechnung",
+    "connectors": "Verbindungen"
   },
   "clients": {
     "c1": {

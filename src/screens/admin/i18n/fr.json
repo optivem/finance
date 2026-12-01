@@ -112,12 +112,18 @@
     "msg": {
       "noRead": "L’utilisateur de connexion dans {{system}} n’a pas le droit de lire les factures, donc l’import s’arrête.",
       "late": "Le dernier fichier de relevé bancaire est arrivé en retard et n’a pu être lu qu’en partie.",
-      "onboarding": "En pause pendant l’intégration du client : la connexion SEF démarre une fois l’intégration terminée."
+      "onboarding": "En pause pendant l’intégration du client : la connexion SEF démarre une fois l’intégration terminée.",
+      "accessMissing": "La connexion à {{system}} n'a pas encore d'accès valide, rien ne peut être importé.",
+      "accessExpired": "L'accès à {{system}} a expiré, l'import s'arrête.",
+      "accessSoon": "L'accès à {{system}} expire bientôt ; ensuite l'import s'arrêtera."
     },
     "fixes": {
       "noRead": "Demandez à l’administrateur {{system}} du client d’accorder le droit de lecture sur les factures, puis « Réessayer ».",
       "late": "Demandez au client d’exporter à nouveau le relevé complet, ou relisez le fichier avec « Réessayer ».",
-      "onboarding": "Reprenez-la quand l’intégration du client est terminée."
+      "onboarding": "Reprenez-la quand l’intégration du client est terminée.",
+      "accessMissing": "Terminez la configuration unique sur la page du connecteur (par exemple publier les services web ou donner le consentement), puis choisissez Réessayer.",
+      "accessExpired": "Ouvrez le connecteur et choisissez Renouveler ; le service informatique du client devra peut-être le confirmer.",
+      "accessSoon": "Ouvrez le connecteur et choisissez Renouveler avant l'expiration."
     },
     "retry": "Réessayer",
     "resume": "Reprendre",

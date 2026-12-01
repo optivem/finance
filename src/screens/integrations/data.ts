@@ -29,7 +29,7 @@ export const ENTITIES = ["customers", "suppliers", "invoices", "bank", "ledger",
 export const EXTENSIONS = ["fields", "mapping", "country"] as const;
 
 /** Two invented clients of the firm: same screens, different connectors. */
-export const EXAMPLES: readonly { client: ClientId; runs: string; connectors: (typeof CONNECTORS)[number][] }[] = [
-  { client: "c1", runs: "SAP S/4HANA", connectors: ["api", "schedule"] },
-  { client: "c3", runs: "Business Central + Excel", connectors: ["api", "file"] },
+export const EXAMPLES: readonly { client: ClientId; runs: string; connectors: (typeof CONNECTORS)[number][]; /** Its ERP's connector configuration (#93). */ config: string }[] = [
+  { client: "c1", runs: "SAP S/4HANA", connectors: ["api", "schedule"], config: "sap-s4" },
+  { client: "c3", runs: "Business Central + Excel", connectors: ["api", "file"], config: "dynamics" },
 ];

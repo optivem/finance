@@ -1,0 +1,326 @@
+{
+  "title": "Veze sa sistemima",
+  "lead": "Svi sistemi koje klijent može da poveže, grupisani po vrsti: kako se povezuju i koliko ih klijenata koristi. Izaberite Poveži, zatim klijenta, i popunite obrazac za taj sistem.",
+  "simNote": "Simulacija: sve vrednosti su izmišljene, ništa se ne povezuje sa pravim sistemom, a provere i uvozi daju unapred pripremljene rezultate.",
+  "footer": "Demonstracija: Valentina Jemuović, Optivem",
+  "search": "Pretraga sistema",
+  "searchPh": "npr. SAP, banka, datoteka",
+  "noMatch": "Nijedan sistem ne odgovara pojmu „{{q}}“.",
+  "group": {
+    "erp": "ERP i knjigovodstvo",
+    "bank": "Banke",
+    "einv": "Elektronske fakture",
+    "payroll": "Obračun zarada",
+    "file": "Excel i CSV"
+  },
+  "howLabel": "Način povezivanja",
+  "how": {
+    "api": "API",
+    "file": "Datoteka",
+    "schedule": "Zakazani uvoz"
+  },
+  "usedBy_one": "Koristi ga {{count}} klijent",
+  "usedBy_few": "Koriste ga {{count}} klijenta",
+  "usedBy_other": "Koristi ga {{count}} klijenata",
+  "connect": "Poveži",
+  "pickClient": "Klijent",
+  "pickPh": "Izaberite klijenta",
+  "already": "povezan",
+  "openCfg": "Otvori podešavanje",
+  "cancel": "Otkaži",
+  "catalogNote": "Veze klijenta otvaraju se i iz podešavanja klijenta (korak Veze), sa kartice Konektori na administraciji i sa stranice Integracije.",
+  "sys": {
+    "bank": "Izvodi banke",
+    "sef": "SEF e-fakture",
+    "payroll": "Izvoz obračuna zarada i kadrova"
+  },
+  "st": {
+    "ok": "U redu",
+    "warning": "Upozorenje",
+    "error": "Greška",
+    "paused": "Pauzirano"
+  },
+  "back": "← Sve veze",
+  "notConnected": "Još nije povezano",
+  "vault": "Pristupni podaci u sefu agencije",
+  "vaultSet": "postavljeni",
+  "vaultMissing": "nedostaju",
+  "next": "Sledeće pokretanje",
+  "noNext": "nema (pauzirano ili ručno)",
+  "cfgLead": "Šta čitamo, odakle, koliko često i kako se preslikava na naša standardna polja. Pristupni podaci se ovde nikada ne unose: čuvaju se u sefu agencije.",
+  "secConn": "Veza",
+  "f": {
+    "sid": "Oznaka sistema",
+    "clientNo": "Broj klijenta u sistemu",
+    "companyCodes": "Šifra (šifre) preduzeća",
+    "connType": "Vrsta veze",
+    "objects": "Šta se čita",
+    "companyDb": "Baza preduzeća",
+    "serviceLayer": "API",
+    "company": "Naziv preduzeća",
+    "env": "Okruženje",
+    "database": "Baza podataka",
+    "channel": "Kanal uvoza",
+    "format": "Format",
+    "consultantNo": "Broj savetnika",
+    "account": "Račun (poslednje 4 cifre)",
+    "regNo": "Matični broj preduzeća",
+    "docs": "Dokumenti",
+    "template": "Šablon",
+    "folder": "Fascikla za otpremanje",
+    "sheet": "Naziv lista"
+  },
+  "opt": {
+    "gl": "Glavna knjiga",
+    "vendors": "Dobavljači",
+    "customers": "Kupci",
+    "openItems": "Otvorene stavke",
+    "vatCodes": "Šifre PDV-a",
+    "bankStatements": "Izvodi banke",
+    "bcOnline": "na mreži (API u oblaku)",
+    "bcOnPrem": "na sopstvenom serveru",
+    "nav": "veb servisi",
+    "navFile": "starija verzija, samo izvoz datoteka",
+    "bankApi": "API banke (saglasnost)",
+    "sftp": "Fascikla za prijem (SFTP)",
+    "emailIn": "E-pošta na adresu za prijem",
+    "upload": "Ručno otpremanje",
+    "incoming": "Ulazne fakture",
+    "outgoing": "Izlazne fakture",
+    "tplStandard": "Naš standardni šablon",
+    "tplOwn": "Sopstveni raspored klijenta"
+  },
+  "example": "Primer",
+  "secSched": "Raspored i prvi uvoz",
+  "schedule": "Raspored",
+  "sched": {
+    "realtime": "U realnom vremenu (na svakih 5 minuta)",
+    "hourly": "Svakog sata",
+    "daily": "Svakog dana",
+    "manual": "Samo ručno"
+  },
+  "from": "Prvi uvoz od",
+  "secAuth": "Kako se prijavljuje",
+  "authV": {
+    "user": "Korisnik",
+    "location": "Lokacija konektora u oblaku",
+    "folder": "Fascikla za prijem",
+    "arrangement": "Komunikacioni aranžman",
+    "commUser": "Komunikacioni korisnik",
+    "host": "Adresa",
+    "server": "Server",
+    "service": "Veb servis",
+    "tenant": "Oznaka zakupca (tenant)",
+    "environment": "Okruženje",
+    "appId": "Oznaka aplikacije (klijent)",
+    "consent": "Saglasnost administratora",
+    "consentId": "Oznaka saglasnosti",
+    "keyName": "Naziv ključa"
+  },
+  "consentYes": "data",
+  "consentNo": "još nije data",
+  "accessLabel": "Pristup",
+  "acc": {
+    "notYet": "još nije podešen",
+    "missing": "nedostaje",
+    "folder": "važi (pristup fascikli, bez isteka)",
+    "valid": "važi do {{date}}",
+    "soon_one": "ističe za {{count}} dan ({{date}})",
+    "soon_few": "ističe za {{count}} dana ({{date}})",
+    "soon_other": "ističe za {{count}} dana ({{date}})",
+    "expired": "istekao {{date}}",
+    "until": "važi do {{date}}"
+  },
+  "auth": {
+    "bcOnline": {
+      "title": "[2] pristupni podaci aplikacije ([1])",
+      "how": "Za agenciju se u [1] registruje aplikacija sa API dozvolama za [3]. Administrator klijenta jednom daje saglasnost; posle toga veza sama dobija kratkotrajni pristupni ključ.",
+      "note": "Tajni ključ aplikacije ističe, obično posle 6 do 24 meseca. Obnovite ga ovde pre isteka; novi ključ ide pravo u sef agencije.",
+      "steps": [
+        "Registrovati aplikaciju agencije u [1] (zakupac klijenta)",
+        "Dodati API dozvole za [3]",
+        "Administrator klijenta daje saglasnost",
+        "Dodati aplikaciju u [3] sa skupovima dozvola samo za čitanje"
+      ]
+    },
+    "bcOnPrem": {
+      "title": "[3] na sopstvenom serveru: [1] ili pristupni ključ veb servisa",
+      "how": "Sopstveni [3] server klijenta čita se preko [2] veb servisa. Konektor se prijavljuje preko [1] ili kao posebni korisnik sa pristupnim ključem veb servisa.",
+      "note": "Server u prostorijama klijenta nije na internetu: klijent otvara prolaz ili VPN za konektor.",
+      "steps": [
+        "Objaviti [2] veb servise za stranice koje se čitaju",
+        "Napraviti korisnika samo za čitanje sa pristupnim ključem veb servisa ili registrovati aplikaciju u [1]",
+        "Otvoriti prolaz ili VPN do servera"
+      ]
+    },
+    "nav": {
+      "title": "[1]: objavljeni veb servisi, [4] prijava ili pristupni ključ",
+      "how": "[3] objavljuje stranice ili kodne jedinice kao [2] veb servise na NAV serveru. Konektor se prijavljuje [4] nalogom servisnog korisnika ili pristupnim ključem veb servisa.",
+      "note": "NAV server u prostorijama klijenta dostupan je samo preko prolaza ili VPN-a na strani klijenta. Dok veb servisi nisu objavljeni, pristup nedostaje.",
+      "steps": [
+        "Objaviti veb servise (stranice i kodne jedinice) na NAV serveru",
+        "Napraviti [4] servisnog korisnika ili pristupni ključ veb servisa",
+        "Otvoriti prolaz ili VPN do servera"
+      ]
+    },
+    "sapOauth": {
+      "title": "Komunikacioni aranžman sa [1]",
+      "how": "Komunikacioni aranžman u SAP-u daje komunikacionom korisniku pravo čitanja finansijskih API-ja. Konektor se prijavljuje preko [1], a sistemu se pristupa preko [2].",
+      "note": "Aranžman može da koristi i tehničkog korisnika sa sertifikatom. Rok važenja je prikazan ovde; obnovite pre isteka.",
+      "steps": [
+        "Napraviti komunikacioni sistem i komunikacionog korisnika",
+        "Napraviti komunikacioni aranžman za finansijske API-je",
+        "Instalirati i povezati [2]",
+        "Dozvoliti putanje finansijskih API-ja u [2]"
+      ]
+    },
+    "sapRfc": {
+      "title": "Tehnički [1] korisnik preko [2]",
+      "how": "Tehnički korisnik sa pravima samo za čitanje poziva [1] funkcijske module; sistemu se pristupa preko [2].",
+      "note": "IT služba klijenta redovno menja lozinku tehničkog korisnika; rok važenja je prikazan ovde.",
+      "steps": [
+        "Napraviti tehničkog korisnika sa pravima samo za čitanje",
+        "Dozvoliti [1] funkcijske module tom korisniku",
+        "Instalirati i povezati [2]",
+        "Dozvoliti [1] resurse u [2]"
+      ]
+    },
+    "sapB1": {
+      "title": "Korisnik za [1]",
+      "how": "Posebni korisnik samo za čitanje prijavljuje se na [1] baze preduzeća klijenta i za svako pokretanje dobija sesiju.",
+      "note": "[1] radi na serveru klijenta: dostupan je preko [2] protokola kroz prolaz.",
+      "steps": [
+        "Uključiti [1] na serveru klijenta",
+        "Napraviti korisnika samo za čitanje za bazu preduzeća",
+        "Otvoriti [2] pristup ka [1] kroz prolaz"
+      ]
+    },
+    "apiKey": {
+      "title": "API ključ tehničkog korisnika",
+      "how": "Tehnički korisnik u [1] sa pravima samo za čitanje dobija API ključ; konektor ga šalje uz svaki zahtev.",
+      "note": "API ključ može imati rok važenja; obnovite ga na vreme.",
+      "steps": [
+        "Napraviti tehničkog korisnika sa pravima samo za čitanje u [1]",
+        "Napraviti API ključ za tog korisnika i staviti ga u sef agencije"
+      ]
+    },
+    "sefKey": {
+      "title": "[1] API ključ",
+      "how": "Nalog klijenta na [1] izdaje API ključ za softver agencije. Konektor njime čita ulazne i izlazne elektronske fakture.",
+      "note": "Ključ pravi ovlašćeno lice klijenta na [1] portalu; novi ključ zamenjuje stari.",
+      "steps": [
+        "Ovlašćeno lice klijenta pravi API ključ na [1] portalu",
+        "Ključ se predaje preko sefa agencije, nikada e-poštom"
+      ]
+    },
+    "bankConsent": {
+      "title": "Saglasnost banci ([1])",
+      "how": "Klijent daje banci saglasnost da agencija čita izvode. Saglasnost ima krajnji datum i klijent je obnavlja.",
+      "note": "Po pravilima [1] saglasnost se obično obnavlja na svakih 180 dana.",
+      "steps": [
+        "Klijent daje saglasnost u elektronskom bankarstvu",
+        "Banka potvrđuje saglasnost za agenciju"
+      ]
+    },
+    "file": {
+      "title": "Kanal datoteka: fascikla za prijem, bez pristupnog ključa",
+      "how": "Sistem po rasporedu izvozi datoteke u fasciklu za prijem ([1]) ili ih šalje na adresu klijenta za prijem. Nema pristupnog ključa: pristup važi samo za fasciklu.",
+      "note": "Stariji sistemi bez API-ja koriste ovaj kanal. Pristup fascikli je postavljen ili nedostaje; ne ističe.",
+      "steps": [
+        "Podesiti zakazani izvoz u sistemu klijenta",
+        "Dati izvozu pristup fascikli za prijem ([1]) ili adresi za prijem"
+      ]
+    }
+  },
+  "checklist": "Šta IT služba klijenta radi jednom",
+  "ticksSim": "Oznake su simulirane: beleže šta je IT služba klijenta potvrdila, ništa se ne proverava.",
+  "setUp": "Podesi pristup",
+  "renew": "Obnovi",
+  "renewSim": "Simulacija: nijedan tajni podatak se ne pravi niti prikazuje.",
+  "noSecrets": "Tajni podaci se ovde nikada ne prikazuju niti unose. Vidi se samo da li ih sef agencije sadrži: postavljeni ili nedostaju.",
+  "needTicks": "Označeno je {{done}} od {{all}} koraka podešavanja; potrebno je svih {{all}} pre nego što se pristup podesi.",
+  "setUpFlash": "Pristup je podešen (simulacija), važi do {{date}}.",
+  "renewFlash": "Pristup je obnovljen (simulacija), sada važi do {{date}}.",
+  "secMap": "Pregled preslikavanja polja",
+  "mapLead": "Njihovo polje → naše standardno polje, sa izmišljenom primer-vrednošću.",
+  "cols": {
+    "theirs": "Njihovo polje",
+    "ours": "Naše standardno polje",
+    "sample": "Primer vrednosti"
+  },
+  "std": {
+    "company": "Preduzeće",
+    "account": "Konto",
+    "partnerId": "Šifra komitenta",
+    "vatId": "PIB",
+    "docNo": "Broj dokumenta",
+    "docDate": "Datum dokumenta",
+    "dueDate": "Rok plaćanja",
+    "amount": "Iznos",
+    "vatCode": "Šifra PDV-a",
+    "text": "Opis",
+    "currency": "Valuta",
+    "partner": "Komitent",
+    "iban": "IBAN",
+    "bookingDate": "Datum knjiženja",
+    "status": "Status",
+    "employee": "Zaposleni",
+    "gross": "Bruto zarada",
+    "net": "Neto zarada",
+    "costCentre": "Troškovno mesto"
+  },
+  "secRun": "Provera i prvi uvoz",
+  "test": "Proveri vezu",
+  "firstImport": "Pokreni prvi uvoz",
+  "runSim": "Simulacija: nijednom sistemu se ne pristupa; rezultat je unapred pripremljen i menja stanje na stranici administracije.",
+  "lastRun": "Poslednje pokretanje",
+  "runRes": {
+    "ok": "U redu",
+    "partial": "Delimično",
+    "error": "Neuspešno"
+  },
+  "res": {
+    "testOk": "Provera veze je uspela (simulacija).",
+    "importOk_one": "Prvi uvoz je gotov (simulacija): pročitan je {{count}} zapis od {{from}}.",
+    "importOk_few": "Prvi uvoz je gotov (simulacija): pročitana su {{count}} zapisa od {{from}}.",
+    "importOk_other": "Prvi uvoz je gotov (simulacija): pročitano je {{count}} zapisa od {{from}}.",
+    "noAccess": "Neuspešno: sef agencije nema važeći pristup za ovu vezu. Najpre podesite ili obnovite pristup.",
+    "noRead": "Neuspešno: korisnik veze u [1] nema pravo čitanja faktura. Zamolite administratora klijenta da ga dodeli, pa proverite ponovo.",
+    "records_one": "{{count}} zapis",
+    "records_few": "{{count}} zapisa",
+    "records_other": "{{count}} zapisa",
+    "okShort": "U redu",
+    "errorShort": "neuspešno: nema prava čitanja",
+    "noAccessShort": "neuspešno: nema važećeg pristupa"
+  },
+  "unsaved": "Izmene još nisu sačuvane.",
+  "savedAt": "Sačuvano {{at}}.",
+  "save": "Sačuvaj podešavanje",
+  "savedFlash": "Podešavanje je sačuvano; raspored na stranici administracije ga prati.",
+  "savedNew": "Podešavanje je sačuvano; veza se sada vidi na stranici administracije.",
+  "fixFirst_one": "{{count}} polje treba ispraviti pre čuvanja.",
+  "fixFirst_few": "{{count}} polja treba ispraviti pre čuvanja.",
+  "fixFirst_other": "{{count}} polja treba ispraviti pre čuvanja.",
+  "err": {
+    "pattern": "{{field}}: uneto je „[1]“, očekuje se vrednost kao [2].",
+    "multi": "{{field}}: ništa nije izabrano, očekuje se bar jedno.",
+    "from": "{{field}}: uneto je „[1]“, očekuje se dan između [2].",
+    "empty": "(prazno)"
+  },
+  "act": {
+    "saved": "Sačuvano",
+    "tested": "Provereno",
+    "imported": "Prvi uvoz",
+    "renewed": "Obnovljeno",
+    "setUp": "Pristup podešen",
+    "ticked": "Korak označen",
+    "unticked": "Oznaka uklonjena"
+  },
+  "newConn": "nova veza",
+  "stepN": "korak {{n}}",
+  "logTitle": "Dnevnik odluka",
+  "logLead": "Svako čuvanje, provera, uvoz, obnova i oznaka za ovu vezu; vidi se i u sistemskom dnevniku na stranici administracije.",
+  "logEmpty": "Još ništa nije promenjeno.",
+  "notFound": "Veza nije pronađena",
+  "notFoundLead": "Za [1] ne postoji klijent ili sistem. Otvorite katalog i izaberite jedan."
+}

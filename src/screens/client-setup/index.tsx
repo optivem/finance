@@ -1,11 +1,13 @@
 import { useId, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, NEW_CLIENTS, clientName, isAnyClient, isNewClient, type AnyClientId } from "@/lib/clients";
 import { COUNTRIES, countryRules, type CountryCode } from "@/lib/country-rules";
 import { api } from "@/lib/api";
-import type { SetupDto } from "@/lib/contracts";
+import type { AdminDto, SetupDto } from "@/lib/contracts";
+import { connViews, schemaOf } from "@/lib/connectors";
+import { StatusChip } from "@/screens/connectors/StatusChip";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
@@ -27,8 +29,10 @@ import { offersSystem } from "@/lib/packages";
 import { useAdminDecisions } from "@/lib/permissions";
 
 const STD_CODE = Object.fromEntries(STANDARD.map((s) => [s.id, s.code])) as Record<StdId, string>;
+/** The connector configuration schema (src/screens/connectors/systems/) of each system in this wizard (#93, #116). */
+const SCHEMA_OF_SETUP: Record<string, string> = { s4hana: "sap-s4", sapb1: "sap-b1", bc: "dynamics", odoo: "odoo", pantheon: "pantheon", excel: "excel", bank: "bank", sef: "sef" };
 
-function Wizard({ dto }: { dto: SetupDto }) {
+function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
   bindData(dto.data);
   const { t } = useTranslation("client-setup");
   const { tx, locale } = useTx();
@@ -42,6 +46,9 @@ function Wizard({ dto }: { dto: SetupDto }) {
   const [testing, setTesting] = useState<string | null>(null);
   const pickId = useId();
   const pkgDecs = useAdminDecisions(); // #112: the package decides which connectors are offered
+  // Live connector status from the shared store (#89), read-only (#116).
+  const live = connViews((adm.state?.decisions ?? {}) as Record<string, unknown>, adm.data.connections);
+  const liveOf = (sys: string) => live.find((v) => v.client === cur && schemaOf(v.system) === SCHEMA_OF_SETUP[sys]);
 
   let names: Intl.DisplayNames | null = null;
   try { names = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* old browser: codes */ }
@@ -182,6 +189,17 @@ function Wizard({ dto }: { dto: SetupDto }) {
                 <input type="checkbox" id={`cs-on-${s.id}`} checked={!!c} onChange={(e) => toggle(e.target.checked)} />
                 <label htmlFor={`cs-on-${s.id}`}><strong>{sysName(s.id)}</strong><small className="muted">{t(`kind.${s.kind}`)}</small></label>
               </div>
+              {(() => {
+                const v = liveOf(s.id);
+                if (!v && !c) return null;
+                return (
+                  <div className="cs-live" data-live={s.id}>
+                    <small className="muted">{t("liveStatus")}:</small>
+                    {v ? <StatusChip state={v.state} /> : <span className="tag" data-status="none">{t("liveNone")}</span>}
+                    {SCHEMA_OF_SETUP[s.id] && <Link to={`/connectors/${cur}/${SCHEMA_OF_SETUP[s.id]}/`} data-configure={s.id}>{t("configure")}</Link>}
+                  </div>
+                );
+              })()}
               {c && (
                 <div className="cs-conn">
                   {field(`cs-m-${s.id}`, t("f.method"), (
@@ -437,5 +455,6 @@ function Wizard({ dto }: { dto: SetupDto }) {
 }
 
 export default function ClientSetup() {
-  return moduleRoutes("client-setup", <ApiScreen load={api.clientSetup.get}>{(dto) => <Wizard dto={dto} />}</ApiScreen>);
+  const load = () => Promise.all([api.clientSetup.get(), api.admin.get()]);
+  return moduleRoutes("client-setup", <ApiScreen load={load}>{([dto, adm]) => <Wizard dto={dto} adm={adm} />}</ApiScreen>);
 }

@@ -9,6 +9,7 @@ import type { FsDto } from "./contracts";
 import type { IntakeDto } from "./contracts";
 
 import type { PayrollDto } from "./contracts";
+import type { ConnectorsDto } from "./contracts";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -57,6 +58,7 @@ export const api = {
   financialStatements: stateful<FsDto>("financial-statements"),
   documentIntake: stateful<IntakeDto>("document-intake"),
   payroll: stateful<PayrollDto>("payroll"),
+  connectors: stateful<ConnectorsDto>("connectors"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

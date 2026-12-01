@@ -119,6 +119,11 @@
         "does": "Gère la paie mensuelle de deux clients : des heures au brut, impôt et cotisations, net à payer, contrôles, bulletins de paie, synthèse PPP-PD et liste des paiements.",
         "ai": "Aucune : les taux viennent du pack pays et les contrôles sont des règles fixes.",
         "gain": "Anomalies repérées avant le paiement ; bulletins et paiements prêts dès l'approbation de la paie."
+      },
+      "connectors": {
+        "does": "Un catalogue de tous les systèmes qu'un client peut connecter, et un formulaire de configuration par client et par système : ce qui est lu, à quelle fréquence, comment il s'authentifie et comment les champs correspondent à notre couche standard.",
+        "ai": "Aucune : les formulaires, tests et imports sont des règles fixes et scénarisées.",
+        "gain": "Connecter SAP ou Navision est un écran de configuration, pas un projet de développement."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -456,6 +461,21 @@
       "value": [
         "À la main, une paie de quelques employés prend environ une heure par client dans des tableurs, contrôles en plus. Ici, le calcul est immédiat et le temps va aux signaux.",
         "Aucun salaire n'est payé avant qu'une personne ait examiné chaque anomalie, et les taux changent à un seul endroit, le pack pays."
+      ]
+    },
+    "connectors": {
+      "title": "Connexions",
+      "what": [
+        "Chaque client utilise ses propres systèmes : un ERP comme SAP ou Business Central, une ou plusieurs banques, SEF, la paie, des tableurs. Avant qu'un écran puisse fonctionner, chacun doit être connecté : ce qui est lu, d'où, à quelle fréquence, et quel champ arrive dans lequel des nôtres.",
+        "C'est important, car une connexion fausse, en retard ou expirée signifie des chiffres faux ou manquants partout ensuite."
+      ],
+      "auto": [
+        "Logiciel : un formulaire par type de système, un aperçu de la correspondance des champs avec des valeurs d'exemple, un test de connexion, le premier import, la planification et l'état de l'accès avec son expiration.",
+        "Personne : le comptable ou l'informatique du client remplit le formulaire, coche la mise en place unique, renouvelle l'accès avant son expiration et décide quand lancer le premier import ; chaque étape est journalisée."
+      ],
+      "value": [
+        "Une nouvelle connexion est un formulaire rempli en quelques minutes au lieu d'un projet informatique. L'expiration de chaque jeton est visible des semaines à l'avance.",
+        "Les secrets ne sont jamais saisis ni affichés ici : ils restent dans le coffre du cabinet, et l'écran indique seulement s'il y en a un."
       ]
     }
   },

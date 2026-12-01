@@ -1,0 +1,321 @@
+{
+  "title": "Connections",
+  "lead": "Every system a client can connect, grouped by type: how it connects and how many clients use it. Choose Connect, pick the client and fill in the form for that system.",
+  "simNote": "Simulated: every value is made up, nothing connects to a real system, and tests and imports give scripted results.",
+  "footer": "Demo: Valentina Jemuović, Optivem",
+  "search": "Search systems",
+  "searchPh": "e.g. SAP, bank, file",
+  "noMatch": "No system matches \"{{q}}\".",
+  "group": {
+    "erp": "ERP and accounting",
+    "bank": "Banks",
+    "einv": "E-invoicing",
+    "payroll": "Payroll",
+    "file": "Excel and CSV"
+  },
+  "howLabel": "How it connects",
+  "how": {
+    "api": "API",
+    "file": "File",
+    "schedule": "Scheduled import"
+  },
+  "usedBy_one": "Used by {{count}} client",
+  "usedBy_other": "Used by {{count}} clients",
+  "connect": "Connect",
+  "pickClient": "Client",
+  "pickPh": "Choose a client",
+  "already": "connected",
+  "openCfg": "Open configuration",
+  "cancel": "Cancel",
+  "catalogNote": "Each client's connections also open from Client setup (Connections step), the admin page's Connectors tab and the Integrations page.",
+  "sys": {
+    "bank": "Bank statements",
+    "sef": "SEF e-invoices",
+    "payroll": "Payroll and HR export"
+  },
+  "st": {
+    "ok": "OK",
+    "warning": "Warning",
+    "error": "Error",
+    "paused": "Paused"
+  },
+  "back": "← All connections",
+  "notConnected": "Not connected yet",
+  "vault": "Credentials in the firm's vault",
+  "vaultSet": "set",
+  "vaultMissing": "missing",
+  "next": "Next run",
+  "noNext": "none (paused or manual)",
+  "cfgLead": "What we read, from where, how often and how it maps to our standard fields. Credentials are never entered here: they are stored in the firm's vault.",
+  "secConn": "Connection",
+  "f": {
+    "sid": "System ID",
+    "clientNo": "Client number",
+    "companyCodes": "Company code(s)",
+    "connType": "Connection type",
+    "objects": "Objects to read",
+    "companyDb": "Company database",
+    "serviceLayer": "API",
+    "company": "Company name",
+    "env": "Environment",
+    "database": "Database",
+    "channel": "Import channel",
+    "format": "Format",
+    "consultantNo": "Consultant number",
+    "account": "Account (last 4 digits)",
+    "regNo": "Company registration number",
+    "docs": "Documents",
+    "template": "Template",
+    "folder": "Upload folder",
+    "sheet": "Sheet name"
+  },
+  "opt": {
+    "gl": "General ledger",
+    "vendors": "Suppliers",
+    "customers": "Customers",
+    "openItems": "Open items",
+    "vatCodes": "VAT codes",
+    "bankStatements": "Bank statements",
+    "bcOnline": "online (cloud API)",
+    "bcOnPrem": "on-premises",
+    "nav": "web services",
+    "navFile": "older version, file export only",
+    "bankApi": "Bank API (consent)",
+    "sftp": "Drop folder (SFTP)",
+    "emailIn": "Email to the intake address",
+    "upload": "Upload by hand",
+    "incoming": "Incoming invoices",
+    "outgoing": "Outgoing invoices",
+    "tplStandard": "Our standard template",
+    "tplOwn": "The client's own layout"
+  },
+  "example": "Example",
+  "secSched": "Schedule and first import",
+  "schedule": "Schedule",
+  "sched": {
+    "realtime": "Real time (every 5 minutes)",
+    "hourly": "Hourly",
+    "daily": "Daily",
+    "manual": "Manual only"
+  },
+  "from": "First import from",
+  "secAuth": "How it signs in",
+  "authV": {
+    "user": "User",
+    "location": "Cloud connector location",
+    "folder": "Drop folder",
+    "arrangement": "Communication arrangement",
+    "commUser": "Communication user",
+    "host": "Address",
+    "server": "Server",
+    "service": "Web service",
+    "tenant": "Tenant ID",
+    "environment": "Environment",
+    "appId": "App (client) ID",
+    "consent": "Admin consent",
+    "consentId": "Consent ID",
+    "keyName": "Key name"
+  },
+  "consentYes": "granted",
+  "consentNo": "not granted yet",
+  "accessLabel": "Access",
+  "acc": {
+    "notYet": "not set up yet",
+    "missing": "missing",
+    "folder": "valid (folder access, no expiry)",
+    "valid": "valid until {{date}}",
+    "soon_one": "expires in {{count}} day ({{date}})",
+    "soon_other": "expires in {{count}} days ({{date}})",
+    "expired": "expired on {{date}}",
+    "until": "valid until {{date}}"
+  },
+  "auth": {
+    "bcOnline": {
+      "title": "[2] client credentials ([1])",
+      "how": "An app for the firm is registered in [1] with API permissions for [3]. The client's administrator grants consent once; after that the connection gets a short-lived token by itself.",
+      "note": "The app's secret expires, usually after 6 to 24 months. Renew it here before it runs out; the new secret goes straight into the firm's vault.",
+      "steps": [
+        "Register the firm's app in [1] (the client's tenant)",
+        "Add the API permissions for [3]",
+        "The client's administrator grants consent",
+        "Add the app in [3] with read-only permission sets"
+      ]
+    },
+    "bcOnPrem": {
+      "title": "[3] on-premises: [1] or a web service access key",
+      "how": "The client's own [3] server is read through [2] web services. The connector signs in through [1], or as a dedicated user with a web service access key.",
+      "note": "An on-premises server is not on the internet: the client opens a gateway or a VPN for the connector.",
+      "steps": [
+        "Publish the [2] web services for the pages to read",
+        "Create a read-only user with a web service access key, or register the app in [1]",
+        "Open a gateway or a VPN to the server"
+      ]
+    },
+    "nav": {
+      "title": "[1]: published web services, [4] login or access key",
+      "how": "[3] publishes pages or codeunits as [2] web services on the NAV server. The connector signs in with the [4] login of a service user or with a web service access key.",
+      "note": "An on-premises NAV server needs a gateway or a VPN on the client's side to be reached. Until the web services are published, access stays missing.",
+      "steps": [
+        "Publish the web services (pages and codeunits) on the NAV server",
+        "Create a [4] service user or a web service access key",
+        "Open a gateway or a VPN to the server"
+      ]
+    },
+    "sapOauth": {
+      "title": "Communication arrangement with [1]",
+      "how": "A communication arrangement in SAP gives a communication user read access to the finance APIs. The connector signs in with [1], and the system is reached through the [2].",
+      "note": "The arrangement can also use a technical user with a certificate. Its validity is shown here; renew before it expires.",
+      "steps": [
+        "Create a communication system and a communication user",
+        "Create the communication arrangement for the finance APIs",
+        "Install and connect the [2]",
+        "Allow the paths of the finance APIs in the [2]"
+      ]
+    },
+    "sapRfc": {
+      "title": "[1] technical user through the [2]",
+      "how": "A technical user with read-only authorisations calls the [1] function modules; the system is reached through the [2].",
+      "note": "The client's IT changes the technical user's password regularly; its validity is shown here.",
+      "steps": [
+        "Create a technical user with read-only authorisations",
+        "Allow the [1] function modules for that user",
+        "Install and connect the [2]",
+        "Allow the [1] resources in the [2]"
+      ]
+    },
+    "sapB1": {
+      "title": "[1] user",
+      "how": "A dedicated read-only user signs in to the [1] of the client's company database and gets a session for each run.",
+      "note": "The [1] runs on the client's server: it is reached over [2] through a gateway.",
+      "steps": [
+        "Enable the [1] on the client's server",
+        "Create a read-only user for the company database",
+        "Open [2] access to the [1] through a gateway"
+      ]
+    },
+    "apiKey": {
+      "title": "API key of a technical user",
+      "how": "A technical user in [1] with read-only rights gets an API key; the connector sends it with every request.",
+      "note": "An API key can be given an expiry date; renew it before it runs out.",
+      "steps": [
+        "Create a technical user with read-only rights in [1]",
+        "Generate an API key for that user and store it in the firm's vault"
+      ]
+    },
+    "sefKey": {
+      "title": "[1] API key",
+      "how": "The client's [1] account issues an API key for the firm's software. The connector uses it to read the incoming and outgoing e-invoices.",
+      "note": "The key is generated in the [1] portal by the client's authorised person; a new key replaces the old one.",
+      "steps": [
+        "The client's authorised person generates an API key in the [1] portal",
+        "The key is handed over through the firm's vault, never by email"
+      ]
+    },
+    "bankConsent": {
+      "title": "Bank consent ([1])",
+      "how": "The client gives the bank a consent for the firm to read the account statements. The consent has an end date and the client renews it.",
+      "note": "Under [1] a consent usually has to be renewed every 180 days.",
+      "steps": [
+        "The client grants consent in the bank's online banking",
+        "The bank confirms the consent for the firm"
+      ]
+    },
+    "file": {
+      "title": "File channel: drop folder, no token",
+      "how": "The system exports files on a schedule into a drop folder ([1]) or sends them to the client's intake address. There is no token: access is to the folder only.",
+      "note": "Older systems without an API use this channel. Folder access is set or missing; it does not expire.",
+      "steps": [
+        "Set up the scheduled export in the client's system",
+        "Give the export access to the drop folder ([1]) or the intake address"
+      ]
+    }
+  },
+  "checklist": "What the client's IT does once",
+  "ticksSim": "Ticks are simulated: they record what the client's IT confirmed, nothing is checked.",
+  "setUp": "Set up access",
+  "renew": "Renew",
+  "renewSim": "Simulated: no secret is created or shown.",
+  "noSecrets": "Secrets are never shown or typed in here. Only whether the firm's vault holds one: set or missing.",
+  "needTicks": "{{done}} of {{all}} setup steps ticked; all {{all}} are needed before access can be set up.",
+  "setUpFlash": "Access set up (simulated), valid until {{date}}.",
+  "renewFlash": "Access renewed (simulated), now valid until {{date}}.",
+  "secMap": "Field mapping preview",
+  "mapLead": "Their field → our standard field, with a made-up sample value.",
+  "cols": {
+    "theirs": "Their field",
+    "ours": "Our standard field",
+    "sample": "Sample value"
+  },
+  "std": {
+    "company": "Company",
+    "account": "Account",
+    "partnerId": "Business partner ID",
+    "vatId": "Tax ID (PIB)",
+    "docNo": "Document number",
+    "docDate": "Document date",
+    "dueDate": "Due date",
+    "amount": "Amount",
+    "vatCode": "VAT code",
+    "text": "Description",
+    "currency": "Currency",
+    "partner": "Business partner",
+    "iban": "IBAN",
+    "bookingDate": "Booking date",
+    "status": "Status",
+    "employee": "Employee",
+    "gross": "Gross pay",
+    "net": "Net pay",
+    "costCentre": "Cost centre"
+  },
+  "secRun": "Test and first import",
+  "test": "Test connection",
+  "firstImport": "Run first import",
+  "runSim": "Simulated: no system is reached; the result is scripted and updates the status on the admin page.",
+  "lastRun": "Last run",
+  "runRes": {
+    "ok": "OK",
+    "partial": "Partial",
+    "error": "Failed"
+  },
+  "res": {
+    "testOk": "Connection test passed (simulated).",
+    "importOk_one": "First import done (simulated): {{count}} record read from {{from}}.",
+    "importOk_other": "First import done (simulated): {{count}} records read from {{from}}.",
+    "noAccess": "Failed: the firm's vault holds no valid access for this connection. Set up or renew access first.",
+    "noRead": "Failed: the connection user in [1] has no read rights for the invoices. Ask the client's administrator to grant them, then test again.",
+    "records_one": "{{count}} record",
+    "records_other": "{{count}} records",
+    "okShort": "OK",
+    "errorShort": "failed: no read rights",
+    "noAccessShort": "failed: no valid access"
+  },
+  "unsaved": "Changes not saved yet.",
+  "savedAt": "Saved {{at}}.",
+  "save": "Save configuration",
+  "savedFlash": "Configuration saved; the schedule on the admin page follows it.",
+  "savedNew": "Configuration saved; the connection now appears on the admin page.",
+  "fixFirst_one": "{{count}} field needs a fix before saving.",
+  "fixFirst_other": "{{count}} fields need a fix before saving.",
+  "err": {
+    "pattern": "{{field}}: seen \"[1]\", expected a value like [2].",
+    "multi": "{{field}}: none chosen, expected at least one.",
+    "from": "{{field}}: seen \"[1]\", expected a day between [2].",
+    "empty": "(empty)"
+  },
+  "act": {
+    "saved": "Saved",
+    "tested": "Tested",
+    "imported": "First import",
+    "renewed": "Renewed",
+    "setUp": "Access set up",
+    "ticked": "Step ticked",
+    "unticked": "Step unticked"
+  },
+  "newConn": "new connection",
+  "stepN": "step {{n}}",
+  "logTitle": "Decision log",
+  "logLead": "Every save, test, import, renewal and tick for this connection; it also appears in the admin page's system log.",
+  "logEmpty": "Nothing changed yet.",
+  "notFound": "Connection not found",
+  "notFoundLead": "There is no client or system for [1]. Open the catalog and pick one."
+}

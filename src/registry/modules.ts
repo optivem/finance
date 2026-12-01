@@ -26,6 +26,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "financial-statements", area: "close", help: true },
   { slug: "document-intake", area: "pay", help: true },
   { slug: "payroll", area: "pay", help: true },
+  { slug: "connectors", area: "ctrl", help: false },
 ];
 
 export const AREAS: readonly Area[] = ["pay", "cash", "tax", "close", "ctrl"];

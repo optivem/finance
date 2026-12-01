@@ -57,3 +57,9 @@
   .cs-save .cs-btn { flex: 1 1 100%; }
   .cs-testbox .cs-btn { justify-self: stretch; }
 }
+
+/* Live connector status from the shared store, read-only (#116), and the link to the connector configuration (#93) */
+.cs-live { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 0 36px; }
+.cs-live .tag i { font-style: normal; }
+.cs-live a { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .cs-live { margin-left: 0; } }

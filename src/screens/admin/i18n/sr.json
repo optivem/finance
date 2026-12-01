@@ -115,12 +115,18 @@
     "msg": {
       "noRead": "Korisnik veze u sistemu {{system}} nema pravo čitanja faktura, pa se uvoz prekida.",
       "late": "Poslednja datoteka izvoda banke stigla je kasno i mogla je da se pročita samo delimično.",
-      "onboarding": "Pauzirano dok traje uvođenje klijenta: veza sa SEF-om počinje kada se uvođenje završi."
+      "onboarding": "Pauzirano dok traje uvođenje klijenta: veza sa SEF-om počinje kada se uvođenje završi.",
+      "accessMissing": "Veza sa sistemom {{system}} još nema važeći pristup, pa ništa ne može da se uveze.",
+      "accessExpired": "Pristup sistemu {{system}} je istekao, pa se uvoz zaustavlja.",
+      "accessSoon": "Pristup sistemu {{system}} uskoro ističe; posle toga se uvoz zaustavlja."
     },
     "fixes": {
       "noRead": "Zamolite administratora sistema {{system}} kod klijenta da dodeli pravo čitanja faktura, pa kliknite „Pokušaj ponovo”.",
       "late": "Zamolite klijenta da ponovo izveze ceo izvod ili ponovo učitajte datoteku dugmetom „Pokušaj ponovo”.",
-      "onboarding": "Nastavite kada se uvođenje klijenta završi."
+      "onboarding": "Nastavite kada se uvođenje klijenta završi.",
+      "accessMissing": "Završite jednokratno podešavanje na stranici veze (na primer objavite veb-servise ili dajte saglasnost), pa izaberite Pokušaj ponovo.",
+      "accessExpired": "Otvorite vezu i izaberite Obnovi; IT služba klijenta možda treba to da potvrdi.",
+      "accessSoon": "Otvorite vezu i izaberite Obnovi pre nego što pristup istekne."
     },
     "retry": "Pokušaj ponovo",
     "resume": "Nastavi",
