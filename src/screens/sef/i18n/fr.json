@@ -7,43 +7,43 @@
     "Journal et export"
   ],
   "s1Title": "E-factures émises",
-  "s1Lead": "Factures de vente des clients du cabinet, créées dans l'ERP de chaque client et envoyées via SEF, au 30 novembre 2026. Celles qui attendent une action de votre part apparaissent en premier.",
+  "s1Lead": "Factures de vente des clients du cabinet, créées dans l’ERP de chaque client et envoyées via SEF, au 30 novembre 2026. Celles qui attendent une action de votre part apparaissent en premier.",
   "plainTitle": "SEF en quelques mots",
   "plain": [
-    "SEF (Sistem elektronskih faktura) est le système public serbe de facturation électronique. Les factures entre entreprises, et vers les organismes publics, doivent passer par lui ; un PDF envoyé par e-mail ne suffit pas.",
-    "Le vendeur crée la facture dans son ERP (ici SAP, Business Central ou NAV) et l'envoie à SEF. SEF la remet dans la boîte de réception SEF de l'acheteur.",
-    "L'acheteur l'y accepte ou la rejette, en motivant un rejet. Le vendeur remplace une facture rejetée par une facture corrigée ; une facture acceptée ne peut être réduite que par un avoir.",
-    "Le PIB est le numéro fiscal d'une entreprise serbe. Chaque statut SEF est aussi rattaché à un statut standard, pour que le même écran serve aussi aux systèmes des autres pays à l'étape Pays."
+    "SEF (Sistem elektronskih faktura) est le système public serbe de facturation électronique. Les factures entre entreprises, et vers les organismes publics, doivent passer par lui ; un PDF envoyé par e-mail ne suffit pas.",
+    "Le vendeur crée la facture dans son ERP (ici SAP, Business Central ou NAV) et l’envoie à SEF. SEF la remet dans la boîte de réception SEF de l’acheteur.",
+    "L’acheteur l’y accepte ou la rejette, en motivant un rejet. Le vendeur remplace une facture rejetée par une facture corrigée ; une facture acceptée ne peut être réduite que par un avoir.",
+    "Le PIB est le numéro fiscal d’une entreprise serbe. Chaque statut SEF est aussi rattaché à un statut standard, pour que le même écran serve aussi aux systèmes des autres pays à l’étape Pays."
   ],
   "kWaiting": "Reçues, en attente de décision",
   "kDue3": "Décision à prendre sous {{n}} jours",
   "kRejected": "Rejetées ce mois-ci",
-  "kToPost": "Acceptées, à comptabiliser dans l'ERP",
+  "kToPost": "Acceptées, à comptabiliser dans l’ERP",
   "kToFix": "Émises, action requise",
   "fromErp": "depuis {{erp}}",
   "issuedLine": "Émise le {{date}} · HT {{net}} · TVA {{vat}}",
   "timeline": "Historique des statuts dans SEF",
-  "buyerReason": "Motif de l'acheteur",
-  "buyerRemark": "Remarque de l'acheteur",
+  "buyerReason": "Motif de l’acheteur",
+  "buyerRemark": "Remarque de l’acheteur",
   "note": "Remarque",
   "data": {
     "reason": {
       "s6": "8 palettes facturées, 6 seulement livrées (bon de livraison OT-1188).",
-      "s7": "La remise de 5 % prévue par le contrat-cadre manque.",
-      "s8": "Après avoir accepté la facture, l'acheteur a retourné 3 t de blé de moindre qualité ; le prix correspondant doit être réduit.",
-      "s9": "Retirée par le vendeur avant la décision de l'acheteur : envoyée avec un mauvais PIB de l'acheteur, renvoyée sous le numéro MN-26-1230.",
-      "s10": "Extournée après acceptation : toute la livraison a été annulée d'un commun accord, la TVA est donc régularisée sur la même période."
+      "s7": "La remise de 5 % prévue par le contrat-cadre manque.",
+      "s8": "Après avoir accepté la facture, l’acheteur a retourné 3 t de blé de moindre qualité ; le prix correspondant doit être réduit.",
+      "s9": "Retirée par le vendeur avant la décision de l’acheteur : envoyée avec un mauvais PIB de l’acheteur, renvoyée sous le numéro MN-26-1230.",
+      "s10": "Extournée après acceptation : toute la livraison a été annulée d’un commun accord, la TVA est donc régularisée sur la même période."
     }
   },
   "fix": {
     "corrected": {
-      "title": "Solution : facture corrigée.",
-      "how": "Corrigez-la dans l'ERP et envoyez une nouvelle facture à SEF. La facture rejetée reste rejetée dans SEF et ne compte pas pour la TVA.",
+      "title": "Solution : facture corrigée.",
+      "how": "Corrigez-la dans l’ERP et envoyez une nouvelle facture à SEF. La facture rejetée reste rejetée dans SEF et ne compte pas pour la TVA.",
       "btn": "Envoyer la facture corrigée"
     },
     "credit": {
-      "title": "Solution : avoir.",
-      "how": "La facture est acceptée et ne peut plus être modifiée. Un avoir (knjižno odobrenje) de {{amount}} la réduit ; l'acheteur l'accepte dans SEF comme une facture.",
+      "title": "Solution : avoir.",
+      "how": "La facture est acceptée et ne peut plus être modifiée. Un avoir (knjižno odobrenje) de {{amount}} la réduit ; l’acheteur l’accepte dans SEF comme une facture.",
       "btn": "Émettre un avoir"
     }
   },
@@ -53,7 +53,7 @@
   },
   "sendBtn": "Envoyer à SEF",
   "mapTitle": "Statuts SEF et leur signification",
-  "mapLead": "Chaque statut renvoyé par SEF est rattaché à un seul statut standard. Les systèmes des autres pays rattachent leurs statuts de la même façon (voir l'étape Pays) ; les écrans continuent de travailler avec les statuts standard.",
+  "mapLead": "Chaque statut renvoyé par SEF est rattaché à un seul statut standard. Les systèmes des autres pays rattachent leurs statuts de la même façon (voir l’étape Pays) ; les écrans continuent de travailler avec les statuts standard.",
   "cols": {
     "sefStatus": "Statut SEF",
     "std": "Statut standard",
@@ -82,21 +82,21 @@
   },
   "meaning": {
     "Draft": "Enregistrée dans SEF, pas encore envoyée.",
-    "Sent": "Envoyée dans la boîte de réception SEF de l'acheteur.",
-    "New": "Dans la boîte de réception de l'acheteur, pas encore ouverte.",
-    "Seen": "L'acheteur l'a ouverte.",
-    "Approved": "L'acheteur l'a acceptée. Elle est définitive ; seul un avoir peut la réduire.",
-    "Rejected": "L'acheteur l'a rejetée, avec un motif. Le vendeur envoie une facture corrigée.",
-    "Cancelled": "Retirée par le vendeur avant la décision de l'acheteur.",
-    "Storno": "Extournée par le vendeur après acceptation ; elle ne compte plus."
+    "Sent": "Envoyée dans la boîte de réception SEF de l’acheteur.",
+    "New": "Dans la boîte de réception de l’acheteur, pas encore ouverte.",
+    "Seen": "L’acheteur l’a ouverte.",
+    "Approved": "L’acheteur l’a acceptée. Elle est définitive ; seul un avoir peut la réduire.",
+    "Rejected": "L’acheteur l’a rejetée, avec un motif. Le vendeur envoie une facture corrigée.",
+    "Cancelled": "Retirée par le vendeur avant la décision de l’acheteur.",
+    "Storno": "Extournée par le vendeur après acceptation ; elle ne compte plus."
   },
   "toInbox": "Vers les factures reçues",
   "s2Title": "E-factures reçues à accepter ou rejeter",
-  "s2Lead": "Factures fournisseurs arrivées dans SEF pour les clients du cabinet. Chacune doit être acceptée ou rejetée dans les {{days}} jours suivant sa réception ; les factures acceptées sont ensuite comptabilisées dans l'ERP du client.",
-  "guard": "Le logiciel rapproche chaque facture de la commande et de la réception dans l'ERP et propose de l'accepter ou de la rejeter, avec un niveau de confiance. Une personne décide ; l'acceptation, le rejet et la comptabilisation sont simulés, et chaque décision est enregistrée.",
+  "s2Lead": "Factures fournisseurs arrivées dans SEF pour les clients du cabinet. Chacune doit être acceptée ou rejetée dans les {{days}} jours suivant sa réception ; les factures acceptées sont ensuite comptabilisées dans l’ERP du client.",
+  "guard": "Le logiciel rapproche chaque facture de la commande et de la réception dans l’ERP et propose de l’accepter ou de la rejeter, avec un niveau de confiance. Une personne décide ; l’acceptation, le rejet et la comptabilisation sont simulés, et chaque décision est enregistrée.",
   "demoValue": "Valeur de démo",
-  "deadlineNote": "Délai de {{days}} jours après réception dans SEF : vérifiez la réglementation en vigueur avant tout usage réel.",
-  "allDone": "Toutes les factures reçues ont fait l'objet d'une décision.",
+  "deadlineNote": "Délai de {{days}} jours après réception dans SEF : vérifiez la réglementation en vigueur avant tout usage réel.",
+  "allDone": "Toutes les factures reçues ont fait l’objet d’une décision.",
   "toLog": "Voir le journal des décisions",
   "receivedLine": "Reçue dans SEF le {{date}} · PIB du fournisseur {{pib}}",
   "lapsed": "Délai dépassé",
@@ -107,22 +107,22 @@
   "match": {
     "ok": {
       "title": "Conforme à la commande et à la réception.",
-      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : montants et quantités concordent."
+      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : montants et quantités concordent."
     },
     "diff": {
       "title": "Écart avec la commande.",
-      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : il est facturé plus que ce qui a été reçu."
+      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : il est facturé plus que ce qui a été reçu."
     },
     "none": {
       "title": "Pas de commande nécessaire.",
-      "text": "Un service ou un coût contractuel sans bon de commande dans {{erp}} ; vérifié par rapport au contrat et aux mois précédents."
+      "text": "Un service ou un coût contractuel sans bon de commande dans {{erp}} ; vérifié par rapport au contrat et aux mois précédents."
     },
     "dup": {
       "title": "Doublon possible.",
       "text": "Le même fournisseur, le même numéro et le même montant sont déjà comptabilisés dans {{erp}} ce mois-ci."
     }
   },
-  "suggest": "Proposition : {{what}}",
+  "suggest": "Proposition : {{what}}",
   "suggestWhat": {
     "accept": "accepter",
     "reject": "rejeter"
@@ -130,24 +130,24 @@
   "rejectReason": {
     "amount": "Montant ou quantité différent de la commande",
     "noOrder": "Ni commande ni réception",
-    "duplicate": "Doublon d'une facture déjà reçue",
-    "buyer": "Données de l'acheteur erronées (nom, PIB)",
+    "duplicate": "Doublon d’une facture déjà reçue",
+    "buyer": "Données de l’acheteur erronées (nom, PIB)",
     "other": "Autre motif"
   },
   "postedIn": "Comptabilisée dans {{erp}} (simulé)",
   "acceptBtn": "Accepter",
   "rejectBtn": "Rejeter",
   "postBtn": "Comptabiliser dans {{erp}}",
-  "rejectWhy": "Pourquoi la rejetez-vous ? Le fournisseur voit ce motif dans SEF.",
+  "rejectWhy": "Pourquoi la rejetez-vous ? Le fournisseur voit ce motif dans SEF.",
   "rejectPick": "Choisissez un motif",
   "rejectNote": "Le fournisseur envoie ensuite une facture corrigée.",
   "rejectGo": "Rejeter dans SEF",
   "logState": {
-    "posted": "Comptabilisée dans l'ERP",
+    "posted": "Comptabilisée dans l’ERP",
     "sent": "Envoyée à SEF",
     "corrected": "Facture corrigée envoyée",
     "credit": "Avoir envoyé",
-    "queued": "En file d'attente"
+    "queued": "En file d’attente"
   },
   "audit": {
     "sent": "Envoyée à SEF",
@@ -155,9 +155,9 @@
     "credit": "Avoir",
     "accepted": "Acceptée",
     "rejected": "Rejetée",
-    "posted": "Comptabilisée dans l'ERP",
+    "posted": "Comptabilisée dans l’ERP",
     "undone": "Annulé",
-    "queued": "En file d'attente"
+    "queued": "En file d’attente"
   },
   "dirOut": "Émises",
   "dirIn": "Reçues",
@@ -166,16 +166,16 @@
   "stdTitle": "Factures par statut standard",
   "auditTitle": "Journal des décisions",
   "auditLead": "Qui a envoyé, accepté, rejeté ou comptabilisé quoi, et quand.",
-  "auditEmpty": "Aucune décision pour l'instant.",
+  "auditEmpty": "Aucune décision pour l’instant.",
   "raiTitle": "Qui décide",
   "rai": [
-    "Le logiciel lit SEF, rapproche chaque facture reçue de la commande et de la réception et propose de l'accepter ou de la rejeter, avec un motif et un niveau de confiance.",
-    "Une personne accepte, rejette, envoie et comptabilise ; rien ne se passe dans SEF ni dans l'ERP sans un clic.",
-    "Chaque décision, et chaque annulation, figure dans le journal des décisions et dans l'export."
+    "Le logiciel lit SEF, rapproche chaque facture reçue de la commande et de la réception et propose de l’accepter ou de la rejeter, avec un motif et un niveau de confiance.",
+    "Une personne accepte, rejette, envoie et comptabilise ; rien ne se passe dans SEF ni dans l’ERP sans un clic.",
+    "Chaque décision, et chaque annulation, figure dans le journal des décisions et dans l’export."
   ],
   "help": {
-    "title": "Mode d'emploi : facturation électronique (SEF et autres)",
-    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : facturation électronique (SEF et autres)",
+    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
       {
         "t": "Comparer les pays",
@@ -187,11 +187,11 @@
       },
       {
         "t": "Décider des factures reçues",
-        "d": "Surveillez le compte à rebours jusqu'au délai, lisez le rapprochement avec la commande et la réception, puis acceptez ou rejetez avec un motif. Comptabilisez les factures acceptées dans l'ERP."
+        "d": "Surveillez le compte à rebours jusqu’au délai, lisez le rapprochement avec la commande et la réception, puis acceptez ou rejetez avec un motif. Comptabilisez les factures acceptées dans l’ERP."
       },
       {
         "t": "Vérifier le journal et exporter",
-        "d": "Consultez le journal des décisions et les factures par statut standard, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
+        "d": "Consultez le journal des décisions et les factures par statut standard, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
       }
     ],
     "cheat": [
@@ -201,7 +201,7 @@
       ],
       [
         "Accepter / rejeter",
-        "la réponse de l'acheteur dans SEF ; un rejet exige un motif"
+        "la réponse de l’acheteur dans SEF ; un rejet exige un motif"
       ],
       [
         "Délai",
@@ -222,27 +222,27 @@
     ],
     "faq": [
       {
-        "q": "Envoie-t-on vraiment quelque chose à SEF ?",
-        "a": "Non. L'envoi, l'acceptation, le rejet et la comptabilisation sont simulés et inscrits au journal des décisions."
+        "q": "Envoie-t-on vraiment quelque chose à SEF ?",
+        "a": "Non. L’envoi, l’acceptation, le rejet et la comptabilisation sont simulés et inscrits au journal des décisions."
       },
       {
-        "q": "Pourquoi les statuts ont-ils deux noms ?",
-        "a": "Le premier est le statut propre à SEF, le second le statut standard auquel il est rattaché. Les systèmes de facturation électronique d'autres pays sont rattachés aux mêmes statuts standard."
+        "q": "Pourquoi les statuts ont-ils deux noms ?",
+        "a": "Le premier est le statut propre à SEF, le second le statut standard auquel il est rattaché. Les systèmes de facturation électronique d’autres pays sont rattachés aux mêmes statuts standard."
       },
       {
-        "q": "Que se passe-t-il quand le délai expire ?",
-        "a": "La démo avertit seulement à partir de 3 jours avant. Ce que prévoit la loi pour une facture restée sans réponse évolue ; vérifiez la réglementation en vigueur."
+        "q": "Que se passe-t-il quand le délai expire ?",
+        "a": "La démo avertit seulement à partir de 3 jours avant. Ce que prévoit la loi pour une facture restée sans réponse évolue ; vérifiez la réglementation en vigueur."
       },
       {
-        "q": "D'où vient le rapprochement avec la commande ?",
-        "a": "De l'ERP du client : la commande et la réception sont rapprochées de la facture par fournisseur, montant et quantités."
+        "q": "D’où vient le rapprochement avec la commande ?",
+        "a": "De l’ERP du client : la commande et la réception sont rapprochées de la facture par fournisseur, montant et quantités."
       }
     ]
   },
   "s0Title": "Facturation électronique par pays",
   "s0Lead": "Une vue standard des factures pour chaque pays et un connecteur par système national. Les statuts de chaque système sont rattachés aux mêmes statuts standard, les étapes suivantes sont donc identiques quel que soit le pays.",
   "demoData": "Données de démo",
-  "lawNote": "Les obligations, dates et limites ci-dessous sont des données de démo simplifiées, pas un conseil fiscal ou juridique : vérifiez la loi en vigueur.",
+  "lawNote": "Les obligations, dates et limites ci-dessous sont des données de démo simplifiées, pas un conseil fiscal ou juridique : vérifiez la loi en vigueur.",
   "cTitle": "Les pays et leurs systèmes de facturation électronique",
   "cCols": {
     "country": "Pays",
@@ -253,7 +253,7 @@
     "code": "Code dans le système",
     "native": "Nom dans la langue du pays"
   },
-  "noMandate": "Pas d'obligation dans cette démo",
+  "noMandate": "Pas d’obligation dans cette démo",
   "statusesN_one": "{{count}} statut rattaché à un statut standard",
   "statusesN_other": "{{count}} statuts rattachés aux statuts standard",
   "connectorLink": "Configuration du connecteur",
@@ -264,57 +264,57 @@
   },
   "mandateSince": "{{scope}} depuis {{date}}",
   "mandateFrom": "{{scope}} à partir de {{date}}",
-  "mandateReceive": "{{scope}} : réception depuis {{date}}, émission à partir de {{send}}",
+  "mandateReceive": "{{scope}} : réception depuis {{date}}, émission à partir de {{send}}",
   "formats": "Formats",
-  "deadlineLine": "l'acheteur accepte ou rejette sous {{days}} jours",
-  "noAcceptStep": "pas d'acceptation ni de rejet dans le système",
+  "deadlineLine": "l’acheteur accepte ou rejette sous {{days}} jours",
+  "noAcceptStep": "pas d’acceptation ni de rejet dans le système",
   "limitsTitle": "Limites",
   "mapCountry": "Statuts et statut standard correspondant",
   "toOutgoing": "Vers les factures émises",
   "limits": {
     "sef": [
-      "L'acheteur a {{days}} jours pour accepter ou rejeter ; ensuite, la démo ne fait qu'avertir.",
-      "Un fichier de facture avec pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
-      "Une facture rejetée ne peut pas être modifiée : le vendeur en envoie une corrigée."
+      "L’acheteur a {{days}} jours pour accepter ou rejeter ; ensuite, la démo ne fait qu’avertir.",
+      "Un fichier de facture avec pièces jointes jusqu’à {{mb}} Mo (valeur de démo).",
+      "Une facture rejetée ne peut pas être modifiée : le vendeur en envoie une corrigée."
     ],
     "ksef": [
-      "Pas d'acceptation ni de rejet : une facture est remise dès que le système lui attribue son numéro.",
-      "Un fichier de facture sans pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
+      "Pas d’acceptation ni de rejet : une facture est remise dès que le système lui attribue son numéro.",
+      "Un fichier de facture sans pièces jointes jusqu’à {{mb}} Mo (valeur de démo).",
       "Si le système est indisponible, les factures sont émises hors ligne et envoyées au plus tard le jour ouvré suivant."
     ],
     "ro-efactura": [
       "Chaque facture est déposée dans les {{days}} jours ouvrés suivant son émission (valeur de démo).",
-      "L'acheteur ne peut ni accepter ni rejeter dans le système ; un désaccord se règle par message ou par facture d'avoir.",
-      "Un dépôt jusqu'à {{mb}} Mo (valeur de démo)."
+      "L’acheteur ne peut ni accepter ni rejeter dans le système ; un désaccord se règle par message ou par facture d’avoir.",
+      "Un dépôt jusqu’à {{mb}} Mo (valeur de démo)."
     ],
     "hu-online-szamla": [
-      "Déclaration seulement : la facture elle-même peut rester sur papier ou en PDF ; ses données partent en temps réel à l'administration fiscale.",
-      "Une déclaration traitée ne peut pas être modifiée ; une erreur se corrige par une facture rectificative ou une annulation technique.",
-      "Il n'y a pas de réponse de l'acheteur : « acceptée » signifie que l'administration fiscale a traité les données."
+      "Déclaration seulement : la facture elle-même peut rester sur papier ou en PDF ; ses données partent en temps réel à l’administration fiscale.",
+      "Une déclaration traitée ne peut pas être modifiée ; une erreur se corrige par une facture rectificative ou une annulation technique.",
+      "Il n’y a pas de réponse de l’acheteur : « acceptée » signifie que l’administration fiscale a traité les données."
     ],
     "hr-eracun": [
-      "Les factures aux organismes publics passent par le service de l'État ; celles entre entreprises par un intermédiaire d'information.",
-      "Le paiement et le rejet sont déclarés à l'administration fiscale sous {{days}} jours (valeur de démo).",
+      "Les factures aux organismes publics passent par le service de l’État ; celles entre entreprises par un intermédiaire d’information.",
+      "Le paiement et le rejet sont déclarés à l’administration fiscale sous {{days}} jours (valeur de démo).",
       "Les dates de la nouvelle fiscalisation sont des données de démo."
     ],
     "at-erechnung": [
-      "Seulement les factures aux organismes publics fédéraux ; entre entreprises, il n'y a pas d'obligation.",
-      "Une facture avec pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
-      "La référence de commande de l'organisme est obligatoire ; une facture rejetée est renvoyée comme une nouvelle facture."
+      "Seulement les factures aux organismes publics fédéraux ; entre entreprises, il n’y a pas d’obligation.",
+      "Une facture avec pièces jointes jusqu’à {{mb}} Mo (valeur de démo).",
+      "La référence de commande de l’organisme est obligatoire ; une facture rejetée est renvoyée comme une nouvelle facture."
     ],
     "de-erechnung": [
-      "Pas de plateforme de l'État : les factures électroniques vont directement d'entreprise à entreprise (e-mail ou PEPPOL).",
-      "Chaque entreprise doit pouvoir recevoir des factures électroniques ; leur émission devient obligatoire plus tard, après une période de transition.",
-      "Un PDF seul n'est plus une facture électronique ; seuls les formats structurés comptent."
+      "Pas de plateforme de l’État : les factures électroniques vont directement d’entreprise à entreprise (e-mail ou PEPPOL).",
+      "Chaque entreprise doit pouvoir recevoir des factures électroniques ; leur émission devient obligatoire plus tard, après une période de transition.",
+      "Un PDF seul n’est plus une facture électronique ; seuls les formats structurés comptent."
     ]
   },
-  "outageBanner_one": "SEF n'est pas disponible (panne simulée). Les nouvelles factures sont mises en file d'attente au lieu d'être envoyées ; {{count}} facture attend dans la file.",
-  "outageBanner_other": "SEF n'est pas disponible (panne simulée). Les nouvelles factures sont mises en file d'attente au lieu d'être envoyées ; {{count}} factures attendent dans la file.",
+  "outageBanner_one": "SEF n’est pas disponible (panne simulée). Les nouvelles factures sont mises en file d’attente au lieu d’être envoyées ; {{count}} facture attend dans la file.",
+  "outageBanner_other": "SEF n’est pas disponible (panne simulée). Les nouvelles factures sont mises en file d’attente au lieu d’être envoyées ; {{count}} factures attendent dans la file.",
   "queueBanner_one": "SEF est de retour. {{count}} facture attend dans la file et est envoyée en {{batches}} lot (la limite de requêtes de la démo est de {{size}} factures).",
   "queueBanner_other": "SEF est de retour. {{count}} factures attendent dans la file et sont envoyées en {{batches}} lots (la limite de requêtes de la démo est de {{size}} factures).",
   "sendQueue_one": "Envoyer {{count}} facture en attente",
   "sendQueue_other": "Envoyer {{count}} factures en attente",
-  "queueSim": "Simulé : rien n'est envoyé à SEF.",
-  "queuedTag": "En file d'attente : envoyée quand SEF est de retour",
+  "queueSim": "Simulé : rien n’est envoyé à SEF.",
+  "queuedTag": "En file d’attente : envoyée quand SEF est de retour",
   "queueBtn": "Mettre en file pour SEF"
 }

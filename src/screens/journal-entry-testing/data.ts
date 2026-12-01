@@ -18,10 +18,10 @@ export const ACCT: Record<string, { en: string; de: string; fr: string; sr: stri
   "2700": { en: "Input VAT", de: "Vorsteuer", fr: "TVA déductible", sr: "Prethodni porez (PDV)" },
   "4350": { en: "Suppliers in the country", de: "Inlandslieferanten", fr: "Fournisseurs nationaux", sr: "Dobavljači u zemlji" },
   "4500": { en: "Net salaries payable", de: "Nettolöhne und -gehälter (Verbindlichkeiten)", fr: "Salaires nets à payer", sr: "Obaveze za neto zarade" },
-  "5130": { en: "Fuel and energy costs", de: "Kraftstoff- und Energiekosten", fr: "Charges de carburant et d'énergie", sr: "Troškovi goriva i energije" },
+  "5130": { en: "Fuel and energy costs", de: "Kraftstoff- und Energiekosten", fr: "Carburants et énergie", sr: "Troškovi goriva i energije" },
   "5200": { en: "Gross salaries", de: "Bruttolöhne und -gehälter", fr: "Salaires bruts", sr: "Troškovi zarada" },
-  "5320": { en: "Services costs", de: "Aufwand für Dienstleistungen", fr: "Charges de services", sr: "Troškovi usluga" },
-  "5330": { en: "Rent costs", de: "Mietaufwand", fr: "Charges de loyer", sr: "Troškovi zakupnine" },
+  "5320": { en: "Services costs", de: "Aufwand für Dienstleistungen", fr: "Services extérieurs", sr: "Troškovi usluga" },
+  "5330": { en: "Rent costs", de: "Mietaufwand", fr: "Loyers", sr: "Troškovi zakupnine" },
   "5400": { en: "Depreciation costs", de: "Abschreibungsaufwand", fr: "Dotations aux amortissements", sr: "Troškovi amortizacije" },
   "5502": { en: "Entertainment costs", de: "Bewirtungs- und Repräsentationskosten", fr: "Frais de réception", sr: "Troškovi reprezentacije" },
   "6140": { en: "Sales of goods", de: "Erlöse aus Warenverkauf", fr: "Ventes de marchandises", sr: "Prihodi od prodaje robe" },
@@ -45,7 +45,7 @@ interface Tpl { dr: string; cr: string; lo: number; hi: number; w: number; en: s
 // Everyday postings used to build a believable journal.
 const TPL: Tpl[] = [
   { dr: "2040", cr: "6140", lo: 60000, hi: 880000, w: 5, en: "Sales invoice to customer", de: "Ausgangsrechnung an Kunden", fr: "Facture client", sr: "Izlazna faktura kupcu" },
-  { dr: "5130", cr: "4350", lo: 30000, hi: 240000, w: 3, en: "Fuel and energy invoice", de: "Rechnung für Kraftstoff und Energie", fr: "Facture de carburant et d'énergie", sr: "Faktura za gorivo i energiju" },
+  { dr: "5130", cr: "4350", lo: 30000, hi: 240000, w: 3, en: "Fuel and energy invoice", de: "Rechnung für Kraftstoff und Energie", fr: "Facture de carburant et d’énergie", sr: "Faktura za gorivo i energiju" },
   { dr: "5320", cr: "4350", lo: 25000, hi: 310000, w: 3, en: "Services invoice", de: "Rechnung für Dienstleistungen", fr: "Facture de services", sr: "Faktura za usluge" },
   { dr: "2700", cr: "4350", lo: 5000, hi: 60000, w: 3, en: "Input VAT on supplier invoice", de: "Vorsteuer auf Eingangsrechnung", fr: "TVA déductible sur facture fournisseur", sr: "Prethodni PDV na fakturi dobavljača" },
   { dr: "4350", cr: "2410", lo: 40000, hi: 420000, w: 4, en: "Payment to supplier", de: "Zahlung an Lieferanten", fr: "Paiement fournisseur", sr: "Plaćanje dobavljaču" },
@@ -62,7 +62,7 @@ const ODD = [
   { dr: "2050", cr: "6140", en: "Employee advance booked against revenue", de: "Mitarbeitervorschuss gegen Erlöse gebucht", fr: "Avance au salarié comptabilisée en produits", sr: "Avans zaposlenom proknjižen na prihod" },
   { dr: "4350", cr: "6140", en: "Supplier balance netted against revenue", de: "Lieferantensaldo mit Erlösen verrechnet", fr: "Solde fournisseur compensé avec les produits", sr: "Saldo dobavljača prebijen sa prihodom" },
   { dr: "5502", cr: "2040", en: "Entertainment cost against a customer account", de: "Bewirtungskosten auf einem Kundenkonto", fr: "Frais de réception sur un compte client", sr: "Trošak reprezentacije na kontu kupca" },
-  { dr: "4500", cr: "6140", en: "Salary liability booked against revenue", de: "Gehaltsverbindlichkeit gegen Erlöse gebucht", fr: "Dette de salaires comptabilisée en produits", sr: "Obaveza za zarade proknjižena na prihod" },
+  { dr: "4500", cr: "6140", en: "Salary liability booked against revenue", de: "Gehaltsverbindlichkeit gegen Erlöse gebucht", fr: "Salaires à payer comptabilisés en produits", sr: "Obaveza za zarade proknjižena na prihod" },
 ];
 interface Anomaly { t?: number; odd?: number; date: number; round?: number; manual?: boolean; rare?: boolean }
 // Each anomaly is built so that it trips a known set of rules. date: day of November 2026.

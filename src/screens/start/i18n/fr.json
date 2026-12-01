@@ -1,20 +1,20 @@
 {
   "title": "Se connecter en tant que",
-  "lead": "Qui êtes-vous ? Choisissez et la démo ouvre votre propre page d’accueil.",
-  "noLogin": "Démo, pas de vraie connexion : ni mot de passe, ni e-mail, noms inventés.",
+  "lead": "Qui êtes-vous ? Choisissez et la démo ouvre votre propre page d’accueil.",
+  "noLogin": "Démo, pas de vraie connexion : ni mot de passe, ni e-mail, noms inventés.",
   "current": "Vous êtes connecté en tant que {{who}}.",
   "continue": "Continuer",
   "deepLinks": "Les liens directs vers un écran ouvrent toujours cet écran sans passer par cette page.",
   "firm": {
     "title": "Cabinet comptable",
-    "sub": "{{firm}} : l’espace de travail des comptables",
-    "pick": "Qui êtes-vous au cabinet ?"
+    "sub": "{{firm}} : l’espace de travail des comptables",
+    "pick": "Qui êtes-vous au cabinet ?"
   },
   "client": {
     "title": "Client",
     "sub": "Une entreprise dont le cabinet tient la comptabilité",
     "company": "Votre entreprise",
-    "person": "Qui êtes-vous chez {{company}} ?",
+    "person": "Qui êtes-vous chez {{company}} ?",
     "role": {
       "admin": "Gérant (admin client)",
       "cfo": "DAF",
@@ -24,18 +24,18 @@
   },
   "admin": {
     "title": "Super-administrateur",
-    "sub": "Gère le système pour le cabinet : utilisateurs, clients et connexions"
+    "sub": "Gère le système pour le cabinet : utilisateurs, clients et connexions"
   },
   "hint": {
     "firm": {
       "accountant": "saisit et comptabilise",
-      "reviewer": "contrôle et valide",
+      "reviewer": "contrôle et approuve",
       "partner": "dirige le cabinet",
-      "cfo": "les finances propres du cabinet : temps et facturation"
+      "cfo": "les finances propres du cabinet : temps et facturation"
     },
     "client": {
-      "admin": "voit tout, valide, gère les utilisateurs",
-      "cfo": "chiffres, validations, tableau de bord DAF",
+      "admin": "voit tout, approuve, gère les utilisateurs",
+      "cfo": "chiffres, approbations, tableau de bord du DAF",
       "user": "tâches et envois"
     },
     "admin": "utilisateurs, clients, connexions, journal"

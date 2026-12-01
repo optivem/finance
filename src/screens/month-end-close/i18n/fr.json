@@ -3,16 +3,16 @@
   "steps": [
     "Clients",
     "Check-list",
-    "Blocages et suggestions de l'IA",
+    "Blocages et suggestions de l’IA",
     "Résultat"
   ],
   "s0Title": "Clôture de novembre 2026 par client",
-  "s0Lead": "Pour chaque client, vous voyez combien de tâches sont terminées, quels blocages freinent la clôture et à quel jour ouvré (WD) le mois se clôture réellement. L'objectif est WD+5, et avant l'automatisation la clôture pouvait atteindre WD+9.",
-  "s0Note": "Situation au 28 nov. 2026. Les jours ouvrés comptent à partir du 1er déc. (WD+1). Les tâches qui relèvent d'autres modules de la démo reprennent leur statut des données de ce module.",
+  "s0Lead": "Pour chaque client, vous voyez combien de tâches sont terminées, quels blocages freinent la clôture et à quel jour ouvré (WD) le mois se clôture réellement. L’objectif est WD+5, et avant l’automatisation la clôture pouvait atteindre WD+9.",
+  "s0Note": "Situation au 28 nov. 2026. Les jours ouvrés comptent à partir du 1er déc. (WD+1). Les tâches qui relèvent d’autres modules de la démo reprennent leur statut des données de ce module.",
   "kTasks": "Tâches terminées",
   "kBlockers": "Blocages ouverts",
   "kForecast": "Dernier client",
-  "kOnTarget": "Clients dans l'objectif",
+  "kOnTarget": "Clients dans l’objectif",
   "ovTitle": "Clients et clôture mensuelle",
   "ovCols": {
     "client": "Client",
@@ -23,19 +23,19 @@
     "status": "Statut"
   },
   "ovStatus": {
-    "track": "Dans l'objectif",
+    "track": "Dans l’objectif",
     "risk": "En retard"
   },
   "openBtn": "Ouvrir la check-list",
   "nextBtn": "Suivant",
   "s1Title": "Check-list de clôture",
-  "s1Lead": "Les tâches sont regroupées par domaine. Chacune a un responsable (rôles fictifs), un jour ouvré d'échéance et un statut. Les tâches d'autres modules renvoient vers ce module.",
+  "s1Lead": "Les tâches sont regroupées par domaine. Chacune a un responsable (rôles fictifs), un jour ouvré d’échéance et un statut. Les tâches d’autres modules renvoient vers ce module.",
   "kBefore": "Avant automatisation",
   "areas": {
     "bank": "Banque",
     "sup": "Fournisseurs",
     "cus": "Clients",
-    "acc": "Régularisations (charges à payer et charges constatées d'avance)",
+    "acc": "Régularisations (charges à payer et charges constatées d’avance)",
     "fa": "Immobilisations et amortissements",
     "vat": "TVA",
     "ic": "Parties liées",
@@ -56,12 +56,12 @@
   },
   "linkOpen": "Ouvrir le module",
   "seeBlocker": "Voir le blocage",
-  "s2Title": "Blocages et suggestions de l'IA, une personne décide",
-  "s2Lead": "L'IA résume chaque blocage et suggère la prochaine étape, avec un motif et un niveau de confiance. La confirmation avance le jour de clôture prévu, le rejet exige un motif. Chaque décision est consignée dans le journal.",
-  "guard": "L'IA ne comptabilise rien et n'envoie rien. Elle suggère une étape, et une personne la confirme ou la rejette.",
+  "s2Title": "Blocages et suggestions de l’IA, une personne décide",
+  "s2Lead": "L’IA résume chaque blocage et suggère la prochaine étape, avec un motif et un niveau de confiance. La confirmation avance le jour de clôture prévu, le rejet exige un motif. Chaque décision est consignée dans le journal.",
+  "guard": "L’IA ne comptabilise rien et n’envoie rien. Elle suggère une étape, et une personne la confirme ou la rejette.",
   "noBlockers": "Aucun blocage ouvert pour ce client.",
-  "allDone": "Chaque blocage a fait l'objet d'une décision.",
-  "lowFlag": "Faible niveau de confiance : une personne doit décider, vérifiez avant de confirmer.",
+  "allDone": "Chaque blocage a fait l’objet d’une décision.",
+  "lowFlag": "Faible niveau de confiance : une personne doit décider, vérifiez avant de confirmer.",
   "taskLabel": "Tâche",
   "nextLabel": "Action suivante suggérée",
   "whyLabel": "Motif",
@@ -74,26 +74,26 @@
   "rejectWhy": "Motif du rejet",
   "rejectPick": "Choisir un motif",
   "rejectReasons": [
-    "Déjà traité en dehors de l'outil",
+    "Déjà traité en dehors de l’outil",
     "Mauvais responsable ou mauvais client",
-    "L'étape suggérée ne convient pas",
-    "Des informations complémentaires sont d'abord nécessaires"
+    "L’étape suggérée ne convient pas",
+    "Des informations complémentaires sont d’abord nécessaires"
   ],
   "rejectGo": "Rejeter la suggestion",
   "confirmed": "Confirmé",
   "pending": "En attente",
-  "rejectedNote": "Suggestion rejetée : le blocage reste ouvert et la prévision ne change pas.",
+  "rejectedNote": "Suggestion rejetée : le blocage reste ouvert et la prévision ne change pas.",
   "logTitle": "Journal des décisions",
-  "logLead": "Chaque confirmation, rejet et annulation est consigné avec l'heure, le client, le blocage, le motif et la prévision avant et après. Les plus récents en premier.",
-  "logEmpty": "Aucune décision pour l'instant.",
+  "logLead": "Chaque confirmation, rejet et annulation est consigné avec l’heure, le client, le blocage, le motif et la prévision avant et après. Les plus récents en premier.",
+  "logEmpty": "Aucune décision pour l’instant.",
   "logAct": {
     "confirmed": "Confirmé",
     "rejected": "Rejeté",
     "undone": "Annulé"
   },
   "by": "Ana Petrović",
-  "s3Title": "Résultat : jours de clôture avant et après",
-  "s3Lead": "Clôture avant automatisation (WD+9) face à la prévision actuelle par client, avec l'objectif WD+5. Le gain mensuel correspond au nombre de jours ouvrés d'avance par client.",
+  "s3Title": "Résultat : jours de clôture avant et après",
+  "s3Lead": "Clôture avant automatisation (WD+9) face à la prévision actuelle par client, avec l’objectif WD+5. Le gain mensuel correspond au nombre de jours ouvrés d’avance par client.",
   "kDecided": "Blocages traités",
   "kAvg": "Prévision moyenne",
   "chartTitle": "Jour de clôture par client",
@@ -116,39 +116,39 @@
     "target": "Objectif"
   },
   "rai": [
-    "L'IA ne comptabilise ni n'envoie de messages, elle suggère seulement la prochaine étape",
+    "L’IA ne comptabilise ni n’envoie de messages, elle suggère seulement la prochaine étape",
     "Chaque suggestion comporte un motif et un niveau de confiance",
-    "Les suggestions dont la confiance est inférieure à 70 % sont signalées",
-    "Le rejet exige un motif, et chaque décision est consignée avec l'utilisateur et l'heure",
-    "Seuls le statut de la tâche, le jour d'échéance et le rôle sont transmis à l'IA, aucune donnée personnelle"
+    "Les suggestions dont la confiance est inférieure à 70 % sont signalées",
+    "Le rejet exige un motif, et chaque décision est consignée avec l’utilisateur et l’heure",
+    "Seuls le statut de la tâche, le jour d’échéance et le rôle sont transmis à l’IA, aucune donnée personnelle"
   ],
   "csvHead": [
-    "time",
+    "heure",
     "client",
-    "blocker",
+    "blocage",
     "suggestion",
-    "confidence",
-    "decision",
-    "reason",
-    "forecast_before",
-    "forecast_after",
-    "user"
+    "niveau_confiance",
+    "décision",
+    "motif",
+    "prévision_avant",
+    "prévision_après",
+    "utilisateur"
   ],
   "help": {
-    "title": "Mode d'emploi",
-    "lead": "Quatre étapes pour parcourir la démo, un aide-mémoire d'une page et des réponses aux questions fréquentes.",
+    "title": "Mode d’emploi",
+    "lead": "Quatre étapes pour parcourir la démo, un aide-mémoire d’une page et des réponses aux questions fréquentes.",
     "steps": [
       {
         "t": "Consulter les clients",
-        "d": "Pour chaque client, vous voyez l'avancement, les blocages ouverts et le jour de clôture prévu par rapport à l'objectif WD+5."
+        "d": "Pour chaque client, vous voyez l’avancement, les blocages ouverts et le jour de clôture prévu par rapport à l’objectif WD+5."
       },
       {
         "t": "Ouvrir la check-list",
-        "d": "Les tâches sont regroupées par domaine. Les tâches d'autres modules disposent d'un bouton qui ouvre ce module."
+        "d": "Les tâches sont regroupées par domaine. Les tâches d’autres modules disposent d’un bouton qui ouvre ce module."
       },
       {
         "t": "Décider sur les blocages",
-        "d": "Lisez le résumé, le motif et le niveau de confiance, puis confirmez ou rejetez l'étape suggérée."
+        "d": "Lisez le résumé, le motif et le niveau de confiance, puis confirmez ou rejetez l’étape suggérée."
       },
       {
         "t": "Vérifier le résultat et exporter",
@@ -156,41 +156,41 @@
       }
     ],
     "cheat": [
-      "L'objectif est une clôture à WD+5, et avant l'automatisation elle pouvait atteindre WD+9.",
-      "La prévision correspond à une base de 4 jours plus les jours qu'ajoutent les blocages ouverts.",
+      "L’objectif est une clôture à WD+5, et avant l’automatisation elle pouvait atteindre WD+9.",
+      "La prévision correspond à une base de 4 jours plus les jours qu’ajoutent les blocages ouverts.",
       "Confirmer une suggestion retire le blocage de la prévision, la rejeter le conserve.",
-      "Un niveau de confiance inférieur à 70 % signifie qu'une personne doit vérifier attentivement.",
+      "Un niveau de confiance inférieur à 70 % signifie qu’une personne doit vérifier attentivement.",
       "Annuler remet le blocage en attente et est également consigné.",
-      "Export CSV : point-virgule, UTF-8, s'ouvre dans Excel."
+      "Export CSV : point-virgule, UTF-8, s’ouvre dans Excel."
     ],
     "faq": [
       {
-        "q": "Que faire si je ne suis pas d'accord avec une suggestion ?",
+        "q": "Que faire si je ne suis pas d’accord avec une suggestion ?",
         "a": "Rejetez-la et choisissez un motif. Le blocage reste ouvert et vous le résolvez à la main."
       },
       {
-        "q": "L'IA envoie-t-elle des messages au client de sa propre initiative ?",
-        "a": "Non. L'IA se contente de suggérer une étape, par exemple relancer le client. Une personne envoie le message."
+        "q": "L’IA envoie-t-elle des messages au client de sa propre initiative ?",
+        "a": "Non. L’IA se contente de suggérer une étape, par exemple relancer le client. Une personne envoie le message."
       },
       {
-        "q": "D'où viennent les statuts de la banque, des factures et de la TVA ?",
-        "a": "Des données des modules Rapprochement bancaire, Factures fournisseurs et Préparation TVA, afin que l'histoire reste la même."
+        "q": "D’où viennent les statuts de la banque, des factures et de la TVA ?",
+        "a": "Des données des modules Rapprochement bancaire, Factures fournisseurs et Préparation TVA, afin que l’histoire reste la même."
       },
       {
-        "q": "Où puis-je voir qui a décidé quoi ?",
-        "a": "Dans le journal des décisions aux étapes 3 et 4. Les mêmes données figurent dans l'export CSV."
+        "q": "Où puis-je voir qui a décidé quoi ?",
+        "a": "Dans le journal des décisions aux étapes 3 et 4. Les mêmes données figurent dans l’export CSV."
       }
     ]
   },
   "wd": "WD+{{n}}",
   "impact": "Si vous confirmez, la clôture prévue passe de {{from}} à {{to}}.",
-  "impactAfter": "Clôture prévue pour ce client : {{day}}.",
+  "impactAfter": "Clôture prévue pour ce client : {{day}}.",
   "forecastChange": "prévision {{from}} → {{to}}",
-  "perMonth": "{{n}} jours ouvrés d'avance au total sur six clients ce mois-ci.",
+  "perMonth": "{{n}} jours ouvrés d’avance au total sur six clients ce mois-ci.",
   "daysUnit_one": "{{count}} jour",
   "daysUnit_other": "{{count}} jours",
-  "insCloseText": "{{onTarget}} clients sur 6 devraient clôturer dans l'objectif WD+5, et le dernier client clôture à {{latest}}. Cela représente {{saved}} jours ouvrés gagnés par rapport à WD+9.",
-  "insBlockText": "Il y a {{open}} blocages ouverts, dont {{pending}} attendent encore la décision d'une personne.",
+  "insCloseText": "{{onTarget}} clients sur 6 devraient clôturer dans l’objectif WD+5, et le dernier client clôture à {{latest}}. Cela représente {{saved}} jours ouvrés gagnés par rapport à WD+9.",
+  "insBlockText": "Il y a {{open}} blocages ouverts, dont {{pending}} attendent encore la décision d’une personne.",
   "tasks": {
     "b1": "Rapprocher les relevés bancaires",
     "b2": "Comptabiliser les frais et intérêts bancaires",
@@ -199,10 +199,10 @@
     "u1": "Rapprocher les paiements clients des factures ouvertes",
     "u2": "Examiner les créances échues et les créances irrécouvrables",
     "a1": "Comptabiliser les estimations de charges à payer pour les factures manquantes",
-    "a2": "Reprendre les charges constatées d'avance et les régularisations",
-    "f1": "Lancer l'amortissement mensuel",
-    "f2": "Enregistrer les acquisitions et cessions d'immobilisations",
-    "v1": "Préparation TVA : SEF par rapport au grand livre",
+    "a2": "Reprendre les charges constatées d’avance et les régularisations",
+    "f1": "Lancer l’amortissement mensuel",
+    "f2": "Enregistrer les acquisitions et cessions d’immobilisations",
+    "v1": "Préparation de la TVA : SEF par rapport au grand livre",
     "v2": "Préparer le projet de POPDV",
     "i1": "Confirmer les soldes avec les parties liées",
     "r1": "Examiner la balance et la valider",
@@ -217,53 +217,53 @@
   "blockers": {
     "bank_wait": {
       "title": "Relevé bancaire non reçu",
-      "next": "Demandez au client de télécharger le relevé depuis la banque en ligne et de l'importer.",
-      "why": "La banque n'a pas fourni le relevé. C'est le même client qui attend le relevé dans le rapprochement bancaire.",
-      "summary": "Le relevé de novembre de {{bank}} n'est pas arrivé, le rapprochement ne peut donc pas commencer."
+      "next": "Demandez au client de télécharger le relevé depuis la banque en ligne et de l’importer.",
+      "why": "La banque n’a pas fourni le relevé. C’est le même client qui attend le relevé dans le rapprochement bancaire.",
+      "summary": "Le relevé de novembre de {{bank}} n’est pas arrivé, le rapprochement ne peut donc pas commencer."
     },
     "bank_open": {
       "title": "Nombreux éléments bancaires ouverts",
-      "next": "Réaffectez la moitié des éléments ouverts à un second comptable.",
-      "why": "Ce client a le relevé le plus volumineux (118 transactions). Deux personnes apurent les éléments ouverts en une journée.",
-      "summary": "{{n}} éléments bancaires restent ouverts après le rapprochement, plus qu'une personne n'en apure d'ici WD+3."
+      "next": "Réaffectez la moitié des postes ouverts à un second comptable.",
+      "why": "Ce client a le relevé le plus volumineux (118 transactions). Deux personnes apurent les postes ouverts en une journée.",
+      "summary": "{{n}} éléments bancaires restent ouverts après le rapprochement, plus qu’une personne n’en apure d’ici WD+3."
     },
     "si_client": {
       "title": "Factures en attente du client",
       "next": "Envoyez au client un rappel avec la liste des éléments manquants.",
-      "why": "Dans les factures fournisseurs, l'élément figure sur la liste manuelle avec le client comme responsable, et le client n'a pas encore répondu.",
+      "why": "Dans les factures fournisseurs, l’élément figure sur la liste manuelle avec le client comme responsable, et le client n’a pas encore répondu.",
       "summary_one": "{{count}} facture fournisseur attend un justificatif ou un centre de coûts de la part du client.",
       "summary_other": "{{count}} factures fournisseurs attendent un justificatif ou un centre de coûts de la part du client."
     },
     "si_advisor": {
       "title": "Facture en attente du conseiller fiscal",
-      "next": "Demandez l'avis du conseiller fiscal d'ici WD+2.",
-      "why": "Dans les factures fournisseurs, l'élément figure sur la liste manuelle avec le conseiller fiscal comme responsable. Le délai de réponse habituel du conseiller est de deux jours, le niveau de confiance n'est donc que moyen.",
-      "summary": "Une facture fournisseur attend l'avis du conseiller fiscal du client."
+      "next": "Demandez l’avis du conseiller fiscal d’ici WD+2.",
+      "why": "Dans les factures fournisseurs, l’élément figure sur la liste manuelle avec le conseiller fiscal comme responsable. Le délai de réponse habituel du conseiller est de deux jours, le niveau de confiance n’est donc que moyen.",
+      "summary": "Une facture fournisseur attend l’avis du conseiller fiscal du client."
     },
     "vat_low": {
       "title": "Les écarts de TVA nécessitent un comptable senior",
       "next": "Réaffectez la revue de la TVA au comptable senior.",
-      "why": "Dans la préparation TVA, ces écarts sont signalés avec un faible niveau de confiance, par exemple le fait générateur ou un doublon possible. L'IA ne peut pas les trancher seule.",
-      "summary_one": "{{count}} écart de TVA a un niveau de confiance de l'IA inférieur à 70 % et nécessite la décision d'une personne avant la déclaration.",
-      "summary_other": "{{count}} écarts de TVA ont un niveau de confiance de l'IA inférieur à 70 % et nécessitent la décision d'une personne avant la déclaration."
+      "why": "Dans la préparation TVA, ces écarts sont signalés avec un faible niveau de confiance, par exemple le fait générateur ou un doublon possible. L’IA ne peut pas les trancher seule.",
+      "summary_one": "{{count}} écart de TVA a un niveau de confiance de l’IA inférieur à 70 % et nécessite la décision d’une personne avant la déclaration.",
+      "summary_other": "{{count}} écarts de TVA ont un niveau de confiance de l’IA inférieur à 70 % et nécessitent la décision d’une personne avant la déclaration."
     },
     "accrual": {
       "title": "Utilisation du réseau pas encore facturée",
-      "next": "Préparez un projet de charge à payer de 1 380 000 RSD (octobre plus 2 %). Une personne le comptabilise.",
-      "why": "Le même fournisseur a facturé 3 à 6 jours après la fin du mois lors de chacun des quatre derniers mois, l'estimation est donc fiable mais pas exacte.",
-      "summary": "La facture d'utilisation du réseau de novembre n'est pas arrivée. La facture d'octobre s'élevait à 1 350 000 RSD."
+      "next": "Préparez un projet de charge à payer de 1 380 000 RSD (octobre plus 2 %). Une personne le comptabilise.",
+      "why": "Le même fournisseur a facturé 3 à 6 jours après la fin du mois lors de chacun des quatre derniers mois, l’estimation est donc fiable mais pas exacte.",
+      "summary": "La facture d’utilisation du réseau de novembre n’est pas arrivée. La facture d’octobre s’élevait à 1 350 000 RSD."
     },
     "ic": {
       "title": "Écart de solde avec une partie liée",
       "next": "Demandez à la contrepartie sa confirmation de solde.",
-      "why": "Les dates de comptabilisation diffèrent des deux côtés. L'IA ne peut pas dire quel côté est erroné, le niveau de confiance est donc faible.",
-      "summary": "Le solde avec une société sœur diffère de 240 000 RSD. La contrepartie n'a pas confirmé son côté."
+      "why": "Les dates de comptabilisation diffèrent des deux côtés. L’IA ne peut pas dire quel côté est erroné, le niveau de confiance est donc faible.",
+      "summary": "Le solde avec une société sœur diffère de 240 000 RSD. La contrepartie n’a pas confirmé son côté."
     },
     "fa": {
-      "title": "Le calcul des amortissements n'a pas de responsable",
+      "title": "Le calcul des amortissements n’a pas de responsable",
       "next": "Réaffectez le calcul des amortissements au comptable B.",
-      "why": "Le comptable B a effectué l'amortissement pour un autre client le mois dernier et le registre des immobilisations est complet dans le dossier partagé.",
-      "summary": "Le responsable du calcul des amortissements est en congé jusqu'à WD+4, et le calcul est dû à WD+5."
+      "why": "Le comptable B a effectué l’amortissement pour un autre client le mois dernier et le registre des immobilisations est complet dans le dossier partagé.",
+      "summary": "Le responsable du calcul des amortissements est en congé jusqu’à WD+4, et le calcul est dû à WD+5."
     }
   },
   "kSaved": "Jours ouvrés gagnés",

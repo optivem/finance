@@ -6,7 +6,7 @@
     "Vérifier et envoyer",
     "Résultat"
   ],
-  "s1Title": "Qui doit de l'argent à nos clients",
+  "s1Title": "Qui doit de l’argent à nos clients",
   "s1Lead": "Factures de vente ouvertes des clients du cabinet au 30 novembre 2026, triées par ancienneté. Le logiciel repère chaque matin celles qui sont en retard.",
   "kOpen": "Factures ouvertes",
   "kOverdueN": "Factures en retard",
@@ -14,7 +14,7 @@
   "kCustomers": "Débiteurs",
   "kOldest": "Plus ancienne (jours)",
   "ageTitle": "Balance âgée",
-  "ageLead": "Montants en RSD ; factures en EUR au taux de démonstration de {{rate}} RSD.",
+  "ageLead": "Montants en RSD ; factures en EUR au taux de démonstration de {{rate}} RSD.",
   "bucket": {
     "notDue": "Pas encore échue",
     "d1": "1 à 15 jours",
@@ -47,7 +47,7 @@
     "paused": "Débiteur en pause"
   },
   "stage": {
-    "friendly": "Rappel amical",
+    "friendly": "Relance amiable",
     "first": "Première relance",
     "final": "Dernière relance"
   },
@@ -60,26 +60,26 @@
   "more": "Un jour plus tard",
   "resetStages": "Revenir aux jours par défaut",
   "stageDesc": {
-    "friendly": "Un message court et courtois : le paiement a peut-être simplement été oublié.",
-    "first": "La relance formelle : le montant, l'échéance et un nouveau délai de 8 jours.",
+    "friendly": "Un message court et courtois : le paiement a peut-être simplement été oublié.",
+    "first": "La relance formelle : le montant, l’échéance et un nouveau délai de 8 jours.",
     "final": "La dernière relance avant une action en justice, avec les intérêts légaux de retard calculés à ce jour."
   },
-  "stageCount_one": "{{count}} facture aujourd'hui",
-  "stageCount_other": "{{count}} factures aujourd'hui",
+  "stageCount_one": "{{count}} facture aujourd’hui",
+  "stageCount_other": "{{count}} factures aujourd’hui",
   "rateTitle": "Intérêts légaux de retard",
-  "rateText": "Taux de référence {{ref}} % + {{margin}} points = {{rate}} % par an, intérêts simples par jour de retard.",
-  "rateNote": "Taux de démonstration : vérifiez le droit en vigueur avant tout usage réel. La règle provient du jeu de règles du pays du client qui a émis la facture.",
+  "rateText": "Taux de référence {{ref}} % + {{margin}} points = {{rate}} % par an, intérêts simples par jour de retard.",
+  "rateNote": "Taux de démonstration : vérifiez le droit en vigueur avant tout usage réel. La règle provient du jeu de règles du pays du client qui a émis la facture.",
   "demoRate": "Taux de démonstration",
   "autoTitle": "Ignorées automatiquement",
   "autoRules": [
-    "Le débiteur conteste la facture : aucune relance tant que le litige n'est pas réglé.",
-    "Le débiteur a un échéancier convenu : c'est l'échéancier qui s'applique.",
-    "Moins de jours de retard que le premier niveau : trop tôt pour une relance."
+    "Le débiteur conteste la facture : aucune relance tant que le litige n’est pas réglé.",
+    "Le débiteur a un échéancier convenu : c’est l’échéancier qui s’applique.",
+    "Moins de jours de retard que le premier niveau : trop tôt pour une relance."
   ],
   "nextBtn": "Vérifier les relances",
   "s3Title": "Vérifier et envoyer",
-  "s3Lead": "L'IA rédige chaque relance dans la langue du débiteur. Lisez-la, puis envoyez, ignorez ou mettez le débiteur en pause.",
-  "guard": "L'IA rédige et propose ; rien ne part sans l'accord d'une personne. L'envoi est simulé : aucun e-mail ne quitte la démo.",
+  "s3Lead": "L’IA rédige chaque relance dans la langue du débiteur. Lisez-la, puis envoyez, ignorez ou mettez le débiteur en pause.",
+  "guard": "L’IA rédige et propose ; rien ne part sans l’accord d’une personne. L’envoi est simulé : aucun e-mail ne quitte la démo.",
   "kSent": "Relances envoyées",
   "kSentSub": "{{n}} envoyées · {{c}} débiteurs",
   "kExpected": "Attendu sous 14 jours (RSD)",
@@ -89,7 +89,7 @@
   "skipBtn": "Ignorer",
   "pauseBtn": "Mettre en pause",
   "resumeBtn": "Reprendre les relances",
-  "skipWhy": "Pourquoi ignorer cette relance ?",
+  "skipWhy": "Pourquoi ignorer cette relance ?",
   "skipPick": "Choisissez un motif",
   "skipGo": "Ignorer la relance",
   "skip": {
@@ -99,18 +99,18 @@
     "paid": "Déjà payée, pas encore sur le relevé",
     "other": "Autre motif"
   },
-  "why": "{{days}} jours de retard ; ce niveau commence au jour {{from}}.",
+  "why": "{{days}} jours de retard ; ce niveau commence au jour {{from}}.",
   "dueLine": "Échéance {{due}} · {{days}} jours de retard",
-  "interestLine": "Intérêts de retard à ce jour : {{amount}}",
-  "draftBy": "Brouillon de l'IA",
-  "previewTitle": "Aperçu de l'e-mail · {{lang}}",
+  "interestLine": "Intérêts de retard à ce jour : {{amount}}",
+  "draftBy": "Brouillon de l’IA",
+  "previewTitle": "Aperçu de l’e-mail · {{lang}}",
   "to": "À",
   "subject": "Objet",
   "pausedNote": "Toutes les relances à ce débiteur sont suspendues.",
   "allDone": "Chaque relance proposée a été décidée.",
   "toResult": "Voir le résultat",
   "autoListTitle": "Ignorées automatiquement",
-  "autoListLead": "Aucune relance n'est proposée pour ces factures ; le motif est affiché.",
+  "autoListLead": "Aucune relance n’est proposée pour ces factures ; le motif est affiché.",
   "waitTitle": "Pas encore de relance",
   "waitLead": "Pas encore échues, ou trop peu de jours de retard pour le premier niveau.",
   "langName": {
@@ -122,10 +122,10 @@
   "s4Title": "Résultat de la campagne",
   "s4Lead": "Ce qui est parti, ce qui a été retenu et ce qui devrait arriver sur le compte bancaire.",
   "perStageTitle": "Relances par niveau",
-  "expectedNote": "Les encaissements attendus supposent que {{f}} % des rappels amicaux, {{s}} % des premières et {{l}} % des dernières relances sont payés sous 14 jours (chiffres de démonstration).",
+  "expectedNote": "Les encaissements attendus supposent que {{f}} % des relances amiables, {{s}} % des premières et {{l}} % des dernières relances sont payés sous 14 jours (chiffres de démonstration).",
   "auditTitle": "Journal des décisions",
-  "auditLead": "Chaque relance envoyée, ignorée ou mise en pause, chaque annulation et chaque modification des niveaux, avec l'heure et l'utilisateur.",
-  "auditEmpty": "Aucune décision pour l'instant.",
+  "auditLead": "Chaque relance envoyée, ignorée ou mise en pause, chaque annulation et chaque modification des niveaux, avec l’heure et l’utilisateur.",
+  "auditEmpty": "Aucune décision pour l’instant.",
   "audit": {
     "sent": "Envoyée",
     "skipped": "Ignorée",
@@ -141,35 +141,35 @@
   "system": "Système",
   "raiTitle": "IA responsable",
   "rai": [
-    "L'IA rédige le texte et propose le niveau ; une personne envoie chaque relance.",
+    "L’IA rédige le texte et propose le niveau ; une personne envoie chaque relance.",
     "Le niveau suit des règles fixes (jours de retard), affichées sur chaque carte.",
     "Les factures contestées et les échéanciers ne sont jamais relancés automatiquement.",
     "Chaque décision et chaque modification des règles figurent dans le journal des décisions."
   ],
   "data": {
     "notes": {
-      "i05": "Le débiteur a promis un paiement fin octobre dans une réponse du 2 octobre. Vérifiez si un échéancier a été convenu avant d'envoyer une dernière relance.",
+      "i05": "Le débiteur a promis un paiement fin octobre dans une réponse du 2 octobre. Vérifiez si un échéancier a été convenu avant d’envoyer une dernière relance.",
       "i12": "Le même débiteur a aussi une facture plus récente dans cette campagne. Envisagez un appel plutôt que deux courriers."
     }
   },
   "mail": {
     "friendly": {
-      "subject": "Rappel amical : facture {{number}}",
-      "body": "Madame, Monsieur,\n\nSauf erreur de notre part, la facture {{number}} d'un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Si vous avez déjà effectué le paiement, nous vous prions de ne pas tenir compte de ce message.\n\nDans le cas contraire, nous vous serions reconnaissants de bien vouloir procéder au règlement dans les prochains jours.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
+      "subject": "Relance amiable : facture {{number}}",
+      "body": "Madame, Monsieur,\n\nSauf erreur de notre part, la facture {{number}} d’un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Si vous avez déjà effectué le paiement, nous vous prions de ne pas tenir compte de ce message.\n\nDans le cas contraire, nous vous serions reconnaissants de bien vouloir procéder au règlement dans les prochains jours.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
     },
     "first": {
-      "subject": "Relance de paiement : facture {{number}}",
-      "body": "Madame, Monsieur,\n\nLa facture {{number}} d'un montant de {{amount}} était payable le {{due}} et présente aujourd'hui {{days}} jours de retard. Nous vous prions de bien vouloir régler la totalité du montant au plus tard le {{deadline}}.\n\nSi la facture pose un problème, merci de nous en informer afin que nous puissions le résoudre.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
+      "subject": "Relance de paiement : facture {{number}}",
+      "body": "Madame, Monsieur,\n\nLa facture {{number}} d’un montant de {{amount}} était payable le {{due}} et présente aujourd’hui {{days}} jours de retard. Nous vous prions de bien vouloir régler la totalité du montant au plus tard le {{deadline}}.\n\nSi la facture pose un problème, merci de nous en informer afin que nous puissions le résoudre.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
     },
     "final": {
-      "subject": "Dernière relance avant action en justice : facture {{number}}",
-      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d'un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} % par an).{{feeLine}}\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
+      "subject": "Dernière relance avant action en justice : facture {{number}}",
+      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d’un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} % par an).{{feeLine}}\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
     },
     "fee": "Une indemnité forfaitaire pour frais de recouvrement de {{fee}} est également due."
   },
   "help": {
-    "title": "Mode d'emploi : relances de paiement",
-    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : relances de paiement",
+    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
       {
         "t": "Voir qui doit quoi",
@@ -181,16 +181,16 @@
       },
       {
         "t": "Vérifier et envoyer",
-        "d": "Lisez l'e-mail dans la langue du débiteur, puis approuvez et envoyez, ignorez avec un motif ou mettez le débiteur en pause."
+        "d": "Lisez l’e-mail dans la langue du débiteur, puis approuvez et envoyez, ignorez avec un motif ou mettez le débiteur en pause."
       },
       {
         "t": "Voir le résultat et exporter",
-        "d": "Consultez les indicateurs et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
+        "d": "Consultez les indicateurs et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
       }
     ],
     "cheat": [
       [
-        "Rappel amical",
+        "Relance amiable",
         "à partir du 3e jour de retard (par défaut)"
       ],
       [
@@ -211,24 +211,24 @@
       ],
       [
         "Annuler",
-        "remet la facture dans la liste ; l'annulation est consignée"
+        "remet la facture dans la liste ; l’annulation est consignée"
       ]
     ],
     "faq": [
       {
-        "q": "Un e-mail part-il vraiment ?",
-        "a": "Non. L'envoi est simulé : la relance est marquée comme envoyée et inscrite au journal des décisions."
+        "q": "Un e-mail part-il vraiment ?",
+        "a": "Non. L’envoi est simulé : la relance est marquée comme envoyée et inscrite au journal des décisions."
       },
       {
-        "q": "Pourquoi une facture manque-t-elle à la vérification ?",
-        "a": "Elle n'est pas encore échue, a trop peu de jours de retard, est contestée ou couverte par un échéancier. Elle figure sous la vérification avec le motif."
+        "q": "Pourquoi une facture manque-t-elle à la vérification ?",
+        "a": "Elle n’est pas encore échue, a trop peu de jours de retard, est contestée ou couverte par un échéancier. Elle figure sous la vérification avec le motif."
       },
       {
-        "q": "Comment les intérêts de retard sont-ils calculés ?",
-        "a": "Montant × taux annuel × jours de retard / 365. Le taux provient du jeu de règles du pays du client (Serbie : taux de référence + 8 points, taux de démonstration) ; vérifiez le taux en vigueur avant tout usage réel."
+        "q": "Comment les intérêts de retard sont-ils calculés ?",
+        "a": "Montant × taux annuel × jours de retard / 365. Le taux provient du jeu de règles du pays du client (Serbie : taux de référence + 8 points, taux de démonstration) ; vérifiez le taux en vigueur avant tout usage réel."
       },
       {
-        "q": "Dans quelle langue le débiteur reçoit-il la relance ?",
+        "q": "Dans quelle langue le débiteur reçoit-il la relance ?",
         "a": "Dans sa propre langue (anglais, allemand, français ou serbe), quelle que soit la langue de votre écran."
       }
     ]
@@ -236,7 +236,7 @@
   "countryLabel": "Règles du pays des clients",
   "countryTitle": "Règles du pays",
   "feeText": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
-  "feeLine": "Indemnité forfaitaire : {{amount}}",
+  "feeLine": "Indemnité forfaitaire : {{amount}}",
   "clientApproved": "Approuvé par le client",
   "from": "De"
 }

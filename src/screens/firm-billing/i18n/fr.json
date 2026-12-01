@@ -1,19 +1,19 @@
 {
   "appName": "Temps et facturation du cabinet",
   "steps": ["Vue du cabinet", "Temps et heures supplémentaires", "Facturation du mois", "Journal et export"],
-  "money": "{{v}} RSD",
+  "money": "{{v}} RSD",
   "hours": "{{v}} h",
   "hoursOf": "{{a}} sur {{b}} h",
   "perHour": "{{v}}/h",
   "actor": {
-    "visitor": "Non connecté : vous agissez en tant qu’associée, {{name}}, et pouvez tout faire ici. Connectez-vous en tant que DAF du cabinet pour voir cet écran comme sa page d’accueil.",
-    "cfo": "Vous êtes le DAF du cabinet : ceci est votre page d’accueil. Vous lancez la facturation ; les heures supplémentaires ne sont facturées qu’une fois approuvées par une associée ({{partner}}).",
-    "partner": "Vous êtes associée : vous approuvez les heures supplémentaires et pouvez lancer la facturation.",
-    "viewOnly": "Lecture seule : la facturation est lancée par le DAF du cabinet ou un associé, et seul un associé approuve les heures supplémentaires."
+    "visitor": "Non connecté : vous agissez en tant qu’associée, {{name}}, et pouvez tout faire ici. Connectez-vous en tant que DAF du cabinet pour voir cet écran comme sa page d’accueil.",
+    "cfo": "Vous êtes le DAF du cabinet : ceci est votre page d’accueil. Vous lancez la facturation ; les heures supplémentaires ne sont facturées qu’une fois approuvées par une associée ({{partner}}).",
+    "partner": "Vous êtes associée : vous approuvez les heures supplémentaires et pouvez lancer la facturation.",
+    "viewOnly": "Lecture seule : la facturation est lancée par le DAF du cabinet ou un associé, et seul un associé approuve les heures supplémentaires."
   },
-  "trendLabel": "Marge, 6 derniers mois : {{list}}",
+  "trendLabel": "Marge, 6 derniers mois : {{list}}",
   "s1Title": "Le mois du cabinet",
-  "s1Lead": "{{month}} : chiffre d’affaires, honoraires face au coût des heures par client, heures non facturées, taux d’occupation et qui doit de l’argent au cabinet.",
+  "s1Lead": "{{month}} : chiffre d’affaires, honoraires face au coût des heures par client, heures non facturées, taux d’occupation et qui doit de l’argent au cabinet.",
   "k": {
     "revenueMonth": "Chiffre d’affaires du mois (factures approuvées)",
     "vsPrev": "vs octobre",
@@ -28,7 +28,7 @@
   },
   "profitTitle": "Honoraires face au coût des heures, par client",
   "profitLead": "Honoraires = les honoraires mensuels fixes de l’offre de services du client plus les heures supplémentaires approuvées. Coût = les heures de chaque personne à ce qu’une heure coûte au cabinet. Les heures sont celles du bandeau clients.",
-  "profitNote": "Montants hors TVA ({{pct}} % s’ajoutent sur la facture). La tendance montre la marge de juin à novembre ; la dernière barre est ce mois-ci.",
+  "profitNote": "Montants hors TVA ({{pct}} % s’ajoutent sur la facture). La tendance montre la marge de juin à novembre ; la dernière barre est ce mois-ci.",
   "cols": {
     "client": "Client",
     "margin": "Marge",
@@ -53,7 +53,7 @@
     "within": "Dans le budget"
   },
   "recTitle": "Qui doit de l’argent au cabinet",
-  "recLead": "Factures ouvertes du cabinet à ses propres clients : {{total}} au total, dont {{overdue}} en retard ({{n}}).",
+  "recLead": "Factures ouvertes du cabinet à ses propres clients : {{total}} au total, dont {{overdue}} en retard ({{n}}).",
   "overdueDays_one": "en retard de {{count}} jour",
   "overdueDays_other": "en retard de {{count}} jours",
   "notDue_one": "échéance dans {{count}} jour",
@@ -61,13 +61,13 @@
   "recFresh": "ce mois-ci, pas encore échue",
   "remQueued": "Dans la série de relances",
   "remAdd": "Ajouter à la série de relances",
-  "remSim": "Les relances aux propres clients du cabinet suivent les mêmes étapes que les relances des clients (brouillon, approbation, envoi ; simulé, rien n’est envoyé).",
+  "remSim": "Les relances aux propres clients du cabinet suivent les mêmes étapes que les relances des clients (brouillon, approbation, envoi ; simulé, rien n’est envoyé).",
   "remLink": "Ouvrir les relances de paiement →",
   "toTime": "Temps et heures supplémentaires →",
   "s2Title": "Temps par client et par personne",
   "s2Lead": "Les heures de ce mois, réparties entre les personnes qui ont fait le travail, et les heures supplémentaires en attente de facturation.",
   "perClient": "Par client",
-  "perClientLead": "Les mêmes heures que le bandeau clients en haut de chaque écran ; la comptable responsable du client a les heures que les autres n’ont pas faites.",
+  "perClientLead": "Les mêmes heures que le bandeau clients en haut de chaque écran ; la comptable responsable du client a les heures que les autres n’ont pas faites.",
   "perPerson": "Par personne",
   "staff": {
     "partner": "Associée",
@@ -75,17 +75,17 @@
     "accountant": "Comptable",
     "junior": "Comptable junior"
   },
-  "utilNote": "Taux d’occupation = {{h}} h saisies sur le travail client ÷ {{c}} h prévues pour ces clients = {{pct}} %.",
+  "utilNote": "Taux d’occupation = {{h}} h saisies sur le travail client ÷ {{c}} h prévues pour ces clients = {{pct}} %.",
   "extraTitle": "Heures supplémentaires",
-  "extraLead": "Le travail hors du périmètre convenu, et le travail mensuel au-delà des heures convenues, est facturé au taux horaire du client. Une associée ({{partner}}) l’approuve d’abord ; d’ici là, rien n’est facturé.",
-  "extraBlocked": "Seul un associé peut approuver des heures supplémentaires. Demandez à {{partner}} ; les boutons restent grisés pour votre rôle.",
+  "extraLead": "Le travail hors du périmètre convenu, et le travail mensuel au-delà des heures convenues, est facturé au taux horaire du client. Une associée ({{partner}}) l’approuve d’abord ; d’ici là, rien n’est facturé.",
+  "extraBlocked": "Seul un associé peut approuver des heures supplémentaires. Demandez à {{partner}} ; les boutons restent grisés pour votre rôle.",
   "extraCalc": "{{h}} h × {{rate}} = {{amount}}",
   "xst": {
     "pending": "En attente d’un associé",
     "approved": "Approuvées pour facturation",
     "rejected": "Non facturées (passées en perte)"
   },
-  "extraLocked": "La facture de ce client est déjà envoyée : un changement passe à la facturation suivante.",
+  "extraLocked": "La facture de ce client est déjà envoyée : un changement passe à la facturation suivante.",
   "xApprove": "Approuver pour facturation",
   "xReject": "Ne pas facturer",
   "check": {
@@ -94,7 +94,7 @@
     "amount_range": "Le montant est hors de la plage autorisée.",
     "amountExpected": "Un montant en RSD hors TVA, de 1 à {{max}}, chiffres uniquement, par exemple {{example}}.",
     "reasonShort": "Le motif est trop court ({{len}} caractères, au moins {{min}}).",
-    "reasonExpected": "Au moins {{min}} caractères qui disent pourquoi, par exemple « Remise convenue avec le gérant pour la basse saison »."
+    "reasonExpected": "Au moins {{min}} caractères qui disent pourquoi, par exemple « Remise convenue avec le gérant pour la basse saison »."
   },
   "pv": {
     "to": "Facture à {{name}}",
@@ -103,9 +103,9 @@
     "date": "Date",
     "due": "Échéance",
     "net": "Total hors TVA",
-    "vat": "TVA {{pct}} %",
+    "vat": "TVA {{pct}} %",
     "total": "Total à payer",
-    "sefSent": "Envoyée via SEF (simulé) : rien n’a quitté votre navigateur.",
+    "sefSent": "Envoyée via SEF (simulé) : rien n’a quitté votre navigateur.",
     "sefWill": "À l’approbation, cette facture est envoyée via SEF (simulé).",
     "mail": "À l’approbation, cette facture est envoyée par e-mail (simulé)."
   },
@@ -115,12 +115,12 @@
     "adj": "Ajustement"
   },
   "invLine": "{{net}} HT · {{gross}} TTC",
-  "pendingExtra": "{{h}} h de travail supplémentaire attendent {{partner}} : pas sur cette facture avant approbation.",
-  "pendingLater": "{{h}} h de travail supplémentaire encore en attente : facturées lors d’une facturation ultérieure une fois approuvées.",
-  "heldBy": "Suspendue ({{name}}) : {{reason}}",
+  "pendingExtra": "{{h}} h de travail supplémentaire attendent {{partner}} : pas sur cette facture avant approbation.",
+  "pendingLater": "{{h}} h de travail supplémentaire encore en attente : facturées lors d’une facturation ultérieure une fois approuvées.",
+  "heldBy": "Suspendue ({{name}}) : {{reason}}",
   "sentSef": "Approuvée par {{name}} et envoyée via SEF (simulé)",
   "sentMail": "Approuvée par {{name}} et envoyée par e-mail (simulé)",
-  "adjusted": "Ajustée de {{from}} à {{to}} : {{reason}}",
+  "adjusted": "Ajustée de {{from}} à {{to}} : {{reason}}",
   "ist": {
     "ready": "Prête",
     "approved": "Envoyée",
@@ -133,16 +133,16 @@
   "hold": "Suspendre",
   "release": "Libérer",
   "adjUndo": "Retirer l’ajustement",
-  "simSend": "Simulé : l’envoi via SEF est une démo, rien ne quitte votre navigateur.",
-  "undoNote": "Annuler n’existe que dans la démo : une facture réellement envoyée demanderait un avoir.",
+  "simSend": "Simulé : l’envoi via SEF est une démo, rien ne quitte votre navigateur.",
+  "undoNote": "Annuler n’existe que dans la démo : une facture réellement envoyée demanderait un avoir.",
   "adjAmount": "Nouveau montant hors TVA (RSD)",
-  "adjHint": "Proposé : {{proposed}}.",
+  "adjHint": "Proposé : {{proposed}}.",
   "adjReason": "Motif de l’ajustement",
   "holdReason": "Motif de la suspension",
   "adjSave": "Enregistrer l’ajustement",
   "holdSave": "Suspendre la facture",
   "s3Title": "Facturation du mois",
-  "s3Lead": "Une facture proposée par client pour {{month}} : les honoraires fixes plus les heures supplémentaires approuvées. Aperçu, puis approuver, ajuster ou suspendre.",
+  "s3Lead": "Une facture proposée par client pour {{month}} : les honoraires fixes plus les heures supplémentaires approuvées. Aperçu, puis approuver, ajuster ou suspendre.",
   "approveAll_one": "Approuver et envoyer {{count}} facture prête",
   "approveAll_many": "Approuver et envoyer {{count}} factures prêtes",
   "approveAll_other": "Approuver et envoyer {{count}} factures prêtes",
@@ -167,7 +167,7 @@
   "auditEmpty": "Aucune décision pour l’instant.",
   "rulesTitle": "Comment les chiffres sont calculés",
   "rules": [
-    "Les heures par client sont celles du bandeau clients (réel sur budget) ; la comptable responsable a les heures que les autres n’ont pas faites.",
+    "Les heures par client sont celles du bandeau clients (réel sur budget) ; la comptable responsable a les heures que les autres n’ont pas faites.",
     "Les honoraires fixes sont les honoraires mensuels de l’offre de services du client (Administration, Offres).",
     "Heures supplémentaires = travail hors périmètre, plus travail mensuel au-delà des heures convenues, au taux horaire du client. Un associé les approuve d’abord.",
     "Marge = honoraires et supplément facturés moins le coût des heures (les heures de chaque personne à ce qu’une heure coûte au cabinet). Montants hors TVA.",
@@ -183,13 +183,13 @@
     }
   },
   "help": {
-    "title": "Mode d’emploi : temps et facturation du cabinet",
+    "title": "Mode d’emploi : temps et facturation du cabinet",
     "lead": "Quatre étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
-      { "t": "Lire le mois du cabinet", "d": "Chiffre d’affaires du mois et depuis le début de l’année, heures non facturées et taux d’occupation ; puis honoraires face au coût des heures par client, les déficitaires signalés, et qui doit de l’argent au cabinet." },
+      { "t": "Lire le mois du cabinet", "d": "Chiffre d’affaires du mois et depuis le début de l’année, heures non facturées et taux d’occupation ; puis honoraires face au coût des heures par client, les déficitaires signalés, et qui doit de l’argent au cabinet." },
       { "t": "Vérifier le temps et les heures supplémentaires", "d": "Les heures par client et par personne (les chiffres du bandeau clients). En tant qu’associé, approuvez les heures supplémentaires à facturer, ou décidez de ne pas les facturer." },
       { "t": "Lancer la facturation", "d": "Affichez l’aperçu de la facture de chaque client, puis approuvez-la et envoyez-la (via SEF, simulé), ajustez le montant avec un motif, ou suspendez-la." },
-      { "t": "Lire le journal et exporter", "d": "Chaque décision et qui l’a prise ; téléchargez le CSV de la facturation et du journal." }
+      { "t": "Lire le journal et exporter", "d": "Chaque décision et qui l’a prise ; téléchargez le CSV de la facturation et du journal." }
     ],
     "cheat": [
       ["Honoraires fixes", "les honoraires mensuels de l’offre de services du client"],
@@ -199,9 +199,9 @@
       ["Non facturé", "heures supplémentaires pas encore sur une facture envoyée"]
     ],
     "faq": [
-      { "q": "Pourquoi un client à honoraires fixes fait-il perdre de l’argent ?", "a": "Parce que les honoraires ont été convenus pour moins d’heures, ou un travail plus simple, que ce dont le client a vraiment besoin. Le signal et la tendance sur 6 mois montrent quels accords renégocier." },
-      { "q": "Qui peut approuver les heures supplémentaires ?", "a": "Seul un associé. Le DAF du cabinet lance la facturation mais ne peut pas approuver d’heures supplémentaires ; tant qu’un associé ne l’a pas fait, elles attendent une facturation ultérieure." },
-      { "q": "Quelque chose est-il vraiment envoyé ?", "a": "Non. Factures, SEF et relances sont simulés ; chaque décision reste dans votre navigateur et dans le journal des décisions." }
+      { "q": "Pourquoi un client à honoraires fixes fait-il perdre de l’argent ?", "a": "Parce que les honoraires ont été convenus pour moins d’heures, ou un travail plus simple, que ce dont le client a vraiment besoin. Le signal et la tendance sur 6 mois montrent quels accords renégocier." },
+      { "q": "Qui peut approuver les heures supplémentaires ?", "a": "Seul un associé. Le DAF du cabinet lance la facturation mais ne peut pas approuver d’heures supplémentaires ; tant qu’un associé ne l’a pas fait, elles attendent une facturation ultérieure." },
+      { "q": "Quelque chose est-il vraiment envoyé ?", "a": "Non. Factures, SEF et relances sont simulés ; chaque décision reste dans votre navigateur et dans le journal des décisions." }
     ]
   }
 }

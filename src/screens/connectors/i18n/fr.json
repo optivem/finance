@@ -1,11 +1,11 @@
 {
   "title": "Connexions",
-  "lead": "Tous les systèmes qu'un client peut connecter, regroupés par type : comment ils se connectent et combien de clients les utilisent. Choisissez Connecter, puis le client, et remplissez le formulaire de ce système.",
-  "simNote": "Simulé : toutes les valeurs sont inventées, rien ne se connecte à un vrai système, les tests et imports donnent des résultats préparés.",
-  "footer": "Démo : Valentina Jemuović, Optivem",
+  "lead": "Tous les systèmes qu’un client peut connecter, regroupés par type : comment ils se connectent et combien de clients les utilisent. Choisissez Connecter, puis le client, et remplissez le formulaire de ce système.",
+  "simNote": "Simulé : toutes les valeurs sont inventées, rien ne se connecte à un vrai système, les tests et imports donnent des résultats préparés.",
+  "footer": "Démo : Valentina Jemuović, Optivem",
   "search": "Rechercher un système",
   "searchPh": "p. ex. SAP, banque, fichier",
-  "noMatch": "Aucun système ne correspond à « {{q}} ».",
+  "noMatch": "Aucun système ne correspond à « {{q}} ».",
   "group": {
     "erp": "ERP et comptabilité",
     "bank": "Banques",
@@ -27,7 +27,7 @@
   "already": "connecté",
   "openCfg": "Ouvrir la configuration",
   "cancel": "Annuler",
-  "catalogNote": "Les connexions d'un client s'ouvrent aussi depuis la configuration du client (étape Connexions), l'onglet Connecteurs de l'administration et la page Intégrations.",
+  "catalogNote": "Les connexions d’un client s’ouvrent aussi depuis la configuration du client (étape Connexions), l’onglet Connecteurs de l’administration et la page Intégrations.",
   "sys": {
     "bank": "Relevés bancaires",
     "sef": "Factures électroniques SEF",
@@ -46,7 +46,7 @@
   "vaultMissing": "manquants",
   "next": "Prochaine exécution",
   "noNext": "aucune (en pause ou manuel)",
-  "cfgLead": "Ce que nous lisons, d'où, à quelle fréquence et comment cela correspond à nos champs standard. Les identifiants ne sont jamais saisis ici : ils sont dans le coffre du cabinet.",
+  "cfgLead": "Ce que nous lisons, d’où, à quelle fréquence et comment cela correspond à nos champs standard. Les identifiants ne sont jamais saisis ici : ils sont dans le coffre du cabinet.",
   "secConn": "Connexion",
   "f": {
     "sid": "ID système",
@@ -59,11 +59,11 @@
     "company": "Nom de la société",
     "env": "Environnement",
     "database": "Base de données",
-    "channel": "Canal d'import",
+    "channel": "Canal d’import",
     "format": "Format",
     "consultantNo": "Numéro de conseiller",
     "account": "Compte (4 derniers chiffres)",
-    "regNo": "Numéro d'immatriculation",
+    "regNo": "Numéro d’immatriculation",
     "taxId": "Numéro fiscal (TVA)",
     "docs": "Documents",
     "template": "Modèle",
@@ -83,7 +83,7 @@
     "navFile": "version ancienne, export de fichiers uniquement",
     "bankApi": "API bancaire (consentement)",
     "sftp": "Dossier de dépôt (SFTP)",
-    "emailIn": "E-mail à l'adresse de réception",
+    "emailIn": "E-mail à l’adresse de réception",
     "upload": "Dépôt manuel",
     "incoming": "Factures reçues",
     "outgoing": "Factures émises",
@@ -100,7 +100,7 @@
     "manual": "Manuel uniquement"
   },
   "from": "Premier import à partir du",
-  "secAuth": "Comment il s'authentifie",
+  "secAuth": "Comment il s’authentifie",
   "authV": {
     "user": "Utilisateur",
     "location": "Emplacement du cloud connector",
@@ -112,7 +112,7 @@
     "service": "Service web",
     "tenant": "ID du locataire (tenant)",
     "environment": "Environnement",
-    "appId": "ID de l'application (client)",
+    "appId": "ID de l’application (client)",
     "consent": "Consentement administrateur",
     "consentId": "ID du consentement",
     "keyName": "Nom de la clé"
@@ -124,59 +124,59 @@
     "notYet": "pas encore configuré",
     "missing": "manquant",
     "folder": "valide (accès au dossier, sans expiration)",
-    "valid": "valide jusqu'au {{date}}",
+    "valid": "valide jusqu’au {{date}}",
     "soon_one": "expire dans {{count}} jour ({{date}})",
     "soon_other": "expire dans {{count}} jours ({{date}})",
     "expired": "expiré le {{date}}",
-    "until": "valide jusqu'au {{date}}"
+    "until": "valide jusqu’au {{date}}"
   },
   "auth": {
     "bcOnline": {
       "title": "[2] identifiants client ([1])",
-      "how": "Une application du cabinet est enregistrée dans [1] avec des autorisations d'API pour [3]. L'administrateur du client donne son consentement une fois ; ensuite la connexion obtient seule un jeton de courte durée.",
-      "note": "Le secret de l'application expire, en général après 6 à 24 mois. Renouvelez-le ici avant l'échéance ; le nouveau secret va directement dans le coffre du cabinet.",
+      "how": "Une application du cabinet est enregistrée dans [1] avec des autorisations d’API pour [3]. L’administrateur du client donne son consentement une fois ; ensuite la connexion obtient seule un jeton de courte durée.",
+      "note": "Le secret de l’application expire, en général après 6 à 24 mois. Renouvelez-le ici avant l’échéance ; le nouveau secret va directement dans le coffre du cabinet.",
       "steps": [
-        "Enregistrer l'application du cabinet dans [1] (locataire du client)",
-        "Ajouter les autorisations d'API pour [3]",
-        "L'administrateur du client donne son consentement",
-        "Ajouter l'application dans [3] avec des ensembles d'autorisations en lecture seule"
+        "Enregistrer l’application du cabinet dans [1] (locataire du client)",
+        "Ajouter les autorisations d’API pour [3]",
+        "L’administrateur du client donne son consentement",
+        "Ajouter l’application dans [3] avec des ensembles d’autorisations en lecture seule"
       ]
     },
     "bcOnPrem": {
-      "title": "[3] sur site : [1] ou clé d'accès au service web",
-      "how": "Le serveur [3] du client est lu par des services web [2]. Le connecteur s'authentifie via [1] ou comme utilisateur dédié avec une clé d'accès au service web.",
-      "note": "Un serveur sur site n'est pas sur Internet : le client ouvre une passerelle ou un VPN pour le connecteur.",
+      "title": "[3] sur site : [1] ou clé d’accès au service web",
+      "how": "Le serveur [3] du client est lu par des services web [2]. Le connecteur s’authentifie via [1] ou comme utilisateur dédié avec une clé d’accès au service web.",
+      "note": "Un serveur sur site n’est pas sur Internet : le client ouvre une passerelle ou un VPN pour le connecteur.",
       "steps": [
         "Publier les services web [2] pour les pages à lire",
-        "Créer un utilisateur en lecture seule avec une clé d'accès au service web, ou enregistrer l'application dans [1]",
+        "Créer un utilisateur en lecture seule avec une clé d’accès au service web, ou enregistrer l’application dans [1]",
         "Ouvrir une passerelle ou un VPN vers le serveur"
       ]
     },
     "nav": {
-      "title": "[1] : services web publiés, connexion [4] ou clé d'accès",
-      "how": "[3] publie des pages ou des codeunits comme services web [2] sur le serveur NAV. Le connecteur s'authentifie avec la connexion [4] d'un utilisateur de service ou une clé d'accès au service web.",
-      "note": "Un serveur NAV sur site n'est joignable que par une passerelle ou un VPN côté client. Tant que les services web ne sont pas publiés, l'accès reste manquant.",
+      "title": "[1] : services web publiés, connexion [4] ou clé d’accès",
+      "how": "[3] publie des pages ou des codeunits comme services web [2] sur le serveur NAV. Le connecteur s’authentifie avec la connexion [4] d’un utilisateur de service ou une clé d’accès au service web.",
+      "note": "Un serveur NAV sur site n’est joignable que par une passerelle ou un VPN côté client. Tant que les services web ne sont pas publiés, l’accès reste manquant.",
       "steps": [
         "Publier les services web (pages et codeunits) sur le serveur NAV",
-        "Créer un utilisateur de service [4] ou une clé d'accès au service web",
+        "Créer un utilisateur de service [4] ou une clé d’accès au service web",
         "Ouvrir une passerelle ou un VPN vers le serveur"
       ]
     },
     "sapOauth": {
       "title": "Accord de communication avec [1]",
-      "how": "Un accord de communication dans SAP donne à un utilisateur de communication un accès en lecture aux API financières. Le connecteur s'authentifie avec [1] et le système est joint par le [2].",
-      "note": "L'accord peut aussi utiliser un utilisateur technique avec certificat. Sa validité est indiquée ici ; renouvelez avant l'expiration.",
+      "how": "Un accord de communication dans SAP donne à un utilisateur de communication un accès en lecture aux API financières. Le connecteur s’authentifie avec [1] et le système est joint par le [2].",
+      "note": "L’accord peut aussi utiliser un utilisateur technique avec certificat. Sa validité est indiquée ici ; renouvelez avant l’expiration.",
       "steps": [
         "Créer un système et un utilisateur de communication",
-        "Créer l'accord de communication pour les API financières",
+        "Créer l’accord de communication pour les API financières",
         "Installer et connecter le [2]",
         "Autoriser les chemins des API financières dans le [2]"
       ]
     },
     "sapRfc": {
       "title": "Utilisateur technique [1] via le [2]",
-      "how": "Un utilisateur technique en lecture seule appelle les modules fonction [1] ; le système est joint par le [2].",
-      "note": "L'informatique du client change régulièrement le mot de passe de l'utilisateur technique ; sa validité est indiquée ici.",
+      "how": "Un utilisateur technique en lecture seule appelle les modules fonction [1] ; le système est joint par le [2].",
+      "note": "L’informatique du client change régulièrement le mot de passe de l’utilisateur technique ; sa validité est indiquée ici.",
       "steps": [
         "Créer un utilisateur technique avec des autorisations en lecture seule",
         "Autoriser les modules fonction [1] pour cet utilisateur",
@@ -187,28 +187,28 @@
     "sapB1": {
       "title": "Utilisateur du [1]",
       "how": "Un utilisateur dédié en lecture seule se connecte au [1] de la base de la société du client et obtient une session à chaque exécution.",
-      "note": "Le [1] tourne sur le serveur du client : il est joint en [2] par une passerelle.",
+      "note": "Le [1] tourne sur le serveur du client : il est joint en [2] par une passerelle.",
       "steps": [
         "Activer le [1] sur le serveur du client",
         "Créer un utilisateur en lecture seule pour la base de la société",
-        "Ouvrir l'accès [2] au [1] par une passerelle"
+        "Ouvrir l’accès [2] au [1] par une passerelle"
       ]
     },
     "apiKey": {
-      "title": "Clé d'API d'un utilisateur technique",
-      "how": "Un utilisateur technique dans [1], en lecture seule, reçoit une clé d'API ; le connecteur l'envoie avec chaque requête.",
-      "note": "Une clé d'API peut avoir une date d'expiration ; renouvelez-la à temps.",
+      "title": "Clé d’API d’un utilisateur technique",
+      "how": "Un utilisateur technique dans [1], en lecture seule, reçoit une clé d’API ; le connecteur l’envoie avec chaque requête.",
+      "note": "Une clé d’API peut avoir une date d’expiration ; renouvelez-la à temps.",
       "steps": [
         "Créer un utilisateur technique en lecture seule dans [1]",
-        "Générer une clé d'API pour cet utilisateur et la placer dans le coffre du cabinet"
+        "Générer une clé d’API pour cet utilisateur et la placer dans le coffre du cabinet"
       ]
     },
     "sefKey": {
-      "title": "Clé d'API [1]",
-      "how": "Le compte [1] du client délivre une clé d'API pour le logiciel du cabinet. Le connecteur s'en sert pour lire les factures électroniques reçues et émises.",
-      "note": "La clé est générée sur le portail [1] par la personne habilitée du client ; une nouvelle clé remplace l'ancienne.",
+      "title": "Clé d’API [1]",
+      "how": "Le compte [1] du client délivre une clé d’API pour le logiciel du cabinet. Le connecteur s’en sert pour lire les factures électroniques reçues et émises.",
+      "note": "La clé est générée sur le portail [1] par la personne habilitée du client ; une nouvelle clé remplace l’ancienne.",
       "steps": [
-        "La personne habilitée du client génère une clé d'API sur le portail [1]",
+        "La personne habilitée du client génère une clé d’API sur le portail [1]",
         "La clé est transmise par le coffre du cabinet, jamais par e-mail"
       ]
     },
@@ -222,30 +222,30 @@
       ]
     },
     "file": {
-      "title": "Canal fichier : dossier de dépôt, sans jeton",
-      "how": "Le système exporte des fichiers selon un planning vers un dossier de dépôt ([1]) ou les envoie à l'adresse de réception du client. Il n'y a pas de jeton : l'accès porte seulement sur le dossier.",
-      "note": "Les systèmes anciens sans API utilisent ce canal. L'accès au dossier est présent ou manquant ; il n'expire pas.",
+      "title": "Canal fichier : dossier de dépôt, sans jeton",
+      "how": "Le système exporte des fichiers selon un planning vers un dossier de dépôt ([1]) ou les envoie à l’adresse de réception du client. Il n’y a pas de jeton : l’accès porte seulement sur le dossier.",
+      "note": "Les systèmes anciens sans API utilisent ce canal. L’accès au dossier est présent ou manquant ; il n’expire pas.",
       "steps": [
-        "Mettre en place l'export planifié dans le système du client",
-        "Donner à l'export l'accès au dossier de dépôt ([1]) ou à l'adresse de réception"
+        "Mettre en place l’export planifié dans le système du client",
+        "Donner à l’export l’accès au dossier de dépôt ([1]) ou à l’adresse de réception"
       ]
     }
   },
-  "checklist": "Ce que l'informatique du client fait une fois",
-  "ticksSim": "Les coches sont simulées : elles notent ce que l'informatique du client a confirmé ; rien n'est vérifié.",
-  "setUp": "Configurer l'accès",
+  "checklist": "Ce que l’informatique du client fait une fois",
+  "ticksSim": "Les coches sont simulées : elles notent ce que l’informatique du client a confirmé ; rien n’est vérifié.",
+  "setUp": "Configurer l’accès",
   "renew": "Renouveler",
-  "renewSim": "Simulé : aucun secret n'est créé ni affiché.",
-  "noSecrets": "Les secrets ne sont jamais affichés ni saisis ici. Seulement si le coffre du cabinet en contient un : présent ou manquant.",
-  "needTicks": "{{done}} étapes sur {{all}} cochées ; les {{all}} sont nécessaires avant de configurer l'accès.",
-  "setUpFlash": "Accès configuré (simulé), valide jusqu'au {{date}}.",
-  "renewFlash": "Accès renouvelé (simulé), valide désormais jusqu'au {{date}}.",
+  "renewSim": "Simulé : aucun secret n’est créé ni affiché.",
+  "noSecrets": "Les secrets ne sont jamais affichés ni saisis ici. Seulement si le coffre du cabinet en contient un : présent ou manquant.",
+  "needTicks": "{{done}} étapes sur {{all}} cochées ; les {{all}} sont nécessaires avant de configurer l’accès.",
+  "setUpFlash": "Accès configuré (simulé), valide jusqu’au {{date}}.",
+  "renewFlash": "Accès renouvelé (simulé), valide désormais jusqu’au {{date}}.",
   "secMap": "Aperçu de la correspondance des champs",
-  "mapLead": "Leur champ → notre champ standard, avec une valeur d'exemple inventée.",
+  "mapLead": "Leur champ → notre champ standard, avec une valeur d’exemple inventée.",
   "cols": {
     "theirs": "Leur champ",
     "ours": "Notre champ standard",
-    "sample": "Valeur d'exemple"
+    "sample": "Valeur d’exemple"
   },
   "std": {
     "company": "Société",
@@ -266,12 +266,12 @@
     "employee": "Salarié",
     "gross": "Salaire brut",
     "net": "Salaire net",
-    "costCentre": "Centre de coût"
+    "costCentre": "Centre de coûts"
   },
   "secRun": "Test et premier import",
   "test": "Tester la connexion",
   "firstImport": "Lancer le premier import",
-  "runSim": "Simulé : aucun système n'est joint ; le résultat est préparé et met à jour l'état sur la page d'administration.",
+  "runSim": "Simulé : aucun système n’est joint ; le résultat est préparé et met à jour l’état sur la page d’administration.",
   "lastRun": "Dernière exécution",
   "runRes": {
     "ok": "OK",
@@ -280,27 +280,27 @@
   },
   "res": {
     "testOk": "Test de connexion réussi (simulé).",
-    "importOk_one": "Premier import terminé (simulé) : {{count}} enregistrement lu à partir du {{from}}.",
-    "importOk_other": "Premier import terminé (simulé) : {{count}} enregistrements lus à partir du {{from}}.",
-    "noAccess": "Échec : le coffre du cabinet ne contient aucun accès valide pour cette connexion. Configurez ou renouvelez d'abord l'accès.",
-    "noRead": "Échec : l'utilisateur de connexion dans [1] n'a pas de droits de lecture sur les factures. Demandez-les à l'administrateur du client, puis testez à nouveau.",
+    "importOk_one": "Premier import terminé (simulé) : {{count}} enregistrement lu à partir du {{from}}.",
+    "importOk_other": "Premier import terminé (simulé) : {{count}} enregistrements lus à partir du {{from}}.",
+    "noAccess": "Échec : le coffre du cabinet ne contient aucun accès valide pour cette connexion. Configurez ou renouvelez d’abord l’accès.",
+    "noRead": "Échec : l’utilisateur de connexion dans [1] n’a pas de droits de lecture sur les factures. Demandez-les à l’administrateur du client, puis testez à nouveau.",
     "records_one": "{{count}} enregistrement",
     "records_other": "{{count}} enregistrements",
     "okShort": "OK",
-    "errorShort": "échec : pas de droits de lecture",
-    "noAccessShort": "échec : pas d'accès valide"
+    "errorShort": "échec : pas de droits de lecture",
+    "noAccessShort": "échec : pas d’accès valide"
   },
   "unsaved": "Modifications pas encore enregistrées.",
   "savedAt": "Enregistré {{at}}.",
   "save": "Enregistrer la configuration",
-  "savedFlash": "Configuration enregistrée ; la planification sur la page d'administration la suit.",
-  "savedNew": "Configuration enregistrée ; la connexion apparaît maintenant sur la page d'administration.",
-  "fixFirst_one": "{{count}} champ doit être corrigé avant l'enregistrement.",
-  "fixFirst_other": "{{count}} champs doivent être corrigés avant l'enregistrement.",
+  "savedFlash": "Configuration enregistrée ; la planification sur la page d’administration la suit.",
+  "savedNew": "Configuration enregistrée ; la connexion apparaît maintenant sur la page d’administration.",
+  "fixFirst_one": "{{count}} champ doit être corrigé avant l’enregistrement.",
+  "fixFirst_other": "{{count}} champs doivent être corrigés avant l’enregistrement.",
   "err": {
-    "pattern": "{{field}} : vu « [1] », attendu une valeur comme [2].",
-    "multi": "{{field}} : rien de choisi, au moins un attendu.",
-    "from": "{{field}} : vu « [1] », attendu un jour entre [2].",
+    "pattern": "{{field}} : vu « [1] », attendu une valeur comme [2].",
+    "multi": "{{field}} : rien de choisi, au moins un attendu.",
+    "from": "{{field}} : vu « [1] », attendu un jour entre [2].",
     "empty": "(vide)"
   },
   "act": {
@@ -315,17 +315,17 @@
   "newConn": "nouvelle connexion",
   "stepN": "étape {{n}}",
   "logTitle": "Journal des décisions",
-  "logLead": "Chaque enregistrement, test, import, renouvellement et coche pour cette connexion ; il apparaît aussi dans le journal système de l'administration.",
-  "logEmpty": "Rien n'a encore changé.",
+  "logLead": "Chaque enregistrement, test, import, renouvellement et coche pour cette connexion ; il apparaît aussi dans le journal système de l’administration.",
+  "logEmpty": "Rien n’a encore changé.",
   "notFound": "Connexion introuvable",
-  "notFoundLead": "Il n'y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un.",
+  "notFoundLead": "Il n’y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un.",
   "fail": {
     "none": "Aucun enregistrement en échec ici. Tout ce qui a été importé était conforme.",
     "empty": "vide",
-    "what": "Ce qui s'est passé",
+    "what": "Ce qui s’est passé",
     "fix": "Correction proposée",
     "expected": {
-      "map": "Un code associé à l'un des nôtres dans le hub de correspondance des codes",
+      "map": "Un code associé à l’un des nôtres dans la table de correspondance des codes",
       "supplier": "Un numéro fiscal de la liste des fournisseurs du client"
     },
     "kind": {
@@ -337,20 +337,20 @@
       "excelDate": "Ligne Excel avec une date erronée"
     },
     "reason": {
-      "account": "Dans [1], le compte [4] n'est associé à aucun de nos comptes, donc les écritures qui l'utilisent n'ont pas été importées.",
-      "vat": "Dans [1], le code de TVA [4] n'est associé à aucun de nos codes de TVA, donc les documents qui l'utilisent n'ont pas été importés.",
-      "payType": "Dans [1], le type de paiement [4] (frais bancaires) n'est associé à aucun de nos types de paiement, donc ces lignes bancaires n'ont pas été importées.",
-      "supplier": "La facture SEF [1] provient du fournisseur au numéro fiscal [2], absent de la liste des fournisseurs du client ; elle n'a donc pu être rattachée à aucun fournisseur.",
-      "bankFormat": "Dans [1], la date est [2], mais les relevés de cette banque utilisent la forme [3] ; la ligne n'a donc pas pu être lue.",
-      "excelDate": "Dans [1], la date est [2], ce qui n'est pas une vraie date (attendu : une date comme [3]) ; la ligne n'a donc pas été importée.",
-      "excelDateEmpty": "Dans [1], la date est vide (attendu : une date comme [3]) ; la ligne n'a donc pas été importée."
+      "account": "Dans [1], le compte [4] n’est associé à aucun de nos comptes, donc les écritures qui l’utilisent n’ont pas été importées.",
+      "vat": "Dans [1], le code de TVA [4] n’est associé à aucun de nos codes de TVA, donc les documents qui l’utilisent n’ont pas été importés.",
+      "payType": "Dans [1], le type de paiement [4] (frais bancaires) n’est associé à aucun de nos types de paiement, donc ces lignes bancaires n’ont pas été importées.",
+      "supplier": "La facture SEF [1] provient du fournisseur au numéro fiscal [2], absent de la liste des fournisseurs du client ; elle n’a donc pu être rattachée à aucun fournisseur.",
+      "bankFormat": "Dans [1], la date est [2], mais les relevés de cette banque utilisent la forme [3] ; la ligne n’a donc pas pu être lue.",
+      "excelDate": "Dans [1], la date est [2], ce qui n’est pas une vraie date (attendu : une date comme [3]) ; la ligne n’a donc pas été importée.",
+      "excelDateEmpty": "Dans [1], la date est vide (attendu : une date comme [3]) ; la ligne n’a donc pas été importée."
     },
     "fixes": {
-      "account": "Associez le code [4] à l'un de nos comptes dans le hub de correspondance des codes, puis rejouez. Rien n'est comptabilisé avant qu'une personne ait confirmé la correspondance.",
-      "vat": "Associez le code [4] à l'un de nos codes de TVA dans le hub de correspondance des codes, puis rejouez. Un code erroné finirait dans la déclaration de TVA : vérifiez-le.",
-      "payType": "Associez le code [4] à l'un de nos types de paiement dans le hub de correspondance des codes, puis rejouez.",
+      "account": "Associez le code [4] à l’un de nos comptes dans la table de correspondance des codes, puis rejouez. Rien n’est comptabilisé avant qu’une personne ait confirmé la correspondance.",
+      "vat": "Associez le code [4] à l’un de nos codes de TVA dans la table de correspondance des codes, puis rejouez. Un code erroné finirait dans la déclaration de TVA : vérifiez-le.",
+      "payType": "Associez le code [4] à l’un de nos types de paiement dans la table de correspondance des codes, puis rejouez.",
       "supplier": "Créez le fournisseur au numéro fiscal [2] (vérifiez-le au registre du commerce), puis rejouez. Ne devinez jamais un fournisseur.",
-      "bankFormat": "Réglez l'analyseur de cette banque sur la forme [3] ou corrigez la ligne dans le fichier, puis rejouez.",
+      "bankFormat": "Réglez l’analyseur de cette banque sur la forme [3] ou corrigez la ligne dans le fichier, puis rejouez.",
       "excelDate": "Corrigez la ligne dans le fichier Excel (par exemple en [3]) et téléversez-le à nouveau, puis rejouez."
     },
     "apply": {
@@ -358,32 +358,32 @@
       "bankFormat": "Utiliser la forme de date de cette banque",
       "excelDate": "Corriger la ligne"
     },
-    "applySim": "Simulé : rien n'est modifié dans un vrai système.",
-    "openHub": "Ouvrir la cellule dans le hub de correspondance des codes",
+    "applySim": "Simulé : rien n’est modifié dans un vrai système.",
+    "openHub": "Ouvrir la cellule dans la table de correspondance des codes",
     "mappedTag": "Associé",
-    "mappedLead": "Le code est maintenant associé dans le hub. Rejouez pour importer les enregistrements.",
+    "mappedLead": "Le code est maintenant associé dans la table. Rejouez pour importer les enregistrements.",
     "fixedTag": "Correction appliquée",
     "fixedLead": "La correction est appliquée. Rejouez pour importer les enregistrements.",
     "replay_one": "Rejouer {{count}} enregistrement",
     "replay_other": "Rejouer {{count}} enregistrements",
-    "replaySim": "Simulé : rien n'est envoyé nulle part.",
-    "replayOk_one": "Rejoué : {{count}} enregistrement importé.",
-    "replayOk_other": "Rejoué : {{count}} enregistrements importés.",
-    "replayFail": "Échec de la relecture (essai {{tries}}), rien n'a été importé :",
-    "stillMap": "Associez d'abord le code [1], puis rejouez.",
-    "stillFix": "Appliquez d'abord la correction proposée, puis rejouez.",
-    "replayedAt_one": "Rejoué le {{at}} : {{count}} enregistrement importé.",
-    "replayedAt_other": "Rejoué le {{at}} : {{count}} enregistrements importés.",
+    "replaySim": "Simulé : rien n’est envoyé nulle part.",
+    "replayOk_one": "Rejoué : {{count}} enregistrement importé.",
+    "replayOk_other": "Rejoué : {{count}} enregistrements importés.",
+    "replayFail": "Échec de la relecture (essai {{tries}}), rien n’a été importé :",
+    "stillMap": "Associez d’abord le code [1], puis rejouez.",
+    "stillFix": "Appliquez d’abord la correction proposée, puis rejouez.",
+    "replayedAt_one": "Rejoué le {{at}} : {{count}} enregistrement importé.",
+    "replayedAt_other": "Rejoué le {{at}} : {{count}} enregistrements importés.",
     "count_one": "{{count}} enregistrement attend à cause de ce motif.",
     "count_other": "{{count}} enregistrements attendent à cause de ce motif.",
     "stWaiting": "En attente",
     "stReplayed": "Rejoué",
     "secTitle": "Enregistrements en échec",
-    "secLead": "Les enregistrements de cette connexion qui n'étaient pas conformes. Ils ne sont pas perdus : chacun attend ici avec son motif, une correction proposée et Rejouer.",
+    "secLead": "Les enregistrements de cette connexion qui n’étaient pas conformes. Ils ne sont pas perdus : chacun attend ici avec son motif, une correction proposée et Rejouer.",
     "waiting_one": "{{count}} enregistrement en attente",
     "waiting_other": "{{count}} enregistrements en attente",
-    "allClear": "Aucun enregistrement n'attend pour cette connexion.",
-    "adminLink": "Tous les enregistrements en échec (page d'administration)",
+    "allClear": "Aucun enregistrement n’attend pour cette connexion.",
+    "adminLink": "Tous les enregistrements en échec (page d’administration)",
     "fixedFlash": "Correction appliquée (simulée). Vous pouvez rejouer maintenant."
   }
 }

@@ -2,40 +2,40 @@
   "appName": "Contrôle du compte bancaire des fournisseurs",
   "steps": [
     "Changements détectés",
-    "Rappel",
+    "Contre-appel",
     "Journal et export"
   ],
   "s1Title": "Comptes bancaires de fournisseurs modifiés",
-  "s1Lead": "Depuis le dernier import de l'ERP de chaque client ({{date}}), ces fournisseurs ont un nouveau compte bancaire dans les données de base. Les paiements qui les concernent restent bloqués tant qu'une personne n'a pas rappelé le fournisseur.",
+  "s1Lead": "Depuis le dernier import de l’ERP de chaque client ({{date}}), ces fournisseurs ont un nouveau compte bancaire dans les données de base. Les paiements qui les concernent restent bloqués tant qu’une personne n’a pas contre-appelé le fournisseur.",
   "kDetected": "Changements détectés",
   "kHeld": "Paiements bloqués",
   "kHigh": "Risque élevé, encore bloqués",
   "kDone": "Libérés ou refusés",
-  "toCall": "Passer au rappel →",
+  "toCall": "Passer au contre-appel →",
   "probeTitle": "Vérifier un numéro de compte",
-  "probeLead": "Saisissez un compte bancaire, au format 265-1040310000123-77 ou en IBAN. Les chiffres de contrôle (modulo 97) et le registre sont vérifiés pendant la saisie. Simulé : le registre est scripté.",
+  "probeLead": "Saisissez un compte bancaire, au format 265-1040310000123-77 ou en IBAN. Les chiffres de contrôle (modulo 97) et le registre sont vérifiés pendant la saisie. Simulé : le registre est scripté.",
   "probeLabel": "Compte bancaire",
   "probe": {
     "domestic": "Numéro de compte serbe valide (chiffres de contrôle corrects).",
     "iban": "IBAN valide (chiffres de contrôle corrects)."
   },
-  "probeIban": "En IBAN :",
+  "probeIban": "En IBAN :",
   "probeOwner": "Inscrit au registre au nom de {{name}}.",
-  "probeNone": "Inscrit au nom d'aucune société dans le registre de démonstration.",
+  "probeNone": "Inscrit au nom d’aucune société dans le registre de démonstration.",
   "s2Title": "Rappeler le fournisseur",
-  "s2Lead": "Ouvrez un changement, appelez le numéro du registre (jamais celui de l'e-mail ou du courrier) et saisissez la personne jointe et le compte qu'elle a lu. Libérez ensuite les paiements ou bloquez le compte.",
+  "s2Lead": "Ouvrez un changement, appelez le numéro du registre (jamais celui de l’e-mail ou du courrier) et saisissez la personne jointe et le compte qu’elle a lu. Libérez ensuite les paiements ou bloquez le compte.",
   "s3Title": "Journal et export",
-  "s3Lead": "Chaque libération, blocage et annulation figure au journal des décisions ; l'export contient une ligne par changement, suivie du journal.",
+  "s3Lead": "Chaque libération, blocage et annulation figure au journal des décisions ; l’export contient une ligne par changement, suivie du journal.",
   "auditTitle": "Journal des décisions",
-  "auditLead": "Les plus récentes d'abord. Chaque entrée indique qui a appelé, qui a été joint et quel compte le fournisseur a lu, ou pourquoi le compte a été bloqué.",
-  "auditEmpty": "Aucune décision pour l'instant.",
+  "auditLead": "Les plus récentes d’abord. Chaque entrée indique qui a appelé, qui a été joint et quel compte le fournisseur a lu, ou pourquoi le compte a été bloqué.",
+  "auditEmpty": "Aucune décision pour l’instant.",
   "rulesTitle": "Règles appliquées",
   "rules": [
-    "Un compte modifié est toujours bloqué, même si le registre concorde : les paiements attendent le rappel d'une personne.",
-    "Le contrôle du registre a trois résultats : le compte est enregistré pour le fournisseur, il ne l'est pas, ou il appartient à une autre société.",
-    "Le risque est élevé si le compte appartient à une autre société, si un compte non enregistré a été demandé par e-mail ou par téléphone, ou si des paiements d'au moins 1 000 000 RSD sont bloqués pour un compte non enregistré (EUR compté à 117,20).",
-    "Le rappel se fait au numéro du registre, jamais à celui de l'e-mail ou du courrier qui demandait le changement.",
-    "La libération exige le nom de la personne jointe, le numéro du registre et le compte lu pendant l'appel, identique au nouveau compte. Le blocage n'exige qu'un motif."
+    "Un compte modifié est toujours bloqué, même si le registre concorde : les paiements attendent le contre-appel d’une personne.",
+    "Le contrôle du registre a trois résultats : le compte est enregistré pour le fournisseur, il ne l’est pas, ou il appartient à une autre société.",
+    "Le risque est élevé si le compte appartient à une autre société, si un compte non enregistré a été demandé par e-mail ou par téléphone, ou si des paiements d’au moins 1 000 000 RSD sont bloqués pour un compte non enregistré (EUR compté à 117,20).",
+    "Le contre-appel se fait au numéro du registre, jamais à celui de l’e-mail ou du courrier qui demandait le changement.",
+    "La libération exige le nom de la personne jointe, le numéro du registre et le compte lu pendant l’appel, identique au nouveau compte. Le blocage n’exige qu’un motif."
   ],
   "status": {
     "held": "Bloqué en attente",
@@ -70,18 +70,18 @@
   "newAccount": "Nouveau compte",
   "formatBad": "Contrôle du format échoué",
   "res": {
-    "match": "Le nouveau compte est l'un des {{n}} comptes enregistrés pour {{name}}.",
+    "match": "Le nouveau compte est l’un des {{n}} comptes enregistrés pour {{name}}.",
     "other": "Le nouveau compte {{account}} est enregistré au nom de {{holder}}, et non de {{name}}.",
     "mismatch": "Le nouveau compte {{account}} ne figure pas parmi les {{n}} comptes enregistrés pour {{name}}."
   },
-  "registered": "Enregistrés pour {{name}} :",
-  "riskWhyLabel": "Raison de ce risque :",
+  "registered": "Enregistrés pour {{name}} :",
+  "riskWhyLabel": "Raison de ce risque :",
   "why": {
     "other": "le compte appartient à une autre société.",
     "format": "le compte échoue au contrôle du format, il ne peut donc pas être un compte enregistré.",
-    "unregistered": "le compte n'est pas enregistré, bien que le changement soit passé par le portail fournisseur.",
-    "channel": "le compte n'est pas enregistré et le changement a été demandé hors du portail fournisseur.",
-    "amount": "le compte n'est pas enregistré et les paiements bloqués atteignent {{amount}} ou plus.",
+    "unregistered": "le compte n’est pas enregistré, bien que le changement soit passé par le portail fournisseur.",
+    "channel": "le compte n’est pas enregistré et le changement a été demandé hors du portail fournisseur.",
+    "amount": "le compte n’est pas enregistré et les paiements bloqués atteignent {{amount}} ou plus.",
     "emailChange": "le compte concorde, mais le changement a été demandé par e-mail.",
     "clean": "le compte concorde et le changement est passé par le portail fournisseur."
   },
@@ -96,42 +96,42 @@
   "releasedLine_other": "{{count}} paiements ont été libérés.",
   "blockedLine_one": "{{count}} paiement reste bloqué.",
   "blockedLine_other": "{{count}} paiements restent bloqués.",
-  "doneReleased": "Libéré par {{by}} après un appel à {{who}} au {{number}} ; compte lu : {{account}}.",
-  "doneBlocked": "Refusé par {{by}} : {{reason}}.",
+  "doneReleased": "Libéré par {{by}} après un appel à {{who}} au {{number}} ; compte lu : {{account}}.",
+  "doneBlocked": "Refusé par {{by}} : {{reason}}.",
   "reason": {
-    "denied": "Le fournisseur dit n'avoir pas changé de compte",
-    "noAnswer": "Personne n'a répondu au numéro du registre",
+    "denied": "Le fournisseur dit n’avoir pas changé de compte",
+    "noAnswer": "Personne n’a répondu au numéro du registre",
     "readBack": "Le compte lu diffère du nouveau compte",
     "other": "Autre motif"
   },
   "open": "Afficher",
   "close": "Fermer",
   "openCall": "Rappeler",
-  "callTitle": "Rappel",
-  "registerNumber": "Appelez {{name}} ({{city}}) au numéro du registre :",
-  "letterNumber": "Numéro figurant dans l'e-mail ou le courrier du fournisseur :",
+  "callTitle": "Contre-appel",
+  "registerNumber": "Appelez {{name}} ({{city}}) au numéro du registre :",
+  "letterNumber": "Numéro figurant dans l’e-mail ou le courrier du fournisseur :",
   "letterWarn": "(à ne pas utiliser)",
   "calledBy": "Appel passé par",
   "spokenTo": "Personne jointe",
-  "spokenToPh": "Nom de l'interlocuteur",
+  "spokenToPh": "Nom de l’interlocuteur",
   "numberDialled": "Numéro composé",
   "readBack": "Compte lu par le fournisseur",
   "release_one": "Libérer {{count}} paiement",
   "release_other": "Libérer {{count}} paiements",
   "blockReason": "Motif du blocage",
   "block": "Bloquer le compte",
-  "simNote": "Simulé : aucun appel n'est passé et aucune campagne de paiement n'est modifiée. Vous saisissez ce que l'appel a donné ; cela reste dans votre navigateur.",
+  "simNote": "Simulé : aucun appel n’est passé et aucune campagne de paiement n’est modifiée. Vous saisissez ce que l’appel a donné ; cela reste dans votre navigateur.",
   "acc": {
-    "empty": "Aucun numéro de compte n'a été saisi.",
-    "chars": "Le numéro de compte contient des caractères non autorisés : {{bad}}",
-    "length": "Le numéro de compte compte {{n}} caractères ; la longueur attendue est de {{exp}}.",
+    "empty": "Aucun numéro de compte n’a été saisi.",
+    "chars": "Le numéro de compte contient des caractères non autorisés : {{bad}}",
+    "length": "Le numéro de compte compte {{n}} caractères ; la longueur attendue est de {{exp}}.",
     "control": "Les chiffres de contrôle {{got}} sont faux (modulo 97).",
-    "country": "Le code pays IBAN {{cc}} n'est pas connu de cette démo."
+    "country": "Le code pays IBAN {{cc}} n’est pas connu de cette démo."
   },
   "accExp": {
     "empty": "Un compte serbe au format 265-1040310000123-77 (banque, compte, chiffres de contrôle) ou un IBAN comme RS35265104031000012377.",
     "chars": "Chiffres et tirets pour un compte serbe, lettres et chiffres pour un IBAN.",
-    "length": "{{exp}} caractères pour ce type de compte (Serbie : 3 chiffres de banque, 13 de compte, 2 de contrôle).",
+    "length": "{{exp}} caractères pour ce type de compte (Serbie : 3 chiffres de banque, 13 de compte, 2 de contrôle).",
     "control": "Chiffres de contrôle {{exp}} pour ce numéro.",
     "country": "RS, DE, AT, HR, FR, BA ou SI."
   },
@@ -139,25 +139,25 @@
     "spokenTo_empty": "Le nom de la personne jointe manque.",
     "spokenTo_short": "Le nom de la personne jointe est trop court ({{n}} caractères).",
     "spokenTo_long": "Le nom de la personne jointe est trop long ({{n}} caractères).",
-    "spokenTo_chars": "Le nom contient des caractères non autorisés : {{bad}}",
+    "spokenTo_chars": "Le nom contient des caractères non autorisés : {{bad}}",
     "number_empty": "Le numéro composé manque.",
-    "number_format": "Votre saisie n'est pas un numéro de téléphone ({{n}} chiffres).",
-    "number_fromLetter": "Vous avez composé le numéro de l'e-mail ou du courrier du fournisseur. Celui qui a demandé le changement contrôle ce numéro.",
-    "number_notRegister": "Le numéro composé n'est pas celui du registre.",
+    "number_format": "Votre saisie n’est pas un numéro de téléphone ({{n}} chiffres).",
+    "number_fromLetter": "Vous avez composé le numéro de l’e-mail ou du courrier du fournisseur. Celui qui a demandé le changement contrôle ce numéro.",
+    "number_notRegister": "Le numéro composé n’est pas celui du registre.",
     "readBack_empty": "Le compte lu par le fournisseur manque.",
-    "readBack_differs": "Le compte lu par le fournisseur n'est pas le nouveau compte."
+    "readBack_differs": "Le compte lu par le fournisseur n’est pas le nouveau compte."
   },
   "e": {
     "spokenTo_empty": "Un nom de 3 à 60 caractères.",
     "spokenTo_short": "Un nom de 3 à 60 caractères.",
     "spokenTo_long": "Un nom de 3 à 60 caractères.",
     "spokenTo_chars": "Lettres, espaces, points, tirets et apostrophes.",
-    "number_empty": "Le numéro du registre : {{exp}}.",
-    "number_format": "Le numéro du registre : {{exp}}.",
-    "number_fromLetter": "Le numéro du registre : {{exp}}, pas celui de l'e-mail.",
-    "number_notRegister": "Le numéro du registre : {{exp}}.",
-    "readBack_empty": "Le nouveau compte : {{acc}}.",
-    "readBack_differs": "{{exp}}, le nouveau compte dans l'ERP. Si le fournisseur lit un autre compte, bloquez le compte."
+    "number_empty": "Le numéro du registre : {{exp}}.",
+    "number_format": "Le numéro du registre : {{exp}}.",
+    "number_fromLetter": "Le numéro du registre : {{exp}}, pas celui de l’e-mail.",
+    "number_notRegister": "Le numéro du registre : {{exp}}.",
+    "readBack_empty": "Le nouveau compte : {{acc}}.",
+    "readBack_differs": "{{exp}}, le nouveau compte dans l’ERP. Si le fournisseur lit un autre compte, bloquez le compte."
   },
   "audit": {
     "released": "Libéré",
@@ -165,12 +165,12 @@
     "undone": "Annulé"
   },
   "help": {
-    "title": "Mode d'emploi : contrôle du compte bancaire des fournisseurs",
-    "lead": "Trois étapes à travers la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : contrôle du compte bancaire des fournisseurs",
+    "lead": "Trois étapes à travers la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
       {
         "t": "Voir les changements",
-        "d": "Chaque nouveau compte de fournisseur trouvé dans l'ERP des clients, avec le résultat du registre, l'indicateur de risque et les paiements bloqués."
+        "d": "Chaque nouveau compte de fournisseur trouvé dans l’ERP des clients, avec le résultat du registre, l’indicateur de risque et les paiements bloqués."
       },
       {
         "t": "Rappeler le fournisseur",
@@ -178,46 +178,46 @@
       },
       {
         "t": "Vérifier le journal et exporter",
-        "d": "Consultez chaque libération, blocage et annulation, et cliquez sur \"Exporter vers Excel (CSV)\" pour un fichier séparé par des points-virgules."
+        "d": "Consultez chaque libération, blocage et annulation, et cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
       }
     ],
     "cheat": [
       [
         "Bloqué",
-        "tout compte modifié bloque les paiements du fournisseur jusqu'au rappel par une personne"
+        "tout compte modifié bloque les paiements du fournisseur jusqu’au contre-appel par une personne"
       ],
       [
         "Numéro du registre",
-        "le numéro du registre du commerce, jamais celui de l'e-mail ou du courrier"
+        "le numéro du registre du commerce, jamais celui de l’e-mail ou du courrier"
       ],
       [
         "Compte lu",
-        "le fournisseur lit le compte ; il doit être identique au nouveau compte"
+        "le fournisseur lit le compte ; il doit être identique au nouveau compte"
       ],
       [
         "Bloquer",
-        "n'exige qu'un motif ; les paiements restent bloqués"
+        "n’exige qu’un motif ; les paiements restent bloqués"
       ],
       [
         "Annuler",
-        "remet le changement en attente ; l'annulation est journalisée"
+        "remet le changement en attente ; l’annulation est journalisée"
       ]
     ],
     "faq": [
       {
-        "q": "Pourquoi bloquer aussi un compte qui concorde ?",
-        "a": "Une concordance avec le registre ne prouve pas que le fournisseur a demandé le changement. Le rappel est le contrôle : chaque changement l'attend."
+        "q": "Pourquoi bloquer aussi un compte qui concorde ?",
+        "a": "Une concordance avec le registre ne prouve pas que le fournisseur a demandé le changement. Le contre-appel est le contrôle : chaque changement l’attend."
       },
       {
-        "q": "Pourquoi ne pas appeler le numéro de l'e-mail ?",
-        "a": "Celui qui envoie l'e-mail contrôle ce numéro. Le numéro du registre est la seule chose qu'il ne peut pas changer."
+        "q": "Pourquoi ne pas appeler le numéro de l’e-mail ?",
+        "a": "Celui qui envoie l’e-mail contrôle ce numéro. Le numéro du registre est la seule chose qu’il ne peut pas changer."
       },
       {
-        "q": "Appelle-t-on ou paie-t-on vraiment ?",
-        "a": "Non. La recherche au registre est scriptée, aucun appel n'est passé et aucune campagne de paiement n'est modifiée. Vous saisissez ce que l'appel a donné."
+        "q": "Appelle-t-on ou paie-t-on vraiment ?",
+        "a": "Non. La recherche au registre est scriptée, aucun appel n’est passé et aucune campagne de paiement n’est modifiée. Vous saisissez ce que l’appel a donné."
       },
       {
-        "q": "Quels formats de compte sont contrôlés ?",
+        "q": "Quels formats de compte sont contrôlés ?",
         "a": "Les comptes serbes nationaux (banque, compte, chiffres de contrôle) et les IBAN, tous deux avec le contrôle modulo 97. Le message montre ce qui a été constaté et ce qui était attendu."
       }
     ]

@@ -7,28 +7,28 @@
   "deadlineValue": "15 déc. 2026",
   "daysLeft": "jours restants",
   "clients": "Clients",
-  "modulesTitle": "Modules par domaine d'activité",
-  "modulesLead": "Chaque module suit le même déroulement : l'IA propose, une personne décide, chaque décision est consignée.",
+  "modulesTitle": "Modules par domaine d’activité",
+  "modulesLead": "Chaque module suit le même déroulement : l’IA propose, une personne décide, chaque décision est consignée.",
   "open": "Ouvrir",
   "impact": {
     "title": "Ce que cela signifie pour votre cabinet",
-    "lead": "Le temps gagné sur les tâches courantes devient de la capacité : la même équipe peut prendre en charge davantage de clients sans embauche. Adaptez les chiffres à votre cabinet.",
+    "lead": "Le temps gagné sur les tâches courantes devient de la capacité : la même équipe peut prendre en charge davantage de clients sans embauche. Adaptez les chiffres à votre cabinet.",
     "in": {
-      "team": "Comptables dans l'équipe",
+      "team": "Comptables dans l’équipe",
       "teamHours": "Heures client par comptable et par mois",
       "clientHours": "Heures moyennes par client et par mois",
       "auto": "Tâches courantes automatisées (%)",
       "fee": "Honoraires mensuels moyens par client (RSD)"
     },
     "out": {
-      "capacity": "Clients que l'équipe peut gérer ({{from}} → {{to}} h par client)",
+      "capacity": "Clients que l’équipe peut gérer ({{from}} → {{to}} h par client)",
       "extra": "Clients supplémentaires, même équipe",
       "month": "Honoraires supplémentaires par mois",
       "year": "Honoraires supplémentaires par an"
     },
     "rsd": "RSD",
     "arrow": "{{from}} → {{to}}",
-    "note": "Une estimation, pas une promesse. Le comptable examine toujours chaque suggestion de l'IA, et le gain dépend du degré de complétude des documents des clients. Le nombre d'heures par client proposé par défaut est la moyenne des heures prévues des six clients de démonstration.",
+    "note": "Une estimation, pas une promesse. Le comptable examine toujours chaque suggestion de l’IA, et le gain dépend du degré de complétude des documents des clients. Le nombre d’heures par client proposé par défaut est la moyenne des heures prévues des six clients de démonstration.",
     "mio": "{{n}} M RSD"
   },
   "signedIn": "Connecté en tant que {{name}}, {{role}}, {{firm}}."

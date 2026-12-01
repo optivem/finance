@@ -1,6 +1,6 @@
 {
   "title": "Vue client",
-  "lead": "Ce qu'un client du cabinet voit sur son téléphone, et ce que la comptable voit des mêmes éléments. Changez de côté ci-dessous : ce que le client envoie, approuve ou répond apparaît chez la comptable et dans le journal des décisions.",
+  "lead": "Ce qu’un client du cabinet voit sur son téléphone, et ce que la comptable voit des mêmes éléments. Changez de côté ci-dessous : ce que le client envoie, approuve ou répond apparaît chez la comptable et dans le journal des décisions.",
   "showAs": "Afficher en tant que",
   "side": {
     "client": "Client",
@@ -16,13 +16,13 @@
   "hello": "Bonjour {{name}}.",
   "todoCount_one": "Vous avez {{count}} chose à faire.",
   "todoCount_other": "Vous avez {{count}} choses à faire.",
-  "allClear": "Rien à faire pour le moment. Merci !",
+  "allClear": "Rien à faire pour le moment. Merci !",
   "todoTitle": "À faire de votre côté",
   "todo": {
-    "missing_one": "{{count}} document manquant : {{what}}",
-    "missing_other": "{{count}} documents manquants : {{what}}",
+    "missing_one": "{{count}} document manquant : {{what}}",
+    "missing_other": "{{count}} documents manquants : {{what}}",
     "question": "{{name}} vous demande",
-    "bill": "{{supplier}} vous a envoyé une facture de {{amount}}, à payer le {{due}}. Pouvons-nous la payer ?",
+    "bill": "{{supplier}} vous a envoyé une facture de {{amount}}, à payer le {{due}}. Pouvons-nous la payer ?",
     "reminders_one": "{{count}} relance à un client attend votre accord",
     "reminders_other": "{{count}} relances à des clients attendent votre accord"
   },
@@ -35,14 +35,14 @@
   "bills": {
     "thanks": "Merci. Votre comptable va programmer le paiement.",
     "ok": "Paiement accepté",
-    "overLimit": "{{amount}} dépasse votre plafond de validation de {{limit}} ; le gérant de votre entreprise la valide."
+    "overLimit": "{{amount}} dépasse votre plafond d’approbation de {{limit}} ; le gérant de votre entreprise l’approuve."
   },
   "upload": {
     "title": "Envoyer un document",
-    "lead": "Prenez un justificatif en photo ou choisissez un fichier avec le bouton en bas. Dans cette démo, le fichier reste sur votre appareil : seuls son nom et sa taille sont envoyés.",
-    "what": "De quoi s'agit-il ?",
+    "lead": "Prenez un justificatif en photo ou choisissez un fichier avec le bouton en bas. Dans cette démo, le fichier reste sur votre appareil : seuls son nom et sa taille sont envoyés.",
+    "what": "De quoi s’agit-il ?",
     "other": "Autre chose",
-    "sent": "Envoyé : {{name}}. Votre comptable le voit maintenant.",
+    "sent": "Envoyé : {{name}}. Votre comptable le voit maintenant.",
     "sentTitle": "Vos envois"
   },
   "numbers": {
@@ -57,13 +57,13 @@
   },
   "late": {
     "title": "Clients qui paient en retard",
-    "lead": "Une relance part au nom de votre entreprise, nous vous demandons donc d'abord votre accord. Votre comptable l'envoie ensuite.",
+    "lead": "Une relance part au nom de votre entreprise, nous vous demandons donc d’abord votre accord. Votre comptable l’envoie ensuite.",
     "days_one": "{{count}} jour de retard",
     "days_other": "{{count}} jours de retard",
     "stage": {
-      "friendly": "Rappel aimable",
-      "first": "Deuxième rappel avec un nouveau délai",
-      "final": "Dernier rappel, avec intérêts de retard"
+      "friendly": "Relance amiable",
+      "first": "Deuxième relance, avec un nouveau délai",
+      "final": "Dernière relance, avec intérêts de retard"
     },
     "status": {
       "wait": "Attend votre accord",
@@ -83,7 +83,7 @@
     "you": "Vous",
     "yourAnswer": "Votre réponse",
     "yourReply": "Votre réponse au client",
-    "empty": "Veuillez d'abord écrire quelques mots.",
+    "empty": "Veuillez d’abord écrire quelques mots.",
     "send": "Envoyer",
     "thanks": "Merci. Votre réponse a été envoyée.",
     "sent": "Réponse envoyée au client.",
@@ -92,30 +92,30 @@
   },
   "inbox": {
     "title": "Reçu du client",
-    "empty": "Rien de nouveau du client pour l'instant. Passez côté client et envoyez, approuvez ou répondez à quelque chose.",
+    "empty": "Rien de nouveau du client pour l’instant. Passez côté client et envoyez, approuvez ou répondez à quelque chose.",
     "kind": {
       "upload": "Document",
       "answer": "Réponse",
       "approved": "Approuvé"
     },
-    "upload": "{{name}} ({{size}}) pour : {{what}}",
-    "answer": "{{q}} Réponse : « {{text}} »",
-    "bill": "Facture fournisseur {{number}} de {{supplier}}, {{amount}} : approuvée pour paiement",
-    "reminder": "Relance à {{customer}} pour la facture {{number}} : approuvée, prête à partir",
+    "upload": "{{name}} ({{size}}) pour : {{what}}",
+    "answer": "{{q}} Réponse : « {{text}} »",
+    "bill": "Facture fournisseur {{number}} de {{supplier}}, {{amount}} : approuvée pour paiement",
+    "reminder": "Relance à {{customer}} pour la facture {{number}} : approuvée, prête à partir",
     "toReminders": "Ouvrir les relances de paiement",
     "done": "Classé",
     "markDone": "Marquer comme classé"
   },
   "firm": {
-    "title": "{{client}} : ce qui est arrivé",
+    "title": "{{client}} : ce qui est arrivé",
     "lead": "Tout ce que le client a envoyé, approuvé ou répondu, dans une seule boîte. Marquez chaque élément comme classé une fois comptabilisé ou traité.",
     "kNew": "Nouveau du client",
     "kWaiting": "En attente du client",
     "kDocs": "Documents reçus",
     "kAnswers": "Réponses reçues",
     "waitTitle": "Encore en attente du client",
-    "waitNone": "Le client n'a plus rien à faire.",
-    "waitQuestion": "Réponse à : {{q}}",
+    "waitNone": "Le client n’a plus rien à faire.",
+    "waitQuestion": "Réponse à : {{q}}",
     "waitBill": "Approbation de la facture {{number}} de {{supplier}}",
     "waitReminder": "Accord pour une relance à {{customer}} ({{number}})",
     "threadsTitle": "Messages avec le client"
@@ -123,7 +123,7 @@
   "audit": {
     "title": "Journal des décisions",
     "lead": "Chaque envoi, approbation, réponse et classement des deux côtés, du plus récent au plus ancien.",
-    "empty": "Rien pour l'instant. Chaque action, d'un côté ou de l'autre, est notée ici.",
+    "empty": "Rien pour l’instant. Chaque action, d’un côté ou de l’autre, est notée ici.",
     "uploaded": "Envoyé",
     "approved": "Approuvé",
     "answered": "Répondu",
@@ -137,10 +137,10 @@
     "switched": "Changé",
     "tSwitch": "Entreprise affichée"
   },
-  "footer": "Données fictives : le cabinet, le client et tous les documents sont inventés. Les fichiers envoyés ne quittent jamais votre navigateur.",
+  "footer": "Données fictives : le cabinet, le client et tous les documents sont inventés. Les fichiers envoyés ne quittent jamais votre navigateur.",
   "data": {
     "req": {
-      "r1": "tickets de carburant d'octobre",
+      "r1": "tickets de carburant d’octobre",
       "r2": "la facture de Semenarna Polje pour la livraison de semences de novembre",
       "r3": "les factures clients du logiciel de réception pour novembre",
       "r4": "le contrat de blanchisserie pour 2027",
@@ -148,51 +148,51 @@
       "r6": "l’avenant signé au contrat Sava Tower"
     },
     "q": {
-      "q1": "Le 18 novembre, vous avez payé 84 000 RSD à Petar Marković. À quoi correspondait ce paiement ?",
-      "q2": "La nouvelle faucheuse sert-elle uniquement à l'exploitation, ou aussi à titre privé ?",
-      "q0": "Le paiement de Nordfeld Agrar doit-il arriver sur votre compte en EUR ?",
-      "q3": "Le paiement par carte de 23 600 RSD du 21 novembre n’a pas de justificatif. À quoi correspondait-il ?",
-      "q4": "Les nouveaux lits sont-ils un investissement ou une réparation du mobilier existant ?",
-      "q5": "La taxe de séjour d’octobre est-elle déjà payée ?",
-      "q6": "Un retrait d’espèces de 50 000 RSD a eu lieu le 19 novembre. Qui l’a fait et pour quoi ?",
-      "q7": "L’acompte de Sava Tower doit-il être facturé en novembre ou en décembre ?",
-      "q8": "La pelleteuse est-elle encore en leasing ou déjà rachetée ?"
+      "q1": "Le 18 novembre, vous avez payé 84 000 RSD à Petar Marković. À quoi correspondait ce paiement ?",
+      "q2": "La nouvelle faucheuse sert-elle uniquement à l’exploitation, ou aussi à titre privé ?",
+      "q0": "Le paiement de Nordfeld Agrar doit-il arriver sur votre compte en EUR ?",
+      "q3": "Le paiement par carte de 23 600 RSD du 21 novembre n’a pas de justificatif. À quoi correspondait-il ?",
+      "q4": "Les nouveaux lits sont-ils un investissement ou une réparation du mobilier existant ?",
+      "q5": "La taxe de séjour d’octobre est-elle déjà payée ?",
+      "q6": "Un retrait d’espèces de 50 000 RSD a eu lieu le 19 novembre. Qui l’a fait et pour quoi ?",
+      "q7": "L’acompte de Sava Tower doit-il être facturé en novembre ou en décembre ?",
+      "q8": "La pelleteuse est-elle encore en leasing ou déjà rachetée ?"
     },
     "a": {
-      "q0": "Oui, sur le compte en EUR, comme d'habitude.",
+      "q0": "Oui, sur le compte en EUR, comme d’habitude.",
       "q5": "Oui, payée le 15 novembre.",
-      "q8": "Rachetée en octobre ; les papiers sont au bureau."
+      "q8": "Rachetée en octobre ; les papiers sont au bureau."
     }
   },
   "onb": {
-    "pick": "Afficher l'espace de",
+    "pick": "Afficher l’espace de",
     "newTag": "nouveau client",
     "lead": "Bienvenue. Pour commencer à tenir votre comptabilité, il nous manque encore les documents ci-dessous.",
     "todoTitle": "Documents que nous attendons de vous",
     "due": "Merci avant le {{date}}",
     "late": "en retard",
     "received": "Reçu",
-    "none": "Nous avons tout ce qu'il nous faut. Merci !",
-    "note": "Envoyez-les par e-mail ou déposez-les au cabinet ; votre comptable coche chaque document à sa réception.",
-    "firmLink": "Pour le cabinet : ouvrir l'intégration des clients"
+    "none": "Nous avons tout ce qu’il nous faut. Merci !",
+    "note": "Envoyez-les par e-mail ou déposez-les au cabinet ; votre comptable coche chaque document à sa réception.",
+    "firmLink": "Pour le cabinet : ouvrir l’intégration des clients"
   },
-  "leadClient": "La page de votre entreprise avec votre comptable : ce qu’il attend encore de vous, vos chiffres en mots simples et vos messages.",
+  "leadClient": "La page de votre entreprise avec votre comptable : ce qu’on attend encore de vous, vos chiffres en mots simples et vos messages.",
   "roleNote": "Vous êtes connecté en tant que {{role}} de {{company}}",
   "locked": {
     "title": "Pas pour votre rôle",
-    "text": "Votre rôle ne comprend pas : {{list}}."
+    "text": "Votre rôle ne comprend pas : {{list}}."
   },
   "company": {
-    "open": "Mon entreprise : utilisateurs, systèmes, informations",
+    "open": "Mon entreprise : utilisateurs, systèmes, informations",
     "title": "Mon entreprise",
     "lead": "Les utilisateurs de votre entreprise, les systèmes reliés à votre comptable et les informations de votre entreprise.",
-    "preview": "Personne n’est connecté : affichage en tant qu’administrateur de l’entreprise par défaut.",
+    "preview": "Personne n’est connecté : affichage en tant qu’administrateur de l’entreprise par défaut.",
     "onlyAdmin": "La page Mon entreprise est réservée à l’administrateur de votre entreprise.",
     "back": "← Retour à la vue client",
     "users": "Utilisateurs",
-    "usersLead": "Invitez des collègues, changez leur rôle ou désactivez-les. Simulé : rien n’est envoyé et chaque modification va au journal d’audit système.",
+    "usersLead": "Invitez des collègues, changez leur rôle ou désactivez-les. Simulé : rien n’est envoyé et chaque modification va au journal d’audit système.",
     "systems": "Systèmes reliés",
-    "systemsLead": "Comment vos systèmes atteignent votre comptable et leur état. Lecture seule : l’administrateur du cabinet gère les connexions.",
+    "systemsLead": "Comment vos systèmes atteignent votre comptable et leur état. Lecture seule : l’administrateur du cabinet gère les connexions.",
     "details": "Informations de l’entreprise",
     "name": "Nom",
     "city": "Ville",
@@ -204,11 +204,11 @@
       "monthly": "Mensuelle",
       "quarterly": "Trimestrielle"
     },
-    "madeUp": "Informations inventées : aucun vrai numéro d’immatriculation."
+    "madeUp": "Informations inventées : aucun vrai numéro d’immatriculation."
   },
   "sec": {
     "numbers": "Chiffres",
-    "approvals": "Factures à valider",
+    "approvals": "Factures à approuver",
     "late": "Clients en retard",
     "messages": "Messages",
     "upload": "Envois"
@@ -217,7 +217,7 @@
     "title": "Votre forfait",
     "inPkg": "Inclus",
     "more": "Hors de votre forfait",
-    "avail": "{{module}} : disponible avec {{pkg}}",
-    "note": "Votre cabinet comptable fixe le forfait ; demandez-lui si vous avez besoin de plus."
+    "avail": "{{module}} : disponible avec {{pkg}}",
+    "note": "Votre cabinet comptable fixe le forfait ; demandez-lui si vous avez besoin de plus."
   }
 }

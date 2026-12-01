@@ -3,17 +3,17 @@
   "steps": [
     "Clients",
     "Vue client",
-    "Commentaires d'écarts",
-    "Pack de gestion"
+    "Analyse des écarts",
+    "Reporting mensuel"
   ],
-  "guard": "L'IA ne fait que rédiger des commentaires. Elle ne comptabilise jamais et ne modifie jamais un chiffre : le contrôleur de gestion accepte, modifie ou rejette chaque commentaire, et chaque décision est consignée.",
+  "guard": "L’IA ne fait que rédiger des commentaires. Elle ne comptabilise jamais et ne modifie jamais un chiffre : le contrôleur de gestion accepte, modifie ou rejette chaque commentaire, et chaque décision est consignée.",
   "s0Title": "1. Novembre 2026 par client",
-  "s0Lead": "Une carte par client : les chiffres clés par rapport au budget et à octobre, chacun avec un feu tricolore. Ouvrez un client pour voir la tendance et le tableau budgétaire.",
+  "s0Lead": "Une carte par client : les chiffres clés par rapport au budget et à octobre, chacun avec un feu tricolore. Ouvrez un client pour voir la tendance et le tableau budgétaire.",
   "kFlagged": "Écarts à expliquer",
   "kReview": "Commentaires à relire",
   "clientsTitle": "Clients, novembre 2026",
   "kpi": {
-    "rev": "Chiffre d'affaires",
+    "rev": "Chiffre d’affaires",
     "gm": "Marge brute",
     "ebitda": "EBITDA",
     "cash": "Trésorerie",
@@ -27,22 +27,22 @@
     "a": "À surveiller",
     "r": "Hors trajectoire"
   },
-  "lightNote": "Feu tricolore par rapport au budget : conforme jusqu'à 3 % (1 pt pour la marge, 2 jours pour DSO et DPO), à surveiller jusqu'à 10 % (3 pts, 5 jours), hors trajectoire au-delà. Le libellé est écrit en toutes lettres, la couleur n'est pas le seul signal.",
+  "lightNote": "Feu tricolore par rapport au budget : conforme jusqu’à 3 % (1 pt pour la marge, 2 jours pour DSO et DPO), à surveiller jusqu’à 10 % (3 pts, 5 jours), hors trajectoire au-delà. Le libellé est écrit en toutes lettres, la couleur n’est pas le seul signal.",
   "open": "Ouvrir",
   "toReview": "{{n}} à relire",
   "noneToExplain": "Rien à expliquer",
-  "packReady": "Pack prêt",
+  "packReady": "Reporting prêt",
   "offTrack": "{{n}} hors trajectoire",
   "s1Title": "2. Vue client",
   "s1Lead": "Chiffres clés, tendance sur douze mois et budget comparé au réalisé par ligne du compte de résultat. Montants en RSD.",
   "pick": "Client",
   "sector": "Secteur",
   "trendTitle": "Douze mois, de décembre 2025 à novembre 2026",
-  "trendRev": "Chiffre d'affaires, millions de RSD",
+  "trendRev": "Chiffre d’affaires, millions de RSD",
   "trendGm": "Marge brute, %",
-  "trendLegend": "Repère en pointillés : budget de novembre",
-  "trendAlt": "Diagramme en barres du chiffre d'affaires mensuel de {{name}}, de {{first}} millions de RSD en décembre 2025 à {{last}} millions de RSD en novembre 2026.",
-  "gmAlt": "Courbe de la marge brute de {{name}}, de {{first}} % à {{last}} %.",
+  "trendLegend": "Repère en pointillés : budget de novembre",
+  "trendAlt": "Diagramme en barres du chiffre d’affaires mensuel de {{name}}, de {{first}} millions de RSD en décembre 2025 à {{last}} millions de RSD en novembre 2026.",
+  "gmAlt": "Courbe de la marge brute de {{name}}, de {{first}} % à {{last}} %.",
   "budTitle": "Budget et réalisé, novembre 2026",
   "cols": {
     "line": "Ligne du compte de résultat",
@@ -53,81 +53,81 @@
     "flag": "Commentaire"
   },
   "lines": {
-    "rev": "Chiffre d'affaires",
-    "cogs": "Coût des marchandises",
+    "rev": "Chiffre d’affaires",
+    "cogs": "Coût d’achat des marchandises vendues",
     "gp": "Marge brute",
     "staff": "Charges de personnel",
-    "other": "Autres charges d'exploitation",
+    "other": "Autres charges d’exploitation",
     "ebitda": "EBITDA"
   },
   "fav": "favorable",
   "unfav": "défavorable",
-  "flagYes": "Commentaire de l'IA",
+  "flagYes": "Commentaire de l’IA",
   "flagNo": "Sous le seuil",
   "flagCalc": "Calculé",
-  "thrNote": "Un écart reçoit un commentaire de l'IA uniquement s'il dépasse ±10 % et ±500 000 RSD. Les écarts plus faibles sont laissés de côté.",
-  "s2Title": "3. Commentaires d'écarts",
-  "s2Lead": "L'IA a rédigé un commentaire pour chaque écart supérieur au seuil, avec les comptes concernés et un niveau de confiance. Acceptez, modifiez ou rejetez chacun.",
-  "s2None": "Aucun écart supérieur au seuil pour ce client, il n'y a donc rien à commenter.",
+  "thrNote": "Un écart reçoit un commentaire de l’IA uniquement s’il dépasse ±10 % et ±500 000 RSD. Les écarts plus faibles sont laissés de côté.",
+  "s2Title": "3. Analyse des écarts",
+  "s2Lead": "L’IA a rédigé un commentaire pour chaque écart supérieur au seuil, avec les comptes concernés et un niveau de confiance. Acceptez, modifiez ou rejetez chacun.",
+  "s2None": "Aucun écart supérieur au seuil pour ce client, il n’y a donc rien à commenter.",
   "accept": "Accepter",
   "edit": "Modifier",
   "save": "Enregistrer",
   "editLabel": "Modifier le commentaire",
   "reason": "Motif",
   "conf": "Niveau de confiance",
-  "lowFlag": "Faible niveau de confiance : vérifiez les comptes avant d'accepter. L'IA n'est pas sûre de la cause.",
+  "lowFlag": "Faible niveau de confiance : vérifiez les comptes avant d’accepter. L’IA n’est pas sûre de la cause.",
   "status": {
     "pending": "À relire",
     "accepted": "Accepté",
     "edited": "Modifié",
     "rejected": "Rejeté"
   },
-  "left": "Laissé au contrôleur de gestion : aucun commentaire n'entre dans le pack.",
+  "left": "Laissé au contrôleur de gestion : aucun commentaire n’entre dans le reporting.",
   "againstBud": "vs budget",
   "ins": {
-    "rev": "{{name}} a facturé {{v}} RSD en novembre : {{b}} par rapport au budget et {{o}} par rapport à octobre.",
-    "cash": "La trésorerie est de {{v}} RSD ({{b}} par rapport au budget). Les clients paient en {{d}} jours ; le budget prévoyait {{db}}."
+    "rev": "{{name}} a facturé {{v}} RSD en novembre : {{b}} par rapport au budget et {{o}} par rapport à octobre.",
+    "cash": "La trésorerie est de {{v}} RSD ({{b}} par rapport au budget). Les clients paient en {{d}} jours ; le budget prévoyait {{db}}."
   },
-  "s3Title": "4. Pack de gestion et temps gagné",
-  "s3Lead": "Les commentaires acceptés et modifiés forment les notes du pack de gestion de chaque client. Les commentaires rejetés sont laissés au contrôleur de gestion. Le journal et le CSV sont prêts pour l'audit.",
+  "s3Title": "4. Reporting mensuel et temps gagné",
+  "s3Lead": "Les commentaires acceptés et modifiés forment les notes du reporting mensuel de chaque client. Les commentaires rejetés sont laissés au contrôleur de gestion. Le journal et le CSV sont prêts pour l’audit.",
   "kDecided": "Commentaires tranchés",
-  "kNotes": "Notes dans le pack",
+  "kNotes": "Notes dans le reporting",
   "kLeft": "Laissés au contrôleur",
   "kHours": "Heures gagnées",
   "kPct": "Temps gagné",
-  "packTitle": "Notes du pack de gestion, novembre 2026",
-  "packEmpty": "Aucun commentaire accepté pour l'instant. Tranchez les commentaires à l'étape 3.",
+  "packTitle": "Notes du reporting mensuel, novembre 2026",
+  "packEmpty": "Aucun commentaire accepté pour l’instant. Tranchez les commentaires à l’étape 3.",
   "packNone": "Rien au-dessus du seuil, aucune note nécessaire.",
   "packTag": {
-    "accepted": "Brouillon de l'IA, accepté",
-    "edited": "Brouillon de l'IA, modifié par le contrôleur"
+    "accepted": "Brouillon de l’IA, accepté",
+    "edited": "Brouillon de l’IA, modifié par le contrôleur"
   },
-  "timeTitle": "Temps de préparation du pack mensuel",
+  "timeTitle": "Temps de préparation du reporting mensuel",
   "tc": {
     "client": "Client",
     "before": "Avant",
     "after": "Après",
     "saved": "Gagné",
-    "state": "Pack"
+    "state": "Reporting"
   },
-  "timeBefore": "Avant : tableurs et e-mails",
-  "timeAfter": "Après : brouillon de l'IA et relecture",
-  "timeNote": "Estimation pour cette démo : temps de relecture fixe par client, plus 15 minutes par commentaire et 30 minutes supplémentaires pour chaque commentaire que le contrôleur rédige à la main.",
+  "timeBefore": "Avant : tableurs et e-mails",
+  "timeAfter": "Après : brouillon de l’IA et relecture",
+  "timeNote": "Estimation pour cette démo : temps de relecture fixe par client, plus 15 minutes par commentaire et 30 minutes supplémentaires pour chaque commentaire que le contrôleur rédige à la main.",
   "flow": [
     "Les chiffres du grand livre du mois sont comparés au budget par ligne du compte de résultat.",
-    "Règle : un écart supérieur à ±10 % et ±500 000 RSD nécessite un commentaire. Rien d'autre.",
-    "L'IA rédige le commentaire à partir des écritures des comptes et indique un niveau de confiance.",
-    "Le contrôleur accepte, modifie ou rejette. Ce n'est qu'ensuite qu'il entre dans le pack."
+    "Règle : un écart supérieur à ±10 % et ±500 000 RSD nécessite un commentaire. Rien d’autre.",
+    "L’IA rédige le commentaire à partir des écritures des comptes et indique un niveau de confiance.",
+    "Le contrôleur accepte, modifie ou rejette. Ce n’est qu’ensuite qu’il entre dans le reporting."
   ],
   "rai": [
-    "L'IA ne comptabilise jamais et ne modifie jamais un chiffre. Elle écrit seulement une phrase.",
+    "L’IA ne comptabilise jamais et ne modifie jamais un chiffre. Elle écrit seulement une phrase.",
     "Chaque commentaire nomme les comptes concernés, pour que le contrôleur puisse le vérifier.",
-    "Un faible niveau de confiance est signalé et n'est jamais présenté comme un fait.",
-    "Chaque décision est consignée avec l'heure, l'utilisateur, l'avant et l'après.",
-    "Un commentaire rejeté reste hors du pack : le contrôleur le rédige à la main."
+    "Un faible niveau de confiance est signalé et n’est jamais présenté comme un fait.",
+    "Chaque décision est consignée avec l’heure, l’utilisateur, l’avant et l’après.",
+    "Un commentaire rejeté reste hors du reporting : le contrôleur le rédige à la main."
   ],
-  "auditLead": "Chaque acceptation, modification, rejet et annulation avec l'heure, l'utilisateur et le changement de statut. Les plus récents en premier.",
-  "auditEmpty": "Aucune décision pour l'instant. Tranchez un commentaire à l'étape 3.",
+  "auditLead": "Chaque acceptation, modification, rejet et annulation avec l’heure, l’utilisateur et le changement de statut. Les plus récents en premier.",
+  "auditEmpty": "Aucune décision pour l’instant. Tranchez un commentaire à l’étape 3.",
   "auditAct": {
     "accepted": "Accepté",
     "edited": "Modifié",
@@ -137,11 +137,11 @@
   "auditUser": "Jelena Marić (contrôleuse de gestion)",
   "export": "Exporter en CSV",
   "help": {
-    "title": "Comment l'utiliser",
-    "lead": "Quatre étapes à travers la démo, un aide-mémoire d'une page et des réponses aux questions fréquentes.",
+    "title": "Comment l’utiliser",
+    "lead": "Quatre étapes à travers la démo, un aide-mémoire d’une page et des réponses aux questions fréquentes.",
     "steps": [
       {
-        "t": "Lire la vue d'ensemble",
+        "t": "Lire la vue d’ensemble",
         "d": "Six clients, chacun avec six chiffres clés par rapport au budget et à octobre, et un feu tricolore."
       },
       {
@@ -149,38 +149,38 @@
         "d": "Consultez la tendance sur douze mois et le tableau budgétaire. Les écarts supérieurs au seuil sont signalés."
       },
       {
-        "t": "Trancher les commentaires de l'IA",
+        "t": "Trancher les commentaires de l’IA",
         "d": "Lisez le motif et le niveau de confiance, puis acceptez, modifiez ou rejetez. Vous pouvez annuler."
       },
       {
-        "t": "Vérifier le pack et exporter",
-        "d": "Les commentaires acceptés forment les notes du pack. Consultez le temps gagné et le journal, et exportez le CSV."
+        "t": "Vérifier le reporting et exporter",
+        "d": "Les commentaires acceptés forment les notes du reporting. Consultez le temps gagné et le journal, et exportez le CSV."
       }
     ],
     "cheat": [
-      "Un commentaire n'est rédigé qu'au-delà de ±10 % et ±500 000 RSD.",
-      "L'IA rédige, le contrôleur décide, rien n'est comptabilisé.",
-      "Un faible niveau de confiance est signalé : vérifiez d'abord les comptes.",
-      "Accepter, Modifier et Rejeter sont tous consignés au journal avec l'heure et l'utilisateur.",
+      "Un commentaire n’est rédigé qu’au-delà de ±10 % et ±500 000 RSD.",
+      "L’IA rédige, le contrôleur décide, rien n’est comptabilisé.",
+      "Un faible niveau de confiance est signalé : vérifiez d’abord les comptes.",
+      "Accepter, Modifier et Rejeter sont tous consignés au journal avec l’heure et l’utilisateur.",
       "Rejeté signifie que le contrôleur rédige la note à la main.",
-      "Export CSV : point-virgule, UTF-8, s'ouvre dans Excel."
+      "Export CSV : point-virgule, UTF-8, s’ouvre dans Excel."
     ],
     "faq": [
       {
-        "q": "Pourquoi un client n'a-t-il aucun commentaire ?",
-        "a": "Ses écarts sont inférieurs au seuil. Solar Istok a un dépassement de 24 % sur les autres charges, mais il ne représente que 0,45 million de RSD, sous le plancher de 500 000 RSD."
+        "q": "Pourquoi un client n’a-t-il aucun commentaire ?",
+        "a": "Ses écarts sont inférieurs au seuil. Solar Istok a un dépassement de 24 % sur les autres charges, mais il ne représente que 0,45 million de RSD, sous le plancher de 500 000 RSD."
       },
       {
-        "q": "Que faire si l'IA n'est pas sûre ?",
-        "a": "Ne l'acceptez pas tel quel. Vérifiez les comptes cités dans le motif, modifiez le texte ou rejetez-le et rédigez vous-même la note."
+        "q": "Que faire si l’IA n’est pas sûre ?",
+        "a": "Ne l’acceptez pas tel quel. Vérifiez les comptes cités dans le motif, modifiez le texte ou rejetez-le et rédigez vous-même la note."
       },
       {
-        "q": "L'IA modifie-t-elle un chiffre ?",
+        "q": "L’IA modifie-t-elle un chiffre ?",
         "a": "Non. Elle écrit une phrase à propos de chiffres qui existent déjà dans le grand livre."
       },
       {
-        "q": "Où voir qui a décidé quoi ?",
-        "a": "À l'étape 4, dans le journal des décisions. Les mêmes lignes figurent dans le CSV."
+        "q": "Où voir qui a décidé quoi ?",
+        "a": "À l’étape 4, dans le journal des décisions. Les mêmes lignes figurent dans le CSV."
       }
     ]
   },
@@ -208,39 +208,39 @@
   },
   "comments": {
     "c1-rev": {
-      "text": "Le chiffre d'affaires dépasse le budget de 9.3 M RSD (15 %). La récolte d'automne a été livrée deux semaines plus tôt que prévu, de sorte que les ventes de céréales prévues pour décembre ont été facturées en novembre.",
-      "reason": "Comptes 6010 Ventes de céréales (+7.1 M) et 6020 Ventes d'oléagineux (+2.2 M) ; cinq bons de livraison datés du 17 au 24 novembre."
+      "text": "Le chiffre d’affaires dépasse le budget de 9.3 M RSD (15 %). La récolte d’automne a été livrée deux semaines plus tôt que prévu, de sorte que les ventes de céréales prévues pour décembre ont été facturées en novembre.",
+      "reason": "Comptes 6010 Ventes de céréales (+7.1 M) et 6020 Ventes d’oléagineux (+2.2 M) ; cinq bons de livraison datés du 17 au 24 novembre."
     },
     "c1-cogs": {
-      "text": "Le coût des marchandises dépasse le budget de 6.6 M RSD (16 %), en ligne avec le volume vendu plus élevé. La marge brute est inférieure de 0.7 pt au budget.",
+      "text": "Le coût des marchandises dépasse le budget de 6.6 M RSD (16 %), en ligne avec le volume vendu plus élevé. La marge brute est inférieure de 0.7 pt au budget.",
       "reason": "Comptes 5010 Coût des céréales vendues (+5.0 M) et 5040 Séchage et stockage (+1.6 M)."
     },
     "c2-staff": {
-      "text": "Les charges de personnel dépassent le budget de 1.1 M RSD (11 %) : deux infirmières recrutées en octobre coûtent désormais un mois complet, et les nouveaux horaires de la clinique entraînent des heures supplémentaires.",
+      "text": "Les charges de personnel dépassent le budget de 1.1 M RSD (11 %) : deux infirmières recrutées en octobre coûtent désormais un mois complet, et les nouveaux horaires de la clinique entraînent des heures supplémentaires.",
       "reason": "Comptes 5200 Salaires (+0.8 M) et 5230 Heures supplémentaires (+0.3 M)."
     },
     "c3-rev": {
-      "text": "Le chiffre d'affaires est inférieur au budget de 4.8 M RSD (17 %) : le taux d'occupation est tombé à 41 % après la fin de la saison, contre 52 % au budget.",
+      "text": "Le chiffre d’affaires est inférieur au budget de 4.8 M RSD (17 %) : le taux d’occupation est tombé à 41 % après la fin de la saison, contre 52 % au budget.",
       "reason": "Comptes 6110 Recettes des chambres (-3.9 M) et 6120 Recettes du restaurant (-0.9 M)."
     },
     "c3-cogs": {
-      "text": "Le coût des marchandises est inférieur au budget de 1.5 M RSD (14 %). Il suit la baisse des ventes du restaurant et des minibars, ce n'est donc pas une économie.",
+      "text": "Le coût des marchandises est inférieur au budget de 1.5 M RSD (14 %). Il suit la baisse des ventes du restaurant et des minibars, ce n’est donc pas une économie.",
       "reason": "Comptes 5110 Restauration et boissons (-1.2 M) et 5120 Blanchisserie et fournitures (-0.3 M)."
     },
     "c3-other": {
-      "text": "Les autres charges d'exploitation dépassent le budget de 0.9 M RSD (15 %). La cause probable est le début précoce de la saison de chauffage, mais la facture n'est pas encore rapprochée.",
-      "reason": "Comptes 5420 Charges d'énergie et de fluides (+0.7 M) et 5470 Entretien (+0.2 M) ; la facture de chauffage n'est pas encore rapprochée."
+      "text": "Les autres charges d’exploitation dépassent le budget de 0.9 M RSD (15 %). La cause probable est le début précoce de la saison de chauffage, mais la facture n’est pas encore rapprochée.",
+      "reason": "Comptes 5420 Charges d’énergie et de fluides (+0.7 M) et 5470 Entretien (+0.2 M) ; la facture de chauffage n’est pas encore rapprochée."
     },
     "c5-rev": {
-      "text": "Le chiffre d'affaires est inférieur au budget de 8.5 M RSD (16 %). Deux jalons du contrat du pont ont été reportés à décembre. L'IA ne peut pas dire si le chantier est en retard ou seulement la facture.",
-      "reason": "Compte 6210 Contrats de construction (-8.5 M) ; les factures de jalons 22 et 23 n'ont pas été émises."
+      "text": "Le chiffre d’affaires est inférieur au budget de 8.5 M RSD (16 %). Deux jalons du contrat du pont ont été reportés à décembre. L’IA ne peut pas dire si le chantier est en retard ou seulement la facture.",
+      "reason": "Compte 6210 Contrats de construction (-8.5 M) ; les factures de jalons 22 et 23 n’ont pas été émises."
     },
     "c5-other": {
-      "text": "Les autres charges d'exploitation dépassent le budget de 1.4 M RSD (40 %) en raison d'une réparation d'équipement et d'une pénalité contractuelle sur un chantier.",
-      "reason": "Comptes 5460 Réparations d'équipement (+0.9 M) et 5490 Pénalités contractuelles (+0.5 M)."
+      "text": "Les autres charges d’exploitation dépassent le budget de 1.4 M RSD (40 %) en raison d’une réparation d’équipement et d’une pénalité contractuelle sur un chantier.",
+      "reason": "Comptes 5460 Réparations d’équipement (+0.9 M) et 5490 Pénalités contractuelles (+0.5 M)."
     },
     "c6-cogs": {
-      "text": "Le coût des marchandises dépasse le budget de 2.1 M RSD (12 %) alors que le chiffre d'affaires n'est supérieur que de 3.6 % : un principe actif importé est devenu plus cher.",
+      "text": "Le coût des marchandises dépasse le budget de 2.1 M RSD (12 %) alors que le chiffre d’affaires n’est supérieur que de 3.6 % : un principe actif importé est devenu plus cher.",
       "reason": "Comptes 5020 Matières premières (+1.8 M) et 5030 Emballages (+0.3 M)."
     }
   },
@@ -248,8 +248,8 @@
   "flowTitle": "Comment cela fonctionne",
   "scope": {
     "lead": "Les chiffres de {{name}} face au budget, avec des commentaires IA qu’une personne vérifie.",
-    "note": "Vous ne voyez que votre propre entreprise : {{name}}."
+    "note": "Vous ne voyez que votre propre entreprise : {{name}}."
   },
-  "kPortRev": "Chiffre d'affaires, tous clients",
+  "kPortRev": "Chiffre d’affaires, tous clients",
   "kPortCash": "Trésorerie, tous clients"
 }

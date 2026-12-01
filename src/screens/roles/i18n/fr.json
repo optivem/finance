@@ -1,18 +1,18 @@
 {
-  "title": "Rôles et plafonds d'approbation",
-  "lead": "Qui peut faire quoi dans les démos financières. Les rôles et le plafond sont fictifs, et l'assistant IA n'a aucun droit d'approbation.",
-  "note": "Le rôle choisi n'est conservé que dans ce navigateur. Les factures fournisseur et le rapprochement bancaire le lisent, ce qui vous permet de voir ce que chaque rôle peut ou ne peut pas faire.",
+  "title": "Rôles et plafonds d’approbation",
+  "lead": "Qui peut faire quoi dans les démos financières. Les rôles et le plafond sont fictifs, et l’assistant IA n’a aucun droit d’approbation.",
+  "note": "Le rôle choisi n’est conservé que dans ce navigateur. Les factures fournisseurs et le rapprochement bancaire le lisent, ce qui vous permet de voir ce que chaque rôle peut ou ne peut pas faire.",
   "helpSum": "Comment lire cette page",
   "matrixTitle": "Rôles par action",
   "help": [
-    "Chaque ligne est un rôle, chaque colonne une action. Une coche signifie que le rôle peut l'effectuer ; une croix, qu'il ne le peut pas.",
-    "L'approbation d'un paiement a un plafond par paiement. Au-delà, un second approbateur doit également signer.",
-    "Utilisez « Essayer en tant que », puis ouvrez une démo : les boutons que le rôle ne peut pas utiliser sont grisés avec la raison à côté, et chaque tentative refusée est inscrite dans le journal d'audit.",
-    "L'assistant IA ne fait que des suggestions. Il n'approuve jamais rien : chaque suggestion attend donc une personne."
+    "Chaque ligne est un rôle, chaque colonne une action. Une coche signifie que le rôle peut l’effectuer ; une croix, qu’il ne le peut pas.",
+    "L’approbation d’un paiement a un plafond par paiement. Au-delà, un second approbateur doit également signer.",
+    "Utilisez « Essayer en tant que », puis ouvrez une démo : les boutons que le rôle ne peut pas utiliser sont grisés avec la raison à côté, et chaque tentative refusée est inscrite dans le journal d’audit.",
+    "L’assistant IA ne fait que des suggestions. Il n’approuve jamais rien : chaque suggestion attend donc une personne."
   ],
-  "open": "Ouvrir les factures fournisseur",
+  "open": "Ouvrir les factures fournisseurs",
   "open2": "Ouvrir le rapprochement bancaire",
-  "aiNote": "L'assistant IA n'a aucun droit d'approbation. Il propose des écritures et des rapprochements ; une personne ayant le bon rôle décide.",
+  "aiNote": "L’assistant IA n’a aucun droit d’approbation. Il propose des écritures et des rapprochements ; une personne ayant le bon rôle décide.",
   "footer": "Valentina Jemuović, Optivem",
   "names": {
     "owner": "Associé gérant",
@@ -29,20 +29,20 @@
     "export": "Exporter"
   },
   "desc": {
-    "owner": "Dirige le cabinet. Valide tout sans plafond de paiement et ne passe pas lui-même d’écritures (séparation des tâches).",
-    "accountant": "Prépare et comptabilise les écritures, corrige les codes TVA. Ne peut pas libérer de paiements ; c'est le rôle d'un approbateur.",
-    "approver": "Libère les paiements jusqu'au plafond. Au-delà, un second approbateur doit également signer.",
+    "owner": "Dirige le cabinet. Approuve tout sans plafond de paiement et ne passe pas lui-même d’écritures (séparation des tâches).",
+    "accountant": "Prépare et comptabilise les écritures, corrige les codes TVA. Ne peut pas libérer de paiements ; c’est le rôle d’un approbateur.",
+    "approver": "Libère les paiements jusqu’au plafond. Au-delà, un second approbateur doit également signer.",
     "advisor": "Peut tout consulter et ne rien modifier.",
-    "ai": "Ne fait que des suggestions. Elle n'a aucun droit d'approbation : chaque suggestion attend donc une personne.",
-    "admin": "Gère les utilisateurs, les clients et les connexions. Ne comptabilise rien et ne valide rien, donc aucun plafond à fixer. Se connecte sur l’écran d’accueil."
+    "ai": "Ne fait que des suggestions. Elle n’a aucun droit d’approbation : chaque suggestion attend donc une personne.",
+    "admin": "Gère les utilisateurs, les clients et les connexions. Ne comptabilise rien et n’approuve rien, donc aucun plafond à fixer. Se connecte sur l’écran d’accueil."
   },
   "yes": "Oui",
   "no": "Non",
   "unlimited": "Oui, sans plafond",
-  "upTo": "Jusqu'à {{limit}} RSD par paiement",
+  "upTo": "Jusqu’à {{limit}} RSD par paiement",
   "second": "au-delà, un second approbateur",
   "role": "Rôle",
   "tryAs": "Essayer en tant que",
-  "fromMatrix": "Ces droits viennent de la matrice des rôles et droits du super-administrateur ; une modification là-bas apparaît ici.",
+  "fromMatrix": "Ces droits viennent de la matrice des rôles et droits du super-administrateur ; une modification là-bas apparaît ici.",
   "openMatrix": "Ouvrir la matrice des droits"
 }

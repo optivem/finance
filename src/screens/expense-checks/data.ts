@@ -70,7 +70,7 @@ CLIENTS.forEach((c, ci) => {
       o.lines.push(l); LINES.push(l); return l;
     };
     const rate = plan.includes("allow") ? 3400 + 100 * (ci % 3) : 2400 + 200 * ((ci + t) % 3);
-    add({ type: "allow", d: d0, en: `Daily allowance, ${days} days`, de: `Tagegeld, ${days} Tage`, fr: `Indemnité journalière, ${days} jours`, sr: `Dnevnice, ${days} dana`, days, rate, amount: days * rate, receipt: false });
+    add({ type: "allow", d: d0, en: `Daily allowance, ${days} days`, de: `Tagegeld, ${days} Tage`, fr: `Indemnité de déplacement, ${days} jours`, sr: `Dnevnice, ${days} dana`, days, rate, amount: days * rate, receipt: false });
     const night = plan.includes("policy") ? pol.hotelCap + 2100 : pol.hotelCap - 1500 - 250 * ((ci + t) % 3);
     add({ type: "hotel", d: d0, en: `Hotel, ${nights} ${nights === 1 ? "night" : "nights"}`, de: `Hotel, ${nights} ${nights === 1 ? "Nacht" : "Nächte"}`, fr: `Hôtel, ${nights} ${nights === 1 ? "nuit" : "nuits"}`, sr: `Hotel, ${nights} ${nights === 1 ? "noć" : "noći"}`, nights, night, amount: night * nights, receipt: true });
     if (t % 2 === 0) {
@@ -80,8 +80,8 @@ CLIENTS.forEach((c, ci) => {
       add({ type: "other", d: d0, en: "Train tickets", de: "Zugfahrkarten", fr: "Billets de train", sr: "Karte za voz", amount: 1800 + Math.round(r() * 24) * 100, receipt: true });
     }
     const meal = pol.mealCap - 700 - 100 * Math.round(r() * 3);
-    const m1 = add({ type: "meal", d: Math.min(d0 + 1, o.d1), en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d'affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
-    if (plan.includes("dup")) add({ type: "meal", d: m1.d, en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d'affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
+    const m1 = add({ type: "meal", d: Math.min(d0 + 1, o.d1), en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d’affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
+    if (plan.includes("dup")) add({ type: "meal", d: m1.d, en: "Business lunch", de: "Geschäftsessen", fr: "Déjeuner d’affaires", sr: "Poslovni ručak", amount: meal, receipt: true });
     if (plan.includes("missing")) add({ type: "other", d: Math.min(d0 + 1, o.d1), en: "Meal on the road", de: "Mahlzeit unterwegs", fr: "Repas en déplacement", sr: "Obrok na putu", amount: 2100, receipt: false });
     if (plan.includes("outside")) {
       const after = o.d1 + 2 <= 30;

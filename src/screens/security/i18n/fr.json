@@ -1,38 +1,38 @@
 {
   "title": "Sécurité et données",
-  "lead": "Les questions que posent d'abord les équipes financières : où sont les données, qui voit quoi, comment chaque modification est tracée, comment l'IA est encadrée et comment les règles de protection des données sont respectées.",
+  "lead": "Les questions que posent d’abord les équipes financières : où sont les données, qui voit quoi, comment chaque modification est tracée, comment l’IA est encadrée et comment les règles de protection des données sont respectées.",
   "markTag": "Comment le produit est conçu",
-  "mark": "Cette page décrit la conception du produit réel. Elle ne décrit pas ce que fait cette démo : la démo n'a ni serveur, ni vraie connexion, ni vraies liaisons. Tout ce que vous saisissez reste dans ce navigateur, et rien n'est envoyé nulle part.",
+  "mark": "Cette page décrit la conception du produit réel. Elle ne décrit pas ce que fait cette démo : la démo n’a ni serveur, ni vraie connexion, ni vraies liaisons. Tout ce que vous saisissez reste dans ce navigateur, et rien n’est envoyé nulle part.",
   "tocLabel": "Sur cette page",
   "data": {
     "title": "Où se trouvent les données",
     "intro": "Dans le produit, les données de chaque cabinet sont séparées de celles de tous les autres.",
     "points": [
-      "Stockées dans un centre de données de l'UE, dans la région choisie par le cabinet. Elles ne quittent pas cette région.",
-      "Chiffrées en transit (TLS) entre votre navigateur, l'application et les systèmes connectés, et chiffrées au repos sur le disque.",
-      "Sauvegarde quotidienne. Les sauvegardes sont chiffrées, conservées sur un second site et restaurées à titre d'essai chaque trimestre.",
-      "Les clients sont aussi séparés au sein du cabinet : chaque utilisateur ne voit que les clients qui lui sont attribués."
+      "Stockées dans un centre de données de l’UE, dans la région choisie par le cabinet. Elles ne quittent pas cette région.",
+      "Chiffrées en transit (TLS) entre votre navigateur, l’application et les systèmes connectés, et chiffrées au repos sur le disque.",
+      "Sauvegarde quotidienne. Les sauvegardes sont chiffrées, conservées sur un second site et restaurées à titre d’essai chaque trimestre.",
+      "Les clients sont aussi séparés au sein du cabinet : chaque utilisateur ne voit que les clients qui lui sont attribués."
     ]
   },
   "access": {
     "title": "Qui peut voir et faire quoi",
-    "intro": "L'accès suit le rôle de connexion, et personne n'a plus de droits que le travail ne l'exige.",
+    "intro": "L’accès suit le rôle de connexion, et personne n’a plus de droits que le travail ne l’exige.",
     "points": [
-      "Chaque personne se connecte avec un rôle : propriétaire, comptable, approbateur, conseiller en lecture seule ou utilisateur propre d'un client.",
-      "La page des rôles montre qui peut saisir, approuver ou exporter quoi, avec la limite d'approbation par paiement.",
-      "Le super administrateur gère les utilisateurs et les droits sur la page d'administration. Les changements de droits s'appliquent aussitôt et sont journalisés.",
+      "Chaque personne se connecte avec un rôle : propriétaire, comptable, approbateur, conseiller en lecture seule ou utilisateur propre d’un client.",
+      "La page des rôles montre qui peut saisir, approuver ou exporter quoi, avec la limite d’approbation par paiement.",
+      "Le super administrateur gère les utilisateurs et les droits sur la page d’administration. Les changements de droits s’appliquent aussitôt et sont journalisés.",
       "Les utilisateurs clients ne voient que les pages de leur propre société."
     ]
   },
   "vault": {
     "title": "Les identifiants restent dans un coffre-fort",
-    "intro": "Les mots de passe, jetons et clés des banques, de l'ERP et des portails fiscaux ne sont jamais saisis dans un écran ni affichés.",
+    "intro": "Les mots de passe, jetons et clés des banques, de l’ERP et des portails fiscaux ne sont jamais saisis dans un écran ni affichés.",
     "points": [
       "Les secrets se trouvent chiffrés dans le coffre-fort du cabinet. Un écran indique seulement si un secret est défini ou manquant, et quand il expire.",
-      "Le renouvellement de l'accès écrit le nouveau secret directement dans le coffre-fort ; l'ancien est retiré.",
+      "Le renouvellement de l’accès écrit le nouveau secret directement dans le coffre-fort ; l’ancien est retiré.",
       "Personne, pas même les administrateurs du cabinet, ne peut relire un secret."
     ],
-    "exampleLabel": "Exemple d'état du coffre-fort",
+    "exampleLabel": "Exemple d’état du coffre-fort",
     "sys": {
       "erp": "Accès ERP (exemple)",
       "bank": "Accès bancaire (exemple)",
@@ -40,45 +40,45 @@
     },
     "set": "défini",
     "missing": "manquant",
-    "exampleNote": "Exemples inventés de l'état affiché par l'écran Connexions."
+    "exampleNote": "Exemples inventés de l’état affiché par l’écran Connexions."
   },
   "audit": {
-    "title": "Journal d'audit",
-    "intro": "Chaque modification est consignée : qui, quoi, quand et pourquoi.",
+    "title": "Journal d’audit",
+    "intro": "Chaque modification est consignée : qui, quoi, quand et pourquoi.",
     "points": [
-      "Chaque entrée indique la personne ou l'assistant IA, l'action, les valeurs avant et après, l'heure et le motif.",
+      "Chaque entrée indique la personne ou l’assistant IA, l’action, les valeurs avant et après, l’heure et le motif.",
       "Les approbations, les tentatives refusées, les changements de droits et de connexions sont tous journalisés.",
       "Les entrées ne peuvent être ni modifiées ni supprimées, seulement complétées. Les auditeurs peuvent exporter le journal."
     ]
   },
   "ai": {
     "title": "IA responsable",
-    "intro": "L'IA suggère, une personne approuve.",
+    "intro": "L’IA suggère, une personne approuve.",
     "points": [
-      "L'assistant IA n'a aucun droit d'approbation. Il propose des écritures, des rapprochements et des alertes, chacun avec son motif et son niveau de confiance.",
+      "L’assistant IA n’a aucun droit d’approbation. Il propose des écritures, des rapprochements et des alertes, chacun avec son motif et son niveau de confiance.",
       "Une personne ayant le bon rôle accepte, modifie ou rejette chaque suggestion. Au-delà de la limite, une seconde personne doit aussi approuver.",
-      "L'IA ne voit que les documents et champs du client traité, jamais les données d'autres clients ni les secrets stockés.",
-      "Les données envoyées au modèle d'IA ne servent pas à l'entraîner.",
+      "L’IA ne voit que les documents et champs du client traité, jamais les données d’autres clients ni les secrets stockés.",
+      "Les données envoyées au modèle d’IA ne servent pas à l’entraîner.",
       "Chaque suggestion et chaque décision sont journalisées, de sorte que le résultat peut toujours être expliqué."
     ],
-    "note": "L'IA ne comptabilise, ne paie et ne déclare jamais seule. Une personne prend toujours la décision finale."
+    "note": "L’IA ne comptabilise, ne paie et ne déclare jamais seule. Une personne prend toujours la décision finale."
   },
   "privacy": {
-    "title": "Protection des données : RGPD et droit serbe",
+    "title": "Protection des données : RGPD et droit serbe",
     "intro": "Un résumé en langage clair de ce que le produit est conçu pour faire. Les deux lois demandent des choses semblables.",
     "points": [
-      "Applicables : le Règlement général sur la protection des données de l'UE (RGPD) et la loi serbe sur la protection des données personnelles (Zakon o zaštiti podataka o ličnosti). La loi serbe suit de près le RGPD.",
+      "Applicables : le Règlement général sur la protection des données de l’UE (RGPD) et la loi serbe sur la protection des données personnelles (Zakon o zaštiti podataka o ličnosti). La loi serbe suit de près le RGPD.",
       "Le cabinet est en général sous-traitant des données de ses clients et signe un accord de traitement des données avec chacun.",
       "Seules les données nécessaires au travail comptable sont collectées, et seulement pour cet objet.",
-      "Conservation : les pièces sont gardées pendant la durée que la loi impose aux documents comptables. Ensuite, elles sont supprimées ou anonymisées.",
-      "Droit à l'export : un client peut recevoir toutes ses données dans un format standard (CSV ou PDF) sur demande.",
-      "Autres droits : accès, rectification et, lorsque la loi le permet, effacement. Les violations sont signalées à l'autorité de contrôle dans les 72 heures."
+      "Conservation : les pièces sont gardées pendant la durée que la loi impose aux documents comptables. Ensuite, elles sont supprimées ou anonymisées.",
+      "Droit à l’export : un client peut recevoir toutes ses données dans un format standard (CSV ou PDF) sur demande.",
+      "Autres droits : accès, rectification et, lorsque la loi le permet, effacement. Les violations sont signalées à l’autorité de contrôle dans les 72 heures."
     ],
     "disclaimer": "Ceci est un résumé en langage clair, pas un conseil juridique. Demandez à votre avocat ou à votre délégué à la protection des données quelles sont vos propres obligations."
   },
   "links": {
-    "roles": "Ouvrir Rôles et limites d'approbation",
-    "admin": "Ouvrir la page d'administration (utilisateurs et droits)",
+    "roles": "Ouvrir Rôles et limites d’approbation",
+    "admin": "Ouvrir la page d’administration (utilisateurs et droits)",
     "connectors": "Ouvrir Connexions"
   },
   "footer": "Valentina Jemuović, Optivem"

@@ -1,8 +1,8 @@
 {
   "app": "Finance",
-  "footer": "Démo : Valentina Jemuović, Optivem",
+  "footer": "Démo : Valentina Jemuović, Optivem",
   "shell": {
-    "overview": "Vue d'ensemble",
+    "overview": "Vue d’ensemble",
     "soon": "bientôt",
     "menu": "Menu",
     "about": "À propos de ces thèmes",
@@ -11,30 +11,30 @@
     "language": "Langue",
     "close": "Fermer",
     "reset": "Réinitialiser les données de démo",
-    "resetTitle": "Réinitialiser les données de démo ?",
+    "resetTitle": "Réinitialiser les données de démo ?",
     "resetBody": "Toutes les décisions prises dans la démo sont supprimées et les écrans reviennent aux données de départ.",
-    "apiError": "Les données de démo n'ont pas pu être chargées. Rechargez la page ou réinitialisez les données de démo.",
+    "apiError": "Les données de démo n’ont pas pu être chargées. Rechargez la page ou réinitialisez les données de démo.",
     "resetConfirm": "Réinitialiser",
     "resetCancel": "Annuler"
   },
   "areas": {
     "pay": "Fournisseurs",
-    "cash": "Trésorerie & banque",
+    "cash": "Trésorerie et banque",
     "tax": "Fiscalité",
     "close": "Clôture",
     "ctrl": "Contrôle de gestion"
   },
   "modules": {
-    "supplier-invoices": "Factures fournisseur",
+    "supplier-invoices": "Factures fournisseurs",
     "bank-reconciliation": "Rapprochement bancaire",
     "payment-reminders": "Relances de paiement",
     "expense-checks": "Notes de frais",
-    "vat-readiness": "Préparation TVA",
+    "vat-readiness": "Préparation de la TVA",
     "month-end-close": "Suivi de la clôture mensuelle",
     "journal-entry-testing": "Contrôle des écritures comptables",
-    "roles": "Rôles et plafonds d'approbation",
+    "roles": "Rôles et plafonds d’approbation",
     "cfo-dashboard": "Tableau de bord du DAF",
-    "automation-map": "Carte d'automatisation",
+    "automation-map": "Carte d’automatisation",
     "integrations": "Intégrations",
     "client-view": "Vue client",
     "client-setup": "Paramétrage client",
@@ -49,7 +49,7 @@
     "connectors": "Connexions",
     "group-reporting": "Reporting de groupe",
     "firm-billing": "Temps et facturation du cabinet",
-    "erp-posting": "Comptabilisation dans l'ERP du client",
+    "erp-posting": "Comptabilisation dans l’ERP du client",
     "code-mapping": "Correspondance des codes",
     "security": "Sécurité et données",
     "bank-account-check": "Contrôle du compte bancaire des fournisseurs",
@@ -111,7 +111,7 @@
     "moreDetails": "Plus de détails",
     "clientLabel": "Client",
     "helpLink": "Comment utiliser cette démo",
-    "print": "Imprimer l'aide-mémoire",
+    "print": "Imprimer l’aide-mémoire",
     "stepOf": "Étape {{n}} sur {{count}}",
     "tabAll": "Tout",
     "tabOpen": "Ouverts",
@@ -125,7 +125,7 @@
     "nothingHere": "Rien dans cette vue."
   },
   "insight": {
-    "ai": "Rédigé par l'IA",
+    "ai": "Rédigé par l’IA",
     "confirmed": "Confirmé",
     "edited": "Modifié",
     "basis": "Afficher la base",
@@ -135,12 +135,12 @@
     "cancel": "Annuler",
     "editLabel": "Modifier la phrase",
     "logTitle": "Journal de revue",
-    "logEmpty": "Rien n'est encore confirmé.",
-    "logC": "Rédigé par l'IA, confirmé par le comptable",
-    "logE": "Rédigé par l'IA, modifié par le comptable",
+    "logEmpty": "Rien n’est encore confirmé.",
+    "logC": "Rédigé par l’IA, confirmé par le comptable",
+    "logE": "Rédigé par l’IA, modifié par le comptable",
     "date": "28 nov.",
     "title": "Analyses en langage clair",
-    "note": "Rédigées à l'avance pour cette démo, non générées. Un comptable confirme ou modifie chaque ligne avant son utilisation."
+    "note": "Rédigées à l’avance pour cette démo, non générées. Un comptable confirme ou modifie chaque ligne avant son utilisation."
   },
   "kpi": {
     "clients": "Clients",
@@ -174,10 +174,10 @@
   "help": {
     "open": "Ouvrir la démo",
     "back": "← Retour à la démo",
-    "go": "Aller à l'étape",
+    "go": "Aller à l’étape",
     "stepsTitle": "Étapes",
-    "cheatTitle": "Aide-mémoire d'une page",
-    "print": "Imprimer l'aide-mémoire",
+    "cheatTitle": "Aide-mémoire d’une page",
+    "print": "Imprimer l’aide-mémoire",
     "faqTitle": "Questions fréquentes"
   },
   "access": {
@@ -202,14 +202,14 @@
   },
   "demo": {
     "tag": "Démo",
-    "tagLabel": "Démo, données simulées : lire l’avis de démo",
+    "tagLabel": "Démo, données simulées : lire l’avis de démo",
     "title": "Ceci est une démo",
     "points": [
-      "Tout ce que vous voyez est inventé : entreprises, personnes, montants et documents.",
+      "Tout ce que vous voyez est inventé : entreprises, personnes, montants et documents.",
       "Les connexions à d’autres systèmes (ERP comme SAP ou NAV, SEF, banques, administrations fiscales) sont simulées. Rien n’est envoyé.",
       "Les calculs et les règles sont simplifiés. Ce ne sont pas des conseils fiscaux ou juridiques.",
       "La démo montre ce qui est possible, pas un produit fini. Une mise en œuvre réelle est conçue autour de vos propres besoins, processus et systèmes.",
-      "Ce que vous faites ici reste dans ce navigateur. « Réinitialiser les données de démo » en haut rétablit les données de départ."
+      "Ce que vous faites ici reste dans ce navigateur. « Réinitialiser les données de démo » en haut rétablit les données de départ."
     ],
     "by": "Démo par Valentina Jemuović, Optivem",
     "strip": "Données inventées, connexions simulées, rien n’est envoyé.",
@@ -218,9 +218,9 @@
     "close": "Fermer"
   },
   "trail": {
-    "open": "D'où vient ce chiffre : {{label}}",
-    "title": "D'où vient ce chiffre ?",
-    "summary": "Composé de {{n}} écritures sur le compte {{acc}}. La plus importante ({{part}}, {{pct}} du montant) suivie jusqu'à sa source :",
+    "open": "D’où vient ce chiffre : {{label}}",
+    "title": "D’où vient ce chiffre ?",
+    "summary": "Composé de {{n}} écritures sur le compte {{acc}}. La plus importante ({{part}}, {{pct}} du montant) suivie jusqu’à sa source :",
     "sys": {
       "ledger": "Notre grand livre",
       "sef": "SEF",
@@ -228,7 +228,7 @@
     },
     "what": {
       "sale": "facture de vente",
-      "purchase": "facture d'achat",
+      "purchase": "facture d’achat",
       "journal": "pièce comptable",
       "sef": "ID de la facture électronique",
       "bank": "relevé / ligne",
@@ -245,14 +245,14 @@
       "issuedSupplier": "Émise par le fournisseur via SEF",
       "bankImport": "Importé automatiquement depuis la banque"
     },
-    "internal": "Aucun document externe : une écriture interne (par exemple un calcul d'amortissement ou le résultat de l'exercice).",
-    "note": "Lecture seule. Simulé : les numéros de documents sont inventés au format de chaque système et aucun système n'est appelé.",
+    "internal": "Aucun document externe : une écriture interne (par exemple un calcul d’amortissement ou le résultat de l’exercice).",
+    "note": "Lecture seule. Simulé : les numéros de documents sont inventés au format de chaque système et aucun système n’est appelé.",
     "row": "ligne {{n}} de {{file}}"
   },
   "mapping": {
     "title": "Correspondance utilisée",
     "summary": "{{target}} · version de correspondance {{v}} · {{n}} champs",
-    "frozen": "Tel que généré : version de correspondance {{v}}, conservée avec le document. Les modifications ultérieures dans le hub ne le changent pas.",
+    "frozen": "Tel que généré : version de correspondance {{v}}, conservée avec le document. Les modifications ultérieures dans la table ne le changent pas.",
     "live": "La correspondance en vigueur (version {{v}}). Elle est conservée avec le document lors de sa génération.",
     "missingN": "{{n}} sans correspondance",
     "notMapped": "sans correspondance",
@@ -260,7 +260,7 @@
     "cellV": "règle de la version {{v}}",
     "rule": {
       "seed": "définie avec le client",
-      "ai": "suggestion de l'IA, {{conf}} %",
+      "ai": "suggestion de l’IA, {{conf}} %",
       "person": "définie par {{by}}"
     },
     "type": {
@@ -282,10 +282,10 @@
       "sef": "SEF",
       "group": "Plan de comptes du groupe"
     },
-    "missing": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2].",
+    "missing": "Notre {{type}} [1] chez [3] n’a pas de valeur pour [2].",
     "expAny": "Un code de [1]",
-    "fix": "Établir la correspondance dans le hub",
-    "blocked": "La génération est bloquée tant qu'un champ n'a pas de correspondance."
+    "fix": "Établir la correspondance dans la table",
+    "blocked": "La génération est bloquée tant qu’un champ n’a pas de correspondance."
   },
   "validation": {
     "seen": "Constaté",
@@ -294,19 +294,19 @@
     "fix": "Correction",
     "apply": "Appliquer la correction",
     "nothing": "rien (vide)",
-    "from": "source : {{src}}",
+    "from": "source : {{src}}",
     "difference": "Écart",
     "same": "identique",
     "src": {
       "scan": "le document scanné",
       "pdf": "le PDF",
       "sef": "SEF",
-      "erp": "l'ERP du client",
+      "erp": "l’ERP du client",
       "ledger": "notre grand livre",
       "bank": "le fichier bancaire",
       "register": "le registre du commerce",
       "user": "votre saisie",
-      "import": "le fichier d'import",
+      "import": "le fichier d’import",
       "po": "le bon de commande",
       "master": "les données fournisseur",
       "rule": "les règles",
@@ -315,12 +315,12 @@
   },
   "attention": {
     "title": "À traiter",
-    "bank": "Lignes bancaires en attente d'une décision de rapprochement",
-    "invoices": "Factures fournisseurs en attente d'une décision",
-    "comments": "Commentaires d'écarts du DAF à revoir",
-    "journal": "Alertes d'écritures à trancher",
+    "bank": "Lignes bancaires en attente d’une décision de rapprochement",
+    "invoices": "Factures fournisseurs en attente d’une décision",
+    "comments": "Commentaires d’écarts du DAF à relire",
+    "journal": "Alertes d’écritures à trancher",
     "badge": "{{n}} en attente de décision",
-    "clear": "Rien n'attend de décision pour le moment."
+    "clear": "Rien n’attend de décision pour le moment."
   },
   "match": {
     "bank": "Ligne bancaire",
@@ -341,19 +341,19 @@
     "stops": {
       "start": {
         "title": "Une démo, clairement signalée",
-        "text": "Tout ici est inventé et reste dans ce navigateur : rien n’est envoyé. La visite vient de réinitialiser les données de démo, chaque écran repart donc de zéro."
+        "text": "Tout ici est inventé et reste dans ce navigateur : rien n’est envoyé. La visite vient de réinitialiser les données de démo, chaque écran repart donc de zéro."
       },
       "calendar": {
-        "title": "Lundi matin : ce qui est dû",
-        "text": "Ana, comptable du cabinet, commence la semaine ici : toutes les échéances fiscales et déclaratives des clients, les plus à risque en tête."
+        "title": "Lundi matin : ce qui est dû",
+        "text": "Ana, comptable du cabinet, commence la semaine ici : toutes les échéances fiscales et déclaratives des clients, les plus à risque en tête."
       },
       "intake": {
         "title": "Les pièces arrivent par e-mail",
-        "text": "Chaque client envoie scans et PDF à sa propre adresse. L’IA les lit et les range dans des files ; ce dont elle n’est pas sûre attend une personne."
+        "text": "Chaque client envoie scans et PDF à sa propre adresse. L’IA les lit et les range dans des files ; ce dont elle n’est pas sûre attend une personne."
       },
       "sef": {
         "title": "E-factures reçues de SEF",
-        "text": "Les e-factures fournisseurs arrivent de SEF avec un compte à rebours jusqu’au délai d’acceptation ou de refus. L’IA les rapproche de la commande et de la réception ; Ana décide."
+        "text": "Les e-factures fournisseurs arrivent de SEF avec un compte à rebours jusqu’au délai d’acceptation ou de refus. L’IA les rapproche de la commande et de la réception ; Ana décide."
       },
       "bank": {
         "title": "Rapprochement bancaire, ligne par ligne",
@@ -361,31 +361,31 @@
       },
       "supplier": {
         "title": "Des contrôles qui s’expliquent",
-        "text": "Quand une facture échoue à un contrôle, le message montre la valeur vue, la valeur attendue, la raison, d’où vient la valeur et comment corriger. Jamais un simple « invalide »."
+        "text": "Quand une facture échoue à un contrôle, le message montre la valeur vue, la valeur attendue, la raison, d’où vient la valeur et comment corriger. Jamais un simple « invalide »."
       },
       "reminders": {
         "title": "Qui doit quoi, et depuis quand",
-        "text": "Factures clients ouvertes par ancienneté. Pour celles en retard, une relance est rédigée ; une personne la relit avant l’envoi (simulé)."
+        "text": "Factures clients ouvertes par ancienneté. Pour celles en retard, une relance est rédigée ; une personne la relit avant l’envoi (simulé)."
       },
       "close": {
         "title": "La clôture mensuelle de chaque client",
         "text": "Marko, le réviseur, voit la liste de clôture de chaque client, les points bloquants et le jour de clôture prévu face à l’objectif."
       },
       "statements": {
-        "title": "D’où vient ce chiffre ?",
+        "title": "D’où vient ce chiffre ?",
         "text": "Vesna, l’associée, revoit les états financiers. Le (i) à côté d’un montant remonte jusqu’à l’écriture, la pièce dans le système du client et l’e-facture SEF ou la ligne bancaire."
       },
       "client": {
         "title": "Le même travail, vu par le client",
-        "text": "Maintenant en tant que Jelena, directrice financière d’un client : le portail, aux couleurs du cabinet, ne montre que son entreprise : ce qui manque, les questions du comptable et ses chiffres."
+        "text": "Maintenant en tant que Jelena, directrice financière d’un client : le portail, aux couleurs du cabinet, ne montre que son entreprise : ce qui manque, les questions du comptable et ses chiffres."
       },
       "admin": {
         "title": "État des connecteurs et l’interrupteur de panne SEF",
-        "text": "En tant qu’administrateur : l’état de chaque connexion aux ERP, aux banques et à SEF. Activez la panne SEF simulée pour montrer les factures sortantes mises en file puis envoyées plus tard."
+        "text": "En tant qu’administrateur : l’état de chaque connexion aux ERP, aux banques et à SEF. Activez la panne SEF simulée pour montrer les factures sortantes mises en file puis envoyées plus tard."
       },
       "timeSaved": {
         "title": "Temps gagné",
-        "text": "Les heures que le cabinet gagne chaque mois et leur valeur, à partir de volumes modifiables. Voilà l’histoire : l’IA fait la routine, les personnes décident."
+        "text": "Les heures que le cabinet gagne chaque mois et leur valeur, à partir de volumes modifiables. Voilà l’histoire : l’IA fait la routine, les personnes décident."
       }
     }
   }

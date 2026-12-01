@@ -1,7 +1,7 @@
 {
   "appName": "Rapprochement bancaire",
   "s0Title": "Relevés par client",
-  "s0Lead": "Le cabinet tient la comptabilité de plusieurs clients. Des relevés arrivent chaque matin, et chacun a une échéance : il doit être rapproché avant la clôture mensuelle et la déclaration de TVA.",
+  "s0Lead": "Le cabinet tient la comptabilité de plusieurs clients. Des relevés arrivent chaque matin, et chacun a une échéance : il doit être rapproché avant la clôture mensuelle et la déclaration de TVA.",
   "clientsTitle": "Relevés à rapprocher, 27 nov. 2026",
   "kStatements": "Relevés",
   "kOpen": "Éléments à vérifier",
@@ -22,11 +22,11 @@
     "waiting": "En attente du relevé"
   },
   "openBtn": "Ouvrir le relevé n° 214 →",
-  "beforeShow": "Comment cela se fait aujourd'hui (Excel)",
+  "beforeShow": "Comment cela se fait aujourd’hui (Excel)",
   "beforeHide": "Masquer la vue Excel",
-  "beforeTitle": "Avant : une feuille Excel avec des pointages manuels",
-  "beforeLead": "Relevé n° 214 dans Excel. Le comptable compare les paiements aux éléments ouverts ligne par ligne et les pointe.",
-  "beforeTime": "À la main : environ 2 h 48 min par relevé (42 opérations × 4 min), par client, chaque jour.",
+  "beforeTitle": "Avant : une feuille Excel avec des pointages manuels",
+  "beforeLead": "Relevé n° 214 dans Excel. Le comptable compare les paiements aux postes ouverts ligne par ligne et les pointe.",
+  "beforeTime": "À la main : environ 2 h 48 min par relevé (42 opérations × 4 min), par client, chaque jour.",
   "shCols": [
     "Date",
     "Payeur",
@@ -35,20 +35,20 @@
     "Pointé",
     "Remarque"
   ],
-  "postShow": "Afficher l'écriture",
-  "postHide": "Masquer l'écriture",
-  "postTitle": "Écriture créée par l'approbation",
+  "postShow": "Afficher l’écriture",
+  "postHide": "Masquer l’écriture",
+  "postTitle": "Écriture créée par l’approbation",
   "postStatus": {
-    "pending": "En attente d'approbation",
+    "pending": "En attente d’approbation",
     "approved": "Sera comptabilisée",
     "rejected": "Ne sera pas comptabilisée"
   },
-  "postNone": "Rien n'est comptabilisé tant que la suggestion n'est pas confirmée avec le client.",
+  "postNone": "Rien n’est comptabilisé tant que la suggestion n’est pas confirmée avec le client.",
   "acct": "Compte",
   "debit": "Débit",
   "credit": "Crédit",
-  "auditLead": "Chaque approbation, rejet et annulation est enregistré avec l'heure, l'utilisateur et l'élément. Les plus récents en premier.",
-  "auditEmpty": "Aucune décision pour l'instant. Approuvez ou rejetez une suggestion à l'étape 4.",
+  "auditLead": "Chaque approbation, rejet et annulation est enregistré avec l’heure, l’utilisateur et l’élément. Les plus récents en premier.",
+  "auditEmpty": "Aucune décision pour l’instant. Approuvez ou rejetez une suggestion à l’étape 4.",
   "auditAct": {
     "approved": "Approuvé",
     "rejected": "Rejeté",
@@ -59,17 +59,17 @@
     "Clients",
     "Import",
     "Rapprochements automatiques",
-    "Suggestions de l'IA",
+    "Suggestions de l’IA",
     "Traitement manuel",
     "Résultat"
   ],
-  "s1Title": "2. Importer le relevé et les éléments ouverts",
-  "s1Lead": "Chaque matin, un relevé bancaire arrive et les éléments clients ouverts sont exportés de l'ERP. Les rapprocher à la main est un travail lent et répétitif.",
+  "s1Title": "2. Importer le relevé et les postes ouverts",
+  "s1Lead": "Chaque matin, un relevé bancaire arrive et les éléments clients ouverts sont exportés de l’ERP. Les rapprocher à la main est un travail lent et répétitif.",
   "bankBadge": "Banque",
   "bankTitle": "Relevé n° 214",
   "bankMeta": "27 nov. 2026 · 42 opérations · CSV",
   "erpBadge": "ERP",
-  "erpTitle": "Éléments clients ouverts",
+  "erpTitle": "Postes clients ouverts",
   "erpMeta": "Export du 27 nov. 2026 · 58 éléments · format SAP",
   "runBtn": "Lancer le rapprochement →",
   "s2Title": "3. Rapprochements automatiques",
@@ -79,21 +79,21 @@
   "rule2": "Même client (numéro fiscal), même montant, seule facture ouverte de ce montant",
   "rule3": "Les intérêts et frais bancaires vont sur des comptes de grand livre prédéfinis",
   "shownOf": "{{a}} rapprochements affichés sur {{b}}.",
-  "s3Title": "4. Suggestions de l'IA — une personne décide",
-  "s3Lead": "Pour les cas peu clairs, l'IA suggère un rapprochement, donne la raison et un niveau de confiance. Rien n'est comptabilisé sans approbation.",
-  "guard": "L'IA ne fait que suggérer. Chaque décision est journalisée : qui, quand et pourquoi.",
+  "s3Title": "4. Suggestions de l’IA — une personne décide",
+  "s3Lead": "Pour les cas peu clairs, l’IA suggère un rapprochement, donne la raison et un niveau de confiance. Rien n’est comptabilisé sans approbation.",
+  "guard": "L’IA ne fait que suggérer. Chaque décision est journalisée : qui, quand et pourquoi.",
   "s4Title": "5. Traitement manuel",
-  "s4Lead": "Ce que ni les règles ni l'IA ne peuvent résoudre de façon fiable va à un comptable, avec tout le contexte au même endroit.",
+  "s4Lead": "Ce que ni les règles ni l’IA ne peuvent résoudre de façon fiable va à un comptable, avec tout le contexte au même endroit.",
   "s5Title": "6. Résultat",
-  "s5Lead": "Nous mesurons l'effet : la part traitée automatiquement, le temps gagné et les erreurs détectées.",
+  "s5Lead": "Nous mesurons l’effet : la part traitée automatiquement, le temps gagné et les erreurs détectées.",
   "kTx": "Opérations",
   "kAuto": "Automatique",
-  "kAi": "Suggestions de l'IA",
+  "kAi": "Suggestions de l’IA",
   "kApproved": "Approuvé",
   "kManual": "Manuel",
   "timeTitle": "Temps par relevé",
   "timeManual": "Manuel",
-  "timeNote": "Estimation : ~4 min par élément rapproché manuellement, ~2 min par suggestion vérifiée.",
+  "timeNote": "Estimation : ~4 min par élément rapproché manuellement, ~2 min par suggestion vérifiée.",
   "caughtTitle": "Erreurs détectées",
   "cols": {
     "date": "Date",
@@ -107,74 +107,74 @@
     "rule": "Règle",
     "status": "Statut",
     "reason": "Raison",
-    "owner": "Assigné à"
+    "owner": "Attribué à"
   },
   "perMonth": "≈ {{h}} h par mois",
   "need": {
-    "title": "Du besoin à l'exigence",
+    "title": "Du besoin à l’exigence",
     "needLabel": "Besoin métier",
-    "need": "Chaque matin, le cabinet doit rapprocher le relevé bancaire de chaque client avec les éléments ouverts de l'ERP, avant la clôture mensuelle et la déclaration de TVA, sans des heures de pointage manuel dans Excel.",
-    "storiesLabel": "User stories et critères d'acceptation",
+    "need": "Chaque matin, le cabinet doit rapprocher le relevé bancaire de chaque client avec les postes ouverts de l’ERP, avant la clôture mensuelle et la déclaration de TVA, sans des heures de pointage manuel dans Excel.",
+    "storiesLabel": "User stories et critères d’acceptation",
     "gL": "Étant donné",
     "wL": "Quand",
     "tL": "Alors",
     "stories": [
       {
         "s": "En tant que comptable, je veux que les cas évidents soient rapprochés automatiquement afin de ne vérifier que les exceptions.",
-        "g": "le relevé contient un paiement avec la référence exacte et le montant d'une facture ouverte",
+        "g": "le relevé contient un paiement avec la référence exacte et le montant d’une facture ouverte",
         "w": "je lance le rapprochement",
         "t": "le paiement est rapproché par une règle et affiché avec le numéro de la règle"
       },
       {
         "s": "En tant que comptable, je veux une suggestion pour les paiements peu clairs, avec une raison et un niveau de confiance, afin de décider rapidement.",
-        "g": "un paiement n'a pas de référence exacte",
-        "w": "l'étape IA le traite",
-        "t": "je vois une suggestion, sa raison et sa confiance, et rien n'est comptabilisé"
+        "g": "un paiement n’a pas de référence exacte",
+        "w": "l’étape IA le traite",
+        "t": "je vois une suggestion, sa raison et sa confiance, et rien n’est comptabilisé"
       },
       {
         "s": "En tant que comptable, je veux approuver ou rejeter une suggestion et pouvoir annuler ma décision.",
         "g": "une suggestion attend une décision",
         "w": "je clique sur Approuver puis sur Annuler",
-        "t": "l'élément repasse en attente et les deux décisions figurent dans le journal avec l'heure et l'utilisateur"
+        "t": "l’élément repasse en attente et les deux décisions figurent dans le journal avec l’heure et l’utilisateur"
       },
       {
-        "s": "En tant que contrôleur de gestion, je veux voir quels éléments passent en traitement manuel et qui en est responsable, afin de respecter l'échéance.",
-        "g": "l'IA ne peut pas résoudre un élément de façon fiable",
+        "s": "En tant que contrôleur de gestion, je veux voir quels éléments passent en traitement manuel et qui en est responsable, afin de respecter l’échéance.",
+        "g": "l’IA ne peut pas résoudre un élément de façon fiable",
         "w": "le rapprochement se termine",
-        "t": "l'élément figure sur la liste manuelle avec une raison et un responsable"
+        "t": "l’élément figure sur la liste manuelle avec une raison et un responsable"
       },
       {
-        "s": "En tant que comptable, je veux un export des écritures pour l'ERP afin de ne pas ressaisir les données.",
+        "s": "En tant que comptable, je veux un export des écritures pour l’ERP afin de ne pas ressaisir les données.",
         "g": "les décisions sont prises",
         "w": "je clique sur Exporter",
-        "t": "j'obtiens un fichier avec les écritures dans la structure de champs convenue"
+        "t": "j’obtiens un fichier avec les écritures dans la structure de champs convenue"
       }
     ],
     "ioLabel": "Entrées et sorties",
     "inLabel": "Entrées",
     "inputs": [
       "Relevé bancaire (CSV) pour un jour et un client",
-      "Éléments clients ouverts de l'ERP",
+      "Éléments clients ouverts de l’ERP",
       "Données de base des clients (numéro fiscal, parties liées)"
     ],
     "outLabel": "Sorties",
     "outputs": [
-      "Fichier d'écritures pour l'ERP",
+      "Fichier d’écritures pour l’ERP",
       "Liste de traitement manuel avec raison et responsable",
       "Journal des décisions et export Excel (CSV)"
     ],
-    "layoutLabel": "Structure du fichier d'écritures ERP",
+    "layoutLabel": "Structure du fichier d’écritures ERP",
     "cols": {
       "field": "Champ",
       "type": "Type",
       "example": "Exemple"
     },
-    "excel": "Remplace la feuille Excel « Relevé 214 – pointages », colonnes A–F : Date, Payeur, Montant, Facture, Pointé, Remarque."
+    "excel": "Remplace la feuille Excel « Relevé 214 – pointages », colonnes A–F : Date, Payeur, Montant, Facture, Pointé, Remarque."
   },
   "ai": {
-    "title": "Comment l'IA est configurée et testée",
-    "promptLabel": "La consigne reçue par l'étape IA (prompt)",
-    "prompt": "Vous aidez un comptable à rapprocher des paiements bancaires de factures clients ouvertes. Vous recevez un paiement (montant, date, référence, remarque) et les éléments ouverts de ce client. Suggérez au plus un rapprochement ; il peut couvrir une partie d'une facture ou plusieurs factures. Donnez la raison en une phrase et un niveau de confiance de 0 à 100. Si vous n'êtes pas sûr, dites-le et abaissez la confiance. N'inventez jamais de factures. Ne comptabilisez jamais rien : une personne décide.",
+    "title": "Comment l’IA est configurée et testée",
+    "promptLabel": "La consigne reçue par l’étape IA (prompt)",
+    "prompt": "Vous aidez un comptable à rapprocher des paiements bancaires de factures clients ouvertes. Vous recevez un paiement (montant, date, référence, remarque) et les postes ouverts de ce client. Suggérez au plus un rapprochement ; il peut couvrir une partie d’une facture ou plusieurs factures. Donnez la raison en une phrase et un niveau de confiance de 0 à 100. Si vous n’êtes pas sûr, dites-le et abaissez la confiance. N’inventez jamais de factures. Ne comptabilisez jamais rien : une personne décide.",
     "testBadge": "Testé avant la mise en service (pas un modèle en production)",
     "testTitle": "Jeu de test",
     "testNote": "600 cas historiques inventés ont été comparés à la décision du comptable.",
@@ -183,9 +183,9 @@
     "kCorrect": "Corrects",
     "kFp": "Faux positifs",
     "kFn": "Faux négatifs",
-    "fpNote": "Faux positif : l'IA a suggéré un rapprochement que le comptable a rejeté.",
-    "fnNote": "Faux négatif : l'IA a manqué un rapprochement que le comptable a trouvé.",
-    "thr": "Seuil de confiance : en dessous de {t} %, un élément est signalé et soumis à une personne pour un contrôle attentif."
+    "fpNote": "Faux positif : l’IA a suggéré un rapprochement que le comptable a rejeté.",
+    "fnNote": "Faux négatif : l’IA a manqué un rapprochement que le comptable a trouvé.",
+    "thr": "Seuil de confiance : en dessous de {t} %, un élément est signalé et soumis à une personne pour un contrôle attentif."
   },
   "sol": {
     "title": "Fiche de la solution",
@@ -214,21 +214,21 @@
         "k": "Serbie",
         "f": "CSV, point-virgule, virgule décimale",
         "cur": "RSD",
-        "tol": "1 RSD"
+        "tol": "1 RSD"
       },
       {
         "c": "Jadran Terra d.o.o.",
         "k": "Monténégro",
         "f": "Relevé bancaire XML",
         "cur": "EUR",
-        "tol": "0,01 EUR"
+        "tol": "0,01 EUR"
       },
       {
         "c": "Zagorje Pak d.o.o.",
         "k": "Croatie",
         "f": "CSV, virgule, point décimal",
         "cur": "EUR",
-        "tol": "0,02 EUR"
+        "tol": "0,02 EUR"
       }
     ]
   },
@@ -245,9 +245,9 @@
     ],
     "m": {
       "hours": "Heures gagnées par mois",
-      "err": "Taux d'erreurs manuelles",
+      "err": "Taux d’erreurs manuelles",
       "auto": "Part automatisée",
-      "ovr": "Taux de correction (une personne rejette l'IA)"
+      "ovr": "Taux de correction (une personne rejette l’IA)"
     },
     "reasonsTitle": "Les 3 principales raisons de correction et les améliorations proposées",
     "rc": {
@@ -259,7 +259,7 @@
       {
         "r": "Le payeur est une partie liée absente des données de base",
         "p": "31",
-        "f": "Synchroniser chaque semaine la liste des parties liées depuis l'ERP"
+        "f": "Synchroniser chaque semaine la liste des parties liées depuis l’ERP"
       },
       {
         "r": "Paiement partiel avec frais bancaires déduits",
@@ -269,33 +269,33 @@
       {
         "r": "Faute de frappe dans la référence avec plusieurs candidats",
         "p": "19",
-        "f": "Afficher les deux meilleurs candidats au lieu d'un seul"
+        "f": "Afficher les deux meilleurs candidats au lieu d’un seul"
       }
     ]
   },
   "help": {
-    "title": "Mode d'emploi",
-    "lead": "Six étapes à travers la démo, un aide-mémoire d'une page et des réponses aux questions fréquentes.",
+    "title": "Mode d’emploi",
+    "lead": "Six étapes à travers la démo, un aide-mémoire d’une page et des réponses aux questions fréquentes.",
     "steps": [
       {
         "t": "Choisir un client",
-        "d": "L'aperçu montre les relevés et les échéances. Ouvrez le relevé n° 214."
+        "d": "L’aperçu montre les relevés et les échéances. Ouvrez le relevé n° 214."
       },
       {
-        "t": "Vérifier l'import",
-        "d": "Comparez le relevé bancaire aux éléments ouverts de l'ERP, puis lancez le rapprochement."
+        "t": "Vérifier l’import",
+        "d": "Comparez le relevé bancaire aux postes ouverts de l’ERP, puis lancez le rapprochement."
       },
       {
         "t": "Contrôler les rapprochements automatiques",
-        "d": "Les règles sont simples : référence et montant. Vérifiez un échantillon."
+        "d": "Les règles sont simples : référence et montant. Vérifiez un échantillon."
       },
       {
-        "t": "Décider sur les suggestions de l'IA",
+        "t": "Décider sur les suggestions de l’IA",
         "d": "Lisez la raison et la confiance, puis approuvez ou rejetez. Vous pouvez annuler une décision."
       },
       {
         "t": "Traiter les éléments manuels",
-        "d": "Les éléments que ni les règles ni l'IA ne résolvent ont une raison et un responsable."
+        "d": "Les éléments que ni les règles ni l’IA ne résolvent ont une raison et un responsable."
       },
       {
         "t": "Vérifier le résultat et exporter",
@@ -303,33 +303,33 @@
       }
     ],
     "cheat": [
-      "Les règles rapprochent seules, l'IA ne fait que suggérer, une personne décide.",
-      "Une confiance sous le seuil est signalée : vérifiez avec le client.",
-      "Approuver ou Rejeter : chaque décision va au journal avec l'heure et l'utilisateur.",
-      "Annuler remet l'élément en attente et est aussi journalisé.",
-      "Vous pouvez voir l'écriture avant de décider : bouton « Afficher l'écriture ».",
-      "Export CSV : point-virgule, UTF-8, s'ouvre dans Excel.",
-      "En cas de doute : l'élément passe en traitement manuel, n'approuvez pas au hasard."
+      "Les règles rapprochent seules, l’IA ne fait que suggérer, une personne décide.",
+      "Une confiance sous le seuil est signalée : vérifiez avec le client.",
+      "Approuver ou Rejeter : chaque décision va au journal avec l’heure et l’utilisateur.",
+      "Annuler remet l’élément en attente et est aussi journalisé.",
+      "Vous pouvez voir l’écriture avant de décider : bouton « Afficher l’écriture ».",
+      "Export CSV : point-virgule, UTF-8, s’ouvre dans Excel.",
+      "En cas de doute : l’élément passe en traitement manuel, n’approuvez pas au hasard."
     ],
     "faq": [
       {
-        "q": "Que faire quand l'IA n'est pas sûre ?",
-        "a": "N'approuvez pas. Les éléments à faible confiance sont signalés. Vérifiez avec le client ou rejetez l'élément et traitez-le manuellement."
+        "q": "Que faire quand l’IA n’est pas sûre ?",
+        "a": "N’approuvez pas. Les éléments à faible confiance sont signalés. Vérifiez avec le client ou rejetez l’élément et traitez-le manuellement."
       },
       {
-        "q": "Comment annuler une approbation ?",
-        "a": "À l'étape 4, cliquez sur Annuler à côté de l'élément approuvé. L'élément repasse en attente, et l'annulation figure dans le journal."
+        "q": "Comment annuler une approbation ?",
+        "a": "À l’étape 4, cliquez sur Annuler à côté de l’élément approuvé. L’élément repasse en attente, et l’annulation figure dans le journal."
       },
       {
-        "q": "L'IA comptabilise-t-elle quelque chose toute seule ?",
-        "a": "Non. Une écriture n'est créée qu'après l'approbation d'une personne."
+        "q": "L’IA comptabilise-t-elle quelque chose toute seule ?",
+        "a": "Non. Une écriture n’est créée qu’après l’approbation d’une personne."
       },
       {
-        "q": "Où voir qui a approuvé quoi ?",
-        "a": "À l'étape 6, dans le journal des décisions. Les mêmes données figurent dans l'export CSV."
+        "q": "Où voir qui a approuvé quoi ?",
+        "a": "À l’étape 6, dans le journal des décisions. Les mêmes données figurent dans l’export CSV."
       },
       {
-        "q": "Qui contacter en cas de problème ?",
+        "q": "Qui contacter en cas de problème ?",
         "a": "Le responsable de la solution, le responsable de la comptabilité."
       }
     ]
@@ -338,11 +338,11 @@
     "ai": {
       "a1": {
         "kind": "Paiement partiel",
-        "reason": "Même référence, le montant est exactement 50 % de la facture. Suggestion : solder 120 000,00, le reste demeure ouvert."
+        "reason": "Même référence, le montant est exactement 50 % de la facture. Suggestion : solder 120 000,00, le reste demeure ouvert."
       },
       "a2": {
         "kind": "Faute de frappe dans la référence",
-        "reason": "Le paiement indique 2026-0817, qui n'existe pas. La facture 2026-0871 du même client a le même montant (chiffres inversés)."
+        "reason": "Le paiement indique 2026-0817, qui n’existe pas. La facture 2026-0871 du même client a le même montant (chiffres inversés)."
       },
       "a3": {
         "kind": "Un paiement, trois factures",
@@ -350,28 +350,28 @@
       },
       "a4": {
         "kind": "Numéro de facture dans la remarque",
-        "reason": "La référence est vide, mais la remarque du paiement indique « payment for inv. 0688 ». Le montant correspond."
+        "reason": "La référence est vide, mais la remarque du paiement indique « payment for inv. 0688 ». Le montant correspond."
       },
       "a5": {
         "kind": "Frais bancaires déduits",
-        "reason": "Paiement étranger de EUR 2 480,00 pour une facture de EUR 2 500,00. L'écart de 20 EUR correspond à des frais bancaires étrangers."
+        "reason": "Paiement étranger de EUR 2 480,00 pour une facture de EUR 2 500,00. L’écart de 20 EUR correspond à des frais bancaires étrangers."
       },
       "a6": {
         "kind": "Payeur différent",
-        "reason": "Le payeur n'est pas le client, mais figure comme partie liée dans les données de base du client. Le montant et l'échéance correspondent."
+        "reason": "Le payeur n’est pas le client, mais figure comme partie liée dans les données de base du client. Le montant et l’échéance correspondent."
       },
       "a7": {
         "kind": "Double paiement possible",
-        "reason": "Le même paiement, avec le même montant et la même référence, est arrivé deux fois le même jour. Suggestion : comptabiliser en trop-perçu et informer le client."
+        "reason": "Le même paiement, avec le même montant et la même référence, est arrivé deux fois le même jour. Suggestion : comptabiliser en trop-perçu et informer le client."
       },
       "a8": {
-        "kind": "Montant erroné ?",
+        "kind": "Montant erroné ?",
         "reason": "La référence est correcte, mais 45 000 ont été payés au lieu de 54 000 (chiffres inversés). Faible confiance — vérifiez avec le client."
       }
     },
     "sample": {
-      "kind": "Exemple : référence",
-      "reason": "Élément inventé pour essayer la file : la référence diffère d'un chiffre et le montant correspond à exactement une facture ouverte."
+      "kind": "Exemple : référence",
+      "reason": "Élément inventé pour essayer la file : la référence diffère d’un chiffre et le montant correspond à exactement une facture ouverte."
     },
     "manual": [
       {
@@ -379,7 +379,7 @@
         "owner": "Comptable A"
       },
       {
-        "reason": "Un remboursement fournisseur, pas un paiement client. À rapprocher d'un avoir.",
+        "reason": "Un remboursement fournisseur, pas un paiement client. À rapprocher d’un avoir.",
         "owner": "Comptable B"
       },
       {
@@ -388,37 +388,37 @@
       }
     ],
     "sheet": {
-      "0": "50 % de la facture ?",
+      "0": "50 % de la facture ?",
       "1": "pas de facture 0817, demander",
       "2": "somme de 3 factures",
-      "3": "deux fois ?? vérifier",
+      "3": "deux fois ?? vérifier",
       "4": "pas 54 000"
     },
     "flow": [
-      "Déclencheur : nouveau relevé dans un dossier SharePoint",
-      "Lire les éléments ouverts de l'ERP (SAP OData ou export)",
+      "Déclencheur : nouveau relevé dans un dossier SharePoint",
+      "Lire les postes ouverts de l’ERP (SAP OData ou export)",
       "Règles de rapprochement (expressions Excel / Power Automate)",
-      "Étape IA : suggestions pour les cas peu clairs (Claude)",
+      "Étape IA : suggestions pour les cas peu clairs (Claude)",
       "Approbation dans Teams (Approvals)",
-      "Comptabiliser les éléments approuvés dans l'ERP + écrire le journal",
+      "Comptabiliser les éléments approuvés dans l’ERP + écrire le journal",
       "Rapport hebdomadaire au contrôle de gestion"
     ],
     "rai": [
-      "L'IA ne comptabilise pas — elle suggère seulement, une personne approuve",
-      "Seuls les champs nécessaires au rapprochement sont envoyés à l'IA (montant, date, référence, remarque)",
+      "L’IA ne comptabilise pas — elle suggère seulement, une personne approuve",
+      "Seuls les champs nécessaires au rapprochement sont envoyés à l’IA (montant, date, référence, remarque)",
       "Chaque suggestion a une raison et un niveau de confiance, ce qui la rend facile à contrôler",
       "Les suggestions à faible confiance sont signalées",
-      "Journal des décisions : qui a approuvé, quand et ce qui a été comptabilisé"
+      "Journal des décisions : qui a approuvé, quand et ce qui a été comptabilisé"
     ],
     "acct": {
       "2040": "Clients nationaux",
       "2050": "Clients étrangers",
       "2410": "Compte bancaire",
       "4300": "Avances et trop-perçus reçus",
-      "5570": "Frais d'opérations de paiement"
+      "5570": "Frais d’opérations de paiement"
     }
   },
-  "raiTitle": "Utilisation responsable de l'IA",
+  "raiTitle": "Utilisation responsable de l’IA",
   "cmpPaid": "Payé contre la facture ouverte (RSD)",
   "tabs": {
     "label": "Lignes du relevé",

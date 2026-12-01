@@ -1,9 +1,9 @@
 {
   "appName": "Correspondance des codes",
-  "steps": ["Hub des correspondances", "Non reconnus à l'import", "Comptes bancaires", "Journal et export"],
+  "steps": ["Table des correspondances", "Non reconnus à l’import", "Comptes bancaires", "Journal et export"],
   "s1Title": "Comment chacun de nos codes correspond à chaque système",
-  "s1Lead": "Une ligne par code standard de notre plan, une colonne par système connecté ou document que nous générons. Entrant (←) traduit leur code vers le nôtre à l'import ; sortant (→) traduit le nôtre vers le leur quand nous générons un document. Ouvrez une cellule pour la modifier.",
-  "guard": "L'IA propose une correspondance avec sa raison et sa confiance ; une personne la confirme ou la modifie. Chaque changement est journalisé avec la version qu'il crée et les enregistrements qu'il réaffecte.",
+  "s1Lead": "Une ligne par code standard de notre plan, une colonne par système connecté ou document que nous générons. Entrant (←) traduit leur code vers le nôtre à l’import ; sortant (→) traduit le nôtre vers le leur quand nous générons un document. Ouvrez une cellule pour la modifier.",
+  "guard": "L’IA propose une correspondance avec sa raison et sa confiance ; une personne la confirme ou la modifie. Chaque changement est journalisé avec la version qu’il crée et les enregistrements qu’il réaffecte.",
   "entityLabel": "Client",
   "pickClients": "Clients",
   "pickNew": "En cours de reprise",
@@ -19,7 +19,7 @@
   "fOpen": "Sans correspondance seulement",
   "all": "Tous",
   "shown": "{{n}} codes affichés sur {{total}}",
-  "noRows": "Rien à afficher avec ces filtres : chaque code ici a sa correspondance.",
+  "noRows": "Rien à afficher avec ces filtres : chaque code ici a sa correspondance.",
   "matrixLabel": "Matrice des correspondances, défile horizontalement",
   "ours": "Notre code",
   "doc": "document",
@@ -29,21 +29,21 @@
   "oneToMany": "un vers plusieurs",
   "manyToOne": "plusieurs vers un",
   "edit": "Modifier",
-  "editTitle": "Modifier la correspondance : {{type}}",
+  "editTitle": "Modifier la correspondance : {{type}}",
   "now": "Actuellement",
   "ruleLabel": "Règle",
   "versionN": "version {{v}}",
   "records": "Enregistrements importés avec",
   "usedIn": "Utilisée dans",
-  "usedNone": "aucun document pour l'instant",
+  "usedNone": "aucun document pour l’instant",
   "why": {
-    "name": "Raison : le nom dans leur système correspond au nom de notre code.",
-    "history": "Raison : les imports précédents ont comptabilisé ces enregistrements sur ce code."
+    "name": "Raison : le nom dans leur système correspond au nom de notre code.",
+    "history": "Raison : les imports précédents ont comptabilisé ces enregistrements sur ce code."
   },
   "confirm": "Confirmer la suggestion",
   "theirCodes": "Code dans {{system}}",
   "hint": "Plusieurs codes séparés par des virgules relient un de nos codes à plusieurs des leurs (un vers plusieurs).",
-  "hintAccount": "Saisissez l'IBAN ou le compte national (160-0000000123456-78) ; il est vérifié par le modulo 97 et conservé en IBAN.",
+  "hintAccount": "Saisissez l’IBAN ou le compte national (160-0000000123456-78) ; il est vérifié par le modulo 97 et conservé en IBAN.",
   "allowedList": "Autorisés",
   "dirLabel": "Sens",
   "empty": "vide",
@@ -54,16 +54,16 @@
     "pib": "Format du numéro fiscal (PIB)"
   },
   "errE": {
-    "empty": "L'un de : [1]",
-    "notAllowed": "L'un de : [1]",
+    "empty": "L’un de : [1]",
+    "notAllowed": "L’un de : [1]",
     "pib": "9 chiffres, par exemple [1]"
   },
   "acctF": {
     "format": "Format du numéro de compte",
     "control": "Clé de contrôle (modulo 97)",
-    "country": "Code pays de l'IBAN",
-    "length": "Longueur de l'IBAN",
-    "check": "Chiffres de contrôle de l'IBAN (modulo 97)"
+    "country": "Code pays de l’IBAN",
+    "length": "Longueur de l’IBAN",
+    "check": "Chiffres de contrôle de l’IBAN (modulo 97)"
   },
   "acctE": {
     "format": "Un compte national de 3 + 13 + 2 chiffres, par exemple [1], ou un IBAN",
@@ -72,17 +72,17 @@
     "length": "[1] caractères",
     "check": "[1], calculés selon le modulo 97"
   },
-  "remapWarn": "L'enregistrement réaffecte {{n}} enregistrements déjà importés avec cette correspondance.",
+  "remapWarn": "L’enregistrement réaffecte {{n}} enregistrements déjà importés avec cette correspondance.",
   "save": "Enregistrer la correspondance",
   "clear": "Supprimer la correspondance",
   "savedFlash": "Enregistré comme version {{v}} de la correspondance.",
   "remapped": "{{n}} enregistrements réaffectés.",
   "remappedShort": "{{n}} enregistrements réaffectés",
   "s2Title": "Codes que les derniers imports ne connaissaient pas",
-  "s2Lead": "Codes vus dans le dernier import de chaque système qui ne correspondent encore à aucun de nos codes. Leurs enregistrements attendent dans les imports en échec jusqu'à ce que le code ait sa correspondance ; l'établir ici règle les deux.",
+  "s2Lead": "Codes vus dans le dernier import de chaque système qui ne correspondent encore à aucun de nos codes. Leurs enregistrements attendent dans les imports en échec jusqu’à ce que le code ait sa correspondance ; l’établir ici règle les deux.",
   "seenIn": "{{n}} enregistrements dans",
   "failedLink": "{{n}} enregistrements attendent dans les imports en échec",
-  "failedWait": "{{n}} enregistrements attendent dans les imports en échec jusqu'à ce que ce code ait sa correspondance.",
+  "failedWait": "{{n}} enregistrements attendent dans les imports en échec jusqu’à ce que ce code ait sa correspondance.",
   "mappedTag": "Établie",
   "cleared": "{{n}} enregistrements réaffectés et retirés des imports en échec.",
   "suggest": "Suggestion",
@@ -90,20 +90,20 @@
   "confirmMap": "Confirmer et relier",
   "mapBtn": "Relier à ce code",
   "s3Title": "Comptes bancaires sous les deux formes",
-  "s3Lead": "Un compte serbe s'écrit de deux façons : la forme nationale sur les ordres de paiement et les relevés, et l'IBAN dans les fichiers de paiement. Les deux sont reconnus comme le même compte quand leurs contrôles modulo 97 concordent.",
+  "s3Lead": "Un compte serbe s’écrit de deux façons : la forme nationale sur les ordres de paiement et les relevés, et l’IBAN dans les fichiers de paiement. Les deux sont reconnus comme le même compte quand leurs contrôles modulo 97 concordent.",
   "domestic": "Forme nationale",
-  "same": "Même compte : les deux contrôles concordent",
-  "notSame": "Pas le même compte : vérifiez l'IBAN dans le hub",
+  "same": "Même compte : les deux contrôles concordent",
+  "notSame": "Pas le même compte : vérifiez l’IBAN dans la table",
   "checkTitle": "Vérifier un compte",
-  "checkLead": "Saisissez un compte national ou un IBAN pour le voir sous l'autre forme, ou savoir ce qui ne va pas.",
+  "checkLead": "Saisissez un compte national ou un IBAN pour le voir sous l’autre forme, ou savoir ce qui ne va pas.",
   "checkLabel": "Compte à vérifier",
   "check": "Vérifier",
   "s4Title": "Journal des décisions et export",
-  "s4Lead": "Chaque modification d'une correspondance, avec la version créée et les enregistrements réaffectés. Le CSV contient tout le hub : chaque client, système et code.",
-  "versionOf": "Version de correspondance de {{name}} : {{v}}.",
+  "s4Lead": "Chaque modification d’une correspondance, avec la version créée et les enregistrements réaffectés. Le CSV contient toute la table : chaque client, système et code.",
+  "versionOf": "Version de correspondance de {{name}} : {{v}}.",
   "auditTitle": "Journal des décisions",
-  "auditLead": "Les plus récentes d'abord. Un document généré garde la version avec laquelle il a été créé.",
-  "auditEmpty": "Aucune modification : chaque correspondance est telle que définie avec les clients.",
+  "auditLead": "Les plus récentes d’abord. Un document généré garde la version avec laquelle il a été créé.",
+  "auditEmpty": "Aucune modification : chaque correspondance est telle que définie avec les clients.",
   "act": {
     "mapped": "Établie",
     "changed": "Modifiée",
@@ -111,28 +111,28 @@
     "cleared": "Supprimée"
   },
   "sliceTitle": "Correspondance des codes",
-  "sliceLead": "Depuis le hub des correspondances, le seul endroit où elles sont conservées : {{ok}} établies, {{gap}} sans correspondance, {{waiting}} suggestions à confirmer.",
-  "sliceNone": "Rien n'est encore relié pour ces systèmes : le hub se remplit après le premier import.",
+  "sliceLead": "Depuis la table des correspondances, le seul endroit où elles sont conservées : {{ok}} établies, {{gap}} sans correspondance, {{waiting}} suggestions à confirmer.",
+  "sliceNone": "Rien n’est encore relié pour ces systèmes : la table se remplit après le premier import.",
   "sliceCount": "{{n}} codes",
-  "openHub": "Ouvrir dans le hub des correspondances",
+  "openHub": "Ouvrir dans la table des correspondances",
   "help": {
-    "title": "Mode d'emploi : correspondance des codes",
-    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : correspondance des codes",
+    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
-      { "t": "Hub des correspondances", "d": "Choisissez un client et filtrez par système, type de code, sens ou sans correspondance. Ouvrez une cellule pour la modifier, confirmer une suggestion de l'IA ou supprimer une correspondance." },
-      { "t": "Non reconnus à l'import", "d": "Reliez chaque code que le dernier import ne connaissait pas ; ses enregistrements quittent les imports en échec." },
-      { "t": "Comptes bancaires", "d": "Voyez chaque compte sous sa forme nationale et en IBAN, et vérifiez n'importe quel numéro de compte." },
-      { "t": "Journal et export", "d": "Lisez chaque modification avec sa version et exportez tout le hub en CSV." }
+      { "t": "Table des correspondances", "d": "Choisissez un client et filtrez par système, type de code, sens ou sans correspondance. Ouvrez une cellule pour la modifier, confirmer une suggestion de l’IA ou supprimer une correspondance." },
+      { "t": "Non reconnus à l’import", "d": "Reliez chaque code que le dernier import ne connaissait pas ; ses enregistrements quittent les imports en échec." },
+      { "t": "Comptes bancaires", "d": "Voyez chaque compte sous sa forme nationale et en IBAN, et vérifiez n’importe quel numéro de compte." },
+      { "t": "Journal et export", "d": "Lisez chaque modification avec sa version et exportez toute la table en CSV." }
     ],
     "cheat": [
-      ["Entrant", "leur code traduit vers le nôtre à l'import"],
+      ["Entrant", "leur code traduit vers le nôtre à l’import"],
       ["Sortant", "notre code traduit vers le leur quand nous générons un document"],
-      ["Version de correspondance", "augmente à chaque modification ; un document garde la version avec laquelle il a été créé"],
+      ["Version de correspondance", "augmente à chaque modification ; un document garde la version avec laquelle il a été créé"],
       ["Modulo 97", "le contrôle qui détecte un numéro de compte mal saisi"]
     ],
     "faq": [
-      { "q": "Que se passe-t-il quand une correspondance manque ?", "a": "Le document qui en a besoin est bloqué avec la valeur constatée, la valeur attendue et un lien direct vers la cellule ici." },
-      { "q": "Quelque chose est-il envoyé ou importé ?", "a": "Non. Les imports et les nombres d'enregistrements sont inventés ; aucun système n'est contacté." }
+      { "q": "Que se passe-t-il quand une correspondance manque ?", "a": "Le document qui en a besoin est bloqué avec la valeur constatée, la valeur attendue et un lien direct vers la cellule ici." },
+      { "q": "Quelque chose est-il envoyé ou importé ?", "a": "Non. Les imports et les nombres d’enregistrements sont inventés ; aucun système n’est contacté." }
     ]
   }
 }

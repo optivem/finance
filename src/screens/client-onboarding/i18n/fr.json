@@ -1,19 +1,19 @@
 {
   "appName": "Intégration des clients",
   "steps": ["Clients", "Déroulé", "Journal des décisions"],
-  "s0Title": "Clients en cours d'intégration",
-  "s0Lead": "Chaque nouveau client, de la lettre de mission signée au premier mois clôturé : à quelle étape il en est, où en est l'avancement et ce qui est bloqué, en retard ou en attente du client.",
-  "s1Title": "Déroulé de l'intégration",
-  "s1Lead": "Six étapes, chacune une courte liste de contrôle. Cochez une tâche quand elle est faite, indiquez qu'elle attend le client ou qu'elle est bloquée avec un motif, et réattribuez-la si besoin. Terminer la dernière étape marque le client comme intégré.",
+  "s0Title": "Clients en cours d’intégration",
+  "s0Lead": "Chaque nouveau client, de la lettre de mission signée au premier mois clôturé : à quelle étape il en est, où en est l’avancement et ce qui est bloqué, en retard ou en attente du client.",
+  "s1Title": "Déroulé de l’intégration",
+  "s1Lead": "Six étapes, chacune une courte liste de contrôle. Cochez une tâche quand elle est faite, indiquez qu’elle attend le client ou qu’elle est bloquée avec un motif, et réattribuez-la si besoin. Terminer la dernière étape marque le client comme intégré.",
   "s2Title": "Journal des décisions",
-  "s2Lead": "Chaque coche, blocage, réattribution et notation du risque, avec l'heure et la personne.",
+  "s2Lead": "Chaque coche, blocage, réattribution et notation du risque, avec l’heure et la personne.",
   "listTitle": "Nouveaux clients",
   "open": "Ouvrir",
   "since": "début le {{date}}",
   "days_one": "{{count}} jour",
   "days_other": "{{count}} jours",
   "leadBy": "Intégration menée par {{name}}",
-  "stageN": "Étape {{n}} : {{name}}",
+  "stageN": "Étape {{n}} : {{name}}",
   "onboarded": "Intégré",
   "onboardedOn": "le {{date}}, après {{days}}.",
   "late": "en retard",
@@ -64,16 +64,16 @@
   },
   "role": {
     "partner": "Associée",
-    "accountant": "Comptable chargée de l'intégration",
+    "accountant": "Comptable chargée de l’intégration",
     "client": "client"
   },
-  "blockReasons": ["Document manquant", "En attente de l'ancien comptable", "Justificatifs de propriété peu clairs", "Client injoignable"],
+  "blockReasons": ["Document manquant", "En attente de l’ancien comptable", "Justificatifs de propriété peu clairs", "Client injoignable"],
   "stage": {
     "engage": { "title": "Lettre de mission", "lead": "Proposition, lettre de mission signée, prestations et honoraires." },
-    "kyc": { "title": "Vigilance client (LCB-FT/KYC)", "lead": "Simulé avec des personnes et des sociétés inventées : aucun vrai numéro d'identité n'est saisi ici." },
-    "handover": { "title": "Reprise du dossier de l'ancien comptable", "lead": "Soldes d'ouverture, dernier bilan, éléments en suspens et déclarations fiscales déjà déposées." },
+    "kyc": { "title": "Vigilance client (LCB-FT/KYC)", "lead": "Simulé avec des personnes et des sociétés inventées : aucun vrai numéro d’identité n’est saisi ici." },
+    "handover": { "title": "Reprise du dossier de l’ancien comptable", "lead": "Soldes d’ouverture, dernier bilan, éléments en suspens et déclarations fiscales déjà déposées." },
     "docs": { "title": "Documents et accès du client", "lead": "Chaque demande est une tâche que le client voit dans son propre espace." },
-    "setup": { "title": "Paramétrage des systèmes", "lead": "Connexions, correspondances et règles fiscales, faites dans l'assistant de paramétrage client." },
+    "setup": { "title": "Paramétrage des systèmes", "lead": "Connexions, correspondances et règles fiscales, faites dans l’assistant de paramétrage client." },
     "first": { "title": "Premier mois", "lead": "Première période de TVA déclarée, première clôture mensuelle et un point avec le client. Le client est alors intégré." }
   },
   "task": {
@@ -85,11 +85,11 @@
     "k2": "Bénéficiaires effectifs enregistrés",
     "k3": "Niveau de risque fixé",
     "k4": "Contrôle des sanctions",
-    "h1": "Soldes d'ouverture reçus",
+    "h1": "Soldes d’ouverture reçus",
     "h2": "Derniers comptes annuels reçus",
     "h3": "Éléments en suspens transmis",
     "h4": "Déclarations fiscales déposées listées",
-    "d1": "Relevés bancaires depuis le début de l'année",
+    "d1": "Relevés bancaires depuis le début de l’année",
     "d2": "Accès à la facturation électronique SEF",
     "d3": "Contrats avec les principaux clients et fournisseurs",
     "s1": "Connexions établies et testées",
@@ -110,13 +110,13 @@
   "kyc": {
     "owners": "Bénéficiaires effectifs (inventés)",
     "country": "Où le client exerce",
-    "countryOpt": { "home": "En Serbie uniquement", "eu": "Aussi dans l'UE", "other": "Aussi hors de l'UE" },
-    "cash": "Activité à forte part d'espèces",
+    "countryOpt": { "home": "En Serbie uniquement", "eu": "Aussi dans l’UE", "other": "Aussi hors de l’UE" },
+    "cash": "Activité à forte part d’espèces",
     "cashOpt": { "false": "Non", "true": "Oui" },
     "structure": "Structure de détention",
     "structureOpt": { "simple": "Simple, détenteurs locaux", "holding": "Via une holding", "foreign": "Via une société étrangère" },
     "rating": "Niveau de risque",
-    "sanctions": "Contrôle des sanctions : aucune correspondance (simulé, toujours le même résultat)",
+    "sanctions": "Contrôle des sanctions : aucune correspondance (simulé, toujours le même résultat)",
     "note": "Le niveau découle des trois réponses. Chaque changement est consigné."
   },
   "risk": {
@@ -124,14 +124,14 @@
     "medium": "Moyen",
     "high": "Élevé"
   },
-  "docsNote": "Les demandes ouvertes apparaissent comme tâches dans l'espace client.",
-  "openClientView": "Ouvrir l'espace client",
-  "setupNote": "Le paramétrage lui-même se fait dans l'assistant de paramétrage client.",
+  "docsNote": "Les demandes ouvertes apparaissent comme tâches dans l’espace client.",
+  "openClientView": "Ouvrir l’espace client",
+  "setupNote": "Le paramétrage lui-même se fait dans l’assistant de paramétrage client.",
   "openSetup": "Ouvrir le paramétrage client",
   "firstNote": "Quand la dernière tâche ici est faite, le client est marqué comme intégré.",
   "audit": {
     "title": "Journal des décisions",
-    "lead": "Chaque changement d'une tâche d'intégration, les plus récents d'abord.",
-    "empty": "Aucun changement pour l'instant."
+    "lead": "Chaque changement d’une tâche d’intégration, les plus récents d’abord.",
+    "empty": "Aucun changement pour l’instant."
   }
 }

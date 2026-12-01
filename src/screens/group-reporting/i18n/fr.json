@@ -6,15 +6,15 @@
     "Vue du groupe"
   ],
   "s1Title": "Liasses de reporting pour la société mère",
-  "s1Lead": "Un groupe inventé : la société mère en Autriche, des filiales en Serbie, en Croatie et en Hongrie. Chaque filiale tient sa comptabilité localement ; son mois est converti en EUR et rattaché au plan de comptes du groupe. Vérifiez chaque liasse et envoyez-la à la société mère.",
+  "s1Lead": "Un groupe inventé : la société mère en Autriche, des filiales en Serbie, en Croatie et en Hongrie. Chaque filiale tient sa comptabilité localement ; son mois est converti en EUR et rattaché au plan de comptes du groupe. Vérifiez chaque liasse et envoyez-la à la société mère.",
   "s2Title": "Rapprochement intragroupe",
-  "s2Lead": "Les créances et dettes entre sociétés du groupe sont comparées en EUR au cours de clôture. Pour chaque écart, l'IA propose une cause probable et une correction ; vous l'approuvez ou la refusez.",
+  "s2Lead": "Les créances et dettes entre sociétés du groupe sont comparées en EUR au cours de clôture. Pour chaque écart, l’IA propose une cause probable et une correction ; vous l’approuvez ou la refusez.",
   "s3Title": "Vue du groupe",
-  "s3Lead": "Chiffre d'affaires, résultat et trésorerie par société et pour tout le groupe, avec élimination des ventes intragroupe du mois. Une consolidation simplifiée pour cette démo.",
+  "s3Lead": "Chiffre d’affaires, résultat et trésorerie par société et pour tout le groupe, avec élimination des ventes intragroupe du mois. Une consolidation simplifiée pour cette démo.",
   "kSent": "Liasses envoyées à la mère",
   "kCleared": "Paires rapprochées ou corrigées",
   "kOpen": "Écarts ouverts",
-  "kRevenue": "Chiffre d'affaires du groupe (novembre)",
+  "kRevenue": "Chiffre d’affaires du groupe (novembre)",
   "kResult": "Résultat du groupe (novembre)",
   "kCash": "Trésorerie du groupe (30 nov.)",
   "money": "{{cur}} {{v}}",
@@ -22,13 +22,13 @@
   "status": {
     "draft": "Brouillon",
     "reviewed": "Vérifiée",
-    "sent": "Envoyée à la mère"
+    "sent": "Envoyée à la société mère"
   },
   "statusLabel": "Statut",
   "parent": "société mère",
   "ratesTitle": "Cours de change utilisés (valeurs de démo)",
-  "ratesLead": "Unités de la devise locale pour 1 EUR, novembre 2026. Cours de clôture (30 nov.) pour les soldes, cours moyen du mois pour le compte de résultat.",
-  "ratesNote": "Cours de démo fixes, pas ceux d'une banque centrale. La devise de chaque société vient du pack de son pays.",
+  "ratesLead": "Unités de la devise locale pour 1 EUR, novembre 2026. Cours de clôture (30 nov.) pour les soldes, cours moyen du mois pour le compte de résultat.",
+  "ratesNote": "Cours de démo fixes, pas ceux d’une banque centrale. La devise de chaque société vient du pack de son pays.",
   "cols": {
     "company": "Société",
     "currency": "Devise",
@@ -51,9 +51,9 @@
     "icRec": "Créances sur sociétés du groupe",
     "icPay": "Dettes envers sociétés du groupe"
   },
-  "icTag": "Groupe : {{co}}",
+  "icTag": "Groupe : {{co}}",
   "pkgTable": "Liasse de {{co}}",
-  "pkgTitle": "Liasse : {{co}}",
+  "pkgTitle": "Liasse : {{co}}",
   "pkgLead": "{{country}}, {{city}} · comptabilité en {{cur}} · {{chart}} · novembre 2026",
   "chart": {
     "rs": "plan comptable serbe",
@@ -65,15 +65,15 @@
   "mapMissing": "{{n}} des {{total}} comptes locaux ne sont pas rattachés au plan de comptes du groupe.",
   "pkgNote": "Intitulés des comptes tels que dans la comptabilité locale. Les lignes marquées concernent des sociétés du groupe et sont rapprochées sous Intragroupe.",
   "markReviewed": "Marquer comme vérifiée",
-  "sendParent": "Envoyer à la mère",
-  "sendSim": "Simulé : rien n'est envoyé à la société mère ; la liasse est seulement marquée comme envoyée dans ce navigateur.",
+  "sendParent": "Envoyer à la société mère",
+  "sendSim": "Simulé : rien n’est envoyé à la société mère ; la liasse est seulement marquée comme envoyée dans ce navigateur.",
   "exportTitle": "Export (CSV)",
-  "exportLead": "La liasse de {{co}} : chaque compte local avec son poste du groupe, son cours et son montant en EUR. UTF-8, séparé par des points-virgules, s'ouvre dans Excel.",
+  "exportLead": "La liasse de {{co}} : chaque compte local avec son poste du groupe, son cours et son montant en EUR. UTF-8, séparé par des points-virgules, s’ouvre dans Excel.",
   "exportGroupLead": "La vue du groupe par société avec les éliminations, et la liasse de la filiale choisie. UTF-8, séparé par des points-virgules.",
   "csvPkg": "Liasse (CSV)",
   "csvPkgOf": "Liasse {{co}} (CSV)",
   "csvGroup": "Vue du groupe (CSV)",
-  "guard": "Le logiciel compare les soldes ; l'IA propose seulement une cause probable et une correction, avec sa raison et sa confiance. Une personne approuve ou refuse chaque correction, et chaque décision est journalisée.",
+  "guard": "Le logiciel compare les soldes ; l’IA propose seulement une cause probable et une correction, avec sa raison et sa confiance. Une personne approuve ou refuse chaque correction, et chaque décision est journalisée.",
   "what": {
     "goods": "Marchandises",
     "fee": "Frais de gestion",
@@ -85,7 +85,7 @@
   },
   "atClosing": "au cours de clôture",
   "diffLabel": "Écart",
-  "tolerance": "Rapproché jusqu'à {{v}} (arrondi)",
+  "tolerance": "Rapproché jusqu’à {{v}} (arrondi)",
   "matched": "Rapproché",
   "fix": {
     "open": "Écart ouvert",
@@ -100,77 +100,77 @@
   },
   "basisLabel": "Raison",
   "fixLabel": "Correction proposée",
-  "causeBy": "Cause proposée par l'IA",
-  "lowFlag": "Confiance faible : interrogez la filiale avant d'approuver la correction.",
+  "causeBy": "Cause proposée par l’IA",
+  "lowFlag": "Confiance faible : interrogez la filiale avant d’approuver la correction.",
   "cause": {
     "p1": {
-      "why": "Velkora d.o.o. a comptabilisé la facture de 200 000 EUR au cours de sa date (117,00) sans la réévaluer au cours de clôture (117,20). La mère affiche 200 000 EUR ; l'écart correspond exactement à la variation du cours sur ce montant.",
-      "fix": "Velkora d.o.o. réévalue la créance en EUR au 30 novembre : débit 202, crédit 663 gains de change, 40 000 RSD. L'écart est alors soldé."
+      "why": "Velkora d.o.o. a comptabilisé la facture de 200 000 EUR au cours de sa date (117,00) sans la réévaluer au cours de clôture (117,20). La mère affiche 200 000 EUR ; l’écart correspond exactement à la variation du cours sur ce montant.",
+      "fix": "Velkora d.o.o. réévalue la créance en EUR au 30 novembre : débit 202, crédit 663 gains de change, 40 000 RSD. L’écart est alors soldé."
     },
     "p3": {
-      "why": "Velkora Adria a payé les frais de gestion de 10 000 EUR le 30 novembre (son relevé bancaire) ; l'argent est arrivé à la banque de la mère le 1er décembre. Même montant, dates différentes.",
-      "fix": "La mère comptabilise des fonds en transit au 30 novembre : débit fonds en transit, crédit 2320, 10 000 EUR. Rien ne change chez Velkora Adria."
+      "why": "Velkora Adria a payé les frais de gestion de 10 000 EUR le 30 novembre (son relevé bancaire) ; l’argent est arrivé à la banque de la mère le 1er décembre. Même montant, dates différentes.",
+      "fix": "La mère comptabilise des fonds en transit au 30 novembre : débit fonds en transit, crédit 2320, 10 000 EUR. Rien ne change chez Velkora Adria."
     },
     "p4": {
-      "why": "La mère a facturé des frais de gestion de 15 000 EUR le 30 novembre ; Velkora Hungária n'a ni dette ni charge correspondante. La facture n'a probablement pas été reçue ou pas encore comptabilisée.",
-      "fix": "Velkora Hungária comptabilise la facture en novembre : débit 5291 prestations de sociétés liées, crédit 4551, 5 925 000 HUF (15 000 EUR au cours de clôture 395,00). Demandez d'abord à son comptable de confirmer la réception."
+      "why": "La mère a facturé des frais de gestion de 15 000 EUR le 30 novembre ; Velkora Hungária n’a ni dette ni charge correspondante. La facture n’a probablement pas été reçue ou pas encore comptabilisée.",
+      "fix": "Velkora Hungária comptabilise la facture en novembre : débit 5291 prestations de sociétés liées, crédit 4551, 5 925 000 HUF (15 000 EUR au cours de clôture 395,00). Demandez d’abord à son comptable de confirmer la réception."
     }
   },
   "acceptFix": "Approuver la correction",
   "reasonLabel": "Motif du refus",
-  "reasonErr": "Le motif compte {{len}} caractères ; il en faut au moins {{min}}.",
+  "reasonErr": "Le motif compte {{len}} caractères ; il en faut au moins {{min}}.",
   "rejectSave": "Refuser la correction",
   "allClear": "Chaque écart a une décision",
-  "allClearText": "Chaque paire est rapprochée ou sa correction est approuvée ou refusée. Une correction refusée laisse son écart dans Écarts ouverts jusqu'à l'accord des sociétés.",
-  "fixSim": "Simulé : une correction approuvée est notée pour le comptable de la filiale ; rien n'est comptabilisé dans aucun grand livre.",
+  "allClearText": "Chaque paire est rapprochée ou sa correction est approuvée ou refusée. Une correction refusée laisse son écart dans Écarts ouverts jusqu’à l’accord des sociétés.",
+  "fixSim": "Simulé : une correction approuvée est notée pour le comptable de la filiale ; rien n’est comptabilisé dans aucun grand livre.",
   "simpTitle": "Consolidation simplifiée",
   "simp": [
     "Une consolidation simplifiée pour cette démo, pas une consolidation complète selon les IFRS ou le droit local.",
-    "Seules les ventes intragroupe du mois et les charges correspondantes sont éliminées. Les soldes intragroupe sont rapprochés à l'étape Intragroupe, pas éliminés ici.",
-    "Hors de cette démo : marges internes en stock, élimination des titres contre les capitaux propres des filiales, intérêts minoritaires et écart de conversion.",
+    "Seules les ventes intragroupe du mois et les charges correspondantes sont éliminées. Les soldes intragroupe sont rapprochés à l’étape Intragroupe, pas éliminés ici.",
+    "Hors de cette démo : marges internes en stock, élimination des titres contre les capitaux propres des filiales, intérêts minoritaires et écart de conversion.",
     "Compte de résultat au cours moyen, trésorerie au cours de clôture (cours de démo fixes)."
   ],
-  "draftWarn": "Pas encore envoyé à la mère, chiffres provisoires : {{list}}.",
+  "draftWarn": "Pas encore envoyé à la mère, chiffres provisoires : {{list}}.",
   "gvTitle": "Compte de résultat et trésorerie par société",
   "gvLead": "Euros entiers, novembre 2026. Le point de couleur à côté de chaque filiale indique le statut de sa liasse.",
-  "gvNote": "Élimination : moins les produits intragroupe chez le vendeur et moins les charges intragroupe chez l'acheteur. S'ils diffèrent, l'écart reste dans le résultat du groupe jusqu'à sa correction.",
+  "gvNote": "Élimination : moins les produits intragroupe chez le vendeur et moins les charges intragroupe chez l’acheteur. S’ils diffèrent, l’écart reste dans le résultat du groupe jusqu’à sa correction.",
   "elimTitle": "Ventes intragroupe éliminées",
   "elimLead": "Une ligne par flux entre sociétés du groupe ce mois-ci, en EUR au cours moyen.",
   "flow": {
     "sales": "Produits éliminés",
     "costs": "Charges éliminées",
     "diff": "Reste dans le résultat du groupe",
-    "missing": "L'acheteur n'a pas comptabilisé la charge : tout le montant reste dans le résultat du groupe jusqu'à la comptabilisation de la facture (voir Intragroupe).",
-    "missingFixed": "Correction approuvée sous Intragroupe : l'acheteur comptabilise la facture en novembre. Tant que sa liasse n'est pas renvoyée, le montant reste dans le résultat du groupe.",
-    "rates": "Un petit écart de change : les deux sociétés convertissent à des cours ou des dates différents.",
-    "equal": "Produits et charges sont égaux : entièrement éliminés."
+    "missing": "L’acheteur n’a pas comptabilisé la charge : tout le montant reste dans le résultat du groupe jusqu’à la comptabilisation de la facture (voir Intragroupe).",
+    "missingFixed": "Correction approuvée sous Intragroupe : l’acheteur comptabilise la facture en novembre. Tant que sa liasse n’est pas renvoyée, le montant reste dans le résultat du groupe.",
+    "rates": "Un petit écart de change : les deux sociétés convertissent à des cours ou des dates différents.",
+    "equal": "Produits et charges sont égaux : entièrement éliminés."
   },
   "pkgWord": "Liasse",
   "fixWord": "Correction intragroupe",
-  "auditLead": "Chaque changement de statut d'une liasse et chaque décision sur une correction intragroupe, la plus récente en premier.",
-  "auditEmpty": "Aucune décision pour l'instant.",
+  "auditLead": "Chaque changement de statut d’une liasse et chaque décision sur une correction intragroupe, la plus récente en premier.",
+  "auditEmpty": "Aucune décision pour l’instant.",
   "audit": {
     "reviewed": "Liasse vérifiée",
-    "sent": "Envoyée à la mère",
+    "sent": "Envoyée à la société mère",
     "accepted": "Correction approuvée",
     "rejected": "Correction refusée",
     "undone": "Annulé"
   },
   "help": {
-    "title": "Mode d'emploi : reporting de groupe",
-    "lead": "Trois étapes à travers la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : reporting de groupe",
+    "lead": "Trois étapes à travers la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
       {
         "t": "Vérifier les liasses",
         "d": "Choisissez une filiale, contrôlez ses comptes locaux convertis en EUR et rattachés au plan du groupe, marquez la liasse comme vérifiée et envoyez-la à la mère."
       },
       {
-        "t": "Rapprocher l'intragroupe",
-        "d": "Voyez chaque créance face à la dette de l'autre société. Pour un écart, lisez la cause probable et la correction proposées par l'IA, puis approuvez ou refusez."
+        "t": "Rapprocher l’intragroupe",
+        "d": "Voyez chaque créance face à la dette de l’autre société. Pour un écart, lisez la cause probable et la correction proposées par l’IA, puis approuvez ou refusez."
       },
       {
         "t": "Lire la vue du groupe",
-        "d": "Chiffre d'affaires, résultat et trésorerie par société et pour le groupe, ventes intragroupe éliminées. Exportez le CSV et lisez le journal des décisions."
+        "d": "Chiffre d’affaires, résultat et trésorerie par société et pour le groupe, ventes intragroupe éliminées. Exportez le CSV et lisez le journal des décisions."
       }
     ],
     "cheat": [
@@ -197,20 +197,20 @@
     ],
     "faq": [
       {
-        "q": "S'agit-il d'un vrai groupe ?",
-        "a": "Non. Le groupe, ses sociétés, comptes et montants sont inventés. Les devises viennent des packs pays ; les cours de change sont des valeurs de démo fixes."
+        "q": "S’agit-il d’un vrai groupe ?",
+        "a": "Non. Le groupe, ses sociétés, comptes et montants sont inventés. Les devises viennent des packs pays ; les cours de change sont des valeurs de démo fixes."
       },
       {
-        "q": "Pourquoi les deux côtés d'une paire diffèrent-ils ?",
-        "a": "En général à cause du change (un côté non réévalué), d'un décalage (argent ou facture en route) ou d'une facture que l'autre société n'a pas comptabilisée."
+        "q": "Pourquoi les deux côtés d’une paire diffèrent-ils ?",
+        "a": "En général à cause du change (un côté non réévalué), d’un décalage (argent ou facture en route) ou d’une facture que l’autre société n’a pas comptabilisée."
       },
       {
-        "q": "Approuver une correction modifie-t-il les comptes ?",
-        "a": "Non. C'est simulé : la correction est notée pour le comptable de la filiale et journalisée ; rien n'est comptabilisé."
+        "q": "Approuver une correction modifie-t-il les comptes ?",
+        "a": "Non. C’est simulé : la correction est notée pour le comptable de la filiale et journalisée ; rien n’est comptabilisé."
       },
       {
-        "q": "La vue du groupe est-elle une consolidation complète ?",
-        "a": "Non. Elle est signalée comme simplifiée : seules les ventes et charges intragroupe du mois sont éliminées."
+        "q": "La vue du groupe est-elle une consolidation complète ?",
+        "a": "Non. Elle est signalée comme simplifiée : seules les ventes et charges intragroupe du mois sont éliminées."
       }
     ]
   }

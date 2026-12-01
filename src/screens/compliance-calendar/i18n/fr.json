@@ -1,7 +1,7 @@
 {
   "appName": "Calendrier des obligations",
-  "steps": ["Aujourd'hui", "Calendrier", "Journal et export"],
-  "s1Title": "Ce qui demande votre attention aujourd'hui",
+  "steps": ["Aujourd’hui", "Calendrier", "Journal et export"],
+  "s1Title": "Ce qui demande votre attention aujourd’hui",
   "s1Lead": "Toutes les échéances légales de tous les clients au même endroit, au {{date}}. Les échéances viennent du pack pays de chaque client et des obligations annuelles serbes.",
   "kWeek": "Échéance cette semaine, non déposé",
   "kRisk": "À risque",
@@ -12,7 +12,7 @@
   "kOpen": "Échéances ouvertes",
   "riskTitle": "À risque",
   "riskLead": "Non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client. Ouvrez une échéance pour changer son statut, son responsable ou sa note, ou pour la marquer comme déposée.",
-  "noRisk": "Rien n'est à risque. Toutes les échéances des 3 prochains jours ouvrés sont déposées.",
+  "noRisk": "Rien n’est à risque. Toutes les échéances des 3 prochains jours ouvrés sont déposées.",
   "toCalendar": "Ouvrir le calendrier →",
   "s2Title": "Toutes les échéances par mois",
   "s2Lead": "Filtrez par client, responsable, obligation ou statut. À partir de 768 px de large, vous pouvez passer du calendrier à la liste.",
@@ -51,8 +51,8 @@
     "filed": "Déposées"
   },
   "auditTitle": "Journal des décisions",
-  "auditLead": "Chaque dépôt, réaffectation, changement de statut et note, avec l'heure et la personne. Les plus récents d'abord.",
-  "auditEmpty": "Aucune modification pour l'instant. Ouvrez une échéance à la première ou à la deuxième étape.",
+  "auditLead": "Chaque dépôt, réaffectation, changement de statut et note, avec l’heure et la personne. Les plus récents d’abord.",
+  "auditEmpty": "Aucune modification pour l’instant. Ouvrez une échéance à la première ou à la deuxième étape.",
   "audit": {
     "filed": "Déposé",
     "unfiled": "Dépôt annulé",
@@ -62,17 +62,17 @@
   },
   "rulesTitle": "Fonctionnement du calendrier",
   "rules": [
-    "Déclarations de TVA : la période, le jour d'échéance et le nom de la déclaration viennent du pack pays de chaque immatriculation à la TVA (Serbie PPPDV, Allemagne USt-Voranmeldung, France CA3, Autriche UVA).",
-    "Déclaration des charges sociales et de l'impôt sur les salaires (PPP-PD) : due le jour où le client verse les salaires. Rapport statistique : dû le 5 du mois suivant (règle de démo).",
-    "Annuel : comptes annuels à l'APR avant le 30 juin, déclaration d'impôt sur les sociétés (PDP) 180 jours après la clôture de l'exercice.",
-    "À risque : non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas pris en compte (simplification de la démo).",
-    "Les échéances sont affichées telles que le pack pays les donne ; une échéance tombant un week-end n'est pas décalée dans la démo."
+    "Déclarations de TVA : la période, le jour d’échéance et le nom de la déclaration viennent du pack pays de chaque immatriculation à la TVA (Serbie PPPDV, Allemagne USt-Voranmeldung, France CA3, Autriche UVA).",
+    "Déclaration des charges sociales et de l’impôt sur les salaires (PPP-PD) : due le jour où le client verse les salaires. Rapport statistique : dû le 5 du mois suivant (règle de démo).",
+    "Annuel : comptes annuels à l’APR avant le 30 juin, déclaration d’impôt sur les sociétés (PDP) 180 jours après la clôture de l’exercice.",
+    "À risque : non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas pris en compte (simplification de la démo).",
+    "Les échéances sont affichées telles que le pack pays les donne ; une échéance tombant un week-end n’est pas décalée dans la démo."
   ],
   "yearPeriod": "Exercice {{y}}",
   "risk": {
     "overdue_one": "en retard de {{count}} jour ouvré",
     "overdue_other": "en retard de {{count}} jours ouvrés",
-    "today": "échéance aujourd'hui",
+    "today": "échéance aujourd’hui",
     "soon_one": "échéance dans {{count}} jour ouvré",
     "soon_other": "échéance dans {{count}} jours ouvrés",
     "waiting": "en attente du client"
@@ -81,7 +81,7 @@
   "filedLate": "déposé le {{date}}, en retard",
   "wdOver_one": "{{count}} jour ouvré de retard",
   "wdOver_other": "{{count}} jours ouvrés de retard",
-  "dueToday": "échéance aujourd'hui",
+  "dueToday": "échéance aujourd’hui",
   "wdLeft_one": "encore {{count}} jour ouvré",
   "wdLeft_other": "encore {{count}} jours ouvrés",
   "kind": {
@@ -89,19 +89,19 @@
     "ppp": "Déclaration sur les salaires",
     "stat": "Rapport statistique",
     "apr": "Comptes annuels",
-    "cit": "Déclaration d'impôt sur les sociétés"
+    "cit": "Déclaration d’impôt sur les sociétés"
   },
   "dueOn": "Échéance {{date}}",
-  "ownerLine": "Responsable : {{name}}",
+  "ownerLine": "Responsable : {{name}}",
   "open": "Ouvrir",
   "close": "Fermer",
   "refLine": "Numéro de dépôt",
   "data": {
     "notes": {
-      "late": "Déposé avec deux jours de retard : le journal des ventes du client est arrivé le 16 novembre.",
-      "atInvoices": "Le client n'a pas encore envoyé les factures d'achat autrichiennes de septembre.",
-      "hotelCash": "En attente des rapports de caisse de l'hôtel pour novembre.",
-      "inventory": "L'inventaire de fin d'année est prévu le 31 décembre."
+      "late": "Déposé avec deux jours de retard : le journal des ventes du client est arrivé le 16 novembre.",
+      "atInvoices": "Le client n’a pas encore envoyé les factures d’achat autrichiennes de septembre.",
+      "hotelCash": "En attente des rapports de caisse de l’hôtel pour novembre.",
+      "inventory": "L’inventaire de fin d’année est prévu le 31 décembre."
     }
   },
   "statusLabel": "Statut",
@@ -109,42 +109,42 @@
   "markFiled": "Marquer comme déposé",
   "unfile": "Annuler le dépôt",
   "addNote": "Ajouter une note",
-  "refLabel": "Numéro de dépôt figurant sur l'accusé de réception",
+  "refLabel": "Numéro de dépôt figurant sur l’accusé de réception",
   "noteLabel": "Note",
-  "refHint": "Le numéro figurant sur l'accusé de réception de l'administration fiscale ou de l'agence.",
+  "refHint": "Le numéro figurant sur l’accusé de réception de l’administration fiscale ou de l’agence.",
   "saveFiled": "Enregistrer comme déposé",
   "saveNote": "Enregistrer la note",
   "check": {
-    "refChars": "Le numéro de dépôt contient des caractères non autorisés :",
+    "refChars": "Le numéro de dépôt contient des caractères non autorisés :",
     "ref_empty": "Le numéro de dépôt est vide.",
     "ref_short": "Le numéro de dépôt est trop court ({{n}} caractères).",
     "ref_long": "Le numéro de dépôt est trop long ({{n}} caractères).",
     "note_empty": "La note est vide.",
     "note_long": "La note est trop longue ({{n}} caractères).",
-    "refExpected": "{{min}} à {{max}} caractères : lettres, chiffres, « - », « / » ou « . ».",
-    "example": "Exemple :",
+    "refExpected": "{{min}} à {{max}} caractères : lettres, chiffres, « - », « / » ou « . ».",
+    "example": "Exemple :",
     "noteExpected": "1 à {{max}} caractères."
   },
   "help": {
-    "title": "Mode d'emploi : calendrier des obligations",
-    "lead": "Trois étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d’emploi : calendrier des obligations",
+    "lead": "Trois étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
-      { "t": "Voyez ce qui est à risque aujourd'hui", "d": "Les indicateurs et la liste des échéances à risque : en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client." },
+      { "t": "Voyez ce qui est à risque aujourd’hui", "d": "Les indicateurs et la liste des échéances à risque : en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client." },
       { "t": "Parcourez le calendrier", "d": "Filtrez par client, responsable, obligation ou statut, changez de mois et ouvrez une échéance pour la marquer comme déposée, la réaffecter ou ajouter une note." },
-      { "t": "Vérifiez le journal et exportez", "d": "Consultez la charge par responsable et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules." }
+      { "t": "Vérifiez le journal et exportez", "d": "Consultez la charge par responsable et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules." }
     ],
     "cheat": [
       ["À risque", "non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client"],
-      ["Marquer comme déposé", "demande le numéro de dépôt de l'accusé de réception"],
-      ["Réaffecter", "choisissez un autre responsable ; la modification est consignée"],
-      ["Note", "texte libre jusqu'à 280 caractères, conservé avec l'échéance"],
-      ["Annuler le dépôt", "remet l'échéance à son statut de départ ; l'annulation est consignée"]
+      ["Marquer comme déposé", "demande le numéro de dépôt de l’accusé de réception"],
+      ["Réaffecter", "choisissez un autre responsable ; la modification est consignée"],
+      ["Note", "texte libre jusqu’à 280 caractères, conservé avec l’échéance"],
+      ["Annuler le dépôt", "remet l’échéance à son statut de départ ; l’annulation est consignée"]
     ],
     "faq": [
-      { "q": "D'où viennent les échéances de TVA ?", "a": "Du pack pays de chaque immatriculation à la TVA : période, jour d'échéance et nom de la déclaration. Un nouveau pack pays apporte ses échéances." },
-      { "q": "Les jours fériés sont-ils pris en compte ?", "a": "Non. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas comptés dans la démo, et une échéance un week-end n'est pas décalée." },
-      { "q": "Quelque chose est-il vraiment déposé ?", "a": "Non. Marquer une échéance comme déposée enregistre le numéro saisi et l'inscrit au journal des décisions." },
-      { "q": "Pourquoi le numéro est-il refusé ?", "a": "Le message indique ce qui a été saisi et ce qui est attendu : 6 à 40 caractères, lettres, chiffres, « - », « / » ou « . »." }
+      { "q": "D’où viennent les échéances de TVA ?", "a": "Du pack pays de chaque immatriculation à la TVA : période, jour d’échéance et nom de la déclaration. Un nouveau pack pays apporte ses échéances." },
+      { "q": "Les jours fériés sont-ils pris en compte ?", "a": "Non. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas comptés dans la démo, et une échéance un week-end n’est pas décalée." },
+      { "q": "Quelque chose est-il vraiment déposé ?", "a": "Non. Marquer une échéance comme déposée enregistre le numéro saisi et l’inscrit au journal des décisions." },
+      { "q": "Pourquoi le numéro est-il refusé ?", "a": "Le message indique ce qui a été saisi et ce qui est attendu : 6 à 40 caractères, lettres, chiffres, « - », « / » ou « . »." }
     ]
   }
 }

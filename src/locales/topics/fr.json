@@ -1,42 +1,42 @@
 {
-  "what": "De quoi il s'agit",
+  "what": "De quoi il s’agit",
   "auto": "Ce qui est automatisé",
-  "value": "Intérêt de l'automatisation",
-  "ai": "Comment l'IA est utilisée",
+  "value": "Intérêt de l’automatisation",
+  "ai": "Comment l’IA est utilisée",
   "open": "Ouvrir la démo",
   "who": "Qui fait quoi",
   "process": "Processus",
   "title": "À propos de ces thèmes",
   "close": "Fermer",
   "menu": "Thèmes",
-  "aiCommon": "L'IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d'audit.",
+  "aiCommon": "L’IA ne fait que des suggestions et indique son degré de certitude (un niveau de confiance). Une personne approuve ou rejette chaque suggestion, et chaque décision est inscrite dans le journal d’audit.",
   "summary": {
-    "title": "En un coup d'œil",
-    "intro": "Des démos du service financier d'un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l'IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
+    "title": "En un coup d’œil",
+    "intro": "Des démos du service financier d’un cabinet comptable, regroupées selon les cinq processus que mène toute équipe financière. Dans chacune, le logiciel effectue les contrôles de routine, l’IA aide pour les cas peu clairs, et une personne prend chaque décision, qui est consignée.",
     "hProcesses": "Processus et modules",
     "processes": {
-      "pay": "Payer ce que le cabinet doit : les factures fournisseur arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d'être remboursées.",
-      "cash": "Savoir où est l'argent : chaque ligne bancaire est rapprochée d'une facture ou d'un paiement, chaque jour, et les débiteurs en retard sont relancés à temps.",
-      "tax": "Déclarer la TVA (PDV) à temps et correctement : la déclaration avant le 15, avec des chiffres qui concordent avec les factures.",
-      "close": "Clôturer les comptes chaque mois et s'assurer que les écritures résistent à l'audit.",
-      "ctrl": "Piloter l'activité : indicateurs de gestion, qui peut approuver quoi, et où l'automatisation rapporte le plus vite, et comment le système se branche sur ce que chaque client utilise déjà."
+      "pay": "Payer ce que le cabinet doit : les factures fournisseurs arrivent, sont contrôlées par rapport à la commande et payées à temps. Les notes de frais de déplacement des salariés sont vérifiées avant d’être remboursées.",
+      "cash": "Savoir où est l’argent : chaque ligne bancaire est rapprochée d’une facture ou d’un paiement, chaque jour, et les débiteurs en retard sont relancés à temps.",
+      "tax": "Déclarer la TVA (PDV) à temps et correctement : la déclaration avant le 15, avec des chiffres qui concordent avec les factures.",
+      "close": "Clôturer les comptes chaque mois et s’assurer que les écritures résistent à l’audit.",
+      "ctrl": "Piloter l’activité : indicateurs de gestion, qui peut approuver quoi, et où l’automatisation rapporte le plus vite, et comment le système se branche sur ce que chaque client utilise déjà."
     },
     "lDoes": "Fait",
     "lAi": "IA",
     "lGain": "Gain",
     "modules": {
       "supplier-invoices": {
-        "does": "Lit les factures électroniques (SEF), les PDF et les scans ; contrôle chacune par rapport à la commande et au taux de TVA.",
-        "ai": "Lit les scans, propose l'écriture, signale les écarts.",
-        "gain": "6 min → 30 s par facture ; environ 120 h/mois de travail."
+        "does": "Lit les factures électroniques (SEF), les PDF et les scans ; contrôle chacune par rapport à la commande et au taux de TVA.",
+        "ai": "Lit les scans, propose l’écriture, signale les écarts.",
+        "gain": "6 min → 30 s par facture ; environ 120 h/mois de travail."
       },
       "expense-checks": {
-        "does": "Contrôle chaque ligne d'un ordre de mission selon six règles : indemnité, frais kilométriques, justificatifs, doublons, politique interne.",
+        "does": "Contrôle chaque ligne d’un ordre de mission selon six règles : indemnité, frais kilométriques, justificatifs, doublons, politique interne.",
         "ai": "Signale les achats qui semblent privés ou peu clairs.",
         "gain": "12 min → environ 1 min par ordre, plus les alertes."
       },
       "bank-reconciliation": {
-        "does": "Rapproche les lignes du relevé des factures par référence et montant ; liste les écarts restants.",
+        "does": "Rapproche les lignes du relevé des factures par référence et montant ; liste les écarts restants.",
         "ai": "Propose un rapprochement pour les lignes atypiques, par exemple un paiement pour deux factures.",
         "gain": "environ 2 h 48 min par relevé à la main → seulement les écarts restants."
       },
@@ -48,7 +48,7 @@
       "vat-readiness": {
         "does": "Compare la comptabilité avec la déclaration, liste chaque écart, prépare le projet de déclaration.",
         "ai": "Suggère une correction pour chaque écart, avec un motif et un niveau de confiance.",
-        "gain": "Des semaines d'avance au lieu de le découvrir le 14."
+        "gain": "Des semaines d’avance au lieu de le découvrir le 14."
       },
       "month-end-close": {
         "does": "Suit les tâches de clôture par client, liste les points bloquants, prévoit le jour de clôture.",
@@ -56,158 +56,158 @@
         "gain": "Clôture au 5e jour ouvré au lieu du 9e."
       },
       "journal-entry-testing": {
-        "does": "Applique des règles à chaque écriture comptable : montants ronds, écritures le week-end, approbation manquante.",
+        "does": "Applique des règles à chaque écriture comptable : montants ronds, écritures le week-end, approbation manquante.",
         "ai": "Ajoute un score de risque à chaque alerte.",
-        "gain": "Toutes les écritures testées, pas un échantillon ; constats avant l'audit."
+        "gain": "Toutes les écritures testées, pas un échantillon ; constats avant l’audit."
       },
       "cfo-dashboard": {
         "does": "Affiche les principaux chiffres par client par rapport au budget et au mois précédent, avec un code couleur.",
         "ai": "Rédige un commentaire pour chaque écart important.",
-        "gain": "Des heures gagnées sur le dossier mensuel ; les associés voient chiffres et explications sur une seule page."
+        "gain": "Des heures gagnées sur le dossier mensuel ; les associés voient chiffres et explications sur une seule page."
       },
       "roles": {
-        "does": "Définit qui peut saisir, approuver ou exporter quoi ; bloque les actions hors du rôle.",
-        "ai": "Aucune : des règles simples, volontairement.",
-        "gain": "Second approbateur au-delà de 200 000 RSD, automatiquement."
+        "does": "Définit qui peut saisir, approuver ou exporter quoi ; bloque les actions hors du rôle.",
+        "ai": "Aucune : des règles simples, volontairement.",
+        "gain": "Second approbateur au-delà de 200 000 RSD, automatiquement."
       },
       "automation-map": {
-        "does": "Note chaque routine financière selon les heures, les erreurs et la disponibilité des données ; classe selon le bénéfice par rapport à l'effort.",
-        "ai": "Aucune : un modèle de notation simple.",
-        "gain": "L'argent va là où il rapporte le plus : factures, banque, TVA d'abord."
+        "does": "Note chaque routine financière selon les heures, les erreurs et la disponibilité des données ; classe selon le bénéfice par rapport à l’effort.",
+        "ai": "Aucune : un modèle de notation simple.",
+        "gain": "L’argent va là où il rapporte le plus : factures, banque, TVA d’abord."
       },
       "integrations": {
-        "does": "Montre comment les écrans se connectent à l'ERP, aux banques, au SEF, à la paie et aux documents du client via une couche de données standard.",
-        "ai": "Aucune : un schéma des connexions.",
+        "does": "Montre comment les écrans se connectent à l’ERP, aux banques, au SEF, à la paie et aux documents du client via une couche de données standard.",
+        "ai": "Aucune : un schéma des connexions.",
         "gain": "Un nouveau client demande de nouveaux connecteurs, pas de nouveaux écrans."
       },
       "client-view": {
-        "does": "Donne à chaque client une vue simple sur téléphone : ce qu'il doit envoyer et approuver, ses chiffres clés et les questions de la comptable.",
-        "ai": "Aucune : les mêmes données des deux côtés.",
-        "gain": "Moins d'allers-retours par e-mail ; le client sait toujours où il en est."
+        "does": "Donne à chaque client une vue simple sur téléphone : ce qu’il doit envoyer et approuver, ses chiffres clés et les questions de la comptable.",
+        "ai": "Aucune : les mêmes données des deux côtés.",
+        "gain": "Moins d’allers-retours par e-mail ; le client sait toujours où il en est."
       },
       "client-setup": {
-        "does": "Paramètre un client étape par étape : société, connexions à ses systèmes, correspondance des comptes et des codes TVA, dérogations aux règles fiscales.",
-        "ai": "Propose la correspondance des comptes et des codes TVA ; les cas incertains attendent une personne.",
-        "gain": "Un nouveau client relève du paramétrage de la base standard, pas d'un projet de développement."
+        "does": "Paramètre un client étape par étape : société, connexions à ses systèmes, correspondance des comptes et des codes TVA, dérogations aux règles fiscales.",
+        "ai": "Propose la correspondance des comptes et des codes TVA ; les cas incertains attendent une personne.",
+        "gain": "Un nouveau client relève du paramétrage de la base standard, pas d’un projet de développement."
       },
       "client-onboarding": {
         "does": "Suit chaque nouveau client à travers six étapes, de la lettre de mission signée au premier mois clôturé, avec responsables, échéances et ce qui attend le client.",
-        "ai": "Aucune : une liste de contrôle avec responsables et échéances.",
-        "gain": "L'intégration devient un processus reproductible au statut clair, pas une pile d'e-mails."
+        "ai": "Aucune : une liste de contrôle avec responsables et échéances.",
+        "gain": "L’intégration devient un processus reproductible au statut clair, pas une pile d’e-mails."
       },
       "sef": {
         "does": "Suit chaque e-facture émise dans SEF et liste les factures reçues à accepter ou rejeter avant le délai, rapprochées de la commande.",
-        "ai": "Rapproche chaque facture reçue de la commande et de la réception et propose de l'accepter ou de la rejeter.",
-        "gain": "Aucun délai manqué ; factures rejetées corrigées le jour même."
+        "ai": "Rapproche chaque facture reçue de la commande et de la réception et propose de l’accepter ou de la rejeter.",
+        "gain": "Aucun délai manqué ; factures rejetées corrigées le jour même."
       },
       "compliance-calendar": {
         "does": "Affiche toutes les échéances légales de tous les clients dans un calendrier et une liste, avec responsable, statut et signal de risque.",
-        "ai": "Aucune : les échéances viennent des packs pays et de règles fixes.",
-        "gain": "Aucune échéance manquée ; l'associée voit d'un coup d'œil ce qui est à risque."
+        "ai": "Aucune : les échéances viennent des packs pays et de règles fixes.",
+        "gain": "Aucune échéance manquée ; l’associée voit d’un coup d’œil ce qui est à risque."
       },
       "financial-statements": {
         "does": "Établit le bilan, le compte de résultat et le tableau des flux à partir de la balance générale, avec le détail des comptes et des contrôles de concordance.",
-        "ai": "Rédige une explication pour chaque variation importante par rapport à l'an dernier.",
+        "ai": "Rédige une explication pour chaque variation importante par rapport à l’an dernier.",
         "gain": "Une journée de tableurs par client → états immédiats, le temps va aux explications."
       },
       "document-intake": {
-        "does": "Lit chaque e-mail et chaque dépôt que les clients envoient à leur adresse de réception, classe chaque document et l'envoie dans la bonne file.",
+        "does": "Lit chaque e-mail et chaque dépôt que les clients envoient à leur adresse de réception, classe chaque document et l’envoie dans la bonne file.",
         "ai": "Lit le type, le client et les champs clés de chaque document, avec un niveau de confiance, et reconnaît les doublons, y compris ceux déjà dans SEF.",
-        "gain": "Personne ne trie la boîte de réception à la main ; seuls les documents peu clairs arrivent chez une personne."
+        "gain": "Personne ne trie la boîte de réception à la main ; seuls les documents peu clairs arrivent chez une personne."
       },
       "payroll": {
-        "does": "Gère la paie mensuelle de deux clients : des heures au brut, impôt et cotisations, net à payer, contrôles, bulletins de paie, synthèse PPP-PD et liste des paiements.",
-        "ai": "Aucune : les taux viennent du pack pays et les contrôles sont des règles fixes.",
-        "gain": "Anomalies repérées avant le paiement ; bulletins et paiements prêts dès l'approbation de la paie."
+        "does": "Gère la paie mensuelle de deux clients : des heures au brut, impôt et cotisations, net à payer, contrôles, bulletins de paie, synthèse PPP-PD et liste des paiements.",
+        "ai": "Aucune : les taux viennent du pack pays et les contrôles sont des règles fixes.",
+        "gain": "Anomalies repérées avant le paiement ; bulletins et paiements prêts dès l’approbation de la paie."
       },
       "connectors": {
-        "does": "Un catalogue de tous les systèmes qu'un client peut connecter, et un formulaire de configuration par client et par système : ce qui est lu, à quelle fréquence, comment il s'authentifie et comment les champs correspondent à notre couche standard.",
-        "ai": "Aucune : les formulaires, tests et imports sont des règles fixes et scénarisées.",
+        "does": "Un catalogue de tous les systèmes qu’un client peut connecter, et un formulaire de configuration par client et par système : ce qui est lu, à quelle fréquence, comment il s’authentifie et comment les champs correspondent à notre couche standard.",
+        "ai": "Aucune : les formulaires, tests et imports sont des règles fixes et scénarisées.",
         "gain": "Connecter SAP ou Navision est un écran de configuration, pas un projet de développement."
       },
       "group-reporting": {
-        "does": "Un groupe inventé avec la mère en Autriche et des filiales en Serbie, en Croatie et en Hongrie : le mois de chaque filiale en EUR rattaché au plan du groupe, les soldes intragroupe rapprochés et une vue de tout le groupe.",
+        "does": "Un groupe inventé avec la mère en Autriche et des filiales en Serbie, en Croatie et en Hongrie : le mois de chaque filiale en EUR rattaché au plan du groupe, les soldes intragroupe rapprochés et une vue de tout le groupe.",
         "ai": "Propose la cause probable de chaque écart intragroupe (change, décalage, facture manquante) et une correction, avec une confiance.",
         "gain": "Liasses, rapprochement intragroupe et vue du groupe sur un seul écran au lieu de tableurs échangés entre pays."
       },
       "firm-billing": {
-        "does": "L'activité propre du cabinet : heures par client et par personne face aux honoraires mensuels fixes, les clients déficitaires, la facturation mensuelle et qui doit de l'argent au cabinet.",
-        "ai": "Aucune : les honoraires viennent des offres de services, les heures du bandeau clients, les règles sont fixes.",
+        "does": "L’activité propre du cabinet : heures par client et par personne face aux honoraires mensuels fixes, les clients déficitaires, la facturation mensuelle et qui doit de l’argent au cabinet.",
+        "ai": "Aucune : les honoraires viennent des offres de services, les heures du bandeau clients, les règles sont fixes.",
         "gain": "Le DAF du cabinet voit marge, heures non facturées et créances au même endroit, et la facturation prend quelques minutes."
       },
       "erp-posting": {
         "does": "Les écritures préparées par le cabinet (régularisations, corrections, paie, amortissements) sont approuvées par une deuxième personne et comptabilisées dans le propre SAP, NAV / Business Central, Odoo, Pantheon ou SAP Business One du client, avec le numéro de pièce renvoyé.",
-        "ai": "Suggère à quel centre de coûts du client faire correspondre l'un des nôtres qu'il ne connaît pas, avec son motif et sa confiance.",
-        "gain": "Plus de ressaisie des écritures dans le système du client, et une écriture refusée (période clôturée, centre de coûts inconnu) revient avec une correction plutôt qu'un fil d'e-mails."
+        "ai": "Suggère à quel centre de coûts du client faire correspondre l’un des nôtres qu’il ne connaît pas, avec son motif et sa confiance.",
+        "gain": "Plus de ressaisie des écritures dans le système du client, et une écriture refusée (période clôturée, centre de coûts inconnu) revient avec une correction plutôt qu’un fil d’e-mails."
       },
       "code-mapping": {
         "does": "Un seul endroit par client pour voir comment chacun de nos codes (comptes, codes TVA, centres de coûts, types de paiement, éléments de paie, clients, comptes bancaires) correspond au code de chaque système, dans les deux sens, ce qui manque encore et quels documents ont utilisé chaque correspondance.",
-        "ai": "Propose une correspondance pour un code vu lors d'un import, avec sa raison (nom identique ou historique d'utilisation) et sa confiance ; une personne la confirme ou la modifie.",
-        "gain": "Une correspondance manquante arrête un document avant son envoi, avec un lien vers la cellule à corriger, au lieu d'une facture électronique rejetée ou d'une écriture erronée."
+        "ai": "Propose une correspondance pour un code vu lors d’un import, avec sa raison (nom identique ou historique d’utilisation) et sa confiance ; une personne la confirme ou la modifie.",
+        "gain": "Une correspondance manquante arrête un document avant son envoi, avec un lien vers la cellule à corriger, au lieu d’une facture électronique rejetée ou d’une écriture erronée."
       },
       "security": {
-        "does": "Explique où se trouvent les données, qui voit quoi, comment les modifications sont journalisées, comment l'IA est encadrée et comment le RGPD et le droit serbe sont respectés.",
-        "ai": "Aucune : une description simple de la conception du produit.",
-        "gain": "Les réponses aux questions que posent d'abord les acheteurs financiers, sur une seule page."
+        "does": "Explique où se trouvent les données, qui voit quoi, comment les modifications sont journalisées, comment l’IA est encadrée et comment le RGPD et le droit serbe sont respectés.",
+        "ai": "Aucune : une description simple de la conception du produit.",
+        "gain": "Les réponses aux questions que posent d’abord les acheteurs financiers, sur une seule page."
       },
       "bank-account-check": {
-        "does": "Détecte un compte bancaire de fournisseur modifié dans les données de base de l'ERP du client, le compare au registre du commerce et aux comptes enregistrés, et bloque les paiements jusqu'à ce qu'une personne ait rappelé le fournisseur au numéro du registre.",
-        "ai": "Aucune : la recherche au registre, les contrôles modulo 97 et l'indicateur de risque sont des règles fixes et scriptées.",
-        "gain": "Une fausse modification de coordonnées bancaires est arrêtée avant que l'argent ne parte ; chaque rappel est consigné."
+        "does": "Détecte un compte bancaire de fournisseur modifié dans les données de base de l’ERP du client, le compare au registre du commerce et aux comptes enregistrés, et bloque les paiements jusqu’à ce qu’une personne ait contre-appelé le fournisseur au numéro du registre.",
+        "ai": "Aucune : la recherche au registre, les contrôles modulo 97 et l’indicateur de risque sont des règles fixes et scriptées.",
+        "gain": "Une fausse modification de coordonnées bancaires est arrêtée avant que l’argent ne parte ; chaque contre-appel est consigné."
       }
     },
     "hWhy": "Pourquoi automatiser",
     "why": [
-      "Temps : les contrôles de routine passent au logiciel, et les équipes consacrent leurs heures aux cas qui demandent du jugement.",
-      "Moins d'erreurs : plus de ressaisie, et chaque document est contrôlé, pas seulement un échantillon.",
-      "Alerte plus précoce : les problèmes apparaissent le jour où ils surviennent, pas à la clôture ni pendant l'audit.",
-      "Maîtrise : les plafonds et les approbations sont appliqués par le système, et chaque décision figure dans le journal d'audit.",
-      "Capacité : la même équipe peut servir davantage de clients sans allonger ses journées."
+      "Temps : les contrôles de routine passent au logiciel, et les équipes consacrent leurs heures aux cas qui demandent du jugement.",
+      "Moins d’erreurs : plus de ressaisie, et chaque document est contrôlé, pas seulement un échantillon.",
+      "Alerte plus précoce : les problèmes apparaissent le jour où ils surviennent, pas à la clôture ni pendant l’audit.",
+      "Maîtrise : les plafonds et les approbations sont appliqués par le système, et chaque décision figure dans le journal d’audit.",
+      "Capacité : la même équipe peut servir davantage de clients sans allonger ses journées."
     ],
-    "hAi": "Comment l'IA est utilisée",
+    "hAi": "Comment l’IA est utilisée",
     "aiPoints": [
-      "L'IA lit les documents et repère les schémas que de simples règles manquent : scans, achats peu clairs, lignes bancaires atypiques, écritures inhabituelles.",
-      "Elle ne fait que des suggestions, avec un motif en une phrase et un niveau de confiance ; tout ce qui est inférieur à 70 % est signalé pour un examen plus attentif.",
-      "Une personne approuve ou rejette chaque suggestion. L'IA ne comptabilise, ne paie et ne déclare jamais rien d'elle-même.",
-      "Les règles d'abord, l'IA ensuite : là où une règle simple suffit (plafonds d'approbation, taux de TVA), aucune IA n'est utilisée.",
+      "L’IA lit les documents et repère les schémas que de simples règles manquent : scans, achats peu clairs, lignes bancaires atypiques, écritures inhabituelles.",
+      "Elle ne fait que des suggestions, avec un motif en une phrase et un niveau de confiance ; tout ce qui est inférieur à 70 % est signalé pour un examen plus attentif.",
+      "Une personne approuve ou rejette chaque suggestion. L’IA ne comptabilise, ne paie et ne déclare jamais rien d’elle-même.",
+      "Les règles d’abord, l’IA ensuite : là où une règle simple suffit (plafonds d’approbation, taux de TVA), aucune IA n’est utilisée.",
       "Chaque décision est consignée, de sorte que le cabinet peut montrer à un auditeur qui a approuvé quoi, et pourquoi."
     ],
     "hNumbers": "Chiffres à retenir",
     "numbers": [
-      "Saisie d'une facture : 6 min à la main → 30 s pour la vérifier.",
-      "Relevé bancaire de 42 lignes : environ 2 h 48 min à la main, par client, par jour.",
-      "Contrôle de la TVA : environ 2,5 min par facture à la main ; déclaration à déposer avant le 15.",
-      "Clôture mensuelle : 9e jour ouvré → objectif 5e jour ouvré.",
-      "Contrôle d'un ordre de mission : 12 min → environ 1 min plus 2,5 min par alerte.",
-      "Les trois premiers à automatiser : factures fournisseur (environ 120 h/mois), banque (environ 80 h), TVA (environ 50 h).",
-      "Plafond d'approbation des paiements dans la démo : 200 000 RSD ; seuil de confiance de l'IA : 70 %."
+      "Saisie d’une facture : 6 min à la main → 30 s pour la vérifier.",
+      "Relevé bancaire de 42 lignes : environ 2 h 48 min à la main, par client, par jour.",
+      "Contrôle de la TVA : environ 2,5 min par facture à la main ; déclaration à déposer avant le 15.",
+      "Clôture mensuelle : 9e jour ouvré → objectif 5e jour ouvré.",
+      "Contrôle d’un ordre de mission : 12 min → environ 1 min plus 2,5 min par alerte.",
+      "Les trois premiers à automatiser : factures fournisseurs (environ 120 h/mois), banque (environ 80 h), TVA (environ 50 h).",
+      "Plafond d’approbation des paiements dans la démo : 200 000 RSD ; seuil de confiance de l’IA : 70 %."
     ]
   },
   "items": {
     "supplier-invoices": {
-      "title": "Factures fournisseur",
+      "title": "Factures fournisseurs",
       "what": [
-        "Chaque fournisseur envoie des factures, et quelqu'un doit les lire, les contrôler par rapport à la commande et les enregistrer en comptabilité. Un collaborateur le fait généralement à la main.",
-        "C'est important, car une facture en retard peut coûter un escompte ou une pénalité, et une facture erronée peut entraîner un double paiement ou un trop-payé."
+        "Chaque fournisseur envoie des factures, et quelqu’un doit les lire, les contrôler par rapport à la commande et les enregistrer en comptabilité. Un collaborateur le fait généralement à la main.",
+        "C’est important, car une facture en retard peut coûter un escompte ou une pénalité, et une facture erronée peut entraîner un double paiement ou un trop-payé."
       ],
       "auto": [
-        "Logiciel : lit les factures électroniques directement depuis le système de l'État (SEF), lit les PDF et les scans, et contrôle chacune par rapport à la commande et au taux de TVA.",
-        "Personne : tranche les cas peu clairs, par exemple un montant qui diffère de la commande, et libère le paiement."
+        "Logiciel : lit les factures électroniques directement depuis le système de l’État (SEF), lit les PDF et les scans, et contrôle chacune par rapport à la commande et au taux de TVA.",
+        "Personne : tranche les cas peu clairs, par exemple un montant qui diffère de la commande, et libère le paiement."
       ],
       "value": [
-        "Saisir une facture à la main prend environ 6 minutes ; contrôler une facture traitée automatiquement prend environ une demi-minute. Pour un cabinet avec environ 120 heures de traitement de factures par mois, l'essentiel de ce temps est récupéré.",
-        "Moins d'erreurs de saisie, et les problèmes comme une quantité erronée apparaissent le jour de l'arrivée de la facture, pas à la clôture."
+        "Saisir une facture à la main prend environ 6 minutes ; contrôler une facture traitée automatiquement prend environ une demi-minute. Pour un cabinet avec environ 120 heures de traitement de factures par mois, l’essentiel de ce temps est récupéré.",
+        "Moins d’erreurs de saisie, et les problèmes comme une quantité erronée apparaissent le jour de l’arrivée de la facture, pas à la clôture."
       ]
     },
     "bank-reconciliation": {
       "title": "Rapprochement bancaire",
       "what": [
-        "Chaque jour, le relevé bancaire est comparé à ce que dit la comptabilité : quel paiement correspond à quelle facture. La personne en charge pointe les lignes une à une.",
-        "C'est important, car un paiement manqué ou en double reste caché tant que personne ne compare les deux, et le mois peut alors déjà être clôturé."
+        "Chaque jour, le relevé bancaire est comparé à ce que dit la comptabilité : quel paiement correspond à quelle facture. La personne en charge pointe les lignes une à une.",
+        "C’est important, car un paiement manqué ou en double reste caché tant que personne ne compare les deux, et le mois peut alors déjà être clôturé."
       ],
       "auto": [
-        "Logiciel : rapproche les lignes évidentes par référence et montant, et liste ce qui reste.",
-        "Personne : examine les écarts restants et décide, par exemple pour un paiement qui couvre deux factures."
+        "Logiciel : rapproche les lignes évidentes par référence et montant, et liste ce qui reste.",
+        "Personne : examine les écarts restants et décide, par exemple pour un paiement qui couvre deux factures."
       ],
       "value": [
         "À la main, un relevé de 42 lignes prend environ 2 heures 48 minutes, par client, chaque jour. Le rapprochement automatique ne laisse à une personne que les lignes atypiques.",
@@ -217,13 +217,13 @@
     "payment-reminders": {
       "title": "Relances de paiement",
       "what": [
-        "Les débiteurs qui paient en retard sont relancés par e-mail : d'abord poliment, puis formellement, et enfin avec les intérêts légaux de retard avant que la créance parte au recouvrement. La personne en charge vérifie les impayés, rédige chaque courrier et note qui a été relancé et quand.",
-        "C'est important, car l'argent en retard que personne ne réclame a tendance à le rester, et chaque jour de plus immobilise la trésorerie du client."
+        "Les débiteurs qui paient en retard sont relancés par e-mail : d’abord poliment, puis formellement, et enfin avec les intérêts légaux de retard avant que la créance parte au recouvrement. La personne en charge vérifie les impayés, rédige chaque courrier et note qui a été relancé et quand.",
+        "C’est important, car l’argent en retard que personne ne réclame a tendance à le rester, et chaque jour de plus immobilise la trésorerie du client."
       ],
       "auto": [
-        "Logiciel : repère chaque matin les factures en retard, les classe par ancienneté, propose le niveau de relance selon les jours de retard et calcule les intérêts de retard.",
-        "IA : rédige chaque e-mail dans la langue du débiteur et signale les cas à revoir, comme une promesse de paiement.",
-        "Personne : lit chaque brouillon et l'envoie, l'ignore avec un motif ou met un débiteur en pause."
+        "Logiciel : repère chaque matin les factures en retard, les classe par ancienneté, propose le niveau de relance selon les jours de retard et calcule les intérêts de retard.",
+        "IA : rédige chaque e-mail dans la langue du débiteur et signale les cas à revoir, comme une promesse de paiement.",
+        "Personne : lit chaque brouillon et l’envoie, l’ignore avec un motif ou met un débiteur en pause."
       ],
       "value": [
         "À la main, une campagne de relance pour six clients prend environ une demi-journée de vérification et de rédaction. Automatisée, une personne relit les brouillons en quelques minutes.",
@@ -231,381 +231,381 @@
       ]
     },
     "vat-readiness": {
-      "title": "Préparation TVA (PDV)",
+      "title": "Préparation de la TVA (PDV)",
       "what": [
-        "La TVA (PDV en Serbie) est la taxe sur le chiffre d'affaires que le cabinet collecte et reverse. Chaque mois, la déclaration doit être déposée avant le 15, et ses chiffres doivent concorder avec les factures.",
-        "Si la déclaration est en retard ou erronée, l'administration fiscale peut appliquer une pénalité, et une déduction erronée peut être refusée."
+        "La TVA (PDV en Serbie) est la taxe sur le chiffre d’affaires que le cabinet collecte et reverse. Chaque mois, la déclaration doit être déposée avant le 15, et ses chiffres doivent concorder avec les factures.",
+        "Si la déclaration est en retard ou erronée, l’administration fiscale peut appliquer une pénalité, et une déduction erronée peut être refusée."
       ],
       "auto": [
-        "Logiciel : compare la comptabilité avec les chiffres de la déclaration, liste chaque écart et prépare un projet de déclaration.",
-        "Personne : le comptable tranche chaque écart et dépose la déclaration."
+        "Logiciel : compare la comptabilité avec les chiffres de la déclaration, liste chaque écart et prépare un projet de déclaration.",
+        "Personne : le comptable tranche chaque écart et dépose la déclaration."
       ],
       "value": [
-        "À la main, cela prend environ 2,5 minutes par facture. Les écarts étant déjà identifiés, le temps est consacré aux décisions plutôt qu'à la recherche.",
-        "Vous voyez des semaines à l'avance quels clients sont prêts et lesquels ne le sont pas, au lieu de le découvrir le 14."
+        "À la main, cela prend environ 2,5 minutes par facture. Les écarts étant déjà identifiés, le temps est consacré aux décisions plutôt qu’à la recherche.",
+        "Vous voyez des semaines à l’avance quels clients sont prêts et lesquels ne le sont pas, au lieu de le découvrir le 14."
       ]
     },
     "month-end-close": {
       "title": "Clôture mensuelle",
       "what": [
-        "À la fin de chaque mois, les comptes doivent être clôturés : chaque ligne bancaire rapprochée, chaque facture comptabilisée, la TVA vérifiée. Un tableau de suivi montre, par client, quelles tâches sont terminées et ce qui est bloqué.",
-        "C'est important, car un seul point bloquant retarde toute la clôture, et les rapports et les chiffres fiscaux l'attendent."
+        "À la fin de chaque mois, les comptes doivent être clôturés : chaque ligne bancaire rapprochée, chaque facture comptabilisée, la TVA vérifiée. Un tableau de suivi montre, par client, quelles tâches sont terminées et ce qui est bloqué.",
+        "C’est important, car un seul point bloquant retarde toute la clôture, et les rapports et les chiffres fiscaux l’attendent."
       ],
       "auto": [
-        "Logiciel : récupère l'état des tâches des autres démos, liste les points bloquants ouverts et prévoit le jour ouvré où le mois sera clôturé.",
-        "Personne : décide comment lever chaque point bloquant et confirme la clôture."
+        "Logiciel : récupère l’état des tâches des autres démos, liste les points bloquants ouverts et prévoit le jour ouvré où le mois sera clôturé.",
+        "Personne : décide comment lever chaque point bloquant et confirme la clôture."
       ],
       "value": [
-        "Avant l'automatisation, la clôture allait jusqu'au 9e jour ouvré ; l'objectif est le 5e. Les points bloquants sont vus dès le premier jour, pas le dernier.",
-        "L'équipe consacre ses journées aux décisions plutôt qu'à relancer pour connaître l'avancement."
+        "Avant l’automatisation, la clôture allait jusqu’au 9e jour ouvré ; l’objectif est le 5e. Les points bloquants sont vus dès le premier jour, pas le dernier.",
+        "L’équipe consacre ses journées aux décisions plutôt qu’à relancer pour connaître l’avancement."
       ]
     },
     "journal-entry-testing": {
       "title": "Contrôle des écritures comptables",
       "what": [
-        "Avant l'audit, l'équipe financière contrôle chaque écriture du journal selon quelques règles, comme les montants ronds, les écritures le week-end ou l'approbation manquante.",
-        "C'est important, car l'auditeur posera des questions sur les écritures inhabituelles, et il vaut mieux les trouver et les expliquer d'abord. L'audit lui-même reste indépendant."
+        "Avant l’audit, l’équipe financière contrôle chaque écriture du journal selon quelques règles, comme les montants ronds, les écritures le week-end ou l’approbation manquante.",
+        "C’est important, car l’auditeur posera des questions sur les écritures inhabituelles, et il vaut mieux les trouver et les expliquer d’abord. L’audit lui-même reste indépendant."
       ],
       "auto": [
-        "Logiciel : applique les règles à chaque écriture, et l'IA ajoute un score de risque à chaque alerte.",
-        "Personne : examine chaque alerte et approuve ou rejette toute correction."
+        "Logiciel : applique les règles à chaque écriture, et l’IA ajoute un score de risque à chaque alerte.",
+        "Personne : examine chaque alerte et approuve ou rejette toute correction."
       ],
       "value": [
         "Tester un échantillon à la main laisse passer la plupart des écritures. Les tester toutes prend quelques minutes, et la personne ne regarde que les alertes.",
-        "Les constats arrivent avant l'audit, pas pendant."
+        "Les constats arrivent avant l’audit, pas pendant."
       ]
     },
     "expense-checks": {
       "title": "Contrôle des notes de frais",
       "what": [
-        "Les salariés se déplacent pour le travail et se font rembourser leurs frais au moyen d'un ordre de mission (putni nalog) : une indemnité journalière (dnevnica), des frais kilométriques pour un véhicule personnel, l'hôtel, les repas et les justificatifs. Quelqu'un doit contrôler chaque ligne avant le paiement.",
-        "C'est important, car une indemnité supérieure au plafond exonéré d'impôt, un justificatif manquant ou un achat privé glissé dans une demande créent ensuite des problèmes fiscaux et d'audit. Il s'agit des demandes des salariés eux-mêmes, pas des factures de fournisseurs."
+        "Les salariés se déplacent pour le travail et se font rembourser leurs frais au moyen d’un ordre de mission (putni nalog) : une indemnité de déplacement (dnevnica), des frais kilométriques pour un véhicule personnel, l’hôtel, les repas et les justificatifs. Quelqu’un doit contrôler chaque ligne avant le paiement.",
+        "C’est important, car une indemnité supérieure au plafond exonéré d’impôt, un justificatif manquant ou un achat privé glissé dans une demande créent ensuite des problèmes fiscaux et d’audit. Il s’agit des demandes des salariés eux-mêmes, pas des factures de fournisseurs."
       ],
       "auto": [
-        "Logiciel : contrôle chaque ligne selon six règles (plafond d'indemnité, barème kilométrique, dates des justificatifs, justificatifs manquants, doublons, plafonds de la politique du client). L'IA ne signale que les achats qui semblent privés ou peu clairs, avec un motif et un niveau de confiance.",
-        "Personne : l'approbateur renvoie une ligne, l'accepte en indiquant un motif ou confirme la suggestion de l'IA. Chaque décision est consignée."
+        "Logiciel : contrôle chaque ligne selon six règles (plafond d’indemnité, barème kilométrique, dates des justificatifs, justificatifs manquants, doublons, plafonds de la politique du client). L’IA ne signale que les achats qui semblent privés ou peu clairs, avec un motif et un niveau de confiance.",
+        "Personne : l’approbateur renvoie une ligne, l’accepte en indiquant un motif ou confirme la suggestion de l’IA. Chaque décision est consignée."
       ],
       "value": [
-        "À la main, le contrôle d'un ordre de mission prend environ 12 minutes. Ici, il faut environ 1 minute plus 2,5 minutes par alerte, de sorte que l'essentiel du temps est récupéré chaque mois, par client.",
-        "Les erreurs sont détectées avant le paiement, pas pendant l'audit."
+        "À la main, le contrôle d’un ordre de mission prend environ 12 minutes. Ici, il faut environ 1 minute plus 2,5 minutes par alerte, de sorte que l’essentiel du temps est récupéré chaque mois, par client.",
+        "Les erreurs sont détectées avant le paiement, pas pendant l’audit."
       ]
     },
     "cfo-dashboard": {
       "title": "Tableau de bord du DAF",
       "what": [
-        "Une vue de gestion mensuelle par client : les principaux chiffres par rapport au budget et au mois précédent, avec un code couleur pour chacun.",
-        "C'est important, car le dirigeant doit voir en quelques minutes ce qui a changé et pourquoi, sans lire tout le grand livre."
+        "Une vue de gestion mensuelle par client : les principaux chiffres par rapport au budget et au mois précédent, avec un code couleur pour chacun.",
+        "C’est important, car le dirigeant doit voir en quelques minutes ce qui a changé et pourquoi, sans lire tout le grand livre."
       ],
       "auto": [
-        "Logiciel : compare les chiffres, et l'IA rédige un commentaire pour chaque écart important.",
-        "Personne : le comptable accepte, modifie ou rejette chaque commentaire avant que le dossier ne parte chez le dirigeant."
+        "Logiciel : compare les chiffres, et l’IA rédige un commentaire pour chaque écart important.",
+        "Personne : le comptable accepte, modifie ou rejette chaque commentaire avant que le dossier ne parte chez le dirigeant."
       ],
       "value": [
-        "Rédiger les commentaires d'écart à la main est la partie lente du dossier mensuel. Un projet qu'il suffit de vérifier fait gagner des heures chaque mois.",
+        "Rédiger les commentaires d’écart à la main est la partie lente du dossier mensuel. Un projet qu’il suffit de vérifier fait gagner des heures chaque mois.",
         "Les dirigeants voient les chiffres et les explications sur une seule page."
       ]
     },
     "automation-map": {
-      "title": "Carte d'automatisation",
+      "title": "Carte d’automatisation",
       "what": [
-        "Une courte liste de toutes les routines financières du cabinet, avec une note approximative du temps qu'elles demandent, de leur fréquence d'erreur et de la disponibilité de leurs données.",
-        "C'est important, car le budget est limité. Commencer par le mauvais processus fait perdre des mois."
+        "Une courte liste de toutes les routines financières du cabinet, avec une note approximative du temps qu’elles demandent, de leur fréquence d’erreur et de la disponibilité de leurs données.",
+        "C’est important, car le budget est limité. Commencer par le mauvais processus fait perdre des mois."
       ],
       "auto": [
-        "Logiciel : classe les processus selon le bénéfice par rapport à l'effort.",
-        "Personne : choisit lequel réaliser en premier, selon les propres priorités du cabinet."
+        "Logiciel : classe les processus selon le bénéfice par rapport à l’effort.",
+        "Personne : choisit lequel réaliser en premier, selon les propres priorités du cabinet."
       ],
       "value": [
-        "Dans la démo, les factures fournisseur (environ 120 heures par mois), le rapprochement bancaire (environ 80) et la TVA (environ 50) passent en premier, car ils cumulent beaucoup d'heures, des erreurs et de bonnes données.",
+        "Dans la démo, les factures fournisseurs (environ 120 heures par mois), le rapprochement bancaire (environ 80) et la TVA (environ 50) passent en premier, car ils cumulent beaucoup d’heures, des erreurs et de bonnes données.",
         "Vous investissez là où cela rapporte le plus."
       ]
     },
     "roles": {
-      "title": "Rôles et plafonds d'approbation",
+      "title": "Rôles et plafonds d’approbation",
       "what": [
-        "Qui, au sein du cabinet, peut saisir, approuver ou exporter quoi. Par exemple, une personne ne peut libérer des paiements que jusqu'à un montant fixé.",
-        "C'est important, car sans plafonds clairs, une seule erreur ou une seule personne malveillante peut déplacer beaucoup d'argent."
+        "Qui, au sein du cabinet, peut saisir, approuver ou exporter quoi. Par exemple, une personne ne peut libérer des paiements que jusqu’à un montant fixé.",
+        "C’est important, car sans plafonds clairs, une seule erreur ou une seule personne malveillante peut déplacer beaucoup d’argent."
       ],
       "auto": [
-        "Logiciel : bloque une action que le rôle n'est pas autorisé à effectuer, et en explique la raison. Au-delà du plafond, il demande un second approbateur.",
-        "Personne : l'associé gérant définit les rôles et les plafonds."
+        "Logiciel : bloque une action que le rôle n’est pas autorisé à effectuer, et en explique la raison. Au-delà du plafond, il demande un second approbateur.",
+        "Personne : l’associé gérant définit les rôles et les plafonds."
       ],
       "value": [
-        "Dans la démo, le plafond est de 200 000 RSD par paiement. Le contrôle ne prend aucun temps et personne n'a à s'en souvenir.",
-        "Les paiements à risque obtiennent un second regard avant que l'argent ne parte."
+        "Dans la démo, le plafond est de 200 000 RSD par paiement. Le contrôle ne prend aucun temps et personne n’a à s’en souvenir.",
+        "Les paiements à risque obtiennent un second regard avant que l’argent ne parte."
       ]
     },
     "integrations": {
       "title": "Intégrations",
       "what": [
-        "Un schéma de la façon dont le système se branche sur ce que le client utilise déjà : l'ERP, la banque, le SEF et l'administration fiscale, la paie, la boutique en ligne et la boîte e-mail. Chaque système reçoit un connecteur, et toutes les données arrivent dans une couche standard que lit chaque écran.",
-        "C'est important parce que chaque client utilise des outils différents. Si les écrans devaient changer pour chaque client, chaque nouveau client serait un nouveau projet."
+        "Un schéma de la façon dont le système se branche sur ce que le client utilise déjà : l’ERP, la banque, le SEF et l’administration fiscale, la paie, la boutique en ligne et la boîte e-mail. Chaque système reçoit un connecteur, et toutes les données arrivent dans une couche standard que lit chaque écran.",
+        "C’est important parce que chaque client utilise des outils différents. Si les écrans devaient changer pour chaque client, chaque nouveau client serait un nouveau projet."
       ],
       "auto": [
-        "Logiciel : les connecteurs lisent les systèmes de chaque client par API, export de fichier ou import planifié, et ramènent les données à un modèle commun.",
-        "Personne : décide pour chaque client quels systèmes connecter et comment son plan comptable correspond au nôtre."
+        "Logiciel : les connecteurs lisent les systèmes de chaque client par API, export de fichier ou import planifié, et ramènent les données à un modèle commun.",
+        "Personne : décide pour chaque client quels systèmes connecter et comment son plan comptable correspond au nôtre."
       ],
       "value": [
-        "Les mêmes écrans servent un client sous SAP et un client sous Business Central avec des tableurs ; seuls les connecteurs changent.",
+        "Les mêmes écrans servent un client sous SAP et un client sous Business Central avec des tableurs ; seuls les connecteurs changent.",
         "Les champs propres au client, la correspondance des comptes et les règles par pays sont paramétrés une fois, pas intégrés aux écrans."
       ]
     },
     "client-view": {
       "title": "Vue client",
       "what": [
-        "Les clients du cabinet ont leur propre vue simple des mêmes données : documents manquants, questions de la comptable, factures et relances qui attendent leur accord, et leurs chiffres clés en mots simples. Un sélecteur montre le côté de la comptable pour les mêmes éléments.",
-        "C'est important parce que les échanges avec les clients passent surtout par e-mail et téléphone, et des choses se perdent. Ici, le client sait toujours ce qui reste ouvert, et la comptable voit chaque réponse dès qu'elle arrive."
+        "Les clients du cabinet ont leur propre vue simple des mêmes données : documents manquants, questions de la comptable, factures et relances qui attendent leur accord, et leurs chiffres clés en mots simples. Un sélecteur montre le côté de la comptable pour les mêmes éléments.",
+        "C’est important parce que les échanges avec les clients passent surtout par e-mail et téléphone, et des choses se perdent. Ici, le client sait toujours ce qui reste ouvert, et la comptable voit chaque réponse dès qu’elle arrive."
       ],
       "auto": [
-        "Logiciel : liste ce que le client doit encore faire, le compte des deux côtés et place chaque envoi, approbation et réponse dans la boîte de la comptable et dans le journal des décisions.",
-        "Personne : le client envoie, approuve et répond ; la comptable classe chaque élément et répond."
+        "Logiciel : liste ce que le client doit encore faire, le compte des deux côtés et place chaque envoi, approbation et réponse dans la boîte de la comptable et dans le journal des décisions.",
+        "Personne : le client envoie, approuve et répond ; la comptable classe chaque élément et répond."
       ],
       "value": [
         "Relancer un client par e-mail pour des justificatifs et des approbations prend environ une heure par semaine et par client. Ici, ce sont quelques gestes pour le client et une seule boîte pour la comptable.",
-        "Les relances aux clients ne partent qu'après l'accord du client, et chaque approbation est consignée avec son heure."
+        "Les relances aux clients ne partent qu’après l’accord du client, et chaque approbation est consignée avec son heure."
       ]
     },
     "client-setup": {
       "title": "Paramétrage client",
       "what": [
-        "Un court assistant par client : la société et son pays, les systèmes qu'elle utilise déjà et le mode de connexion de chacun, la correspondance de ses comptes et codes TVA avec les nôtres, et tout accord fiscal particulier. Une synthèse montre d'où chaque écran lira ses données.",
-        "C'est important parce qu'un nouveau client doit relever du paramétrage d'une base standard, pas d'un développement sur mesure. Les mêmes écrans servent alors un client sous SAP comme un petit client sur tableur."
+        "Un court assistant par client : la société et son pays, les systèmes qu’elle utilise déjà et le mode de connexion de chacun, la correspondance de ses comptes et codes TVA avec les nôtres, et tout accord fiscal particulier. Une synthèse montre d’où chaque écran lira ses données.",
+        "C’est important parce qu’un nouveau client doit relever du paramétrage d’une base standard, pas d’un développement sur mesure. Les mêmes écrans servent alors un client sous SAP comme un petit client sur tableur."
       ],
       "auto": [
-        "Logiciel : propose les systèmes du schéma des intégrations, teste chaque connexion (simulée ici), suggère les correspondances et applique le pack pays avec les dérogations du client.",
-        "Personne : choisit les systèmes, confirme les correspondances incertaines et décide des dérogations. Chaque étape enregistrée va au journal des décisions."
+        "Logiciel : propose les systèmes du schéma des intégrations, teste chaque connexion (simulée ici), suggère les correspondances et applique le pack pays avec les dérogations du client.",
+        "Personne : choisit les systèmes, confirme les correspondances incertaines et décide des dérogations. Chaque étape enregistrée va au journal des décisions."
       ],
       "value": [
         "Paramétrer un client par e-mail et tableurs prend des jours et favorise les erreurs. Ici, ce sont cinq étapes, avec une liste claire de ce qui reste ouvert.",
-        "Une dérogation définie ici, comme un taux réduit particulier, modifie aussitôt les chiffres de TVA de ce client sur l'écran TVA."
+        "Une dérogation définie ici, comme un taux réduit particulier, modifie aussitôt les chiffres de TVA de ce client sur l’écran TVA."
       ]
     },
     "client-onboarding": {
       "title": "Intégration des clients",
       "what": [
-        "Comment le cabinet accueille un nouveau client, de la lettre de mission signée au premier mois clôturé, en un seul déroulé suivi : mission, vigilance (LCB-FT/KYC), reprise du dossier de l'ancien comptable, documents du client, paramétrage des systèmes et premier mois.",
-        "C'est important parce que l'intégration vit d'ordinaire dans les e-mails et les mémoires. Ici chaque tâche a un responsable et une échéance, et chacun voit ce qui est en retard et ce qui attend le client."
+        "Comment le cabinet accueille un nouveau client, de la lettre de mission signée au premier mois clôturé, en un seul déroulé suivi : mission, vigilance (LCB-FT/KYC), reprise du dossier de l’ancien comptable, documents du client, paramétrage des systèmes et premier mois.",
+        "C’est important parce que l’intégration vit d’ordinaire dans les e-mails et les mémoires. Ici chaque tâche a un responsable et une échéance, et chacun voit ce qui est en retard et ce qui attend le client."
       ],
       "auto": [
-        "Logiciel : calcule les échéances à partir de la date de début, signale les tâches en retard ou bloquées, affiche les demandes de documents dans l'espace du client et marque le client comme intégré quand la dernière tâche est faite.",
-        "Personne : coche les tâches, les bloque avec un motif, les réattribue et fixe le niveau de risque. Chaque changement va au journal des décisions."
+        "Logiciel : calcule les échéances à partir de la date de début, signale les tâches en retard ou bloquées, affiche les demandes de documents dans l’espace du client et marque le client comme intégré quand la dernière tâche est faite.",
+        "Personne : coche les tâches, les bloque avec un motif, les réattribue et fixe le niveau de risque. Chaque changement va au journal des décisions."
       ],
       "value": [
-        "Une intégration type dure environ deux mois. Voir toutes les tâches ouvertes au même endroit réduit l'attente, surtout pour les documents du client.",
+        "Une intégration type dure environ deux mois. Voir toutes les tâches ouvertes au même endroit réduit l’attente, surtout pour les documents du client.",
         "Le cabinet peut montrer pour chaque client qui a vérifié les bénéficiaires et les listes de sanctions, et quand."
       ]
     },
     "overview": {
-      "title": "Vue d'ensemble",
+      "title": "Vue d’ensemble",
       "what": [
-        "Les démos s'inscrivent dans cinq domaines d'un service financier : fournisseurs, trésorerie et banque, fiscalité, clôture et contrôle de gestion. Le schéma montre qui utilise chacun et où l'IA aide.",
-        "L'IA est toujours un assistant en retrait : elle suggère, et une personne décide."
+        "Les démos s’inscrivent dans cinq domaines d’un service financier : fournisseurs, trésorerie et banque, fiscalité, clôture et contrôle de gestion. Le schéma montre qui utilise chacun et où l’IA aide.",
+        "L’IA est toujours un assistant en retrait : elle suggère, et une personne décide."
       ]
     },
     "ai": {
-      "title": "Comment l'IA est utilisée ici",
+      "title": "Comment l’IA est utilisée ici",
       "what": [
-        "L'IA est un assistant qui lit les documents et repère des schémas. Dans ces démos, elle lit les factures et les scans, propose un rapprochement ou une correction, et en explique le motif en une phrase.",
-        "Ce n'est pas un décideur. Elle peut se tromper, c'est pourquoi une personne garde la main."
+        "L’IA est un assistant qui lit les documents et repère des schémas. Dans ces démos, elle lit les factures et les scans, propose un rapprochement ou une correction, et en explique le motif en une phrase.",
+        "Ce n’est pas un décideur. Elle peut se tromper, c’est pourquoi une personne garde la main."
       ],
       "auto": [
-        "IA : lit, suggère, indique un niveau de confiance tel que 92 %, et signale tout ce qui est inférieur à 70 % pour un examen plus attentif.",
-        "Personne : approuve ou rejette. L'IA ne comptabilise, ne paie et ne déclare jamais rien d'elle-même."
+        "IA : lit, suggère, indique un niveau de confiance tel que 92 %, et signale tout ce qui est inférieur à 70 % pour un examen plus attentif.",
+        "Personne : approuve ou rejette. L’IA ne comptabilise, ne paie et ne déclare jamais rien d’elle-même."
       ],
       "value": [
-        "Elle traite les cas peu clairs que de simples règles ne savent pas gérer, de sorte qu'une personne examine une suggestion en 2 à 3 minutes environ, au lieu de la reconstituer de zéro en 8.",
+        "Elle traite les cas peu clairs que de simples règles ne savent pas gérer, de sorte qu’une personne examine une suggestion en 2 à 3 minutes environ, au lieu de la reconstituer de zéro en 8.",
         "Comme chaque décision est consignée, le cabinet peut montrer à un auditeur qui a approuvé quoi, et pourquoi."
       ]
     },
     "sef": {
       "title": "Facturation électronique (SEF et autres)",
       "what": [
-        "En Serbie, toute facture entre entreprises passe par SEF, le système public de facturation électronique. Le vendeur l'envoie depuis son ERP ; l'acheteur doit l'accepter ou la rejeter dans SEF dans un délai donné, et une facture rejetée doit être corrigée.",
-        "C'est important, car une facture sans réponse à temps, ou un rejet passé inaperçu, se transforme en problème de TVA ou en vente impayée. Le cabinet suit cela pour tous ses clients au même endroit."
+        "En Serbie, toute facture entre entreprises passe par SEF, le système public de facturation électronique. Le vendeur l’envoie depuis son ERP ; l’acheteur doit l’accepter ou la rejeter dans SEF dans un délai donné, et une facture rejetée doit être corrigée.",
+        "C’est important, car une facture sans réponse à temps, ou un rejet passé inaperçu, se transforme en problème de TVA ou en vente impayée. Le cabinet suit cela pour tous ses clients au même endroit."
       ],
       "auto": [
-        "Logiciel : lit le statut de chaque facture dans SEF, affiche son historique, décompte les jours jusqu'au délai et rapproche chaque facture reçue de la commande et de la réception dans l'ERP du client.",
-        "Personne : envoie les brouillons, régularise les factures rejetées par une facture corrigée ou un avoir, accepte ou rejette les factures reçues avec un motif et les comptabilise dans l'ERP."
+        "Logiciel : lit le statut de chaque facture dans SEF, affiche son historique, décompte les jours jusqu’au délai et rapproche chaque facture reçue de la commande et de la réception dans l’ERP du client.",
+        "Personne : envoie les brouillons, régularise les factures rejetées par une facture corrigée ou un avoir, accepte ou rejette les factures reçues avec un motif et les comptabilise dans l’ERP."
       ],
       "value": [
         "Vérifier SEF client par client prend environ 10 minutes par client et par jour. Ici, les factures en attente et les délais proches tiennent sur un seul écran.",
-        "Chaque statut SEF est rattaché à un statut standard : les systèmes de facturation électronique d'autres pays pourront être ajoutés plus tard sans nouvel écran."
+        "Chaque statut SEF est rattaché à un statut standard : les systèmes de facturation électronique d’autres pays pourront être ajoutés plus tard sans nouvel écran."
       ]
     },
     "compliance-calendar": {
       "title": "Calendrier des obligations",
       "what": [
-        "Chaque client a des échéances légales : déclarations de TVA, déclaration sur les salaires à chaque jour de paie, rapports statistiques, comptes annuels et déclaration d'impôt sur les sociétés. Dans beaucoup de cabinets, ces dates vivent dans des tableurs et dans la tête des collaborateurs.",
-        "C'est important, car une échéance manquée signifie une pénalité pour le client et une conversation difficile pour le cabinet. Un calendrier unique pour tous les clients montre chaque matin ce qui est fait, ce qui est à risque et qui en est responsable."
+        "Chaque client a des échéances légales : déclarations de TVA, déclaration sur les salaires à chaque jour de paie, rapports statistiques, comptes annuels et déclaration d’impôt sur les sociétés. Dans beaucoup de cabinets, ces dates vivent dans des tableurs et dans la tête des collaborateurs.",
+        "C’est important, car une échéance manquée signifie une pénalité pour le client et une conversation difficile pour le cabinet. Un calendrier unique pour tous les clients montre chaque matin ce qui est fait, ce qui est à risque et qui en est responsable."
       ],
       "auto": [
-        "Logiciel : construit les échéances à partir des immatriculations à la TVA et du pack pays de chaque client ainsi que des obligations annuelles fixes, compte les jours ouvrés restants et signale ce qui est à risque.",
-        "Personne : le comptable marque une déclaration comme déposée avec son numéro, la réaffecte ou ajoute une note ; l'associée vérifie la liste des échéances à risque."
+        "Logiciel : construit les échéances à partir des immatriculations à la TVA et du pack pays de chaque client ainsi que des obligations annuelles fixes, compte les jours ouvrés restants et signale ce qui est à risque.",
+        "Personne : le comptable marque une déclaration comme déposée avec son numéro, la réaffecte ou ajoute une note ; l’associée vérifie la liste des échéances à risque."
       ],
       "value": [
-        "Tenir à la main une liste d'échéances pour six clients prend environ une heure par semaine, et des changements passent quand même à la trappe. Ici, la liste se construit seule et le contrôle du matin prend quelques minutes.",
-        "Rien n'est oublié parce que cela n'existait que dans une tête : chaque échéance a un responsable, chaque modification est consignée, et le taux de dépôt dans les délais est visible."
+        "Tenir à la main une liste d’échéances pour six clients prend environ une heure par semaine, et des changements passent quand même à la trappe. Ici, la liste se construit seule et le contrôle du matin prend quelques minutes.",
+        "Rien n’est oublié parce que cela n’existait que dans une tête : chaque échéance a un responsable, chaque modification est consignée, et le taux de dépôt dans les délais est visible."
       ]
     },
     "financial-statements": {
       "title": "États financiers",
       "what": [
-        "Chaque mois, le cabinet envoie à ses clients un bilan, un compte de résultat et un tableau des flux de trésorerie, établis à partir de la comptabilité et comparés à l'an dernier. Quelqu'un vérifie qu'ils concordent et explique les variations importantes.",
-        "C'est important, car ce sont ces états que lisent le dirigeant, la banque et l'auditeur, et une erreur ou un écart inexpliqué coûte la confiance."
+        "Chaque mois, le cabinet envoie à ses clients un bilan, un compte de résultat et un tableau des flux de trésorerie, établis à partir de la comptabilité et comparés à l’an dernier. Quelqu’un vérifie qu’ils concordent et explique les variations importantes.",
+        "C’est important, car ce sont ces états que lisent le dirigeant, la banque et l’auditeur, et une erreur ou un écart inexpliqué coûte la confiance."
       ],
       "auto": [
-        "Logiciel : établit les trois états à partir de la balance générale, relie chaque poste à ses comptes et vérifie que les totaux concordent et que la trésorerie correspond à la banque.",
-        "IA : rédige une courte explication pour chaque poste qui a varié d'au moins 20 % et 500 000 RSD par rapport à l'an dernier, avec un niveau de confiance.",
-        "Personne : accepte ou modifie chaque explication et valide les états pour le client."
+        "Logiciel : établit les trois états à partir de la balance générale, relie chaque poste à ses comptes et vérifie que les totaux concordent et que la trésorerie correspond à la banque.",
+        "IA : rédige une courte explication pour chaque poste qui a varié d’au moins 20 % et 500 000 RSD par rapport à l’an dernier, avec un niveau de confiance.",
+        "Personne : accepte ou modifie chaque explication et valide les états pour le client."
       ],
       "value": [
-        "À la main, les états et les notes d'écarts demandent environ une journée par client dans des tableurs. Ici, les états sont prêts tout de suite et le temps va aux explications.",
+        "À la main, les états et les notes d’écarts demandent environ une journée par client dans des tableurs. Ici, les états sont prêts tout de suite et le temps va aux explications.",
         "Les totaux concordent toujours, chaque variation importante est expliquée avant que le client la voie, et chaque décision est consignée."
       ]
     },
     "document-intake": {
       "title": "Réception des documents",
       "what": [
-        "Les clients envoient leurs documents de toutes les manières possibles : factures fournisseurs, tickets, relevés bancaires, contrats et éléments de paie, souvent plusieurs dans un seul e-mail « voir pièces jointes ». Les collecter et les trier est la plus grande source de travail manuel d'un cabinet.",
+        "Les clients envoient leurs documents de toutes les manières possibles : factures fournisseurs, tickets, relevés bancaires, contrats et éléments de paie, souvent plusieurs dans un seul e-mail « voir pièces jointes ». Les collecter et les trier est la plus grande source de travail manuel d’un cabinet.",
         "Ici, chaque client a une adresse e-mail (et le dépôt dans la vue client). Ce qui arrive est lu, classé et envoyé dans la file où le travail se fait."
       ],
       "auto": [
-        "Logiciel : lit chaque pièce jointe, reconnaît le client, le type et les champs clés (fournisseur, PIB, date, montant, TVA), cherche les doublons, y compris dans SEF, et envoie les documents clairs.",
-        "Personne : décide des cas peu clairs : confirme, change le type ou le client, découpe un scan de plusieurs documents, écarte un doublon ou interroge le client."
+        "Logiciel : lit chaque pièce jointe, reconnaît le client, le type et les champs clés (fournisseur, PIB, date, montant, TVA), cherche les doublons, y compris dans SEF, et envoie les documents clairs.",
+        "Personne : décide des cas peu clairs : confirme, change le type ou le client, découpe un scan de plusieurs documents, écarte un doublon ou interroge le client."
       ],
       "value": [
-        "Trier un document à la main prend environ 4 minutes (hypothèse de la démo). Les documents clairs partent seuls : ce temps est libéré chaque jour.",
-        "Les copies de factures déjà présentes dans SEF sont repérées avant que quelqu'un les comptabilise deux fois."
+        "Trier un document à la main prend environ 4 minutes (hypothèse de la démo). Les documents clairs partent seuls : ce temps est libéré chaque jour.",
+        "Les copies de factures déjà présentes dans SEF sont repérées avant que quelqu’un les comptabilise deux fois."
       ]
     },
     "payroll": {
       "title": "Paie",
       "what": [
-        "Chaque mois, le cabinet calcule les salaires des employés de ses clients : des heures et du brut convenu à l'impôt, aux cotisations retraite, santé et chômage, au net à payer et au coût employeur. Il dépose ensuite la déclaration sur les salaires (PPP-PD en Serbie) et prépare les paiements du jour de paie.",
-        "C'est important, car chaque employé remarque aussitôt un salaire erroné, et une déclaration tardive ou fausse entraîne une pénalité pour le client."
+        "Chaque mois, le cabinet calcule les salaires des employés de ses clients : des heures et du brut convenu à l’impôt, aux cotisations retraite, santé et chômage, au net à payer et au coût employeur. Il dépose ensuite la déclaration sur les salaires (PPP-PD en Serbie) et prépare les paiements du jour de paie.",
+        "C’est important, car chaque employé remarque aussitôt un salaire erroné, et une déclaration tardive ou fausse entraîne une pénalité pour le client."
       ],
       "auto": [
-        "Logiciel : calcule chaque salaire avec les taux du pack pays, signale une feuille d'heures manquante, un net qui varie de plus de 15 % et un salaire sous le minimum, et prépare les bulletins, la synthèse de la déclaration et la liste des paiements.",
-        "Personne : le comptable corrige une donnée ou confirme un signal avec le client, puis approuve ou rejette la paie ; chaque étape est consignée."
+        "Logiciel : calcule chaque salaire avec les taux du pack pays, signale une feuille d’heures manquante, un net qui varie de plus de 15 % et un salaire sous le minimum, et prépare les bulletins, la synthèse de la déclaration et la liste des paiements.",
+        "Personne : le comptable corrige une donnée ou confirme un signal avec le client, puis approuve ou rejette la paie ; chaque étape est consignée."
       ],
       "value": [
         "À la main, une paie de quelques employés prend environ une heure par client dans des tableurs, contrôles en plus. Ici, le calcul est immédiat et le temps va aux signaux.",
-        "Aucun salaire n'est payé avant qu'une personne ait examiné chaque anomalie, et les taux changent à un seul endroit, le pack pays."
+        "Aucun salaire n’est payé avant qu’une personne ait examiné chaque anomalie, et les taux changent à un seul endroit, le pack pays."
       ]
     },
     "connectors": {
       "title": "Connexions",
       "what": [
-        "Chaque client utilise ses propres systèmes : un ERP comme SAP ou Business Central, une ou plusieurs banques, SEF, la paie, des tableurs. Avant qu'un écran puisse fonctionner, chacun doit être connecté : ce qui est lu, d'où, à quelle fréquence, et quel champ arrive dans lequel des nôtres.",
-        "C'est important, car une connexion fausse, en retard ou expirée signifie des chiffres faux ou manquants partout ensuite."
+        "Chaque client utilise ses propres systèmes : un ERP comme SAP ou Business Central, une ou plusieurs banques, SEF, la paie, des tableurs. Avant qu’un écran puisse fonctionner, chacun doit être connecté : ce qui est lu, d’où, à quelle fréquence, et quel champ arrive dans lequel des nôtres.",
+        "C’est important, car une connexion fausse, en retard ou expirée signifie des chiffres faux ou manquants partout ensuite."
       ],
       "auto": [
-        "Logiciel : un formulaire par type de système, un aperçu de la correspondance des champs avec des valeurs d'exemple, un test de connexion, le premier import, la planification et l'état de l'accès avec son expiration.",
-        "Personne : le comptable ou l'informatique du client remplit le formulaire, coche la mise en place unique, renouvelle l'accès avant son expiration et décide quand lancer le premier import ; chaque étape est journalisée."
+        "Logiciel : un formulaire par type de système, un aperçu de la correspondance des champs avec des valeurs d’exemple, un test de connexion, le premier import, la planification et l’état de l’accès avec son expiration.",
+        "Personne : le comptable ou l’informatique du client remplit le formulaire, coche la mise en place unique, renouvelle l’accès avant son expiration et décide quand lancer le premier import ; chaque étape est journalisée."
       ],
       "value": [
-        "Une nouvelle connexion est un formulaire rempli en quelques minutes au lieu d'un projet informatique. L'expiration de chaque jeton est visible des semaines à l'avance.",
-        "Les secrets ne sont jamais saisis ni affichés ici : ils restent dans le coffre du cabinet, et l'écran indique seulement s'il y en a un."
+        "Une nouvelle connexion est un formulaire rempli en quelques minutes au lieu d’un projet informatique. L’expiration de chaque jeton est visible des semaines à l’avance.",
+        "Les secrets ne sont jamais saisis ni affichés ici : ils restent dans le coffre du cabinet, et l’écran indique seulement s’il y en a un."
       ]
     },
     "group-reporting": {
       "title": "Reporting de groupe",
       "what": [
-        "Beaucoup de clients d'un cabinet régional sont des groupes : une société mère avec des filiales dans plusieurs pays. Chaque filiale tient sa comptabilité localement, dans sa devise et son plan de comptes, et envoie chaque mois à la mère une liasse de reporting en EUR.",
-        "C'est important car la mère a besoin d'une vue de tout le groupe, et des soldes intragroupe qui ne concordent pas retardent chaque mois la clôture du groupe."
+        "Beaucoup de clients d’un cabinet régional sont des groupes : une société mère avec des filiales dans plusieurs pays. Chaque filiale tient sa comptabilité localement, dans sa devise et son plan de comptes, et envoie chaque mois à la mère une liasse de reporting en EUR.",
+        "C’est important car la mère a besoin d’une vue de tout le groupe, et des soldes intragroupe qui ne concordent pas retardent chaque mois la clôture du groupe."
       ],
       "auto": [
-        "Logiciel : convertit chaque liasse en EUR aux cours de clôture et moyen, rattache les comptes locaux au plan du groupe, compare les soldes intragroupe et élimine les ventes intragroupe dans la vue du groupe.",
-        "IA : propose la cause probable de chaque écart intragroupe et une correction, avec une confiance.",
-        "Personne : vérifie et envoie chaque liasse, approuve ou refuse chaque correction ; chaque décision est journalisée."
+        "Logiciel : convertit chaque liasse en EUR aux cours de clôture et moyen, rattache les comptes locaux au plan du groupe, compare les soldes intragroupe et élimine les ventes intragroupe dans la vue du groupe.",
+        "IA : propose la cause probable de chaque écart intragroupe et une correction, avec une confiance.",
+        "Personne : vérifie et envoie chaque liasse, approuve ou refuse chaque correction ; chaque décision est journalisée."
       ],
       "value": [
         "À la main, liasses et confirmations intragroupe circulent par e-mail pendant des jours. Ici, les écarts et leurs causes probables sont visibles tout de suite.",
-        "La vue du groupe est simplifiée pour la démo et signalée comme telle : seules les ventes intragroupe sont éliminées."
+        "La vue du groupe est simplifiée pour la démo et signalée comme telle : seules les ventes intragroupe sont éliminées."
       ]
     },
     "firm-billing": {
       "title": "Temps et facturation du cabinet",
       "what": [
-        "Un cabinet comptable vend à ses clients des honoraires mensuels fixes (l'offre de services) et facture le travail supplémentaire à l'heure. Son équipe saisit les heures passées sur chaque client.",
-        "C'est important, car des honoraires fixes cachent les clients qui coûtent plus d'heures qu'ils ne paient, et un travail supplémentaire jamais facturé est du chiffre d'affaires perdu."
+        "Un cabinet comptable vend à ses clients des honoraires mensuels fixes (l’offre de services) et facture le travail supplémentaire à l’heure. Son équipe saisit les heures passées sur chaque client.",
+        "C’est important, car des honoraires fixes cachent les clients qui coûtent plus d’heures qu’ils ne paient, et un travail supplémentaire jamais facturé est du chiffre d’affaires perdu."
       ],
       "auto": [
-        "Logiciel : répartit les heures de chaque client entre les personnes, les valorise au coût, les compare aux honoraires, propose la facture de chaque client et garde la tendance sur 6 mois.",
-        "IA : aucune sur cet écran ; les règles sont fixes.",
-        "Personne : un associé approuve les heures supplémentaires avant leur facturation ; le DAF du cabinet approuve, ajuste ou suspend chaque facture ; chaque décision est journalisée."
+        "Logiciel : répartit les heures de chaque client entre les personnes, les valorise au coût, les compare aux honoraires, propose la facture de chaque client et garde la tendance sur 6 mois.",
+        "IA : aucune sur cet écran ; les règles sont fixes.",
+        "Personne : un associé approuve les heures supplémentaires avant leur facturation ; le DAF du cabinet approuve, ajuste ou suspend chaque facture ; chaque décision est journalisée."
       ],
       "value": [
-        "À la main, les heures viennent d'un export de feuilles de temps et les factures sont saisies une à une. Ici, la proposition est prête le dernier jour du mois.",
-        "L'envoi via SEF est simulé : rien ne quitte le navigateur."
+        "À la main, les heures viennent d’un export de feuilles de temps et les factures sont saisies une à une. Ici, la proposition est prête le dernier jour du mois.",
+        "L’envoi via SEF est simulé : rien ne quitte le navigateur."
       ]
     },
     "erp-posting": {
-      "title": "Comptabilisation dans l'ERP du client",
+      "title": "Comptabilisation dans l’ERP du client",
       "what": [
-        "Le cabinet prépare les régularisations, corrections, paie et amortissements du mois, mais la comptabilité vit dans le système du client. Chaque écriture approuvée doit y arriver : SAP, NAV / Business Central et les autres.",
-        "C'est important, car une écriture non comptabilisée, ou passée dans un mois clôturé ou sur un centre de coûts que le client n'a pas, laisse ses comptes faux sans que personne ne le remarque."
+        "Le cabinet prépare les régularisations, corrections, paie et amortissements du mois, mais la comptabilité vit dans le système du client. Chaque écriture approuvée doit y arriver : SAP, NAV / Business Central et les autres.",
+        "C’est important, car une écriture non comptabilisée, ou passée dans un mois clôturé ou sur un centre de coûts que le client n’a pas, laisse ses comptes faux sans que personne ne le remarque."
       ],
       "auto": [
-        "Logiciel : traduit nos comptes et centres de coûts dans les codes du client, comptabilise chaque écriture approuvée, garde le numéro de pièce renvoyé et affiche la réponse en cas de refus.",
-        "IA : suggère une correspondance pour un centre de coûts que le système du client ne connaît pas, avec une confiance.",
-        "Personne : une deuxième personne approuve chaque écriture avant la comptabilisation (quatre yeux, selon la matrice des autorisations) et choisit la correction de chaque refus ; chaque comptabilisation, refus et nouvelle tentative est journalisé."
+        "Logiciel : traduit nos comptes et centres de coûts dans les codes du client, comptabilise chaque écriture approuvée, garde le numéro de pièce renvoyé et affiche la réponse en cas de refus.",
+        "IA : suggère une correspondance pour un centre de coûts que le système du client ne connaît pas, avec une confiance.",
+        "Personne : une deuxième personne approuve chaque écriture avant la comptabilisation (quatre yeux, selon la matrice des autorisations) et choisit la correction de chaque refus ; chaque comptabilisation, refus et nouvelle tentative est journalisé."
       ],
       "value": [
         "À la main, les écritures sont ressaisies dans chaque système client, et un refus se découvre des jours plus tard. Ici, chaque écriture porte son numéro de pièce ou son motif.",
-        "Les clients sur Excel reçoivent un fichier d'écritures ; rien n'est comptabilisé sans approbation."
+        "Les clients sur Excel reçoivent un fichier d’écritures ; rien n’est comptabilisé sans approbation."
       ]
     },
     "code-mapping": {
       "title": "Correspondance des codes",
       "what": [
-        "Chaque système parle ses propres codes : notre compte 2410 est le compte général 113100 dans le SAP du client, le fichier bancaire indique le code de paiement 221, SEF a ses propres catégories de TVA et la paie ses propres codes de déclaration.",
-        "Un hub montre comment chacun de nos codes correspond à chaque système, ce qui manque encore et ce qui casse si une correspondance manque."
+        "Chaque système parle ses propres codes : notre compte 2410 est le compte général 113100 dans le SAP du client, le fichier bancaire indique le code de paiement 221, SEF a ses propres catégories de TVA et la paie ses propres codes de déclaration.",
+        "Une table montre comment chacun de nos codes correspond à chaque système, ce qui manque encore et ce qui casse si une correspondance manque."
       ],
       "auto": [
-        "Logiciel : traduit les codes à l'import (les leurs vers les nôtres) et à chaque document généré (les nôtres vers les leurs), et montre sur chaque document la correspondance utilisée.",
-        "IA : propose une correspondance pour un code inconnu du dernier import, avec sa raison et sa confiance.",
-        "Personne : confirme ou modifie chaque suggestion ; chaque changement est journalisé avec les enregistrements qu'il réaffecte."
+        "Logiciel : traduit les codes à l’import (les leurs vers les nôtres) et à chaque document généré (les nôtres vers les leurs), et montre sur chaque document la correspondance utilisée.",
+        "IA : propose une correspondance pour un code inconnu du dernier import, avec sa raison et sa confiance.",
+        "Personne : confirme ou modifie chaque suggestion ; chaque changement est journalisé avec les enregistrements qu’il réaffecte."
       ],
       "value": [
         "Une correspondance manquante bloque le document avec la valeur constatée, la valeur attendue et un lien vers la cellule.",
-        "Un ancien document reste explicable après un changement de correspondance : il garde la version avec laquelle il a été généré."
+        "Un ancien document reste explicable après un changement de correspondance : il garde la version avec laquelle il a été généré."
       ]
     },
     "security": {
       "title": "Sécurité et données",
       "what": [
-        "Comment le produit est conçu pour protéger les données : où elles sont stockées, qui voit quoi, comment chaque modification est journalisée et comment les identifiants sont gardés dans un coffre-fort.",
-        "C'est important parce que les données financières sont sensibles et que les acheteurs posent ces questions avant celles sur les fonctions."
+        "Comment le produit est conçu pour protéger les données : où elles sont stockées, qui voit quoi, comment chaque modification est journalisée et comment les identifiants sont gardés dans un coffre-fort.",
+        "C’est important parce que les données financières sont sensibles et que les acheteurs posent ces questions avant celles sur les fonctions."
       ],
       "auto": [
-        "Logiciel : chiffre les données, applique les rôles, journalise chaque modification et garde les secrets dans un coffre-fort.",
-        "Personne : le propriétaire décide qui reçoit quel rôle. L'IA ne fait que suggérer ; une personne approuve."
+        "Logiciel : chiffre les données, applique les rôles, journalise chaque modification et garde les secrets dans un coffre-fort.",
+        "Personne : le propriétaire décide qui reçoit quel rôle. L’IA ne fait que suggérer ; une personne approuve."
       ],
       "value": [
-        "La démo garde elle-même ses données dans votre navigateur ; cette page décrit la conception du produit réel.",
+        "La démo garde elle-même ses données dans votre navigateur ; cette page décrit la conception du produit réel.",
         "Résumé en langage clair du RGPD et du droit serbe, pas un conseil juridique."
       ]
     },
     "bank-account-check": {
       "title": "Contrôle du compte bancaire des fournisseurs",
       "what": [
-        "Une fraude classique : quelqu'un se fait passer pour un fournisseur, demande un autre compte bancaire, et le paiement suivant part chez le fraudeur. Dans l'ERP, c'est une modification discrète des données de base du fournisseur.",
-        "C'est important parce que l'argent est difficile à récupérer et que personne ne le remarque avant que le vrai fournisseur demande pourquoi il n'a pas été payé."
+        "Une fraude classique : quelqu’un se fait passer pour un fournisseur, demande un autre compte bancaire, et le paiement suivant part chez le fraudeur. Dans l’ERP, c’est une modification discrète des données de base du fournisseur.",
+        "C’est important parce que l’argent est difficile à récupérer et que personne ne le remarque avant que le vrai fournisseur demande pourquoi il n’a pas été payé."
       ],
       "auto": [
-        "Logiciel : repère chaque compte modifié depuis le dernier import, contrôle son format (compte serbe national ou IBAN, avec le contrôle modulo 97), le compare aux comptes enregistrés, pose l'indicateur de risque et bloque les paiements du fournisseur.",
-        "Personne : rappelle le fournisseur au numéro du registre, jamais à celui de l'e-mail, saisit la personne jointe et le compte lu, puis libère les paiements ou bloque le compte."
+        "Logiciel : repère chaque compte modifié depuis le dernier import, contrôle son format (compte serbe national ou IBAN, avec le contrôle modulo 97), le compare aux comptes enregistrés, pose l’indicateur de risque et bloque les paiements du fournisseur.",
+        "Personne : rappelle le fournisseur au numéro du registre, jamais à celui de l’e-mail, saisit la personne jointe et le compte lu, puis libère les paiements ou bloque le compte."
       ],
       "value": [
-        "À la main, une modification est rarement contrôlée, ou seulement d'un coup d'œil à l'e-mail. Ici chaque changement est bloqué jusqu'à ce qu'un rappel soit consigné.",
-        "Rien n'est réellement appelé ni payé : le registre est scripté et les actions sont simulées."
+        "À la main, une modification est rarement contrôlée, ou seulement d’un coup d’œil à l’e-mail. Ici chaque changement est bloqué jusqu’à ce qu’un contre-appel soit consigné.",
+        "Rien n’est réellement appelé ni payé : le registre est scripté et les actions sont simulées."
       ]
     },
     "time-saved": {
-      "does": "Transforme la taille et les volumes mensuels du cabinet en heures gagnées par tâche et en valeur, chaque ligne renvoyant à l'écran qui fait gagner le temps.",
-      "ai": "Aucune : c'est du calcul sur des hypothèses que vous pouvez modifier.",
-      "gain": "La question de l'acheteur, traitée avec ses propres chiffres."
+      "does": "Transforme la taille et les volumes mensuels du cabinet en heures gagnées par tâche et en valeur, chaque ligne renvoyant à l’écran qui fait gagner le temps.",
+      "ai": "Aucune : c’est du calcul sur des hypothèses que vous pouvez modifier.",
+      "gain": "La question de l’acheteur, traitée avec ses propres chiffres."
     }
   },
   "glossary": {
@@ -614,23 +614,23 @@
     "terms": {
       "posting": {
         "term": "Écriture",
-        "def": "L'enregistrement d'un événement économique sur les comptes de la comptabilité."
+        "def": "L’enregistrement d’un événement économique sur les comptes de la comptabilité."
       },
       "journalEntry": {
         "term": "Écriture comptable",
-        "def": "Le document qui énumère les lignes de débit et de crédit d'une écriture."
+        "def": "Le document qui énumère les lignes de débit et de crédit d’une écriture."
       },
       "generalLedger": {
         "term": "Grand livre",
-        "def": "L'ensemble des comptes d'une entreprise, avec toutes les écritures qui s'y rapportent."
+        "def": "L’ensemble des comptes d’une entreprise, avec toutes les écritures qui s’y rapportent."
       },
       "chartOfAccounts": {
         "term": "Plan comptable",
-        "def": "La liste des comptes de l'entreprise, construite sur le cadre prescrit par la loi (kontni okvir)."
+        "def": "La liste des comptes de l’entreprise, construite sur le cadre prescrit par la loi (kontni okvir)."
       },
       "debitCredit": {
         "term": "Débit / crédit",
-        "def": "Les deux côtés de chaque compte ; chaque écriture débite un compte et en crédite un autre du même montant."
+        "def": "Les deux côtés de chaque compte ; chaque écriture débite un compte et en crédite un autre du même montant."
       },
       "trialBalance": {
         "term": "Balance générale",
@@ -638,7 +638,7 @@
       },
       "bankStatement": {
         "term": "Relevé bancaire",
-        "def": "La liste quotidienne des paiements entrants et sortants d'un compte, établie par la banque."
+        "def": "La liste quotidienne des paiements entrants et sortants d’un compte, établie par la banque."
       },
       "reconciliation": {
         "term": "Rapprochement",
@@ -646,7 +646,7 @@
       },
       "supplierInvoice": {
         "term": "Facture fournisseur",
-        "def": "Une facture reçue d'un fournisseur, une charge ou un achat pour le client."
+        "def": "Une facture reçue d’un fournisseur, une charge ou un achat pour le client."
       },
       "salesInvoice": {
         "term": "Facture client",
@@ -662,27 +662,27 @@
       },
       "vatReturn": {
         "term": "Déclaration de TVA",
-        "def": "La déclaration périodique de TVA à l'administration fiscale : la déclaration PPPDV avec son formulaire détaillé POPDV."
+        "def": "La déclaration périodique de TVA à l’administration fiscale : la déclaration PPPDV avec son formulaire détaillé POPDV."
       },
       "inputVat": {
         "term": "TVA déductible",
-        "def": "TVA payée sur les achats, que l'entreprise peut déduire de la TVA qu'elle doit."
+        "def": "TVA payée sur les achats, que l’entreprise peut déduire de la TVA qu’elle doit."
       },
       "outputVat": {
         "term": "TVA collectée",
-        "def": "La TVA que l'entreprise facture sur ses propres ventes."
+        "def": "La TVA que l’entreprise facture sur ses propres ventes."
       },
       "reverseCharge": {
         "term": "Autoliquidation",
-        "def": "L'acheteur, et non le fournisseur, calcule et déclare la TVA, par exemple sur des services achetés à l'étranger."
+        "def": "L’acheteur, et non le fournisseur, calcule et déclare la TVA, par exemple sur des services achetés à l’étranger."
       },
       "taxAuthority": {
         "term": "Administration fiscale (Poreska uprava)",
-        "def": "L'organisme public qui reçoit les déclarations fiscales et contrôle les contribuables."
+        "def": "L’organisme public qui reçoit les déclarations fiscales et contrôle les contribuables."
       },
       "monthEndClose": {
         "term": "Clôture mensuelle",
-        "def": "Les contrôles et écritures qui achèvent la comptabilité d'un mois avant le reporting."
+        "def": "Les contrôles et écritures qui achèvent la comptabilité d’un mois avant le reporting."
       },
       "accruals": {
         "term": "Régularisations",
@@ -690,11 +690,11 @@
       },
       "fixedAssets": {
         "term": "Immobilisations",
-        "def": "Actifs durables, tels que le matériel et les véhicules, utilisés plus d'un an."
+        "def": "Actifs durables, tels que le matériel et les véhicules, utilisés plus d’un an."
       },
       "depreciation": {
         "term": "Amortissement",
-        "def": "L'étalement du coût d'une immobilisation sur sa durée d'utilité."
+        "def": "L’étalement du coût d’une immobilisation sur sa durée d’utilité."
       },
       "relatedParties": {
         "term": "Parties liées",
@@ -705,40 +705,40 @@
         "def": "Factures qui ne sont pas encore entièrement payées ou encaissées."
       },
       "dailyAllowance": {
-        "term": "Indemnité journalière",
+        "term": "Indemnité de déplacement",
         "def": "Un montant forfaitaire versé chaque jour à un salarié en déplacement professionnel, imposable au-delà du plafond légal."
       },
       "confidence": {
         "term": "Niveau de confiance",
-        "def": "Le degré de certitude de l'IA sur sa suggestion ; dans tous les cas, une personne examine chaque suggestion."
+        "def": "Le degré de certitude de l’IA sur sa suggestion ; dans tous les cas, une personne examine chaque suggestion."
       },
       "decisionLog": {
         "term": "Journal des décisions",
-        "def": "L'enregistrement de qui a approuvé ou rejeté chaque suggestion, et quand."
+        "def": "L’enregistrement de qui a approuvé ou rejeté chaque suggestion, et quand."
       },
       "paymentReminder": {
         "term": "Relance de paiement",
-        "def": "Un courrier à un débiteur dont la facture est en retard ; la dernière avant une action en justice est la dernière relance."
+        "def": "Un courrier à un débiteur dont la facture est en retard ; la dernière avant une action en justice est la dernière relance."
       },
       "defaultInterest": {
         "term": "Intérêts de retard",
-        "def": "Intérêts que la loi autorise sur un paiement tardif, comptés par jour à partir de l'échéance."
+        "def": "Intérêts que la loi autorise sur un paiement tardif, comptés par jour à partir de l’échéance."
       }
     }
   },
   "time-saved": {
     "title": "Calculateur de temps gagné",
     "what": [
-      "Chaque acheteur demande combien de temps le système fait gagner. La réponse dépend du cabinet : combien de clients, combien de factures fournisseurs et de lignes bancaires par mois, combien de salariés en paie.",
-      "C'est important, car une promesse générale ne convainc personne, alors que les chiffres du cabinet convainquent."
+      "Chaque acheteur demande combien de temps le système fait gagner. La réponse dépend du cabinet : combien de clients, combien de factures fournisseurs et de lignes bancaires par mois, combien de salariés en paie.",
+      "C’est important, car une promesse générale ne convainc personne, alors que les chiffres du cabinet convainquent."
     ],
     "auto": [
-      "Logiciel : il multiplie chaque volume par les minutes gagnées par unité, additionne les tâches par mois et par an et valorise les heures au coût horaire.",
-      "Personne : le comptable ou l'acheteur modifie les volumes et les minutes par tâche ; l'écran indique que ce sont des estimations et d'où vient chaque valeur par défaut."
+      "Logiciel : il multiplie chaque volume par les minutes gagnées par unité, additionne les tâches par mois et par an et valorise les heures au coût horaire.",
+      "Personne : le comptable ou l’acheteur modifie les volumes et les minutes par tâche ; l’écran indique que ce sont des estimations et d’où vient chaque valeur par défaut."
     ],
     "value": [
-      "Les heures gagnées sont montrées tâche par tâche, chacune renvoyant à l'écran qui les fait gagner, et peuvent être exportées vers Excel.",
-      "Les chiffres sont des hypothèses, pas une promesse : plus les documents des clients sont complets, plus un résultat réel se rapproche de l'estimation."
+      "Les heures gagnées sont montrées tâche par tâche, chacune renvoyant à l’écran qui les fait gagner, et peuvent être exportées vers Excel.",
+      "Les chiffres sont des hypothèses, pas une promesse : plus les documents des clients sont complets, plus un résultat réel se rapproche de l’estimation."
     ]
   }
 }
