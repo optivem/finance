@@ -419,5 +419,21 @@
     }
   },
   "raiTitle": "Odgovorna upotreba AI-ja",
-  "cmpPaid": "Plaćeno naspram otvorene fakture (RSD)"
+  "cmpPaid": "Plaćeno naspram otvorene fakture (RSD)",
+  "tabs": {
+    "label": "Stavke izvoda",
+    "toMatch": "Za sparivanje",
+    "confirmed": "Potvrđeno",
+    "rules": "Spareno pravilima",
+    "manual": "Ručno"
+  },
+  "bal": {
+    "label": "Stanje",
+    "stmt": "Izvod 214, krajnje stanje",
+    "books": "Knjige, tekući račun 2410",
+    "diff": "Razlika",
+    "open": "neproknjiženih stavki: {{n}}",
+    "zero": "Izvod i knjige se slažu"
+  },
+  "manualOwner": "Zadužen"
 }

@@ -249,5 +249,7 @@
   "scope": {
     "lead": "Die Zahlen von {{name}} gegenüber dem Budget, mit KI-Kommentaren, die ein Mensch prüft.",
     "note": "Sie sehen nur Ihr eigenes Unternehmen: {{name}}."
-  }
+  },
+  "kPortRev": "Umsatz, alle Mandanten",
+  "kPortCash": "Liquidität, alle Mandanten"
 }

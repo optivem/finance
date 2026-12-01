@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
-import { KpiTiles } from "@/module-template/KpiTiles";
+import { KpiTiles, type KpiDelta } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
@@ -66,6 +66,13 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
     : l.kind === "extra" ? `${t("line.extra")}: ${extraById.get(l.ref) ? taskOf(extraById.get(l.ref)!) : l.ref}`
     : `${t("line.adj")}: ${l.reason ?? ""}`;
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
+  // Revenue this month against October (#117): a percentage once an invoice is approved, October's figure before that.
+  const prevRevenue = D.REVENUE_PRIOR[D.REVENUE_PRIOR.length - 1];
+  const revDelta = (): KpiDelta => {
+    if (!K.revenueMonth) return { value: money(prevRevenue), vs: t("k.inPrev") };
+    const p = ((K.revenueMonth - prevRevenue) / prevRevenue) * 100;
+    return { value: `${nf(Math.abs(p), 1)}%`, vs: t("k.vsPrev"), good: p >= 0, dir: p >= 0 ? "up" : "down" };
+  };
   const isRs = (c: ClientId) => D.COUNTRY[c] === "RS";
 
   // ---- Changes: each one goes to the decision log ----
@@ -141,7 +148,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
         <StepHeading title={t("s1Title")} lead={t("s1Lead", { month: monthName(D.MONTH) })} />
         {actorNote()}
         <KpiTiles items={[
-          { label: t("k.revenueMonth"), value: <span data-kpi="revenue">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined },
+          { label: t("k.revenueMonth"), value: <span data-kpi="revenue">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined, delta: revDelta() },
           { label: t("k.revenueYtd"), value: <span data-kpi="ytd">{money(K.revenueYtd)}</span> },
           { label: t("k.unbilled"), value: <span data-kpi="unbilled">{hrs(K.unbilled)}</span>, tone: K.unbilled ? "warn" : "good" },
           { label: t("k.utilisation"), value: <span data-kpi="util">{nf(K.utilisation, 1)}%</span> },
@@ -378,7 +385,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
           { label: t("k.hours"), value: <span data-kpi="hours">{hrs(K.hours)}</span> },
           { label: t("k.utilisation"), value: <span data-kpi="util2">{nf(K.utilisation, 1)}%</span> },
           { label: t("k.ready"), value: <span data-kpi="ready">{K.ready}</span>, tone: K.ready ? "warn" : "good" },
-          { label: t("k.revenueMonth"), value: <span data-kpi="revenue2">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined },
+          { label: t("k.revenueMonth"), value: <span data-kpi="revenue2">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined, delta: revDelta() },
         ]} />
         <div className="fb-bulk">
           <Button variant="primary" data-approve-all disabled={!rights.run || !ready.length} onClick={() => { approveAll(ready); setForm(null); }}>{t("approveAll", { count: ready.length })}</Button>
@@ -436,7 +443,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
       <KpiTiles items={[
         { label: t("k.approved"), value: <span data-kpi="approved">{K.approved}</span>, tone: "good" },
         { label: t("k.held"), value: K.held, tone: K.held ? "warn" : undefined },
-        { label: t("k.revenueMonth"), value: money(K.revenueMonth) },
+        { label: t("k.revenueMonth"), value: money(K.revenueMonth), delta: revDelta() },
         { label: t("k.unbilled"), value: hrs(K.unbilled), tone: K.unbilled ? "warn" : "good" },
       ]} />
       <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />

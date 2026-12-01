@@ -36,7 +36,11 @@ async function request<T>(method: "GET" | "POST" | "PUT", path: string, body?: u
  */
 const stateful = <Dto extends { state: unknown }>(slug: string) => ({
   get: () => request<Dto>("GET", `/api/${slug}`),
-  save: (d: DecisionRequest) => request<NonNullable<Dto["state"]>>("POST", `/api/${slug}/decisions`, d),
+  save: async (d: DecisionRequest) => {
+    const state = await request<NonNullable<Dto["state"]>>("POST", `/api/${slug}/decisions`, d);
+    window.dispatchEvent(new CustomEvent(DECISION_SAVED_EVENT, { detail: slug }));
+    return state;
+  },
 });
 const readOnly = <Dto>(slug: string) => ({ get: () => request<Dto>("GET", `/api/${slug}`) });
 
@@ -74,6 +78,9 @@ export const api = {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },
 };
+
+/** Fired after a decision was saved (detail: the screen slug); the needs-attention counts listen and reload. */
+export const DECISION_SAVED_EVENT = "finance-demo:decision-saved";
 
 /** Fired after the demo data was reset; data hooks (useApi) listen and reload. */
 export const DEMO_RESET_EVENT = "finance-demo:reset";

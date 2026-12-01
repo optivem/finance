@@ -16,6 +16,8 @@
   "s1Lead": "{{month}}: prihod, naknade naspram troška sati po klijentu, nefakturisani sati, iskorišćenost i ko duguje agenciji.",
   "k": {
     "revenueMonth": "Prihod ovog meseca (odobreni računi)",
+    "vsPrev": "u odnosu na oktobar",
+    "inPrev": "u oktobru",
     "revenueYtd": "Prihod od početka godine",
     "unbilled": "Nefakturisani dodatni sati",
     "utilisation": "Iskorišćenost",

@@ -206,7 +206,8 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
     <KpiTiles items={[
       { label: t("kWeek"), value: <span data-kpi="week">{K.dueWeek}</span> },
       { label: t("kRisk"), value: <span data-kpi="risk">{K.atRisk}</span>, tone: K.atRisk ? "warn" : "good" },
-      { label: t("kOnTime"), value: <><span data-kpi="ontime">{K.onTimePct}%</span><small className="cc-kpi-sub">{t("kOnTimeSub", { n: K.onTime, m: K.filed })}</small></>, tone: "good" },
+      { label: t("kOnTime"), value: <><span data-kpi="ontime">{K.onTimePct}%</span><small className="cc-kpi-sub">{t("kOnTimeSub", { n: K.onTime, m: K.filed })}</small></>, tone: "good",
+        delta: { value: `${Math.abs(K.onTimePct - dto.data.ON_TIME_PREV)} ${t("kPp")}`, vs: t("kVsPrev"), good: K.onTimePct >= dto.data.ON_TIME_PREV, dir: K.onTimePct >= dto.data.ON_TIME_PREV ? "up" : "down" } },
       { label: t("kOpen"), value: <span data-kpi="open">{K.open}</span> },
     ]} />
   );

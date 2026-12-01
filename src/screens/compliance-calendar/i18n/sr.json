@@ -7,6 +7,8 @@
   "kRisk": "U riziku",
   "kOnTime": "Podneto u roku",
   "kOnTimeSub": "{{n}} od {{m}} podnetih prijava",
+  "kVsPrev": "u odnosu na oktobar",
+  "kPp": "p.p.",
   "kOpen": "Otvoreni rokovi",
   "riskTitle": "U riziku",
   "riskLead": "Nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent. Otvorite rok da promenite status, zaduženo lice ili belešku, ili da ga označite kao podnet.",

@@ -6,7 +6,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
-import { QueueTabs, inView, type QueueView } from "@/module-template/QueueTabs";
+import { BalanceStrip, MatchRow, MatchTabs } from "@/module-template/MatchRow";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { DataAsOf } from "@/module-template/DataAsOf";
@@ -14,7 +14,6 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
-import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "@/screens/supplier-invoices/queue/parts";
 import { reason as reasonOf, useRole } from "@/screens/supplier-invoices/queue/roles";
@@ -31,12 +30,12 @@ const NS = "bank-reconciliation";
 const Q_NOUN: [string, string, string] = ["match", "matches", "uparivanja"];
 
 function Tracker({ dto }: { dto: BankDto }) {
-  const { AI, AI_LOW, AI_TEST, AUTO, BANK_PREVIEW, CLIENT_ROWS, ERP_PREVIEW, IMPACT, MANUAL, MON, POSTING, POST_FIELDS, SHEET, STATEMENT_TX } = dto.data;
+  const { AI, AI_LOW, AI_TEST, AUTO, BANK_PREVIEW, CLIENT_ROWS, ERP_PREVIEW, IMPACT, MANUAL, MON, OPENING, POSTING, POST_FIELDS, SHEET, STATEMENT_TX } = dto.data;
   const { t } = useTranslation("bank-reconciliation");
   const { lang, locale, tx } = useTx();
   const [openPost, setOpenPost] = useState<Set<string>>(new Set());
   const [beforeOpen, setBeforeOpen] = useState(false);
-  const [view, setView] = useState<QueueView>("all");
+  const [view, setView] = useState<"toMatch" | "confirmed" | "rules" | "manual">("toMatch");
   const role = useRole();
   const Q = useQueueDecisions({ saved: dto.state, save: api.bankReconciliation.save }, AI, queueRules<AiItem>({ rsd: (a) => a.amount, label: (a) => a.payer }));
   const { items, decisions, log, counts: c } = Q;
@@ -45,6 +44,32 @@ function Tracker({ dto }: { dto: BankDto }) {
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const textKey = (id: string) => (id.startsWith("s") ? "sample" : id);
   const reasonText = (why: "role" | "limit") => reasonOf(role, why, lang);
+  const rsd = (n: number) => `${money(n)} RSD`;
+  // Saved state from before the match rows (#117) has items without ref / date / ledger: take those from the seed.
+  const withSeed = (a: AiItem): AiItem => ({ ...AI.find((x) => x.id === a.id), ...a });
+  // One-tap confirm (#117): the row leaves "To match"; focus goes to the next open row, else to the tab it moved to.
+  const decideRow = (id: string, action: "approved" | "rejected" | "undone") => {
+    Q.decide(id, action);
+    requestAnimationFrame(() => {
+      const next = document.querySelector<HTMLElement>(`.mr-list [data-match]:not([data-match="${id}"]) .ai-btns .ok`);
+      (next ?? document.querySelector<HTMLElement>(".mr-tabs button.on"))?.focus();
+    });
+  };
+  // Balance strip (#117): statement vs books (bank account 2410). The books hold the rule matches and the confirmed suggestions.
+  const tabCount = {
+    toMatch: c.pending, confirmed: c.approved, rules: AUTO.length, manual: c.rejected + MANUAL.length,
+  };
+  const balanceItems = () => {
+    const sum = (xs: { amount: number }[]) => xs.reduce((n, x) => n + x.amount, 0);
+    const stmt = OPENING + sum(AUTO) + sum(items) + sum(MANUAL);
+    const books = OPENING + sum(AUTO) + sum(items.filter((a) => decisions[a.id] === "approved"));
+    const diff = stmt - books, n = c.pending + c.rejected + MANUAL.length;
+    return [
+      { key: "stmt", label: t("bal.stmt"), value: rsd(stmt) },
+      { key: "books", label: t("bal.books"), value: rsd(books) },
+      { key: "diff", label: t("bal.diff"), value: rsd(diff), note: diff ? t("bal.open", { n }) : t("bal.zero"), tone: diff ? "warn" as const : "ok" as const },
+    ];
+  };
   const togglePost = (id: string) => setOpenPost((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
   // ---- Step 0: clients ----
@@ -167,6 +192,7 @@ function Tracker({ dto }: { dto: BankDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
+        <BalanceStrip label={t("bal.label")} items={balanceItems()} />
         <KpiTiles items={[
           { label: t("kTx"), value: STATEMENT_TX }, { label: t("kAuto"), value: AUTO.length, tone: "good" },
           { label: t("kAi"), value: items.length, tone: "ai" }, { label: t("kManual"), value: MANUAL.length, tone: "warn" },
@@ -221,53 +247,65 @@ function Tracker({ dto }: { dto: BankDto }) {
           blocked={Q.canAny ? "" : reasonText("role")} note={Q.canAny && Q.over ? `${Q.over} · ${reasonText("limit")}` : ""}
           items={Q.highPending.map((a) => ({ id: a.id, label: tx(a.payer), amount: `${money(a.amount)} RSD` }))}
         />
-        <QueueTabs view={view} counts={{ open: c.pending, done: items.length - c.pending, all: items.length }} onChange={setView} />
-        <div className="ai-list">
-          {items.filter((a) => inView(view, !!decisions[a.id])).map((a) => {
-            const d = decisions[a.id];
-            const lines = POSTING[a.id] ?? [];
-            const open = openPost.has(a.id);
-            const k = `data.ai.${textKey(a.id)}`;
-            const st = d ?? "pending";
-            return (
-              <article key={a.id} className={`ai ${d ?? ""} ${a.flag ? "flag" : ""}`}>
-                <div className="ai-row">
-                  <div className="ai-main">
-                    <div className="ai-kind">{t(`${k}.kind`)}</div>
-                    <div className="ai-line"><strong>{tx(a.payer)}</strong> · {money(a.amount)} RSD → <span className="mono">{tx(a.target)}</span></div>
+        <BalanceStrip label={t("bal.label")} items={balanceItems()} />
+        <MatchTabs label={t("tabs.label")} view={view} onChange={setView} tabs={(["toMatch", "confirmed", "rules", "manual"] as const).map((k) => ({ key: k, label: t(`tabs.${k}`), count: tabCount[k] }))} />
+        <div className="mr-list" data-view={view}>
+          {view === "rules" ? (
+            <>
+              {AUTO.slice(0, 10).map((r, i) => (
+                <MatchRow key={i} id={`rule-${i}`} rule={<span className="tag approved">{t("common:match.rule", { n: r.rule })}</span>}
+                  bank={{ party: tx(r.payer), ref: r.ref, amount: rsd(r.amount) }} ledger={{ party: tx(r.payer), doc: r.doc, ref: r.invoice, amount: rsd(r.amount) }} state="approved" />
+              ))}
+              <p className="muted small">{t("shownOf", { a: 10, b: AUTO.length })}</p>
+            </>
+          ) : (
+            <>
+              {items.filter((a) => (view === "toMatch" ? !decisions[a.id] : decisions[a.id] === (view === "confirmed" ? "approved" : "rejected"))).map((a) => {
+                const d = decisions[a.id];
+                const lines = POSTING[a.id] ?? [];
+                const open = openPost.has(a.id);
+                const k = `data.ai.${textKey(a.id)}`;
+                const st = d ?? "pending";
+                const full = withSeed(a), led = full.ledger, seeded = AI.some((x) => x.id === a.id);
+                return (
+                  <MatchRow key={a.id} id={a.id} kind={t(`${k}.kind`)} state={d ?? ""} flag={a.flag} confidence={a.conf} why={t(`${k}.reason`)}
+                    bank={{ party: tx(a.payer), ref: full.ref, date: full.date, amount: rsd(a.amount) }}
+                    ledger={led ? { party: tx(led.party), doc: led.doc, ref: led.invoice, amount: rsd(led.amount), note: led.note } : seeded ? null : { party: tx(a.payer), ref: a.target, amount: rsd(a.amount) }}
+                    actions={<>
+                      <DecisionButtons decision={d} role={role} amount={a.amount} labels={labels}
+                        onApprove={() => decideRow(a.id, "approved")} onReject={() => decideRow(a.id, "rejected")} onUndo={() => decideRow(a.id, "undone")} />
+                      <button type="button" className="link" aria-expanded={open} onClick={() => togglePost(a.id)}>{t(open ? "postHide" : "postShow")}</button>
+                    </>}>
                     {a.open !== undefined && <ValidationIssue tone="warn" issue="paid_vs_open" field={t("cmpPaid")}
                       compare={{ a: { source: "bank", value: money(a.amount) }, b: { source: "ledger", value: money(a.open) }, diff: money(a.amount - a.open) }} />}
-                    <p>{t(`${k}.reason`)}</p>
-                  </div>
-                  <div className="ai-side">
-                    <ConfidenceChip value={a.conf} />
-                    <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
-                    <DecisionButtons decision={d} role={role} amount={a.amount} labels={labels}
-                      onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
-                    <button type="button" className="link" aria-expanded={open} onClick={() => togglePost(a.id)}>{t(open ? "postHide" : "postShow")}</button>
-                  </div>
-                </div>
-                {open && (
-                  <div className="ai-post">
-                    <p className="muted small">{t("postTitle")} <span className={`tag ${d ?? ""}`}>{t(`postStatus.${st}`)}</span></p>
-                    {lines.length ? (
-                      <table className="q-post">
-                        <thead><tr><th>{t("acct")}</th><th></th><th className="num">{t("debit")}</th><th className="num">{t("credit")}</th></tr></thead>
-                        <tbody>
-                          {lines.map(([ac, dr, cr]) => (
-                            <tr key={ac}>
-                              <td className="mono" data-label={t("acct")}>{ac}</td><td className="pname">{t(`data.acct.${ac}`)}</td>
-                              <td className="num" data-label={t("debit")}>{dr ? money(dr) : ""}</td><td className="num" data-label={t("credit")}>{cr ? money(cr) : ""}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    ) : <p>{t("postNone")}</p>}
-                  </div>
-                )}
-              </article>
-            );
-          })}
+                    {open && (
+                      <div className="ai-post">
+                        <p className="muted small">{t("postTitle")} <span className={`tag ${d ?? ""}`}>{t(`postStatus.${st}`)}</span></p>
+                        {lines.length ? (
+                          <table className="q-post">
+                            <thead><tr><th>{t("acct")}</th><th></th><th className="num">{t("debit")}</th><th className="num">{t("credit")}</th></tr></thead>
+                            <tbody>
+                              {lines.map(([ac, dr, cr]) => (
+                                <tr key={ac}>
+                                  <td className="mono" data-label={t("acct")}>{ac}</td><td className="pname">{t(`data.acct.${ac}`)}</td>
+                                  <td className="num" data-label={t("debit")}>{dr ? money(dr) : ""}</td><td className="num" data-label={t("credit")}>{cr ? money(cr) : ""}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        ) : <p>{t("postNone")}</p>}
+                      </div>
+                    )}
+                  </MatchRow>
+                );
+              })}
+              {view === "manual" && MANUAL.map((m, i) => (
+                <MatchRow key={`m${i}`} id={`manual-${i}`} kind={t(`data.manual.${i}.reason`)} bank={{ party: tx(m.payer), ref: tx(m.ref), amount: rsd(m.amount) }} ledger={null}
+                  actions={<span className="tag">{t("manualOwner")}: {t(`data.manual.${i}.owner`)}</span>} />
+              ))}
+              {tabCount[view] === 0 && <p className="muted small mr-empty">{t("common:template.nothingHere")}</p>}
+            </>
+          )}
         </div>
         <Actions back={2} next={4} />
       </>
@@ -278,6 +316,7 @@ function Tracker({ dto }: { dto: BankDto }) {
   const manualStep = () => (
     <>
       <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
+      <BalanceStrip label={t("bal.label")} items={balanceItems()} />
       <div className="card">
         <StackTable
           columns={[{ label: t("cols.payer"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" }, { label: t("cols.ref") }, { label: t("cols.reason") }, { label: t("cols.owner"), role: "status" }]}

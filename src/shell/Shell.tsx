@@ -11,6 +11,9 @@ import { useAutoUpdate } from "@/lib/autoUpdate";
 import { actingWho, useSession } from "@/lib/session";
 import { DemoTag } from "./DemoNotice";
 import { SessionChip, ViewAsBanner } from "./SessionChip";
+import { ATTENTION, useAttention } from "@/module-template/NeedsAttention";
+import { formatInt } from "@/lib/format";
+import { useTx } from "@/i18n/useTx";
 
 /** App shell: sidebar by business area on wide screens, top bar + drawer on phones. */
 export function Shell() {
@@ -29,6 +32,13 @@ export function Shell() {
   const bare = seg === "start" || (seg === "" && !session);
   // A client sees only the client's pages; the firm, the admin and a visitor who has not signed in see every module.
   const clientNav = who?.side === "client" ? ["client-view", ...(who.role === "cfo" ? ["cfo-dashboard"] : [])] : null;
+  // Needs-attention counts as sidebar badges (#117): the firm's queues, so not for a client (they see one company only).
+  const { locale } = useTx();
+  const attention = useAttention(bare || !!clientNav);
+  const badge = (slug: string) => {
+    const q = ATTENTION.find((x) => x.slug === slug), n = q && attention ? attention[q.key] : 0;
+    return n > 0 ? <em className="shell-badge" data-badge={slug}><span aria-hidden="true">{formatInt(n, locale)}</span><span className="sr-only">{t("attention.badge", { n })}</span></em> : null;
+  };
 
   const toggle = useCallback((v: boolean) => {
     setOpen(v);
@@ -84,7 +94,7 @@ export function Shell() {
                 const here = seg === m.slug;
                 const exists = screenSlugs.includes(m.slug);
                 return exists
-                  ? <ModuleLink key={m.slug} slug={m.slug} className={`shell-item${here ? " cur" : ""}`} aria-current={here ? "page" : undefined}>{t(`modules.${m.slug}`)}</ModuleLink>
+                  ? <ModuleLink key={m.slug} slug={m.slug} className={`shell-item${here ? " cur" : ""}`} aria-current={here ? "page" : undefined}><span>{t(`modules.${m.slug}`)}</span>{badge(m.slug)}</ModuleLink>
                   : <span key={m.slug} className="shell-item" aria-disabled="true">{t(`modules.${m.slug}`)}<em className="shell-soon">{t("shell.soon")}</em></span>;
               })}
             </div>

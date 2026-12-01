@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import "./validation-issue.css";
 
 /** Where a checked value came from; the words are under `validation.src.*` in common. */
-export type IssueSource = "scan" | "pdf" | "sef" | "erp" | "ledger" | "bank" | "register" | "user" | "import" | "po" | "master" | "rule";
+export type IssueSource = "scan" | "pdf" | "sef" | "erp" | "ledger" | "bank" | "register" | "user" | "import" | "po" | "master" | "rule" | "partner";
 /** A proposed fix; `apply` adds a button, only where the fix is certain enough. */
 export interface IssueFix { text: ReactNode; apply?: () => void; applyLabel?: ReactNode }
 /** One side of a comparison between two sources. */

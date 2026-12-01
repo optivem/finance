@@ -16,6 +16,8 @@
   "s1Lead": "{{month}} : chiffre d’affaires, honoraires face au coût des heures par client, heures non facturées, taux d’occupation et qui doit de l’argent au cabinet.",
   "k": {
     "revenueMonth": "Chiffre d’affaires du mois (factures approuvées)",
+    "vsPrev": "vs octobre",
+    "inPrev": "en octobre",
     "revenueYtd": "Chiffre d’affaires depuis le début de l’année",
     "unbilled": "Heures supplémentaires non facturées",
     "utilisation": "Taux d’occupation",

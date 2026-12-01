@@ -309,7 +309,23 @@
       "import": "the import file",
       "po": "the purchase order",
       "master": "supplier master data",
-      "rule": "the rule set"
+      "rule": "the rule set",
+      "partner": "the counterparty's confirmation"
     }
+  },
+  "attention": {
+    "title": "Needs attention",
+    "bank": "Bank lines waiting for a match decision",
+    "invoices": "Supplier invoices waiting for a decision",
+    "comments": "CFO variance comments to review",
+    "journal": "Journal entry flags to decide",
+    "badge": "{{n}} waiting for a decision",
+    "clear": "Nothing waits for a decision right now."
+  },
+  "match": {
+    "bank": "Bank line",
+    "ledger": "In the books",
+    "none": "No open item in the books",
+    "rule": "Rule {{n}}"
   }
 }

@@ -12,6 +12,7 @@ import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
+import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
@@ -156,6 +157,7 @@ function Tracker({ dto }: { dto: JournalDto }) {
           { label: t("kFlags"), value: all.flags, tone: "warn" },
           { label: t("kDecided"), value: `${all.decided} / ${all.flags}`, tone: "ai" },
         ]} />
+        <NeedsAttention />
         <div className="card">
           <CardTop title={t("clientsTitle")} action={<Button variant="primary" onClick={() => { pick("c1"); go(1); }}>{t("openBtn")}</Button>} />
           <StackTable

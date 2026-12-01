@@ -309,7 +309,23 @@
       "import": "fajl uvoza",
       "po": "narudžbenica",
       "master": "matični podaci dobavljača",
-      "rule": "skup pravila"
+      "rule": "skup pravila",
+      "partner": "potvrda druge strane"
     }
+  },
+  "attention": {
+    "title": "Čeka na vas",
+    "bank": "Stavke izvoda koje čekaju odluku o sparivanju",
+    "invoices": "Ulazne fakture koje čekaju odluku",
+    "comments": "Komentari odstupanja za finansijskog direktora",
+    "journal": "Označena knjiženja koja čekaju odluku",
+    "badge": "čeka odluku: {{n}}",
+    "clear": "Trenutno ništa ne čeka odluku."
+  },
+  "match": {
+    "bank": "Stavka izvoda",
+    "ledger": "U knjigama",
+    "none": "Nema otvorene stavke u knjigama",
+    "rule": "Pravilo {{n}}"
   }
 }

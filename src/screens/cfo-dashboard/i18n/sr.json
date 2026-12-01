@@ -249,5 +249,7 @@
   "scope": {
     "lead": "Brojke preduzeća {{name}} u odnosu na budžet, sa komentarima veštačke inteligencije koje čovek pregleda.",
     "note": "Vidite samo svoje preduzeće: {{name}}."
-  }
+  },
+  "kPortRev": "Prihodi, svi klijenti",
+  "kPortCash": "Gotovina, svi klijenti"
 }

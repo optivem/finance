@@ -98,3 +98,12 @@ All changes go through the tokens (`theme.css`), `base.css`, `template.css`, `sh
 8. **Chip scale:** as proposed; dot + word.
 9. **Step navigation:** a segmented progress line with "Step 4 of 6 · Match", but **above** the step title (in `ModulePage`) rather than under it, so screens did not need changes; labels show under the segments on wide screens.
 10. **Empty / all-clear:** one style for `.done-card`, `.clear-card`, `.card.clear` and `.clear-note`, plus `EmptyState` (sentence, totals, next action). Screens that write their own `.done-card` markup keep their wording.
+
+## What shipped in part 2 (#117)
+
+3. **Bank reconciliation match rows:** shipped. `MatchRow` (`src/module-template/MatchRow.tsx`) puts the bank line and the open item in the books side by side, with the confidence between them, the reason below and Approve / Reject on the right (role and limit checks as before); it stacks on phones. Tabs **To match · Confirmed · Matched by rules · Manual** with counts (`MatchTabs`) always add up to the 42 statement lines; the mockup's "Excluded" tab is not there because the demo data has no excluded lines. Confirming a row moves it to Confirmed and focus to the next row. A balance strip (`BalanceStrip`: statement closing balance, books on bank account 2410, difference and the lines not yet in the books) sits on steps 3-5. The button says "Approve", not "Match", so the wording stays the same as every other queue.
+4. **KPI comparisons:** the CFO dashboard's overview has portfolio revenue and cash against October; firm billing compares revenue this month with October (October's figure until the first invoice is approved); the compliance calendar compares the on-time rate with October (`ON_TIME_PREV`, invented). Other tiles keep no delta: their data has no previous period.
+5. **Needs attention everywhere:** the card moved to `src/module-template/NeedsAttention.tsx` (`useAttention()`) and now also counts CFO variance comments and journal entry flags; it shows on home, the CFO dashboard (firm side) and journal entry testing. The sidebar shows the same counts as badges on the four modules (not for a client sign-in). Counts reload after each saved decision (`DECISION_SAVED_EVENT` in `src/lib/api.ts`).
+
+Also from #108: month-end close's intercompany blocker shows our ledger against the counterparty's confirmation in the `ValidationIssue` compare view (new source `partner`).
+

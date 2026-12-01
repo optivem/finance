@@ -10,7 +10,8 @@ import { useDecisionStore } from "@/module-template/useDecisions";
 import { ClientPicker } from "@/module-template/ClientPicker";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
-import { KpiTiles } from "@/module-template/KpiTiles";
+import { KpiTiles, type KpiDelta } from "@/module-template/KpiTiles";
+import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
@@ -102,14 +103,24 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   // ---- Step 1: overview ----
   const overview = ({ go }: StepNav) => {
     const c = counts(dec), th = totalHours(dec);
+    // Portfolio figures against the previous month (#117: KPI tiles with a comparison where a previous period exists).
+    const sum = (f: (x: (typeof DATA)[number]) => number) => DATA.reduce((n, x) => n + f(x), 0);
+    const rev = sum((x) => x.act.rev), revOct = sum((x) => x.oct.rev), cash = sum((x) => x.cash[0]), cashOct = sum((x) => x.oct.cash);
+    const vsOct = (now: number, prev: number): KpiDelta => {
+      const p = ((now - prev) / Math.abs(prev)) * 100;
+      return { value: `${nf(Math.abs(p), 1)}%`, vs: t("vsOct"), good: p >= 0, dir: p >= 0 ? "up" : "down" };
+    };
     return (
       <>
         <StepHeading title={t("s0Title")} lead={scope ? t("scope.lead", { name: name(scope) }) : t("s0Lead")} />
         {scope && <p className="cf-scope" data-scope={scope}>{t("scope.note", { name: name(scope) })}</p>}
         <KpiTiles items={[
+          { label: t("kPortRev"), value: nf(rev / 1e6, 1), unit: U.m, delta: vsOct(rev, revOct) },
+          { label: t("kPortCash"), value: nf(cash / 1e6, 1), unit: U.m, delta: vsOct(cash, cashOct) },
           { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
           { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), unit: "h", tone: "good" },
         ]} />
+        {!scope && <NeedsAttention />}
         <h3 className="sect">{t("clientsTitle")}</h3>
         <div className="cl-grid">
           {DATA.map((cl) => {

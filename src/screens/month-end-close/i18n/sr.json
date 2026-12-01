@@ -269,5 +269,6 @@
       "summary": "Zaduženo lice za obračun amortizacije je na odmoru do RD+4, a rok za obračun je RD+5."
     }
   },
-  "kSaved": "Ušteđenih radnih dana"
+  "kSaved": "Ušteđenih radnih dana",
+  "icField": "Međukompanijsko stanje sa povezanim društvom, 30. novembar"
 }

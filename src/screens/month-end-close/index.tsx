@@ -17,7 +17,9 @@ import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/m
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { SuggestionQueue, type Suggestion } from "@/module-template/SuggestionQueue";
-import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
+import { formatMoney } from "@/lib/format";
+import { AI_LOW, AREAS, BEFORE_DAY, BLK_TPL, BLOCKERS, IC_BALANCE, MODULE_SLUG, TARGET_DAY, TASKS, type TaskStatus } from "./data";
 import { forecast, isOpen, openCount, pendingCount, taskStatus, tasksDone, blockersOf } from "./logic";
 import { ApiScreen } from "@/components/ApiScreen";
 import { api } from "@/lib/api";
@@ -33,6 +35,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
   const [cur, setCur] = useState<ClientId>("c4"); // the client with the most blockers is the most interesting default
   const { decisions: dec, log, decide } = useDecisions<CloseMeta>({ saved: dto.state, save: api.monthEndClose.save });
 
+  const money = (n: number) => formatMoney(n, locale, "RSD");
   const idx = (id: ClientId) => CLIENTS.findIndex((c) => c.id === id);
   const wd = (n: number) => t("wd", { n });
   const fc = (id: ClientId) => forecast(id, dec);
@@ -172,6 +175,8 @@ function Tracker({ dto }: { dto: CloseDto }) {
       body: (
         <>
           <p>{t(`blockers.${b.tpl}.summary`, { count: n, n, bank: b.ctx.bank })}</p>
+          {b.tpl === "ic" && <ValidationIssue tone="warn" issue="ic_balance" field={t("icField")}
+            compare={{ a: { source: "ledger", value: money(IC_BALANCE.ours) }, b: { source: "partner", value: money(IC_BALANCE.theirs) }, diff: money(IC_BALANCE.ours - IC_BALANCE.theirs) }} />}
           <p className="next"><b>{t("nextLabel")}:</b> <span className="act">{t(`actions.${tpl.action}`)}</span>. {t(`blockers.${b.tpl}.next`)}</p>
           <p><b>{t("whyLabel")}:</b> {t(`blockers.${b.tpl}.why`)}</p>
         </>

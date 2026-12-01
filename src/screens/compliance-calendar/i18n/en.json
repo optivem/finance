@@ -7,6 +7,8 @@
   "kRisk": "At risk",
   "kOnTime": "Filed on time",
   "kOnTimeSub": "{{n}} of {{m}} filed returns",
+  "kVsPrev": "vs October",
+  "kPp": "pp",
   "kOpen": "Open deadlines",
   "riskTitle": "At risk",
   "riskLead": "Not filed and overdue, due within 3 working days, or waiting on the client. Open a deadline to change its status, owner or notes, or to mark it filed.",

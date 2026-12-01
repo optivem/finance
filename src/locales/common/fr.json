@@ -309,7 +309,23 @@
       "import": "le fichier d'import",
       "po": "le bon de commande",
       "master": "les données fournisseur",
-      "rule": "les règles"
+      "rule": "les règles",
+      "partner": "la confirmation de la contrepartie"
     }
+  },
+  "attention": {
+    "title": "À traiter",
+    "bank": "Lignes bancaires en attente d'une décision de rapprochement",
+    "invoices": "Factures fournisseurs en attente d'une décision",
+    "comments": "Commentaires d'écarts du DAF à revoir",
+    "journal": "Alertes d'écritures à trancher",
+    "badge": "{{n}} en attente de décision",
+    "clear": "Rien n'attend de décision pour le moment."
+  },
+  "match": {
+    "bank": "Ligne bancaire",
+    "ledger": "En comptabilité",
+    "none": "Aucun poste ouvert en comptabilité",
+    "rule": "Règle {{n}}"
   }
 }

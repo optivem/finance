@@ -16,6 +16,8 @@
   "s1Lead": "{{month}}: Umsatz, Honorare gegen die Kosten der Stunden je Mandant, nicht abgerechnete Stunden, Auslastung und wer der Kanzlei Geld schuldet.",
   "k": {
     "revenueMonth": "Umsatz diesen Monat (genehmigte Rechnungen)",
+    "vsPrev": "ggü. Oktober",
+    "inPrev": "im Oktober",
     "revenueYtd": "Umsatz seit Jahresbeginn",
     "unbilled": "Nicht abgerechnete Zusatzstunden",
     "utilisation": "Auslastung",

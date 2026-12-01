@@ -29,6 +29,9 @@ export const BUSINESS_YEAR = 2026;
 export const APR_DUE = "06-30";
 export const CIT_DAYS = 180;
 
+/** Share of returns filed on time in the month before (October 2026), from the firm's filing history: the KPI's comparison (#117). */
+export const ON_TIME_PREV = 88;
+
 export type Status = "notStarted" | "inProgress" | "waiting" | "filed";
 export const STATUSES: Status[] = ["notStarted", "inProgress", "waiting", "filed"];
 

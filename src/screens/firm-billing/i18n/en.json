@@ -16,6 +16,8 @@
   "s1Lead": "{{month}}: revenue, fees against the cost of the hours per client, unbilled hours, utilisation and who owes the firm.",
   "k": {
     "revenueMonth": "Revenue this month (approved invoices)",
+    "vsPrev": "vs October",
+    "inPrev": "in October",
     "revenueYtd": "Revenue year to date",
     "unbilled": "Unbilled extra hours",
     "utilisation": "Utilisation",

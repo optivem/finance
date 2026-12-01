@@ -419,5 +419,21 @@
     }
   },
   "raiTitle": "Responsible use of AI",
-  "cmpPaid": "Paid against the open invoice (RSD)"
+  "cmpPaid": "Paid against the open invoice (RSD)",
+  "tabs": {
+    "label": "Statement lines",
+    "toMatch": "To match",
+    "confirmed": "Confirmed",
+    "rules": "Matched by rules",
+    "manual": "Manual"
+  },
+  "bal": {
+    "label": "Balance",
+    "stmt": "Statement 214, closing balance",
+    "books": "Books, bank account 2410",
+    "diff": "Difference",
+    "open": "{{n}} lines not yet in the books",
+    "zero": "Statement and books agree"
+  },
+  "manualOwner": "Owner"
 }

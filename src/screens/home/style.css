@@ -16,8 +16,3 @@
 .home-who { margin: 0 0 16px; font-weight: 600; overflow-wrap: anywhere; }
 .home-title { flex-wrap: nowrap; }
 .home-title .page-head-text { flex: 1 1 0; }
-/* Needs attention (#79 item 5) */
-.attn { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.attn a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); color: var(--t-ink); text-decoration: none; overflow-wrap: anywhere; }
-.attn a:hover { border-color: var(--t-primary); background: var(--t-primary-subtle); }
-.attn .tag { flex: none; font-variant-numeric: tabular-nums; }

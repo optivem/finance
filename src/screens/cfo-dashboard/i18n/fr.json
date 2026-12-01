@@ -249,5 +249,7 @@
   "scope": {
     "lead": "Les chiffres de {{name}} face au budget, avec des commentaires IA qu’une personne vérifie.",
     "note": "Vous ne voyez que votre propre entreprise : {{name}}."
-  }
+  },
+  "kPortRev": "Chiffre d'affaires, tous clients",
+  "kPortCash": "Trésorerie, tous clients"
 }

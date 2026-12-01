@@ -419,5 +419,21 @@
     }
   },
   "raiTitle": "Utilisation responsable de l'IA",
-  "cmpPaid": "Payé contre la facture ouverte (RSD)"
+  "cmpPaid": "Payé contre la facture ouverte (RSD)",
+  "tabs": {
+    "label": "Lignes du relevé",
+    "toMatch": "À rapprocher",
+    "confirmed": "Confirmées",
+    "rules": "Rapprochées par règle",
+    "manual": "Manuelles"
+  },
+  "bal": {
+    "label": "Solde",
+    "stmt": "Relevé 214, solde de clôture",
+    "books": "Comptabilité, compte bancaire 2410",
+    "diff": "Écart",
+    "open": "{{n}} lignes pas encore comptabilisées",
+    "zero": "Relevé et comptabilité concordent"
+  },
+  "manualOwner": "Responsable"
 }

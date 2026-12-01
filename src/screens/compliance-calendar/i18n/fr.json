@@ -7,6 +7,8 @@
   "kRisk": "À risque",
   "kOnTime": "Déposé dans les délais",
   "kOnTimeSub": "{{n}} sur {{m}} déclarations déposées",
+  "kVsPrev": "vs octobre",
+  "kPp": "pts",
   "kOpen": "Échéances ouvertes",
   "riskTitle": "À risque",
   "riskLead": "Non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client. Ouvrez une échéance pour changer son statut, son responsable ou sa note, ou pour la marquer comme déposée.",

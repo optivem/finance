@@ -31,11 +31,5 @@
     "note": "Une estimation, pas une promesse. Le comptable examine toujours chaque suggestion de l'IA, et le gain dépend du degré de complétude des documents des clients. Le nombre d'heures par client proposé par défaut est la moyenne des heures prévues des six clients de démonstration.",
     "mio": "{{n}} M RSD"
   },
-  "signedIn": "Connecté en tant que {{name}}, {{role}}, {{firm}}.",
-  "attention": {
-    "title": "À traiter",
-    "bank": "Lignes bancaires en attente d'une décision de rapprochement",
-    "invoices": "Factures fournisseurs en attente d'une décision",
-    "clear": "Rien n'attend de décision pour le moment."
-  }
+  "signedIn": "Connecté en tant que {{name}}, {{role}}, {{firm}}."
 }

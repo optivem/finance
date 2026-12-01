@@ -309,7 +309,23 @@
       "import": "der Importdatei",
       "po": "der Bestellung",
       "master": "den Lieferantenstammdaten",
-      "rule": "dem Regelwerk"
+      "rule": "dem Regelwerk",
+      "partner": "der Saldenbestätigung der Gegenseite"
     }
+  },
+  "attention": {
+    "title": "Braucht Aufmerksamkeit",
+    "bank": "Bankzeilen, die auf eine Zuordnungsentscheidung warten",
+    "invoices": "Lieferantenrechnungen, die auf eine Entscheidung warten",
+    "comments": "CFO-Abweichungskommentare zu prüfen",
+    "journal": "Buchungs-Hinweise zu entscheiden",
+    "badge": "{{n}} warten auf eine Entscheidung",
+    "clear": "Im Moment wartet nichts auf eine Entscheidung."
+  },
+  "match": {
+    "bank": "Bankzeile",
+    "ledger": "In den Büchern",
+    "none": "Kein offener Posten in den Büchern",
+    "rule": "Regel {{n}}"
   }
 }

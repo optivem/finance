@@ -64,6 +64,9 @@ export const BLK_TPL: Record<TplKey, { action: ActionKey; slip: number; conf: nu
   fa: { action: "reassign", slip: 1, conf: 83, task: "f1" },
 };
 
+/** The intercompany blocker (c5): the balance with the sister company in our ledger and in the counterparty's confirmation, RSD. */
+export const IC_BALANCE = { ours: 1840000, theirs: 1600000 };
+
 export interface Blocker { id: string; client: ClientId; tpl: TplKey; ctx: { n?: number; bank?: string } }
 const b = (client: ClientId, tpl: TplKey, ctx: Blocker["ctx"] = {}): Blocker => ({ id: `${client}-${tpl}`, client, tpl, ctx });
 

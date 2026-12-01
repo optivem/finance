@@ -56,18 +56,32 @@ export const ERP_PREVIEW: { doc: string; customer: string; invoice: string; amou
   { doc: "1800004702", customer: "10230 Agro Nova Šabac", invoice: "2026-0640", amount: 54000, due: "26.11." },
 ];
 
-/** `open`: the open invoice amount in RSD where the payment differs from it (shown bank vs ledger, #108). */
-export interface AiItem { id: string; conf: number; payer: string; amount: number; target: string; flag?: boolean; open?: number }
+/** The open item in the books a suggestion points to (#117 match rows): ERP document, customer, invoice(s), open amount in RSD. */
+export interface LedgerSide { doc: string; party: string; invoice: string; amount: number; note?: string }
+/**
+ * `open`: the open invoice amount in RSD where the payment differs from it (shown bank vs ledger, #108).
+ * `ref` / `date`: the bank line's payment reference and booking date; `ledger`: the suggested match (none = nothing found).
+ */
+export interface AiItem { id: string; conf: number; payer: string; amount: number; target: string; flag?: boolean; open?: number; ref?: string; date?: string; ledger?: LedgerSide }
 export const AI: AiItem[] = [
-  { id: "a1", conf: 96, payer: "Mlekara Sunce d.o.o.", amount: 120000, target: "2026-0451 (240.000,00)" },
-  { id: "a2", conf: 93, payer: "Elektro Vat d.o.o.", amount: 87450, target: "2026-0871" },
-  { id: "a3", conf: 91, payer: "Gradnja Plus d.o.o.", amount: 315600, target: "2026-0502 + 0519 + 0533" },
-  { id: "a4", conf: 95, payer: "Pekara Zlatni Klas", amount: 132000, target: "2026-0688" },
-  { id: "a5", conf: 88, payer: "Vinarija Fruška (EUR)", amount: 290580, target: "2026-0702 (EUR 2.500,00)" },
-  { id: "a6", conf: 84, payer: "Agro Nova Holding", amount: 54000, target: "2026-0640 (Agro Nova Šabac)" },
-  { id: "a7", conf: 79, payer: "Medic Line d.o.o.", amount: 64800, target: "—", flag: true },
-  { id: "a8", conf: 62, payer: "Tekstil Morava a.d.", amount: 45000, target: "2026-0655 (54.000,00)", flag: true, open: 54000 },
+  { id: "a1", conf: 96, payer: "Mlekara Sunce d.o.o.", amount: 120000, target: "2026-0451 (240.000,00)", ref: "97 12-2026-0451", date: "27.11.",
+    ledger: { doc: "1800004512", party: "10045 Mlekara Sunce", invoice: "2026-0451", amount: 240000 } },
+  { id: "a2", conf: 93, payer: "Elektro Vat d.o.o.", amount: 87450, target: "2026-0871", ref: "97 12-2026-0817", date: "27.11.",
+    ledger: { doc: "1800004720", party: "10088 Elektro Vat", invoice: "2026-0871", amount: 87450 } },
+  { id: "a3", conf: 91, payer: "Gradnja Plus d.o.o.", amount: 315600, target: "2026-0502 + 0519 + 0533", ref: "97 12-2026-0502", date: "27.11.",
+    ledger: { doc: "1800004588 + 4601 + 4644", party: "10112 Gradnja Plus", invoice: "2026-0502 + 0519 + 0533", amount: 315600 } },
+  { id: "a4", conf: 95, payer: "Pekara Zlatni Klas", amount: 132000, target: "2026-0688", ref: "—", date: "27.11.",
+    ledger: { doc: "1800004655", party: "10150 Pekara Zlatni Klas", invoice: "2026-0688", amount: 132000 } },
+  { id: "a5", conf: 88, payer: "Vinarija Fruška (EUR)", amount: 290580, target: "2026-0702 (EUR 2.500,00)", ref: "INV 2026-0702", date: "27.11.",
+    ledger: { doc: "1800004690", party: "10201 Vinarija Fruška", invoice: "2026-0702", amount: 292920, note: "EUR 2.500,00" } },
+  { id: "a6", conf: 84, payer: "Agro Nova Holding", amount: 54000, target: "2026-0640 (Agro Nova Šabac)", ref: "—", date: "27.11.",
+    ledger: { doc: "1800004702", party: "10230 Agro Nova Šabac", invoice: "2026-0640", amount: 54000 } },
+  { id: "a7", conf: 79, payer: "Medic Line d.o.o.", amount: 64800, target: "—", flag: true, ref: "97 12-2026-0612", date: "27.11." },
+  { id: "a8", conf: 62, payer: "Tekstil Morava a.d.", amount: 45000, target: "2026-0655 (54.000,00)", flag: true, open: 54000, ref: "97 12-2026-0655", date: "27.11.",
+    ledger: { doc: "1800004660", party: "10175 Tekstil Morava", invoice: "2026-0655", amount: 54000 } },
 ];
+/** Balance of bank account 2410 in the books and on the statement before statement no. 214 (invented). */
+export const OPENING = 4812300;
 
 export interface Manual { payer: string; amount: number; ref: string }
 export const MANUAL: Manual[] = [

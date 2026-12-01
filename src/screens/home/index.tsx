@@ -11,7 +11,7 @@ import { ClientStrip } from "@/shell/ClientStrip";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { AgencyImpact } from "./AgencyImpact";
-import { NeedsAttention } from "./NeedsAttention";
+import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { IntegrationsInfo } from "./IntegrationsInfo";
 import { DAYS_LEFT } from "./data";
 import "./style.css";

@@ -266,5 +266,6 @@
       "summary": "The owner of the depreciation run is on leave until WD+4, and the run is due on WD+5."
     }
   },
-  "kSaved": "Working days saved"
+  "kSaved": "Working days saved",
+  "icField": "Intercompany balance with the sister company, 30 November"
 }

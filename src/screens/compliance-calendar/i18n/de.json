@@ -7,6 +7,8 @@
   "kRisk": "Gefährdet",
   "kOnTime": "Fristgerecht eingereicht",
   "kOnTimeSub": "{{n}} von {{m}} eingereichten Meldungen",
+  "kVsPrev": "ggü. Oktober",
+  "kPp": "PP",
   "kOpen": "Offene Fristen",
   "riskTitle": "Gefährdet",
   "riskLead": "Nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten. Öffnen Sie eine Frist, um Status, Zuständigkeit oder Notiz zu ändern oder sie als eingereicht zu markieren.",

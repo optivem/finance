@@ -419,5 +419,21 @@
     }
   },
   "raiTitle": "Verantwortungsvoller Einsatz von KI",
-  "cmpPaid": "Gezahlt gegen die offene Rechnung (RSD)"
+  "cmpPaid": "Gezahlt gegen die offene Rechnung (RSD)",
+  "tabs": {
+    "label": "Auszugszeilen",
+    "toMatch": "Zuzuordnen",
+    "confirmed": "Bestätigt",
+    "rules": "Per Regel zugeordnet",
+    "manual": "Manuell"
+  },
+  "bal": {
+    "label": "Saldo",
+    "stmt": "Auszug 214, Schlusssaldo",
+    "books": "Bücher, Bankkonto 2410",
+    "diff": "Differenz",
+    "open": "{{n}} Zeilen noch nicht gebucht",
+    "zero": "Auszug und Bücher stimmen überein"
+  },
+  "manualOwner": "Zuständig"
 }

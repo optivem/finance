@@ -208,3 +208,5 @@ a.tag, .tag-link { display: inline-flex; align-items: center; }
   table.stack-table tfoot td { border: 0; }
   table.stack-table tfoot td:empty { display: none; }
 }
+/* Needs-attention count on a sidebar item (#117): the warn chip colours, next to the module name. */
+.shell-badge { font-size: 12px; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.5; min-width: 22px; text-align: center; background: var(--t-warn-bg); color: var(--t-warn); border-radius: 99px; padding: 0 7px; flex: none; }
