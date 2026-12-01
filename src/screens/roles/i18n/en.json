@@ -29,7 +29,7 @@
     "export": "Export"
   },
   "desc": {
-    "owner": "Runs the firm. Can do everything, with no payment limit.",
+    "owner": "Runs the firm. Approves everything with no payment limit and does not post entries himself (separation of duties).",
     "accountant": "Prepares and posts entries and fixes VAT codes. Cannot release payments; an approver does.",
     "approver": "Releases payments up to the limit. Above it, a second approver must also sign.",
     "advisor": "Can look at everything and change nothing.",
@@ -42,5 +42,7 @@
   "upTo": "Up to {{limit}} RSD per payment",
   "second": "above that, a second approver",
   "role": "Role",
-  "tryAs": "Try it as"
+  "tryAs": "Try it as",
+  "fromMatrix": "These rights are read from the super administrator's roles and permissions matrix; a change there shows here.",
+  "openMatrix": "Open the permissions matrix"
 }

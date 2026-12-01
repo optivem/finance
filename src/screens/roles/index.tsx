@@ -4,13 +4,17 @@ import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { api } from "@/lib/api";
-import type { RolesDto } from "@/lib/contracts";
+import type { AdminDto, RolesDto } from "@/lib/contracts";
+import { matrixNow } from "@/lib/permissions";
 import { ApiScreen } from "@/components/ApiScreen";
-import { ACTIONS, ALL, ROLES, getRole, setRole, type Action, type Role, type RoleOrAi } from "./roles";
+import { ACTIONS, ALL, ROLES, getRole, permsFrom, setRole, type Action, type Role, type RoleOrAi } from "./roles";
 import "./style.css";
 
-function Roles({ dto }: { dto: RolesDto }) {
-  const { limit: LIMIT, perms: PERMS } = dto.data;
+function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
+  // The rights come from the shared matrix (#115) with the super administrator's changes applied; the seed's copy
+  // (dto.data.perms) is the same matrix before any change.
+  const saved = adm.state?.decisions as Record<string, unknown> | undefined;
+  const PERMS = saved ? permsFrom(matrixNow(saved)) : dto.data.perms;
   const { t } = useTranslation("roles");
   const { locale } = useTx();
   const [cur, setCur] = useState<Role>(getRole);
@@ -20,9 +24,9 @@ function Roles({ dto }: { dto: RolesDto }) {
   const cell = (r: RoleOrAi, a: Action) => {
     const p = PERMS[r][a];
     if (a !== "approve") return { ok: !!p, text: t(p ? "yes" : "no") };
-    if (p === null) return { ok: true, text: t("unlimited") };
+    if (p === null || p === Infinity) return { ok: true, text: t("unlimited") };
     if (!p) return { ok: false, text: t("no") };
-    return { ok: true, text: t("upTo", { limit: money(LIMIT) }), sub: t("second") };
+    return { ok: true, text: t("upTo", { limit: money(p) }), sub: t("second") };
   };
   const yn = (c: { ok: boolean; text: string; sub?: string }) => (
     <>
@@ -46,6 +50,7 @@ function Roles({ dto }: { dto: RolesDto }) {
           </div>
         </div>
         <p className="muted small">{t("note")}</p>
+        <p className="muted small" data-from-matrix>{t("fromMatrix")} <ModuleLink slug="admin" hash="#step-6">{t("openMatrix")}</ModuleLink></p>
         <details className="panel">
           <summary>{t("helpSum")}</summary>
           <div className="panel-body">
@@ -85,5 +90,5 @@ function Roles({ dto }: { dto: RolesDto }) {
 }
 
 export default function RolesScreen() {
-  return <ApiScreen load={api.roles.get}>{(dto) => <Roles dto={dto} />}</ApiScreen>;
+  return <ApiScreen load={() => Promise.all([api.roles.get(), api.admin.get()])}>{([dto, adm]) => <Roles dto={dto} adm={adm} />}</ApiScreen>;
 }

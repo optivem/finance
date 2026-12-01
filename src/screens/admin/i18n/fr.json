@@ -5,7 +5,10 @@
     "Utilisateurs",
     "Clients",
     "Connecteurs",
-    "Journal d’audit système"
+    "Journal d’audit système",
+    "Organisation",
+    "Droits",
+    "Forfaits"
   ],
   "users": {
     "title": "Utilisateurs",
@@ -46,7 +49,8 @@
     "cfo": "DAF (cabinet)",
     "client-admin": "Admin client",
     "client-cfo": "DAF (client)",
-    "client-user": "Utilisateur client"
+    "client-user": "Utilisateur client",
+    "manager": "Manager"
   },
   "said": {
     "invited": "{{name}} a été invité.",
@@ -170,6 +174,169 @@
     "replied": "Réponse",
     "done": "Classé",
     "switched": "Entreprise changée",
-    "other": "Modification"
+    "other": "Modification",
+    "permChanged": "Droit modifié",
+    "permRefused": "Modification refusée",
+    "teamChanged": "Équipe modifiée",
+    "packageChanged": "Forfait modifié"
+  },
+  "org": {
+    "title": "Organigramme",
+    "lead": "Qui est qui au cabinet et chez chaque client. Les associés encadrent les managers, les managers encadrent les équipes, et chaque équipe suit ses clients. Changez le rôle ou l’équipe d’une personne pour voir l’effet sur ses droits.",
+    "kStaff": "Personnel du cabinet",
+    "kTeams": "Équipes",
+    "kNoSignIn": "Dans l’organigramme sans connexion de démo",
+    "partnerBranch": "Associé : {{name}}",
+    "managerBranch": "Manager : {{name}}",
+    "teams": {
+      "t1": "Équipe comptable 1",
+      "t2": "Équipe comptable 2",
+      "payroll": "Équipe paie",
+      "onboarding": "Équipe d’intégration"
+    },
+    "members_one": "{{count}} personne",
+    "members_other": "{{count}} personnes",
+    "clients": "Clients",
+    "noClients": "aucun client",
+    "empty": "Personne dans cette équipe pour l’instant.",
+    "staff": "Tout le cabinet : finances et administration du système",
+    "change": "Changer le rôle ou l’équipe",
+    "team": "Équipe",
+    "noTeam": "Aucune équipe",
+    "saved": "Enregistré pour {{name}} et inscrit au journal d’audit système.",
+    "fxTeam": "{{name}} rejoint {{team}} et suit : {{clients}}",
+    "fxNoTeam": "{{name}} quitte l’équipe et ne suit plus aucun client",
+    "clientsTitle": "Les personnes chez les clients",
+    "clientsLead": "Le gérant (admin client), le DAF et l’assistant de bureau de chaque client. Leurs droits viennent des rôles client de la matrice des droits."
+  },
+  "perm": {
+    "title": "Rôles et droits",
+    "lead": "Une seule matrice pour toute la démo : les lignes sont les rôles, les colonnes les modules, et chaque case dit ce que le rôle peut faire. L’écran des rôles, la connexion et la vue client la lisent : une modification ici change ce que ce rôle voit.",
+    "howTo": "Touchez une case pour la modifier. Les cases de validation des modules avec montants portent un plafond par opération.",
+    "legend": "– aucun · ◯ consulter · ✎ modifier (préparer) · ✓ valider · ★ administrer (préparer, valider et paramètres)",
+    "roleCol": "Rôle",
+    "side": {
+      "firm": "Cabinet comptable",
+      "client": "Entreprise cliente"
+    },
+    "role": {
+      "partner": "Associé",
+      "manager": "Manager",
+      "accountant": "Comptable",
+      "reviewer": "Réviseur",
+      "cfo": "DAF (cabinet)",
+      "admin": "Super-administrateur",
+      "client-admin": "Gérant (admin client)",
+      "client-cfo": "DAF (client)",
+      "client-user": "Assistant de bureau (utilisateur client)"
+    },
+    "mod": {
+      "bookkeeping": "Comptabilité",
+      "vat": "TVA et SEF",
+      "documents": "Pièces",
+      "supplierInvoices": "Factures fournisseurs",
+      "payments": "Paiements et banque",
+      "reports": "Rapports et chiffres",
+      "payroll": "Paie",
+      "reminders": "Relances de paiement",
+      "portal": "Portail client : messages",
+      "group": "Reporting de groupe",
+      "users": "Utilisateurs et paramètres"
+    },
+    "level": {
+      "none": "Aucun",
+      "view": "Consulter",
+      "edit": "Modifier",
+      "approve": "Valider",
+      "administer": "Administrer"
+    },
+    "levelHelp": {
+      "none": "Aucun accès : le module est masqué.",
+      "view": "Peut consulter, ne modifie rien.",
+      "edit": "Prépare : comptabilise, saisit et crée. Ne peut pas valider.",
+      "approve": "Valide ce que d’autres ont préparé, dans la limite du plafond. Ne peut pas préparer.",
+      "administer": "Prépare, valide et modifie les paramètres."
+    },
+    "levelLbl": "Droit",
+    "limitLbl": "Plafond de validation par opération (RSD)",
+    "noLimit": "sans plafond",
+    "upTo": "jusqu’à {{limit}}",
+    "now": "Actuellement : {{level}}",
+    "preview": "Ce qui change",
+    "noChange": "Rien ne change encore : choisissez un autre droit ou plafond.",
+    "nobody": "Personne n’a le rôle {{role}} actuellement ; la modification s’applique à quiconque le recevra.",
+    "apply": "Appliquer (simulé)",
+    "cancel": "Annuler",
+    "simulated": "Simulé : la modification reste dans ce navigateur et est inscrite au journal d’audit système.",
+    "saved": "{{role}} · {{module}} modifié et inscrit au journal d’audit système.",
+    "errLimit": "Plafond refusé : vous avez saisi « {{got}} » ; attendu un montant entier en RSD, par exemple 500000, ou rien pour aucun plafond.",
+    "sodNone": "Aucun conflit de séparation des tâches : personne ne prépare et ne valide à la fois les paiements, les factures fournisseurs ou les écritures.",
+    "sod": {
+      "text": "Séparation des tâches : constaté {{role}} avec « {{level}} » sur {{module}}, ce qui permet à la même personne de {{duty}} ; attendu : deux rôles différents pour ces deux tâches, choisissez Modifier ou Valider. Non enregistré ; la tentative est journalisée.",
+      "duty": {
+        "payment": "préparer et valider un paiement",
+        "supplier": "créer et valider une facture fournisseur",
+        "journal": "passer et valider une écriture"
+      }
+    },
+    "fx": {
+      "gainsAccess": "{{name}} obtient l’accès à {{module}}",
+      "losesAccess": "{{name}} perd l’accès à {{module}}",
+      "gainsEdit": "{{name}} peut désormais préparer dans {{module}}",
+      "losesEdit": "{{name}} ne peut plus préparer dans {{module}}",
+      "gainsApprove": "{{name}} peut désormais valider dans {{module}}",
+      "gainsApproveUpTo": "{{name}} peut désormais valider dans {{module}} jusqu’à {{limit}}",
+      "losesApprove": "{{name}} perd la validation dans {{module}}",
+      "limitDown": "{{name}} perd la validation dans {{module}} au-delà de {{limit}} (avant : {{was}})",
+      "limitUp": "{{name}} peut valider dans {{module}} jusqu’à {{limit}} (avant : {{was}})",
+      "limitNone": "{{name}} peut valider dans {{module}} sans plafond (avant : {{was}})",
+      "gainsAdmin": "{{name}} peut désormais administrer {{module}}",
+      "losesAdmin": "{{name}} n’administre plus {{module}}"
+    },
+    "whoTitle": "Que peut faire cette personne ?",
+    "whoLead": "Choisissez une personne pour voir ses droits par module, d’après son rôle. « Voir en tant que » ouvre la démo avec ses yeux.",
+    "whoLbl": "Personne",
+    "viewAs": "Voir en tant que {{name}}",
+    "noSignIn": "Cette personne n’a pas de connexion de démo : « Voir en tant que » n’est pas disponible."
+  },
+  "pkg": {
+    "title": "Forfaits de services",
+    "lead": "Ce que chaque client achète au cabinet : un forfait de base et des options. La vue client n’affiche que les modules du forfait, le paramétrage client ne propose que ses connecteurs, et la facturation utilise sa redevance mensuelle.",
+    "name": {
+      "basic": "Comptabilité de base",
+      "plus": "Comptabilité plus",
+      "payroll": "Paie",
+      "reminders": "Relances de paiement",
+      "portal": "Portail client",
+      "group": "Reporting de groupe"
+    },
+    "kindBase": "Forfait de base",
+    "kindAddon": "Option",
+    "perMonth": "{{fee}} / mois",
+    "clients_one": "{{count}} client",
+    "clients_other": "{{count}} clients",
+    "kClients": "Clients avec un forfait en vigueur",
+    "kFees": "Redevances mensuelles actuelles",
+    "kWaiting": "Changements en attente de leur date",
+    "billing": "Redevances inventées, hors TVA. La facturation du cabinet facture à chaque client cette redevance mensuelle.",
+    "perClient": "Par client",
+    "since": "Client depuis le {{start}} · ce forfait depuis le {{since}}",
+    "starts": "Commence le {{start}}",
+    "next": "À partir du {{date}}",
+    "change": "Changer le forfait",
+    "base": "Forfait de base",
+    "addons": "Options",
+    "from": "En vigueur à partir du",
+    "fxFee": "Redevance mensuelle : {{before}} → {{after}}",
+    "fxGain": "La vue client affiche {{module}}",
+    "fxLose": "La vue client n’affiche plus {{module}}",
+    "simulated": "Simulé : rien n’est envoyé au client et aucune facture n’est créée ; la modification est inscrite au journal d’audit système.",
+    "saved": "Forfait de {{client}} modifié à partir du {{date}} et inscrit au journal d’audit système.",
+    "savedLater": "Le forfait de {{client}} change le {{date}} ; d’ici là, l’actuel s’applique.",
+    "errDate": "Date refusée : vous avez saisi « {{got}} » ; attendu une date comme 2026-12-01.",
+    "errBefore": "Date refusée : vous avez saisi {{got}} ; attendu le {{min}} ou plus tard, la date de début du client.",
+    "errSame": "Non enregistré : au {{got}}, le client a déjà ce forfait ; attendu un autre forfait de base ou une autre option.",
+    "denied": "Seuls le super-administrateur et les associés modifient les forfaits. Vous êtes connecté en tant que {{role}}.",
+    "fromShort": "à partir du {{date}}"
   }
 }

@@ -99,3 +99,7 @@
 .cv-mine { margin: 0 0 12px; }
 .cv .cv-btn.cv-link { display: inline-flex; align-items: center; text-decoration: none; }
 .cv-locked { border-style: dashed; }
+/* Package card (#112) and approval limit (#115). */
+.cv-chips { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-chips .tag { font-size: 13px; }
+.cv-over { margin: 4px 0 0; color: var(--t-warn); font-weight: 600; overflow-wrap: anywhere; }

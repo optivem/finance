@@ -3,8 +3,10 @@
 // unchanged, and is read by supplier invoices and bank reconciliation. Names and descriptions live in
 // src/screens/roles/i18n (namespace "roles"), under names.<role>, acts.<action> and desc.<role>.
 
+import { DEFAULT_MATRIX, PAYMENT_LIMIT, allows, limitOf, type Matrix, type PermRole } from "@/lib/permissions";
+
 export const ROLE_KEY = "demo-role";
-export const LIMIT = 200000; // RSD per payment for an approver; above it a second approver is needed
+export const LIMIT = PAYMENT_LIMIT; // RSD per payment for an approver; above it a second approver is needed
 
 export type Role = "owner" | "accountant" | "approver" | "advisor";
 /** "admin": the super administrator (#89), shown in the matrix but not a "Try it as" role (it is a sign-in of its own). */
@@ -15,16 +17,28 @@ export const ROLES: readonly Role[] = ["owner", "accountant", "approver", "advis
 export const ALL: readonly RoleOrAi[] = [...ROLES, "admin", "ai"];
 export const ACTIONS: readonly Action[] = ["post", "approve", "vat", "export"];
 
-// approve: 0 = no right, number = limit per payment (Infinity = none); the others: 1 = may, 0 = may not
-export const PERMS: Record<RoleOrAi, Record<Action, number>> = {
-  owner: { post: 1, approve: Infinity, vat: 1, export: 1 },
-  accountant: { post: 1, approve: 0, vat: 1, export: 1 },
-  approver: { post: 0, approve: LIMIT, vat: 0, export: 1 },
-  advisor: { post: 0, approve: 0, vat: 0, export: 0 },
-  // Runs users, clients and connections; approves nothing and posts nothing, so there is no approval limit to set.
-  admin: { post: 0, approve: 0, vat: 0, export: 1 },
-  ai: { post: 0, approve: 0, vat: 0, export: 0 },
-};
+/** The role of the shared matrix (src/lib/permissions.ts, #115) each row of this screen reads. */
+export const MATRIX_ROLE: Record<Exclude<RoleOrAi, "ai">, PermRole> = { owner: "partner", accountant: "accountant", approver: "reviewer", advisor: "cfo", admin: "admin" };
+
+/** This screen's four actions read from the matrix: post = edit bookkeeping, approve = approve payments (with the limit),
+ *  VAT = edit VAT, export = view reports. approve: 0 = no right, number = limit per payment (Infinity = none); the others 1 / 0.
+ *  The AI assistant is not in the matrix: it never holds a right. */
+export function permsFrom(m: Matrix): Record<RoleOrAi, Record<Action, number>> {
+  const one = (r: PermRole): Record<Action, number> => {
+    const lim = limitOf(m[r].payments);
+    return {
+      post: allows(m[r].bookkeeping.level, "edit") ? 1 : 0,
+      approve: lim === undefined ? 0 : lim === null ? Infinity : lim,
+      vat: allows(m[r].vat.level, "edit") ? 1 : 0,
+      export: allows(m[r].reports.level, "view") ? 1 : 0,
+    };
+  };
+  return {
+    ...(Object.fromEntries(Object.entries(MATRIX_ROLE).map(([k, r]) => [k, one(r)])) as Record<Exclude<RoleOrAi, "ai">, Record<Action, number>>),
+    ai: { post: 0, approve: 0, vat: 0, export: 0 },
+  };
+}
+export const PERMS: Record<RoleOrAi, Record<Action, number>> = permsFrom(DEFAULT_MATRIX);
 
 export function getRole(): Role {
   try { const v = localStorage.getItem(ROLE_KEY); return (ROLES as readonly string[]).includes(v ?? "") ? (v as Role) : "owner"; } catch { return "owner"; }

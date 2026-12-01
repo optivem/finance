@@ -5,7 +5,10 @@
     "Korisnici",
     "Klijenti",
     "Konektori",
-    "Sistemski dnevnik"
+    "Sistemski dnevnik",
+    "Organizacija",
+    "Ovlašćenja",
+    "Paketi"
   ],
   "users": {
     "title": "Korisnici",
@@ -46,7 +49,8 @@
     "cfo": "Finansijski direktor (agencija)",
     "client-admin": "Administrator klijenta",
     "client-cfo": "Finansijski direktor (klijent)",
-    "client-user": "Korisnik klijenta"
+    "client-user": "Korisnik klijenta",
+    "manager": "Menadžer"
   },
   "said": {
     "invited": "{{name}} je pozvan.",
@@ -175,6 +179,171 @@
     "replied": "Odgovor",
     "done": "Arhivirano",
     "switched": "Promena preduzeća",
-    "other": "Promena"
+    "other": "Promena",
+    "permChanged": "Ovlašćenje promenjeno",
+    "permRefused": "Promena odbijena",
+    "teamChanged": "Tim promenjen",
+    "packageChanged": "Paket promenjen"
+  },
+  "org": {
+    "title": "Organizaciona šema",
+    "lead": "Ko je ko u agenciji i kod svakog klijenta. Partneri vode menadžere, menadžeri vode timove, a svaki tim vodi svoje klijente. Promenite ulogu ili tim neke osobe da vidite šta to menja u njenim ovlašćenjima.",
+    "kStaff": "Zaposleni u agenciji",
+    "kTeams": "Timovi",
+    "kNoSignIn": "U šemi bez prijave u demo",
+    "partnerBranch": "Partner: {{name}}",
+    "managerBranch": "Menadžer: {{name}}",
+    "teams": {
+      "t1": "Računovodstveni tim 1",
+      "t2": "Računovodstveni tim 2",
+      "payroll": "Tim za zarade",
+      "onboarding": "Tim za prijem klijenata"
+    },
+    "members_one": "{{count}} osoba",
+    "members_few": "{{count}} osobe",
+    "members_other": "{{count}} osoba",
+    "clients": "Klijenti",
+    "noClients": "nema klijenata",
+    "empty": "U ovom timu još nema nikoga.",
+    "staff": "Cela agencija: finansije i administracija sistema",
+    "change": "Promeni ulogu ili tim",
+    "team": "Tim",
+    "noTeam": "Bez tima",
+    "saved": "Sačuvano za {{name}} i upisano u sistemski dnevnik.",
+    "fxTeam": "{{name}} prelazi u {{team}} i vodi: {{clients}}",
+    "fxNoTeam": "{{name}} napušta tim i ne vodi nijednog klijenta",
+    "clientsTitle": "Ljudi kod klijenata",
+    "clientsLead": "Vlasnik (administrator klijenta), finansijski direktor i administrativni saradnik svakog klijenta. Njihova ovlašćenja dolaze iz uloga klijenta u matrici ovlašćenja."
+  },
+  "perm": {
+    "title": "Uloge i ovlašćenja",
+    "lead": "Jedna matrica za ceo demo: redovi su uloge, kolone moduli, a svako polje kaže šta uloga sme. Ekran uloga, prijava i prikaz za klijenta je čitaju, pa promena ovde menja ono što ta uloga vidi.",
+    "howTo": "Dodirnite polje da ga promenite. Polja odobravanja u modulima sa iznosima imaju limit po stavci.",
+    "legend": "– ništa · ◯ pregled · ✎ izmena (priprema) · ✓ odobravanje · ★ upravljanje (priprema, odobravanje i podešavanja)",
+    "roleCol": "Uloga",
+    "side": {
+      "firm": "Računovodstvena agencija",
+      "client": "Klijent"
+    },
+    "role": {
+      "partner": "Partner agencije",
+      "manager": "Menadžer",
+      "accountant": "Računovođa",
+      "reviewer": "Kontrolor",
+      "cfo": "Finansijski direktor (agencija)",
+      "admin": "Glavni administrator",
+      "client-admin": "Vlasnik (administrator klijenta)",
+      "client-cfo": "Finansijski direktor (klijent)",
+      "client-user": "Administrativni saradnik (korisnik klijenta)"
+    },
+    "mod": {
+      "bookkeeping": "Knjigovodstvo",
+      "vat": "PDV i SEF",
+      "documents": "Dokumenta",
+      "supplierInvoices": "Ulazne fakture",
+      "payments": "Plaćanja i banka",
+      "reports": "Izveštaji i brojke",
+      "payroll": "Zarade",
+      "reminders": "Podsetnici za plaćanje",
+      "portal": "Portal za klijente: poruke",
+      "group": "Izveštavanje grupe",
+      "users": "Korisnici i podešavanja"
+    },
+    "level": {
+      "none": "Ništa",
+      "view": "Pregled",
+      "edit": "Izmena",
+      "approve": "Odobravanje",
+      "administer": "Upravljanje"
+    },
+    "levelHelp": {
+      "none": "Bez pristupa: modul je sakriven.",
+      "view": "Sme da gleda, ništa ne menja.",
+      "edit": "Priprema: knjiži, unosi i kreira. Ne sme da odobri.",
+      "approve": "Odobrava ono što su drugi pripremili, do limita. Ne sme da priprema.",
+      "administer": "Priprema, odobrava i menja podešavanja."
+    },
+    "levelLbl": "Ovlašćenje",
+    "limitLbl": "Limit odobravanja po stavci (RSD)",
+    "noLimit": "bez limita",
+    "upTo": "do {{limit}}",
+    "now": "Sada: {{level}}",
+    "preview": "Šta se menja",
+    "noChange": "Još se ništa ne menja: izaberite drugo ovlašćenje ili limit.",
+    "nobody": "Trenutno niko nema ulogu {{role}}; promena važi za svakoga ko je dobije.",
+    "apply": "Primeni (simulacija)",
+    "cancel": "Otkaži",
+    "simulated": "Simulacija: promena ostaje u ovom pregledaču i upisuje se u sistemski dnevnik.",
+    "saved": "{{role}} · {{module}} promenjeno i upisano u sistemski dnevnik.",
+    "errLimit": "Limit nije prihvaćen: uneli ste „{{got}}“; očekuje se ceo iznos u RSD, na primer 500000, ili ništa za rad bez limita.",
+    "sodNone": "Nema sukoba razdvajanja dužnosti: niko istovremeno ne priprema i ne odobrava plaćanja, ulazne fakture ili naloge za knjiženje.",
+    "sod": {
+      "text": "Razdvajanje dužnosti: viđeno {{role}} sa „{{level}}“ u modulu {{module}}, čime bi ista osoba mogla da {{duty}}; očekuje se da te dve radnje imaju različite uloge: izaberite Izmena ili Odobravanje. Nije sačuvano; pokušaj je upisan u dnevnik.",
+      "duty": {
+        "payment": "pripremi i odobri plaćanje",
+        "supplier": "unese i odobri ulaznu fakturu",
+        "journal": "proknjiži i odobri nalog za knjiženje"
+      }
+    },
+    "fx": {
+      "gainsAccess": "{{name}} dobija pristup modulu {{module}}",
+      "losesAccess": "{{name}} gubi pristup modulu {{module}}",
+      "gainsEdit": "{{name}} sada sme da priprema u modulu {{module}}",
+      "losesEdit": "{{name}} više ne sme da priprema u modulu {{module}}",
+      "gainsApprove": "{{name}} sada sme da odobrava u modulu {{module}}",
+      "gainsApproveUpTo": "{{name}} sada sme da odobrava u modulu {{module}} do {{limit}}",
+      "losesApprove": "{{name}} gubi odobravanje u modulu {{module}}",
+      "limitDown": "{{name}} gubi odobravanje u modulu {{module}} iznad {{limit}} (bilo je {{was}})",
+      "limitUp": "{{name}} sme da odobrava u modulu {{module}} do {{limit}} (bilo je {{was}})",
+      "limitNone": "{{name}} sme da odobrava u modulu {{module}} bez limita (bilo je {{was}})",
+      "gainsAdmin": "{{name}} sada upravlja modulom {{module}}",
+      "losesAdmin": "{{name}} više ne upravlja modulom {{module}}"
+    },
+    "whoTitle": "Šta ova osoba sme?",
+    "whoLead": "Izaberite osobu da vidite njena ovlašćenja po modulima, prema njenoj ulozi. „Prikaži kao“ otvara demo njenim očima.",
+    "whoLbl": "Osoba",
+    "viewAs": "Prikaži kao {{name}}",
+    "noSignIn": "Ova osoba nema prijavu u demo, pa „Prikaži kao“ nije dostupno."
+  },
+  "pkg": {
+    "title": "Paketi usluga",
+    "lead": "Šta svaki klijent kupuje od agencije: osnovni paket i dodatke. Prikaz za klijenta pokazuje samo module iz paketa, podešavanje klijenta nudi samo njegove konektore, a fakturisanje koristi njegovu mesečnu naknadu.",
+    "name": {
+      "basic": "Osnovno knjigovodstvo",
+      "plus": "Knjigovodstvo plus",
+      "payroll": "Zarade",
+      "reminders": "Podsetnici za plaćanje",
+      "portal": "Portal za klijente",
+      "group": "Izveštavanje grupe"
+    },
+    "kindBase": "Osnovni paket",
+    "kindAddon": "Dodatak",
+    "perMonth": "{{fee}} mesečno",
+    "clients_one": "{{count}} klijent",
+    "clients_few": "{{count}} klijenta",
+    "clients_other": "{{count}} klijenata",
+    "kClients": "Klijenti sa važećim paketom",
+    "kFees": "Mesečne naknade sada",
+    "kWaiting": "Promene koje čekaju svoj datum",
+    "billing": "Izmišljene naknade, bez PDV-a. Fakturisanje agencije naplaćuje svakom klijentu ovu mesečnu naknadu.",
+    "perClient": "Po klijentu",
+    "since": "Klijent od {{start}} · ovaj paket od {{since}}",
+    "starts": "Počinje {{start}}",
+    "next": "Od {{date}}",
+    "change": "Promeni paket",
+    "base": "Osnovni paket",
+    "addons": "Dodaci",
+    "from": "Važi od",
+    "fxFee": "Mesečna naknada: {{before}} → {{after}}",
+    "fxGain": "Prikaz za klijenta pokazuje {{module}}",
+    "fxLose": "Prikaz za klijenta više ne pokazuje {{module}}",
+    "simulated": "Simulacija: klijentu se ništa ne šalje i ne pravi se faktura; promena se upisuje u sistemski dnevnik.",
+    "saved": "Paket klijenta {{client}} promenjen od {{date}} i upisan u sistemski dnevnik.",
+    "savedLater": "Paket klijenta {{client}} menja se {{date}}; do tada važi sadašnji.",
+    "errDate": "Datum nije prihvaćen: uneli ste „{{got}}“; očekuje se datum kao 2026-12-01.",
+    "errBefore": "Datum nije prihvaćen: uneli ste {{got}}; očekuje se {{min}} ili kasnije, datum početka saradnje.",
+    "errSame": "Nije sačuvano: na dan {{got}} klijent već ima ovaj paket; očekuje se drugi osnovni paket ili dodatak.",
+    "denied": "Pakete menjaju samo glavni administrator i partneri. Prijavljeni ste kao {{role}}.",
+    "fromShort": "od {{date}}"
   }
 }

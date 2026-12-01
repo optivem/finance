@@ -34,7 +34,8 @@
   },
   "bills": {
     "thanks": "Thank you. Your accountant will schedule the payment.",
-    "ok": "OK to pay"
+    "ok": "OK to pay",
+    "overLimit": "{{amount}} is above your approval limit of {{limit}}; your company's owner approves it."
   },
   "upload": {
     "title": "Send a document",
@@ -178,8 +179,8 @@
   "leadClient": "Your company's page with your accountant: what they still need from you, your numbers in plain words, and your messages.",
   "roleNote": "You are signed in as {{role}} of {{company}}",
   "locked": {
-    "title": "Numbers, approvals and late-paying customers",
-    "text": "These are for your company's owner and CFO."
+    "title": "Not for your role",
+    "text": "Your role does not include: {{list}}."
   },
   "company": {
     "open": "My company: users, systems, details",
@@ -204,5 +205,19 @@
       "quarterly": "Quarterly"
     },
     "madeUp": "Invented details: no real registry numbers."
+  },
+  "sec": {
+    "numbers": "Numbers",
+    "approvals": "Bills to approve",
+    "late": "Late-paying customers",
+    "messages": "Messages",
+    "upload": "Uploads"
+  },
+  "pkg": {
+    "title": "Your package",
+    "inPkg": "Included",
+    "more": "Not in your package",
+    "avail": "{{module}}: available with {{pkg}}",
+    "note": "Your accounting firm sets the package; ask them if you need more."
   }
 }

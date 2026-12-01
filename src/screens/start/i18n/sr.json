@@ -38,5 +38,8 @@
       "user": "zadaci i slanje dokumenata"
     },
     "admin": "korisnici, klijenti, veze, dnevnik"
-  }
+  },
+  "areas_one": "Pristup u {{count}} od {{total}} oblasti",
+  "areas_few": "Pristup u {{count}} od {{total}} oblasti",
+  "areas_other": "Pristup u {{count}} od {{total}} oblasti"
 }

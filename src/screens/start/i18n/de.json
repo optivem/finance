@@ -38,5 +38,7 @@
       "user": "Aufgaben und Uploads"
     },
     "admin": "Nutzer, Mandanten, Verbindungen, Protokoll"
-  }
+  },
+  "areas_one": "Zugriff auf {{count}} von {{total}} Bereichen",
+  "areas_other": "Zugriff auf {{count}} von {{total}} Bereichen"
 }

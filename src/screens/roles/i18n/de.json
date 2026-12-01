@@ -29,7 +29,7 @@
     "export": "Exportieren"
   },
   "desc": {
-    "owner": "Leitet die Kanzlei. Darf alles, ohne Zahlungslimit.",
+    "owner": "Leitet die Kanzlei. Gibt alles ohne Zahlungslimit frei und bucht selbst nicht (Funktionstrennung).",
     "accountant": "Bereitet Buchungen vor und bucht sie, korrigiert USt-Codes. Gibt keine Zahlungen frei; das übernimmt ein Freigeber.",
     "approver": "Gibt Zahlungen bis zum Limit frei. Darüber muss zusätzlich ein zweiter Freigeber unterschreiben.",
     "advisor": "Darf alles einsehen und nichts ändern.",
@@ -42,5 +42,7 @@
   "upTo": "Bis zu {{limit}} RSD pro Zahlung",
   "second": "darüber ein zweiter Freigeber",
   "role": "Rolle",
-  "tryAs": "Ausprobieren als"
+  "tryAs": "Ausprobieren als",
+  "fromMatrix": "Diese Rechte stammen aus der Rollen- und Berechtigungsmatrix des Super-Administrators; eine Änderung dort erscheint hier.",
+  "openMatrix": "Berechtigungsmatrix öffnen"
 }

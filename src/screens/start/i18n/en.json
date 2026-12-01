@@ -38,5 +38,7 @@
       "user": "to-dos and uploads"
     },
     "admin": "users, clients, connections, audit log"
-  }
+  },
+  "areas_one": "Access to {{count}} of {{total}} areas",
+  "areas_other": "Access to {{count}} of {{total}} areas"
 }

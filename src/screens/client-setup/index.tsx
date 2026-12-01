@@ -23,6 +23,8 @@ import {
   overrideOf, same, sectionOf, setupOf, systemDef, testsFailed, testsPassed, withOverride, type Change, type Extra, type LogRow, type OverrideField,
 } from "./logic";
 import "./style.css";
+import { offersSystem } from "@/lib/packages";
+import { useAdminDecisions } from "@/lib/permissions";
 
 const STD_CODE = Object.fromEntries(STANDARD.map((s) => [s.id, s.code])) as Record<StdId, string>;
 
@@ -39,6 +41,7 @@ function Wizard({ dto }: { dto: SetupDto }) {
   const [flash, setFlash] = useState("");
   const [testing, setTesting] = useState<string | null>(null);
   const pickId = useId();
+  const pkgDecs = useAdminDecisions(); // #112: the package decides which connectors are offered
 
   let names: Intl.DisplayNames | null = null;
   try { names = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* old browser: codes */ }
@@ -164,7 +167,7 @@ function Wizard({ dto }: { dto: SetupDto }) {
       {picker}
       <p className="guard">{t("simNote")}</p>
       <ul className="cs-systems">
-        {D.SYSTEMS.map((s) => {
+        {D.SYSTEMS.filter((s) => offersSystem(cur, s.kind, pkgDecs, !!draft.systems[s.id])).map((s) => {
           const c = draft.systems[s.id];
           const toggle = (on: boolean) => {
             const next = { ...draft.systems };

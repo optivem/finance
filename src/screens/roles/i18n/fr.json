@@ -29,7 +29,7 @@
     "export": "Exporter"
   },
   "desc": {
-    "owner": "Dirige le cabinet. Peut tout faire, sans plafond de paiement.",
+    "owner": "Dirige le cabinet. Valide tout sans plafond de paiement et ne passe pas lui-même d’écritures (séparation des tâches).",
     "accountant": "Prépare et comptabilise les écritures, corrige les codes TVA. Ne peut pas libérer de paiements ; c'est le rôle d'un approbateur.",
     "approver": "Libère les paiements jusqu'au plafond. Au-delà, un second approbateur doit également signer.",
     "advisor": "Peut tout consulter et ne rien modifier.",
@@ -42,5 +42,7 @@
   "upTo": "Jusqu'à {{limit}} RSD par paiement",
   "second": "au-delà, un second approbateur",
   "role": "Rôle",
-  "tryAs": "Essayer en tant que"
+  "tryAs": "Essayer en tant que",
+  "fromMatrix": "Ces droits viennent de la matrice des rôles et droits du super-administrateur ; une modification là-bas apparaît ici.",
+  "openMatrix": "Ouvrir la matrice des droits"
 }

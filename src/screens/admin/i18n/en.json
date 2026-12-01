@@ -5,7 +5,10 @@
     "Users",
     "Clients",
     "Connectors",
-    "System audit log"
+    "System audit log",
+    "Organisation",
+    "Permissions",
+    "Packages"
   ],
   "users": {
     "title": "Users",
@@ -46,7 +49,8 @@
     "cfo": "CFO (firm)",
     "client-admin": "Client admin",
     "client-cfo": "CFO (client)",
-    "client-user": "Client user"
+    "client-user": "Client user",
+    "manager": "Manager"
   },
   "said": {
     "invited": "{{name}} was invited.",
@@ -170,6 +174,169 @@
     "replied": "Replied",
     "done": "Filed",
     "switched": "Switched company",
-    "other": "Change"
+    "other": "Change",
+    "permChanged": "Permission changed",
+    "permRefused": "Change refused",
+    "teamChanged": "Team changed",
+    "packageChanged": "Package changed"
+  },
+  "org": {
+    "title": "Organisation chart",
+    "lead": "Who is who at the firm and at each client company. Partners lead the managers, managers lead the teams, and each team handles its clients. Change a person's role or team to see what it does to their rights.",
+    "kStaff": "Firm staff",
+    "kTeams": "Teams",
+    "kNoSignIn": "In the chart without a demo sign-in",
+    "partnerBranch": "Partner: {{name}}",
+    "managerBranch": "Manager: {{name}}",
+    "teams": {
+      "t1": "Accounting team 1",
+      "t2": "Accounting team 2",
+      "payroll": "Payroll team",
+      "onboarding": "Onboarding team"
+    },
+    "members_one": "{{count}} person",
+    "members_other": "{{count}} people",
+    "clients": "Clients",
+    "noClients": "no clients",
+    "empty": "Nobody in this team yet.",
+    "staff": "Firm-wide: finance and system administration",
+    "change": "Change role or team",
+    "team": "Team",
+    "noTeam": "No team",
+    "saved": "Saved for {{name}}: written to the system audit log.",
+    "fxTeam": "{{name}} moves to {{team}} and handles: {{clients}}",
+    "fxNoTeam": "{{name}} leaves the team and handles no clients",
+    "clientsTitle": "People at the client companies",
+    "clientsLead": "Each client company's owner (client admin), CFO and office assistant. Their rights come from the client roles of the permissions matrix."
+  },
+  "perm": {
+    "title": "Roles and permissions",
+    "lead": "One matrix for the whole demo: rows are roles, columns are modules, and each cell says what the role may do. The Roles screen, the sign-in and the client view read it, so a change here changes what that role sees.",
+    "howTo": "Tap a cell to change it. Approval cells of modules with amounts carry a limit per item.",
+    "legend": "– none · ◯ view · ✎ edit (prepare) · ✓ approve · ★ administer (prepare, approve and settings)",
+    "roleCol": "Role",
+    "side": {
+      "firm": "Accounting firm",
+      "client": "Client company"
+    },
+    "role": {
+      "partner": "Partner",
+      "manager": "Manager",
+      "accountant": "Accountant",
+      "reviewer": "Reviewer",
+      "cfo": "CFO (firm)",
+      "admin": "Super administrator",
+      "client-admin": "Owner (client admin)",
+      "client-cfo": "CFO (client)",
+      "client-user": "Office assistant (client user)"
+    },
+    "mod": {
+      "bookkeeping": "Bookkeeping",
+      "vat": "VAT and SEF",
+      "documents": "Documents",
+      "supplierInvoices": "Supplier invoices",
+      "payments": "Payments and bank",
+      "reports": "Reports and numbers",
+      "payroll": "Payroll",
+      "reminders": "Payment reminders",
+      "portal": "Client portal: messages",
+      "group": "Group reporting",
+      "users": "Users and settings"
+    },
+    "level": {
+      "none": "None",
+      "view": "View",
+      "edit": "Edit",
+      "approve": "Approve",
+      "administer": "Administer"
+    },
+    "levelHelp": {
+      "none": "No access: the module is hidden.",
+      "view": "Can look; changes nothing.",
+      "edit": "Prepares: posts, enters and creates. Cannot approve.",
+      "approve": "Approves what others prepared, up to the limit. Cannot prepare.",
+      "administer": "Prepares, approves and changes the settings."
+    },
+    "levelLbl": "Right",
+    "limitLbl": "Approval limit per item (RSD)",
+    "noLimit": "no limit",
+    "upTo": "up to {{limit}}",
+    "now": "Now: {{level}}",
+    "preview": "What changes",
+    "noChange": "Nothing changes yet: pick another right or limit.",
+    "nobody": "Nobody holds the role {{role}} right now; the change applies to anyone who gets it.",
+    "apply": "Apply (simulated)",
+    "cancel": "Cancel",
+    "simulated": "Simulated: the change stays in this browser and is written to the system audit log.",
+    "saved": "{{role}} · {{module}} changed: written to the system audit log.",
+    "errLimit": "Limit not accepted: you entered “{{got}}”; expected a whole amount in RSD, such as 500000, or nothing for no limit.",
+    "sodNone": "No separation-of-duties conflicts: nobody both prepares and approves payments, supplier invoices or journal entries.",
+    "sod": {
+      "text": "Separation of duties: seen {{role}} with “{{level}}” on {{module}}, which lets the same person {{duty}}; expected these two held by different roles: choose Edit or Approve. Not saved; the attempt is logged.",
+      "duty": {
+        "payment": "prepare and approve a payment",
+        "supplier": "create and approve a supplier invoice",
+        "journal": "post and approve a journal entry"
+      }
+    },
+    "fx": {
+      "gainsAccess": "{{name}} gains access to {{module}}",
+      "losesAccess": "{{name}} loses access to {{module}}",
+      "gainsEdit": "{{name}} may now prepare in {{module}}",
+      "losesEdit": "{{name}} may no longer prepare in {{module}}",
+      "gainsApprove": "{{name}} may now approve in {{module}}",
+      "gainsApproveUpTo": "{{name}} may now approve in {{module}} up to {{limit}}",
+      "losesApprove": "{{name}} loses approve on {{module}}",
+      "limitDown": "{{name}} loses approve on {{module}} above {{limit}} (was {{was}})",
+      "limitUp": "{{name}} may approve on {{module}} up to {{limit}} (was {{was}})",
+      "limitNone": "{{name}} may approve on {{module}} with no limit (was {{was}})",
+      "gainsAdmin": "{{name}} may now administer {{module}}",
+      "losesAdmin": "{{name}} no longer administers {{module}}"
+    },
+    "whoTitle": "What can this person do?",
+    "whoLead": "Pick a person to see their rights per module, from their role. View as opens the demo through their eyes.",
+    "whoLbl": "Person",
+    "viewAs": "View as {{name}}",
+    "noSignIn": "This person has no demo sign-in, so View as is not available."
+  },
+  "pkg": {
+    "title": "Service packages",
+    "lead": "What each client buys from the firm: a base package and add-ons. The client view shows only the modules in the package, the client setup offers only its connectors, and billing uses its monthly fee.",
+    "name": {
+      "basic": "Basic bookkeeping",
+      "plus": "Bookkeeping plus",
+      "payroll": "Payroll",
+      "reminders": "Payment reminders",
+      "portal": "Client portal",
+      "group": "Group reporting"
+    },
+    "kindBase": "Base package",
+    "kindAddon": "Add-on",
+    "perMonth": "{{fee}} / month",
+    "clients_one": "{{count}} client",
+    "clients_other": "{{count}} clients",
+    "kClients": "Clients with a package in force",
+    "kFees": "Monthly fees now",
+    "kWaiting": "Changes waiting for their date",
+    "billing": "Made-up fees, without VAT. The firm's billing charges each client this monthly fee.",
+    "perClient": "Per client",
+    "since": "Client since {{start}} · this package since {{since}}",
+    "starts": "Starts on {{start}}",
+    "next": "From {{date}}",
+    "change": "Change package",
+    "base": "Base package",
+    "addons": "Add-ons",
+    "from": "Effective from",
+    "fxFee": "Monthly fee: {{before}} → {{after}}",
+    "fxGain": "The client view shows {{module}}",
+    "fxLose": "The client view no longer shows {{module}}",
+    "simulated": "Simulated: nothing is sent to the client and no invoice is made; the change is written to the system audit log.",
+    "saved": "Package of {{client}} changed from {{date}}: written to the system audit log.",
+    "savedLater": "Package of {{client}} changes on {{date}}; until then the current one applies.",
+    "errDate": "Date not accepted: you entered “{{got}}”; expected a date such as 2026-12-01.",
+    "errBefore": "Date not accepted: you entered {{got}}; expected {{min}} or later, the client's start date.",
+    "errSame": "Not saved: on {{got}} the client already has this package; expected a different base package or add-on.",
+    "denied": "Only the super administrator and partners change packages. You are signed in as {{role}}.",
+    "fromShort": "from {{date}}"
   }
 }

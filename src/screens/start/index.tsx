@@ -7,6 +7,7 @@ import {
   ADMIN_PERSON, CLIENT_PEOPLE, CLIENT_ROLES, COMPANIES, FIRM_NAME, FIRM_PEOPLE, FIRM_ROLES, actingWho, landingOf, signIn, useSession,
   type CompanyId, type Who,
 } from "@/lib/session";
+import { MODULES, matrixNow, permRoleOf, useAdminDecisions, visibleModules } from "@/lib/permissions";
 import { DemoNotice } from "@/shell/DemoNotice";
 import { useWhoText } from "@/shell/SessionChip";
 import "./style.css";
@@ -27,6 +28,8 @@ export function StartScreen() {
   const now = actingWho(session);
   const [open, setOpen] = useState<Card | null>(null);
   const [company, setCompany] = useState<CompanyId>(now?.side === "client" ? now.company : "c1");
+  // The roles offered and what each may see come from the shared roles and rights (#115), with the admin's changes.
+  const matrix = matrixNow(useAdminDecisions());
 
   const go = (w: Who) => { signIn(w); nav(landingOf(w)); };
   const head = (c: Card, title: string, sub: string, logo: string) => (
@@ -40,6 +43,7 @@ export function StartScreen() {
     <li key={key}>
       <button type="button" className="st-person" onClick={() => go(w)} data-person={key}>
         <strong>{tx(w.name)}</strong><small>{role} · {hint}</small>
+        <small className="st-areas" data-areas={visibleModules(matrix, permRoleOf(w)).length}>{t("areas", { count: visibleModules(matrix, permRoleOf(w)).length, total: MODULES.length })}</small>
       </button>
     </li>
   );

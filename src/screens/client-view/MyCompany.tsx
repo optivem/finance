@@ -9,6 +9,7 @@ import { clientById } from "@/lib/clients";
 import { connViews, TRANSLATED_SYSTEMS, type ConnStatus } from "@/lib/connectors";
 import { CLIENT_PEOPLE, actingWho, useSession, type CompanyId } from "@/lib/session";
 import { usersNow, userKey, type UserChange } from "@/lib/users";
+import { matrixNow, may } from "@/lib/permissions";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { UsersPanel, type UserEdit } from "@/screens/admin/Users";
 import "@/screens/admin/style.css";
@@ -34,7 +35,8 @@ export function MyCompany({ dto, cv }: { dto: AdminDto; cv: ClientViewDto }) {
   const client = clientById(company);
   const style = { "--cv-accent": cv.data.FIRM.accent, "--cv-accent-dark": cv.data.FIRM.accentDark } as CSSProperties;
 
-  if (signed && signed.role !== "admin") {
+  // Only a role that administers users in the shared matrix (#115) gets this page.
+  if (signed && !may(matrixNow(decisions as Record<string, unknown>), `client-${signed.role}`, "users", "administer")) {
     return (
       <main className="cv">
         <h1 className="page-title">{t("company.title")}</h1>

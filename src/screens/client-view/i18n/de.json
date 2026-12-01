@@ -34,7 +34,8 @@
   },
   "bills": {
     "thanks": "Vielen Dank. Ihre Buchhalterin plant die Zahlung ein.",
-    "ok": "Zahlung freigegeben"
+    "ok": "Zahlung freigegeben",
+    "overLimit": "{{amount}} liegt über Ihrem Freigabelimit von {{limit}}; der Inhaber Ihres Unternehmens gibt frei."
   },
   "upload": {
     "title": "Beleg senden",
@@ -178,8 +179,8 @@
   "leadClient": "Die Seite Ihres Unternehmens bei Ihrer Kanzlei: was noch von Ihnen gebraucht wird, Ihre Zahlen in einfachen Worten und Ihre Nachrichten.",
   "roleNote": "Sie sind angemeldet als {{role}} von {{company}}",
   "locked": {
-    "title": "Zahlen, Freigaben und säumige Kunden",
-    "text": "Diese sind für Inhaber und CFO Ihres Unternehmens."
+    "title": "Nicht für Ihre Rolle",
+    "text": "Ihre Rolle umfasst nicht: {{list}}."
   },
   "company": {
     "open": "Mein Unternehmen: Nutzer, Systeme, Angaben",
@@ -204,5 +205,19 @@
       "quarterly": "Vierteljährlich"
     },
     "madeUp": "Erfundene Angaben: keine echten Registernummern."
+  },
+  "sec": {
+    "numbers": "Zahlen",
+    "approvals": "Rechnungen zur Freigabe",
+    "late": "Säumige Kunden",
+    "messages": "Nachrichten",
+    "upload": "Uploads"
+  },
+  "pkg": {
+    "title": "Ihr Paket",
+    "inPkg": "Enthalten",
+    "more": "Nicht in Ihrem Paket",
+    "avail": "{{module}}: verfügbar mit {{pkg}}",
+    "note": "Ihre Kanzlei legt das Paket fest; fragen Sie sie, wenn Sie mehr brauchen."
   }
 }

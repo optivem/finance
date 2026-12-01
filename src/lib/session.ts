@@ -3,14 +3,16 @@
 // Every person is made up. The super administrator (#89) can "view as" any user; that adds `viewingAs` and a banner.
 import { useSyncExternalStore } from "react";
 import { setRole, type Role } from "@/screens/roles/roles";
+import { SIGNIN_CLIENT_ROLES, SIGNIN_FIRM_ROLES } from "./permissions";
 
 export const SIGNIN_KEY = "demo-signin";
 /** The made-up accounting firm that runs the system (also the client view's branding, #83). */
 export const FIRM_NAME = "Lastavica Konto";
 
-export const FIRM_ROLES = ["accountant", "reviewer", "partner", "cfo"] as const;
+/** The sign-in roles come from the one definition of roles and rights (src/lib/permissions.ts, #115). */
+export const FIRM_ROLES = SIGNIN_FIRM_ROLES;
 export type FirmRole = (typeof FIRM_ROLES)[number];
-export const CLIENT_ROLES = ["admin", "cfo", "user"] as const;
+export const CLIENT_ROLES = SIGNIN_CLIENT_ROLES;
 export type ClientRole = (typeof CLIENT_ROLES)[number];
 /** The three client companies a client can sign in for (ids from src/lib/clients.ts). */
 export const COMPANIES = ["c1", "c3", "c5"] as const;

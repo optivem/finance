@@ -38,5 +38,7 @@
       "user": "tâches et envois"
     },
     "admin": "utilisateurs, clients, connexions, journal"
-  }
+  },
+  "areas_one": "Accès à {{count}} domaine sur {{total}}",
+  "areas_other": "Accès à {{count}} domaines sur {{total}}"
 }

@@ -17,6 +17,12 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { UsersPanel, type UserEdit } from "./Users";
 import { systemLog, type SysRow } from "./logic";
+import { matrixNow, type PermRole } from "@/lib/permissions";
+import { OrganisationTab } from "./Organisation";
+import { PermissionsTab } from "./Permissions";
+import { PackagesTab } from "./Packages";
+import { peopleNow, type Person } from "./org";
+import { roleText } from "./words";
 import "./style.css";
 
 const TONE: Record<ConnStatus, string> = { ok: "approved", warning: "warn", error: "rejected", paused: "" };
@@ -38,9 +44,20 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   const sysName = (s: string) => ((TRANSLATED_SYSTEMS as readonly string[]).includes(s) ? t(`conn.sys.${s}`) : s);
   const cname = (c: string) => (isAnyClient(c) ? tx(clientName(c)) : c);
 
-  /** Stores one change and its log line. */
-  const put = (key: string, value: unknown, entry: Omit<AdminLogRow, "at" | "by">) =>
-    update((s) => ({ ...s, decisions: { ...s.decisions, [key]: value }, log: [{ at: new Date(), by: me, ...entry }, ...s.log] }));
+  /** Stores one change and its log line; a null key logs only (a refused change). */
+  const put = (key: string | null, value: unknown, entry: Omit<AdminLogRow, "at" | "by">) =>
+    update((s) => ({ ...s, decisions: key === null ? s.decisions : { ...s.decisions, [key]: value }, log: [{ at: new Date(), by: me, ...entry }, ...s.log] }));
+
+  // ---- Organisation, permissions and packages (#115, #112) ----
+  const matrix = matrixNow(decisions);
+  const people = peopleNow(users, decisions);
+  const num = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
+  const words = { t, money: (n: number) => `${num(n)} RSD` };
+  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const viewPerson = (p: Person) => { if (p.user) viewAs(p.user); };
+  const orgTab = () => <OrganisationTab people={people} decisions={decisions} matrix={matrix} put={put} words={words} />;
+  const permTab = () => <PermissionsTab matrix={matrix} people={people} put={put} onViewAs={viewPerson} words={words} />;
+  const pkgTab = () => <PackagesTab decisions={decisions} put={put} who={session?.who ?? null} money={words.money} day={day} />;
 
   // ---- Users ----
   const onEdit = (e: UserEdit) => {
@@ -245,6 +262,23 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
     if (e.action === "switchedCompany") return cname(e.subject.includes(":") ? e.subject.split(":")[1] : e.subject);
     if (e.action === "viewAs" || e.action === "viewAsEnd") { const [n, w] = e.subject.split("|"); return `${tx(n)} · ${whoWords(w ?? "")}`; }
     if (e.action === "roleChanged" && e.detail) { const [a, b] = e.detail.split(">"); return `${tx(e.subject)}: ${t(`role.${a}`)} → ${t(`role.${b}`)}`; }
+    if ((e.action === "permChanged" || e.action === "permRefused") && e.detail) {
+      const [r, m] = e.subject.split("|");
+      const lv = (x: string) => { const [l, n] = x.split("@"); return `${t(`perm.level.${l}`)}${n ? ` ${t("perm.upTo", { limit: words.money(+n) })}` : ""}`; };
+      const [a, b] = e.detail.split(">");
+      return `${roleText(t, r as PermRole)} · ${t(`perm.mod.${m}`)}: ${lv(a)} → ${lv(b ?? "")}`;
+    }
+    if (e.action === "teamChanged" && e.detail) {
+      const [a, b] = e.detail.split(">");
+      const tm = (x: string) => (x ? t(`org.teams.${x}`) : t("org.noTeam"));
+      return `${tx(e.subject)}: ${tm(a)} → ${tm(b ?? "")}`;
+    }
+    if (e.action === "packageChanged" && e.detail) {
+      const [ab, from] = e.detail.split("@");
+      const [a, b] = ab.split(">");
+      const names = (x: string) => (x ?? "").split("+").filter(Boolean).map((id) => t(`pkg.name.${id}`)).join(" + ");
+      return `${cname(e.subject)}: ${names(a)} → ${names(b)} · ${t("pkg.fromShort", { date: from ? day(from) : "" })}`;
+    }
     if (e.action === "invited") return `${tx(e.subject)} · ${t(`role.${e.detail}`)}`;
     if (e.action === "retried" || e.action === "paused" || e.action === "resumed") {
       const [c, sys] = e.subject.split("|");
@@ -254,7 +288,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   }
 
   const labels = t("tabs", { returnObjects: true }) as string[];
-  const steps = [usersTab, clientsTab, connTab, logTab].map((render, i) => ({ label: labels[i], render }));
+  const steps = [usersTab, clientsTab, connTab, logTab, orgTab, permTab, pkgTab].map((render, i) => ({ label: labels[i], render }));
   return <ModulePage title={t("title")} steps={steps} />;
 }
 

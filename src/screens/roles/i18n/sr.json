@@ -29,7 +29,7 @@
     "export": "Izvoz"
   },
   "desc": {
-    "owner": "Vodi agenciju. Sme sve, bez limita po plaćanju.",
+    "owner": "Vodi agenciju. Odobrava sve bez limita po plaćanju, a sam ne knjiži (razdvajanje dužnosti).",
     "accountant": "Priprema i knjiži stavke i ispravlja PDV šifre. Ne sme da pusti plaćanje; to radi odobravalac.",
     "approver": "Pušta plaćanja do limita. Iznad limita mora da potpiše i drugi odobravalac.",
     "advisor": "Može sve da pregleda, ali ništa ne može da menja.",
@@ -42,5 +42,7 @@
   "upTo": "Do {{limit}} RSD po plaćanju",
   "second": "iznad toga, drugi odobravalac",
   "role": "Uloga",
-  "tryAs": "Probajte kao"
+  "tryAs": "Probajte kao",
+  "fromMatrix": "Ova ovlašćenja se čitaju iz matrice uloga i ovlašćenja glavnog administratora; promena tamo se vidi ovde.",
+  "openMatrix": "Otvori matricu ovlašćenja"
 }

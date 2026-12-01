@@ -34,7 +34,8 @@
   },
   "bills": {
     "thanks": "Merci. Votre comptable va programmer le paiement.",
-    "ok": "Paiement accepté"
+    "ok": "Paiement accepté",
+    "overLimit": "{{amount}} dépasse votre plafond de validation de {{limit}} ; le gérant de votre entreprise la valide."
   },
   "upload": {
     "title": "Envoyer un document",
@@ -178,8 +179,8 @@
   "leadClient": "La page de votre entreprise avec votre comptable : ce qu’il attend encore de vous, vos chiffres en mots simples et vos messages.",
   "roleNote": "Vous êtes connecté en tant que {{role}} de {{company}}",
   "locked": {
-    "title": "Chiffres, validations et clients en retard",
-    "text": "Ils sont réservés au gérant et au DAF de votre entreprise."
+    "title": "Pas pour votre rôle",
+    "text": "Votre rôle ne comprend pas : {{list}}."
   },
   "company": {
     "open": "Mon entreprise : utilisateurs, systèmes, informations",
@@ -204,5 +205,19 @@
       "quarterly": "Trimestrielle"
     },
     "madeUp": "Informations inventées : aucun vrai numéro d’immatriculation."
+  },
+  "sec": {
+    "numbers": "Chiffres",
+    "approvals": "Factures à valider",
+    "late": "Clients en retard",
+    "messages": "Messages",
+    "upload": "Envois"
+  },
+  "pkg": {
+    "title": "Votre forfait",
+    "inPkg": "Inclus",
+    "more": "Hors de votre forfait",
+    "avail": "{{module}} : disponible avec {{pkg}}",
+    "note": "Votre cabinet comptable fixe le forfait ; demandez-lui si vous avez besoin de plus."
   }
 }

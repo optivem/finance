@@ -5,7 +5,10 @@
     "Nutzer",
     "Mandanten",
     "Konnektoren",
-    "System-Protokoll"
+    "System-Protokoll",
+    "Organigramm",
+    "Berechtigungen",
+    "Pakete"
   ],
   "users": {
     "title": "Nutzer",
@@ -46,7 +49,8 @@
     "cfo": "CFO (Kanzlei)",
     "client-admin": "Mandanten-Admin",
     "client-cfo": "CFO (Mandant)",
-    "client-user": "Mandanten-Nutzer"
+    "client-user": "Mandanten-Nutzer",
+    "manager": "Manager"
   },
   "said": {
     "invited": "{{name}} wurde eingeladen.",
@@ -170,6 +174,169 @@
     "replied": "Geantwortet",
     "done": "Abgelegt",
     "switched": "Unternehmen gewechselt",
-    "other": "Änderung"
+    "other": "Änderung",
+    "permChanged": "Berechtigung geändert",
+    "permRefused": "Änderung abgelehnt",
+    "teamChanged": "Team geändert",
+    "packageChanged": "Paket geändert"
+  },
+  "org": {
+    "title": "Organigramm",
+    "lead": "Wer ist wer in der Kanzlei und bei jedem Mandanten. Partner führen die Manager, Manager führen die Teams, und jedes Team betreut seine Mandanten. Ändern Sie die Rolle oder das Team einer Person, um zu sehen, was es an ihren Rechten ändert.",
+    "kStaff": "Mitarbeitende der Kanzlei",
+    "kTeams": "Teams",
+    "kNoSignIn": "Im Organigramm ohne Demo-Anmeldung",
+    "partnerBranch": "Partner: {{name}}",
+    "managerBranch": "Manager: {{name}}",
+    "teams": {
+      "t1": "Buchhaltungsteam 1",
+      "t2": "Buchhaltungsteam 2",
+      "payroll": "Lohnteam",
+      "onboarding": "Onboarding-Team"
+    },
+    "members_one": "{{count}} Person",
+    "members_other": "{{count}} Personen",
+    "clients": "Mandanten",
+    "noClients": "keine Mandanten",
+    "empty": "Noch niemand in diesem Team.",
+    "staff": "Kanzleiweit: Finanzen und Systemverwaltung",
+    "change": "Rolle oder Team ändern",
+    "team": "Team",
+    "noTeam": "Kein Team",
+    "saved": "Für {{name}} gespeichert und im System-Protokoll vermerkt.",
+    "fxTeam": "{{name}} wechselt zu {{team}} und betreut: {{clients}}",
+    "fxNoTeam": "{{name}} verlässt das Team und betreut keine Mandanten",
+    "clientsTitle": "Personen bei den Mandanten",
+    "clientsLead": "Inhaber (Mandanten-Admin), CFO und Büroassistenz jedes Mandanten. Ihre Rechte kommen aus den Mandantenrollen der Berechtigungsmatrix."
+  },
+  "perm": {
+    "title": "Rollen und Berechtigungen",
+    "lead": "Eine Matrix für die ganze Demo: Zeilen sind Rollen, Spalten sind Module, und jede Zelle sagt, was die Rolle darf. Die Rollenseite, die Anmeldung und die Mandantenansicht lesen sie, eine Änderung hier ändert also, was diese Rolle sieht.",
+    "howTo": "Tippen Sie auf eine Zelle, um sie zu ändern. Freigabezellen von Modulen mit Beträgen haben ein Limit pro Vorgang.",
+    "legend": "– keine · ◯ ansehen · ✎ bearbeiten (vorbereiten) · ✓ freigeben · ★ verwalten (vorbereiten, freigeben und Einstellungen)",
+    "roleCol": "Rolle",
+    "side": {
+      "firm": "Kanzlei",
+      "client": "Mandant"
+    },
+    "role": {
+      "partner": "Partner",
+      "manager": "Manager",
+      "accountant": "Buchhalter",
+      "reviewer": "Prüfer",
+      "cfo": "CFO (Kanzlei)",
+      "admin": "Super-Administrator",
+      "client-admin": "Inhaber (Mandanten-Admin)",
+      "client-cfo": "CFO (Mandant)",
+      "client-user": "Büroassistenz (Mandanten-Nutzer)"
+    },
+    "mod": {
+      "bookkeeping": "Buchhaltung",
+      "vat": "USt und SEF",
+      "documents": "Belege",
+      "supplierInvoices": "Eingangsrechnungen",
+      "payments": "Zahlungen und Bank",
+      "reports": "Berichte und Zahlen",
+      "payroll": "Lohn",
+      "reminders": "Zahlungserinnerungen",
+      "portal": "Mandantenportal: Nachrichten",
+      "group": "Konzernberichte",
+      "users": "Nutzer und Einstellungen"
+    },
+    "level": {
+      "none": "Keine",
+      "view": "Ansehen",
+      "edit": "Bearbeiten",
+      "approve": "Freigeben",
+      "administer": "Verwalten"
+    },
+    "levelHelp": {
+      "none": "Kein Zugriff: das Modul ist ausgeblendet.",
+      "view": "Darf ansehen, ändert nichts.",
+      "edit": "Bereitet vor: bucht, erfasst und legt an. Darf nicht freigeben.",
+      "approve": "Gibt frei, was andere vorbereitet haben, bis zum Limit. Darf nicht vorbereiten.",
+      "administer": "Bereitet vor, gibt frei und ändert die Einstellungen."
+    },
+    "levelLbl": "Recht",
+    "limitLbl": "Freigabelimit pro Vorgang (RSD)",
+    "noLimit": "kein Limit",
+    "upTo": "bis {{limit}}",
+    "now": "Jetzt: {{level}}",
+    "preview": "Was sich ändert",
+    "noChange": "Noch keine Änderung: wählen Sie ein anderes Recht oder Limit.",
+    "nobody": "Niemand hat derzeit die Rolle {{role}}; die Änderung gilt für alle, die sie später erhalten.",
+    "apply": "Übernehmen (simuliert)",
+    "cancel": "Abbrechen",
+    "simulated": "Simuliert: die Änderung bleibt in diesem Browser und wird im System-Protokoll vermerkt.",
+    "saved": "{{role}} · {{module}} geändert und im System-Protokoll vermerkt.",
+    "errLimit": "Limit nicht angenommen: Sie haben „{{got}}“ eingegeben; erwartet wird ein ganzer Betrag in RSD, etwa 500000, oder nichts für kein Limit.",
+    "sodNone": "Keine Konflikte der Funktionstrennung: niemand bereitet Zahlungen, Eingangsrechnungen oder Buchungen vor und gibt sie zugleich frei.",
+    "sod": {
+      "text": "Funktionstrennung: gesehen {{role}} mit „{{level}}“ bei {{module}}, damit könnte dieselbe Person {{duty}}; erwartet werden dafür zwei verschiedene Rollen: wählen Sie Bearbeiten oder Freigeben. Nicht gespeichert; der Versuch wird protokolliert.",
+      "duty": {
+        "payment": "eine Zahlung vorbereiten und freigeben",
+        "supplier": "eine Eingangsrechnung anlegen und freigeben",
+        "journal": "eine Buchung erfassen und freigeben"
+      }
+    },
+    "fx": {
+      "gainsAccess": "{{name}} erhält Zugriff auf {{module}}",
+      "losesAccess": "{{name}} verliert den Zugriff auf {{module}}",
+      "gainsEdit": "{{name}} darf jetzt in {{module}} vorbereiten",
+      "losesEdit": "{{name}} darf in {{module}} nicht mehr vorbereiten",
+      "gainsApprove": "{{name}} darf jetzt in {{module}} freigeben",
+      "gainsApproveUpTo": "{{name}} darf jetzt in {{module}} bis {{limit}} freigeben",
+      "losesApprove": "{{name}} verliert die Freigabe in {{module}}",
+      "limitDown": "{{name}} verliert die Freigabe in {{module}} über {{limit}} (bisher {{was}})",
+      "limitUp": "{{name}} darf in {{module}} bis {{limit}} freigeben (bisher {{was}})",
+      "limitNone": "{{name}} darf in {{module}} ohne Limit freigeben (bisher {{was}})",
+      "gainsAdmin": "{{name}} darf jetzt {{module}} verwalten",
+      "losesAdmin": "{{name}} verwaltet {{module}} nicht mehr"
+    },
+    "whoTitle": "Was darf diese Person?",
+    "whoLead": "Wählen Sie eine Person, um ihre Rechte pro Modul aus ihrer Rolle zu sehen. „Ansehen als“ öffnet die Demo mit ihren Augen.",
+    "whoLbl": "Person",
+    "viewAs": "Ansehen als {{name}}",
+    "noSignIn": "Diese Person hat keine Demo-Anmeldung, daher ist „Ansehen als“ nicht möglich."
+  },
+  "pkg": {
+    "title": "Leistungspakete",
+    "lead": "Was jeder Mandant bei der Kanzlei bezieht: ein Basispaket und Zusatzleistungen. Die Mandantenansicht zeigt nur die Module des Pakets, die Mandanteneinrichtung bietet nur seine Konnektoren an, und die Abrechnung verwendet seine Monatsgebühr.",
+    "name": {
+      "basic": "Basis-Buchhaltung",
+      "plus": "Buchhaltung plus",
+      "payroll": "Lohn",
+      "reminders": "Zahlungserinnerungen",
+      "portal": "Mandantenportal",
+      "group": "Konzernberichte"
+    },
+    "kindBase": "Basispaket",
+    "kindAddon": "Zusatzleistung",
+    "perMonth": "{{fee}} / Monat",
+    "clients_one": "{{count}} Mandant",
+    "clients_other": "{{count}} Mandanten",
+    "kClients": "Mandanten mit gültigem Paket",
+    "kFees": "Monatsgebühren jetzt",
+    "kWaiting": "Änderungen, die auf ihr Datum warten",
+    "billing": "Erfundene Gebühren, ohne USt. Die Abrechnung der Kanzlei stellt jedem Mandanten diese Monatsgebühr in Rechnung.",
+    "perClient": "Pro Mandant",
+    "since": "Mandant seit {{start}} · dieses Paket seit {{since}}",
+    "starts": "Beginnt am {{start}}",
+    "next": "Ab {{date}}",
+    "change": "Paket ändern",
+    "base": "Basispaket",
+    "addons": "Zusatzleistungen",
+    "from": "Gültig ab",
+    "fxFee": "Monatsgebühr: {{before}} → {{after}}",
+    "fxGain": "Die Mandantenansicht zeigt {{module}}",
+    "fxLose": "Die Mandantenansicht zeigt {{module}} nicht mehr",
+    "simulated": "Simuliert: nichts geht an den Mandanten und keine Rechnung wird erstellt; die Änderung wird im System-Protokoll vermerkt.",
+    "saved": "Paket von {{client}} ab {{date}} geändert und im System-Protokoll vermerkt.",
+    "savedLater": "Paket von {{client}} ändert sich am {{date}}; bis dahin gilt das bisherige.",
+    "errDate": "Datum nicht angenommen: Sie haben „{{got}}“ eingegeben; erwartet wird ein Datum wie 2026-12-01.",
+    "errBefore": "Datum nicht angenommen: Sie haben {{got}} eingegeben; erwartet wird {{min}} oder später, der Beginn des Mandats.",
+    "errSame": "Nicht gespeichert: am {{got}} hat der Mandant bereits dieses Paket; erwartet wird ein anderes Basispaket oder eine andere Zusatzleistung.",
+    "denied": "Nur der Super-Administrator und die Partner ändern Pakete. Sie sind angemeldet als {{role}}.",
+    "fromShort": "ab {{date}}"
   }
 }

@@ -7,7 +7,9 @@ import { NEW_CLIENTS, clientById, clientName, isNewClient, type NewClientId } fr
 import { CLIENT_PEOPLE, actingWho, isCompany, logCompanySwitch, useSession, type ClientRole, type CompanyId } from "@/lib/session";
 import { MyCompany } from "./MyCompany";
 import { api } from "@/lib/api";
-import type { ClientViewDto, OnbDto, ReminderDto } from "@/lib/contracts";
+import type { AdminDto, ClientViewDto, OnbDto, ReminderDto } from "@/lib/contracts";
+import { matrixNow, may, type ModuleId, type PermRole } from "@/lib/permissions";
+import { includes, packageOf, packageWith } from "@/lib/packages";
 import { clientRequests, inOnboarding } from "@/screens/client-onboarding/logic";
 import { filingDeadline, rulesFor } from "@/lib/country-rules";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -23,16 +25,17 @@ import {
 } from "./logic";
 import "./style.css";
 
+/** The modules a client sees in the client view, in the order of its "Your package" card. */
+const CLIENT_MODULES: ModuleId[] = ["documents", "reports", "supplierInvoices", "payments", "reminders", "portal", "payroll", "group"];
 const REM_TONE: Record<string, string> = { wait: "warn", ok: "approved", sent: "approved", held: "", plan: "", dispute: "rejected", grace: "" };
 
-function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; onb: OnbDto }) {
+function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderDto; onb: OnbDto; adm: AdminDto }) {
   const { t } = useTranslation("client-view");
   // Who is looking (#88): a client sees only their own company and only what their role allows; the firm and a visitor
   // who has not signed in can switch the company and see both sides.
   const who = actingWho(useSession());
   const signedClient = who?.side === "client" ? who : null;
   const role: ClientRole = signedClient?.role ?? "admin";
-  const sees = { numbers: role !== "user", approvals: role !== "user", late: role !== "user", allMessages: role !== "user" };
   const { locale, tx } = useTx();
   const store = useDecisionStore<Dec, LogRow, Extra>({ saved: dto.state, save: api.clientView.save });
   const { decisions: decs, log, update } = store;
@@ -52,20 +55,44 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
   const [req, setReq] = useState<string>(V.requests[0].id);
   const reqOk = req === "other" || V.requests.some((r) => r.id === req) ? req : V.requests[0].id;
   const contact = signedClient?.name ?? CLIENT_PEOPLE[company].admin;
+  // What the client sees follows the role's rights in the shared matrix (#115, with the super administrator's changes)
+  // and the modules of the company's package (#112). Without a sign-in the view shows the client admin's view.
+  const admDecs = adm.state?.decisions as Record<string, unknown> | undefined;
+  const matrix = matrixNow(admDecs);
+  const permRole: PermRole = `client-${role}`;
+  const pkg = packageOf(company, admDecs);
+  const inPkg = (m: ModuleId) => includes(pkg, m);
+  const can = (m: ModuleId, a: "view" | "edit" | "approve" | "administer", amount?: number) => may(matrix, permRole, m, a, amount);
+  const sees = {
+    upload: inPkg("documents") && can("documents", "edit"),
+    numbers: inPkg("reports") && can("reports", "view"),
+    approvals: inPkg("supplierInvoices") && can("supplierInvoices", "approve"),
+    late: inPkg("reminders") && can("reminders", "view"),
+    lateApprove: inPkg("reminders") && can("reminders", "approve"),
+    messages: inPkg("portal") && can("portal", "view"),
+    allMessages: can("bookkeeping", "view"),
+    company: can("users", "administer"),
+  };
+  /** Sections of the package that the role does not include, named for the "Not for your role" card. */
+  const roleHidden = ([["numbers", "reports"], ["approvals", "supplierInvoices"], ["late", "reminders"], ["messages", "portal"], ["upload", "documents"]] as const)
+    .filter(([k, m]) => inPkg(m) && !sees[k]).map(([k]) => t(`sec.${k}`));
 
   const client = clientById(CO);
   const accountant = client.work.who;
   const rows = clientReminders(rem);
   const allTodo = todo(decs, rows);
   // A client user (office assistant) sees only the documents and the questions asked of them.
-  const todoNow = sees.approvals ? allTodo : (() => {
-    const questions = allTodo.questions.filter((th) => th.q.toUser);
-    return { ...allTodo, questions, bills: [], reminders: [], total: allTodo.missing.reduce((n, m) => n + m.left, 0) + questions.length };
+  const todoNow = (() => {
+    const missing = sees.upload ? allTodo.missing : [];
+    const questions = !sees.messages ? [] : sees.allMessages ? allTodo.questions : allTodo.questions.filter((th) => th.q.toUser);
+    const bills = sees.approvals ? allTodo.bills : [];
+    const reminders = sees.lateApprove ? allTodo.reminders : [];
+    return { missing, questions, bills, reminders, total: missing.reduce((n, m) => n + m.left, 0) + questions.length + bills.length + reminders.length };
   })();
   const invoices = new Set(rows.map((r) => r.inv.id));
   const box = inbox(decs, invoices);
   const fresh = box.filter((i) => !i.done).length;
-  const thr = threads(decs).filter((th) => sees.allMessages || th.q.toUser);
+  const thr = sees.messages ? threads(decs).filter((th) => sees.allMessages || th.q.toUser) : [];
 
   // ---- Formatting ----
   const num = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
@@ -179,7 +206,7 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
         </header>
         <p className="cv-hello"><b>{t("hello", { name: tx(contact.split(" ")[0]) })}</b> {todoNow.total ? t("todoCount", { count: todoNow.total }) : t("allClear")}</p>
         {signedClient && <p className="cv-role small" data-cv-role={role}>{t("roleNote", { role: t(`common:access.clientRole.${role}`), company: tx(client.name) })}</p>}
-        {role === "admin" && <p className="cv-mine"><Link className="cv-btn cv-link" to="/client-view/company/" data-my-company>{t("company.open")}</Link></p>}
+        {sees.company && <p className="cv-mine"><Link className="cv-btn cv-link" to="/client-view/company/" data-my-company>{t("company.open")}</Link></p>}
 
         <section className="card cv-sec" id="cv-todo" aria-labelledby="cv-todo-h">
           <h3 id="cv-todo-h">{t("todoTitle")}</h3>
@@ -200,7 +227,9 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
             {todoNow.bills.map((b) => (
               <li key={b.id} className="cv-item" data-todo="bill" data-bill={b.id}>
                 <p>{t("todo.bill", { supplier: tx(b.supplier), amount: rsd(b.amount), due: day(b.due) })}</p>
-                <Button className="cv-btn cv-main" onClick={() => approveBill(b.id)}>{t("common:actions.approve")}</Button>
+                {can("supplierInvoices", "approve", b.amount)
+                  ? <Button className="cv-btn cv-main" onClick={() => approveBill(b.id)}>{t("common:actions.approve")}</Button>
+                  : <p className="small cv-over" data-over-limit>{t("bills.overLimit", { amount: rsd(b.amount), limit: rsd(matrix[permRole].supplierInvoices.limit ?? 0) })}</p>}
               </li>
             ))}
             {todoNow.reminders.length > 0 && (
@@ -222,7 +251,7 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
           )}
         </section>
 
-        <section className="card cv-sec" id="cv-upload" aria-labelledby="cv-upload-h">
+        {sees.upload && <section className="card cv-sec" id="cv-upload" aria-labelledby="cv-upload-h" data-sec="upload">
           <h3 id="cv-upload-h">{t("upload.title")}</h3>
           <p className="muted small">{t("upload.lead")}</p>
           <div className="cv-field">
@@ -242,12 +271,12 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
               </ul>
             </>
           )}
-        </section>
+        </section>}
 
-        {!sees.numbers && (
+        {roleHidden.length > 0 && (
           <section className="card cv-sec cv-locked" aria-labelledby="cv-lock-h" data-locked>
             <h3 id="cv-lock-h">{t("locked.title")}</h3>
-            <p className="muted">{t("locked.text")} <b>{t("common:access.noAccess")}</b></p>
+            <p className="muted">{t("locked.text", { list: roleHidden.join(", ") })} <b>{t("common:access.noAccess")}</b></p>
           </section>
         )}
         {sees.numbers && <section className="card cv-sec" aria-labelledby="cv-num-h" data-sec="numbers">
@@ -273,24 +302,44 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
                   <p><strong>{cust(r)}</strong> · <b className="cv-amt">{money(r.inv.amount, r.inv.cur)}</b></p>
                   <p className="small">{t("late.days", { count: r.days })} · {t(`late.stage.${r.stage ?? "friendly"}`)}</p>
                   <p><span className={`tag ${REM_TONE[st]}`}>{t(`late.status.${st}`)}</span></p>
-                  {st === "wait" && <Button className="cv-btn cv-main" onClick={() => approveRem(r)}>{t("late.approve")}</Button>}
-                  {st === "ok" && <Button variant="link" onClick={() => undoRem(r)}>{t("common:template.undo")}</Button>}
+                  {st === "wait" && sees.lateApprove && <Button className="cv-btn cv-main" onClick={() => approveRem(r)}>{t("late.approve")}</Button>}
+                  {st === "ok" && sees.lateApprove && <Button variant="link" onClick={() => undoRem(r)}>{t("common:template.undo")}</Button>}
                 </li>
               );
             })}
           </ul>
         </section>}
 
-        <section className="card cv-sec" id="cv-msgs" aria-labelledby="cv-msgs-h">
+        {sees.messages && <section className="card cv-sec" id="cv-msgs" aria-labelledby="cv-msgs-h" data-sec="messages">
           <h3 id="cv-msgs-h">{t("msg.title", { name: tx(accountant) })}</h3>
           {thr.length === 0 && <p className="muted">{t("msg.none")}</p>}
           {thr.map((th) => thread(th, "client"))}
           {!sees.allMessages && <p className="muted small">{t("msg.own")} {t("common:access.noAccess")}</p>}
+        </section>}
+
+        <section className="card cv-sec cv-pkg" aria-labelledby="cv-pkg-h" data-pkg-card={pkg.base}>
+          <h3 id="cv-pkg-h">{t("pkg.title")}</h3>
+          <p data-pkg-name>{[t(`admin:pkg.name.${pkg.base}`), ...pkg.addons.map((a) => t(`admin:pkg.name.${a}`))].join(" + ")}</p>
+          <ul className="cv-chips" aria-label={t("pkg.inPkg")}>
+            {CLIENT_MODULES.filter(inPkg).map((m) => <li key={m} className="tag approved" data-in-pkg={m}>✓ {t(`admin:perm.mod.${m}`)}</li>)}
+          </ul>
+          {CLIENT_MODULES.some((m) => !inPkg(m)) && (
+            <>
+              <h4 className="cv-h4">{t("pkg.more")}</h4>
+              <ul className="cv-plain">
+                {CLIENT_MODULES.filter((m) => !inPkg(m)).map((m) => {
+                  const p = packageWith(m);
+                  return <li key={m} data-not-in-pkg={m}>{t("pkg.avail", { module: t(`admin:perm.mod.${m}`), pkg: p ? t(`admin:pkg.name.${p}`) : "" })}</li>;
+                })}
+              </ul>
+            </>
+          )}
+          <p className="muted small">{t("pkg.note")}</p>
         </section>
 
-        <div className="cv-thumb">
+        {sees.upload && <div className="cv-thumb">
           <Button className="cv-btn cv-main cv-upload-btn" onClick={() => pickFile()}>{t("btn.uploadMain")}</Button>
-        </div>
+        </div>}
         <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only" tabIndex={-1} aria-hidden="true" data-upload onChange={(e) => onFile(e.target.files)} />
       </div>
     );
@@ -467,7 +516,7 @@ function ClientView({ dto, rem, onb }: { dto: ClientViewDto; rem: ReminderDto; o
 }
 
 export default function ClientViewScreen() {
-  const load = () => Promise.all([api.clientView.get(), api.paymentReminders.get(), api.clientOnboarding.get()]);
+  const load = () => Promise.all([api.clientView.get(), api.paymentReminders.get(), api.clientOnboarding.get(), api.admin.get()]);
   const company = <ApiScreen key="company" load={() => Promise.all([api.admin.get(), api.clientView.get()])}>{([adm, cv]) => <MyCompany dto={adm} cv={cv} />}</ApiScreen>;
-  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem, onb]) => <ClientView dto={dto} rem={rem} onb={onb} />}</ApiScreen>, { company });
+  return moduleRoutes("client-view", <ApiScreen load={load}>{([dto, rem, onb, adm]) => <ClientView dto={dto} rem={rem} onb={onb} adm={adm} />}</ApiScreen>, { company });
 }
