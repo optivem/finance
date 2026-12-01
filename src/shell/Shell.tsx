@@ -1,32 +1,33 @@
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AREAS, MODULES } from "@/registry/modules";
 import { screenSlugs } from "@/router-data";
 import { ExplainerDialog, topicForPath } from "./ExplainerDialog";
-import { LangSwitch } from "./LangSwitch";
-import { ThemeToggle } from "./ThemeToggle";
 import { ModuleLink } from "./ModuleLink";
-import { ResetDemoButton } from "./ResetDemoDialog";
+import { UserMenu } from "./UserMenu";
 import { useAutoUpdate } from "@/lib/autoUpdate";
 import { actingWho, useSession } from "@/lib/session";
 import { DemoTag } from "./DemoNotice";
 import { Tour } from "./Tour";
-import { SessionChip, ViewAsBanner } from "./SessionChip";
+import { ViewAsBanner } from "./SessionChip";
 import { ATTENTION, useAttention } from "@/module-template/NeedsAttention";
 import { formatInt } from "@/lib/format";
 import { useTx } from "@/i18n/useTx";
+import { adoptClientParam } from "@/lib/clientChoice";
+import { ClientSwitch, PeriodChip } from "./ClientSwitch";
 
 /** App shell: sidebar by business area on wide screens, top bar + drawer on phones. */
 export function Shell() {
   const { t } = useTranslation();
   const topics = useTranslation("topics").t("items", { returnObjects: true }) as Record<string, unknown>;
-  const { pathname } = useLocation();
+  const { pathname, key: locKey } = useLocation();
   useAutoUpdate();
   const [open, setOpen] = useState(false);
   const [topic, setTopic] = useState<string | null>(() => /^#topics\/([\w-]+)/.exec(location.hash)?.[1] ?? null); // read before the panel clears the hash
   const menuBtn = useRef<HTMLButtonElement>(null);
   const side = useRef<HTMLElement>(null);
+  const bar = useRef<HTMLElement>(null);
   const seg = pathname.split("/").filter(Boolean)[0] ?? "";
   const session = useSession();
   const who = actingWho(session);
@@ -49,6 +50,23 @@ export function Shell() {
   }, []);
 
   useEffect(() => { setOpen(false); }, [pathname]);
+  // The chosen client (#128) stays in the address bar across screens; a link that names a client sets it.
+  useEffect(() => { adoptClientParam(); }, [locKey]);
+  // When the bar wraps, only its first row stays on screen while scrolling (#128, #138): the rows below it scroll away.
+  useLayoutEffect(() => {
+    const el = bar.current;
+    if (!el) return;
+    const measure = () => {
+      const kids = [...el.querySelectorAll<HTMLElement>(":scope > *")].filter((k) => k.offsetHeight > 0);
+      const top = Math.min(...kids.map((k) => k.offsetTop));
+      const first = Math.max(...kids.filter((k) => k.offsetTop < top + 12).map((k) => k.offsetTop + k.offsetHeight));
+      el.style.setProperty("--bar-tail", `${Math.max(0, el.offsetHeight - first - 6)}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape" && open) toggle(false); };
     const size = () => { if (window.innerWidth > 820) setOpen(false); };
@@ -65,24 +83,20 @@ export function Shell() {
   }, []);
 
   const brand = (
-    <Link className="shell-brand" to="/"><span className="shell-logo" aria-hidden="true">€</span><span>{t("app")}</span></Link>
+    <Link className="shell-brand" to="/"><span className="shell-logo" aria-hidden="true">€</span><span className="shell-word">{t("app")}</span></Link>
   );
 
   return (
     <div className={`shell${open ? " open" : ""}${bare ? " bare" : ""}`}>
-      <header className="shell-bar">
+      <header className="shell-bar" ref={bar}>
         <button ref={menuBtn} type="button" className="shell-menu" aria-controls="shellSide" aria-expanded={open} aria-label={t("shell.menu")} onClick={() => toggle(!open)}>☰</button>
         {brand}
-        <div className="shell-sess">
-          <DemoTag />
-          {seg !== "start" && <SessionChip />}
-        </div>
+        <DemoTag />
+        {!bare && !clientNav && <div className="shell-ctx" data-shell-ctx><ClientSwitch /><PeriodChip /></div>}
         <button type="button" className="shell-info" aria-label={t("shell.about")} title={t("shell.about")} onClick={() => setTopic(topicForPath(pathname, Object.keys(topics)))}>
           <i aria-hidden="true">ⓘ</i><span>{t("shell.about")}</span>
         </button>
-        <ResetDemoButton />
-        <ThemeToggle />
-        <LangSwitch />
+        <UserMenu />
       </header>
       <aside className="shell-side" id="shellSide" ref={side}>
         {brand}

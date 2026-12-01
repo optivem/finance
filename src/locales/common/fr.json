@@ -390,5 +390,57 @@
         "text": "Les heures que le cabinet gagne chaque mois et leur valeur, à partir de volumes modifiables. Voilà l’histoire : l’IA fait la routine, les personnes décident."
       }
     }
+  },
+  "stackTable": {
+    "search": "Rechercher par tiers, n° de pièce ou montant",
+    "sortBy": "Trier par",
+    "sortNone": "Ordre par défaut",
+    "asc": {
+      "number": "{{col}} : du plus petit au plus grand",
+      "date": "{{col}} : du plus ancien au plus récent",
+      "text": "{{col}} : de A à Z"
+    },
+    "desc": {
+      "number": "{{col}} : du plus grand au plus petit",
+      "date": "{{col}} : du plus récent au plus ancien",
+      "text": "{{col}} : de Z à A"
+    },
+    "shown": "{{n}} sur {{m}} affichés",
+    "noMatch": "Aucun résultat pour « {{q}} ».",
+    "clear": "Effacer la recherche"
+  },
+  "printDoc": {
+    "button": "Imprimer / Enregistrer en PDF",
+    "client": "Client",
+    "period": "Période",
+    "asOf": "Données au"
+  },
+  "bulk": {
+    "summary": "Vérifiez les {{count}} éléments sélectionnés avant de continuer",
+    "entryEach": "Chacun reçoit sa propre entrée dans le journal d’audit et peut être annulé séparément.",
+    "preview": "Aperçu"
+  },
+  "checks": {
+    "pass": "Réussi",
+    "fail": "Échoué",
+    "review": "À vérifier",
+    "pending": "Pas encore vérifié"
+  },
+  "explainer": {
+    "more": "Plus"
+  },
+  "clientSwitch": {
+    "label": "Client",
+    "all": "Tous les clients",
+    "openWork": "Travail en cours pour {{name}}",
+    "period": "nov. 2026",
+    "open": "ouverte",
+    "locked": "verrouillée",
+    "periodTitle": "Période {{label}} : {{state}}. Ouvrir la clôture mensuelle"
+  },
+  "userMenu": {
+    "open": "Menu du compte : {{name}}",
+    "settings": "Paramètres",
+    "signOut": "Se déconnecter"
   }
 }

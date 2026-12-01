@@ -1,0 +1,23 @@
+/* StackTable sort and search (#127): header buttons, a search box and, on phones, a sort select above the cards. */
+.st-wrap { min-width: 0; }
+.st-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin: 0 0 12px; }
+.st-search, .st-sort-select { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; color: var(--t-muted); font-weight: 600; }
+.st-search { flex: 1 1 260px; max-width: 420px; }
+.st-search input, .st-sort-select select { font: inherit; font-size: 15px; font-weight: 400; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; min-width: 0; max-width: 100%; }
+.st-search input:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
+.st-sort-select { display: none; }
+.st-count { margin: 0 0 10px; color: var(--t-muted); font-size: 13px; white-space: nowrap; }
+th .st-sort { display: inline-flex; align-items: center; gap: 4px; width: 100%; min-height: 40px; min-width: 0; margin: -8px 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; cursor: pointer; }
+th .st-sort:hover { color: var(--t-ink); }
+th.num .st-sort { justify-content: flex-end; }
+th[aria-sort="ascending"] .st-sort, th[aria-sort="descending"] .st-sort { color: var(--t-ink); }
+.st-arrow { font-size: 10px; opacity: .6; }
+th[aria-sort="ascending"] .st-arrow, th[aria-sort="descending"] .st-arrow { opacity: 1; }
+.st-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; color: var(--t-muted); }
+.st-empty p { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .st-sort-select { display: flex; flex: 1 1 100%; }
+  .st-search { flex-basis: 100%; max-width: none; }
+  .st-count { margin: 0; }
+}
+@media print { .st-tools, .st-empty button { display: none !important; } th .st-arrow { display: none; } }

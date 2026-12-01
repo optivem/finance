@@ -224,5 +224,15 @@
       { "q": "Is anything filed or paid?", "a": "No. Approving produces the documents on screen; nothing goes to the Tax Administration or the bank." },
       { "q": "Why is a correction rejected?", "a": "The message shows what was entered and what is expected, for example worked and sick hours together up to the hours fund." }
     ]
+  },
+  "periodName": "November 2026",
+  "csv": {
+    "client": "Client",
+    "period": "Period",
+    "payee": "Payee",
+    "purpose": "Purpose",
+    "account": "Account",
+    "amount": "Amount (RSD)",
+    "due": "Due date"
   }
 }

@@ -1,6 +1,10 @@
 {
   "appName": "Financial statements",
-  "steps": ["Statements", "Checks", "Sign-off and export"],
+  "steps": [
+    "Statements",
+    "Checks",
+    "Sign-off and export"
+  ],
   "s1Title": "Statements from the trial balance",
   "s1Lead": "Balance sheet, income statement and cash flow for each client, built from the ledger and compared with the same period last year. Tap a line to see the accounts behind it.",
   "s2Title": "Checks before the client sees them",
@@ -13,9 +17,20 @@
   "rsd": "RSD {{v}}",
   "stmtLabel": "Statement",
   "periodLabel": "Period",
-  "stmt": { "bs": "Balance sheet", "is": "Income statement", "cf": "Cash flow" },
-  "period": { "month": "Month", "ytd": "Year to date" },
-  "cols": { "line": "Line", "change": "Change", "pct": "Change %" },
+  "stmt": {
+    "bs": "Balance sheet",
+    "is": "Income statement",
+    "cf": "Cash flow"
+  },
+  "period": {
+    "month": "Month",
+    "ytd": "Year to date"
+  },
+  "cols": {
+    "line": "Line",
+    "change": "Change",
+    "pct": "Change %"
+  },
   "unit": "Amounts in RSD thousand.",
   "note": {
     "bs": "At 30 November 2026 against 30 November 2025, whichever period is chosen.",
@@ -23,7 +38,7 @@
     "cf": "Indirect method: the result, adjusted for depreciation and the changes in the balance sheet."
   },
   "drillNote": "Tap a line to see its accounts and their balances.",
-  "flagNote": "Marked lines moved by at least {{pct}} % and RSD {{min}} against last year. Their explanations are under Checks.",
+  "flagNote": "Marked lines moved by at least {{pct}} and RSD {{min}} against last year. Their explanations are under Checks.",
   "flagTag": "Check",
   "cfTie": "Closing cash equals cash in the balance sheet: {{v}}.",
   "lines": {
@@ -95,10 +110,6 @@
     "cashEnd": "Cash at the end of the period"
   },
   "acc": {
-    "014": "Software and other intangible assets",
-    "022": "Buildings",
-    "023": "Plant and equipment",
-    "029": "Accumulated depreciation",
     "101": "Materials in stock",
     "132": "Goods in the warehouse",
     "204": "Domestic customers",
@@ -133,11 +144,19 @@
     "614": "Sales of products and services, domestic market",
     "640": "Subsidies and grants",
     "662": "Interest income",
-    "721": "Tax expense of the period"
+    "721": "Tax expense of the period",
+    "014": "Software and other intangible assets",
+    "022": "Buildings",
+    "023": "Plant and equipment",
+    "029": "Accumulated depreciation"
   },
   "guard": "The software builds and checks the statements; the AI only drafts the explanations, with a confidence. You accept or edit each one and decide when the statements go to the client. Every decision is logged.",
   "tiesTitle": "Tie checks",
-  "tie": { "balance": "Assets = equity + liabilities", "cashFlow": "Cash flow ties to the balance sheet", "bank": "Cash ties to the bank balance" },
+  "tie": {
+    "balance": "Assets = equity + liabilities",
+    "cashFlow": "Cash flow ties to the balance sheet",
+    "bank": "Cash ties to the bank balance"
+  },
   "tieText": {
     "balance": "Total assets {{a}}; equity and liabilities {{b}}.",
     "cashFlow": "Closing cash in the cash flow {{a}}; cash in the balance sheet {{b}}.",
@@ -151,8 +170,8 @@
   "allClearSigned": "The statements are approved for this client.",
   "bankHead": "The books are {{v}} above the bank statement",
   "bankBasis": "Books (241) {{a}}; bank statement {{b}}",
-  "flagHead": "RSD {{d}} million ({{pct}} %) against Jan–Nov 2025",
-  "flagBasis": "Jan–Nov 2026 {{cur}}; Jan–Nov 2025 {{ly}}; flagged at {{pct}} % and at least RSD {{min}}",
+  "flagHead": "RSD {{d}} million ({{pct}}) against Jan–Nov 2025",
+  "flagBasis": "Jan–Nov 2026 {{cur}}; Jan–Nov 2025 {{ly}}; flagged at {{pct}} and at least RSD {{min}}",
   "basisLabel": "Based on",
   "draftBy": "Draft by AI",
   "lowFlag": "Low confidence: check the ledger before you accept it.",
@@ -164,26 +183,31 @@
   "noFlags": "No line moved enough against last year to need an explanation.",
   "up": "up",
   "down": "down",
-  "generic": "{{line}} went {{dir}} by RSD {{amt}} million ({{pct}} %) against last year. No reason was found in the ledger notes; please add it.",
+  "generic": "{{line}} went {{dir}} by RSD {{amt}} million ({{pct}}) against last year. No reason was found in the ledger notes; please add it.",
   "expl": {
     "c1": {
-      "inv": "Inventories are RSD {{amt}} million ({{pct}} %) higher than a year ago: fertiliser and seed for the spring were bought in November at the autumn price. The orders and supplier invoices are posted.",
-      "otherInc": "Subsidies are RSD {{amt}} million ({{pct}} %) higher: the per-hectare subsidy for 2026 was raised and paid in two instalments, in June and October."
+      "inv": "Inventories are RSD {{amt}} million ({{pct}}) higher than a year ago: fertiliser and seed for the spring were bought in November at the autumn price. The orders and supplier invoices are posted.",
+      "otherInc": "Subsidies are RSD {{amt}} million ({{pct}}) higher: the per-hectare subsidy for 2026 was raised and paid in two instalments, in June and October."
     },
     "c2": {
-      "trade": "Trade receivables are RSD {{amt}} million ({{pct}} %) higher: the health insurance fund pays the new clinic's invoices on 60-day terms, so September and October are still open. None is overdue.",
-      "salesServ": "Service revenue is RSD {{amt}} million ({{pct}} %) higher: the second clinic opened in March 2026 and brings most of the increase.",
-      "staff": "Staff costs are RSD {{amt}} million ({{pct}} %) higher: nine new employees for the second clinic from March, plus the yearly pay rise in January."
+      "trade": "Trade receivables are RSD {{amt}} million ({{pct}}) higher: the health insurance fund pays the new clinic's invoices on 60-day terms, so September and October are still open. None is overdue.",
+      "salesServ": "Service revenue is RSD {{amt}} million ({{pct}}) higher: the second clinic opened in March 2026 and brings most of the increase.",
+      "staff": "Staff costs are RSD {{amt}} million ({{pct}}) higher: nine new employees for the second clinic from March, plus the yearly pay rise in January."
     },
     "c5": {
-      "loansSt": "Short-term loans are RSD {{amt}} million ({{pct}} %) higher: a working-capital loan was drawn in October to bridge the delayed payments on the bridge project.",
-      "salesServ": "Revenue is RSD {{amt}} million ({{pct}} %) lower: the bridge project was moved to spring 2027, so less work was invoiced this year.",
-      "materials": "Material costs are RSD {{amt}} million ({{pct}} %) lower, in line with the smaller volume of work on the delayed bridge project.",
-      "services": "Subcontractors and other services are RSD {{amt}} million ({{pct}} %) lower: the subcontractors for the bridge project start in 2027. Equipment rent is slightly higher.",
+      "loansSt": "Short-term loans are RSD {{amt}} million ({{pct}}) higher: a working-capital loan was drawn in October to bridge the delayed payments on the bridge project.",
+      "salesServ": "Revenue is RSD {{amt}} million ({{pct}}) lower: the bridge project was moved to spring 2027, so less work was invoiced this year.",
+      "materials": "Material costs are RSD {{amt}} million ({{pct}}) lower, in line with the smaller volume of work on the delayed bridge project.",
+      "services": "Subcontractors and other services are RSD {{amt}} million ({{pct}}) lower: the subcontractors for the bridge project start in 2027. Equipment rent is slightly higher.",
       "bank": "The business account in the books is {{v}} above the bank statement: bank charges and a guarantee fee were debited on 30 November and will be posted with the December statement. A timing difference; no correction is needed for November."
     }
   },
-  "status": { "pending": "Open", "accepted": "Accepted", "edited": "Edited", "signed": "Approved" },
+  "status": {
+    "pending": "Open",
+    "accepted": "Accepted",
+    "edited": "Edited",
+    "signed": "Approved"
+  },
   "statementsWord": "Statements",
   "openN_one": "{{count}} open check",
   "openN_other": "{{count}} open checks",
@@ -194,7 +218,11 @@
   "toChecks": "Go to the checks",
   "exportTitle": "Export (CSV)",
   "exportLead": "{{client}}, {{period}}: one file per statement, with the accounts under each line. UTF-8, separated by semicolons, opens in Excel.",
-  "csv": { "bs": "Balance sheet (CSV)", "is": "Income statement (CSV)", "cf": "Cash flow (CSV)" },
+  "csv": {
+    "bs": "Balance sheet (CSV)",
+    "is": "Income statement (CSV)",
+    "cf": "Cash flow (CSV)"
+  },
   "aprTitle": "Statutory annual filing (note only)",
   "apr": [
     "The annual financial statements are filed with the Business Registers Agency (APR) through its online system.",
@@ -205,27 +233,75 @@
   "aprDue": "Due date for the 2026 statements: {{date}} (demo note; check the current law).",
   "auditLead": "Every accepted or edited explanation, every approval and every reopening, newest first.",
   "auditEmpty": "No decisions yet.",
-  "audit": { "accepted": "Explanation accepted", "edited": "Explanation edited", "undone": "Undone", "signed": "Statements approved", "reopened": "Reopened" },
+  "audit": {
+    "accepted": "Explanation accepted",
+    "edited": "Explanation edited",
+    "undone": "Undone",
+    "signed": "Statements approved",
+    "reopened": "Reopened"
+  },
   "help": {
     "title": "How to use this: financial statements",
     "lead": "Three steps through the demo. Each step opens the matching screen.",
     "steps": [
-      { "t": "Read the statements", "d": "Pick a client and a period, switch between balance sheet, income statement and cash flow, and tap a line to see its accounts." },
-      { "t": "Clear the checks", "d": "See the tie checks, then accept or edit the AI's draft explanation for each large change against last year." },
-      { "t": "Approve and export", "d": "Approve the statements for each client once no check is open, export each statement as CSV and read the decision log." }
+      {
+        "t": "Read the statements",
+        "d": "Pick a client and a period, switch between balance sheet, income statement and cash flow, and tap a line to see its accounts."
+      },
+      {
+        "t": "Clear the checks",
+        "d": "See the tie checks, then accept or edit the AI's draft explanation for each large change against last year."
+      },
+      {
+        "t": "Approve and export",
+        "d": "Approve the statements for each client once no check is open, export each statement as CSV and read the decision log."
+      }
     ],
     "cheat": [
-      ["Balance sheet", "assets = equity + liabilities, at 30 November"],
-      ["Income statement", "income minus expenses, for the month or the year to date"],
-      ["Cash flow", "indirect method: result, depreciation and balance-sheet changes"],
-      ["Flag", "a change of at least 20 % and RSD 500,000 against last year"],
-      ["Approve", "only when no check is open; reopen to change anything"]
+      [
+        "Balance sheet",
+        "assets = equity + liabilities, at 30 November"
+      ],
+      [
+        "Income statement",
+        "income minus expenses, for the month or the year to date"
+      ],
+      [
+        "Cash flow",
+        "indirect method: result, depreciation and balance-sheet changes"
+      ],
+      [
+        "Flag",
+        "a change of at least 20 % and RSD 500,000 against last year"
+      ],
+      [
+        "Approve",
+        "only when no check is open; reopen to change anything"
+      ]
     ],
     "faq": [
-      { "q": "Where do the numbers come from?", "a": "From a made-up trial balance of three clients on a simplified Serbian chart of accounts. Each line adds up its accounts, so the totals always tie." },
-      { "q": "Why does the balance sheet not change with the period?", "a": "A balance sheet is at a date: the end of November, against the same date last year. Month and year to date change the income statement and the cash flow." },
-      { "q": "Who writes the explanations?", "a": "The drafts are pre-written for this demo and shown with a confidence. A person accepts or edits each one before the statements go to the client." },
-      { "q": "Are the statutory forms filled in?", "a": "No. The last step only lists the forms and the filing date at APR." }
+      {
+        "q": "Where do the numbers come from?",
+        "a": "From a made-up trial balance of three clients on a simplified Serbian chart of accounts. Each line adds up its accounts, so the totals always tie."
+      },
+      {
+        "q": "Why does the balance sheet not change with the period?",
+        "a": "A balance sheet is at a date: the end of November, against the same date last year. Month and year to date change the income statement and the cash flow."
+      },
+      {
+        "q": "Who writes the explanations?",
+        "a": "The drafts are pre-written for this demo and shown with a confidence. A person accepts or edits each one before the statements go to the client."
+      },
+      {
+        "q": "Are the statutory forms filled in?",
+        "a": "No. The last step only lists the forms and the filing date at APR."
+      }
     ]
+  },
+  "csvCols": {
+    "account": "Account",
+    "accountName": "Account name",
+    "rsd": "{{col}} (RSD)",
+    "changeRsd": "Change (RSD)"
   }
 }

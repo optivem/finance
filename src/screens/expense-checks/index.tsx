@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useClient } from "@/lib/clientChoice";
 import i18n from "@/i18n";
 import { novDate } from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -169,7 +170,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
   bindData(dto.data);
   const { t } = useTranslation("expense-checks");
   const { lang, locale, tx, money, dec1, dateStr, range } = useFmt();
-  const [cur, setCur] = useState<ClientId>("c1"); // client being reviewed
+  const [cur, setCur] = useClient("c1"); // client being reviewed: the shared client choice (#128)
   const [hideDone, setHideDone] = useState(false);
   const [openForm, setOpenForm] = useState<{ id: string; kind: FormKind } | null>(null);
   const { decisions: decs, log, decide, undo } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.expenseChecks.save });

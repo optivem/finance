@@ -166,5 +166,31 @@
       { "q": "Warum wird die PIB abgelehnt?", "a": "Die Meldung zeigt die gelesene PIB und was erwartet wird: genau 9 Ziffern. Korrigieren Sie sie anhand des Belegs und leiten Sie ihn dann weiter." },
       { "q": "Wie wird die eingesparte Zeit gezählt?", "a": "4 Minuten pro automatisch weitergeleitetem Beleg und 2 pro Beleg, den ein Mensch mit bereits gelesenen Feldern entschieden hat. Beides sind Annahmen der Demo." }
     ]
+  },
+  "selectHigh": "Alle mit hoher Sicherheit gelesenen auswählen",
+  "bulkDiscard": "verwerfen, Duplikat von {{ref}}",
+  "bulkRoute": "weiterleiten an {{queue}}",
+  "csv": {
+    "mail": "E-Mail",
+    "received": "Eingegangen",
+    "from": "Von",
+    "subject": "Betreff",
+    "file": "Datei",
+    "pages": "Seiten",
+    "type": "Art",
+    "supplier": "Lieferant",
+    "number": "Belegnr.",
+    "date": "Belegdatum",
+    "net": "Netto",
+    "vat": "USt",
+    "gross": "Brutto",
+    "cur": "Währung",
+    "dupOf": "Duplikat von",
+    "why": "Wartet, weil",
+    "status": "Status",
+    "time": "Zeit",
+    "action": "Aktion",
+    "change": "Änderung",
+    "note": "Notiz"
   }
 }

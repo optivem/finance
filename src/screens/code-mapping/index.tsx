@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { formatDate, formatInt } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, NEW_CLIENTS } from "@/lib/clients";
 import { api } from "@/lib/api";
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import type { CsvColumn } from "@/lib/csv";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { Named } from "@/module-template/MappingUsed";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
@@ -74,8 +75,8 @@ function Hub({ dto }: { dto: MappingHubDto }) {
   const editorRef = useRef<HTMLDivElement>(null);
   const pickId = useId();
 
-  const nf = (n: number) => new Intl.NumberFormat(locale).format(n);
-  const stamp = (d: Date) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
+  const nf = (n: number) => formatInt(n, locale);
+  const stamp = (d: Date) => formatDate(d, locale, { year: false, time: true });
   const ename = (id: string) => tx(entityOf(book, id)?.name ?? id);
   const tOf = (en: Entity, id: string) => en.targets.find((x) => x.id === id);
   const rowOf = (en: Entity, type: CodeType, code: string) => en.rows.find((r) => r.type === type && r.code === code);
@@ -403,24 +404,28 @@ function Hub({ dto }: { dto: MappingHubDto }) {
       badge: x.records ? t("remappedShort", { n: nf(x.records) }) : undefined, by: tx(x.by),
     };
   });
-  // The CSV is English whatever the display language: one row per our code and system, as the matrix shows it.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", "common");
-    const out: (string | number)[][] = [["entity", "system", "code_type", "our_code", "our_name", "their_codes", "direction", "rule", "version"]];
+  // One row per our code and system, as the matrix shows it; headers and values in the display language.
+  const csvData = () => {
+    const out: { entity: string; system: string; type: string; code: string; name: string; theirs: string; dir: string; rule: string; v: string | number }[] = [];
     for (const x of dto.data.ENTITIES) for (const tg of x.targets) for (const r of x.rows) {
       const st = stateOf(book, x, tg, r);
       if (st === "na") continue;
       const c = cellOf(book, cellKey(x.id, tg.id, r.type, r.code));
-      out.push([x.name, tg.name ?? en(`mapping.target.${tg.id}`), r.type, r.code, r.name, codesText(c), c?.dir ?? "", isMapped(c) ? c!.rule : "unmapped", c?.v ?? ""]);
+      out.push({ entity: x.name, system: tg.name ?? t(`common:mapping.target.${tg.id}`), type: r.type, code: r.code, name: r.name, theirs: codesText(c), dir: c?.dir ?? "", rule: isMapped(c) ? c!.rule : t("csv.unmapped"), v: c?.v ?? "" });
     }
     return out;
   };
+  const csvColumns: CsvColumn<ReturnType<typeof csvData>[number]>[] = [
+    { header: t("csv.entity"), value: (r) => r.entity }, { header: t("csv.system"), value: (r) => r.system }, { header: t("csv.codeType"), value: (r) => r.type },
+    { header: t("csv.ourCode"), value: (r) => r.code }, { header: t("csv.ourName"), value: (r) => r.name }, { header: t("csv.theirCodes"), value: (r) => r.theirs },
+    { header: t("csv.direction"), value: (r) => r.dir }, { header: t("csv.rule"), value: (r) => r.rule }, { header: t("csv.version"), value: (r) => r.v, type: "text" },
+  ];
   const logStep = () => (
     <>
       <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
       <p className="small">{t("versionOf", { name: ename(ent), v: versionOf(book, ent) })}</p>
       <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
-      <StepActions extra={<CsvExportButton label={t("common:actions.export")} filename="code-mapping-2026-11-30.csv" rows={csvRows} />} />
+      <StepActions extra={<CsvExportButton label={t("common:actions.export")} filename="code-mapping-2026-11-30.csv" columns={csvColumns} data={csvData} />} />
     </>
   );
 

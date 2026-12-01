@@ -121,5 +121,10 @@ export function stopViewAs() {
   write({ who: s.who });
   if (w) void logAccess({ id: subjectOf(w), action: "viewAsEnd", by: s.who.name, subject: `${w.name}|${subjectOf(w)}`, ...(w.side === "client" ? { client: w.company } : {}) });
 }
+/** Sign out (#142): ends any "view as" (logged), then nobody is signed in. */
+export function signOut() {
+  if (getSession()?.viewingAs) stopViewAs();
+  write(null);
+}
 /** Logs a company switch made inside the client view (firm side or no sign-in). */
 export const logCompanySwitch = (by: string, company: string) => logAccess({ id: company, action: "switchedCompany", by, subject: company, client: company });

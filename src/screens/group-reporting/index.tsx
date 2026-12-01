@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { formatInt, formatMoney } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -55,7 +56,7 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
   const [reason, setReason] = useState("");
   const [reasonErr, setReasonErr] = useState<{ len: number; min: number } | null>(null);
 
-  const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const nf = (n: number, d = 0) => (d ? formatMoney(n, locale) : formatInt(n, locale));
   const money = (n: number, ccy: string, d = 0) => t("money", { cur: ccy, v: nf(n, d) });
   const eur0 = (n: number) => money(n, "EUR");
   const eur2 = (n: number) => money(n, "EUR", 2);

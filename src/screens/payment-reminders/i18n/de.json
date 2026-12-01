@@ -67,7 +67,7 @@
   "stageCount_one": "{{count}} Rechnung heute",
   "stageCount_other": "{{count}} Rechnungen heute",
   "rateTitle": "Gesetzliche Verzugszinsen",
-  "rateText": "Referenzzinssatz {{ref}} % + {{margin}} Prozentpunkte = {{rate}} % pro Jahr, einfache Zinsen je Verzugstag.",
+  "rateText": "Referenzzinssatz {{ref}} + {{margin}} Prozentpunkte = {{rate}} pro Jahr, einfache Zinsen je Verzugstag.",
   "rateNote": "Demo-Satz: Prüfen Sie vor echtem Einsatz die aktuelle Rechtslage. Die Regel stammt aus dem Länderpaket des Mandanten, der die Rechnung ausgestellt hat.",
   "demoRate": "Demo-Satz",
   "autoTitle": "Automatisch übersprungen",
@@ -163,7 +163,7 @@
     },
     "final": {
       "subject": "Letzte Mahnung vor rechtlichen Schritten: Rechnung {{number}}",
-      "body": "Sehr geehrte Damen und Herren,\n\ntrotz unserer bisherigen Erinnerungen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, weiterhin unbezahlt ({{days}} Tage überfällig). Bis heute sind gesetzliche Verzugszinsen von {{interest}} angefallen ({{rate}} % pro Jahr).{{feeLine}}\n\nBitte zahlen Sie {{total}} bis zum {{deadline}}. Geht die Zahlung bis dahin nicht ein, übergeben wir die Forderung ohne weitere Ankündigung zum Inkasso.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
+      "body": "Sehr geehrte Damen und Herren,\n\ntrotz unserer bisherigen Erinnerungen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, weiterhin unbezahlt ({{days}} Tage überfällig). Bis heute sind gesetzliche Verzugszinsen von {{interest}} angefallen ({{rate}} pro Jahr).{{feeLine}}\n\nBitte zahlen Sie {{total}} bis zum {{deadline}}. Geht die Zahlung bis dahin nicht ein, übergeben wir die Forderung ohne weitere Ankündigung zum Inkasso.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
     },
     "fee": "Zusätzlich ist eine Verzugspauschale von {{fee}} fällig."
   },
@@ -238,5 +238,21 @@
   "feeText": "Zuzüglich einer Pauschale von {{fee}} je überfälliger Rechnung.",
   "feeLine": "Pauschale: {{amount}}",
   "clientApproved": "Vom Mandanten freigegeben",
-  "from": "Von"
+  "from": "Von",
+  "sendSelected_one": "{{count}} ausgewählte senden",
+  "sendSelected_other": "{{count}} ausgewählte senden",
+  "csv": {
+    "country": "Land",
+    "language": "Sprache der E-Mail",
+    "ageing": "Altersstruktur",
+    "currency": "Währung",
+    "fee": "Pauschale",
+    "rate": "Zinssatz (% pro Jahr)",
+    "stage": "Stufe",
+    "decidedBy": "Entschieden von",
+    "time": "Zeit",
+    "action": "Aktion",
+    "before": "Vorher",
+    "after": "Nachher"
+  }
 }

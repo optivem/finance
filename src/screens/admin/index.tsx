@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatDate, formatMoney } from "@/lib/format";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -44,7 +45,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   const views = connViews(decisions, dto.data.connections);
   const [said, setSaid] = useState("");
 
-  const stamp = (d: Date | string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }).format(new Date(d));
+  const stamp = (d: Date | string) => formatDate(d, locale, { time: true });
   const sysName = (s: string) => ((TRANSLATED_SYSTEMS as readonly string[]).includes(s) ? t(`conn.sys.${s}`) : s);
   const cname = (c: string) => (isAnyClient(c) ? tx(clientName(c)) : c);
 
@@ -55,9 +56,8 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   // ---- Organisation, permissions and packages (#115, #112) ----
   const matrix = matrixNow(decisions);
   const people = peopleNow(users, decisions);
-  const num = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
-  const words = { t, money: (n: number) => `${num(n)} RSD` };
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const words = { t, money: (n: number) => formatMoney(n, locale, "RSD", { whole: true }) };
+  const day = (iso: string) => formatDate(iso, locale);
   const viewPerson = (p: Person) => { if (p.user) viewAs(p.user); };
   const orgTab = () => <OrganisationTab people={people} decisions={decisions} matrix={matrix} put={put} words={words} />;
   const permTab = () => <PermissionsTab matrix={matrix} people={people} put={put} onViewAs={viewPerson} words={words} />;

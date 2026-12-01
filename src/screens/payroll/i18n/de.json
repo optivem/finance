@@ -224,5 +224,15 @@
       { "q": "Wird etwas eingereicht oder gezahlt?", "a": "Nein. Die Freigabe erzeugt die Dokumente auf dem Bildschirm; nichts geht an die Steuerverwaltung oder die Bank." },
       { "q": "Warum wird eine Korrektur abgelehnt?", "a": "Die Meldung zeigt, was eingegeben wurde und was erwartet wird, zum Beispiel Arbeits- und Krankheitsstunden zusammen bis zum Stundensoll." }
     ]
+  },
+  "periodName": "November 2026",
+  "csv": {
+    "client": "Mandant",
+    "period": "Periode",
+    "payee": "Empfänger",
+    "purpose": "Verwendungszweck",
+    "account": "Konto",
+    "amount": "Betrag (RSD)",
+    "due": "Fälligkeit"
   }
 }

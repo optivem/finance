@@ -134,5 +134,17 @@
       { "q": "Que se passe-t-il quand une correspondance manque ?", "a": "Le document qui en a besoin est bloqué avec la valeur constatée, la valeur attendue et un lien direct vers la cellule ici." },
       { "q": "Quelque chose est-il envoyé ou importé ?", "a": "Non. Les imports et les nombres d’enregistrements sont inventés ; aucun système n’est contacté." }
     ]
+  },
+  "csv": {
+    "entity": "Entité",
+    "system": "Système",
+    "codeType": "Type de code",
+    "ourCode": "Notre code",
+    "ourName": "Notre libellé",
+    "theirCodes": "Leurs codes",
+    "direction": "Sens",
+    "rule": "Règle",
+    "version": "Version",
+    "unmapped": "non mappé"
   }
 }

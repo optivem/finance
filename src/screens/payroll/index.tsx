@@ -1,12 +1,13 @@
 import { Fragment, useState } from "react";
+import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import type { CsvColumn } from "@/lib/csv";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -26,7 +27,6 @@ import { MappingUsed } from "@/module-template/MappingUsed";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
-const NS = "payroll"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const TONE: Record<RunStatus, string> = { draft: "", approved: "approved", rejected: "rejected" };
 
 type Edit = { id: string; vals: Record<Field, string>; err: InputProblem | null } | null;
@@ -55,12 +55,11 @@ function Run({ dto }: { dto: PayrollDto }) {
   const payday = PAYDAY[client];
 
   // ---- Formatting ----
-  const num = (n: number, d = 2) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const num = (n: number, d = 2) => (d ? formatMoney(n, locale) : formatInt(n, locale));
   const money = (n: number) => `${num(n)} ${tx(rules.currency)}`;
-  const pct = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
-  const date = (iso: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }) =>
-    new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
-  const month = date(`${PERIOD}-01`, { month: "long", year: "numeric" });
+  const pct = (n: number) => formatPct(n, locale, Number.isInteger(n) ? 0 : 2);
+  const date = (iso: string) => formatDate(iso.slice(0, 10), locale);
+  const month = t("periodName");
   let regions: Intl.DisplayNames | null = null;
   try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* codes only */ }
   const countryName = (c: string) => regions?.of(c) ?? c;
@@ -433,7 +432,7 @@ function Run({ dto }: { dto: PayrollDto }) {
               <StackTable className="pr-table"
                 columns={[{ label: t("pay.payee"), role: "party" }, { label: t("pay.amount", { cur: rules.currency }), role: "amount", className: "num" }, { label: t("pay.purpose"), role: "status" }, { label: t("pay.due"), role: "date" }, { label: t("pay.account") }]}
                 rows={[
-                  ...payments(pr).map((p) => ({ key: p.key, cells: [p.payee === "authority" ? t("pay.authority") : tx(p.payee), <span data-pay={p.key}>{num(p.amount)}</span>, purposeText(p), date(payday, { day: "numeric", month: "short", year: "numeric" }), <span className="mono">{p.acct}</span>] })),
+                  ...payments(pr).map((p) => ({ key: p.key, cells: [p.payee === "authority" ? t("pay.authority") : tx(p.payee), <span data-pay={p.key}>{num(p.amount)}</span>, purposeText(p), date(payday), <span className="mono">{p.acct}</span>] })),
                   { key: "total", cells: [<strong>{t("total")}</strong>, <strong data-pay="total">{num(payments(pr).reduce((s, p) => s + p.amount, 0))}</strong>, "", "", ""] },
                 ]}
               />
@@ -444,7 +443,7 @@ function Run({ dto }: { dto: PayrollDto }) {
         <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
         <div className="actions">
           <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
-          {pr && status === "approved" && <CsvExportButton label={t("common:actions.export")} filename={`payroll-${client}-${PERIOD}-payments.csv`} rows={csvRows} />}
+          {pr && status === "approved" && <CsvExportButton label={t("common:actions.export")} filename={`payroll-${client}-${PERIOD}-payments.csv`} columns={csvColumns} data={() => (pr ? payments(pr) : [])} />}
         </div>
       </>
     );
@@ -466,18 +465,13 @@ function Run({ dto }: { dto: PayrollDto }) {
     };
   });
 
-  // The CSV is always English, whatever the display language: the payment list of the approved run.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const enMonth = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${PERIOD}-01T00:00:00Z`));
-    const out: (string | number)[][] = [["client", "period", "payee", "purpose", "account", "amount_rsd", "due_date"]];
-    if (!pr) return out;
-    payments(pr).forEach((p) => out.push([
-      clientById(client).name, PERIOD, p.payee === "authority" ? en("pay.authority") : p.payee,
-      p.purpose === "net" ? en("purpose.net", { month: enMonth }) : en(`purpose.${p.purpose}`), p.acct, p.amount.toFixed(2), payday,
-    ]));
-    return out;
-  };
+  // The payment list of the approved run, in the display language.
+  type PayRow = ReturnType<typeof payments>[number];
+  const csvColumns: CsvColumn<PayRow>[] = [
+    { header: t("csv.client"), value: () => cname(client) }, { header: t("csv.period"), value: () => PERIOD },
+    { header: t("csv.payee"), value: (p) => (p.payee === "authority" ? t("pay.authority") : tx(p.payee)) }, { header: t("csv.purpose"), value: purposeText },
+    { header: t("csv.account"), value: (p) => p.acct, type: "text" }, { header: t("csv.amount"), value: (p) => p.amount, type: "number" }, { header: t("csv.due"), value: () => payday },
+  ];
 
   const labels = arr("steps");
   const steps = [inputs, calcStep, outStep].map((render, n) => ({ label: labels[n], render }));

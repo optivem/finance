@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { formatDate, formatMoney } from "@/lib/format";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
@@ -34,9 +35,9 @@ function Workflow({ dto }: { dto: OnbDto }) {
   const decs = decisions as Decs;
   const pickId = useId();
 
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
-  const stamp = (d: Date) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
-  const money = (n: number) => `${new Intl.NumberFormat(locale).format(n)} RSD`;
+  const day = (iso: string) => formatDate(iso, locale, { year: false });
+  const stamp = (d: Date) => formatDate(d, locale, { year: false, time: true });
+  const money = (n: number) => formatMoney(n, locale, "RSD", { whole: true });
   const cname = (id: NewClientId) => tx(clientName(id));
   const contact = (id: NewClientId) => NEW_CLIENTS.find((c) => c.id === id)!.contact;
   const person = (id: string, c: OnbClient) => (id === "client" ? `${tx(contact(c.id))} (${t("role.client")})` : tx(D.PEOPLE.find((p) => p.id === id)!.name));

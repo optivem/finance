@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { reminderMail } from "./mail";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
@@ -16,6 +15,10 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { actionClass, pageAction } from "@/module-template/DecisionButtons";
+import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
+import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { api } from "@/lib/api";
 import type { AdminDto, ClientViewDto, ReminderDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -32,7 +35,10 @@ import { HOME_COUNTRY, isCountry, type CountryCode } from "@/lib/country-rules";
 import { CountrySwitch } from "@/lib/country-rules/CountrySwitch";
 import "./style.css";
 
-const NS = "payment-reminders"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+/** Rate figures as given, up to 2 decimals: 9 -> "9", 1.53 -> "1.53". */
+const rateDigits = (x: number) => (Math.round(x * 100) % 100 === 0 ? 0 : Math.round(x * 100) % 10 === 0 ? 1 : 2);
+/** The AI has a remark or is not sure: a person checks the row on its own, never in a bulk send (#129). */
+const flagged = (r: Row) => !!r.inv.note || r.inv.conf < 70;
 const BAR: Record<Bucket, string> = { notDue: "b-auto", d1: "b-ai", d16: "pr-warn", d31: "pr-warn", d61: "b-bad" };
 const TONE: Partial<Record<Status, string>> = { sent: "approved", skipped: "warn", paused: "warn", plan: "warn", dispute: "rejected", pending: "prog" };
 
@@ -54,10 +60,14 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
   const list = buildRows(decisions, stages, (c) => interestFor(c, country));
   const run = list.filter(inRun);
   const K = kpis(list);
+  // Bulk send (#129): open rows the AI does not flag; a flagged or low-confidence row is decided one by one.
+  const sel = useBulkSelection(run.filter((r) => r.status === "pending" && !flagged(r)).map((r) => r.inv.id));
 
-  const int = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
-  const money = (n: number, cur: string) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} ${cur}`;
-  const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  const int = (n: number) => formatInt(n, locale);
+  const money = (n: number, cur: string) => formatMoney(n, locale, cur);
+  const date = (iso: string) => formatDate(iso, locale);
+  const pct = (x: number) => formatPct(x, locale, rateDigits(x));
+  const pts = (x: number) => (rateDigits(x) === 0 ? formatInt(x, locale) : formatMoney(x, locale));
   const cust = (c: Customer) => (c.country === "RS" ? tx(c.name) : c.name);
   const cname = (r: Row) => tx(clientById(r.inv.client).name);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
@@ -72,6 +82,11 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
 
   // ---- Decisions (each one goes to the decision log) ----
   const now = () => new Date();
+  const sendEntry = (r: Row): LogRow => ({ at: now(), id: r.inv.id, action: "sent", stage: r.stage!, before: "pending", after: "sent" });
+  const sendMany = (ids: string[]) => {
+    const byId = new Map(run.map((r) => [r.inv.id, r]));
+    store.decideMany(ids, (id) => ({ action: "sent", stage: byId.get(id)!.stage! }), (id) => sendEntry(byId.get(id)!));
+  };
   const send = (r: Row) => put(r.inv.id, { action: "sent", stage: r.stage! }, () => ({ at: now(), id: r.inv.id, action: "sent", stage: r.stage!, before: "pending", after: "sent" }));
   const skip = (r: Row, reason: SkipReason) => put(r.inv.id, { action: "skipped", stage: r.stage!, reason }, () => ({ at: now(), id: r.inv.id, action: "skipped", stage: r.stage!, reason, before: "pending", after: "skipped" }));
   const undoInv = (r: Row) => drop(r.inv.id, (prev) => ({ at: now(), id: r.inv.id, action: "undone", stage: prev?.stage, before: prev?.action ?? "pending", after: "pending" }));
@@ -95,7 +110,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
     const age = ageing(list), max = Math.max(...age.map((a) => a.rsd), 1);
     return (
       <>
-        <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+        <StepHeading title={t("s1Title")} lead={t("s1Lead")} actions={exportBtn()} />
         <KpiTiles items={[
           { label: t("kOpen"), value: list.length },
           { label: t("kOverdueN"), value: K.overdueN, tone: "warn" },
@@ -105,7 +120,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
         ]} />
         <div className="card" data-tour="reminders-ageing">
           <h3>{t("ageTitle")}</h3>
-          <p className="muted small">{t("ageLead", { rate: EUR_RSD })}</p>
+          <p className="muted small">{t("ageLead", { rate: formatMoney(EUR_RSD, locale) })}</p>
           <div className="bars pr-age">
             {age.map((a) => (
               <div className="bar" key={a.bucket}>
@@ -119,16 +134,19 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
         <div className="card">
           <h3>{t("listTitle")}</h3>
           <StackTable
+            search
+            defaultSort={{ col: 3, dir: "desc" }}
             columns={[
-              { label: t("cols.customer"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" },
-              { label: t("cols.status"), role: "status" }, { label: t("cols.days"), role: "date", className: "num" },
-              { label: t("cols.client") }, { label: t("cols.invoice") }, { label: t("cols.due") },
+              { label: t("cols.customer"), role: "party", sortable: "text" }, { label: t("cols.amount"), role: "amount", className: "num", sortable: "number" },
+              { label: t("cols.status"), role: "status", sortable: "text" }, { label: t("cols.days"), role: "date", className: "num", sortable: "number" },
+              { label: t("cols.client"), sortable: "text" }, { label: t("cols.invoice"), sortable: "text" }, { label: t("cols.due"), sortable: "date" },
             ]}
             rows={list.map((r) => ({
               key: r.inv.id,
               cells: [<strong>{cust(r.customer)}</strong>, money(r.inv.amount, r.inv.cur), statusTag(r.status),
                 r.days > 0 ? t("daysN", { count: r.days }) : "—",
                 cname(r), <span className="mono">{r.inv.number}</span>, date(r.inv.due)],
+              values: [cust(r.customer), r.inv.amount, t(`status.${r.status}`), r.days, cname(r), r.inv.number, r.inv.due],
             }))}
           />
         </div>
@@ -142,7 +160,6 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
     const overdue = list.filter((r) => r.days > 0 && !r.inv.disputed && !r.customer.plan);
     const count = (st: Stage) => overdue.filter((r) => stageFor(r.days, stages) === st).length;
     const bound = (st: Stage, d: number): StageDays => ({ ...stages, [st]: stages[st] + d });
-    const rate = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
     const rule = interestFor("c1", country);
     const native = (s: string) => (rule.rules.code === "RS" ? tx(s) : <span lang={rule.rules.code.toLowerCase()}>{s}</span>);
     return (
@@ -176,7 +193,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
             <h3>{t("rateTitle")}</h3>
             <CountrySwitch value={country ?? HOME_COUNTRY} onChange={setCountry} label={t("countryLabel")} locale={locale} />
             <p className="pr-rule-src"><b>{native(rule.rules.interest.refName)}</b> · <small>{native(rule.rules.interest.basis)}</small></p>
-            <p>{t("rateText", { ref: rate.format(rule.rules.interest.refPct), margin: rate.format(rule.rules.interest.marginPp), rate: rate.format(rule.ratePct) })}</p>
+            <p>{t("rateText", { ref: pct(rule.rules.interest.refPct), margin: pts(rule.rules.interest.marginPp), rate: pct(rule.ratePct) })}</p>
             {rule.rules.interest.flatFeeEur > 0 && <p>{t("feeText", { fee: money(rule.rules.interest.flatFeeEur, "EUR") })}</p>}
             <p className="muted small"><span className="tag warn">{t("demoRate")}</span> {t("rateNote")}</p>
           </div>
@@ -209,6 +226,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
     const wait = list.filter((r) => r.status === "notDue" || r.status === "grace");
     const openSkip = (id: string) => { setSkipping(id); setWhy(""); setWhyErr(false); };
     const confirmSkip = (r: Row) => { if (!why) { setWhyErr(true); return; } skip(r, why); setSkipping(null); };
+    const first = run.find((r) => r.inv.id === sel.selected[0]);
     return (
       <>
         <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
@@ -220,13 +238,17 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
             <Button variant="link" onClick={() => go(3)}>{t("toResult")}</Button>
           </div>
         )}
+        <SelectAll sel={sel} />
         <div className="ai-list">
           {run.map((r, n) => {
             const mail = reminderMail(r, brand);
             const paused = r.status === "paused";
+            // One filled action per row (#135): the AI suggests sending; a row it flags has no suggestion, so all are outlined.
+            const sug = flagged(r) ? "none" : "accept";
             return (
               <article key={r.inv.id} className={`ai pr-card ${r.status === "sent" ? "approved" : ""} ${r.inv.note ? "flag" : ""}`} data-inv={r.inv.id}>
                 <div className="ai-row">
+                  <RowPick sel={sel} id={r.inv.id} label={`${cust(r.customer)} · ${r.inv.number}`} />
                   <div className="ai-main">
                     <div className="ai-kind">{t(`stage.${r.stage}`)} · {statusTag(r.status)} {okChip(r)}</div>
                     <div className="ai-line"><strong>{cust(r.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="pr-amt">{money(r.inv.amount, r.inv.cur)}</b></div>
@@ -242,13 +264,13 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
                     <ConfidenceMeter value={r.inv.conf} label={t("draftBy")} />
                     <div className="ai-btns">
                       {r.status === "pending" && <>
-                        <Button variant="ok" onClick={() => send(r)}>{t("sendBtn")}</Button>
+                        <Button variant="ok" className={actionClass("accept", sug)} onClick={() => send(r)}>{t("sendBtn")}</Button>
                         <SimulatedNote />
-                        <Button variant="no" aria-expanded={skipping === r.inv.id} onClick={() => openSkip(r.inv.id)}>{t("skipBtn")}</Button>
-                        <Button variant="ghost" onClick={() => pause(r.customer.id)}>{t("pauseBtn")}</Button>
+                        <Button variant="no" className={actionClass("reject", sug)} aria-expanded={skipping === r.inv.id} onClick={() => openSkip(r.inv.id)}>{t("skipBtn")}</Button>
+                        <Button className={actionClass("other", sug)} onClick={() => pause(r.customer.id)}>{t("pauseBtn")}</Button>
                       </>}
                       {(r.status === "sent" || r.status === "skipped") && <Button variant="link" onClick={() => undoInv(r)}>{t("common:template.undo")}</Button>}
-                      {paused && <Button variant="ghost" onClick={() => resume(r.customer.id)}>{t("resumeBtn")}</Button>}
+                      {paused && <Button className={actionClass("other", "none")} onClick={() => resume(r.customer.id)}>{t("resumeBtn")}</Button>}
                     </div>
                   </div>
                 </div>
@@ -260,44 +282,54 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
                       {SKIP_REASONS.map((k) => <option key={k} value={k}>{t(`skip.${k}`)}</option>)}
                     </select>
                     <div className="rej-btns">
-                      <Button onClick={() => confirmSkip(r)}>{t("skipGo")}</Button>
-                      <Button variant="no" onClick={() => setSkipping(null)}>{t("common:template.cancel")}</Button>
+                      <Button className={pageAction(false)} onClick={() => confirmSkip(r)}>{t("skipGo")}</Button>
+                      <Button variant="ghost" onClick={() => setSkipping(null)}>{t("common:template.cancel")}</Button>
                     </div>
                   </div>
                 )}
                 <details className="pr-mail pr-branded" open={n === 0} style={brandStyle(brand)}>
                   <summary>{t("previewTitle", { lang: t(`langName.${mail.lang}`) })}</summary>
-                  <dl className="pr-mail-head">
-                    <dt>{t("from")}</dt><dd data-mail-from><b translate="no">{mail.fromName}</b> <span className="mono">&lt;{mail.fromAddress}&gt;</span></dd>
-                    <dt>{t("to")}</dt><dd className="mono">{mail.to}</dd>
-                    <dt>{t("subject")}</dt><dd><b>{mail.subject}</b></dd>
-                  </dl>
-                  <div className="pr-mail-body" lang={mail.lang === "sr" ? "sr-Cyrl" : mail.lang}>{mail.body}</div>
-                  <p className="pr-mail-sig" data-mail-signature><span className="pr-mail-mono" aria-hidden="true">{mail.monogram}</span><span translate="no">{mail.signature}</span></p>
+                  <MailView mail={mail} />
                 </details>
               </article>
             );
           })}
         </div>
+        <BulkConfirmBar
+          sel={sel}
+          items={run.map((r) => ({ id: r.inv.id, label: <>{cust(r.customer)} · <span className="mono">{r.inv.number}</span> · {t(`stage.${r.stage}`)}</>, detail: money(r.inv.amount, r.inv.cur) }))}
+          action={(count) => t("sendSelected", { count })}
+          preview={first && (
+            <div className="pr-mail pr-branded pr-mail-flat" style={brandStyle(brand)} data-testid="bulk-mail-preview">
+              <p className="pr-mail-cap">{t("previewTitle", { lang: t(`langName.${first.customer.lang}`) })}</p>
+              <MailView mail={reminderMail(first, brand)} />
+            </div>
+          )}
+          onConfirm={sendMany}
+        />
         <h3 className="sub">{t("autoListTitle")}</h3>
         <p className="lead">{t("autoListLead")}</p>
         <div className="card">
           <StackTable
-            columns={[{ label: t("cols.customer"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" }, { label: t("cols.reason"), role: "status" }, { label: t("cols.invoice") }, { label: t("cols.days") }]}
-            rows={auto.map((r) => ({ key: r.inv.id, cells: [<strong>{cust(r.customer)}</strong>, money(r.inv.amount, r.inv.cur), statusTag(r.status), <span className="mono">{r.inv.number}</span>, r.days] }))}
+            columns={[{ label: t("cols.customer"), role: "party", sortable: "text" }, { label: t("cols.amount"), role: "amount", className: "num", sortable: "number" }, { label: t("cols.reason"), role: "status", sortable: "text" }, { label: t("cols.invoice"), sortable: "text" }, { label: t("cols.days"), className: "num", sortable: "number" }]}
+            defaultSort={{ col: 4, dir: "desc" }}
+            rows={auto.map((r) => ({ key: r.inv.id, cells: [<strong>{cust(r.customer)}</strong>, money(r.inv.amount, r.inv.cur), statusTag(r.status), <span className="mono">{r.inv.number}</span>, int(r.days)],
+              values: [cust(r.customer), r.inv.amount, t(`status.${r.status}`), r.inv.number, r.days] }))}
           />
         </div>
         <h3 className="sub">{t("waitTitle")}</h3>
         <p className="lead">{t("waitLead")}</p>
         <div className="card">
           <StackTable
-            columns={[{ label: t("cols.customer"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" }, { label: t("cols.status"), role: "status" }, { label: t("cols.invoice") }, { label: t("cols.due") }]}
-            rows={wait.map((r) => ({ key: r.inv.id, cells: [<strong>{cust(r.customer)}</strong>, money(r.inv.amount, r.inv.cur), statusTag(r.status), <span className="mono">{r.inv.number}</span>, date(r.inv.due)] }))}
+            columns={[{ label: t("cols.customer"), role: "party", sortable: "text" }, { label: t("cols.amount"), role: "amount", className: "num", sortable: "number" }, { label: t("cols.status"), role: "status", sortable: "text" }, { label: t("cols.invoice"), sortable: "text" }, { label: t("cols.due"), sortable: "date" }]}
+            defaultSort={{ col: 4, dir: "asc" }}
+            rows={wait.map((r) => ({ key: r.inv.id, cells: [<strong>{cust(r.customer)}</strong>, money(r.inv.amount, r.inv.cur), statusTag(r.status), <span className="mono">{r.inv.number}</span>, date(r.inv.due)],
+              values: [cust(r.customer), r.inv.amount, t(`status.${r.status}`), r.inv.number, r.inv.due] }))}
           />
         </div>
         <div className="actions">
           <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
-          <Button variant="primary" onClick={() => go(3)}>{t("common:actions.nextArrow")}</Button>
+          <Button className={pageAction(sel.pickable.length === 0)} onClick={() => go(3)}>{t("common:actions.nextArrow")}</Button>
         </div>
       </>
     );
@@ -334,7 +366,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
     const sentBy = (st: Stage) => list.filter((r) => r.status === "sent" && r.stage === st);
     return (
       <>
-        <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
+        <StepHeading title={t("s4Title")} lead={t("s4Lead")} actions={<>{exportBtn()}{exportLogBtn()}</>} />
         {kpiTiles()}
         <div className="card">
           <h3>{t("perStageTitle")}</h3>
@@ -342,47 +374,79 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
             columns={[{ label: t("cols.status"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" }, { label: t("kSent"), role: "status", className: "num" }, { label: t("kExpected"), className: "num" }]}
             rows={STAGES.map((st) => {
               const xs = sentBy(st), rsd = xs.reduce((s, r) => s + toRsd(r.inv.amount, r.inv.cur), 0);
-              return { key: st, cells: [<strong>{t(`stage.${st}`)}</strong>, `${int(rsd)} RSD`, xs.length, `${int(rsd * COLLECT_14D[st])} RSD`] };
+              return { key: st, cells: [<strong>{t(`stage.${st}`)}</strong>, money(rsd, "RSD"), int(xs.length), money(rsd * COLLECT_14D[st], "RSD")] };
             })}
           />
           <p className="muted small">{t("expectedNote", { f: COLLECT_14D.friendly * 100, s: COLLECT_14D.first * 100, l: COLLECT_14D.final * 100 })}</p>
         </div>
         <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
         <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
-        <Actions back={2} extra={<CsvExportButton label={t("common:actions.export")} filename="payment-reminders-2026-11-30.csv" rows={csvRows} />} />
+        <Actions back={2} />
       </>
     );
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const stamp = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["client", "customer", "country", "language", "invoice", "due_date", "days_overdue", "ageing", "amount", "currency", "default_interest", "flat_fee", "interest_rules", "stage", "status", "reason", "decided_by"]];
-    list.forEach((r) => out.push([
-      clientById(r.inv.client).name, r.customer.name, r.customer.country, r.customer.lang, r.inv.number, r.inv.due, r.days, en(`bucket.${r.bucket}`),
-      r.inv.amount.toFixed(2), r.inv.cur, r.interest.toFixed(2), r.fee.toFixed(2), `${r.rule.rules.code} ${r.rule.ratePct}% (demo rate, check current law)`, r.stage && inRun(r) ? en(`stage.${r.stage}`) : "", en(`status.${r.status}`),
-      r.dec?.reason ? en(`skip.${r.dec.reason}`) : "", r.dec ? USER : "",
-    ]));
-    log.slice().reverse().forEach((e) => {
-      const r = list.find((x) => x.inv.id === e.id);
-      const who = e.id.startsWith("pause:") ? customerOf(e.id.slice(6) as CustomerId).name : r?.customer.name ?? "";
-      out.push([r ? clientById(r.inv.client).name : "", who, "", "", r?.inv.number ?? "", "", "", "", "", "", "", "", "", e.stage ? en(`stage.${e.stage}`) : "",
-        `audit_log: ${en(`audit.${e.action}`)}${e.before ? ` (${e.before} -> ${e.after})` : ""}`, e.reason ? en(`skip.${e.reason}`) : "", `${USER} ${stamp(e.at)}`]);
-    });
-    return out;
-  };
+  // CSV (#131): headers in the active language, numbers with its decimal mark, ISO dates (csv.ts).
+  const rowOf = (id: string) => list.find((x) => x.inv.id === id);
+  const csvCols: CsvColumn<Row>[] = [
+    { header: t("cols.client"), value: (r) => cname(r) },
+    { header: t("cols.customer"), value: (r) => cust(r.customer) },
+    { header: t("csv.country"), value: (r) => r.customer.country },
+    { header: t("csv.language"), value: (r) => t(`langName.${r.customer.lang}`) },
+    { header: t("cols.invoice"), value: (r) => r.inv.number },
+    { header: t("cols.due"), value: (r) => r.inv.due, type: "date" },
+    { header: t("cols.days"), value: (r) => Math.max(r.days, 0), type: "number", decimals: 0 },
+    { header: t("csv.ageing"), value: (r) => t(`bucket.${r.bucket}`) },
+    { header: t("cols.amount"), value: (r) => r.inv.amount, type: "number" },
+    { header: t("csv.currency"), value: (r) => r.inv.cur },
+    { header: t("cols.interest"), value: (r) => r.interest, type: "number" },
+    { header: t("csv.fee"), value: (r) => r.fee, type: "number" },
+    { header: t("csv.rate"), value: (r) => r.rule.ratePct, type: "number" },
+    { header: t("csv.stage"), value: (r) => (r.stage && inRun(r) ? t(`stage.${r.stage}`) : "") },
+    { header: t("cols.status"), value: (r) => t(`status.${r.status}`) },
+    { header: t("cols.reason"), value: (r) => (r.dec?.reason ? t(`skip.${r.dec.reason}`) : "") },
+    { header: t("csv.decidedBy"), value: (r) => (r.dec ? tx(USER) : "") },
+  ];
+  const logCols: CsvColumn<LogRow>[] = [
+    { header: t("csv.time"), value: (e) => new Date(e.at), type: "datetime" },
+    { header: t("csv.action"), value: (e) => t(`audit.${e.action}`) },
+    { header: t("cols.invoice"), value: (e) => rowOf(e.id)?.inv.number ?? "" },
+    { header: t("cols.customer"), value: (e) => (e.id.startsWith("pause:") ? cust(customerOf(e.id.slice(6) as CustomerId)) : rowOf(e.id) ? cust(rowOf(e.id)!.customer) : "") },
+    { header: t("csv.stage"), value: (e) => (e.stage ? t(`stage.${e.stage}`) : "") },
+    { header: t("csv.before"), value: (e) => e.before ?? "" },
+    { header: t("csv.after"), value: (e) => e.after ?? "" },
+    { header: t("cols.reason"), value: (e) => (e.reason ? t(`skip.${e.reason}`) : "") },
+    { header: t("csv.decidedBy"), value: () => tx(USER) },
+  ];
+  const exportBtn = () => <CsvExportButton variant="default" className={pageAction(false)} filename="payment-reminders-2026-11-30.csv" columns={csvCols} data={() => list} />;
+  const exportLogBtn = () => <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.exportLog")} filename="payment-reminders-log-2026-11-30.csv" columns={logCols} data={() => log.slice().reverse()} />;
 
   const labels = arr("steps");
   const steps = [overview, stagesStep, review, result].map((render, n) => ({ label: labels[n], render }));
   return <div className="pr"><ModulePage title={t("appName")} helpTo="/payment-reminders/help/" steps={steps} /></div>;
 }
 
-/** Back button; `extra` sits where Next would be. */
-function Actions({ back, extra }: { back: number; extra: React.ReactNode }) {
+/** Back button at the bottom of the last step. */
+function Actions({ back }: { back: number }) {
   const { t } = useTranslation("payment-reminders");
   const { go } = useStepNav();
-  return <div className="actions"><Button onClick={() => go(back)}>{t("common:actions.backArrow")}</Button>{extra}</div>;
+  return <div className="actions"><Button onClick={() => go(back)}>{t("common:actions.backArrow")}</Button></div>;
+}
+
+/** The email head, body and signature (the per-row preview and the bulk summary's preview of the first email). */
+function MailView({ mail }: { mail: ReturnType<typeof reminderMail> }) {
+  const { t } = useTranslation("payment-reminders");
+  return (
+    <>
+      <dl className="pr-mail-head">
+        <dt>{t("from")}</dt><dd data-mail-from><b translate="no">{mail.fromName}</b> &lt;{mail.fromAddress}&gt;</dd>
+        <dt>{t("to")}</dt><dd>{mail.to}</dd>
+        <dt>{t("subject")}</dt><dd><b>{mail.subject}</b></dd>
+      </dl>
+      <div className="pr-mail-body" lang={mail.lang === "sr" ? "sr-Cyrl" : mail.lang}>{mail.body}</div>
+      <p className="pr-mail-sig" data-mail-signature><span className="pr-mail-mono" aria-hidden="true">{mail.monogram}</span><span translate="no">{mail.signature}</span></p>
+    </>
+  );
 }
 
 export default function PaymentReminders() {

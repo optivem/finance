@@ -1,6 +1,10 @@
 {
   "appName": "Finansijski izveštaji",
-  "steps": ["Izveštaji", "Provere", "Odobravanje i izvoz"],
+  "steps": [
+    "Izveštaji",
+    "Provere",
+    "Odobravanje i izvoz"
+  ],
   "s1Title": "Izveštaji iz bruto bilansa",
   "s1Lead": "Bilans stanja, bilans uspeha i izveštaj o tokovima gotovine za svakog klijenta, sastavljeni iz glavne knjige i upoređeni sa istim periodom prošle godine. Dodirnite red da vidite konta iza njega.",
   "s2Title": "Provere pre nego što ih klijent vidi",
@@ -13,9 +17,20 @@
   "rsd": "{{v}} RSD",
   "stmtLabel": "Izveštaj",
   "periodLabel": "Period",
-  "stmt": { "bs": "Bilans stanja", "is": "Bilans uspeha", "cf": "Tokovi gotovine" },
-  "period": { "month": "Mesec", "ytd": "Od početka godine" },
-  "cols": { "line": "Pozicija", "change": "Promena", "pct": "Promena %" },
+  "stmt": {
+    "bs": "Bilans stanja",
+    "is": "Bilans uspeha",
+    "cf": "Tokovi gotovine"
+  },
+  "period": {
+    "month": "Mesec",
+    "ytd": "Od početka godine"
+  },
+  "cols": {
+    "line": "Pozicija",
+    "change": "Promena",
+    "pct": "Promena %"
+  },
   "unit": "Iznosi u hiljadama dinara.",
   "note": {
     "bs": "Na dan 30. novembra 2026. u odnosu na 30. novembar 2025, bez obzira na izabrani period.",
@@ -23,7 +38,7 @@
     "cf": "Indirektna metoda: rezultat, korigovan za amortizaciju i promene u bilansu stanja."
   },
   "drillNote": "Dodirnite red da vidite njegova konta i njihova salda.",
-  "flagNote": "Označene pozicije su se promenile za najmanje {{pct}} % i {{min}} RSD u odnosu na prošlu godinu. Objašnjenja su pod Proverama.",
+  "flagNote": "Označene pozicije su se promenile za najmanje {{pct}} i {{min}} RSD u odnosu na prošlu godinu. Objašnjenja su pod Proverama.",
   "flagTag": "Proveriti",
   "cfTie": "Gotovina na kraju perioda jednaka je gotovini u bilansu stanja: {{v}}.",
   "lines": {
@@ -95,10 +110,6 @@
     "cashEnd": "Gotovina na kraju perioda"
   },
   "acc": {
-    "014": "Softver i ostala nematerijalna imovina",
-    "022": "Građevinski objekti",
-    "023": "Postrojenja i oprema",
-    "029": "Ispravka vrednosti nekretnina, postrojenja i opreme",
     "101": "Materijal",
     "132": "Roba u magacinu",
     "204": "Kupci u zemlji",
@@ -133,11 +144,19 @@
     "614": "Prihodi od prodaje proizvoda i usluga na domaćem tržištu",
     "640": "Prihodi od subvencija i dotacija",
     "662": "Prihodi od kamata",
-    "721": "Poreski rashod perioda"
+    "721": "Poreski rashod perioda",
+    "014": "Softver i ostala nematerijalna imovina",
+    "022": "Građevinski objekti",
+    "023": "Postrojenja i oprema",
+    "029": "Ispravka vrednosti nekretnina, postrojenja i opreme"
   },
   "guard": "Softver sastavlja i proverava izveštaje; AI samo piše nacrte objašnjenja, uz pouzdanost. Vi prihvatate ili menjate svako i odlučujete kada izveštaji idu klijentu. Svaka odluka se beleži.",
   "tiesTitle": "Provere slaganja",
-  "tie": { "balance": "Aktiva = kapital + obaveze", "cashFlow": "Tokovi gotovine se slažu sa bilansom stanja", "bank": "Gotovina se slaže sa stanjem u banci" },
+  "tie": {
+    "balance": "Aktiva = kapital + obaveze",
+    "cashFlow": "Tokovi gotovine se slažu sa bilansom stanja",
+    "bank": "Gotovina se slaže sa stanjem u banci"
+  },
   "tieText": {
     "balance": "Ukupna aktiva {{a}}; kapital i obaveze {{b}}.",
     "cashFlow": "Gotovina na kraju u tokovima gotovine {{a}}; gotovina u bilansu stanja {{b}}.",
@@ -151,8 +170,8 @@
   "allClearSigned": "Izveštaji za ovog klijenta su odobreni.",
   "bankHead": "Knjige su {{v}} iznad izvoda banke",
   "bankBasis": "Knjige (241) {{a}}; izvod banke {{b}}",
-  "flagHead": "{{d}} mil. RSD ({{pct}} %) u odnosu na januar–novembar 2025.",
-  "flagBasis": "Januar–novembar 2026. {{cur}}; januar–novembar 2025. {{ly}}; oznaka od {{pct}} % i najmanje {{min}} RSD",
+  "flagHead": "{{d}} mil. RSD ({{pct}}) u odnosu na januar–novembar 2025.",
+  "flagBasis": "Januar–novembar 2026. {{cur}}; januar–novembar 2025. {{ly}}; oznaka od {{pct}} i najmanje {{min}} RSD",
   "basisLabel": "Na osnovu",
   "draftBy": "Nacrt koji je napisao AI",
   "lowFlag": "Niska pouzdanost: proverite knjige pre nego što prihvatite.",
@@ -164,26 +183,31 @@
   "noFlags": "Nijedna pozicija se nije dovoljno promenila u odnosu na prošlu godinu da bi trebalo objašnjenje.",
   "up": "porasla",
   "down": "smanjila se",
-  "generic": "Pozicija „{{line}}” je {{dir}} za {{amt}} mil. RSD ({{pct}} %) u odnosu na prošlu godinu. U napomenama uz knjiženja nije nađen razlog; molimo dopunite ga.",
+  "generic": "Pozicija „{{line}}” je {{dir}} za {{amt}} mil. RSD ({{pct}}) u odnosu na prošlu godinu. U napomenama uz knjiženja nije nađen razlog; molimo dopunite ga.",
   "expl": {
     "c1": {
-      "inv": "Zalihe su {{amt}} mil. RSD ({{pct}} %) veće nego pre godinu dana: đubrivo i seme za prolećnu setvu kupljeni su u novembru po jesenjoj ceni. Narudžbenice i ulazne fakture su proknjižene.",
-      "otherInc": "Subvencije su {{amt}} mil. RSD ({{pct}} %) veće: podsticaj po hektaru za 2026. je povećan i isplaćen u dve rate, u junu i oktobru."
+      "inv": "Zalihe su {{amt}} mil. RSD ({{pct}}) veće nego pre godinu dana: đubrivo i seme za prolećnu setvu kupljeni su u novembru po jesenjoj ceni. Narudžbenice i ulazne fakture su proknjižene.",
+      "otherInc": "Subvencije su {{amt}} mil. RSD ({{pct}}) veće: podsticaj po hektaru za 2026. je povećan i isplaćen u dve rate, u junu i oktobru."
     },
     "c2": {
-      "trade": "Potraživanja od prodaje su {{amt}} mil. RSD ({{pct}} %) veća: fond zdravstvenog osiguranja plaća fakture nove klinike u roku od 60 dana, pa su septembar i oktobar još otvoreni. Ništa nije dospelo.",
-      "salesServ": "Prihodi od usluga su {{amt}} mil. RSD ({{pct}} %) veći: druga klinika je otvorena u martu 2026. i donosi najveći deo rasta.",
-      "staff": "Troškovi zarada su {{amt}} mil. RSD ({{pct}} %) veći: devet novih zaposlenih za drugu kliniku od marta, uz godišnje povećanje zarada u januaru."
+      "trade": "Potraživanja od prodaje su {{amt}} mil. RSD ({{pct}}) veća: fond zdravstvenog osiguranja plaća fakture nove klinike u roku od 60 dana, pa su septembar i oktobar još otvoreni. Ništa nije dospelo.",
+      "salesServ": "Prihodi od usluga su {{amt}} mil. RSD ({{pct}}) veći: druga klinika je otvorena u martu 2026. i donosi najveći deo rasta.",
+      "staff": "Troškovi zarada su {{amt}} mil. RSD ({{pct}}) veći: devet novih zaposlenih za drugu kliniku od marta, uz godišnje povećanje zarada u januaru."
     },
     "c5": {
-      "loansSt": "Kratkoročni krediti su {{amt}} mil. RSD ({{pct}} %) veći: u oktobru je povučen kredit za obrtna sredstva da bi se premostila zakasnela plaćanja na projektu mosta.",
-      "salesServ": "Prihodi su {{amt}} mil. RSD ({{pct}} %) manji: projekat mosta je pomeren na proleće 2027, pa je ove godine fakturisano manje radova.",
-      "materials": "Troškovi materijala su {{amt}} mil. RSD ({{pct}} %) manji, u skladu sa manjim obimom radova na odloženom projektu mosta.",
-      "services": "Podizvođači i ostale usluge su {{amt}} mil. RSD ({{pct}} %) manji: podizvođači za projekat mosta počinju 2027. Zakup opreme je nešto veći.",
+      "loansSt": "Kratkoročni krediti su {{amt}} mil. RSD ({{pct}}) veći: u oktobru je povučen kredit za obrtna sredstva da bi se premostila zakasnela plaćanja na projektu mosta.",
+      "salesServ": "Prihodi su {{amt}} mil. RSD ({{pct}}) manji: projekat mosta je pomeren na proleće 2027, pa je ove godine fakturisano manje radova.",
+      "materials": "Troškovi materijala su {{amt}} mil. RSD ({{pct}}) manji, u skladu sa manjim obimom radova na odloženom projektu mosta.",
+      "services": "Podizvođači i ostale usluge su {{amt}} mil. RSD ({{pct}}) manji: podizvođači za projekat mosta počinju 2027. Zakup opreme je nešto veći.",
       "bank": "Tekući račun u knjigama je {{v}} iznad izvoda banke: bankarske provizije i naknada za garanciju zadužene su 30. novembra i biće proknjižene sa decembarskim izvodom. Vremenska razlika; za novembar ispravka nije potrebna."
     }
   },
-  "status": { "pending": "Otvoreno", "accepted": "Prihvaćeno", "edited": "Izmenjeno", "signed": "Odobreno" },
+  "status": {
+    "pending": "Otvoreno",
+    "accepted": "Prihvaćeno",
+    "edited": "Izmenjeno",
+    "signed": "Odobreno"
+  },
   "statementsWord": "Izveštaji",
   "openN_one": "{{count}} otvorena provera",
   "openN_few": "{{count}} otvorene provere",
@@ -195,7 +219,11 @@
   "toChecks": "Idi na provere",
   "exportTitle": "Izvoz (CSV)",
   "exportLead": "{{client}}, {{period}}: jedna datoteka po izveštaju, sa kontima ispod svake pozicije. UTF-8, razdvojeno tačkom i zarezom, otvara se u Excelu.",
-  "csv": { "bs": "Bilans stanja (CSV)", "is": "Bilans uspeha (CSV)", "cf": "Tokovi gotovine (CSV)" },
+  "csv": {
+    "bs": "Bilans stanja (CSV)",
+    "is": "Bilans uspeha (CSV)",
+    "cf": "Tokovi gotovine (CSV)"
+  },
   "aprTitle": "Zakonski godišnji finansijski izveštaji (samo napomena)",
   "apr": [
     "Godišnji finansijski izveštaji se dostavljaju Agenciji za privredne registre (APR) preko njenog sistema na internetu.",
@@ -206,27 +234,75 @@
   "aprDue": "Rok za izveštaje za 2026: {{date}} (napomena za demo; proverite važeći propis).",
   "auditLead": "Svako prihvaćeno ili izmenjeno objašnjenje, svako odobrenje i svako ponovno otvaranje, najnovije prvo.",
   "auditEmpty": "Još nema odluka.",
-  "audit": { "accepted": "Objašnjenje prihvaćeno", "edited": "Objašnjenje izmenjeno", "undone": "Poništeno", "signed": "Izveštaji odobreni", "reopened": "Ponovo otvoreno" },
+  "audit": {
+    "accepted": "Objašnjenje prihvaćeno",
+    "edited": "Objašnjenje izmenjeno",
+    "undone": "Poništeno",
+    "signed": "Izveštaji odobreni",
+    "reopened": "Ponovo otvoreno"
+  },
   "help": {
     "title": "Kako se koristi: finansijski izveštaji",
     "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
     "steps": [
-      { "t": "Pročitajte izveštaje", "d": "Izaberite klijenta i period, prelazite između bilansa stanja, bilansa uspeha i tokova gotovine i dodirnite red da vidite njegova konta." },
-      { "t": "Rešite provere", "d": "Pogledajte provere slaganja, pa prihvatite ili izmenite nacrt objašnjenja koji je AI napisao za svako veće odstupanje u odnosu na prošlu godinu." },
-      { "t": "Odobrite i izvezite", "d": "Odobrite izveštaje za svakog klijenta kada nijedna provera nije otvorena, izvezite svaki izveštaj u CSV i pročitajte dnevnik odluka." }
+      {
+        "t": "Pročitajte izveštaje",
+        "d": "Izaberite klijenta i period, prelazite između bilansa stanja, bilansa uspeha i tokova gotovine i dodirnite red da vidite njegova konta."
+      },
+      {
+        "t": "Rešite provere",
+        "d": "Pogledajte provere slaganja, pa prihvatite ili izmenite nacrt objašnjenja koji je AI napisao za svako veće odstupanje u odnosu na prošlu godinu."
+      },
+      {
+        "t": "Odobrite i izvezite",
+        "d": "Odobrite izveštaje za svakog klijenta kada nijedna provera nije otvorena, izvezite svaki izveštaj u CSV i pročitajte dnevnik odluka."
+      }
     ],
     "cheat": [
-      ["Bilans stanja", "aktiva = kapital + obaveze, na dan 30. novembra"],
-      ["Bilans uspeha", "prihodi minus rashodi, za mesec ili od početka godine"],
-      ["Tokovi gotovine", "indirektna metoda: rezultat, amortizacija i promene u bilansu stanja"],
-      ["Oznaka", "promena od najmanje 20 % i 500.000 RSD u odnosu na prošlu godinu"],
-      ["Odobravanje", "samo kada nema otvorenih provera; za izmenu ponovo otvorite"]
+      [
+        "Bilans stanja",
+        "aktiva = kapital + obaveze, na dan 30. novembra"
+      ],
+      [
+        "Bilans uspeha",
+        "prihodi minus rashodi, za mesec ili od početka godine"
+      ],
+      [
+        "Tokovi gotovine",
+        "indirektna metoda: rezultat, amortizacija i promene u bilansu stanja"
+      ],
+      [
+        "Oznaka",
+        "promena od najmanje 20 % i 500.000 RSD u odnosu na prošlu godinu"
+      ],
+      [
+        "Odobravanje",
+        "samo kada nema otvorenih provera; za izmenu ponovo otvorite"
+      ]
     ],
     "faq": [
-      { "q": "Odakle su brojevi?", "a": "Iz izmišljenog bruto bilansa tri klijenta na pojednostavljenom kontnom planu. Svaka pozicija sabira svoja konta, pa se zbirovi uvek slažu." },
-      { "q": "Zašto se bilans stanja ne menja sa periodom?", "a": "Bilans stanja je na određeni dan: kraj novembra, u odnosu na isti dan prošle godine. Mesec i period od početka godine menjaju bilans uspeha i tokove gotovine." },
-      { "q": "Ko piše objašnjenja?", "a": "Nacrti su unapred napisani za ovaj demo i prikazani su sa pouzdanošću. Čovek prihvata ili menja svaki pre nego što izveštaji odu klijentu." },
-      { "q": "Da li se popunjavaju zakonski obrasci?", "a": "Ne. Poslednji korak samo navodi obrasce i rok za dostavljanje APR-u." }
+      {
+        "q": "Odakle su brojevi?",
+        "a": "Iz izmišljenog bruto bilansa tri klijenta na pojednostavljenom kontnom planu. Svaka pozicija sabira svoja konta, pa se zbirovi uvek slažu."
+      },
+      {
+        "q": "Zašto se bilans stanja ne menja sa periodom?",
+        "a": "Bilans stanja je na određeni dan: kraj novembra, u odnosu na isti dan prošle godine. Mesec i period od početka godine menjaju bilans uspeha i tokove gotovine."
+      },
+      {
+        "q": "Ko piše objašnjenja?",
+        "a": "Nacrti su unapred napisani za ovaj demo i prikazani su sa pouzdanošću. Čovek prihvata ili menja svaki pre nego što izveštaji odu klijentu."
+      },
+      {
+        "q": "Da li se popunjavaju zakonski obrasci?",
+        "a": "Ne. Poslednji korak samo navodi obrasce i rok za dostavljanje APR-u."
+      }
     ]
+  },
+  "csvCols": {
+    "account": "Konto",
+    "accountName": "Naziv konta",
+    "rsd": "{{col}} (iznos u RSD)",
+    "changeRsd": "Promena (RSD)"
   }
 }

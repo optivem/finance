@@ -20,3 +20,6 @@
   .ctrack { grid-column: 1 / -1; grid-row: 2; }
   .pbar { width: 70px; }
 }
+/* Period sign-off (#128): locks the period; the shell bar shows "locked". */
+.mc-signoff p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.mc-signoff.done { border-color: var(--t-success); background: var(--t-success-bg); }

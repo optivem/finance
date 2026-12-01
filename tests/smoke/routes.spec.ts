@@ -84,10 +84,12 @@ test('theme: light by default, dark via the toggle', async ({ browser }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme ?? 'light');
   expect(await theme()).toBe('light');
+  await page.locator('[data-user-menu]').click(); // theme is in the user menu (#142)
   await page.getByRole('button', { name: 'Dark theme' }).click();
   expect(await theme()).toBe('dark');
   await page.reload({ waitUntil: 'networkidle' });
   expect(await theme()).toBe('dark');
+  await page.locator('[data-user-menu]').click();
   await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
   await context.close();
 });

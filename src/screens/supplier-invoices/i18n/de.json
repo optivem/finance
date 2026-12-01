@@ -137,7 +137,10 @@
     "po": "Best.",
     "reason": "Grund",
     "owner": "Zuständig",
-    "channel": "Kanal"
+    "channel": "Kanal",
+    "net": "Netto",
+    "gross": "Brutto",
+    "vatRate": "USt-Satz"
   },
   "data": {
     "ai": {
@@ -394,5 +397,19 @@
       }
     ]
   },
-  "raiTitle": "Verantwortungsvoller Einsatz von KI"
+  "raiTitle": "Verantwortungsvoller Einsatz von KI",
+  "csv": {
+    "ok": "bestanden",
+    "fail": "nicht bestanden",
+    "warn": "Prüfung durch eine Person",
+    "na": "nicht zutreffend",
+    "cur": "Währung",
+    "issue": "Fehlgeschlagene Prüfung",
+    "status": "Status",
+    "open": "offen",
+    "time": "Zeit",
+    "action": "Aktion",
+    "change": "Änderung",
+    "by": "Von"
+  }
 }

@@ -1,5 +1,5 @@
-.mods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
-.mods a { display: flex; flex-direction: column; justify-content: center; min-height: 64px; height: 100%; padding: 10px 14px; color: var(--t-ink); text-decoration: none; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); }
+.mods { list-style: none; margin: 0; padding: 0; display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.mods a { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 10px 14px; color: var(--t-ink); text-decoration: none; border: 1px solid var(--t-border); border-radius: var(--t-radius-card); }
 .mods a:hover { border-color: var(--t-primary); background: var(--t-primary-subtle); }
 .mods strong { display: block; }
 .mods small { display: block; color: var(--t-muted); font-size: 13px; overflow-wrap: anywhere; }
@@ -15,6 +15,5 @@
 .home-info { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--t-primary); border-radius: 50%; background: var(--t-surface); color: var(--t-primary); font: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-style: italic; font-weight: 700; cursor: pointer; }
 .home-info:hover { background: var(--t-primary-subtle); }
 .home-info:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
-.home-who { margin: 0 0 16px; font-weight: 600; overflow-wrap: anywhere; }
 .home-title { flex-wrap: nowrap; }
 .home-title .page-head-text { flex: 1 1 0; }

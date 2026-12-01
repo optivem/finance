@@ -134,5 +134,17 @@
       { "q": "Šta se dešava kada preslikavanje nedostaje?", "a": "Dokument kome je potrebno se blokira uz viđenu i očekivanu vrednost i vezu pravo ka ćeliji ovde." },
       { "q": "Da li se išta šalje ili uvozi?", "a": "Ne. Uvozi i brojevi zapisa su izmišljeni; nijedan sistem se ne poziva." }
     ]
+  },
+  "csv": {
+    "entity": "Pravno lice",
+    "system": "Sistem",
+    "codeType": "Vrsta šifre",
+    "ourCode": "Naša šifra",
+    "ourName": "Naš naziv",
+    "theirCodes": "Njihove šifre",
+    "direction": "Smer",
+    "rule": "Pravilo",
+    "version": "Verzija",
+    "unmapped": "nije mapirano"
   }
 }

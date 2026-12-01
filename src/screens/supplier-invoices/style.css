@@ -59,3 +59,14 @@
 .si-impact .reasons { padding-left: 20px; margin: 0; }
 .si-impact .reasons li { margin: 8px 0; }
 @media (max-width: 640px) { .si-impact .imp-col b { font-size: 11px; } }
+
+/* #136: passed checks are muted ticks, only failures are coloured; on phones the failed checks show as chips in the card summary */
+.si .chk.ok { background: none; color: var(--t-muted); font-weight: 400; }
+.si .si-checks .chk-col { text-align: center; }
+.si .si-party { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.si .si-party .fail-chips { display: none; }
+.si .si-checks td.num, .si .si-checks .st-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 480px) { .si .si-party .fail-chips { display: inline-flex; } }
+/* The checks table has 11 columns: on a tablet it scrolls inside its card, never the page */
+.si .si-scroll { position: relative; overflow-x: auto; max-width: 100%; }
+.si .si-checks td .mono { white-space: nowrap; }

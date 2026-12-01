@@ -134,5 +134,17 @@
       { "q": "Was passiert, wenn eine Zuordnung fehlt?", "a": "Das Dokument, das sie braucht, wird mit dem gesehenen und dem erwarteten Wert gesperrt, mit einem Link direkt auf die Zelle hier." },
       { "q": "Wird etwas gesendet oder importiert?", "a": "Nein. Die Importe und Datensatzzahlen sind erfunden; kein System wird erreicht." }
     ]
+  },
+  "csv": {
+    "entity": "Gesellschaft",
+    "system": "System",
+    "codeType": "Codetyp",
+    "ourCode": "Unser Code",
+    "ourName": "Unsere Bezeichnung",
+    "theirCodes": "Deren Codes",
+    "direction": "Richtung",
+    "rule": "Regel",
+    "version": "Version",
+    "unmapped": "nicht zugeordnet"
   }
 }

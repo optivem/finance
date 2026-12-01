@@ -1,20 +1,20 @@
 import type { CSSProperties } from "react";
+import { formatInt } from "@/lib/format";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import type { CsvColumn } from "@/lib/csv";
 import { StackTable } from "@/module-template/StackTable";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { api } from "@/lib/api";
 import type { AutomationMapDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
-import { CSV_HEAD, SITE, effort, impact, prio, quad, rank, type Ranked } from "./logic";
+import { SITE, effort, impact, prio, quad, rank, type Ranked } from "./logic";
 import "./style.css";
 
-const NS = "automation-map";
 const KEYS = ["rank", "proc", "hrs", "impact", "effort", "prio", "quad", "status"] as const;
 const NUM: string[] = ["rank", "hrs", "prio"];
 const ROLE = { proc: "party", hrs: "amount", status: "status" } as const;
@@ -23,7 +23,7 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
   const { BIGGEST, BUILT, COVERED_HOURS, RANKED, TOTAL_HOURS } = rank(dto.data.processes);
   const { t } = useTranslation("automation-map");
   const { tx, lang, locale } = useTx();
-  const int = (n: number) => new Intl.NumberFormat(locale).format(n);
+  const int = (n: number) => formatInt(n, locale);
   const name = (p: Ranked) => p[lang]; // Latin; t() and tx() show it in Cyrillic
   const shown = (p: Ranked) => tx(name(p));
   const top = RANKED[0];
@@ -35,14 +35,15 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
     return <span className="tag">{t("idea")}</span>;
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const link = (p: Ranked) => (p.slug ? `${SITE}${p.slug}/` : p.issue ?? "");
-    return [CSV_HEAD, ...RANKED.map((p): (string | number)[] => [
-      p.rank, p.en, p.hrs, p.hours, p.errors, p.clarity, p.data, impact(p), effort(p), prio(p), en(`q.${quad(p)}`), en(p.status), link(p),
-    ])];
-  };
+  const link = (p: Ranked) => (p.slug ? `${SITE}${p.slug}/` : p.issue ?? "");
+  const csvColumns: CsvColumn<Ranked>[] = [
+    { header: t("csv.rank"), value: (p) => p.rank, type: "text" }, { header: t("csv.process"), value: shown },
+    { header: t("csv.hoursMonth"), value: (p) => p.hrs, type: "number", decimals: 1 }, { header: t("csv.hoursScore"), value: (p) => p.hours, type: "text" },
+    { header: t("csv.errorScore"), value: (p) => p.errors, type: "text" }, { header: t("csv.clarityScore"), value: (p) => p.clarity, type: "text" },
+    { header: t("csv.dataScore"), value: (p) => p.data, type: "text" }, { header: t("csv.impact"), value: (p) => impact(p), type: "number", decimals: 1 },
+    { header: t("csv.effort"), value: (p) => effort(p), type: "number", decimals: 1 }, { header: t("csv.priority"), value: (p) => prio(p), type: "number" },
+    { header: t("csv.quadrant"), value: (p) => t(`q.${quad(p)}`) }, { header: t("csv.status"), value: (p) => t(p.status) }, { header: t("csv.link"), value: link },
+  ];
 
   return (
     <>
@@ -97,7 +98,7 @@ function AutomationMap({ dto }: { dto: AutomationMapDto }) {
               ],
             }))}
           />
-          <div className="actions"><CsvExportButton label={t("export")} filename="automation-map-ranking.csv" rows={csvRows} /></div>
+          <div className="actions"><CsvExportButton label={t("export")} filename="automation-map-ranking.csv" columns={csvColumns} data={RANKED} /></div>
         </div>
 
         <ResponsibleAiNote>{t("rai")}</ResponsibleAiNote>

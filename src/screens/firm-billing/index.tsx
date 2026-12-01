@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { setClient, useClientChoice } from "@/lib/clientChoice";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
@@ -46,7 +47,8 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
   const rights = rightsOf(who);
   const actor = who?.name ?? FIRM_PEOPLE.partner;
   const { decisions: decs, log, update } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.firmBilling.save });
-  const [preview, setPreview] = useState<ClientId | null>(null);
+  const shared = useClientChoice();
+  const [preview, setPreview] = useState<ClientId | null>(shared === "all" ? null : shared); // the chosen client's invoice opens first (#128)
   const [form, setForm] = useState<Form>(null);
 
   const K = kpis(decs, admin);
@@ -341,7 +343,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
           <span className={`tag ${TONE[inv.status]}`}>{t(`ist.${inv.status}`)}</span>
         </div>
         <div className="fb-btns">
-          <Button variant="ghost" aria-expanded={open} aria-controls={fid("pv")} data-pv={inv.client} onClick={() => setPreview(open ? null : inv.client)}>{open ? t("pvClose") : t("pvOpen")}</Button>
+          <Button variant="ghost" aria-expanded={open} aria-controls={fid("pv")} data-pv={inv.client} onClick={() => { setPreview(open ? null : inv.client); if (!open) setClient(inv.client); }}>{open ? t("pvClose") : t("pvOpen")}</Button>
           {inv.status === "ready" && <>
             <Button variant="primary" data-approve={inv.client} disabled={!rights.run} onClick={() => { approveAll([inv.client]); setForm(null); }}>{t("approveSend")}</Button>
             <Button variant="ghost" data-adjust={inv.client} disabled={!rights.run} aria-expanded={f?.mode === "adj"} onClick={() => openForm(inv.client, "adj", inv)}>{t("adjust")}</Button>

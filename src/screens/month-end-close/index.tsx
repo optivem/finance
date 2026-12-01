@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useClient } from "@/lib/clientChoice";
+import { reopenPeriod, signOffPeriod, usePeriodSignOff } from "@/lib/period";
+import { actingWho, useSession } from "@/lib/session";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
@@ -32,7 +34,7 @@ const NS = "month-end-close";
 function Tracker({ dto }: { dto: CloseDto }) {
   const { t } = useTranslation("month-end-close");
   const { tx, locale } = useTx();
-  const [cur, setCur] = useState<ClientId>("c4"); // the client with the most blockers is the most interesting default
+  const [cur, setCur] = useClient("c4"); // the shared client choice (#128); with all clients, the one with the most blockers
   const { decisions: dec, log, decide } = useDecisions<CloseMeta>({ saved: dto.state, save: api.monthEndClose.save });
 
   const money = (n: number) => formatMoney(n, locale, "RSD");
@@ -54,6 +56,26 @@ function Tracker({ dto }: { dto: CloseDto }) {
   };
 
   const rejectReasons = t("rejectReasons", { returnObjects: true }) as string[];
+  const signOff = usePeriodSignOff();
+  const who = actingWho(useSession());
+
+  // Sign-off of the period (#128): locks November 2026; the period chip in the shell bar shows "locked". A person can reopen it.
+  const signOffCard = (open: number) => (
+    <div className={`card mc-signoff${signOff ? " done" : ""}`} data-signoff-card={signOff ? "locked" : "open"}>
+      <h3>{t("signoff.title")}</h3>
+      {signOff ? (
+        <>
+          <p>{t("signoff.done", { who: tx(signOff.by), at: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(signOff.at)) })}</p>
+          <Button onClick={reopenPeriod} data-reopen>{t("signoff.reopen")}</Button>
+        </>
+      ) : (
+        <>
+          <p>{open ? t("signoff.leadOpen", { n: open }) : t("signoff.lead")}</p>
+          <Button variant="primary" onClick={() => signOffPeriod(who?.name ?? "Ana Petrović")} data-signoff>{t("signoff.btn")}</Button>
+        </>
+      )}
+    </div>
+  );
 
   // ---- Step 0: clients ----
   const overview = ({ go }: StepNav) => {
@@ -228,6 +250,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
           { label: t("kAvg"), value: t("wd", { n: nf.format(avg) }), tone: "warn" },
           { label: t("kOnTarget"), value: `${onT} / ${CLIENTS.length}`, tone: "good" },
         ]} />
+        {signOffCard(open)}
         <div className="card">
           <h3>{t("chartTitle")}</h3>
           <ul className="legend"><li><i className="sw b-manual" />{t("legBefore")}</li><li><i className="sw b-auto" />{t("legNow")}</li><li><i className="sw tg" />{t("legTarget")}</li></ul>

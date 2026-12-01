@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useClient } from "@/lib/clientChoice";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
@@ -48,7 +49,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   const { t } = useTranslation("cfo-dashboard");
   const { tx, locale, lang } = useTx();
   const U = UNITS[lang];
-  const [picked, setCur] = useState<ClientId>("c1");
+  const [picked, setCur] = useClient("c1"); // the shared client choice (#128)
   const cur: ClientId = scope ?? picked;
   const [editing, setEditing] = useState<string | null>(null);
   const { decisions: dec, log, decide: put, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first

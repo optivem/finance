@@ -1,14 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router-dom";
-import { useTx } from "@/i18n/useTx";
-import { FIRM_NAME, actingWho, landingOf, useSession } from "@/lib/session";
+import { actingWho, landingOf, useSession } from "@/lib/session";
 import { DemoNotice } from "@/shell/DemoNotice";
 import { TourButton } from "@/shell/Tour";
-import { whoParts } from "@/shell/SessionChip";
 import { StartScreen } from "@/screens/start";
 import { CLIENTS } from "@/lib/clients";
 import { AREAS, MODULES } from "@/registry/modules";
 import { ClientStrip } from "@/shell/ClientStrip";
+import { clientLink } from "@/lib/clientChoice";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { AgencyImpact } from "./AgencyImpact";
@@ -29,9 +28,6 @@ export default function Home() {
 function FirmHome() {
   const { t } = useTranslation("home");
   const common = useTranslation().t;
-  const { tx } = useTx();
-  const who = actingWho(useSession())!;
-  const p = whoParts(who, common, tx);
   const topics = useTranslation("topics").t;
   const facts: [string, string | number][] = [[t("period"), t("periodValue")], [t("deadline"), t("deadlineValue")], [t("daysLeft"), daysLeft(TODAY, DEADLINE)], [t("clients"), CLIENTS.length]];
   return (
@@ -41,11 +37,10 @@ function FirmHome() {
           <div className="page-head-text"><h1 className="page-title">{t("title")}</h1><p className="lead">{t("lead")}</p></div>
           <div className="page-head-actions"><TourButton /><IntegrationsInfo /></div>
         </header>
-        <p className="home-who" data-home-who>{t("signedIn", { name: tx(who.name), role: p.role, firm: tx(FIRM_NAME) })}</p>
         <DemoNotice />
         <KpiTiles items={facts.map(([label, value]) => ({ label, value }))} />
         <NeedsAttention />
-        <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip /></div>
+        <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip linkTo={(id) => clientLink("/month-end-close/", id, "#step-2")} /></div>
         <AgencyImpact />
         <div className="card">
           <h2 className="as-h3">{t("modulesTitle")}</h2>

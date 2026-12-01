@@ -15,6 +15,9 @@ test('month-end close decisions persist and can be reset', async ({ page }) => {
   await page.reload({ waitUntil: 'networkidle' });
   expect((await blockers()).data['month-end-close'].decisions['c4-bank_open'].action).toBe('confirmed');
 
+  await page.locator('[data-user-menu]').click(); // reset is in the user menu (#142)
+
+
   await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
   await expect(page.getByRole('alertdialog')).toBeHidden();
@@ -96,6 +99,9 @@ for (const m of modules) {
     await page.reload({ waitUntil: 'networkidle' });
     expect(await size()).toBeGreaterThan(0);
 
+    await page.locator('[data-user-menu]').click(); // reset is in the user menu (#142)
+
+
     await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
     await expect(page.getByRole('alertdialog')).toBeHidden();
@@ -143,6 +149,9 @@ test('client view: an upload, approval and answer reach the accountant side and 
   await page.reload({ waitUntil: 'networkidle' });
   expect(await badge('firm')).toBe(3);
 
+  await page.locator('[data-user-menu]').click(); // reset is in the user menu (#142)
+
+
   await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
   await expect(page.getByRole('alertdialog')).toBeHidden();
@@ -167,9 +176,12 @@ test('sign in: start screen, client company, admin connector retry and view-as a
   await expect(page.locator('[data-sec=numbers]')).toHaveCount(0);
   await expect(page.locator('[data-locked]')).toHaveCount(1);
   await page.reload({ waitUntil: 'networkidle' });
-  await expect(page.locator('.shell-who')).toContainText('Luka');
+  await expect(page.locator('[data-user-menu]')).toHaveAttribute('title', /Luka/);
 
-  await page.locator('[data-switch]').click();
+  await page.locator('[data-user-menu]').click();
+  await page.locator('[data-signout]').click();
+  await expect(page).toHaveURL(/\/start\/$/);
+  expect(await page.evaluate(() => localStorage.getItem('demo-signin'))).toBeNull();
   await page.locator('[data-card=admin]').click();
   await page.locator('[data-person=admin]').click();
   await expect(page).toHaveURL(/\/admin\/$/);
@@ -197,6 +209,8 @@ test('document intake: a decision persists across a reload and is reset to the s
   await expect.poll(size).toBe(1);
   await page.reload({ waitUntil: 'networkidle' });
   expect(await size()).toBe(1);
+  await page.locator('[data-user-menu]').click(); // reset is in the user menu (#142)
+
   await page.getByRole('button', { name: /Reset demo data|Vrati početne podatke|Врати почетне податке/ }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: /^(Reset|Vrati|Врати)$/ }).click();
   await expect(page.getByRole('alertdialog')).toBeHidden();

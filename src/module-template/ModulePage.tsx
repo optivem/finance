@@ -30,7 +30,11 @@ export function ModulePage({ title, steps, helpTo }: { title: string; steps: Ste
     <StepContext.Provider value={{ step, count: steps.length, go, labels }}>
       {/* #79 item 9: a thin segmented progress line with "Step 4 of 6 · Match"; every segment stays a button. */}
       <nav className="steps" id="steps" aria-label={t("shell.steps")}>
-        <p className="steps-now" aria-live="polite">{t("template.stepOf", { n: step + 1, count: steps.length })} · <b>{steps[step].label}</b></p>
+        {/* #138: "How to use this demo" sits on the step line, so the step's own content starts higher. */}
+        <div className="steps-top">
+          <p className="steps-now" aria-live="polite">{t("template.stepOf", { n: step + 1, count: steps.length })} · <b>{steps[step].label}</b></p>
+          {helpTo && <p className="helpbar"><Link className="helplink" to={helpTo}>{t("template.helpLink")}</Link></p>}
+        </div>
         <ol>
           {steps.map((s, i) => (
             <li key={i}>
@@ -43,7 +47,6 @@ export function ModulePage({ title, steps, helpTo }: { title: string; steps: Ste
       </nav>
       <main>
         <h1 className="sr-only">{title}</h1>
-        {helpTo && <p className="helpbar"><Link className="helplink" to={helpTo}>{t("template.helpLink")}</Link></p>}
         <section className="screen on" key={step}>{steps[step].render({ step, count: steps.length, go, labels })}</section>
       </main>
       <footer><span>{t("footer")}</span></footer>

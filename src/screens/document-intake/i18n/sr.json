@@ -169,5 +169,31 @@
       { "q": "Zašto se PIB odbija?", "a": "Poruka pokazuje pročitani PIB i šta se očekuje: tačno 9 cifara. Ispravite ga prema dokumentu, pa ga razvrstajte." },
       { "q": "Kako se računa ušteđeno vreme?", "a": "4 minuta po dokumentu razvrstanom automatski i 2 po dokumentu o kome je odlučio čovek sa već pročitanim poljima. Obe vrednosti su pretpostavke demonstracije." }
     ]
+  },
+  "selectHigh": "Izaberi sve pročitane sa visokom pouzdanošću",
+  "bulkDiscard": "odbaci, duplikat od {{ref}}",
+  "bulkRoute": "pošalji u {{queue}}",
+  "csv": {
+    "mail": "Imejl",
+    "received": "Primljeno",
+    "from": "Od",
+    "subject": "Naslov",
+    "file": "Fajl",
+    "pages": "Strane",
+    "type": "Vrsta",
+    "supplier": "Dobavljač",
+    "number": "Broj dokumenta",
+    "date": "Datum dokumenta",
+    "net": "Osnovica",
+    "vat": "PDV",
+    "gross": "Ukupno",
+    "cur": "Valuta",
+    "dupOf": "Duplikat od",
+    "why": "Čeka jer",
+    "status": "Status",
+    "time": "Vreme",
+    "action": "Radnja",
+    "change": "Promena",
+    "note": "Napomena"
   }
 }

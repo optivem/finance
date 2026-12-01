@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatDate } from "@/lib/format";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -40,7 +41,7 @@ export function FailedRecords({ records, decisions, list, put, showWho, sysName 
   const book = useMappingBook();
   const states = failStates(decisions);
   const [said, setSaid] = useState<{ id: string; text: string; tone: "ok" | "err" } | null>(null);
-  const stamp = (d: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }).format(new Date(d));
+  const stamp = (d: string) => formatDate(d, locale, { year: false, time: true });
 
   const connOf = (f: FailedRecord) => list.find((c) => c.id === f.conn);
   const subjectOf = (f: FailedRecord) => { const c = connOf(f); return `${c?.client ?? ""}|${c?.system ?? ""}`; };

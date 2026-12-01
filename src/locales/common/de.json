@@ -78,8 +78,7 @@
   },
   "strip": {
     "title": "Mandantenarbeit in diesem Monat",
-    "lead": "Status, Stunden im Vergleich zum Budget und Verantwortliche je Mandant."
-,
+    "lead": "Status, Stunden im Vergleich zum Budget und Verantwortliche je Mandant.",
     "st": {
       "prog": "In Bearbeitung",
       "review": "In Prüfung",
@@ -391,5 +390,57 @@
         "text": "Die Stunden, die die Kanzlei pro Monat spart, und ihr Wert, aus Mengen, die Sie ändern können. Das ist die Geschichte: Die KI erledigt die Routine, Menschen entscheiden."
       }
     }
+  },
+  "stackTable": {
+    "search": "Suche nach Partner, Belegnr. oder Betrag",
+    "sortBy": "Sortieren nach",
+    "sortNone": "Standardreihenfolge",
+    "asc": {
+      "number": "{{col}}: niedrigste zuerst",
+      "date": "{{col}}: älteste zuerst",
+      "text": "{{col}}: A bis Z"
+    },
+    "desc": {
+      "number": "{{col}}: höchste zuerst",
+      "date": "{{col}}: neueste zuerst",
+      "text": "{{col}}: Z bis A"
+    },
+    "shown": "{{n}} von {{m}} angezeigt",
+    "noMatch": "Keine Treffer für „{{q}}“.",
+    "clear": "Suche löschen"
+  },
+  "printDoc": {
+    "button": "Drucken / Als PDF speichern",
+    "client": "Mandant",
+    "period": "Zeitraum",
+    "asOf": "Datenstand"
+  },
+  "bulk": {
+    "summary": "Prüfen Sie die {{count}} ausgewählten, bevor Sie fortfahren",
+    "entryEach": "Jeder Eintrag erhält einen eigenen Eintrag im Prüfprotokoll und kann einzeln rückgängig gemacht werden.",
+    "preview": "Vorschau"
+  },
+  "checks": {
+    "pass": "Bestanden",
+    "fail": "Fehlgeschlagen",
+    "review": "Bitte prüfen",
+    "pending": "Noch nicht geprüft"
+  },
+  "explainer": {
+    "more": "Mehr"
+  },
+  "clientSwitch": {
+    "label": "Mandant",
+    "all": "Alle Mandanten",
+    "openWork": "Offene Arbeit für {{name}}",
+    "period": "Nov. 2026",
+    "open": "offen",
+    "locked": "gesperrt",
+    "periodTitle": "Periode {{label}}: {{state}}. Monatsabschluss öffnen"
+  },
+  "userMenu": {
+    "open": "Kontomenü: {{name}}",
+    "settings": "Einstellungen",
+    "signOut": "Abmelden"
   }
 }

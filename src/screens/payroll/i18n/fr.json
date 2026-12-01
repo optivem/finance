@@ -224,5 +224,15 @@
       { "q": "Quelque chose est-il déposé ou payé ?", "a": "Non. L’approbation produit les documents à l’écran ; rien ne part à l’administration fiscale ni à la banque." },
       { "q": "Pourquoi une correction est-elle refusée ?", "a": "Le message montre ce qui a été saisi et ce qui est attendu, par exemple les heures travaillées et de maladie ensemble jusqu’à la base horaire." }
     ]
+  },
+  "periodName": "novembre 2026",
+  "csv": {
+    "client": "Client",
+    "period": "Période",
+    "payee": "Bénéficiaire",
+    "purpose": "Objet",
+    "account": "Compte",
+    "amount": "Montant (RSD)",
+    "due": "Échéance"
   }
 }

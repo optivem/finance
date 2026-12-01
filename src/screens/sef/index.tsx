@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -17,7 +16,11 @@ import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
-import { StackTable } from "@/module-template/StackTable";
+import { StackTable, parseAmount } from "@/module-template/StackTable";
+import { emphasis, pageAction } from "@/module-template/DecisionButtons";
+import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
+import { useFormat } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { ConfidenceChip } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { MONTH, REJECT_REASONS, STD_STATUSES, USER, WARN_DAYS, type EInvoiceSystem, type RejectReason, type StdStatus } from "./data";
@@ -26,14 +29,24 @@ import { entityOf, resolve, useMappingBook, type UsedField } from "@/lib/mapping
 import { MappingUsed } from "@/module-template/MappingUsed";
 import "./style.css";
 
-const NS = "sef"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+type InSort = "left" | "amount" | "supplier" | "received";
+const IN_SORTS: InSort[] = ["left", "amount", "supplier", "received"];
+
+/** One invoice in the CSV export (#131): both directions share the columns. */
+interface CsvRow {
+  dir: string; country: string; system: string; client: string; erp: string; partner: string; pib: string; invoice: string; date: string;
+  net: number; vat: number; gross: number; cur: string; status: string; native: string; std: string; deadline: string; left: number | null;
+  match: string; decision: string; reason: string; posted: string;
+}
+interface LogCsvRow { at: Date; dir: string; invoice: string; partner: string; action: string; before: string; after: string; reason: string; by: string }
+
 const TONE: Record<StdStatus, string> = { draft: "", sent: "prog", delivered: "prog", accepted: "approved", rejected: "rejected", cancelled: "warn", reversed: "warn" };
 
 function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
   bindData(dto.data);
   const { t } = useTranslation("sef");
   const { locale, tx, lang } = useTx();
-  const { decisions, log, decide: put, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.sef.save });
+  const { decisions, log, decide: put, decideMany: putMany, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.sef.save });
   // #100: the SEF outage switch (admin page) and the fallback lines it leaves in the system audit log.
   const admin = useDecisionStore<unknown, AdminLogRow>({ saved: adm.state, save: api.admin.save });
   const outage = sefOutageOn(admin.decisions);
@@ -44,9 +57,10 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
 
   const outs = outRows(decisions), ins = inRows(decisions), K = kpis(outs, ins);
   const queued = outs.filter((r) => r.dec?.action === "queued").length;
-  const money = (n: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} RSD`;
-  const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
-  const stamp = (local: string) => `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(local.slice(0, 10) + "T00:00:00Z"))} ${local.slice(11, 16)}`;
+  const fmt = useFormat();
+  const money = (n: number) => fmt.money(n, "RSD");
+  const date = (iso: string) => fmt.date(iso.slice(0, 10));
+  const stamp = (local: string) => fmt.date(local, { year: false, time: true });
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const arrWith = (k: string, v: Record<string, string | number>) => t(k, { returnObjects: true, ...v }) as string[];
   const cname = (c: Parameters<typeof clientById>[0]) => tx(clientById(c).name);
@@ -114,18 +128,20 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
 
   const kpiTiles = () => (
     <KpiTiles items={[
-      { label: t("kWaiting"), value: <span data-kpi="waiting">{K.waiting}</span>, tone: "ai" },
-      { label: t("kDue3", { n: WARN_DAYS }), value: <span data-kpi="due3">{K.due3}</span>, tone: "warn" },
+      // #136: the tone comes from the state (all decided = green, due soon or a step to take = amber, else neutral).
+      { label: t("kWaiting"), value: <span data-kpi="waiting">{K.waiting}</span>, state: { done: ins.length - K.waiting, total: ins.length } },
+      { label: t("kDue3", { n: WARN_DAYS }), value: <span data-kpi="due3">{K.due3}</span>, state: { done: 0, total: 0, attention: K.due3 } },
       { label: t("kRejected"), value: <span data-kpi="rejected">{K.rejectedMonth}</span> },
-      { label: t("kToPost"), value: <span data-kpi="toPost">{K.toPost}</span>, tone: "good" },
-      { label: t("kToFix"), value: <span data-kpi="toFix">{K.toFix}</span> },
+      { label: t("kToPost"), value: <span data-kpi="toPost">{K.toPost}</span>, state: { done: 0, total: 0, attention: K.toPost } },
+      { label: t("kToFix"), value: <span data-kpi="toFix">{K.toFix}</span>, state: { done: 0, total: 0, attention: K.toFix } },
     ]} />
   );
 
   const sef = systemOf("sef");
 
   // ---- Step 1: e-invoicing by country (#103): one standard view, one connector per national system ----
-  const monthName = (ym: string) => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-01T00:00:00Z`));
+  /** A mandate starts on the first of a month: shown as that date ("1 Jan 2026"). */
+  const monthName = (ym: string) => fmt.date(`${ym}-01`);
   const mandates = (s: EInvoiceSystem) => (
     <ul className="sef-mand">
       {s.mandates.map((m) => (
@@ -189,20 +205,20 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
           </div>
         </details>
       ))}
-      <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toOutgoing")}</Button></div>
+      <div className="actions"><Button className={pageAction(true)} onClick={() => go(1)}>{t("toOutgoing")}</Button></div>
     </>
   );
 
   // ---- Step 2: outgoing invoices ----
   const outgoing = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+      <StepHeading title={t("s1Title")} lead={t("s1Lead")} actions={exportBtn("outgoing", () => outs.map(outCsv))} />
       <DataAsOf sources={["sef"]} outage={false} />
       {outage && <p className="sef-banner bad" role="alert" data-outage-banner>{t("outageBanner", { count: queued })}</p>}
       {!outage && queued > 0 && (
         <div className="sef-banner warn" role="status" data-queue-banner>
           <p>{t("queueBanner", { count: queued, batches: Math.ceil(queued / SEF_BATCH), size: SEF_BATCH })}</p>
-          <Button variant="primary" onClick={sendQueue} data-send-queue>{t("sendQueue", { count: queued })}</Button>
+          <Button className={pageAction(true)} onClick={sendQueue} data-send-queue>{t("sendQueue", { count: queued })}</Button>
           <small className="muted"> {t("queueSim")}</small>
         </div>
       )}
@@ -219,7 +235,7 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
               <div className="ai-row">
                 <div className="ai-main">
                   <div className="ai-kind">{countryOf(r.inv.system)} {cname(r.inv.client)} · <span className="sef-erp">{t("fromErp", { erp: D.CLIENT_ERP[r.inv.client] })}</span></div>
-                  <div className="ai-line"><strong>{tx(r.inv.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
+                  <div className="ai-line sef-line"><span className="sef-who"><strong>{tx(r.inv.customer)}</strong> · <span className="mono">{r.inv.number}</span></span><b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
                   <p className="small">{t("issuedLine", { date: date(r.inv.issued), net: money(r.inv.net), vat: money(r.inv.vat) })}</p>
                   <ol className="sef-tl" aria-label={t("timeline")}>
                     {r.timeline.map(([code, at], i) => (
@@ -241,8 +257,8 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
                 <div className="ai-side">
                   {status(r.inv.system, r.code)}
                   <div className="ai-btns">
-                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t(outage ? "queueBtn" : "sendBtn")}</Button>}
-                    {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} disabled={blocked(r)} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
+                    {r.std === "draft" && !r.dec && <Button variant="ok" className="fill" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t(outage ? "queueBtn" : "sendBtn")}</Button>}
+                    {r.inv.fix && !r.dec && <Button variant="ok" className="fill" data-fix={r.inv.id} disabled={blocked(r)} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
                     {r.dec && <Button variant="link" onClick={() => undoOut(r)}>{t("common:template.undo")}</Button>}
                     {!r.dec && ((r.std === "draft") || r.inv.fix) && <SimulatedNote />}
                   </div>
@@ -267,27 +283,72 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
           }))}
         />
       </div>
-      <div className="actions"><Button variant="primary" onClick={() => go(2)}>{t("toInbox")}</Button></div>
+      <div className="actions"><Button className={pageAction(queued === 0 || outage)} onClick={() => go(2)}>{t("toInbox")}</Button></div>
     </>
   );
 
   // ---- Step 3: incoming inbox ----
+  // Bulk accept (#129): only waiting invoices that match a purchase order and goods receipt, suggested "accept" and not low confidence.
+  const sel = useBulkSelection(ins.filter((r) => r.waiting && r.inv.match === "ok" && r.suggest === "accept" && r.inv.conf >= 70).map((r) => r.inv.id));
+  const acceptMany = (ids: string[]) => {
+    const at = now();
+    putMany(ids, () => ({ action: "accepted", at }), (id) => ({ at, id, action: "accepted", before: D.INCOMING.find((x) => x.id === id)?.code, after: "Approved" }));
+  };
+  // Sort (#127): days left by default (open invoices first, most urgent on top); search on supplier, invoice no., PIB or amount.
+  const [sortBy, setSortBy] = useState<InSort>("left");
+  const [q, setQ] = useState("");
+  const shown = (() => {
+    const query = q.trim().toLowerCase(), amount = parseAmount(query);
+    const hit = (r: InRow) => !query
+      || (amount !== null && Math.abs(r.inv.net + r.inv.vat - amount) <= 0.01 + 1e-9)
+      || [tx(r.inv.supplier), r.inv.supplier, r.inv.invoice, r.inv.pib, cname(r.inv.client)].join("\n").toLowerCase().includes(query);
+    const key: Record<InSort, (r: InRow) => number | string> = {
+      left: (r) => (r.waiting ? r.left : 10_000 + r.left), amount: (r) => -(r.inv.net + r.inv.vat),
+      supplier: (r) => tx(r.inv.supplier), received: (r) => -Date.parse(r.inv.received),
+    };
+    const k = key[sortBy];
+    return ins.filter(hit).map((r, i) => ({ r, i, v: k(r) })).sort((a, b) => {
+      const d = typeof a.v === "number" && typeof b.v === "number" ? a.v - b.v : String(a.v).localeCompare(String(b.v), locale);
+      return d || a.i - b.i;
+    }).map((x) => x.r);
+  })();
   const incoming = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s2Title")} lead={t("s2Lead", { days: sef.deadlineDays })} />
+      <StepHeading title={t("s2Title")} lead={t("s2Lead", { days: sef.deadlineDays })} actions={exportBtn("incoming", () => shown.map(inCsv))} />
       <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
       <p className="small sef-law"><span className="tag warn">{t("demoValue")}</span> {t("deadlineNote", { days: sef.deadlineDays })}</p>
       {kpiTiles()}
       {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(3)}>{t("toLog")}</Button></div>}
+      <div className="st-tools sef-tools">
+        <label className="st-search" htmlFor="sef-q">
+          <span>{t("searchIn")}</span>
+          <input id="sef-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" data-sef-search />
+        </label>
+        <label className="st-sort-select" htmlFor="sef-sort">
+          <span>{t("common:stackTable.sortBy")}</span>
+          <select id="sef-sort" value={sortBy} onChange={(e) => setSortBy(e.target.value as InSort)} data-sef-sort>
+            {IN_SORTS.map((k) => <option key={k} value={k}>{t(`sort.${k}`)}</option>)}
+          </select>
+        </label>
+        <p className="st-count" aria-live="polite">{t("common:stackTable.shown", { n: fmt.int(shown.length), m: fmt.int(ins.length) })}</p>
+      </div>
+      <SelectAll sel={sel} label={t("selectMatched")} />
       <div className="ai-list" data-tour="sef-inbox">
-        {ins.map((r) => {
+        {shown.length === 0 && (
+          <div className="st-empty" role="status">
+            <p>{t("common:stackTable.noMatch", { q: q.trim() })}</p>
+            <button type="button" className="mini" onClick={() => setQ("")}>{t("common:stackTable.clear")}</button>
+          </div>
+        )}
+        {shown.map((r) => {
           const erp = D.CLIENT_ERP[r.inv.client];
           return (
             <article key={r.inv.id} className={`ai sef-card ${r.warn ? "flag" : ""} ${r.dec?.action === "accepted" ? "approved" : r.dec?.action === "rejected" ? "rejected" : ""}`} data-in={r.inv.id}>
               <div className="ai-row">
+                <RowPick sel={sel} id={r.inv.id} label={`${tx(r.inv.supplier)} · ${r.inv.invoice}`} />
                 <div className="ai-main">
                   <div className="ai-kind">{countryOf(r.inv.system)} {cname(r.inv.client)} · <span className="sef-erp">{erp}</span></div>
-                  <div className="ai-line"><strong>{tx(r.inv.supplier)}</strong> · <span className="mono">{r.inv.invoice}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
+                  <div className="ai-line sef-line"><span className="sef-who"><strong>{tx(r.inv.supplier)}</strong> · <span className="mono">{r.inv.invoice}</span></span><b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
                   <p className="small">{t("receivedLine", { date: date(r.inv.received), pib: r.inv.pib })}</p>
                   {r.waiting && (
                     <p className={`sef-count ${r.warn ? "sef-warn" : ""}`} data-countdown={r.left}>
@@ -311,10 +372,10 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
                   {r.waiting && <ConfidenceChip value={r.inv.conf} />}
                   <div className="ai-btns">
                     {r.waiting && <>
-                      <Button variant="ok" data-accept={r.inv.id} onClick={() => accept(r)}>{t("acceptBtn")}</Button>
-                      <Button variant="no" data-reject={r.inv.id} aria-expanded={rejecting === r.inv.id} onClick={() => openReject(r)}>{t("rejectBtn")}</Button>
+                      <Button variant="ok" className={emphasis("accept", r.suggest)} data-accept={r.inv.id} onClick={() => accept(r)}>{t("acceptBtn")}</Button>
+                      <Button variant="no" className={emphasis("reject", r.suggest)} data-reject={r.inv.id} aria-expanded={rejecting === r.inv.id} onClick={() => openReject(r)}>{t("rejectBtn")}</Button>
                     </>}
-                    {r.dec?.action === "accepted" && !r.posted && <Button variant="ok" data-post={r.inv.id} onClick={() => post(r)}>{t("postBtn", { erp })}</Button>}
+                    {r.dec?.action === "accepted" && !r.posted && <Button variant="ok" className="fill" data-post={r.inv.id} onClick={() => post(r)}>{t("postBtn", { erp })}</Button>}
                     {r.dec && !r.posted && <Button variant="link" onClick={() => undoIn(r)}>{t("common:template.undo")}</Button>}
                     {r.posted && <Button variant="link" onClick={() => unpost(r)}>{t("common:template.undo")}</Button>}
                   </div>
@@ -338,9 +399,11 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
           );
         })}
       </div>
+      <BulkConfirmBar sel={sel} action={(n) => t("acceptSelected", { count: n })} onConfirm={acceptMany}
+        items={ins.map((r) => ({ id: r.inv.id, label: `${tx(r.inv.supplier)} · ${r.inv.invoice}`, detail: money(r.inv.net + r.inv.vat) }))} />
       <div className="actions">
         <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
-        <Button variant="primary" onClick={() => go(3)}>{t("common:actions.nextArrow")}</Button>
+        <Button className={pageAction(sel.pickable.length === 0)} onClick={() => go(3)}>{t("common:actions.nextArrow")}</Button>
       </div>
     </>
   );
@@ -348,7 +411,7 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
   // ---- Step 4: decision log and export ----
   const sefName = (v?: string) => (!v ? "" : D.STATUS_MAP.some((m) => m.code === v) ? t(`sefStatus.${v}`) : t(`logState.${v}`));
   const auditRows = (): AuditRow[] => {
-    const time = (d: Date) => new Date(d).toLocaleTimeString(locale, { hour12: false });
+    const time = (d: Date) => fmt.date(d, { year: false, time: true });
     return log.map((e, n): AuditRow => {
       const id = e.id.startsWith("post:") ? e.id.slice(5) : e.id;
       const o = D.OUTGOING.find((x) => x.id === id), i = D.INCOMING.find((x) => x.id === id);
@@ -361,32 +424,60 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
     });
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const ts = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["direction", "country", "system", "client", "erp", "partner", "partner_pib", "invoice", "date", "net", "vat", "total", "currency", "sef_status", "sef_status_sr", "standard_status", "deadline", "days_left", "match", "decision", "reason", "posted_to_erp", "decided_by"]];
-    outs.forEach((r) => {
-      const m = mappingOf(r.inv.system, r.code);
-      out.push(["outgoing", systemOf(r.inv.system).country, systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.customer, r.inv.pib, r.inv.number, r.inv.issued,
-        r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, "", "", "",
-        r.dec ? en(`audit.${r.dec.action}`) : "", r.inv.reason ? en(`data.reason.${r.inv.id}`) : "", "", r.dec ? USER : ""]);
-    });
-    ins.forEach((r) => {
-      const m = mappingOf(r.inv.system, r.code);
-      out.push(["incoming", systemOf(r.inv.system).country, systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.supplier, r.inv.pib, r.inv.invoice, r.inv.received,
-        r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, r.deadline, r.waiting ? r.left : "", en(`match.${r.inv.match}.title`),
-        r.dec ? en(`audit.${r.dec.action}`) : "", r.dec?.reason ? en(`rejectReason.${r.dec.reason}`) : "", r.posted ? "yes" : "no", r.dec ? USER : ""]);
-    });
-    log.slice().reverse().forEach((e) => {
-      out.push(["audit_log", "RS", "SEF", "", "", "", "", e.id, ts(e.at), "", "", "", "", e.before ?? "", "", e.after ?? "", "", "", "", en(`audit.${e.action}`), e.reason ? en(`rejectReason.${e.reason}`) : "", "", USER]);
-    });
-    return out;
+  // ---- CSV export (#131): translated headers, the language's decimal mark, ISO dates ----
+  const outCsv = (r: OutRow): CsvRow => {
+    const m = mappingOf(r.inv.system, r.code), s = systemOf(r.inv.system);
+    return {
+      dir: t("dirOut"), country: s.country, system: s.name, client: cname(r.inv.client), erp: D.CLIENT_ERP[r.inv.client], partner: tx(r.inv.customer), pib: r.inv.pib,
+      invoice: r.inv.number, date: r.inv.issued.slice(0, 10), net: r.inv.net, vat: r.inv.vat, gross: r.inv.net + r.inv.vat, cur: "RSD",
+      status: t(`sefStatus.${m.code}`), native: m.native, std: t(`std.${m.std}`), deadline: "", left: null, match: "",
+      decision: r.dec ? t(`audit.${r.dec.action}`) : "", reason: r.inv.reason ? t(`data.reason.${r.inv.id}`) : "", posted: "",
+    };
   };
+  const inCsv = (r: InRow): CsvRow => {
+    const m = mappingOf(r.inv.system, r.code), s = systemOf(r.inv.system);
+    return {
+      dir: t("dirIn"), country: s.country, system: s.name, client: cname(r.inv.client), erp: D.CLIENT_ERP[r.inv.client], partner: tx(r.inv.supplier), pib: r.inv.pib,
+      invoice: r.inv.invoice, date: r.inv.received.slice(0, 10), net: r.inv.net, vat: r.inv.vat, gross: r.inv.net + r.inv.vat, cur: "RSD",
+      status: t(`sefStatus.${m.code}`), native: m.native, std: t(`std.${m.std}`), deadline: r.deadline, left: r.waiting ? r.left : null,
+      match: t(`match.${r.inv.match}.title`), decision: r.dec ? t(`audit.${r.dec.action}`) : "", reason: r.dec?.reason ? t(`rejectReason.${r.dec.reason}`) : "",
+      posted: r.dec?.action === "accepted" ? t(r.posted ? "csv.yes" : "csv.no") : "",
+    };
+  };
+  const C = (k: string) => t(`csv.${k}`);
+  const csvCols: CsvColumn<CsvRow>[] = [
+    { header: C("dir"), value: (r) => r.dir }, { header: C("country"), value: (r) => r.country }, { header: C("system"), value: (r) => r.system },
+    { header: C("client"), value: (r) => r.client }, { header: C("erp"), value: (r) => r.erp }, { header: C("partner"), value: (r) => r.partner },
+    { header: C("pib"), value: (r) => r.pib }, { header: C("invoice"), value: (r) => r.invoice }, { header: C("date"), value: (r) => r.date, type: "date" },
+    { header: C("net"), value: (r) => r.net, type: "number" }, { header: C("vat"), value: (r) => r.vat, type: "number" }, { header: C("gross"), value: (r) => r.gross, type: "number" },
+    { header: C("cur"), value: (r) => r.cur }, { header: C("status"), value: (r) => r.status }, { header: C("native"), value: (r) => r.native },
+    { header: C("std"), value: (r) => r.std }, { header: C("deadline"), value: (r) => r.deadline, type: "date" }, { header: C("left"), value: (r) => r.left, type: "number", decimals: 0 },
+    { header: C("match"), value: (r) => r.match }, { header: C("decision"), value: (r) => r.decision }, { header: C("reason"), value: (r) => r.reason },
+    { header: C("posted"), value: (r) => r.posted },
+  ];
+  const exportBtn = (name: string, data: () => CsvRow[]) => (
+    <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.export")} filename={`sef-${name}-2026-11-30.csv`} columns={csvCols} data={data} />
+  );
+  const logCsv = (): LogCsvRow[] => log.map((e) => {
+    const id = e.id.startsWith("post:") ? e.id.slice(5) : e.id;
+    const o = D.OUTGOING.find((x) => x.id === id), i = D.INCOMING.find((x) => x.id === id);
+    return {
+      at: new Date(e.at), dir: o ? t("dirOut") : i ? t("dirIn") : "", invoice: o?.number ?? i?.invoice ?? id, partner: o ? tx(o.customer) : i ? tx(i.supplier) : "",
+      action: t(`audit.${e.action}`), before: sefName(e.before), after: sefName(e.after), reason: e.reason ? t(`rejectReason.${e.reason}`) : "", by: tx(USER),
+    };
+  });
+  const logCols: CsvColumn<LogCsvRow>[] = [
+    { header: C("time"), value: (r) => r.at, type: "datetime" }, { header: C("dir"), value: (r) => r.dir }, { header: C("invoice"), value: (r) => r.invoice },
+    { header: C("partner"), value: (r) => r.partner }, { header: C("action"), value: (r) => r.action }, { header: C("before"), value: (r) => r.before },
+    { header: C("after"), value: (r) => r.after }, { header: C("reason"), value: (r) => r.reason }, { header: C("by"), value: (r) => r.by },
+  ];
 
   const result = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+      <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<>
+        {exportBtn("invoices", () => [...outs.map(outCsv), ...ins.map(inCsv)])}
+        <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.exportLog")} filename="sef-log-2026-11-30.csv" columns={logCols} data={logCsv} />
+      </>} />
       {kpiTiles()}
       <div className="card">
         <h3>{t("stdTitle")}</h3>
@@ -399,7 +490,6 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
       <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
       <div className="actions">
         <Button onClick={() => go(2)}>{t("common:actions.backArrow")}</Button>
-        <CsvExportButton label={t("common:actions.export")} filename="sef-2026-11-30.csv" rows={csvRows} />
       </div>
     </>
   );

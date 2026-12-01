@@ -390,5 +390,57 @@
         "text": "Sati koje agencija štedi svakog meseca i njihova vrednost, iz obima koji možete menjati. To je priča: AI radi rutinu, ljudi odlučuju."
       }
     }
+  },
+  "stackTable": {
+    "search": "Pretraga po partneru, broju dokumenta ili iznosu",
+    "sortBy": "Sortiraj po",
+    "sortNone": "Podrazumevani redosled",
+    "asc": {
+      "number": "{{col}}: najmanji prvo",
+      "date": "{{col}}: najstariji prvo",
+      "text": "{{col}}: abecedno"
+    },
+    "desc": {
+      "number": "{{col}}: najveći prvo",
+      "date": "{{col}}: najnoviji prvo",
+      "text": "{{col}}: obrnuto abecedno"
+    },
+    "shown": "Prikazano {{n}} od {{m}}",
+    "noMatch": "Nema rezultata za „{{q}}“.",
+    "clear": "Obriši pretragu"
+  },
+  "printDoc": {
+    "button": "Štampaj / Sačuvaj kao PDF",
+    "client": "Klijent",
+    "period": "Period",
+    "asOf": "Podaci na dan"
+  },
+  "bulk": {
+    "summary": "Proverite izabrane ({{count}}) pre nego što nastavite",
+    "entryEach": "Svaka stavka dobija svoj zapis u dnevniku revizije i može se poništiti zasebno.",
+    "preview": "Pregled"
+  },
+  "checks": {
+    "pass": "Prošlo",
+    "fail": "Nije prošlo",
+    "review": "Treba pogledati",
+    "pending": "Još nije provereno"
+  },
+  "explainer": {
+    "more": "Više"
+  },
+  "clientSwitch": {
+    "label": "Klijent",
+    "all": "Svi klijenti",
+    "openWork": "Otvoreni poslovi za {{name}}",
+    "period": "nov 2026",
+    "open": "otvoren",
+    "locked": "zaključan",
+    "periodTitle": "Period {{label}}: {{state}}. Otvori zatvaranje meseca"
+  },
+  "userMenu": {
+    "open": "Meni naloga: {{name}}",
+    "settings": "Podešavanja",
+    "signOut": "Odjavi se"
   }
 }

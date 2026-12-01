@@ -1,6 +1,10 @@
 {
   "appName": "Calendrier des obligations",
-  "steps": ["Aujourd’hui", "Calendrier", "Journal et export"],
+  "steps": [
+    "Aujourd’hui",
+    "Calendrier",
+    "Journal et export"
+  ],
   "s1Title": "Ce qui demande votre attention aujourd’hui",
   "s1Lead": "Toutes les échéances légales de tous les clients au même endroit, au {{date}}. Les échéances viennent du pack pays de chaque client et des obligations annuelles serbes.",
   "kWeek": "Échéance cette semaine, non déposé",
@@ -129,22 +133,93 @@
     "title": "Mode d’emploi : calendrier des obligations",
     "lead": "Trois étapes dans la démo. Chaque étape ouvre l’écran correspondant.",
     "steps": [
-      { "t": "Voyez ce qui est à risque aujourd’hui", "d": "Les indicateurs et la liste des échéances à risque : en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client." },
-      { "t": "Parcourez le calendrier", "d": "Filtrez par client, responsable, obligation ou statut, changez de mois et ouvrez une échéance pour la marquer comme déposée, la réaffecter ou ajouter une note." },
-      { "t": "Vérifiez le journal et exportez", "d": "Consultez la charge par responsable et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules." }
+      {
+        "t": "Voyez ce qui est à risque aujourd’hui",
+        "d": "Les indicateurs et la liste des échéances à risque : en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client."
+      },
+      {
+        "t": "Parcourez le calendrier",
+        "d": "Filtrez par client, responsable, obligation ou statut, changez de mois et ouvrez une échéance pour la marquer comme déposée, la réaffecter ou ajouter une note."
+      },
+      {
+        "t": "Vérifiez le journal et exportez",
+        "d": "Consultez la charge par responsable et le journal des décisions, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
+      }
     ],
     "cheat": [
-      ["À risque", "non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client"],
-      ["Marquer comme déposé", "demande le numéro de dépôt de l’accusé de réception"],
-      ["Réaffecter", "choisissez un autre responsable ; la modification est consignée"],
-      ["Note", "texte libre jusqu’à 280 caractères, conservé avec l’échéance"],
-      ["Annuler le dépôt", "remet l’échéance à son statut de départ ; l’annulation est consignée"]
+      [
+        "À risque",
+        "non déposé et en retard, échéance dans 3 jours ouvrés au plus, ou en attente du client"
+      ],
+      [
+        "Marquer comme déposé",
+        "demande le numéro de dépôt de l’accusé de réception"
+      ],
+      [
+        "Réaffecter",
+        "choisissez un autre responsable ; la modification est consignée"
+      ],
+      [
+        "Note",
+        "texte libre jusqu’à 280 caractères, conservé avec l’échéance"
+      ],
+      [
+        "Annuler le dépôt",
+        "remet l’échéance à son statut de départ ; l’annulation est consignée"
+      ]
     ],
     "faq": [
-      { "q": "D’où viennent les échéances de TVA ?", "a": "Du pack pays de chaque immatriculation à la TVA : période, jour d’échéance et nom de la déclaration. Un nouveau pack pays apporte ses échéances." },
-      { "q": "Les jours fériés sont-ils pris en compte ?", "a": "Non. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas comptés dans la démo, et une échéance un week-end n’est pas décalée." },
-      { "q": "Quelque chose est-il vraiment déposé ?", "a": "Non. Marquer une échéance comme déposée enregistre le numéro saisi et l’inscrit au journal des décisions." },
-      { "q": "Pourquoi le numéro est-il refusé ?", "a": "Le message indique ce qui a été saisi et ce qui est attendu : 6 à 40 caractères, lettres, chiffres, « - », « / » ou « . »." }
+      {
+        "q": "D’où viennent les échéances de TVA ?",
+        "a": "Du pack pays de chaque immatriculation à la TVA : période, jour d’échéance et nom de la déclaration. Un nouveau pack pays apporte ses échéances."
+      },
+      {
+        "q": "Les jours fériés sont-ils pris en compte ?",
+        "a": "Non. Les jours ouvrés vont du lundi au vendredi ; les jours fériés ne sont pas comptés dans la démo, et une échéance un week-end n’est pas décalée."
+      },
+      {
+        "q": "Quelque chose est-il vraiment déposé ?",
+        "a": "Non. Marquer une échéance comme déposée enregistre le numéro saisi et l’inscrit au journal des décisions."
+      },
+      {
+        "q": "Pourquoi le numéro est-il refusé ?",
+        "a": "Le message indique ce qui a été saisi et ce qui est attendu : 6 à 40 caractères, lettres, chiffres, « - », « / » ou « . »."
+      }
     ]
+  },
+  "searchLabel": "Rechercher par client, déclaration, responsable ou référence",
+  "sortCol": {
+    "due": "Échéance",
+    "client": "Client",
+    "status": "Statut",
+    "wd": "Jours ouvrés restants"
+  },
+  "bulkLabel": "Pour la sélection",
+  "reassignTo": "Réattribuer à {{name}}",
+  "fileSelected_one": "Marquer {{count}} comme déposée",
+  "fileSelected_other": "Marquer {{count}} comme déposées",
+  "reassignSelected_one": "Réattribuer {{count}} à {{name}}",
+  "reassignSelected_other": "Réattribuer {{count}} à {{name}}",
+  "bulkRefs": "Saisissez la référence de chaque accusé de réception. Une échéance sans référence valide reste ouverte.",
+  "bulkDone_one": "{{count}} échéance marquée comme déposée.",
+  "bulkDone_other": "{{count}} échéances marquées comme déposées.",
+  "bulkLeft_one": "{{n}} marquée(s) comme déposée(s) ; {{count}} reste ouverte car sa référence manque ou n’est pas valide. Marquez-la seule.",
+  "bulkLeft_other": "{{n}} marquée(s) comme déposée(s) ; {{count}} restent ouvertes car leur référence manque ou n’est pas valide. Marquez-les une par une.",
+  "bulkMoved_one": "{{count}} échéance réattribuée à {{name}}.",
+  "bulkMoved_other": "{{count}} échéances réattribuées à {{name}}.",
+  "csv": {
+    "country": "Pays",
+    "form": "Déclaration",
+    "period": "Période",
+    "filedOn": "Déposée le",
+    "onTime": "À temps",
+    "notes": "Notes",
+    "time": "Heure",
+    "action": "Action",
+    "before": "Avant",
+    "after": "Après",
+    "by": "Par",
+    "yes": "oui",
+    "no": "non"
   }
 }

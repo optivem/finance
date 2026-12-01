@@ -46,6 +46,18 @@ export function useDecisionStore<D = Decision, L = LogEntry, X extends object = 
   const decide = useCallback((id: string, d: D, entry: (prev: D | undefined) => L) => {
     setSt((s) => ({ ...s, decisions: { ...s.decisions, [id]: d }, log: [entry(s.decisions[id]), ...s.log] }));
   }, []);
+  /** Bulk action (#129): records the same kind of decision for many ids in one change (one save), one audit entry per id.
+   *  Ids that already have a decision are skipped, so each row can still be undone on its own. */
+  const decideMany = useCallback((ids: string[], d: (id: string) => D, entry: (id: string, prev: D | undefined) => L) => {
+    setSt((s) => {
+      const open = ids.filter((id) => s.decisions[id] === undefined);
+      if (!open.length) return s;
+      const decisions = { ...s.decisions };
+      const added: L[] = [];
+      for (const id of open) { added.unshift(entry(id, s.decisions[id])); decisions[id] = d(id); }
+      return { ...s, decisions, log: [...added, ...s.log] };
+    });
+  }, []);
   /** Takes a decision back and logs it. */
   const undo = useCallback((id: string, entry: (prev: D | undefined) => L) => {
     setSt((s) => {
@@ -55,7 +67,7 @@ export function useDecisionStore<D = Decision, L = LogEntry, X extends object = 
     });
   }, []);
 
-  return { state: st, decisions: st.decisions, log: st.log, update, decide, undo };
+  return { state: st, decisions: st.decisions, log: st.log, update, decide, decideMany, undo };
 }
 
 /** The standard case: confirm / reject / undo with a reason code and screen-defined `meta` in the audit log. */
@@ -67,7 +79,13 @@ export function useDecisions<M = undefined>(persist: Persist<DecisionsState<Deci
     if (action === "undone") drop(id, entry);
     else put(id, { action, reason }, entry);
   }, [put, drop]);
-  return { decisions: s.decisions, log: s.log, decide };
+  /** Bulk confirm / reject (#129): one audit entry per id (newest first, in the order given), one save. `meta` per id. */
+  const { decideMany: putMany } = s;
+  const decideMany = useCallback((ids: string[], action: DecisionAction, meta: (id: string) => M, reason?: number) => {
+    const at = new Date();
+    putMany(ids, () => ({ action, reason }), (id): LogEntry<M> => ({ at, id, action, reason, meta: meta(id) }));
+  }, [putMany]);
+  return { decisions: s.decisions, log: s.log, decide, decideMany };
 }
 
 // ---- Approval queue: AI suggestions with bulk approval and an all-clear moment (bank reconciliation, supplier invoices) ----

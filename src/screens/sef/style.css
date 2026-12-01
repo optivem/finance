@@ -6,7 +6,13 @@
 .sef .sef-card .ai-btns button { min-height: 44px; }
 .sef .sef-card .ai-kind { text-transform: none; letter-spacing: 0; }
 .sef .sef-erp { color: var(--t-muted); font-weight: 600; }
-.sef .sef-amt { white-space: nowrap; }
+/* #137: the amount sits in its own right-aligned slot, at the same x on every card; numbers use tabular figures */
+.sef .sef-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; }
+.sef .sef-who { min-width: 0; overflow-wrap: anywhere; }
+.sef .sef-amt { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+/* #127: the inbox is cards, so the sort select shows at every width */
+.sef .sef-tools .st-sort-select { display: flex; flex: 0 1 280px; }
+.sef .sef-tools .st-count { margin: 0 0 10px; }
 .sef .sef-st { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 6px; }
 .sef .sef-st small { font-size: 12px; }
 

@@ -47,3 +47,7 @@
 .pr .pr-branded > summary { color: var(--b); }
 .pr .pr-mail-sig { display: flex; align-items: center; gap: 10px; margin: 0 12px 12px; padding-top: 10px; border-top: 1px solid var(--t-border); font-size: 14px; color: var(--t-ink-2); overflow-wrap: anywhere; }
 .pr .pr-mail-mono { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--b); color: var(--b-on); }
+
+/* Bulk send (#129): the first email in the summary, without the disclosure. */
+.pr .pr-mail-flat { margin-top: 6px; }
+.pr .pr-mail-cap { margin: 0; padding: 8px 12px; font-weight: 600; color: var(--b); border-bottom: 1px solid var(--t-border); }

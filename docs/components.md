@@ -10,16 +10,19 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 | --- | --- |
 | `ModulePage`, `StepHeading`, `StepActions`, `CardTop`, `useStepNav` | Page with a title, step navigation and a help link; each step is `{ label, render }`. Step navigation (#79) is a thin segmented progress line with "Step 4 of 6 · Match" above it; every segment is a button (`nav#steps button`), labels show under the segments from 641px and are visually hidden on phones. `StepHeading({ title, lead, actions? })` is the page header: title 24px in ink, lead muted, optional actions on the right (no navy band). `useStepNav()` also gives `labels` |
 | `ClientPicker` | Select for one of the six invented clients |
-| `KpiTiles` | Row of tiles: label above, value in ink with an optional `unit`, optional `delta` (`{ value, vs, good?, dir? }`, e.g. "▲ 12% vs plan"; `good` colours the figure green/red). The tone (`good`, `warn`, `ai`) never colours the big number: it shows as a thin top edge (#79) |
+| `KpiTiles` | Row of tiles: label above, value in ink with an optional `unit`, optional `delta` (`{ value, vs, good?, dir? }`, e.g. "▲ 12% vs plan"; `good` colours the figure green/red). The tone never colours the big number: it shows as a thin top edge (#79). Give a tile its `state` (`{ done, total, attention?, problems? }`, e.g. "0 / 15 done" = `{ done: 0, total: 15 }`) and the edge tone comes from `stateTone` (#136, see the colour rule below); `tone` (`neutral`, `good`, `warn`, `bad`, `ai`) is only for a tile that is not a piece of work. `kpiTone(k)` gives the tone a tile ends up with |
 | `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`). Optional `footer` (one cell per column) renders a totals row in `<tfoot>` (#79). Every table gets row hover, a sticky header (inside its own scroll box) and 44px rows from 900px via `template.css` |
-| `SuggestionQueue` | AI suggestions as compact rows with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged. Status tabs with counts (`QueueTabs`), a checkbox per open row that is not low confidence, "Select all open" and "Confirm N selected" (a sticky bar at the bottom on phones); all-clear through `EmptyState` (#79) |
+| `SuggestionQueue` | AI suggestions as compact rows with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged. Status tabs with counts (`QueueTabs`), a checkbox per open row that is not low confidence, "Select all open" and "Confirm N selected" (a sticky bar at the bottom on phones); all-clear through `EmptyState` (#79). Built from the bulk selection pieces below; the bulk button opens a summary first. Per item `suggest` (`confirm` default, `reject`, `none`) fills only the suggested button (#135). Optional `bulkAction(n)` (label), `bulkPreview`, `onConfirmMany(ids)` (e.g. `decideMany`) and `compact` (one bordered list instead of a card per row) |
+| `useBulkSelection`, `RowPick`, `SelectAll`, `BulkConfirmBar` (`BulkSelection.tsx`) | Bulk selection for any review queue (#129), see "Bulk selection" below |
 | `QueueTabs`, `inView` (`QueueTabs.tsx`) | Open · Decided · All tabs with a count badge (`.tabs .count`) above any review queue; default view All. Used by `SuggestionQueue` and supplier invoices (bank reconciliation uses `MatchTabs`) |
 | `EmptyState` | The one empty / all-clear state (#79): `title`, optional `text`, `totals` (`{ label, value }[]`) and `action`; renders `.done-card`, which `.clear-card`, `.card.clear` and `.card.clear-note` share |
-| `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` (`confidence.tsx`) | The one confidence scale: 90% and over high, 70-89% medium, under 70% low. Chip = colour + glyph + word, on the chip tones (high = ok, medium = info, low = warn); meter = bar + "NN% confidence". A screen's own "flag for a check" threshold is a separate rule |
-| `DecisionButtons` | Accept / reject / decide differently (`other`) / undo, 40px or taller; `blocked` greys out a button the role may not press; `acceptAttrs` / `undoAttrs` carry data-attributes for focus. Supplier invoices wraps it with role checks |
+| `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` (`confidence.tsx`) | The one confidence scale: 90% and over high, 70-89% medium, under 70% low. Chip = colour + glyph + word, on the chip tones (high = ok, medium = info, low = warn); meter = bar + "NN% confidence". A screen's own "flag for a check" threshold is a separate rule. `RiskMeter({ value, threshold, warnFrom?, max?, label })` is the risk bar (#136): coloured on the risk scale (`riskTone`: bad at or above the flag threshold, warn from `warnFrom`, else neutral), never by confidence |
+| `DecisionButtons` | Accept / reject / decide differently (`other`) / undo, 40px or taller; `blocked` greys out a button the role may not press; `acceptAttrs` / `undoAttrs` carry data-attributes for focus. `suggested` (`accept` default, `reject`, `other`, `none`) fills only the AI's suggested button and outlines the rest; `none` = all outlined alike (#135). `oneRow` keeps the buttons on one row at every width (CFO variance comments: Accept · Edit · Reject, Edit may be `variant="link"`). `actionClass(kind, suggested)` / `emphasis(kind, suggested)` give the same classes (`ok`/`no`/`alt` + `fill`/`out`) to a row button the component does not render, e.g. the `other` button; `pageAction(filled)` gives `btn-fill` / `btn-out` to a page-level button or link. Supplier invoices wraps it with role checks |
 | `ResponsibleAiNote` | The "AI suggests, a person decides" note at the top of a screen (`small` variant) |
 | `SourceBadge` | Where a line came from: `ai`, `auto` or `manual`, label passed in; maps onto the chip tones info / ok / warn |
-| `useDecisions` | The one decision hook: decide / undo / audit entries / persistence. `useDecisions` (confirm / reject / undo with `meta`), `useDecisionStore` (own decision and log shapes, e.g. expense checks, CFO dashboard) and `useQueueDecisions` (AI queue with bulk approval and all-clear; role rules passed in as `rules`). State is always `{ decisions, log, ...extras }`; the hook only sees `persist: { saved, save }`, so the transport can change without touching screens |
+| `useDecisions` | The one decision hook: decide / undo / audit entries / persistence. `useDecisions` (confirm / reject / undo with `meta`), `useDecisionStore` (own decision and log shapes, e.g. expense checks, CFO dashboard) and `useQueueDecisions` (AI queue with bulk approval and all-clear; role rules passed in as `rules`). Bulk actions: `useDecisions().decideMany(ids, action, meta, reason?)` and `useDecisionStore().decideMany(ids, d, entry)` record many ids in one change (one save) with one audit entry per id and skip ids already decided, so Undo stays per row. State is always `{ decisions, log, ...extras }`; the hook only sees `persist: { saved, save }`, so the transport can change without touching screens |
+| `stateTone`, `riskTone`, `checkTone`, `Tone` (`tone.ts`) | The one state → tone helper (#136): `stateTone({ done, total, attention?, problems? })` = bad if any problem, warn if anything needs a look, good when all is done, else neutral; `riskTone(value, threshold, warnFrom?)` for risk scales; `checkTone(result)` for one check. Tones map onto the classes `neutral` / `good` / `warn` / `bad` (`.kpi.<tone>`, `.conf.risk-<tone>`, bar segments `.b-warn`, `.b-neutral`, `.b-bad`) |
+| `CheckList`, `FailChips`, `ExceptionCard` (`Checks.tsx`) | Check results (#136): `CheckList({ items: { key, label, result: pass / fail / review / pending, detail? }[] })` shows passes as muted ✓ and only failures coloured (red ✗, label in ink); `FailChips({ labels })` sums up the failed checks as chips ("VAT ✗") for a card summary on phones; `ExceptionCard({ title?, tone?, children })` is a neutral card with a red (or `warn`: amber) left edge, never a red-filled panel. Strings under `checks.*` in `common` |
 | `InsightLines` | AI comments with the numbers they are based on |
 | `AuditLog` | List of the decision log; every screen with decisions renders it from `AuditRow`s (`tone`, `change`, `reason`, `badge` are optional) |
 | `CsvExportButton` | Downloads the given rows as CSV |
@@ -33,6 +36,48 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 ### Shared strings (`common` namespace, `src/locales/common/{en,de,fr,sr}.json`)
 
 A string that three or more modules show lives in `common`, not in a module's JSON; code reads it as `t("common:<key>")`. Groups: `template.*` (undo, reject, cancel, back, next, confidence, clientLabel, helpLink), `actions.*` (open, approve, export, exportLog, backArrow, nextArrow), `status.*` (approved, rejected), `audit.title`, `kpi.*` (clients, timeSaved, confidence), `time.auto`, `flow.title`, `rai.title`, `footer`, `trail.*` (the source trail) and `help.*` (the chrome of the help page: back, steps, go, cheat sheet, print, FAQ, open). Before adding a key to a module JSON, look here first. A module keeps its own wording where it really differs (for example its own `footer` note on invented data).
+
+### One filled action per row and per page (#135)
+
+- **Per row:** only the action the AI suggests is filled (`DecisionButtons` `suggested`, `SuggestionQueue` item `suggest`): "Suggested: reject" fills Reject, a matched bank line fills Approve, a high-risk flag fills "Keep as finding" (the `other` button with `actionClass("other", "other")`). The other actions are outlined, all alike. A row without a suggestion has only outlined buttons. A filled button never contradicts the suggestion shown in the same row.
+- **Per page:** one filled button: the bulk "Confirm N selected" (`BulkConfirmBar`), or Next (`pageAction(true)`) when the page has no bulk action. "Open", "Open module", "Open statement", Export and the like are links or outlined (`pageAction(false)`).
+- Buttons stay 44px tall; outlined is quieter, not smaller.
+
+### Colour shows state, never decoration (#136)
+
+Neutral = nothing has happened yet, green = done / OK, amber = needs a look, red = a problem. A screen describes the state and `tone.ts` picks the tone; it never picks a colour by hand for a state, and never colours something green that is unfinished or failing ("0 / 15 done" is neutral, a low risk is neutral). Passed checks are muted ticks; only failures are coloured. Exceptions sit in a neutral card with a red left edge (`ExceptionCard`). A risk bar is coloured on its risk scale (`RiskMeter`), a confidence bar on the confidence scale; never one by the other. Colour is never the only signal: a word, glyph or figure says the same.
+
+### Bulk selection (#129)
+
+Every review queue that lets a person confirm many rows uses the pieces in `BulkSelection.tsx` (`SuggestionQueue` is built from them):
+
+```tsx
+const sel = useBulkSelection(open.filter((r) => !r.flag).map((r) => r.id)); // only rows that may be picked: open, not flagged
+<SelectAll sel={sel} />                                                         // "Select all open", from two pickable rows
+<RowPick sel={sel} id={r.id} label={r.title} />                                // per row; nothing for a row that may not be picked
+<BulkConfirmBar sel={sel} items={rows.map((r) => ({ id: r.id, label: r.title, detail: money(r.amount) }))}
+  action={(n) => t("markExplained", { count: n })} preview={<EmailPreview />}
+  onConfirm={(ids) => decideMany(ids, "confirmed", (id) => metaOf(id))} />
+```
+
+- The bar shows only while rows are picked: "Clear selection" and the page's one filled button `action(N)` (default "Confirm N selected"). Pressing it opens the summary: the picked rows, the optional `preview` (e.g. the first email for "Send N selected") and a note that every row gets its own audit entry; only the summary's button acts (`summary={false}` skips it). Esc or Cancel closes it. Sticky at the bottom on phones.
+- The screen decides each id through its decision hook (`decideMany`, or `bulkApprove` in `useQueueDecisions`): one audit entry per row, so `AuditLog`, Undo per row and the KPIs keep working unchanged.
+- Low-confidence or flagged rows are never pickable: a person checks them one by one.
+- Long queues (journal entry testing, expense checks) use compact rows: `.ai-list.compact` (`SuggestionQueue` `compact`), one bordered list with a line per row instead of a card per row.
+
+### Sort and search in lists (#127)
+
+- `StackTable`: mark a column `sortable: "number" | "date" | "text"` and give each row `values[]` (the raw value per column, so numbers sort numerically and dates by date; text sorts by the active language). Pick the list's natural order with `defaultSort={{ col, dir }}` (date or risk).
+- `search` adds a box above the table: it matches party, document number and amount (±0.01, parsed by `parseAmount()`), plus each row's extra `search` text. It shows "N of M shown" and an empty state. On phones the sort is a select above the stacked cards.
+
+### Numbers, dates and durations (#130)
+
+- Screens format only through `src/lib/format.ts` (`formatMoney`, `formatPct`, `formatDate`, `formatDuration`, or `useFormat()`): never `new Intl.NumberFormat` / `Intl.DateTimeFormat` in `src/screens`; `scripts/check-format.mjs` fails the build on them. Money shows 2 decimals in tables and ledgers; KPI tiles may round (`{ whole: true }`) and show the unit.
+
+### CSV export and print (#131, #132)
+
+- `CsvExportButton columns data` in the page-head actions of every list step: headers are translated, numbers use the language's decimal mark (de/fr/sr comma, en point), `;` separator, UTF-8 BOM and ISO dates (`csv.ts`: `CsvColumn`, `csvNumber`, `csvDate`).
+- Documents someone signs off (statements, VAT draft, CFO pack) get `PrintButton` plus a `PrintHeader` (client, period, data as of). `print.css` hides the shell, navigation and buttons and prints A4 portrait; mark extra parts with `.print-only`, `.noprint` and `.print-break`.
 
 ### Validation messages (#108)
 
@@ -67,7 +112,10 @@ shadcn/ui style `Button` (variants via `buttonVariants`) and `Dialog`.
 
 `Shell` (sidebar, top bar and drawer on phones), `LangSwitch`, `ClientStrip`, `ExplainerDialog` (topic panel, address bar carries `#topics/<id>`), `ResetDemoButton` (confirmation dialog), `ModuleLink` and `Flags`.
 
-- `SessionChip` (header: who is signed in, the name only on phones, and **Switch** back to the start screen; "Sign in" when nobody is), `ViewAsBanner` (while the super administrator views as someone: "Viewing as … / Return to admin"), `whoParts` / `useWhoText` (role and organisation in words).
+- `UserMenu` (#142: top right, a round avatar with initials; its menu shows name, role and organisation, then language, theme, Reset demo and **Sign out**, which clears the session and any "view as" and opens the start screen, where you pick who to be next; "Sign in" plus a ⚙ settings menu when nobody is signed in). Esc closes it and focus returns to the avatar.
+- `ClientSwitch` and the period chip (#128): the chosen client is one shell-level choice (`src/lib/clientChoice.ts`), kept in sessionStorage and in the link as `?client=`; `ClientPicker` and every screen read and write it, never their own `useState<ClientId>`. The period chip ("Nov 2026 · open" / "locked") comes from the month-end close sign-off (`src/lib/period.ts`) and links to month-end close.
+- First visit (#138, `src/lib/demoVisit.ts`): the demo explainers and the demo notice are open on the first visit and collapse to one line after it (one shared localStorage flag); a click expands them.
+- `SessionChip` helpers: `ViewAsBanner` (while the super administrator views as someone: "Viewing as … / Return to admin"), `whoParts` / `useWhoText` (role and organisation in words).
 - `Tour`, `TourButton`, `startTour` (`Tour.tsx`, styles `tour.css`; #105): the guided tour, a presenter mode that tells one story across the screens. "Take the tour" (start screen and home) resets the demo data, then each stop signs in as its person, opens its screen (and `#step-N`), scrolls the element with its `data-tour` attribute under the top bar and rings it (the rest dimmed, still clickable); the text sits in a card bottom right, a bottom sheet on phones; Back / Next / Exit, Esc exits. The stops are one data file, `tourStops.ts` (path, who, `data-tour` target); a stop whose screen does not exist is skipped. The current stop is kept per tab in sessionStorage (`demo-tour`). Strings under `tour.*` in `common` (`tour.stops.<id>.title/text`).
 - `DemoNotice` (#114: the notice panel on the start screen and home; it can shrink to a one-line strip but never disappears) and `DemoTag` (the "Demo" tag in the header on every screen, opening the same text in a dialog). Strings under `demo.*` in `common`.
 

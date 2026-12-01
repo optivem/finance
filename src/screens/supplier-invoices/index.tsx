@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
+import { FIRST_VISIT } from "@/lib/demoVisit";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, CLIENTS } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -16,21 +16,26 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { QueueTabs, inView, type QueueView } from "@/module-template/QueueTabs";
-import { formatMoney, formatInt } from "@/lib/format";
+import { useFormat } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
+import { pageAction } from "@/module-template/DecisionButtons";
+import { ExceptionCard, FailChips } from "@/module-template/Checks";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { InvoiceDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem, Checked } from "./data";
-import { checks, EUR_RSD, pibCheckDigit } from "./logic";
+import { checks, EUR_RSD, pibCheckDigit, type Mark } from "./logic";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
-import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "./queue/parts";
+import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleSelect, sysRow, sysText } from "./queue/parts";
 import { reason as reasonOf, useRole } from "./queue/roles";
 import { q } from "./queue/text";
 import { queueRules, type Decision } from "./queue/entries";
 import "./style.css";
 
-const NS = "supplier-invoices"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+const CHECK_KEYS = ["pib", "vat", "dup", "sef", "po"] as const;
+/** One row of the CSV exports (#131): a queue item, a manual item or a checked invoice. */
+interface CsvRow { client: string; supplier: string; invoice: string; net?: number; vat?: number; amount: number; cur: string; issue: string; suggestion: string; conf?: number; status: string }
 const cur = (r: { cur?: string }) => r.cur || "RSD";
 const total = (c: { sef: number; email: number; scan: number }) => c.sef + c.email + c.scan;
 const rsd = (a: AiItem) => (a.cur === "EUR" ? a.amount * EUR_RSD : a.amount);
@@ -44,7 +49,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   const EXC = AI.length + MANUAL.length; // exceptions at load; invented sample items do not change the intake figures
   const AUTO = ALL - EXC;
   const { t } = useTranslation("supplier-invoices");
-  const { lang, locale, tx } = useTx();
+  const { lang, tx } = useTx();
   const [sample, setSample] = useState(2);
   const [view, setView] = useState<QueueView>("all");
   const role = useRole();
@@ -54,8 +59,9 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   );
   const { items, decisions, log, counts: c } = Q;
 
-  const money = (n: number) => formatMoney(n, locale);
-  const int = (n: number) => formatInt(n, locale);
+  const fmt = useFormat();
+  const money = (n: number) => fmt.money(n);
+  const int = (n: number) => fmt.int(n);
   const nums = textNums(money);
   const cname = (id: AiItem["client"]) => tx(clientById(id).name);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
@@ -70,7 +76,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
         <DataAsOf sources={["erp", "sef"]} />
-        <details className="panel q-panel">
+        <details className="panel q-panel" open={FIRST_VISIT}>
           <summary>{N("title")}</summary>
           <div className="panel-body">
             <p className="need">{N("need")}</p>
@@ -129,7 +135,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     return (
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        <details className="panel q-panel">
+        <details className="panel q-panel" open={FIRST_VISIT}>
           <summary>{A("title")}</summary>
           <div className="panel-body">
             <h3 className="sh">{A("promptTitle")}</h3>
@@ -139,7 +145,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
               <p className="muted small">{A("testNote")}</p>
               <KpiTiles items={[
                 { label: A("kCases"), value: int(AISETUP.cases) },
-                { label: A("kAcc"), value: `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(acc)}%`, tone: "good" },
+                { label: A("kAcc"), value: fmt.pct(acc, 1), tone: "good" },
                 { label: A("kFp"), value: AISETUP.fp, tone: "warn" }, { label: A("kFn"), value: AISETUP.fn, tone: "warn" },
               ]} />
               <p className="small">{t("aisetup.sum", { correct: AISETUP.correct, fp: AISETUP.fp, fn: AISETUP.fn, cases: AISETUP.cases })}</p>
@@ -214,37 +220,59 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   };
 
   // ---- Step 2: checks ----
-  const checksStep = () => {
-    const mark = (v: string) => <span className={`chk ${v}`}>{t(`chk.${v}`)}</span>;
-    return (
-      <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
-        <div className="card">
-          <h3>{t("rulesTitle")}</h3>
-          <ol className="rules"><li>{t("rule1")}</li><li>{t("rule2")}</li><li>{t("rule3")}</li><li>{t("rule4")}</li><li>{t("rule5")}</li></ol>
-        </div>
-        <div className="card">
-          <StackTable
-            columns={[
-              { label: t("cols.client") }, { label: t("cols.supplier"), role: "party" }, { label: t("cols.invoice") }, { label: t("cols.total"), role: "amount", className: "num" },
-              { label: t("cols.pib") }, { label: t("cols.vat") }, { label: t("cols.dup") }, { label: t("cols.sef") }, { label: t("cols.po") },
-            ]}
-            rows={CHECKED.map((r) => {
-              const k = checks(r);
-              return { key: r.id, cells: [cname(r.client), tx(r.supplier), <span className="mono">{r.invoice}</span>, `${money(r.net + r.vat)} ${cur(r)}`, mark(k.pib), mark(k.vat), mark(k.dup), mark(k.sef), mark(k.po)] };
-            })}
-          />
-          <p className="muted small">{t("passAll", { a: AUTO, b: ALL })}</p>
-        </div>
-        <div className="card" data-failed-checks data-tour="supplier-validation">
-          <h3>{t("fail.title")}</h3>
+  // #136: a passed check is a muted tick, only a failure is coloured; the word is there for screen readers.
+  const mark = (v: Mark) => <span className={`chk ${v}`}><span aria-hidden="true">{t(`chk.${v}`)}</span><span className="sr-only">{t(`csv.${v}`)}</span></span>;
+  const checkLabel = (k: (typeof CHECK_KEYS)[number]) => t(k === "vat" ? "cols.vatRate" : `cols.${k}`);
+  const checksCsv = (): CsvColumn<Checked>[] => [
+    { header: t("cols.client"), value: (r) => cname(r.client) }, { header: t("cols.supplier"), value: (r) => tx(r.supplier) },
+    { header: t("cols.invoice"), value: (r) => r.invoice }, { header: t("cols.net"), value: (r) => r.net, type: "number" },
+    { header: t("cols.vat"), value: (r) => r.vat, type: "number" }, { header: t("cols.gross"), value: (r) => r.net + r.vat, type: "number" },
+    { header: t("csv.cur"), value: (r) => cur(r) },
+    ...CHECK_KEYS.map((k): CsvColumn<Checked> => ({ header: checkLabel(k), value: (r) => t(`csv.${checks(r)[k]}`) })),
+  ];
+  const checksStep = () => (
+    <>
+      <StepHeading title={t("s3Title")} lead={t("s3Lead")}
+        actions={<CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.export")} filename="supplier-invoices-checks-2026-11.csv" columns={checksCsv()} data={CHECKED} />} />
+      <div className="card">
+        <h3>{t("rulesTitle")}</h3>
+        <ol className="rules"><li>{t("rule1")}</li><li>{t("rule2")}</li><li>{t("rule3")}</li><li>{t("rule4")}</li><li>{t("rule5")}</li></ol>
+      </div>
+      <div className="card si-scroll">
+        <StackTable
+          className="si-checks"
+          search
+          columns={[
+            { label: t("cols.client"), sortable: "text" }, { label: t("cols.supplier"), role: "party", sortable: "text" }, { label: t("cols.invoice") },
+            { label: t("cols.net"), className: "num", sortable: "number" }, { label: t("cols.vat"), className: "num", sortable: "number" },
+            { label: t("cols.gross"), role: "amount", className: "num", sortable: "number" },
+            ...CHECK_KEYS.map((k) => ({ label: checkLabel(k), className: "chk-col" })),
+          ]}
+          rows={CHECKED.map((r) => {
+            const k = checks(r), failed = CHECK_KEYS.filter((x) => k[x] === "fail");
+            return {
+              key: r.id,
+              values: [cname(r.client), tx(r.supplier), r.invoice, r.net, r.vat, r.net + r.vat],
+              search: `${r.invoice} ${r.pib ?? ""}`,
+              cells: [
+                cname(r.client), <span className="si-party"><span>{tx(r.supplier)}</span><FailChips labels={failed.map((x) => t(`cols.${x}`))} /></span>,
+                <span className="mono">{r.invoice}</span>, money(r.net), money(r.vat), `${money(r.net + r.vat)} ${cur(r)}`,
+                ...CHECK_KEYS.map((x) => mark(k[x])),
+              ],
+            };
+          })}
+        />
+        <p className="muted small">{t("passAll", { a: AUTO, b: ALL })}</p>
+      </div>
+      <div data-failed-checks data-tour="supplier-validation">
+        <ExceptionCard title={t("fail.title")}>
           <p className="small muted">{t("fail.lead")}</p>
           {CHECKED.flatMap((r) => failIssues(r))}
-        </div>
-        <Actions back={1} next={3} />
-      </>
-    );
-  };
+        </ExceptionCard>
+      </div>
+      <Actions back={1} next={3} />
+    </>
+  );
 
   // ---- Step 3: exceptions ----
   const exceptions = ({ go }: StepNav) => {
@@ -258,9 +286,8 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     const ch = { sef: t("cols.sef"), email: t("cols.email"), scan: t("cols.scan") };
     return (
       <>
-        <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
+        <StepHeading title={t("s4Title")} lead={t("s4Lead")} actions={<>{exportBtn("exceptions", queueCsv)}<RoleSelect role={role} /></>} />
         <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
-        <RoleBar role={role} />
         {c.pending === 0 && (
           <AllClear n={items.length} approved={c.approved} rejected={c.rejected} at={Q.clearAt} nextLabel={arr("steps")[4]}
             onNext={() => go(4)} onSample={() => Q.addSample((id, n) => ({ id, client: "c2", supplier: "Papir Plus d.o.o.", invoice: `PP-26-${100 + n}`, amount: 18600, conf: 88, flag: false }))} />
@@ -288,7 +315,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
                     <ConfidenceMeter value={a.conf} label={t("common:kpi.confidence")} />
-                    <DecisionButtons decision={d} role={role} amount={rsd(a)} labels={labels}
+                    <DecisionButtons decision={d} role={role} amount={rsd(a)} labels={labels} suggested={level === "low" ? "none" : "accept"}
                       onApprove={() => Q.decide(a.id, "approved")} onReject={() => Q.decide(a.id, "rejected")} onUndo={() => Q.decide(a.id, "undone")} />
                   </div>
                 </div>
@@ -310,7 +337,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
             }))}
           />
         </div>
-        <Actions back={2} next={4} />
+        <Actions back={2} next={4} quiet={Q.highPending.length > 0} />
       </>
     );
   };
@@ -321,40 +348,43 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     const manualMin = ALL * 6;
     const autoMin = Math.round(AUTO * 0.5 + items.length * 3 + MANUAL.length * 8);
     const savedPct = Math.round((1 - autoMin / manualMin) * 100);
-    const fmt = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
     const savedH = (manualMin - autoMin) / 60;
     const st = (decisions.a1 ?? "pending") as Decision | "pending";
     const I = (k: string) => t(`impact.${k}`);
     const months = arr("impact.months");
     const reasons = t("impact.reasons", { returnObjects: true }) as { r: string; n: string; fix: string }[];
-    const num = (v: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    /** A value of the impact series: hours as a duration, the rest are percentages. */
+    const num = (v: number, unit: string, d: number) => (unit === "%" ? fmt.pct(v, d) : fmt.duration(v * 60));
     const caught = items.filter((a) => a.flag);
     const rows = log.map((e, n): AuditRow => {
       if (e.kind !== "decision") return sysRow(e, lang, String(n));
       const a = items.find((x) => x.id === e.id)!;
       return {
-        key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(e.action),
+        key: String(n), time: fmt.date(e.at, { year: false, time: true }), action: e.action, actionLabel: t(e.action),
         tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
         title: cname(a.client), subject: a.invoice, by: tx(USER), change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
       };
     });
     return (
       <>
-        <StepHeading title={t("s5Title")} lead={t("s5Lead")} />
+        <StepHeading title={t("s5Title")} lead={t("s5Lead")} actions={<>
+          {exportBtn("result", queueCsv)}
+          <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.exportLog")} filename="supplier-invoices-log-2026-11.csv" columns={logCols} data={logRows} />
+        </>} />
         <KpiTiles items={[
           { label: t("kInvoices"), value: ALL },
           { label: t("kAuto"), value: `${AUTO} (${Math.round((AUTO / ALL) * 100)}%)`, tone: "good" },
-          { label: t("kApproved"), value: `${c.approved} / ${items.length}`, tone: "ai" },
-          { label: t("kManual"), value: MANUAL.length + c.rejected + c.pending, tone: "warn" },
+          { label: t("kApproved"), value: `${c.approved} / ${items.length}`, state: { done: items.length - c.pending, total: items.length } },
+          { label: t("kManual"), value: MANUAL.length + c.rejected + c.pending, state: { done: 0, total: 0, attention: MANUAL.length + c.rejected + c.pending } },
           { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
         ]} />
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="bars">
-              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(manualMin)}</b></div>
-              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt(autoMin)}</b></div>
-              <p className="per-month">{t("perMonth", { h: int(Math.round(savedH)), c: new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(savedH / CLIENTS.length) })}</p>
+              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt.duration(manualMin)}</b></div>
+              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt.duration(autoMin)}</b></div>
+              <p className="per-month">{t("perMonth", { h: int(Math.round(savedH)), c: int(Math.round(savedH / CLIENTS.length)) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>
           </div>
@@ -366,7 +396,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                 const ex = items.filter((a) => a.client === cl.id);
                 const open = MANUAL.filter((m) => m.client === cl.id).length + ex.filter((a) => decisions[a.id] !== "approved").length;
                 const pct = Math.floor(((total(inb) - open) / total(inb)) * 100);
-                return <div className="bar" key={cl.id}><label>{tx(cl.name)}</label><div><span className={open ? "b-ai" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{pct}%{open ? ` · ${open}` : " ✓"}</b></div>;
+                return <div className="bar" key={cl.id}><label>{tx(cl.name)}</label><div><span className={open ? "b-neutral" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{pct}%{open ? ` · ${open}` : " ✓"}</b></div>;
               })}
             </div>
           </div>
@@ -406,7 +436,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                   {s.v.map((v, i) => (
                     <div className="imp-col" key={i}>
                       <div className="imp-bar"><span className={`imp-${s.key}`} style={{ "--h": `${Math.max(6, (v / max) * 100)}%` } as CSSProperties} /></div>
-                      <b>{num(v, s.dec)}{s.unit}</b><small>{months[i]}</small>
+                      <b>{num(v, s.unit, s.dec)}</b><small>{months[i]}</small>
                     </div>
                   ))}
                 </div>
@@ -423,41 +453,51 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("data.rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "iban", "pib", "email"]} />
-        <Actions back={3} extra={<CsvExportButton label={t("common:actions.export")} filename="supplier-invoices-2026-11.csv" rows={csvRows} />} />
+        <Actions back={3} />
         <p className="next"><ModuleLink slug="vat-readiness">{t("nextLink")}</ModuleLink></p>
       </>
     );
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const stamp = (d: Date) => d.toISOString().replace("T", " ").slice(0, 19);
-    const rows: (string | number)[][] = [["client", "supplier", "invoice", "amount", "currency", "check_failed", "resolution", "status"]];
-    items.forEach((a) => rows.push([clientById(a.client).name, a.supplier, a.invoice, a.amount.toFixed(2), cur(a), en(`data.ai.${textKey(a.id)}.kind`), en(`data.ai.${textKey(a.id)}.suggestion`, textNums((n) => n.toFixed(2))), decisions[a.id] || "pending"]));
-    MANUAL.forEach((m, i) => rows.push([clientById(m.client).name, m.supplier, "", m.amount.toFixed(2), "RSD", en(`data.manual.${i}.reason`), "", "open"]));
-    INBOX.forEach((x) => rows.push([clientById(x.client).name, "", "", "", "", "", `${total(x)} invoices received`, "summary"]));
-    log.slice().reverse().forEach((e) => {
-      if (e.kind !== "decision") { rows.push(["", "", "", "", "", "audit_log", `${sysText(e, "en")} (${USER})`, stamp(e.at)]); return; }
-      const a = items.find((x) => x.id === e.id)!;
-      rows.push([clientById(a.client).name, a.supplier, a.invoice, "", "", "audit_log", `${en(e.action)} by ${USER} (${changeText(e.before, e.after, "en").replace("→", "->")}${e.bulk ? ", bulk" : ""})`, stamp(e.at)]);
-    });
-    return rows;
-  };
+  // ---- CSV exports (#131): translated headers, the language's decimal mark, ISO dates ----
+  const statusOf = (d?: Decision) => (d === "approved" ? t("common:status.approved") : d === "rejected" ? t("common:status.rejected") : t("csv.open"));
+  const queueCsv = (): CsvRow[] => [
+    ...items.map((a): CsvRow => ({ client: cname(a.client), supplier: tx(a.supplier), invoice: a.invoice, amount: a.amount, cur: cur(a), issue: t(`data.ai.${textKey(a.id)}.kind`),
+      suggestion: t(`data.ai.${textKey(a.id)}.suggestion`, nums), conf: a.conf, status: statusOf(decisions[a.id] as Decision | undefined) })),
+    ...MANUAL.map((m, i): CsvRow => ({ client: cname(m.client), supplier: tx(m.supplier), invoice: "", amount: m.amount, cur: "RSD", issue: t(`data.manual.${i}.reason`), suggestion: "", status: t("csv.open") })),
+  ];
+  const queueCols: CsvColumn<CsvRow>[] = [
+    { header: t("cols.client"), value: (r) => r.client }, { header: t("cols.supplier"), value: (r) => r.supplier }, { header: t("cols.invoice"), value: (r) => r.invoice },
+    { header: t("cols.total"), value: (r) => r.amount, type: "number" }, { header: t("csv.cur"), value: (r) => r.cur }, { header: t("csv.issue"), value: (r) => r.issue },
+    { header: t("suggestion"), value: (r) => r.suggestion }, { header: t("common:kpi.confidence"), value: (r) => r.conf, type: "number", decimals: 0 }, { header: t("csv.status"), value: (r) => r.status },
+  ];
+  const exportBtn = (name: string, data: () => CsvRow[]) => (
+    <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.export")} filename={`supplier-invoices-${name}-2026-11.csv`} columns={queueCols} data={data} />
+  );
+  type LogCsv = { at: Date; client: string; invoice: string; action: string; change: string; by: string };
+  const logRows = (): LogCsv[] => log.map((e): LogCsv => {
+    if (e.kind !== "decision") return { at: new Date(e.at), client: "", invoice: "", action: sysRow(e, lang, "").actionLabel, change: sysText(e, lang), by: tx(USER) };
+    const a = items.find((x) => x.id === e.id)!;
+    return { at: new Date(e.at), client: cname(a.client), invoice: a.invoice, action: t(e.action) + (e.bulk ? ` (${q(lang, "bulk")})` : ""), change: changeText(e.before, e.after, lang), by: tx(USER) };
+  });
+  const logCols: CsvColumn<LogCsv>[] = [
+    { header: t("csv.time"), value: (r) => r.at, type: "datetime" }, { header: t("cols.client"), value: (r) => r.client }, { header: t("cols.invoice"), value: (r) => r.invoice },
+    { header: t("csv.action"), value: (r) => r.action }, { header: t("csv.change"), value: (r) => r.change }, { header: t("csv.by"), value: (r) => r.by },
+  ];
 
   const labels = arr("steps");
   const steps = [intake, reading, checksStep, exceptions, result].map((render, n) => ({ label: labels[n], render }));
   return <div className="si"><ModulePage title={t("appName")} helpTo="/supplier-invoices/help/" steps={steps} /></div>;
 }
 
-/** Back / Next buttons; `extra` replaces Next. */
-function Actions({ back, next, extra }: { back?: number; next?: number; extra?: React.ReactNode }) {
+/** Back / Next buttons; `extra` replaces Next. `quiet`: the page has its own filled action (the bulk approval), so Next is outlined (#135). */
+function Actions({ back, next, extra, quiet }: { back?: number; next?: number; extra?: React.ReactNode; quiet?: boolean }) {
   const { t } = useTranslation("supplier-invoices");
   const { go } = useStepNav();
   return (
     <div className="actions">
       {back !== undefined && <Button onClick={() => go(back)}>{t("common:actions.backArrow")}</Button>}
-      {extra ?? (next !== undefined && <Button variant="primary" onClick={() => go(next)}>{t("common:actions.nextArrow")}</Button>)}
+      {extra ?? (next !== undefined && <Button className={pageAction(!quiet)} onClick={() => go(next)}>{t("common:actions.nextArrow")}</Button>)}
     </div>
   );
 }

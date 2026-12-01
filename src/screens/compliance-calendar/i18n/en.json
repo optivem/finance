@@ -1,6 +1,10 @@
 {
   "appName": "Compliance calendar",
-  "steps": ["Today", "Calendar", "Log and export"],
+  "steps": [
+    "Today",
+    "Calendar",
+    "Log and export"
+  ],
   "s1Title": "What needs attention today",
   "s1Lead": "Every statutory deadline of every client in one place, as of {{date}}. Deadlines come from each client's country pack and the Serbian annual obligations.",
   "kWeek": "Due this week, not filed",
@@ -129,22 +133,93 @@
     "title": "How to use this: compliance calendar",
     "lead": "Three steps through the demo. Each step opens the matching screen.",
     "steps": [
-      { "t": "See what is at risk today", "d": "The KPIs and the at-risk list: overdue, due within 3 working days, or waiting on the client." },
-      { "t": "Work through the calendar", "d": "Filter by client, owner, obligation or status, move between months, and open a deadline to mark it filed, reassign it or add a note." },
-      { "t": "Check the log and export", "d": "See the workload per owner and the decision log, and click \"Export to Excel (CSV)\" for a semicolon-separated file." }
+      {
+        "t": "See what is at risk today",
+        "d": "The KPIs and the at-risk list: overdue, due within 3 working days, or waiting on the client."
+      },
+      {
+        "t": "Work through the calendar",
+        "d": "Filter by client, owner, obligation or status, move between months, and open a deadline to mark it filed, reassign it or add a note."
+      },
+      {
+        "t": "Check the log and export",
+        "d": "See the workload per owner and the decision log, and click \"Export to Excel (CSV)\" for a semicolon-separated file."
+      }
     ],
     "cheat": [
-      ["At risk", "not filed and overdue, due within 3 working days, or waiting on the client"],
-      ["Mark filed", "needs the filing reference from the confirmation"],
-      ["Reassign", "pick another owner; the change is logged"],
-      ["Note", "free text up to 280 characters, kept with the deadline"],
-      ["Undo filing", "returns the deadline to its starting status; the undo is logged"]
+      [
+        "At risk",
+        "not filed and overdue, due within 3 working days, or waiting on the client"
+      ],
+      [
+        "Mark filed",
+        "needs the filing reference from the confirmation"
+      ],
+      [
+        "Reassign",
+        "pick another owner; the change is logged"
+      ],
+      [
+        "Note",
+        "free text up to 280 characters, kept with the deadline"
+      ],
+      [
+        "Undo filing",
+        "returns the deadline to its starting status; the undo is logged"
+      ]
     ],
     "faq": [
-      { "q": "Where do the VAT deadlines come from?", "a": "From the country pack of each VAT registration: filing period, due day and the name of the return. Adding a country pack adds its deadlines." },
-      { "q": "Are public holidays taken into account?", "a": "No. Working days are Monday to Friday; public holidays are not counted in the demo, and a deadline on a weekend is not moved." },
-      { "q": "Is anything actually filed?", "a": "No. Marking a deadline filed records the reference you enter and writes it to the decision log." },
-      { "q": "Why is the reference rejected?", "a": "The message shows what was entered and what is expected: 6 to 40 characters, letters, digits, \"-\", \"/\" or \".\"." }
+      {
+        "q": "Where do the VAT deadlines come from?",
+        "a": "From the country pack of each VAT registration: filing period, due day and the name of the return. Adding a country pack adds its deadlines."
+      },
+      {
+        "q": "Are public holidays taken into account?",
+        "a": "No. Working days are Monday to Friday; public holidays are not counted in the demo, and a deadline on a weekend is not moved."
+      },
+      {
+        "q": "Is anything actually filed?",
+        "a": "No. Marking a deadline filed records the reference you enter and writes it to the decision log."
+      },
+      {
+        "q": "Why is the reference rejected?",
+        "a": "The message shows what was entered and what is expected: 6 to 40 characters, letters, digits, \"-\", \"/\" or \".\"."
+      }
     ]
+  },
+  "searchLabel": "Search by client, return, owner or filing reference",
+  "sortCol": {
+    "due": "Due date",
+    "client": "Client",
+    "status": "Status",
+    "wd": "Working days left"
+  },
+  "bulkLabel": "With the selected",
+  "reassignTo": "Reassign to {{name}}",
+  "fileSelected_one": "Mark {{count}} filed",
+  "fileSelected_other": "Mark {{count}} filed",
+  "reassignSelected_one": "Reassign {{count}} to {{name}}",
+  "reassignSelected_other": "Reassign {{count}} to {{name}}",
+  "bulkRefs": "Enter the filing reference from each confirmation. A deadline without a valid reference stays open.",
+  "bulkDone_one": "{{count}} deadline marked filed.",
+  "bulkDone_other": "{{count}} deadlines marked filed.",
+  "bulkLeft_one": "{{n}} marked filed; {{count}} stays open because its filing reference is missing or not valid. Mark it filed on its own.",
+  "bulkLeft_other": "{{n}} marked filed; {{count}} stay open because their filing reference is missing or not valid. Mark them filed one by one.",
+  "bulkMoved_one": "{{count}} deadline reassigned to {{name}}.",
+  "bulkMoved_other": "{{count}} deadlines reassigned to {{name}}.",
+  "csv": {
+    "country": "Country",
+    "form": "Return",
+    "period": "Period",
+    "filedOn": "Filed on",
+    "onTime": "On time",
+    "notes": "Notes",
+    "time": "Time",
+    "action": "Action",
+    "before": "Before",
+    "after": "After",
+    "by": "By",
+    "yes": "yes",
+    "no": "no"
   }
 }

@@ -1,6 +1,5 @@
 import { Fragment, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -15,15 +14,21 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { FsDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
-import { FILING_DUE, FS_CLIENTS, LOW_CONF, USER, VAR_MIN_RSD, VAR_PCT, type FsClient } from "./data";
+import { BS_DATES, FILING_DUE, FS_CLIENTS, LOW_CONF, USER, VAR_MIN_RSD, VAR_PCT, type FsClient } from "./data";
 import {
   STMTS, accountsOf, bankKey, bindData, explanations, flags, kpis, openChecks, signKey, statement, ties,
   type Dec, type Flag, type Line, type LogRow, type Period, type Stmt,
 } from "./logic";
 import { SourceTrail } from "@/module-template/SourceTrail";
+import { hasTrail } from "@/mocks/lineage";
+import { PrintButton, PrintHeader } from "@/module-template/PrintButton";
+import { pageAction } from "@/module-template/DecisionButtons";
+import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import "./style.css";
 
-const NS = "financial-statements"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+/** The ledger date the statements are built on (the last balance sheet date). */
+const AS_OF = BS_DATES[BS_DATES.length - 1];
 const FILE: Record<Stmt, string> = { bs: "balance-sheet", is: "income-statement", cf: "cash-flow" };
 
 function Statements({ dto }: { dto: FsDto }) {
@@ -38,14 +43,16 @@ function Statements({ dto }: { dto: FsDto }) {
   const [editing, setEditing] = useState<string | null>(null);
   const pickId = useId();
 
-  const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
-  const sgn = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
+  // Numbers and dates through src/lib/format.ts (#130); month names have no shared helper yet.
+  const nf = (n: number) => formatInt(n, locale);
+  const sgn = (n: number) => (Math.round(n) > 0 ? "+" : "") + formatInt(n, locale);
+  const pctS = (n: number) => (n > 0 ? "+" : "") + formatPct(n, locale, 1);
   const rsd = (n: number) => t("rsd", { v: nf(n) });
-  const mil = (n: number) => nf(Math.abs(n) / 1e6, 1);
+  const mil = (n: number) => formatMoney(Math.abs(n) / 1e6, locale);
   const name = (c: FsClient) => tx(clientById(c).name);
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  const day = (iso: string) => formatDate(iso, locale);
   const mon = (y: number, m: number, withYear: boolean) =>
-    new Intl.DateTimeFormat(locale, { month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, 15)));
+    new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString(locale, { month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
   /** Column headings: the balance sheet at a date, the other two for the month or January to November. */
   const colLabel = (st: Stmt, p: Period, y: number) =>
     st === "bs" ? day(`${y}-11-30`) : p === "month" ? mon(y, 11, true) : `${mon(y, 1, false)}–${mon(y, 11, true)}`;
@@ -87,7 +94,7 @@ function Statements({ dto }: { dto: FsDto }) {
     const change = (l: { cur: number; ly: number }) => (
       <>
         <td className="num">{sgn(l.cur - l.ly)}</td>
-        <td className="num">{l.ly ? `${sgn(((l.cur - l.ly) / Math.abs(l.ly)) * 100, 1)}%` : "–"}</td>
+        <td className="num">{l.ly ? pctS(((l.cur - l.ly) / Math.abs(l.ly)) * 100) : "–"}</td>
       </>
     );
     return (
@@ -112,12 +119,12 @@ function Statements({ dto }: { dto: FsDto }) {
                 <Fragment key={id}>
                   <tr className={`fs-line ${hot ? "fs-hot" : ""}`} data-row={id}>
                     <th scope="row">
-                      <button type="button" className="fs-drill" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [k]: !o[k] }))}>
+                      <button type="button" className="fs-drill" aria-expanded={isOpen} data-drill={id} onClick={() => setOpen((o) => ({ ...o, [k]: !o[k] }))}>
                         <i aria-hidden="true">{isOpen ? "▾" : "▸"}</i><span>{t(`lines.${id}`)}</span>
                       </button>
                       {hot && <span className="tag warn fs-flagtag">{t("flagTag")}</span>}
                     </th>
-                    <td className="num">{nf(l.cur)}<SourceTrail figure={`fs:${id}`} amount={l.cur * 1000} label={t(`lines.${id}`)} client={cur} /></td>{cell(l.ly)}{change(l)}
+                    {cell(l.cur)}{cell(l.ly)}{change(l)}
                   </tr>
                   {isOpen && accountsOf(cur, st, l.row, p).map((a) => (
                     <tr key={`${id}-${a.code}`} className="fs-acc" data-acc={a.code}>
@@ -125,6 +132,11 @@ function Statements({ dto }: { dto: FsDto }) {
                       {cell(a.cur)}{cell(a.ly)}{change(a)}
                     </tr>
                   ))}
+                  {isOpen && l.cur !== 0 && hasTrail(`fs:${id}`) && (
+                    <tr className="fs-acc fs-trail noprint" data-trail={id}>
+                      <th scope="row" colSpan={5}><span>{t("common:trail.title")}</span><SourceTrail figure={`fs:${id}`} amount={l.cur * 1000} label={t(`lines.${id}`)} client={cur} /></th>
+                    </tr>
+                  )}
                 </Fragment>
               );
             })}
@@ -138,10 +150,15 @@ function Statements({ dto }: { dto: FsDto }) {
     const cashTie = tie.find((x) => x.id === "cashFlow")!;
     return (
       <>
-        <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
-        {kpiTiles()}
-        {picker}
-        <div className="fs-bar">
+        <StepHeading title={t("s1Title")} lead={t("s1Lead")} actions={<>
+          <PrintButton variant="default" className={pageAction(false)} />
+          <CsvExportButton variant="default" className={pageAction(false)} label={t(`csv.${stmt}`)} filename={`${FILE[stmt]}-${cur}-${period}-2026-11.csv`} columns={csvCols(stmt)} data={() => csvData(stmt)} />
+        </>} />
+        <PrintHeader title={`${t(`stmt.${stmt}`)} · ${name(cur)}`} client={name(cur)}
+          period={stmt === "bs" ? colLabel(stmt, period, 2026) : `${colLabel(stmt, period, 2026)} (${t(`period.${period}`)})`} asOf={day(AS_OF)} />
+        <div className="noprint">{kpiTiles()}</div>
+        <div className="noprint">{picker}</div>
+        <div className="fs-bar noprint">
           <div className="tabs" role="tablist" aria-label={t("stmtLabel")}>
             {STMTS.map((s) => (
               <button key={s} type="button" role="tab" aria-selected={stmt === s} className={stmt === s ? "on" : undefined} data-tab={s} onClick={() => setStmt(s)}>{t(`stmt.${s}`)}</button>
@@ -154,16 +171,16 @@ function Statements({ dto }: { dto: FsDto }) {
           </div>
         </div>
         <div className="card" data-tour="fs-statement">
-          <h3>{t(`stmt.${stmt}`)} · {name(cur)}</h3>
+          <h3 className="noprint">{t(`stmt.${stmt}`)} · {name(cur)}</h3>
           <p className="muted small">{t("unit")} {t(`note.${stmt}`)}</p>
           {table(stmt, period)}
-          <p className="muted small">{t("drillNote")}</p>
+          <p className="muted small noprint">{t("drillNote")}</p>
           {stmt === "cf" && (
             <p className={`fs-tie ${cashTie.ok ? "ok" : "bad"}`} role="status">
               <span aria-hidden="true">{cashTie.ok ? "✓" : "✗"}</span> {t("cfTie", { v: rsd(cashTie.b) })}
             </p>
           )}
-          {stmt !== "cf" && period === "ytd" && flagged.size > 0 && <p className="muted small">{t("flagNote", { pct: VAR_PCT, min: nf(VAR_MIN_RSD) })}</p>}
+          {stmt !== "cf" && period === "ytd" && flagged.size > 0 && <p className="muted small noprint">{t("flagNote", { pct: formatPct(VAR_PCT, locale), min: nf(VAR_MIN_RSD) })}</p>}
         </div>
         <StepActions />
       </>
@@ -173,7 +190,7 @@ function Statements({ dto }: { dto: FsDto }) {
   // ---- Step 2: checks and explanations ----
   const textOf = (key: string, draft: string) => decs[key]?.text ?? draft;
   const draftOf = (f: Flag) => {
-    const v = { amt: mil(f.d), pct: f.pct === null ? "–" : nf(Math.abs(f.pct)) };
+    const v = { amt: mil(f.d), pct: f.pct === null ? "–" : formatPct(Math.abs(f.pct), locale) };
     return f.scripted ? t(`expl.${f.key}`, v) : t("generic", { ...v, line: t(`lines.${f.line}`), dir: t(f.d > 0 ? "up" : "down") });
   };
   const decisionCard = (key: string, kind: string, headline: string, draft: string, basis: string, conf: number) => {
@@ -194,7 +211,7 @@ function Statements({ dto }: { dto: FsDto }) {
                     const v = document.querySelector<HTMLTextAreaElement>(`[data-ta="${key}"]`)?.value.trim() ?? "";
                     if (v) { saveEdit(key, v); setEditing(null); }
                   }}>{t("save")}</Button>
-                  <Button variant="no" onClick={() => setEditing(null)}>{t("common:template.cancel")}</Button>
+                  <Button variant="ghost" onClick={() => setEditing(null)}>{t("common:template.cancel")}</Button>
                 </div>
               </>
             ) : <p className="fs-text">{textOf(key, draft)}</p>}
@@ -264,8 +281,8 @@ function Statements({ dto }: { dto: FsDto }) {
           {!bank.ok && decisionCard(bankKey(cur), t("tie.bank"), t("bankHead", { v: rsd(Math.abs(bank.diff)) }),
             t(`expl.${bankKey(cur)}`, { v: rsd(Math.abs(bank.diff)) }), t("bankBasis", { a: rsd(bank.a), b: rsd(bank.b) }), dto.data.CONF[bankKey(cur)] ?? dto.data.CONF_GENERIC)}
           {fl.map((f) => decisionCard(f.key, `${t(`stmt.${f.stmt}`)} · ${t(`lines.${f.line}`)}`,
-            t("flagHead", { d: `${f.d > 0 ? "+" : "−"}${mil(f.d)}`, pct: f.pct === null ? "–" : sgn(f.pct, 1) }),
-            draftOf(f), t("flagBasis", { cur: rsd(f.cur), ly: rsd(f.ly), pct: VAR_PCT, min: nf(VAR_MIN_RSD) }), f.conf))}
+            t("flagHead", { d: `${f.d > 0 ? "+" : "−"}${mil(f.d)}`, pct: f.pct === null ? "–" : pctS(f.pct) }),
+            draftOf(f), t("flagBasis", { cur: rsd(f.cur), ly: rsd(f.ly), pct: formatPct(VAR_PCT, locale), min: nf(VAR_MIN_RSD) }), f.conf))}
           {fl.length === 0 && bank.ok && <div className="card"><p><span aria-hidden="true">✓</span> {t("noFlags")}</p></div>}
         </div>
         <StepActions />
@@ -293,20 +310,23 @@ function Statements({ dto }: { dto: FsDto }) {
     reason: e.text,
   }));
 
-  // The CSV is always English, whatever the display language; amounts in RSD.
-  const csvRows = (st: Stmt) => () => {
-    const en = i18n.getFixedT("en", NS);
-    const curCol = st === "bs" ? "2026-11-30" : period === "month" ? "2026-11" : "2026-01..2026-11";
-    const lyCol = st === "bs" ? "2025-11-30" : period === "month" ? "2025-11" : "2025-01..2025-11";
-    const out: (string | number)[][] = [["client", "statement", "line", "account", "account_name", `${curCol}_rsd`, `${lyCol}_rsd`, "change_rsd", "change_pct"]];
-    const pct = (a: number, b: number) => (b ? (((a - b) / Math.abs(b)) * 100).toFixed(1) : "");
-    for (const l of statement(cur, st, period)) {
-      if (l.row.type === "head") continue;
-      out.push([clientById(cur).name, en(`stmt.${st}`), en(`lines.${l.row.id}`), "", "", l.cur * 1000, l.ly * 1000, (l.cur - l.ly) * 1000, pct(l.cur, l.ly)]);
-      if (l.row.type === "line") for (const a of accountsOf(cur, st, l.row, period)) out.push(["", "", "", a.code, en(`acc.${a.code}`), a.cur * 1000, a.ly * 1000, (a.cur - a.ly) * 1000, pct(a.cur, a.ly)]);
-    }
-    return out;
-  };
+  // CSV (#131): headers in the active language, amounts in RSD with its decimal mark; a line, then the accounts behind it.
+  interface CsvRow { stmt: Stmt; line: string; code: string; acc: string; cur: number; ly: number }
+  const csvData = (st: Stmt): CsvRow[] => statement(cur, st, period).filter((l) => l.row.type !== "head").flatMap((l) => [
+    { stmt: st, line: t(`lines.${l.row.id}`), code: "", acc: "", cur: l.cur * 1000, ly: l.ly * 1000 },
+    ...(l.row.type === "line" ? accountsOf(cur, st, l.row, period).map((a) => ({ stmt: st, line: t(`lines.${l.row.id}`), code: a.code, acc: t(`acc.${a.code}`), cur: a.cur * 1000, ly: a.ly * 1000 })) : []),
+  ]);
+  const csvCols = (st: Stmt): CsvColumn<CsvRow>[] => [
+    { header: t("common:template.clientLabel"), value: () => name(cur) },
+    { header: t("stmtLabel"), value: (r) => t(`stmt.${r.stmt}`) },
+    { header: t("cols.line"), value: (r) => r.line },
+    { header: t("csvCols.account"), value: (r) => r.code, type: "text" },
+    { header: t("csvCols.accountName"), value: (r) => r.acc },
+    { header: t("csvCols.rsd", { col: colLabel(st, period, 2026) }), value: (r) => r.cur, type: "number", decimals: 0 },
+    { header: t("csvCols.rsd", { col: colLabel(st, period, 2025) }), value: (r) => r.ly, type: "number", decimals: 0 },
+    { header: t("csvCols.changeRsd"), value: (r) => r.cur - r.ly, type: "number", decimals: 0 },
+    { header: t("cols.pct"), value: (r) => (r.ly ? ((r.cur - r.ly) / Math.abs(r.ly)) * 100 : null), type: "number", decimals: 1 },
+  ];
 
   const signStep = ({ go }: StepNav) => (
     <>
@@ -336,7 +356,7 @@ function Statements({ dto }: { dto: FsDto }) {
         {picker}
         <div className="fs-exports">
           {STMTS.map((s) => (
-            <CsvExportButton key={s} label={t(`csv.${s}`)} filename={`${FILE[s]}-${cur}-${period}-2026-11.csv`} rows={csvRows(s)} />
+            <CsvExportButton key={s} variant="default" className={pageAction(false)} label={t(`csv.${s}`)} filename={`${FILE[s]}-${cur}-${period}-2026-11.csv`} columns={csvCols(s)} data={() => csvData(s)} />
           ))}
         </div>
       </div>

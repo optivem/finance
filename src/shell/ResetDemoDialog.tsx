@@ -5,22 +5,18 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { resetDemoData } from "@/lib/api";
 import "./reset.css";
 
-/** Top-bar action that restores the seed data of the mock API, after a confirmation in a dialog. */
-export function ResetDemoButton() {
+/** The confirmation dialog that restores the seed data of the mock API. */
+export function ResetDemoDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const confirm = async () => {
     setBusy(true);
-    try { await resetDemoData(); setOpen(false); } finally { setBusy(false); }
+    try { await resetDemoData(); onOpenChange(false); } finally { setBusy(false); }
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <button type="button" className="shell-info shell-reset" aria-label={t("shell.reset")} title={t("shell.reset")} onClick={() => setOpen(true)}>
-        <i aria-hidden="true">↺</i><span>{t("shell.reset")}</span>
-      </button>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rs-dialog" role="alertdialog">
         <DialogTitle className="rs-title">{t("shell.resetTitle")}</DialogTitle>
         <DialogDescription className="rs-body">{t("shell.resetBody")}</DialogDescription>

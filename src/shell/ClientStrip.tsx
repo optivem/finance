@@ -1,11 +1,13 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, type ClientId } from "@/lib/clients";
+import { setClient } from "@/lib/clientChoice";
 
 const initials = (n: string) => n.split(" ").map((w) => w[0]).join("");
 
-/** Per-client status strip: status, hours against budget, assignee. Shared by the home page and the screens. */
-export function ClientStrip({ ids, showName = true }: { ids?: ClientId[]; showName?: boolean }) {
+/** Per-client status strip: status, hours against budget, assignee. Shared by the home page and the screens. `linkTo` makes each name a link that also picks that client. */
+export function ClientStrip({ ids, showName = true, linkTo }: { ids?: ClientId[]; showName?: boolean; linkTo?: (id: ClientId) => string }) {
   const { t } = useTranslation();
   const { tx: cy } = useTx();
   const list = CLIENTS.filter((c) => !ids || ids.includes(c.id));
@@ -17,7 +19,9 @@ export function ClientStrip({ ids, showName = true }: { ids?: ClientId[]; showNa
         const flag = state === "over" ? t("strip.over", { h: d.actual - d.budget }) : state === "near" ? t("strip.near") : "";
         return (
           <li key={c.id} className={`cs ${state}`}>
-            {showName && <span className="cs-name">{cy(c.name)}</span>}
+            {showName && (linkTo
+              ? <Link className="cs-name" to={linkTo(c.id)} onClick={() => setClient(c.id)} aria-label={t("clientSwitch.openWork", { name: cy(c.name) })} data-strip-client={c.id}>{cy(c.name)}</Link>
+              : <span className="cs-name">{cy(c.name)}</span>)}
             <span className="cs-chip">{t(`strip.st.${d.status}`)}</span>
             <div className="cs-hours">
               <div className="cs-line">

@@ -69,7 +69,7 @@
   "stageCount_few": "{{count}} fakture danas",
   "stageCount_other": "{{count}} faktura danas",
   "rateTitle": "Zakonska zatezna kamata",
-  "rateText": "Referentna kamatna stopa {{ref}}% + {{margin}} procentnih poena = {{rate}}% godišnje, prosta kamata po danu docnje.",
+  "rateText": "Referentna kamatna stopa {{ref}} + {{margin}} procentnih poena = {{rate}} godišnje, prosta kamata po danu docnje.",
   "rateNote": "Demo stopa: pre stvarne upotrebe proverite važeći propis. Pravilo dolazi iz paketa pravila zemlje klijenta koji je izdao fakturu.",
   "demoRate": "Demo stopa",
   "autoTitle": "Automatski preskočeno",
@@ -165,7 +165,7 @@
     },
     "final": {
       "subject": "Opomena pred utuženje: faktura {{number}}",
-      "body": "Poštovani,\n\nuprkos ranijim opomenama, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, i dalje nije plaćena ({{days}} dana docnje). Do danas je obračunata zakonska zatezna kamata od {{interest}} ({{rate}}% godišnje).{{feeLine}}\n\nMolimo Vas da iznos od {{total}} uplatite najkasnije do {{deadline}}. Ukoliko uplata do tada ne bude izvršena, potraživanje ćemo bez daljeg obaveštenja predati na naplatu.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
+      "body": "Poštovani,\n\nuprkos ranijim opomenama, faktura {{number}} na iznos od {{amount}}, sa rokom plaćanja {{due}}, i dalje nije plaćena ({{days}} dana docnje). Do danas je obračunata zakonska zatezna kamata od {{interest}} ({{rate}} godišnje).{{feeLine}}\n\nMolimo Vas da iznos od {{total}} uplatite najkasnije do {{deadline}}. Ukoliko uplata do tada ne bude izvršena, potraživanje ćemo bez daljeg obaveštenja predati na naplatu.\n\nS poštovanjem,\nSlužba potraživanja, {{client}}"
     },
     "fee": "Dospela je i paušalna naknada troškova naplate od {{fee}}."
   },
@@ -240,5 +240,22 @@
   "feeText": "Uz to paušalna naknada od {{fee}} po fakturi u docnji.",
   "feeLine": "Paušalna naknada: {{amount}}",
   "clientApproved": "Klijent odobrio",
-  "from": "Pošiljalac"
+  "from": "Pošiljalac",
+  "sendSelected_one": "Pošalji {{count}} izabranu",
+  "sendSelected_few": "Pošalji {{count}} izabrane",
+  "sendSelected_other": "Pošalji {{count}} izabranih",
+  "csv": {
+    "country": "Zemlja",
+    "language": "Jezik mejla",
+    "ageing": "Starost duga",
+    "currency": "Valuta",
+    "fee": "Paušalna naknada",
+    "rate": "Kamatna stopa (% godišnje)",
+    "stage": "Faza",
+    "decidedBy": "Odlučio",
+    "time": "Vreme",
+    "action": "Radnja",
+    "before": "Pre",
+    "after": "Posle"
+  }
 }

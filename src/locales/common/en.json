@@ -390,5 +390,57 @@
         "text": "The hours the firm saves each month and what they are worth, from volumes you can change. That is the story: AI does the routine work, people decide."
       }
     }
+  },
+  "stackTable": {
+    "search": "Search by party, document no. or amount",
+    "sortBy": "Sort by",
+    "sortNone": "Default order",
+    "asc": {
+      "number": "{{col}}: lowest first",
+      "date": "{{col}}: oldest first",
+      "text": "{{col}}: A to Z"
+    },
+    "desc": {
+      "number": "{{col}}: highest first",
+      "date": "{{col}}: newest first",
+      "text": "{{col}}: Z to A"
+    },
+    "shown": "{{n}} of {{m}} shown",
+    "noMatch": "Nothing matches “{{q}}”.",
+    "clear": "Clear search"
+  },
+  "printDoc": {
+    "button": "Print / Save as PDF",
+    "client": "Client",
+    "period": "Period",
+    "asOf": "Data as of"
+  },
+  "bulk": {
+    "summary": "Check the {{count}} selected before you go on",
+    "entryEach": "Each one gets its own entry in the audit log and can be undone on its own.",
+    "preview": "Preview"
+  },
+  "checks": {
+    "pass": "Passed",
+    "fail": "Failed",
+    "review": "Needs a look",
+    "pending": "Not checked yet"
+  },
+  "explainer": {
+    "more": "More"
+  },
+  "clientSwitch": {
+    "label": "Client",
+    "all": "All clients",
+    "openWork": "Open work for {{name}}",
+    "period": "Nov 2026",
+    "open": "open",
+    "locked": "locked",
+    "periodTitle": "Period {{label}}: {{state}}. Open month-end close"
+  },
+  "userMenu": {
+    "open": "Account menu: {{name}}",
+    "settings": "Settings",
+    "signOut": "Sign out"
   }
 }

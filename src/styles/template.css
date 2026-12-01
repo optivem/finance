@@ -233,3 +233,69 @@ blockquote.prompt { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid
 .roles .guard, .br .guard { margin: 14px 0 0; }
 .tscroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--t-border); border-radius: 8px; }
 .bars + table { margin-top: 14px; }
+
+/* ---- #135: one filled action per row and per page. `fill` = the suggested action, `out` = every other action (all alike). ---- */
+.ai-btns .ok.fill { background: var(--t-success); color: var(--t-surface); border: 0; }
+.ai-btns .no.fill { background: var(--t-danger); color: var(--t-surface); border: 0; padding: 10px 16px; }
+.ai-btns .alt.fill { background: var(--t-primary); color: var(--t-on-primary); border: 0; padding: 10px 16px; }
+.ai-btns :is(.ok, .no, .alt).out { background: transparent; color: var(--t-ink-2); border: 1px solid var(--t-muted); padding: 9px 16px; min-height: 44px; border-radius: var(--t-radius-btn); }
+.ai-btns :is(.ok, .no, .alt).out:hover { background: var(--t-row-hover); }
+.ai-btns.one-row { flex-wrap: nowrap; }
+.ai-btns.one-row > * { flex: 0 1 auto; min-width: 0; }
+.ai-btns.one-row .link { padding: 0 6px; font-size: 14px; }
+:is(button, a).btn-fill, :is(button, a).btn-out { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 18px; border-radius: var(--t-radius-btn); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+:is(button, a).btn-fill { background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-bg); }
+:is(button, a).btn-fill:hover { background: var(--cta-hover); border-color: var(--cta-hover); color: var(--cta-fg); }
+:is(button, a).btn-out { background: transparent; color: var(--t-primary); border: 1px solid var(--t-primary); }
+:is(button, a).btn-out:hover { background: var(--t-primary-subtle); color: var(--t-primary); }
+
+/* ---- #129: bulk selection summary (BulkSelection.tsx) and compact rows (SuggestionQueue `compact`, journal entry testing, expense checks). ---- */
+.q-bulk-bar .ok.fill { font-weight: 600; }
+.q-bulk-sum { flex: 1 1 100%; min-width: 0; display: grid; gap: 8px; }
+.q-bulk-sum h4 { margin: 0; font-size: 15px; color: var(--t-ink); }
+.q-bulk-sum h4:focus { outline: none; }
+.q-bulk-sum h4:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.q-bulk-sum ul { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+.q-bulk-sum li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border-bottom: 1px solid var(--t-border); font-size: 14px; overflow-wrap: anywhere; }
+.q-bulk-sum li:last-child { border-bottom: 0; }
+.q-bulk-sum li b { flex: none; font-variant-numeric: tabular-nums; }
+.q-bulk-sum p { margin: 0; }
+.q-bulk-preview { padding: 10px 12px; border: 1px dashed var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-bg); overflow-wrap: anywhere; }
+.q-bulk-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.ai-list.compact { gap: 0; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); box-shadow: var(--t-shadow-1); overflow: hidden; }
+.ai-list.compact > .ai { border: 0; border-bottom: 1px solid var(--t-border); border-radius: 0; box-shadow: none; padding: 8px 12px; }
+.ai-list.compact > .ai:last-child { border-bottom: 0; }
+.ai-list.compact > .ai.flag { border-left: 4px solid var(--t-warn); }
+.ai-list.compact > .ai:is(.confirmed, .approved, .accepted, .edited) { border-left: 4px solid var(--t-success); }
+.ai-list.compact .ai-row { align-items: center; }
+.ai-list.compact .ai-side { width: auto; min-width: 160px; }
+.ai-list.compact .ai-btns { margin-top: 0; }
+.ai-list.compact .ai .impact { margin-top: 2px; }
+
+/* ---- #136: colour shows state, never decoration. neutral = nothing yet, good = done / OK, warn = needs a look, bad = a problem (tone.ts). ---- */
+.kpi.neutral { border-top-color: var(--t-border); }
+.kpi.bad { border-top-color: var(--t-danger); }
+.conf.risk-neutral span { background: var(--t-neutral); }
+.conf.risk-warn span { background: var(--t-warn); }
+.conf.risk-bad span { background: var(--t-danger); }
+.b-warn { background: var(--t-warn); }
+.b-neutral { background: var(--t-neutral); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.check { display: flex; gap: 8px; align-items: baseline; font-size: 14px; overflow-wrap: anywhere; }
+.check > i { flex: none; width: 1.1em; text-align: center; font-style: normal; font-weight: 700; }
+.check.pass { color: var(--t-muted); }
+.check.fail { color: var(--t-ink); font-weight: 600; }
+.check.fail > i { color: var(--t-danger); }
+.check.review > i { color: var(--t-warn); }
+.check .check-detail { display: block; font-weight: 400; color: var(--t-muted); }
+.fail-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.fail-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; line-height: 1.4; padding: 2px 8px; border-radius: var(--t-radius-chip); background: var(--t-danger-bg); color: var(--t-danger); white-space: nowrap; }
+.exc-card { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-danger); border-radius: var(--t-radius-card); box-shadow: var(--t-shadow-1); padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+.exc-card.warn { border-left-color: var(--t-warn); }
+.exc-card > h4 { margin: 0 0 6px; font-size: 15px; color: var(--t-ink); }
+@media (max-width: 640px) {
+  .ai-btns.one-row .ok, .ai-btns.one-row .no, .ai-btns.one-row .alt { flex: 1 1 0; padding-left: 10px; padding-right: 10px; }
+  .q-bulk-sum ul { max-height: 30vh; }
+  .q-bulk-btns > * { flex: 1 1 auto; }
+  .ai-list.compact .ai-side { width: 100%; min-width: 0; }
+}

@@ -1,0 +1,48 @@
+/* Print / Save as PDF (#132): plain browser print, A4 portrait. The shell, sidebar, step nav and buttons are hidden,
+   cards lose their chrome, sections start on a new page where they would break, and PrintHeader shows client, period
+   and "Data as of". `.print-only` shows only on paper, `.noprint` hides on paper. */
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm 12mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 10.5pt; line-height: 1.4; }
+  body::before { display: none !important; }
+
+  .shell-bar, .shell-side, .shell-scrim, .steps, .helpbar, .tour, footer,
+  button, .actions, .page-head-actions, .noprint, [role="dialog"] { display: none !important; }
+  .print-only { display: block !important; }
+  th .st-sort { display: inline !important; min-height: 0 !important; margin: 0 !important; }
+
+  .shell { display: block !important; }
+  .shell-main, main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+
+  .card, .panel, .dao { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 10mm !important; overflow: visible !important; }
+  .tscroll { overflow: visible !important; border: 0 !important; }
+  table { width: 100% !important; border-collapse: collapse; font-size: 9.5pt; }
+  thead { display: table-header-group; }
+  thead th { position: static !important; background: none !important; color: #000 !important; }
+  tr, td, th { break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; color: #000 !important; }
+  .hero { background: none !important; color: #000 !important; padding: 0 !important; }
+  /* Sections: a heading never ends a page; `.print-break` starts a new page; small cards stay whole. */
+  .print-break { break-before: page; }
+  .kpis, .kpi, .card:not(:has(table)) { break-inside: avoid; }
+
+  /* StackTable keeps its table layout on paper, whatever the print width. */
+  table.stack-table { display: table !important; }
+  table.stack-table thead { display: table-header-group !important; }
+  table.stack-table tbody { display: table-row-group !important; }
+  table.stack-table tr { display: table-row !important; }
+  table.stack-table td { display: table-cell !important; }
+  table.stack-table .st-more-cell { display: none !important; }
+  table.stack-table tfoot { display: table-footer-group !important; }
+
+  .print-header { margin: 0 0 6mm; padding: 0 0 3mm; border-bottom: 1px solid #000; }
+  .print-header .print-title { margin: 0 0 2mm; font-size: 14pt; font-weight: 700; }
+  .print-header dl { display: flex; flex-wrap: wrap; gap: 1mm 8mm; margin: 0; }
+  .print-header dl > div { display: flex; gap: 2mm; }
+  .print-header dt { font-weight: 700; }
+  .print-header dd { margin: 0; }
+  a { color: #000 !important; text-decoration: none !important; }
+}

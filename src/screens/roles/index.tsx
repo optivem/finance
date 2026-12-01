@@ -1,4 +1,5 @@
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
+import { formatMoney } from "@/lib/format";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -19,7 +20,7 @@ function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
   const { t } = useTranslation("roles");
   const { locale } = useTx();
   const [cur, setCur] = useState<Role>(getRole);
-  const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  const money = (n: number) => formatMoney(n, locale);
 
   const pick = (r: Role) => { setRole(r); setCur(r); };
   const cell = (r: RoleOrAi, a: Action) => {

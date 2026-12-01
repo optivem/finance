@@ -67,7 +67,7 @@
   "stageCount_one": "{{count}} facture aujourd’hui",
   "stageCount_other": "{{count}} factures aujourd’hui",
   "rateTitle": "Intérêts légaux de retard",
-  "rateText": "Taux de référence {{ref}} % + {{margin}} points = {{rate}} % par an, intérêts simples par jour de retard.",
+  "rateText": "Taux de référence {{ref}} + {{margin}} points = {{rate}} par an, intérêts simples par jour de retard.",
   "rateNote": "Taux de démonstration : vérifiez le droit en vigueur avant tout usage réel. La règle provient du jeu de règles du pays du client qui a émis la facture.",
   "demoRate": "Taux de démonstration",
   "autoTitle": "Ignorées automatiquement",
@@ -163,7 +163,7 @@
     },
     "final": {
       "subject": "Dernière relance avant action en justice : facture {{number}}",
-      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d’un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} % par an).{{feeLine}}\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
+      "body": "Madame, Monsieur,\n\nMalgré nos relances, la facture {{number}} d’un montant de {{amount}}, échue le {{due}}, reste impayée ({{days}} jours de retard). Des intérêts légaux de retard de {{interest}} ont couru à ce jour ({{rate}} par an).{{feeLine}}\n\nNous vous prions de régler {{total}} au plus tard le {{deadline}}. À défaut de paiement à cette date, nous transmettrons la créance au recouvrement sans autre avis.\n\nVeuillez agréer, Madame, Monsieur, nos salutations distinguées.\nService comptabilité clients, {{client}}"
     },
     "fee": "Une indemnité forfaitaire pour frais de recouvrement de {{fee}} est également due."
   },
@@ -238,5 +238,21 @@
   "feeText": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
   "feeLine": "Indemnité forfaitaire : {{amount}}",
   "clientApproved": "Approuvé par le client",
-  "from": "De"
+  "from": "De",
+  "sendSelected_one": "Envoyer {{count}} sélectionnée",
+  "sendSelected_other": "Envoyer {{count}} sélectionnées",
+  "csv": {
+    "country": "Pays",
+    "language": "Langue de l’e-mail",
+    "ageing": "Ancienneté",
+    "currency": "Devise",
+    "fee": "Indemnité forfaitaire",
+    "rate": "Taux d’intérêt (% par an)",
+    "stage": "Étape",
+    "decidedBy": "Décidé par",
+    "time": "Heure",
+    "action": "Action",
+    "before": "Avant",
+    "after": "Après"
+  }
 }

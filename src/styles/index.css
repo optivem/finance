@@ -9,6 +9,7 @@
 @import "./insight.css";
 @import "./topics.css";
 @import "./template.css";
+@import "./print.css";
 
 :root { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

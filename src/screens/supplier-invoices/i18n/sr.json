@@ -137,7 +137,10 @@
     "po": "Nar.",
     "reason": "Razlog",
     "owner": "Dodeljeno",
-    "channel": "Kanal"
+    "channel": "Kanal",
+    "net": "Osnovica",
+    "gross": "Ukupno",
+    "vatRate": "Stopa PDV-a"
   },
   "data": {
     "ai": {
@@ -394,5 +397,19 @@
       }
     ]
   },
-  "raiTitle": "Odgovorna upotreba AI-ja"
+  "raiTitle": "Odgovorna upotreba AI-ja",
+  "csv": {
+    "ok": "prošla",
+    "fail": "nije prošla",
+    "warn": "proverava osoba",
+    "na": "ne primenjuje se",
+    "cur": "Valuta",
+    "issue": "Neuspela provera",
+    "status": "Status",
+    "open": "otvoreno",
+    "time": "Vreme",
+    "action": "Radnja",
+    "change": "Promena",
+    "by": "Ko"
+  }
 }

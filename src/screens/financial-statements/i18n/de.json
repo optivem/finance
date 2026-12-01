@@ -1,6 +1,10 @@
 {
   "appName": "Finanzberichte",
-  "steps": ["Berichte", "Prüfungen", "Freigabe und Export"],
+  "steps": [
+    "Berichte",
+    "Prüfungen",
+    "Freigabe und Export"
+  ],
   "s1Title": "Berichte aus der Summen- und Saldenliste",
   "s1Lead": "Bilanz, Gewinn- und Verlustrechnung und Kapitalflussrechnung je Mandant, aus der Buchhaltung erstellt und mit dem Vorjahreszeitraum verglichen. Tippen Sie auf eine Zeile, um die Konten dahinter zu sehen.",
   "s2Title": "Prüfungen, bevor der Mandant sie sieht",
@@ -13,9 +17,20 @@
   "rsd": "{{v}} RSD",
   "stmtLabel": "Bericht",
   "periodLabel": "Zeitraum",
-  "stmt": { "bs": "Bilanz", "is": "Gewinn- und Verlustrechnung", "cf": "Kapitalflussrechnung" },
-  "period": { "month": "Monat", "ytd": "Seit Jahresbeginn" },
-  "cols": { "line": "Posten", "change": "Veränderung", "pct": "Veränderung %" },
+  "stmt": {
+    "bs": "Bilanz",
+    "is": "Gewinn- und Verlustrechnung",
+    "cf": "Kapitalflussrechnung"
+  },
+  "period": {
+    "month": "Monat",
+    "ytd": "Seit Jahresbeginn"
+  },
+  "cols": {
+    "line": "Posten",
+    "change": "Veränderung",
+    "pct": "Veränderung %"
+  },
   "unit": "Beträge in Tausend RSD.",
   "note": {
     "bs": "Zum 30. November 2026 gegenüber dem 30. November 2025, unabhängig vom gewählten Zeitraum.",
@@ -23,7 +38,7 @@
     "cf": "Indirekte Methode: das Ergebnis, bereinigt um Abschreibungen und die Veränderungen in der Bilanz."
   },
   "drillNote": "Tippen Sie auf eine Zeile, um ihre Konten und Salden zu sehen.",
-  "flagNote": "Markierte Posten haben sich gegenüber dem Vorjahr um mindestens {{pct}} % und {{min}} RSD verändert. Die Erläuterungen finden Sie unter Prüfungen.",
+  "flagNote": "Markierte Posten haben sich gegenüber dem Vorjahr um mindestens {{pct}} und {{min}} RSD verändert. Die Erläuterungen finden Sie unter Prüfungen.",
   "flagTag": "Prüfen",
   "cfTie": "Der Endbestand an Zahlungsmitteln entspricht der Bilanz: {{v}}.",
   "lines": {
@@ -95,10 +110,6 @@
     "cashEnd": "Zahlungsmittel am Ende des Zeitraums"
   },
   "acc": {
-    "014": "Software und sonstige immaterielle Vermögenswerte",
-    "022": "Gebäude",
-    "023": "Technische Anlagen und Maschinen",
-    "029": "Kumulierte Abschreibungen",
     "101": "Materialbestand",
     "132": "Waren im Lager",
     "204": "Kunden Inland",
@@ -133,11 +144,19 @@
     "614": "Umsatz aus Erzeugnissen und Leistungen, Inland",
     "640": "Subventionen und Zuschüsse",
     "662": "Zinserträge",
-    "721": "Steueraufwand des Zeitraums"
+    "721": "Steueraufwand des Zeitraums",
+    "014": "Software und sonstige immaterielle Vermögenswerte",
+    "022": "Gebäude",
+    "023": "Technische Anlagen und Maschinen",
+    "029": "Kumulierte Abschreibungen"
   },
   "guard": "Die Software erstellt und prüft die Berichte; die KI entwirft nur die Erläuterungen, mit einer Konfidenz. Sie übernehmen oder bearbeiten jede einzelne und entscheiden, wann die Berichte an den Mandanten gehen. Jede Entscheidung wird protokolliert.",
   "tiesTitle": "Abstimmungsprüfungen",
-  "tie": { "balance": "Aktiva = Eigenkapital + Verbindlichkeiten", "cashFlow": "Kapitalflussrechnung stimmt mit der Bilanz überein", "bank": "Zahlungsmittel stimmen mit dem Bankstand überein" },
+  "tie": {
+    "balance": "Aktiva = Eigenkapital + Verbindlichkeiten",
+    "cashFlow": "Kapitalflussrechnung stimmt mit der Bilanz überein",
+    "bank": "Zahlungsmittel stimmen mit dem Bankstand überein"
+  },
   "tieText": {
     "balance": "Summe Aktiva {{a}}; Eigenkapital und Verbindlichkeiten {{b}}.",
     "cashFlow": "Endbestand in der Kapitalflussrechnung {{a}}; Zahlungsmittel in der Bilanz {{b}}.",
@@ -151,8 +170,8 @@
   "allClearSigned": "Die Berichte für diesen Mandanten sind freigegeben.",
   "bankHead": "Die Bücher liegen {{v}} über dem Kontoauszug",
   "bankBasis": "Bücher (241) {{a}}; Kontoauszug {{b}}",
-  "flagHead": "{{d}} Mio. RSD ({{pct}} %) gegenüber Jan.–Nov. 2025",
-  "flagBasis": "Jan.–Nov. 2026 {{cur}}; Jan.–Nov. 2025 {{ly}}; markiert ab {{pct}} % und mindestens {{min}} RSD",
+  "flagHead": "{{d}} Mio. RSD ({{pct}}) gegenüber Jan.–Nov. 2025",
+  "flagBasis": "Jan.–Nov. 2026 {{cur}}; Jan.–Nov. 2025 {{ly}}; markiert ab {{pct}} und mindestens {{min}} RSD",
   "basisLabel": "Grundlage",
   "draftBy": "Entwurf der KI",
   "lowFlag": "Niedrige Konfidenz: Prüfen Sie die Buchhaltung, bevor Sie übernehmen.",
@@ -164,26 +183,31 @@
   "noFlags": "Kein Posten hat sich gegenüber dem Vorjahr so stark verändert, dass er erläutert werden muss.",
   "up": "gestiegen",
   "down": "gesunken",
-  "generic": "{{line}}: gegenüber dem Vorjahr um {{amt}} Mio. RSD ({{pct}} %) {{dir}}. In den Buchungsnotizen wurde kein Grund gefunden; bitte ergänzen Sie ihn.",
+  "generic": "{{line}}: gegenüber dem Vorjahr um {{amt}} Mio. RSD ({{pct}}) {{dir}}. In den Buchungsnotizen wurde kein Grund gefunden; bitte ergänzen Sie ihn.",
   "expl": {
     "c1": {
-      "inv": "Die Vorräte liegen {{amt}} Mio. RSD ({{pct}} %) über dem Vorjahr: Dünger und Saatgut für das Frühjahr wurden im November zum Herbstpreis gekauft. Bestellungen und Eingangsrechnungen sind gebucht.",
-      "otherInc": "Die Subventionen liegen {{amt}} Mio. RSD ({{pct}} %) höher: Die Hektarprämie für 2026 wurde erhöht und in zwei Raten im Juni und Oktober ausgezahlt."
+      "inv": "Die Vorräte liegen {{amt}} Mio. RSD ({{pct}}) über dem Vorjahr: Dünger und Saatgut für das Frühjahr wurden im November zum Herbstpreis gekauft. Bestellungen und Eingangsrechnungen sind gebucht.",
+      "otherInc": "Die Subventionen liegen {{amt}} Mio. RSD ({{pct}}) höher: Die Hektarprämie für 2026 wurde erhöht und in zwei Raten im Juni und Oktober ausgezahlt."
     },
     "c2": {
-      "trade": "Die Forderungen liegen {{amt}} Mio. RSD ({{pct}} %) höher: Die Krankenkasse zahlt die Rechnungen der neuen Klinik mit 60 Tagen Ziel, daher sind September und Oktober noch offen. Nichts ist überfällig.",
-      "salesServ": "Die Umsätze aus Leistungen liegen {{amt}} Mio. RSD ({{pct}} %) höher: Die zweite Klinik wurde im März 2026 eröffnet und bringt den größten Teil des Anstiegs.",
-      "staff": "Der Personalaufwand liegt {{amt}} Mio. RSD ({{pct}} %) höher: neun neue Mitarbeitende für die zweite Klinik ab März sowie die jährliche Lohnerhöhung im Januar."
+      "trade": "Die Forderungen liegen {{amt}} Mio. RSD ({{pct}}) höher: Die Krankenkasse zahlt die Rechnungen der neuen Klinik mit 60 Tagen Ziel, daher sind September und Oktober noch offen. Nichts ist überfällig.",
+      "salesServ": "Die Umsätze aus Leistungen liegen {{amt}} Mio. RSD ({{pct}}) höher: Die zweite Klinik wurde im März 2026 eröffnet und bringt den größten Teil des Anstiegs.",
+      "staff": "Der Personalaufwand liegt {{amt}} Mio. RSD ({{pct}}) höher: neun neue Mitarbeitende für die zweite Klinik ab März sowie die jährliche Lohnerhöhung im Januar."
     },
     "c5": {
-      "loansSt": "Die kurzfristigen Kredite liegen {{amt}} Mio. RSD ({{pct}} %) höher: Im Oktober wurde ein Betriebsmittelkredit aufgenommen, um die verspäteten Zahlungen beim Brückenprojekt zu überbrücken.",
-      "salesServ": "Der Umsatz liegt {{amt}} Mio. RSD ({{pct}} %) niedriger: Das Brückenprojekt wurde auf Frühjahr 2027 verschoben, daher wurde dieses Jahr weniger abgerechnet.",
-      "materials": "Der Materialaufwand liegt {{amt}} Mio. RSD ({{pct}} %) niedriger, passend zum geringeren Arbeitsvolumen beim verschobenen Brückenprojekt.",
-      "services": "Subunternehmer und sonstige Leistungen liegen {{amt}} Mio. RSD ({{pct}} %) niedriger: Die Subunternehmer für das Brückenprojekt beginnen 2027. Die Gerätemiete ist etwas höher.",
+      "loansSt": "Die kurzfristigen Kredite liegen {{amt}} Mio. RSD ({{pct}}) höher: Im Oktober wurde ein Betriebsmittelkredit aufgenommen, um die verspäteten Zahlungen beim Brückenprojekt zu überbrücken.",
+      "salesServ": "Der Umsatz liegt {{amt}} Mio. RSD ({{pct}}) niedriger: Das Brückenprojekt wurde auf Frühjahr 2027 verschoben, daher wurde dieses Jahr weniger abgerechnet.",
+      "materials": "Der Materialaufwand liegt {{amt}} Mio. RSD ({{pct}}) niedriger, passend zum geringeren Arbeitsvolumen beim verschobenen Brückenprojekt.",
+      "services": "Subunternehmer und sonstige Leistungen liegen {{amt}} Mio. RSD ({{pct}}) niedriger: Die Subunternehmer für das Brückenprojekt beginnen 2027. Die Gerätemiete ist etwas höher.",
       "bank": "Das Geschäftskonto in den Büchern liegt {{v}} über dem Kontoauszug: Bankgebühren und eine Garantiegebühr wurden am 30. November belastet und werden mit dem Dezember-Auszug gebucht. Eine zeitliche Differenz; für November ist keine Korrektur nötig."
     }
   },
-  "status": { "pending": "Offen", "accepted": "Übernommen", "edited": "Bearbeitet", "signed": "Freigegeben" },
+  "status": {
+    "pending": "Offen",
+    "accepted": "Übernommen",
+    "edited": "Bearbeitet",
+    "signed": "Freigegeben"
+  },
   "statementsWord": "Berichte",
   "openN_one": "{{count}} offene Prüfung",
   "openN_other": "{{count}} offene Prüfungen",
@@ -194,7 +218,11 @@
   "toChecks": "Zu den Prüfungen",
   "exportTitle": "Export (CSV)",
   "exportLead": "{{client}}, {{period}}: eine Datei je Bericht, mit den Konten unter jedem Posten. UTF-8, durch Semikolon getrennt, öffnet in Excel.",
-  "csv": { "bs": "Bilanz (CSV)", "is": "GuV (CSV)", "cf": "Kapitalflussrechnung (CSV)" },
+  "csv": {
+    "bs": "Bilanz (CSV)",
+    "is": "GuV (CSV)",
+    "cf": "Kapitalflussrechnung (CSV)"
+  },
   "aprTitle": "Gesetzlicher Jahresabschluss (nur Hinweis)",
   "apr": [
     "Der Jahresabschluss wird bei der serbischen Agentur für Wirtschaftsregister (APR) über deren Onlinesystem eingereicht.",
@@ -205,27 +233,75 @@
   "aprDue": "Frist für den Abschluss 2026: {{date}} (Demo-Hinweis; prüfen Sie die geltende Rechtslage).",
   "auditLead": "Jede übernommene oder bearbeitete Erläuterung, jede Freigabe und jedes Wiederöffnen, die neuesten zuerst.",
   "auditEmpty": "Noch keine Entscheidungen.",
-  "audit": { "accepted": "Erläuterung übernommen", "edited": "Erläuterung bearbeitet", "undone": "Rückgängig gemacht", "signed": "Berichte freigegeben", "reopened": "Wieder geöffnet" },
+  "audit": {
+    "accepted": "Erläuterung übernommen",
+    "edited": "Erläuterung bearbeitet",
+    "undone": "Rückgängig gemacht",
+    "signed": "Berichte freigegeben",
+    "reopened": "Wieder geöffnet"
+  },
   "help": {
     "title": "So funktioniert es: Finanzberichte",
     "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet die passende Ansicht.",
     "steps": [
-      { "t": "Berichte lesen", "d": "Wählen Sie einen Mandanten und einen Zeitraum, wechseln Sie zwischen Bilanz, GuV und Kapitalflussrechnung und tippen Sie auf eine Zeile, um ihre Konten zu sehen." },
-      { "t": "Prüfungen abschließen", "d": "Sehen Sie die Abstimmungsprüfungen und übernehmen oder bearbeiten Sie den Erläuterungsentwurf der KI zu jeder großen Veränderung zum Vorjahr." },
-      { "t": "Freigeben und exportieren", "d": "Geben Sie die Berichte je Mandant frei, sobald keine Prüfung offen ist, exportieren Sie jeden Bericht als CSV und lesen Sie das Entscheidungsprotokoll." }
+      {
+        "t": "Berichte lesen",
+        "d": "Wählen Sie einen Mandanten und einen Zeitraum, wechseln Sie zwischen Bilanz, GuV und Kapitalflussrechnung und tippen Sie auf eine Zeile, um ihre Konten zu sehen."
+      },
+      {
+        "t": "Prüfungen abschließen",
+        "d": "Sehen Sie die Abstimmungsprüfungen und übernehmen oder bearbeiten Sie den Erläuterungsentwurf der KI zu jeder großen Veränderung zum Vorjahr."
+      },
+      {
+        "t": "Freigeben und exportieren",
+        "d": "Geben Sie die Berichte je Mandant frei, sobald keine Prüfung offen ist, exportieren Sie jeden Bericht als CSV und lesen Sie das Entscheidungsprotokoll."
+      }
     ],
     "cheat": [
-      ["Bilanz", "Aktiva = Eigenkapital + Verbindlichkeiten, zum 30. November"],
-      ["GuV", "Erträge minus Aufwendungen, für den Monat oder seit Jahresbeginn"],
-      ["Kapitalflussrechnung", "indirekte Methode: Ergebnis, Abschreibungen und Bilanzveränderungen"],
-      ["Markierung", "Veränderung von mindestens 20 % und 500.000 RSD zum Vorjahr"],
-      ["Freigabe", "nur ohne offene Prüfung; zum Ändern wieder öffnen"]
+      [
+        "Bilanz",
+        "Aktiva = Eigenkapital + Verbindlichkeiten, zum 30. November"
+      ],
+      [
+        "GuV",
+        "Erträge minus Aufwendungen, für den Monat oder seit Jahresbeginn"
+      ],
+      [
+        "Kapitalflussrechnung",
+        "indirekte Methode: Ergebnis, Abschreibungen und Bilanzveränderungen"
+      ],
+      [
+        "Markierung",
+        "Veränderung von mindestens 20 % und 500.000 RSD zum Vorjahr"
+      ],
+      [
+        "Freigabe",
+        "nur ohne offene Prüfung; zum Ändern wieder öffnen"
+      ]
     ],
     "faq": [
-      { "q": "Woher kommen die Zahlen?", "a": "Aus einer erfundenen Summen- und Saldenliste von drei Mandanten auf einem vereinfachten serbischen Kontenplan. Jeder Posten summiert seine Konten, daher gehen die Summen immer auf." },
-      { "q": "Warum ändert sich die Bilanz nicht mit dem Zeitraum?", "a": "Eine Bilanz gilt zu einem Stichtag: Ende November, verglichen mit demselben Tag im Vorjahr. Monat und seit Jahresbeginn ändern die GuV und die Kapitalflussrechnung." },
-      { "q": "Wer schreibt die Erläuterungen?", "a": "Die Entwürfe sind für diese Demo vorbereitet und mit einer Konfidenz versehen. Eine Person übernimmt oder bearbeitet jeden Entwurf, bevor die Berichte an den Mandanten gehen." },
-      { "q": "Werden die gesetzlichen Formulare ausgefüllt?", "a": "Nein. Der letzte Schritt nennt nur die Formulare und die Frist bei der APR." }
+      {
+        "q": "Woher kommen die Zahlen?",
+        "a": "Aus einer erfundenen Summen- und Saldenliste von drei Mandanten auf einem vereinfachten serbischen Kontenplan. Jeder Posten summiert seine Konten, daher gehen die Summen immer auf."
+      },
+      {
+        "q": "Warum ändert sich die Bilanz nicht mit dem Zeitraum?",
+        "a": "Eine Bilanz gilt zu einem Stichtag: Ende November, verglichen mit demselben Tag im Vorjahr. Monat und seit Jahresbeginn ändern die GuV und die Kapitalflussrechnung."
+      },
+      {
+        "q": "Wer schreibt die Erläuterungen?",
+        "a": "Die Entwürfe sind für diese Demo vorbereitet und mit einer Konfidenz versehen. Eine Person übernimmt oder bearbeitet jeden Entwurf, bevor die Berichte an den Mandanten gehen."
+      },
+      {
+        "q": "Werden die gesetzlichen Formulare ausgefüllt?",
+        "a": "Nein. Der letzte Schritt nennt nur die Formulare und die Frist bei der APR."
+      }
     ]
+  },
+  "csvCols": {
+    "account": "Konto",
+    "accountName": "Kontobezeichnung",
+    "rsd": "{{col}} (RSD)",
+    "changeRsd": "Veränderung (RSD)"
   }
 }

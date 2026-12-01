@@ -166,5 +166,31 @@
       { "q": "Pourquoi le PIB est-il refusé ?", "a": "Le message montre le PIB lu et ce qui est attendu : exactement 9 chiffres. Corrigez-le d’après le document, puis envoyez-le." },
       { "q": "Comment le temps gagné est-il compté ?", "a": "4 minutes par document envoyé automatiquement et 2 par document décidé par une personne avec les champs déjà lus. Ce sont deux hypothèses de la démo." }
     ]
+  },
+  "selectHigh": "Sélectionner tous ceux lus avec une confiance élevée",
+  "bulkDiscard": "écarter, doublon de {{ref}}",
+  "bulkRoute": "envoyer vers {{queue}}",
+  "csv": {
+    "mail": "E-mail",
+    "received": "Reçu",
+    "from": "De",
+    "subject": "Objet",
+    "file": "Fichier",
+    "pages": "Pages",
+    "type": "Type",
+    "supplier": "Fournisseur",
+    "number": "N° de pièce",
+    "date": "Date de la pièce",
+    "net": "HT",
+    "vat": "TVA",
+    "gross": "TTC",
+    "cur": "Devise",
+    "dupOf": "Doublon de",
+    "why": "En attente car",
+    "status": "Statut",
+    "time": "Heure",
+    "action": "Action",
+    "change": "Modification",
+    "note": "Note"
   }
 }

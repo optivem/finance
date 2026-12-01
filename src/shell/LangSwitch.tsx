@@ -4,7 +4,7 @@ import { LANGS, setLang, type Lang } from "@/i18n";
 import { FlagDE, FlagEN, FlagFR, FlagSR } from "./Flags";
 
 // Each language is named in itself; lang is the BCP 47 tag of that name (Serbian is shown in Cyrillic).
-const OPTIONS: Record<Lang, { code: string; name: string; lang: string; flag: React.ReactNode }> = {
+export const LANG_OPTIONS: Record<Lang, { code: string; name: string; lang: string; flag: React.ReactNode }> = {
   en: { code: "EN", name: "English", lang: "en", flag: <FlagEN /> },
   de: { code: "DE", name: "Deutsch", lang: "de", flag: <FlagDE /> },
   fr: { code: "FR", name: "Français", lang: "fr", flag: <FlagFR /> },
@@ -20,7 +20,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
   const button = useRef<HTMLButtonElement>(null);
   const items = useRef<(HTMLButtonElement | null)[]>([]);
   const menuId = useId();
-  const cur = OPTIONS[lang];
+  const cur = LANG_OPTIONS[lang];
 
   // Close on a click outside or on Escape (focus goes back to the button).
   useEffect(() => {
@@ -51,7 +51,7 @@ export function LangSwitch({ className = "" }: { className?: string }) {
       {open && (
         <div className="shell-lang-menu" role="menu" id={menuId} aria-label={t("shell.language")}>
           {LANGS.map((l, i) => {
-            const o = OPTIONS[l];
+            const o = LANG_OPTIONS[l];
             return (
               <button key={l} ref={(el) => { items.current[i] = el; }} type="button" role="menuitemradio" aria-checked={l === lang} lang={o.lang}
                 className={l === lang ? "on" : undefined} onClick={() => pick(l)} onKeyDown={(e) => move(e, i)}>

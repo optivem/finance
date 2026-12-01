@@ -137,7 +137,10 @@
     "po": "BC",
     "reason": "Motif",
     "owner": "Attribué à",
-    "channel": "Canal"
+    "channel": "Canal",
+    "net": "HT",
+    "gross": "TTC",
+    "vatRate": "Taux de TVA"
   },
   "data": {
     "ai": {
@@ -394,5 +397,19 @@
       }
     ]
   },
-  "raiTitle": "Utilisation responsable de l’IA"
+  "raiTitle": "Utilisation responsable de l’IA",
+  "csv": {
+    "ok": "réussi",
+    "fail": "échoué",
+    "warn": "à vérifier par une personne",
+    "na": "sans objet",
+    "cur": "Devise",
+    "issue": "Contrôle échoué",
+    "status": "Statut",
+    "open": "ouvert",
+    "time": "Heure",
+    "action": "Action",
+    "change": "Modification",
+    "by": "Par"
+  }
 }

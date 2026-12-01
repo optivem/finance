@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
+import { formatDate, formatPct } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
@@ -57,10 +58,10 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
   let names: Intl.DisplayNames | null = null;
   try { names = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* old browser: codes */ }
   const countryName = (c: CountryCode) => names?.of(c) ?? c;
-  const pct = (v: string | number) => `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(+v)}%`;
+  const pct = (v: string | number) => formatPct(+v, locale, Number.isInteger(+v) ? 0 : 1);
   const sysName = (id: string) => systemDef(id).name ?? t(`sys.${id}`);
   const cname = (id: AnyClientId) => tx(clientName(id));
-  const stamp = (d: Date) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
+  const stamp = (d: Date) => formatDate(d, locale, { year: false, time: true });
 
   const pick = (id: AnyClientId) => { setCur(id); setDraft(setupOf(id, decisions)); setFlash(""); };
   const dirty = (step: StepKey) => { const k = sectionOf(step); return !same(draft[k], saved[k]); };

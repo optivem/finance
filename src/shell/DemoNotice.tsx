@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { store } from "@/i18n";
+import { FIRST_VISIT } from "@/lib/demoVisit";
 
 // The demo notice (#114): what is made up, what is simulated, that nothing is sent anywhere, that rules are simplified and
 // not advice, what the demo is for, and that the data stays in this browser. A panel on the start screen and home (can be
@@ -18,7 +19,7 @@ function NoticeText() {
 /** The notice panel. Made smaller it stays a one-line strip with "Read more". */
 export function DemoNotice() {
   const { t } = useTranslation();
-  const [min, setMin] = useState(() => store.get(MIN_KEY) === "1");
+  const [min, setMin] = useState(() => { const v = store.get(MIN_KEY); return v === null ? !FIRST_VISIT : v === "1"; }); // one line from the second visit on (#138), unless chosen
   const toggle = (v: boolean) => { setMin(v); store.set(MIN_KEY, v ? "1" : "0"); };
   if (min) {
     return (

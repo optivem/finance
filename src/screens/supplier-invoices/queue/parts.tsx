@@ -1,9 +1,9 @@
-// Parts of the AI suggestion queue that the module template does not have yet: role bar, bulk bar, all-clear card,
+// Parts of the AI suggestion queue that the module template does not have yet: role select, bulk bar, all-clear card,
 // approve/reject/undo buttons that respect the role, audit lines for refusals and the data protection panel.
 // Shared by supplier invoices and bank reconciliation.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTx } from "@/i18n/useTx";
-import { DecisionButtons as DecisionButtonsBase } from "@/module-template/DecisionButtons";
+import { DecisionButtons as DecisionButtonsBase, type Suggested } from "@/module-template/DecisionButtons";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { check, reason, refusedText, ROLES, setRole, type Role } from "./roles";
 import { PRIVACY, clock, q, roleName, show, type Lang } from "./text";
@@ -11,18 +11,20 @@ import type { AuditRow } from "@/module-template/AuditLog";
 import type { Decision, Entry } from "./entries";
 import "./shared.css";
 
-/** "Working as" strip with the "Try it as" buttons. The role is stored under the same localStorage key as the roles page. */
-export function RoleBar({ role }: { role: Role }) {
+/**
+ * "Working as" select for the page-head actions (#138), with the link to roles and approval limits.
+ * The role is stored under the same localStorage key as the roles page.
+ */
+export function RoleSelect({ role }: { role: Role }) {
   const { lang } = useTx();
+  const id = useId();
   return (
-    <div className="role-bar">
-      <p className="role-now">{q(lang, "workingAs")}: <strong>{roleName(lang, role)}</strong> · <ModuleLink slug="roles">{q(lang, "link")}</ModuleLink></p>
-      <div className="role-sw">
-        <span className="role-lbl">{q(lang, "tryAs")}</span>
-        <div className="role-btns" role="group" aria-label={q(lang, "tryAs")}>
-          {ROLES.map((r) => <button key={r} type="button" data-role={r} aria-pressed={r === role} className={r === role ? "on" : ""} onClick={() => setRole(r)}>{roleName(lang, r)}</button>)}
-        </div>
-      </div>
+    <div className="role-pick" data-role-pick>
+      <label htmlFor={id}>{q(lang, "workingAs")}</label>
+      <select id={id} value={role} data-role-select onChange={(e) => setRole(e.target.value as Role)}>
+        {ROLES.map((r) => <option key={r} value={r}>{roleName(lang, r)}</option>)}
+      </select>
+      <ModuleLink slug="roles" className="role-link">{q(lang, "link")}</ModuleLink>
     </div>
   );
 }
@@ -106,17 +108,19 @@ interface BtnProps {
   onApprove: () => void;
   onReject: () => void;
   onUndo: () => void;
+  /** The AI's suggestion (#135): only that button is filled; "none" (e.g. low confidence) outlines both. Default "accept". */
+  suggested?: Suggested;
 }
 
 /** Approve / Reject / Undo. A button the role may not press is greyed out (aria-disabled) but stays clickable: the attempt is refused and logged. */
-export function DecisionButtons({ decision, role, amount, labels, onApprove, onReject, onUndo }: BtnProps) {
+export function DecisionButtons({ decision, role, amount, labels, onApprove, onReject, onUndo, suggested }: BtnProps) {
   const { lang } = useTx();
   const ap = check(role, "approve", amount), dc = check(role, "decide");
   return (
     <DecisionButtonsBase
       decision={decision === "approved" ? "accepted" : decision}
       labels={{ accept: labels.approve, reject: labels.reject, undo: labels.undo, accepted: labels.approved, rejected: labels.rejected }}
-      blocked={{ accept: !ap.ok, reject: !dc.ok, undo: !dc.ok }}
+      blocked={{ accept: !ap.ok, reject: !dc.ok, undo: !dc.ok }} suggested={suggested}
       note={!ap.ok && <p className="why small">{reason(role, dc.ok ? ap.why : dc.why, lang)}</p>}
       onAccept={onApprove} onReject={onReject} onUndo={onUndo} />
   );

@@ -1,6 +1,10 @@
 {
   "appName": "Fristenkalender",
-  "steps": ["Heute", "Kalender", "Protokoll und Export"],
+  "steps": [
+    "Heute",
+    "Kalender",
+    "Protokoll und Export"
+  ],
   "s1Title": "Was heute Aufmerksamkeit braucht",
   "s1Lead": "Alle gesetzlichen Fristen aller Mandanten an einem Ort, Stand {{date}}. Die Fristen kommen aus dem Länderpaket jedes Mandanten und den serbischen Jahrespflichten.",
   "kWeek": "Diese Woche fällig, nicht eingereicht",
@@ -129,22 +133,93 @@
     "title": "So verwenden Sie es: Fristenkalender",
     "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
-      { "t": "Sehen Sie, was heute gefährdet ist", "d": "Die Kennzahlen und die Liste der gefährdeten Fristen: überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten." },
-      { "t": "Arbeiten Sie den Kalender durch", "d": "Filtern Sie nach Mandant, zuständiger Person, Pflicht oder Status, wechseln Sie den Monat und öffnen Sie eine Frist, um sie als eingereicht zu markieren, neu zuzuweisen oder eine Notiz zu ergänzen." },
-      { "t": "Prüfen Sie das Protokoll und exportieren Sie", "d": "Sehen Sie die Arbeitslast je Person und das Entscheidungsprotokoll und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolon als Trennzeichen." }
+      {
+        "t": "Sehen Sie, was heute gefährdet ist",
+        "d": "Die Kennzahlen und die Liste der gefährdeten Fristen: überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten."
+      },
+      {
+        "t": "Arbeiten Sie den Kalender durch",
+        "d": "Filtern Sie nach Mandant, zuständiger Person, Pflicht oder Status, wechseln Sie den Monat und öffnen Sie eine Frist, um sie als eingereicht zu markieren, neu zuzuweisen oder eine Notiz zu ergänzen."
+      },
+      {
+        "t": "Prüfen Sie das Protokoll und exportieren Sie",
+        "d": "Sehen Sie die Arbeitslast je Person und das Entscheidungsprotokoll und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolon als Trennzeichen."
+      }
     ],
     "cheat": [
-      ["Gefährdet", "nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten"],
-      ["Als eingereicht markieren", "braucht die Übermittlungsnummer aus der Bestätigung"],
-      ["Neu zuweisen", "andere zuständige Person wählen; die Änderung wird protokolliert"],
-      ["Notiz", "freier Text bis 280 Zeichen, bleibt bei der Frist"],
-      ["Einreichung zurücknehmen", "setzt die Frist auf ihren Anfangsstatus zurück; wird protokolliert"]
+      [
+        "Gefährdet",
+        "nicht eingereicht und überfällig, in höchstens 3 Arbeitstagen fällig oder wartet auf den Mandanten"
+      ],
+      [
+        "Als eingereicht markieren",
+        "braucht die Übermittlungsnummer aus der Bestätigung"
+      ],
+      [
+        "Neu zuweisen",
+        "andere zuständige Person wählen; die Änderung wird protokolliert"
+      ],
+      [
+        "Notiz",
+        "freier Text bis 280 Zeichen, bleibt bei der Frist"
+      ],
+      [
+        "Einreichung zurücknehmen",
+        "setzt die Frist auf ihren Anfangsstatus zurück; wird protokolliert"
+      ]
     ],
     "faq": [
-      { "q": "Woher kommen die Umsatzsteuer-Fristen?", "a": "Aus dem Länderpaket jeder USt-Registrierung: Zeitraum, Fälligkeitstag und Name der Meldung. Ein neues Länderpaket bringt seine Fristen mit." },
-      { "q": "Werden Feiertage berücksichtigt?", "a": "Nein. Arbeitstage sind Montag bis Freitag; Feiertage werden in der Demo nicht gezählt, und eine Frist am Wochenende wird nicht verschoben." },
-      { "q": "Wird tatsächlich etwas eingereicht?", "a": "Nein. Das Markieren speichert die eingegebene Nummer und schreibt sie ins Entscheidungsprotokoll." },
-      { "q": "Warum wird die Nummer abgelehnt?", "a": "Die Meldung zeigt, was eingegeben wurde und was erwartet wird: 6 bis 40 Zeichen, Buchstaben, Ziffern, „-“, „/“ oder „.“." }
+      {
+        "q": "Woher kommen die Umsatzsteuer-Fristen?",
+        "a": "Aus dem Länderpaket jeder USt-Registrierung: Zeitraum, Fälligkeitstag und Name der Meldung. Ein neues Länderpaket bringt seine Fristen mit."
+      },
+      {
+        "q": "Werden Feiertage berücksichtigt?",
+        "a": "Nein. Arbeitstage sind Montag bis Freitag; Feiertage werden in der Demo nicht gezählt, und eine Frist am Wochenende wird nicht verschoben."
+      },
+      {
+        "q": "Wird tatsächlich etwas eingereicht?",
+        "a": "Nein. Das Markieren speichert die eingegebene Nummer und schreibt sie ins Entscheidungsprotokoll."
+      },
+      {
+        "q": "Warum wird die Nummer abgelehnt?",
+        "a": "Die Meldung zeigt, was eingegeben wurde und was erwartet wird: 6 bis 40 Zeichen, Buchstaben, Ziffern, „-“, „/“ oder „.“."
+      }
     ]
+  },
+  "searchLabel": "Suche nach Mandant, Meldung, Verantwortlichem oder Referenz",
+  "sortCol": {
+    "due": "Fälligkeit",
+    "client": "Mandant",
+    "status": "Status",
+    "wd": "Verbleibende Arbeitstage"
+  },
+  "bulkLabel": "Mit den ausgewählten",
+  "reassignTo": "Neu zuweisen an {{name}}",
+  "fileSelected_one": "{{count}} als eingereicht markieren",
+  "fileSelected_other": "{{count}} als eingereicht markieren",
+  "reassignSelected_one": "{{count}} an {{name}} zuweisen",
+  "reassignSelected_other": "{{count}} an {{name}} zuweisen",
+  "bulkRefs": "Geben Sie die Referenz aus jeder Eingangsbestätigung ein. Eine Frist ohne gültige Referenz bleibt offen.",
+  "bulkDone_one": "{{count}} Frist als eingereicht markiert.",
+  "bulkDone_other": "{{count}} Fristen als eingereicht markiert.",
+  "bulkLeft_one": "{{n}} als eingereicht markiert; {{count}} bleibt offen, weil die Referenz fehlt oder ungültig ist. Markieren Sie sie einzeln.",
+  "bulkLeft_other": "{{n}} als eingereicht markiert; {{count}} bleiben offen, weil die Referenz fehlt oder ungültig ist. Markieren Sie sie einzeln.",
+  "bulkMoved_one": "{{count}} Frist an {{name}} neu zugewiesen.",
+  "bulkMoved_other": "{{count}} Fristen an {{name}} neu zugewiesen.",
+  "csv": {
+    "country": "Land",
+    "form": "Meldung",
+    "period": "Zeitraum",
+    "filedOn": "Eingereicht am",
+    "onTime": "Fristgerecht",
+    "notes": "Notizen",
+    "time": "Zeit",
+    "action": "Aktion",
+    "before": "Vorher",
+    "after": "Nachher",
+    "by": "Von",
+    "yes": "ja",
+    "no": "nein"
   }
 }

@@ -1,6 +1,10 @@
 {
   "appName": "Kalendar obaveza",
-  "steps": ["Danas", "Kalendar", "Dnevnik i izvoz"],
+  "steps": [
+    "Danas",
+    "Kalendar",
+    "Dnevnik i izvoz"
+  ],
   "s1Title": "Šta danas traži pažnju",
   "s1Lead": "Svi zakonski rokovi svih klijenata na jednom mestu, na dan {{date}}. Rokovi dolaze iz paketa pravila zemlje svakog klijenta i godišnjih obaveza u Srbiji.",
   "kWeek": "Rok ove nedelje, nije podneto",
@@ -134,22 +138,98 @@
     "title": "Kako se koristi: kalendar obaveza",
     "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
     "steps": [
-      { "t": "Pogledajte šta je danas u riziku", "d": "Pokazatelji i lista rokova u riziku: rok prošao, ističe za najviše 3 radna dana ili se čeka klijent." },
-      { "t": "Prođite kroz kalendar", "d": "Filtrirajte po klijentu, zaduženom licu, obavezi ili statusu, menjajte mesece i otvorite rok da ga označite kao podnet, preraspodelite ili dodate belešku." },
-      { "t": "Proverite dnevnik i izvezite", "d": "Pogledajte opterećenje po zaduženom licu i dnevnik odluka, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom kao razdvajačem." }
+      {
+        "t": "Pogledajte šta je danas u riziku",
+        "d": "Pokazatelji i lista rokova u riziku: rok prošao, ističe za najviše 3 radna dana ili se čeka klijent."
+      },
+      {
+        "t": "Prođite kroz kalendar",
+        "d": "Filtrirajte po klijentu, zaduženom licu, obavezi ili statusu, menjajte mesece i otvorite rok da ga označite kao podnet, preraspodelite ili dodate belešku."
+      },
+      {
+        "t": "Proverite dnevnik i izvezite",
+        "d": "Pogledajte opterećenje po zaduženom licu i dnevnik odluka, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom kao razdvajačem."
+      }
     ],
     "cheat": [
-      ["U riziku", "nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent"],
-      ["Označi kao podneto", "traži broj iz potvrde o podnošenju"],
-      ["Preraspodela", "izaberite drugo zaduženo lice; promena se beleži"],
-      ["Beleška", "slobodan tekst do 280 znakova, čuva se uz rok"],
-      ["Poništi podnošenje", "vraća rok u početni status; poništavanje se beleži"]
+      [
+        "U riziku",
+        "nije podneto, a rok je prošao, ističe za najviše 3 radna dana ili se čeka klijent"
+      ],
+      [
+        "Označi kao podneto",
+        "traži broj iz potvrde o podnošenju"
+      ],
+      [
+        "Preraspodela",
+        "izaberite drugo zaduženo lice; promena se beleži"
+      ],
+      [
+        "Beleška",
+        "slobodan tekst do 280 znakova, čuva se uz rok"
+      ],
+      [
+        "Poništi podnošenje",
+        "vraća rok u početni status; poništavanje se beleži"
+      ]
     ],
     "faq": [
-      { "q": "Odakle dolaze rokovi za PDV?", "a": "Iz paketa pravila zemlje svake PDV registracije: poreski period, dan roka i naziv prijave. Novi paket zemlje donosi i svoje rokove." },
-      { "q": "Da li se računaju državni praznici?", "a": "Ne. Radni dani su od ponedeljka do petka; praznici se u demou ne računaju, a rok koji pada na vikend se ne pomera." },
-      { "q": "Da li se nešto zaista podnosi?", "a": "Ne. Označavanje roka kao podnetog beleži broj koji unesete i upisuje ga u dnevnik odluka." },
-      { "q": "Zašto broj potvrde nije prihvaćen?", "a": "Poruka prikazuje šta je uneto i šta se očekuje: od 6 do 40 znakova, slova, cifre, \"-\", \"/\" ili \".\"." }
+      {
+        "q": "Odakle dolaze rokovi za PDV?",
+        "a": "Iz paketa pravila zemlje svake PDV registracije: poreski period, dan roka i naziv prijave. Novi paket zemlje donosi i svoje rokove."
+      },
+      {
+        "q": "Da li se računaju državni praznici?",
+        "a": "Ne. Radni dani su od ponedeljka do petka; praznici se u demou ne računaju, a rok koji pada na vikend se ne pomera."
+      },
+      {
+        "q": "Da li se nešto zaista podnosi?",
+        "a": "Ne. Označavanje roka kao podnetog beleži broj koji unesete i upisuje ga u dnevnik odluka."
+      },
+      {
+        "q": "Zašto broj potvrde nije prihvaćen?",
+        "a": "Poruka prikazuje šta je uneto i šta se očekuje: od 6 do 40 znakova, slova, cifre, \"-\", \"/\" ili \".\"."
+      }
     ]
+  },
+  "searchLabel": "Pretraga po klijentu, prijavi, odgovornom ili broju potvrde",
+  "sortCol": {
+    "due": "Rok",
+    "client": "Klijent",
+    "status": "Status",
+    "wd": "Preostalo radnih dana"
+  },
+  "bulkLabel": "Sa izabranima",
+  "reassignTo": "Dodeli: {{name}}",
+  "fileSelected_one": "Označi {{count}} kao podnetu",
+  "fileSelected_few": "Označi {{count}} kao podnete",
+  "fileSelected_other": "Označi {{count}} kao podnete",
+  "reassignSelected_one": "Dodeli {{count}}: {{name}}",
+  "reassignSelected_few": "Dodeli {{count}}: {{name}}",
+  "reassignSelected_other": "Dodeli {{count}}: {{name}}",
+  "bulkRefs": "Unesite broj sa svake potvrde o prijemu. Rok bez ispravnog broja ostaje otvoren.",
+  "bulkDone_one": "{{count}} rok označen kao podnet.",
+  "bulkDone_few": "{{count}} roka označena kao podneta.",
+  "bulkDone_other": "{{count}} rokova označeno kao podneto.",
+  "bulkLeft_one": "Podneto: {{n}}; {{count}} ostaje otvoren jer broj potvrde nedostaje ili nije ispravan. Označite ga pojedinačno.",
+  "bulkLeft_few": "Podneto: {{n}}; {{count}} ostaju otvorena jer broj potvrde nedostaje ili nije ispravan. Označite ih pojedinačno.",
+  "bulkLeft_other": "Podneto: {{n}}; {{count}} ostaje otvoreno jer broj potvrde nedostaje ili nije ispravan. Označite ih pojedinačno.",
+  "bulkMoved_one": "{{count}} rok dodeljen: {{name}}.",
+  "bulkMoved_few": "{{count}} roka dodeljena: {{name}}.",
+  "bulkMoved_other": "{{count}} rokova dodeljeno: {{name}}.",
+  "csv": {
+    "country": "Zemlja",
+    "form": "Prijava",
+    "period": "Period",
+    "filedOn": "Podneto",
+    "onTime": "Na vreme",
+    "notes": "Beleške",
+    "time": "Vreme",
+    "action": "Radnja",
+    "before": "Pre",
+    "after": "Posle",
+    "by": "Ko",
+    "yes": "da",
+    "no": "ne"
   }
 }

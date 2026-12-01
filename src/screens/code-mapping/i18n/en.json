@@ -134,5 +134,17 @@
       { "q": "What happens when a mapping is missing?", "a": "The document that needs it is blocked with what was seen and what was expected, and a link straight to the cell here." },
       { "q": "Is anything sent or imported?", "a": "No. The imports and record counts are made up; nothing is reached." }
     ]
+  },
+  "csv": {
+    "entity": "Entity",
+    "system": "System",
+    "codeType": "Code type",
+    "ourCode": "Our code",
+    "ourName": "Our name",
+    "theirCodes": "Their codes",
+    "direction": "Direction",
+    "rule": "Rule",
+    "version": "Version",
+    "unmapped": "unmapped"
   }
 }

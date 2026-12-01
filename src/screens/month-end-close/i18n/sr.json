@@ -270,5 +270,13 @@
     }
   },
   "kSaved": "Ušteđenih radnih dana",
-  "icField": "Međukompanijsko stanje sa povezanim društvom, 30. novembar"
+  "icField": "Međukompanijsko stanje sa povezanim društvom, 30. novembar",
+  "signoff": {
+    "title": "Odobri zatvaranje za novembar 2026",
+    "lead": "Sve blokade su rešene. Odobrenje zaključava period, a gornja traka ga tada prikazuje kao zaključan.",
+    "leadOpen": "Otvorene blokade: {{n}}. Možete svejedno odobriti; odobrenje zaključava period i gornja traka ga prikazuje kao zaključan.",
+    "btn": "Odobri i zaključaj period",
+    "done": "Period je zaključan. Odobrio/la {{who}}, {{at}}.",
+    "reopen": "Ponovo otvori period"
+  }
 }

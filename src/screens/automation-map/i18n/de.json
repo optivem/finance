@@ -47,5 +47,20 @@
   "insBCovered": "Abgedeckt",
   "insBNot": "Nicht abgedeckt",
   "insBBuilt": "Umgesetzte Module",
-  "insBRank1": "Rang 1"
+  "insBRank1": "Rang 1",
+  "csv": {
+    "rank": "Rang",
+    "process": "Prozess",
+    "hoursMonth": "Stunden pro Monat",
+    "hoursScore": "Stundenpunkte",
+    "errorScore": "Fehlerpunkte",
+    "clarityScore": "Klarheitspunkte",
+    "dataScore": "Datenpunkte",
+    "impact": "Wirkung",
+    "effort": "Aufwand",
+    "priority": "Priorität",
+    "quadrant": "Quadrant",
+    "status": "Status",
+    "link": "Link"
+  }
 }

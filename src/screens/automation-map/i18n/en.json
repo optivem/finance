@@ -47,5 +47,20 @@
   "insBCovered": "Covered",
   "insBNot": "Not covered",
   "insBBuilt": "Built modules",
-  "insBRank1": "Rank 1"
+  "insBRank1": "Rank 1",
+  "csv": {
+    "rank": "Rank",
+    "process": "Process",
+    "hoursMonth": "Hours per month",
+    "hoursScore": "Hours score",
+    "errorScore": "Error score",
+    "clarityScore": "Clarity score",
+    "dataScore": "Data score",
+    "impact": "Impact",
+    "effort": "Effort",
+    "priority": "Priority",
+    "quadrant": "Quadrant",
+    "status": "Status",
+    "link": "Link"
+  }
 }

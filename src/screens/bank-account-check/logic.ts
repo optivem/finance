@@ -1,6 +1,7 @@
 // Supplier bank-account check: the rules, kept pure. Account formats (Serbian domestic 3-13-2 and IBAN, both with the mod-97 check),
 // the register comparison, the risk flag and the call-back validation. Messages carry the value seen and what was expected (#108).
 import type { BankAccountData } from "@/lib/contracts";
+import { formatMoney } from "@/lib/format";
 import { CONNECTIONS } from "@/lib/connectors";
 import type { ClientId } from "@/lib/clients";
 import type { BlockReason, Change, Company, Payment } from "./data";
@@ -155,4 +156,4 @@ export function callbackProblems(r: Row, f: Callback): Problem[] {
   return out;
 }
 
-export const fmtAmount = (p: Payment, locale: string) => new Intl.NumberFormat(locale, { style: "currency", currency: p.currency, maximumFractionDigits: p.currency === "RSD" ? 0 : 2 }).format(p.amount);
+export const fmtAmount = (p: Payment, locale: string) => formatMoney(p.amount, locale, p.currency, { whole: p.currency === "RSD" });

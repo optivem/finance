@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatDate, formatMoney } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -40,8 +41,8 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
   const [form, setForm] = useState<Form | null>(null);
   const [probe, setProbe] = useState("");
 
-  const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
-  const rsd = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "RSD", maximumFractionDigits: 0 }).format(n);
+  const date = (iso: string) => formatDate(iso, locale);
+  const rsd = (n: number) => formatMoney(n, locale, "RSD", { whole: true });
   const cname = (c: ClientId) => tx(clientById(c).name);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
 

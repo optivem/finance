@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -17,6 +16,10 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
+import { actionClass, emphasis, pageAction, type Suggested } from "@/module-template/DecisionButtons";
+import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
+import { useFormat } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { ConfidenceChip } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ASK_MAX, AUTO_CONF, CHECKED_MIN, DOC_TYPES, MANUAL_MIN, TODAY, USER, type DocType, type Fields, type QueueId } from "./data";
@@ -26,7 +29,16 @@ import {
 } from "./logic";
 import "./style.css";
 
-const NS = "document-intake"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
+/** What the software suggests for a waiting document; drives the one filled button per row (#135). */
+type Sug = "discard" | "split" | "ask" | "check";
+const SUG_BUTTON: Record<Sug, Suggested> = { check: "accept", split: "accept", discard: "reject", ask: "other" };
+
+/** One line of the CSV export (#131): a document or one part of a split file. */
+interface CsvRow {
+  mail: string; received: string; from: string; subject: string; file: string; pages: number | null; client: string; type: string; conf: number | null;
+  supplier: string; pib: string; number: string; date: string; net: number | null; vat: number | null; gross: number | null; cur: string;
+  dupOf: string; why: string; status: string; queue: string; by: string; note: string;
+}
 const TONE: Record<Status, string> = { auto: "approved", routed: "approved", split: "approved", waiting: "warn", asked: "prog", discarded: "rejected" };
 
 interface Draft { type: DocType | ""; client: ClientId | ""; pib: string | null; problems: Problem[] }
@@ -34,8 +46,9 @@ interface Draft { type: DocType | ""; client: ClientId | ""; pib: string | null;
 function Intake({ dto }: { dto: IntakeDto }) {
   bindData(dto.data);
   const { t } = useTranslation("document-intake");
-  const { locale, tx } = useTx();
-  const { decisions, log, decide: put, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.documentIntake.save });
+  const { tx } = useTx();
+  const fmt = useFormat();
+  const { decisions, log, decide: put, decideMany: putMany, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.documentIntake.save });
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [asking, setAsking] = useState<string | null>(null);
   const [askText, setAskText] = useState("");
@@ -45,9 +58,9 @@ function Intake({ dto }: { dto: IntakeDto }) {
   const waiting = rs.filter((r) => r.why.length > 0);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const cname = (c: ClientId | null) => (c ? tx(clientById(c).name) : t("noClient"));
-  const num = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
-  const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
-  const stamp = (local: string) => `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(local.slice(0, 10) + "T00:00:00Z"))} ${local.slice(11, 16)}`;
+  const num = (n: number) => fmt.money(n);
+  const date = (iso: string) => fmt.date(iso.slice(0, 10));
+  const stamp = (local: string) => fmt.date(local, { year: false, time: true });
   const typeName = (ty: DocType | "") => (ty ? t(`type.${ty}`) : t("check.nothing"));
   const queueLink = (q: QueueId | null) => {
     if (!q) return <span className="muted">{t("queue.none")}</span>;
@@ -96,14 +109,32 @@ function Intake({ dto }: { dto: IntakeDto }) {
     put(r.doc.id, { action: "asked", at: now(), text }, () => ({ at: now(), id: r.doc.id, action: "asked", text }));
     setAsking(null);
   };
+  const sugOf = (r: Row): Sug => (r.why.includes("dupSef") || r.why.includes("dupIntake") ? "discard" : r.doc.parts ? "split" : r.why.includes("noType") ? "ask" : "check");
+  // Bulk confirm (#129): open documents read with high confidence whose suggestion needs no input (discard a duplicate, or route
+  // when type, client and PIB already pass the checks). Low-confidence, multi-document and unclassified files stay one by one.
+  const routeOk = (r: Row) => { const d = draftOf(r); return checkRoute(d.type, d.client, d.pib).length === 0; };
+  const bulkOk = (r: Row) => r.status === "waiting" && r.doc.conf >= AUTO_CONF && (sugOf(r) === "discard" || (sugOf(r) === "check" && routeOk(r)));
+  const sel = useBulkSelection(waiting.filter(bulkOk).map((r) => r.doc.id));
+  const confirmMany = (ids: string[]) => {
+    const at = now(), byId = (id: string) => rs.find((r) => r.doc.id === id)!;
+    putMany(ids, (id): Dec => {
+      const r = byId(id);
+      if (sugOf(r) === "discard") return { action: "discarded", at };
+      const d = draftOf(r);
+      return { action: "confirmed", at, type: d.type as DocType, client: d.client as ClientId, ...(d.pib !== null ? { pib: d.pib.trim() } : {}) };
+    }, (id): LogRow => {
+      const r = byId(id);
+      return sugOf(r) === "discard" ? { at, id, action: "discarded", before: duplicateOf(r.doc)?.ref } : { at, id, action: "confirmed", before: r.doc.type, after: draftOf(r).type || r.doc.type };
+    });
+  };
   const undo = (r: Row) => drop(r.doc.id, (prev) => ({ at: now(), id: r.doc.id, action: "undone", before: prev?.action }));
 
   const kpiTiles = () => (
     <KpiTiles items={[
       { label: t("kToday"), value: <span data-kpi="today">{K.today}</span> },
-      { label: t("kAuto"), value: <span data-kpi="auto">{K.autoPct}%</span>, tone: "good" },
-      { label: t("kWaiting"), value: <span data-kpi="waiting">{K.waiting}</span>, tone: "warn" },
-      { label: t("kMinutes"), value: <span data-kpi="minutes">{K.minutes} min</span>, tone: "ai" },
+      { label: t("kAuto"), value: <span data-kpi="auto">{fmt.pct(K.autoPct)}</span>, tone: "good" },
+      { label: t("kWaiting"), value: <span data-kpi="waiting">{K.waiting}</span>, state: { done: waiting.length - K.waiting, total: waiting.length, attention: K.waiting } },
+      { label: t("kMinutes"), value: <span data-kpi="minutes">{fmt.duration(K.minutes)}</span>, tone: "ai" },
     ]} />
   );
 
@@ -126,7 +157,7 @@ function Intake({ dto }: { dto: IntakeDto }) {
   // ---- Step 1: the intake inbox ----
   const inbox = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+      <StepHeading title={t("s1Title")} lead={t("s1Lead")} actions={exportBtn("inbox", () => rs)} />
       <p className="small di-sim"><span className="tag warn">{t("simTag")}</span> {t("simNote")}</p>
       <DataAsOf sources={["excel"]} />
       <div className="card">
@@ -171,23 +202,25 @@ function Intake({ dto }: { dto: IntakeDto }) {
           );
         })}
       </div>
-      <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toReview", { n: K.waiting })}</Button></div>
+      <div className="actions"><Button className={pageAction(true)} onClick={() => go(1)}>{t("toReview", { n: K.waiting })}</Button></div>
     </>
   );
 
   // ---- Step 2: the documents that wait for a person ----
   const review = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s2Title")} lead={t("s2Lead", { conf: AUTO_CONF })} />
+      <StepHeading title={t("s2Title")} lead={t("s2Lead", { conf: AUTO_CONF })} actions={exportBtn("review", () => waiting)} />
       <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
       {kpiTiles()}
       {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(2)}>{t("toLog")}</Button></div>}
+      <SelectAll sel={sel} label={t("selectHigh")} />
       <div className="ai-list">
         {waiting.map((r) => {
-          const m = mailOf(r.doc.mail), d = draftOf(r), dup = duplicateOf(r.doc), open = r.status === "waiting";
+          const m = mailOf(r.doc.mail), d = draftOf(r), dup = duplicateOf(r.doc), open = r.status === "waiting", sug = SUG_BUTTON[sugOf(r)];
           return (
             <article key={r.doc.id} className={`ai di-card ${open ? "flag" : r.status === "discarded" ? "rejected" : "approved"}`} data-review={r.doc.id}>
               <div className="ai-row">
+                <RowPick sel={sel} id={r.doc.id} label={r.doc.file} />
                 <div className="ai-main">
                   <div className="ai-kind">{cname(r.doc.client)} · <span className="mono" lang="en">{m.from}</span></div>
                   <div className="ai-line"><span className="mono">{r.doc.file}</span> · {t("pages", { count: r.doc.pages })} · <span className="muted">{tx(m.subject)}</span></div>
@@ -198,7 +231,7 @@ function Intake({ dto }: { dto: IntakeDto }) {
                       <li key={w} data-why={w}>{t(`why.${w}`, { conf: r.doc.conf, min: AUTO_CONF, ref: dup?.ref ?? "", date: dup && dup.where === "sef" ? date(dup.received) : "", n: r.doc.parts?.length ?? 0, pib: r.doc.fields.pib ?? "" })}</li>
                     ))}
                   </ul>
-                  {open && <p className="small di-sug"><b>{t("suggestLabel")}</b> {t(`suggest.${r.why.includes("dupSef") || r.why.includes("dupIntake") ? "discard" : r.doc.parts ? "split" : r.why.includes("noType") ? "ask" : "check"}`)}</p>}
+                  {open && <p className="small di-sug"><b>{t("suggestLabel")}</b> {t(`suggest.${sugOf(r)}`)}</p>}
                   {r.status === "split" && (
                     <ul className="di-parts">
                       {partsOf(r).map((p) => (
@@ -244,10 +277,10 @@ function Intake({ dto }: { dto: IntakeDto }) {
                   {problemBox(r.doc.id, d.problems)}
                   <div className="ai-btns di-btns">
                     {r.doc.parts
-                      ? <Button variant="ok" data-split={r.doc.id} onClick={() => split(r)}>{t("splitBtn", { n: r.doc.parts.length })}</Button>
-                      : <Button variant="ok" data-confirm={r.doc.id} onClick={() => route(r)}>{t("routeBtn")}</Button>}
-                    {dup && <Button variant="no" data-discard={r.doc.id} onClick={() => discard(r)}>{t("discardBtn")}</Button>}
-                    <Button data-ask={r.doc.id} aria-expanded={asking === r.doc.id} onClick={() => openAsk(r)}>{t("askBtn")}</Button>
+                      ? <Button variant="ok" className={emphasis("accept", sug)} data-split={r.doc.id} onClick={() => split(r)}>{t("splitBtn", { n: r.doc.parts.length })}</Button>
+                      : <Button variant="ok" className={emphasis("accept", sug)} data-confirm={r.doc.id} onClick={() => route(r)}>{t("routeBtn")}</Button>}
+                    {dup && <Button variant="no" className={emphasis("reject", sug)} data-discard={r.doc.id} onClick={() => discard(r)}>{t("discardBtn")}</Button>}
+                    <Button className={actionClass("other", sug)} data-ask={r.doc.id} aria-expanded={asking === r.doc.id} onClick={() => openAsk(r)}>{t("askBtn")}</Button>
                   </div>
                   {asking === r.doc.id && (
                     <div className="rej di-ask">
@@ -267,15 +300,17 @@ function Intake({ dto }: { dto: IntakeDto }) {
           );
         })}
       </div>
+      <BulkConfirmBar sel={sel} onConfirm={confirmMany}
+        items={waiting.map((r) => ({ id: r.doc.id, label: r.doc.file, detail: sugOf(r) === "discard" ? t("bulkDiscard", { ref: duplicateOf(r.doc)?.ref ?? "" }) : t("bulkRoute", { queue: r.queue ? t(`queue.${r.queue}`) : "" }) }))} />
       <div className="actions">
         <Button onClick={() => go(0)}>{t("common:actions.backArrow")}</Button>
-        <Button variant="primary" onClick={() => go(2)}>{t("common:actions.nextArrow")}</Button>
+        <Button className={pageAction(sel.pickable.length === 0)} onClick={() => go(2)}>{t("common:actions.nextArrow")}</Button>
       </div>
     </>
   );
 
   // ---- Step 3: what reached each queue, the decision log and the export ----
-  const time = (d: Date) => new Date(d).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+  const time = (d: Date) => fmt.date(d, { year: false, time: true });
   const auditRows = (): AuditRow[] => {
     const person = log.map((e, n): AuditRow => {
       const doc = D.DOCS.find((x) => x.id === e.id);
@@ -293,29 +328,54 @@ function Intake({ dto }: { dto: IntakeDto }) {
     return [...person, ...auto];
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const ts = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const head = ["record", "email", "received", "to", "from", "subject", "file", "pages", "client", "type", "confidence_pct", "supplier", "pib", "number", "doc_date", "net", "vat", "total", "currency", "duplicate_of", "waits_because", "status", "queue", "decided_by", "note"];
-    const outRows: (string | number)[][] = [head];
-    const f2 = (n: number | null) => (n === null ? "" : n.toFixed(2));
-    const fieldCols = (f: Fields, pib: string | null) => [f.supplier ?? "", pib ?? "", f.number ?? "", f.date ?? "", f2(f.net), f2(f.vat), f.net === null ? "" : (f.net + (f.vat ?? 0)).toFixed(2), f.cur];
-    rs.forEach((r) => {
-      const m = mailOf(r.doc.mail);
-      outRows.push(["document", m.id, m.at.replace("T", " "), m.to, m.from, m.subject, r.doc.file, r.doc.pages, r.client ? clientById(r.client).name : "", r.type, r.doc.conf, ...fieldCols(r.doc.fields, r.pib),
-        duplicateOf(r.doc)?.ref ?? "", r.why.join(" "), r.status, r.queue ? en(`queue.${r.queue}`) : "", r.dec ? USER : r.status === "auto" ? "software" : "", r.dec?.text ?? ""]);
-      partsOf(r).forEach((p) => outRows.push(["part", m.id, m.at.replace("T", " "), m.to, m.from, m.subject, `${r.doc.file} p. ${p.pages}`, "", r.client ? clientById(r.client).name : "", p.type, "", ...fieldCols(p.fields, p.fields.pib), "", "", "routed", en(`queue.${D.QUEUE_OF[p.type]}`), USER, ""]));
-    });
-    log.slice().reverse().forEach((e) => {
-      outRows.push(["audit_log", "", ts(e.at), "", "", "", D.DOCS.find((x) => x.id === e.id)?.file ?? e.id, "", "", e.after ?? "", "", "", "", "", "", "", "", "", "", "", "", e.action, "", USER, e.text ?? e.before ?? ""]);
-    });
-    return outRows;
-  };
+  // ---- CSV export (#131): translated headers, the language's decimal mark, ISO dates ----
+  const fieldsOf = (f: Fields, pib: string | null) => ({
+    supplier: f.supplier ? tx(f.supplier) : "", pib: pib ?? "", number: f.number ?? "", date: f.date ?? "",
+    net: f.net, vat: f.vat, gross: f.net === null ? null : f.net + (f.vat ?? 0), cur: f.cur,
+  });
+  const csvOf = (list: Row[]): CsvRow[] => list.flatMap((r) => {
+    const m = mailOf(r.doc.mail), client = r.client ? cname(r.client) : "";
+    const mail = { mail: m.id, received: m.at.replace("T", " "), from: m.from, subject: tx(m.subject) };
+    const doc: CsvRow = {
+      ...mail, file: r.doc.file, pages: r.doc.pages, client, type: typeName(r.type), conf: r.doc.conf, ...fieldsOf(r.doc.fields, r.pib),
+      dupOf: duplicateOf(r.doc)?.ref ?? "", why: r.why.map((w) => t(`whyShort.${w}`)).join(", "), status: t(`status.${r.status}`),
+      queue: r.queue ? t(`queue.${r.queue}`) : "", by: r.dec ? tx(USER) : r.status === "auto" ? t("software") : "", note: r.dec?.text ?? "",
+    };
+    return [doc, ...partsOf(r).map((p): CsvRow => ({
+      ...mail, file: `${r.doc.file} (${t("partPages", { pages: p.pages })})`, pages: null, client, type: t(`type.${p.type}`), conf: null, ...fieldsOf(p.fields, p.fields.pib),
+      dupOf: "", why: "", status: t("status.split"), queue: t(`queue.${D.QUEUE_OF[p.type]}`), by: tx(USER), note: "",
+    }))];
+  });
+  const C = (k: string) => t(`csv.${k}`);
+  const csvCols: CsvColumn<CsvRow>[] = [
+    { header: C("mail"), value: (r) => r.mail }, { header: C("received"), value: (r) => r.received }, { header: C("from"), value: (r) => r.from },
+    { header: C("subject"), value: (r) => r.subject }, { header: C("file"), value: (r) => r.file }, { header: C("pages"), value: (r) => r.pages, type: "number", decimals: 0 },
+    { header: t("cols.client"), value: (r) => r.client }, { header: C("type"), value: (r) => r.type }, { header: t("common:kpi.confidence"), value: (r) => r.conf, type: "number", decimals: 0 },
+    { header: C("supplier"), value: (r) => r.supplier }, { header: "PIB", value: (r) => r.pib }, { header: C("number"), value: (r) => r.number },
+    { header: C("date"), value: (r) => r.date, type: "date" }, { header: C("net"), value: (r) => r.net, type: "number" }, { header: C("vat"), value: (r) => r.vat, type: "number" },
+    { header: C("gross"), value: (r) => r.gross, type: "number" }, { header: C("cur"), value: (r) => r.cur }, { header: C("dupOf"), value: (r) => r.dupOf },
+    { header: C("why"), value: (r) => r.why }, { header: C("status"), value: (r) => r.status }, { header: t("cols.queue"), value: (r) => r.queue },
+    { header: t("cols.by"), value: (r) => r.by }, { header: C("note"), value: (r) => r.note },
+  ];
+  const exportBtn = (name: string, list: () => Row[]) => (
+    <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.export")} filename={`document-intake-${name}-${TODAY}.csv`} columns={csvCols} data={() => csvOf(list())} />
+  );
+  type LogCsv = { at: Date; file: string; action: string; change: string; by: string; note: string };
+  const logRows = (): LogCsv[] => log.map((e): LogCsv => ({
+    at: new Date(e.at), file: D.DOCS.find((x) => x.id === e.id)?.file ?? e.id, action: t(`audit.${e.action}`),
+    change: [e.before, e.after].filter(Boolean).join(" → "), by: tx(USER), note: e.text ?? "",
+  }));
+  const logCols: CsvColumn<LogCsv>[] = [
+    { header: C("time"), value: (r) => r.at, type: "datetime" }, { header: C("file"), value: (r) => r.file }, { header: C("action"), value: (r) => r.action },
+    { header: C("change"), value: (r) => r.change }, { header: t("cols.by"), value: (r) => r.by }, { header: C("note"), value: (r) => r.note },
+  ];
 
   const result = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+      <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<>
+        {exportBtn("all", () => rs)}
+        <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.exportLog")} filename={`document-intake-log-${TODAY}.csv`} columns={logCols} data={logRows} />
+      </>} />
       {kpiTiles()}
       <p className="small muted">{t("minutesNote", { manual: MANUAL_MIN, checked: CHECKED_MIN })}</p>
       <div className="card">
@@ -342,7 +402,6 @@ function Intake({ dto }: { dto: IntakeDto }) {
       <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
       <div className="actions">
         <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
-        <CsvExportButton label={t("common:actions.export")} filename={`document-intake-${TODAY}.csv`} rows={csvRows} />
       </div>
     </>
   );

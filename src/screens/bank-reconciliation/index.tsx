@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { FIRST_VISIT } from "@/lib/demoVisit";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -15,7 +16,7 @@ import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/mo
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
-import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "@/screens/supplier-invoices/queue/parts";
+import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleSelect, sysRow, sysText } from "@/screens/supplier-invoices/queue/parts";
 import { reason as reasonOf, useRole } from "@/screens/supplier-invoices/queue/roles";
 import { q } from "@/screens/supplier-invoices/queue/text";
 import { queueRules } from "@/screens/supplier-invoices/queue/entries";
@@ -79,7 +80,7 @@ function Tracker({ dto }: { dto: BankDto }) {
     return (
       <>
         <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
-        <details className="card panel q-panel">
+        <details className="card panel q-panel" open={FIRST_VISIT}>
           <summary>{N("title")}</summary>
           <div>
             <h3 className="sh">{N("needLabel")}</h3><p>{N("need")}</p>
@@ -216,9 +217,9 @@ function Tracker({ dto }: { dto: BankDto }) {
     const addSample = () => Q.addSample((id, n) => ({ id, conf: 88, payer: "Papir Plus d.o.o.", amount: 18600, target: `2026-09${n}1 (18.600,00)` }));
     return (
       <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+        <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<RoleSelect role={role} />} />
         <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
-        <details className="card panel q-panel">
+        <details className="card panel q-panel" open={FIRST_VISIT}>
           <summary>{A("title")}</summary>
           <div>
             <h3 className="sh">{A("promptLabel")}</h3>
@@ -235,7 +236,6 @@ function Tracker({ dto }: { dto: BankDto }) {
             </div>
           </div>
         </details>
-        <RoleBar role={role} />
         {c.pending === 0 && <AllClear n={items.length} approved={c.approved} rejected={c.rejected} at={Q.clearAt} nextLabel={arr("steps")[4]} onNext={() => go(4)} onSample={addSample} />}
         <BulkBar
           noun={Q_NOUN} total={`${money(Q.highPending.reduce((s, a) => s + a.amount, 0))} RSD`} held={Q.heldBack} onConfirm={Q.bulkApprove} onRefuse={Q.refuseBulk}

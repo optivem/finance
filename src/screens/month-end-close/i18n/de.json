@@ -267,5 +267,13 @@
     }
   },
   "kSaved": "Eingesparte Arbeitstage",
-  "icField": "Konzernsaldo mit der Schwestergesellschaft, 30. November"
+  "icField": "Konzernsaldo mit der Schwestergesellschaft, 30. November",
+  "signoff": {
+    "title": "Abschluss November 2026 freigeben",
+    "lead": "Alle Blocker sind entschieden. Die Freigabe sperrt die Periode; die obere Leiste zeigt sie dann als gesperrt.",
+    "leadOpen": "Offene Blocker: {{n}}. Sie können trotzdem freigeben; die Freigabe sperrt die Periode und die obere Leiste zeigt sie als gesperrt.",
+    "btn": "Freigeben und Periode sperren",
+    "done": "Periode gesperrt. Freigegeben von {{who}}, {{at}}.",
+    "reopen": "Periode wieder öffnen"
+  }
 }

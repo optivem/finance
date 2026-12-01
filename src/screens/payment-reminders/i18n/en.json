@@ -67,7 +67,7 @@
   "stageCount_one": "{{count}} invoice today",
   "stageCount_other": "{{count}} invoices today",
   "rateTitle": "Statutory default interest",
-  "rateText": "Reference rate {{ref}}% + {{margin}} percentage points = {{rate}}% a year, simple interest per day overdue.",
+  "rateText": "Reference rate {{ref}} + {{margin}} percentage points = {{rate}} a year, simple interest per day overdue.",
   "rateNote": "Demo rate: check the current law before real use. The rule comes from the country pack of the client that issued the invoice.",
   "demoRate": "Demo rate",
   "autoTitle": "Skipped automatically",
@@ -163,7 +163,7 @@
     },
     "final": {
       "subject": "Final reminder before legal action: invoice {{number}}",
-      "body": "Dear Sir or Madam,\n\nDespite our earlier reminders, invoice {{number}} for {{amount}}, due on {{due}}, remains unpaid ({{days}} days overdue). Statutory default interest of {{interest}} has accrued to date ({{rate}}% a year).{{feeLine}}\n\nPlease pay {{total}} by {{deadline}}. If we do not receive payment by then, we will hand the claim over for collection without further notice.\n\nKind regards,\nAccounts receivable, {{client}}"
+      "body": "Dear Sir or Madam,\n\nDespite our earlier reminders, invoice {{number}} for {{amount}}, due on {{due}}, remains unpaid ({{days}} days overdue). Statutory default interest of {{interest}} has accrued to date ({{rate}} a year).{{feeLine}}\n\nPlease pay {{total}} by {{deadline}}. If we do not receive payment by then, we will hand the claim over for collection without further notice.\n\nKind regards,\nAccounts receivable, {{client}}"
     },
     "fee": "A flat recovery fee of {{fee}} is also due."
   },
@@ -238,5 +238,21 @@
   "feeText": "Plus a flat fee of {{fee}} per overdue invoice.",
   "feeLine": "Flat fee: {{amount}}",
   "clientApproved": "Client approved",
-  "from": "From"
+  "from": "From",
+  "sendSelected_one": "Send {{count}} selected",
+  "sendSelected_other": "Send {{count}} selected",
+  "csv": {
+    "country": "Country",
+    "language": "Email language",
+    "ageing": "Ageing",
+    "currency": "Currency",
+    "fee": "Flat fee",
+    "rate": "Interest rate (% a year)",
+    "stage": "Stage",
+    "decidedBy": "Decided by",
+    "time": "Time",
+    "action": "Action",
+    "before": "Before",
+    "after": "After"
+  }
 }

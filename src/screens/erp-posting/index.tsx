@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { setClient as setSharedClient, useClientChoice } from "@/lib/clientChoice";
 import { Link } from "react-router-dom";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -46,7 +47,6 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
   const [role, setRole] = useState<FirmRole>(who?.side === "firm" ? who.role : "reviewer");
   const person = FIRM_PEOPLE[role];
   const permRole: PermRole = role;
-  const [client, setClient] = useState<ClientId | "all">("all");
   const [refusal, setRefusal] = useState<{ id: string; check: Check } | null>(null);
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -88,6 +88,10 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
   };
   const sysName = (tg: Target) => tg.system ?? "Excel / CSV";
   const clientsWith = [...new Set(D.ENTRIES.map((e) => e.client))];
+  // The shared client choice (#128); a client without entries here shows all clients.
+  const shared = useClientChoice();
+  const client: ClientId | "all" = shared !== "all" && clientsWith.includes(shared) ? shared : "all";
+  const setClient = setSharedClient;
   const shown = (pred: (s: Status) => boolean) => D.ENTRIES.filter((e) => (client === "all" || e.client === client) && pred(decOf(e, decs).status));
   const K = kpis(D.ENTRIES, decs);
 

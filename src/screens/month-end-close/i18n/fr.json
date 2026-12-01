@@ -267,5 +267,13 @@
     }
   },
   "kSaved": "Jours ouvrés gagnés",
-  "icField": "Solde intragroupe avec la société sœur, 30 novembre"
+  "icField": "Solde intragroupe avec la société sœur, 30 novembre",
+  "signoff": {
+    "title": "Valider la clôture de novembre 2026",
+    "lead": "Tous les blocages sont décidés. La validation verrouille la période ; la barre du haut l’affiche alors comme verrouillée.",
+    "leadOpen": "Blocages ouverts : {{n}}. Vous pouvez quand même valider ; la validation verrouille la période et la barre du haut l’affiche comme verrouillée.",
+    "btn": "Valider et verrouiller la période",
+    "done": "Période verrouillée. Validée par {{who}}, {{at}}.",
+    "reopen": "Rouvrir la période"
+  }
 }

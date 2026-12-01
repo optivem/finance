@@ -226,5 +226,15 @@
       { "q": "Da li se išta podnosi ili plaća?", "a": "Ne. Odobrenje pravi dokumente na ekranu; ništa ne ide Poreskoj upravi ni banci." },
       { "q": "Zašto je ispravka odbijena?", "a": "Poruka pokazuje šta je uneto i šta se očekuje, na primer sati rada i bolovanja zajedno do fonda sati." }
     ]
+  },
+  "periodName": "novembar 2026.",
+  "csv": {
+    "client": "Klijent",
+    "period": "Period",
+    "payee": "Primalac",
+    "purpose": "Svrha",
+    "account": "Račun",
+    "amount": "Iznos (RSD)",
+    "due": "Rok plaćanja"
   }
 }

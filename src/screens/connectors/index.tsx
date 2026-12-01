@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { formatDate } from "@/lib/format";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -164,8 +165,8 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
   const putFail: PutFail = (key, value, entry) =>
     admin.update((s) => ({ ...s, decisions: { ...s.decisions, [key]: value }, log: [{ at: new Date(), by: USER, ...entry }, ...s.log] }));
   useEffect(() => { if (location.hash === "#failed") document.getElementById("failed")?.scrollIntoView(); }, []);
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const stamp = (d: Date | string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
+  const day = (iso: string) => formatDate(iso, locale);
+  const stamp = (d: Date | string) => formatDate(d, locale, { year: false, time: true });
 
   // ---- Writing: this screen's log and, for the status, the shared connector store in the admin state ----
   const log = (action: Action, extra: Partial<LogRow> = {}) =>

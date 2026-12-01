@@ -267,5 +267,13 @@
     }
   },
   "kSaved": "Working days saved",
-  "icField": "Intercompany balance with the sister company, 30 November"
+  "icField": "Intercompany balance with the sister company, 30 November",
+  "signoff": {
+    "title": "Sign off the November 2026 close",
+    "lead": "All blockers are decided. Signing off locks the period: the top bar then shows it as locked.",
+    "leadOpen": "Open blockers: {{n}}. You can still sign off; signing off locks the period and the top bar shows it as locked.",
+    "btn": "Sign off and lock the period",
+    "done": "Period locked. Signed off by {{who}}, {{at}}.",
+    "reopen": "Reopen the period"
+  }
 }

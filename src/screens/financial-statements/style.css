@@ -17,7 +17,9 @@
 .fs .fs-acc th, .fs .fs-acc td { font-size: 13px; color: var(--t-muted); background: var(--t-bg); }
 .fs .fs-acc th { padding-left: 34px; }
 .fs .fs-hot th:first-child { box-shadow: inset 3px 0 0 var(--t-warn), 1px 0 0 var(--t-border); }
-.fs .fs-drill { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; margin: 0; min-height: 40px; color: var(--t-primary); font: inherit; text-align: left; cursor: pointer; }
+.fs .fs-drill { display: inline-flex; align-items: baseline; gap: 6px; background: none; border: 0; padding: 0; margin: 0; min-height: 0; color: var(--t-ink); font: inherit; text-align: left; cursor: pointer; }
+.fs .fs-drill:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.fs .fs-drill i { color: var(--t-muted); }
 .fs .fs-drill i { font-style: normal; width: 12px; flex: none; }
 .fs .fs-drill:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
 .fs .fs-flagtag { margin-left: 6px; }
@@ -54,4 +56,29 @@
   .fs .ai-side { width: auto; }
   .fs .fs-exports > button { flex: 1 1 100%; }
   .fs .fs-t th:first-child { min-width: 130px; max-width: 170px; }
+}
+
+/* Statement layout (#137): 44px rows, figures in the body font with tabular figures on one baseline, labels in ink,
+   a double rule under the two balance sheet totals. The drill-down is the line label; the source trail sits inside it. */
+.fs .fs-t tr > * { height: 44px; box-sizing: border-box; vertical-align: middle; }
+.fs .fs-t td.num { font-variant-numeric: tabular-nums; font-family: inherit; }
+/* The label button is the 44px tap target and fills the row, so a line stays 44px tall. */
+.fs .fs-line > th { padding-top: 0; padding-bottom: 0; }
+.fs .fs-line .fs-drill { min-height: 44px; align-items: center; }
+.fs .fs-t tr[data-row="assetsT"] > *, .fs .fs-t tr[data-row="eqlT"] > * { border-bottom: 3px double var(--t-ink); }
+.fs .fs-trail th { display: table-cell; font-size: 13px; color: var(--t-muted); }
+.fs .fs-trail th > span { margin-right: 6px; }
+
+@media print {
+  .fs .page-head { display: none !important; }
+  .fs .fs-scroll { overflow: visible !important; border: 0 !important; margin: 0 !important; }
+  .fs .fs-t { min-width: 0 !important; }
+  .fs .fs-t th:first-child { position: static !important; box-shadow: none !important; max-width: none !important; background: none !important; }
+  .fs .fs-t tr > * { height: auto; padding: 3px 6px; color: #000 !important; background: none !important; }
+  .fs .fs-t tr[data-row="assetsT"] > *, .fs .fs-t tr[data-row="eqlT"] > * { border-bottom: 3px double #000 !important; }
+  .fs .fs-total th, .fs .fs-total td { border-top: 1.5px solid #000 !important; }
+  .fs .fs-drill { display: inline !important; min-height: 0 !important; color: #000 !important; }
+  .fs .fs-line > th { padding-top: 3px; padding-bottom: 3px; }
+  .fs .fs-drill i, .fs .fs-flagtag { display: none !important; }
+  .fs .fs-hot th:first-child { box-shadow: none !important; }
 }

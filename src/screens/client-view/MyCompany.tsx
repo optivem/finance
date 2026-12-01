@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatDate } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
@@ -50,7 +51,7 @@ export function MyCompany({ dto, cv }: { dto: AdminDto; cv: ClientViewDto }) {
   const users = usersNow(decisions, dto.data.users).filter((u) => u.side === "client" && u.company === company);
   const conns = connViews(decisions, dto.data.connections).filter((v) => v.client === company);
   const det = cv.data.DETAILS[company];
-  const stamp = (d: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" }).format(new Date(d));
+  const stamp = (d: string) => formatDate(d, locale, { year: false, time: true });
   const sysName = (s: string) => ((TRANSLATED_SYSTEMS as readonly string[]).includes(s) ? ta(`conn.sys.${s}`) : s);
 
   const onEdit = (e: UserEdit) => {

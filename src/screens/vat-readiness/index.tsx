@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
+import { FIRST_VISIT } from "@/lib/demoVisit";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceMeter } from "@/module-template/confidence";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useClient } from "@/lib/clientChoice";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
@@ -38,7 +39,7 @@ function Readiness({ dto }: { dto: VatDto }) {
   const lvl = (c: number) => (c >= 90 ? "high" : c >= THRESHOLD ? "mid" : "low");
   const { t } = useTranslation("vat-readiness");
   const { tx, locale } = useTx();
-  const [sel, setSel] = useState<ClientId>("c1");
+  const [sel, setSel] = useClient("c1", VAT_CLIENTS.map((c) => c.id)); // the shared client choice (#128)
   // #109: our VAT codes are translated to the POPDV boxes with the code mapping hub (Serbian return only).
   const book = useMappingBook();
   const popdvFields = () => (book ? ["OV20", "OV10", "RC20", "PV20", "PV10"].map((v) => resolve(book, sel, "popdv", "vat", v)) : []);
@@ -87,7 +88,7 @@ function Readiness({ dto }: { dto: VatDto }) {
   const needPanel = () => {
     const N = t("need", { returnObjects: true }) as { need: string; stories: { s: string; g: string; w: string; t: string }[]; inputs: string[]; outputs: string[]; replaces: string };
     return (
-      <details className="card panel">
+      <details className="card panel" open={FIRST_VISIT}>
         <summary>{t("needTitle")}</summary>
         <div className="panel-body">
           <h3 className="sh">{t("needNeed")}</h3><p>{N.need}</p>
@@ -203,7 +204,7 @@ function Readiness({ dto }: { dto: VatDto }) {
       <div className="bar"><label>{label}</label><div><span className={cls} style={{ "--w": `${(n / TEST.cases) * 100}%` } as CSSProperties} /></div><b>{n} · {pct(n)}</b></div>
     );
     return (
-      <details className="card panel">
+      <details className="card panel" open={FIRST_VISIT}>
         <summary>{t("aiSetTitle")}</summary>
         <div className="panel-body">
           <h3 className="sh">{t("promptTitle")}</h3>

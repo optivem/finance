@@ -47,5 +47,20 @@
   "insBCovered": "Pokriveno",
   "insBNot": "Nije pokriveno",
   "insBBuilt": "Gotovi moduli",
-  "insBRank1": "Prvi na listi"
+  "insBRank1": "Prvi na listi",
+  "csv": {
+    "rank": "Rang",
+    "process": "Proces",
+    "hoursMonth": "Sati mesečno",
+    "hoursScore": "Ocena sati",
+    "errorScore": "Ocena grešaka",
+    "clarityScore": "Ocena jasnoće",
+    "dataScore": "Ocena podataka",
+    "impact": "Uticaj",
+    "effort": "Napor",
+    "priority": "Prioritet",
+    "quadrant": "Kvadrant",
+    "status": "Status",
+    "link": "Veza"
+  }
 }

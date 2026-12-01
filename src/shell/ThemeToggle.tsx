@@ -14,12 +14,17 @@ function apply(theme: Theme) {
   try { localStorage.setItem(THEME_KEY, theme); } catch { /* storage blocked: only this page view knows */ }
 }
 
+/** The theme and a flip between light and dark. */
+export function useDarkTheme(): [boolean, () => void] {
+  const [theme, setTheme] = useState<Theme>(current);
+  const dark = theme === "dark";
+  return [dark, () => { const next: Theme = dark ? "light" : "dark"; apply(next); setTheme(next); }];
+}
+
 /** Top-bar switch between the light and dark theme: a toggle button, pressed when dark is on. */
 export function ThemeToggle() {
   const { t } = useTranslation();
-  const [theme, setTheme] = useState<Theme>(current);
-  const dark = theme === "dark";
-  const flip = () => { const next: Theme = dark ? "light" : "dark"; apply(next); setTheme(next); };
+  const [dark, flip] = useDarkTheme();
 
   return (
     <button type="button" className="shell-theme" aria-pressed={dark} aria-label={t("shell.darkTheme")} title={t("shell.darkTheme")} onClick={flip}>

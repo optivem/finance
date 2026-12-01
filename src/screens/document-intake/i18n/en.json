@@ -166,5 +166,31 @@
       { "q": "Why is the PIB rejected?", "a": "The message shows the PIB that was read and what is expected: exactly 9 digits. Correct it from the document, then route it." },
       { "q": "How is the time saved counted?", "a": "4 minutes per document routed automatically and 2 per document a person decided with the fields already read. Both are demo assumptions." }
     ]
+  },
+  "selectHigh": "Select all read with high confidence",
+  "bulkDiscard": "discard, duplicate of {{ref}}",
+  "bulkRoute": "route to {{queue}}",
+  "csv": {
+    "mail": "Email",
+    "received": "Received",
+    "from": "From",
+    "subject": "Subject",
+    "file": "File",
+    "pages": "Pages",
+    "type": "Type",
+    "supplier": "Supplier",
+    "number": "Document no.",
+    "date": "Document date",
+    "net": "Net",
+    "vat": "VAT",
+    "gross": "Gross",
+    "cur": "Currency",
+    "dupOf": "Duplicate of",
+    "why": "Waits because",
+    "status": "Status",
+    "time": "Time",
+    "action": "Action",
+    "change": "Change",
+    "note": "Note"
   }
 }

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { formatDate, formatInt, formatMoney } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
@@ -97,11 +98,11 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
   const thr = sees.messages ? threads(decs).filter((th) => sees.allMessages || th.q.toUser) : [];
 
   // ---- Formatting ----
-  const num = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+  const num = (n: number, d = 0) => (d ? formatMoney(n, locale) : formatInt(n, locale));
   const rsd = (n: number) => `${num(n)} RSD`;
   const money = (n: number, cur: string) => `${num(n, 2)} ${cur}`;
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
-  const stamp = (d: Date) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
+  const day = (iso: string) => formatDate(iso.slice(0, 10), locale);
+  const stamp = (d: Date) => formatDate(d, locale, { year: false, time: true });
   const size = (b: number) => sizeText(b, (n) => num(n, 1));
   const reqText = (id: string) => (id === "other" ? t("upload.other") : t(`data.req.${id}`));
   const billOf = (id: string) => Object.values(D.VIEWS).flatMap((v) => v.bills).find((b) => b.id === id)!;

@@ -137,7 +137,10 @@
     "po": "PO",
     "reason": "Reason",
     "owner": "Assigned to",
-    "channel": "Channel"
+    "channel": "Channel",
+    "net": "Net",
+    "gross": "Gross",
+    "vatRate": "VAT rate"
   },
   "data": {
     "ai": {
@@ -394,5 +397,19 @@
       }
     ]
   },
-  "raiTitle": "Responsible use of AI"
+  "raiTitle": "Responsible use of AI",
+  "csv": {
+    "ok": "passed",
+    "fail": "failed",
+    "warn": "check by a person",
+    "na": "not applicable",
+    "cur": "Currency",
+    "issue": "Check failed",
+    "status": "Status",
+    "open": "open",
+    "time": "Time",
+    "action": "Action",
+    "change": "Change",
+    "by": "By"
+  }
 }
