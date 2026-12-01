@@ -22,6 +22,7 @@ import type { JournalDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Entry, Flag } from "./data";
 import { D, bindData, autoMin, manualMin, samplePct, stats, stOf, type Dec, type Kind, type LogRow, type State } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "journal-entry-testing";
@@ -105,7 +106,7 @@ function FlagForm({ kind, onCancel, onSave }: { kind: Kind; onCancel: () => void
         <>
           <label htmlFor={id}>{t("noteLabel")}</label>
           <input id={id} type="text" maxLength={160} placeholder={t("notePh")} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} aria-invalid={bad || undefined} />
-          {bad && <p className="why small" role="alert">{t("noteErr")}</p>}
+          {bad && <ValidationIssue alert issue="note" source="user" field={t("noteErr")} seen={text.trim()} expected={t("noteExp")} />}
         </>
       ) : (
         <>

@@ -282,9 +282,34 @@
       "sef": "SEF",
       "group": "Plan de comptes du groupe"
     },
-    "missing": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2]. Constaté : aucune correspondance. Attendu l'un de : [4].",
-    "missingAny": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2]. Constaté : aucune correspondance. Attendu : un code de [2].",
+    "missing": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2].",
+    "expAny": "Un code de [1]",
     "fix": "Établir la correspondance dans le hub",
     "blocked": "La génération est bloquée tant qu'un champ n'a pas de correspondance."
+  },
+  "validation": {
+    "seen": "Constaté",
+    "expected": "Attendu",
+    "reason": "Pourquoi",
+    "fix": "Correction",
+    "apply": "Appliquer la correction",
+    "nothing": "rien (vide)",
+    "from": "source : {{src}}",
+    "difference": "Écart",
+    "same": "identique",
+    "src": {
+      "scan": "le document scanné",
+      "pdf": "le PDF",
+      "sef": "SEF",
+      "erp": "l'ERP du client",
+      "ledger": "notre grand livre",
+      "bank": "le fichier bancaire",
+      "register": "le registre du commerce",
+      "user": "votre saisie",
+      "import": "le fichier d'import",
+      "po": "le bon de commande",
+      "master": "les données fournisseur",
+      "rule": "les règles"
+    }
   }
 }

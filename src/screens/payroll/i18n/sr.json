@@ -49,8 +49,6 @@
     "netChange": "Neto zarada promenjena za više od 15%",
     "minWage": "Ispod minimalne zarade"
   },
-  "seenL": "Uneto",
-  "expectedL": "Očekivano",
   "seenNone": "ništa: klijent nije poslao evidenciju sati",
   "seen": {
     "missingHours": "{{n}} h rada i bolovanja",

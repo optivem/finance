@@ -125,11 +125,6 @@
   "blockReason": "Razlog blokiranja",
   "block": "Blokiraj račun",
   "simNote": "Simulirano: nijedan poziv se ne upućuje i nijedan nalog za plaćanje se ne menja. Vi unosite šta je poziv dao; podaci ostaju u vašem pregledaču.",
-  "check": {
-    "seen": "Viđeno",
-    "nothing": "(ništa nije uneto)",
-    "expected": "Očekivano"
-  },
   "acc": {
     "empty": "Nije unet broj računa.",
     "chars": "Broj računa sadrži nedozvoljene znakove: {{bad}}",

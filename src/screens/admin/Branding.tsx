@@ -10,6 +10,7 @@ import {
 } from "@/lib/brand";
 import type { Who } from "@/lib/session";
 import { StepActions, StepHeading } from "@/module-template/ModulePage";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 
 type Put = (key: string | null, value: unknown, entry: Omit<AdminLogRow, "at" | "by">) => void;
 
@@ -149,11 +150,10 @@ export function BrandingTab({ decisions, put, who }: { decisions: Record<string,
         )}
         {ok && pass && <p className="small ad-br-ok" data-contrast-ok={mode}><b aria-hidden="true">✓</b> {t("brand.contrast.ok", { ratio: ratio(r), min: MIN_CONTRAST })}</p>}
         {ok && !pass && (
-          <div className="ad-msg" role="alert" data-contrast-fail={mode}>
-            <p>{slot(t(mode === "light" ? "brand.contrast.failLight" : "brand.contrast.failDark", { seen: SLOT, ratio: ratio(r), min: MIN_CONTRAST }), v)}</p>
-            <p>{slot(t("brand.contrast.nearest", { near: SLOT, ratio: ratio(contrastIn(near, mode)) }), near)}</p>
-            <Button className="ad-mini" disabled={!allowed} onClick={() => set(f, near)} data-use-nearest={mode}>{slot(t("brand.contrast.use", { near: SLOT }), near)}</Button>
-          </div>
+          <ValidationIssue alert issue={`contrast_${mode}`} className="ad-contrast-fail" source="user"
+            field={<span data-contrast-fail={mode}>{label(f)} · {t(mode === "light" ? "brand.contrast.failLight" : "brand.contrast.failDark")}</span>}
+            seen={<>{v} · {t("brand.contrast.seenRatio", { ratio: ratio(r) })}</>} expected={t("brand.contrast.minRatio", { min: MIN_CONTRAST })} reason={t("brand.contrast.why")}
+            fix={{ text: slot(t("brand.contrast.nearest", { near: SLOT, ratio: ratio(contrastIn(near, mode)) }), near), apply: allowed ? () => set(f, near) : undefined, applyLabel: slot(t("brand.contrast.use", { near: SLOT }), near) }} />
         )}
       </div>
     );

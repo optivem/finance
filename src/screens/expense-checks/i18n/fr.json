@@ -103,6 +103,7 @@
   "noteLabel": "Note pour le collaborateur",
   "notePh": "Ce qu'il faut corriger ou compléter",
   "noteErr": "Rédigez d'abord une courte note.",
+  "noteExp": "Une courte note, de 1 à 160 caractères.",
   "reasonLabel": "Motif de l'acceptation",
   "acceptReasons": [
     "Approuvé par écrit par le responsable",
@@ -114,8 +115,10 @@
   "catLabel": "Catégorie",
   "catPh": "Choisir une catégorie",
   "catErr": "Choisissez d'abord une catégorie.",
+  "catExp": "L'une de : {{list}}.",
   "noteDiffLabel": "Note (obligatoire si vous modifiez la suggestion de l'IA)",
   "noteDiffErr": "Rédigez une courte note pour expliquer pourquoi vous avez décidé autrement.",
+  "noteDiffExp": "Une courte note expliquant pourquoi vous avez choisi autrement que l'IA (1 à 160 caractères).",
   "save": "Enregistrer la décision",
   "tReturned": "Renvoyé",
   "tAccepted": "Accepté",

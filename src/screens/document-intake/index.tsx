@@ -11,6 +11,7 @@ import type { IntakeDto } from "@/lib/contracts";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { DataAsOf } from "@/module-template/DataAsOf";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
@@ -110,22 +111,14 @@ function Intake({ dto }: { dto: IntakeDto }) {
   const problemBox = (id: string, problems: Problem[]) => problems.length > 0 && (
     <div className="di-check" role="alert" id={`err-${id}`}>
       {problems.map((p) => (
-        <div key={p.field}>
-          <p><b>{t(`check.${p.field}`)}</b></p>
-          <dl>
-            <dt>{t("check.seen")}</dt>
-            <dd className={p.seen ? "mono" : "muted"}>
-              {p.field === "type" ? typeName(p.seen as DocType | "")
-                : p.field === "client" ? t("check.noClient")
-                : p.seen ? `"${p.seen.length > 60 ? p.seen.slice(0, 60) + "…" : p.seen}"${p.field === "pib" ? ` (${t("check.digits", { count: p.seen.replace(/\D/g, "").length })})` : ""}` : t("check.nothing")}
-            </dd>
-            <dt>{t("check.expected")}</dt>
-            <dd>{p.field === "type" ? t("check.typeExpected", { list: DOC_TYPES.filter((x) => x !== "unknown").map((x) => t(`type.${x}`)).join(", ") })
-              : p.field === "client" ? t("check.clientExpected")
-              : p.field === "pib" ? <>{t("check.pibExpected")} <span className="mono">108273561</span></>
-              : t("check.textExpected", { max: ASK_MAX, n: p.n })}</dd>
-          </dl>
-        </div>
+        <ValidationIssue key={p.field} issue={p.field} field={t(`check.${p.field}`)} source={p.field === "pib" ? "scan" : "user"} mono={p.field === "pib"}
+          seen={p.field === "type" ? (p.seen ? typeName(p.seen as DocType) : "")
+            : p.field === "client" ? t("check.noClient")
+            : p.seen ? `"${p.seen.length > 60 ? p.seen.slice(0, 60) + "…" : p.seen}"${p.field === "pib" ? ` (${t("check.digits", { count: p.seen.replace(/\D/g, "").length })})` : ""}` : ""}
+          expected={p.field === "type" ? t("check.typeExpected", { list: DOC_TYPES.filter((x) => x !== "unknown").map((x) => t(`type.${x}`)).join(", ") })
+            : p.field === "client" ? t("check.clientExpected")
+            : p.field === "pib" ? <>{t("check.pibExpected")} <span className="mono">108273561</span></>
+            : t("check.textExpected", { max: ASK_MAX, n: p.n })} />
       ))}
     </div>
   );

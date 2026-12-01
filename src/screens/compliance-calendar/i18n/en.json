@@ -119,9 +119,6 @@
     "ref_long": "The filing reference is too long ({{n}} characters).",
     "note_empty": "The note is empty.",
     "note_long": "The note is too long ({{n}} characters).",
-    "seen": "Seen",
-    "nothing": "(nothing entered)",
-    "expected": "Expected",
     "refExpected": "{{min}} to {{max}} characters: letters, digits, \"-\", \"/\" or \".\".",
     "example": "Example:",
     "noteExpected": "1 to {{max}} characters."

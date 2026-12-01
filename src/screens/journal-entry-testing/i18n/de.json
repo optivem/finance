@@ -98,6 +98,7 @@
   "noteLabel": "Notiz zur Feststellung",
   "notePh": "Was nicht stimmt und wer nachverfolgt",
   "noteErr": "Schreiben Sie zuerst eine kurze Notiz.",
+  "noteExp": "Eine kurze Notiz, 1 bis 160 Zeichen.",
   "reasonLabel": "Grund für die Auflösung",
   "clearReasons": [
     "Schriftlich vom Inhaber freigegeben",

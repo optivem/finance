@@ -395,8 +395,11 @@
       "sample": "Exemple de texte",
       "button": "Bouton",
       "ok": "{{ratio}}:1 avec la page et les cartes, au moins {{min}}:1 requis : réussi.",
-      "failLight": "Constaté : {{seen}} donne {{ratio}}:1 sur la page claire. Attendu : au moins {{min}}:1, pour que le texte et les boutons restent lisibles.",
-      "failDark": "Constaté : {{seen}} donne {{ratio}}:1 sur la page sombre. Attendu : au moins {{min}}:1, pour que le texte et les boutons restent lisibles.",
+      "failLight": "Contraste sur la page claire",
+      "failDark": "Contraste sur la page sombre",
+      "seenRatio": "{{ratio}}:1",
+      "minRatio": "Au moins {{min}}:1",
+      "why": "Le texte et les boutons de cette couleur doivent rester lisibles.",
       "nearest": "Couleur la plus proche qui réussit : {{near}} ({{ratio}}:1).",
       "use": "Utiliser {{near}}"
     },

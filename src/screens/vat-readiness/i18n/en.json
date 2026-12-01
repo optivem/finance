@@ -34,6 +34,7 @@
   "check": "Check",
   "lowWarn": "Confidence below 70%: check the document before deciding.",
   "effect": "Effect on draft",
+  "cmp": "SEF vs our ledger (net / VAT)",
   "effIn": "input VAT",
   "effOut": "output VAT",
   "effNone": "no effect on the figures",

@@ -69,10 +69,8 @@
   "check": {
     "type": "No document type chosen.",
     "client": "No client chosen.",
-    "pib": "The PIB is not valid.",
+    "pib": "The PIB does not have 9 digits.",
     "text": "The message to the client is empty or too long.",
-    "seen": "Seen",
-    "expected": "Expected",
     "nothing": "(nothing chosen)",
     "noClient": "(not recognised, nothing chosen)",
     "digits_one": "{{count}} digit",

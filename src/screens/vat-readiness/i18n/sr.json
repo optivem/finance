@@ -34,6 +34,7 @@
   "check": "Za proveru",
   "lowWarn": "Pouzdanost ispod 70%: pre odluke proveriti dokument.",
   "effect": "Uticaj na nacrt",
+  "cmp": "SEF naspram naše glavne knjige (osnovica / PDV)",
   "effIn": "prethodni PDV",
   "effOut": "obračunati PDV",
   "effNone": "bez uticaja na iznose",

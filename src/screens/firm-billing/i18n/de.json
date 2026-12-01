@@ -92,10 +92,7 @@
     "amount_range": "Der Betrag liegt außerhalb des erlaubten Bereichs.",
     "amountExpected": "Ein Betrag in RSD ohne MwSt., von 1 bis {{max}}, nur Ziffern, zum Beispiel {{example}}.",
     "reasonShort": "Die Begründung ist zu kurz ({{len}} Zeichen, mindestens {{min}}).",
-    "reasonExpected": "Mindestens {{min}} Zeichen, die den Grund nennen, zum Beispiel „Mit dem Inhaber vereinbarter Rabatt für die Nebensaison“.",
-    "seen": "Ihre Eingabe",
-    "expected": "Erwartet",
-    "nothing": "(nichts)"
+    "reasonExpected": "Mindestens {{min}} Zeichen, die den Grund nennen, zum Beispiel „Mit dem Inhaber vereinbarter Rabatt für die Nebensaison“."
   },
   "pv": {
     "to": "Rechnung an {{name}}",

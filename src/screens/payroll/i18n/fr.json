@@ -49,8 +49,6 @@
     "netChange": "Net modifié de plus de 15 %",
     "minWage": "Sous le salaire minimum"
   },
-  "seenL": "Constaté",
-  "expectedL": "Attendu",
   "seenNone": "rien : le client n'a pas envoyé la feuille d'heures",
   "seen": {
     "missingHours": "{{n}} h de travail et de maladie",

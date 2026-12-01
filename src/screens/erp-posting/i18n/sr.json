@@ -72,6 +72,7 @@
   "exportInstead": "nema knjiženja u sistem: umesto toga izvoz datoteke",
   "reasonLabel": "Razlog odbijanja",
   "reasonErr": "Razlog ima {{len}} znakova; potrebno je najmanje {{min}}.",
+  "reasonExp": "Najmanje {{min}} znakova (sada {{len}}).",
   "rejectSave": "Odbij nalog",
   "approve": "Odobri",
   "noneToApprove": "Ništa ne čeka odobrenje",

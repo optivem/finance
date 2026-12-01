@@ -418,5 +418,6 @@
       "5570": "Payment transaction fees"
     }
   },
-  "raiTitle": "Responsible use of AI"
+  "raiTitle": "Responsible use of AI",
+  "cmpPaid": "Paid against the open invoice (RSD)"
 }

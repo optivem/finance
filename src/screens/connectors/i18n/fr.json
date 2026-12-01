@@ -324,6 +324,10 @@
     "empty": "vide",
     "what": "Ce qui s'est passé",
     "fix": "Correction proposée",
+    "expected": {
+      "map": "Un code associé à l'un des nôtres dans le hub de correspondance des codes",
+      "supplier": "Un numéro fiscal de la liste des fournisseurs du client"
+    },
     "kind": {
       "account": "Compte inconnu",
       "vat": "Code de TVA inconnu",

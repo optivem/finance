@@ -11,6 +11,7 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
+import { ValidationIssue, type IssueSource } from "@/module-template/ValidationIssue";
 import { api } from "@/lib/api";
 import type { BankAccountDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -74,31 +75,19 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
   };
 
   // ---- Messages: the value seen and what was expected (#108) ----
-  const accMsg = (a: AccountProblem, seen: string, id: string) => {
+  const accMsg = (a: AccountProblem, seen: string, id: string, source: IssueSource) => {
     const p = { seen, n: "n" in a ? a.n : 0, exp: "exp" in a ? a.exp : "", bad: "bad" in a ? a.bad : "", cc: "cc" in a ? a.cc : "", got: "seen" in a ? a.seen : "" };
-    return (
-      <div className="bc-check" role="alert" id={id}>
-        <p><b>{t(`acc.${a.code}`, p)}</b></p>
-        <dl>
-          <dt>{t("check.seen")}</dt><dd className={seen ? "mono" : "muted"}>{seen || t("check.nothing")}</dd>
-          <dt>{t("check.expected")}</dt><dd>{t(`accExp.${a.code}`, p)}</dd>
-        </dl>
-      </div>
-    );
+    return <ValidationIssue id={id} alert issue={`acc_${a.code}`} field={t(`acc.${a.code}`, p)} seen={seen} expected={t(`accExp.${a.code}`, p)} source={source} />;
   };
   const problemBox = (r: Row, f: Form) => f.problems && (
-    <div className="bc-check" role="alert" id={`err-${r.c.id}`}>
+    <div className="bc-problems" role="alert" id={`err-${r.c.id}`}>
       {f.problems.map((p) => {
         const v = { seen: p.seen, n: p.n ?? 0, exp: p.exp ?? "", bad: p.bad ?? "", acc: showRaw(r.c.neu), got: p.seen.slice(-2), cc: p.seen.slice(0, 2) };
         const key = p.field === "readBack" && p.code !== "empty" && p.code !== "differs" ? `acc.${p.code}` : `p.${p.field}_${p.code}`;
         const ekey = p.field === "readBack" && p.code !== "empty" && p.code !== "differs" ? `accExp.${p.code}` : `e.${p.field}_${p.code}`;
         return (
           <div key={p.field + p.code} data-problem={`${p.field}_${p.code}`}>
-            <p><b>{t(key, v)}</b></p>
-            <dl>
-              <dt>{t("check.seen")}</dt><dd className={p.seen ? "mono" : "muted"}>{p.seen || t("check.nothing")}</dd>
-              <dt>{t("check.expected")}</dt><dd>{t(ekey, v)}</dd>
-            </dl>
+            <ValidationIssue issue={`${p.field}_${p.code}`} field={t(key, v)} seen={p.seen} expected={t(ekey, v)} source="user" mono={p.field !== "spokenTo"} />
           </div>
         );
       })}
@@ -143,7 +132,7 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
           {accountLine(t("oldAccount"), c.old)}
           {accountLine(t("newAccount"), c.neu, !check.format.ok)}
         </dl>
-        {!check.format.ok && accMsg(check.format, c.neu, fid("fmt"))}
+        {!check.format.ok && accMsg(check.format, c.neu, fid("fmt"), "erp")}
         {resultText(r)}
         {check.result !== "match" && check.format.ok && (
           <p className="small muted">{t("registered", { name: tx(reg.name) })} <span className="mono">{reg.accounts.map(showAccount).join(" · ")}</span></p>
@@ -235,7 +224,7 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
         <label htmlFor="bc-probe">{t("probeLabel")}
           <input id="bc-probe" value={probe} autoComplete="off" placeholder="265-1040310000123-77" data-probe onChange={(e) => setProbe(e.target.value)} aria-invalid={!!probeRes && !probeRes.ok} />
         </label>
-        {probeRes && !probeRes.ok && accMsg(probeRes, probe.trim(), "probe-err")}
+        {probeRes && !probeRes.ok && accMsg(probeRes, probe.trim(), "probe-err", "user")}
         {probeRes?.ok && (
           <div className="bc-ok" role="status" data-probe-ok>
             <p><b>{t(`probe.${probeRes.kind}`)}</b></p>

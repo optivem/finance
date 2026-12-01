@@ -72,6 +72,7 @@
   "exportInstead": "pas de comptabilisation directe : exporter un fichier à la place",
   "reasonLabel": "Motif du rejet",
   "reasonErr": "Le motif compte {{len}} caractères ; il en faut au moins {{min}}.",
+  "reasonExp": "Au moins {{min}} caractères ({{len}} actuellement).",
   "rejectSave": "Rejeter l'écriture",
   "approve": "Approuver",
   "noneToApprove": "Rien en attente d'approbation",

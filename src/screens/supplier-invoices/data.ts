@@ -25,14 +25,16 @@ export const SAMPLES: Sample[] = [
 ];
 
 /** The checked invoices (a sample with the exceptions). pib null = foreign supplier, sef null = not applicable, cur = currency other than RSD. */
-export interface Checked { id: string; client: ClientId; supplier: string; invoice: string; pib: string | null; net: number; vat: number; cur?: string; sef: boolean | null; dup: boolean; po: "ok" | "fail" | "na" }
+/** What a failed check saw (#108): where the invoice came from, the PIB in master data, the earlier invoice, the PO quantity. */
+export interface CheckFacts { src: "scan" | "pdf" | "sef"; master?: string; dupOf?: { invoice: string; date: string }; qty?: { inv: number; po: number; unit: string; ref: string } }
+export interface Checked { id: string; client: ClientId; supplier: string; invoice: string; pib: string | null; net: number; vat: number; cur?: string; sef: boolean | null; dup: boolean; po: "ok" | "fail" | "na"; facts?: CheckFacts }
 export const CHECKED: Checked[] = [
-  { id: "a1", client: "c3", supplier: "Veletrgovina Banat d.o.o.", invoice: "VB-2026-0871", pib: "106552192", net: 120000, vat: 21600, sef: true, dup: false, po: "na" },
-  { id: "a2", client: "c1", supplier: "Agrohemija Sombor d.o.o.", invoice: "F1043", pib: "110483720", net: 70000, vat: 14000, sef: true, dup: true, po: "na" },
-  { id: "a3", client: "c5", supplier: "Betonjerka Srem d.o.o.", invoice: "BS-5521", pib: "103995812", net: 360000, vat: 72000, sef: false, dup: false, po: "ok" },
-  { id: "a4", client: "c2", supplier: "Lab Oprema d.o.o.", invoice: "LO-11-2026-36", pib: "108284938", net: 49500, vat: 9900, sef: true, dup: false, po: "ok" },
+  { id: "a1", client: "c3", supplier: "Veletrgovina Banat d.o.o.", invoice: "VB-2026-0871", pib: "106552192", net: 120000, vat: 21600, sef: true, dup: false, po: "na", facts: { src: "sef" } },
+  { id: "a2", client: "c1", supplier: "Agrohemija Sombor d.o.o.", invoice: "F1043", pib: "110483720", net: 70000, vat: 14000, sef: true, dup: true, po: "na", facts: { src: "sef", dupOf: { invoice: "F-1043", date: "12.11.2026" } } },
+  { id: "a3", client: "c5", supplier: "Betonjerka Srem d.o.o.", invoice: "BS-5521", pib: "103995812", net: 360000, vat: 72000, sef: false, dup: false, po: "ok", facts: { src: "pdf" } },
+  { id: "a4", client: "c2", supplier: "Lab Oprema d.o.o.", invoice: "LO-11-2026-36", pib: "108284938", net: 49500, vat: 9900, sef: true, dup: false, po: "ok", facts: { src: "scan", master: "108264938" } },
   { id: "a5", client: "c6", supplier: "Labortechnik Weber GmbH", invoice: "2026-4418", pib: null, net: 3850, vat: 0, cur: "EUR", sef: null, dup: false, po: "ok" },
-  { id: "a6", client: "c5", supplier: "Armatura Kragujevac d.o.o.", invoice: "AK-778", pib: "111720469", net: 180000, vat: 36000, sef: true, dup: false, po: "fail" },
+  { id: "a6", client: "c5", supplier: "Armatura Kragujevac d.o.o.", invoice: "AK-778", pib: "111720469", net: 180000, vat: 36000, sef: true, dup: false, po: "fail", facts: { src: "sef", qty: { inv: 120, po: 100, unit: "t", ref: "NAR-311" } } },
   { id: "o1", client: "c4", supplier: "Elektro Servis Niš d.o.o.", invoice: "ES-2026-1190", pib: "104827356", net: 45000, vat: 9000, sef: true, dup: false, po: "na" },
   { id: "o2", client: "c2", supplier: "Medicinski Materijal d.o.o.", invoice: "MM-9921", pib: "109173645", net: 120000, vat: 24000, sef: true, dup: false, po: "ok" },
   { id: "o3", client: "c6", supplier: "Kancelarija Plus d.o.o.", invoice: "KP-3307", pib: "105637181", net: 28500, vat: 5700, sef: true, dup: false, po: "na" },

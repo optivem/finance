@@ -71,10 +71,8 @@
   "check": {
     "type": "Vrsta dokumenta nije izabrana.",
     "client": "Klijent nije izabran.",
-    "pib": "PIB nije ispravan.",
+    "pib": "PIB nema 9 cifara.",
     "text": "Poruka klijentu je prazna ili preduga.",
-    "seen": "Uneto",
-    "expected": "Očekivano",
     "nothing": "(ništa nije izabrano)",
     "noClient": "(nije prepoznat, ništa nije izabrano)",
     "digits_one": "{{count}} cifra",

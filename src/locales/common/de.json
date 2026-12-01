@@ -282,9 +282,34 @@
       "sef": "SEF",
       "group": "Konzernkontenplan"
     },
-    "missing": "Unser {{type}} [1] bei [3] hat keinen Wert für [2]. Gesehen: keine Zuordnung. Erwartet einer von: [4].",
-    "missingAny": "Unser {{type}} [1] bei [3] hat keinen Wert für [2]. Gesehen: keine Zuordnung. Erwartet: ein Code aus [2].",
+    "missing": "Unser {{type}} [1] bei [3] hat keinen Wert für [2].",
+    "expAny": "Ein Code aus [1]",
     "fix": "Im Zuordnungs-Hub zuordnen",
     "blocked": "Das Erzeugen ist gesperrt, bis jedes Feld zugeordnet ist."
+  },
+  "validation": {
+    "seen": "Gesehen",
+    "expected": "Erwartet",
+    "reason": "Warum",
+    "fix": "Korrektur",
+    "apply": "Korrektur übernehmen",
+    "nothing": "nichts (leer)",
+    "from": "aus {{src}}",
+    "difference": "Differenz",
+    "same": "gleich",
+    "src": {
+      "scan": "dem gescannten Beleg",
+      "pdf": "dem PDF",
+      "sef": "SEF",
+      "erp": "dem ERP des Mandanten",
+      "ledger": "unserem Hauptbuch",
+      "bank": "der Bankdatei",
+      "register": "dem Handelsregister",
+      "user": "Ihrer Eingabe",
+      "import": "der Importdatei",
+      "po": "der Bestellung",
+      "master": "den Lieferantenstammdaten",
+      "rule": "dem Regelwerk"
+    }
   }
 }

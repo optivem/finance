@@ -282,9 +282,34 @@
       "sef": "SEF",
       "group": "Group chart"
     },
-    "missing": "Our {{type}} [1] for [3] has no [2] value. Seen: no mapping. Expected one of: [4].",
-    "missingAny": "Our {{type}} [1] for [3] has no [2] value. Seen: no mapping. Expected: a code of [2].",
+    "missing": "Our {{type}} [1] for [3] has no [2] value.",
+    "expAny": "Any code of [1]",
     "fix": "Map it in the code mapping hub",
     "blocked": "Generation is blocked until every field is mapped."
+  },
+  "validation": {
+    "seen": "Seen",
+    "expected": "Expected",
+    "reason": "Why",
+    "fix": "Fix",
+    "apply": "Apply fix",
+    "nothing": "nothing (empty)",
+    "from": "from {{src}}",
+    "difference": "Difference",
+    "same": "same",
+    "src": {
+      "scan": "the scanned document",
+      "pdf": "the PDF",
+      "sef": "SEF",
+      "erp": "the client's ERP",
+      "ledger": "our ledger",
+      "bank": "the bank file",
+      "register": "the business register",
+      "user": "what you typed",
+      "import": "the import file",
+      "po": "the purchase order",
+      "master": "supplier master data",
+      "rule": "the rule set"
+    }
   }
 }

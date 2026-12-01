@@ -329,6 +329,10 @@
     "empty": "prazno",
     "what": "Šta nije uspelo",
     "fix": "Predloženo rešenje",
+    "expected": {
+      "map": "Šifra koja je u centru za mapiranje šifara povezana sa nekom našom",
+      "supplier": "Poreski broj sa spiska dobavljača klijenta"
+    },
     "kind": {
       "account": "Nepoznat konto",
       "vat": "Nepoznata šifra PDV-a",

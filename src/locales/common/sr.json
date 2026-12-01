@@ -282,9 +282,34 @@
       "sef": "SEF",
       "group": "Kontni plan grupe"
     },
-    "missing": "Naša stavka ({{type}}) [1] kod klijenta [3] nema vrednost za [2]. Viđeno: nema preslikavanja. Očekuje se jedno od: [4].",
-    "missingAny": "Naša stavka ({{type}}) [1] kod klijenta [3] nema vrednost za [2]. Viđeno: nema preslikavanja. Očekuje se: šifra iz [2].",
+    "missing": "Naša stavka ({{type}}) [1] kod klijenta [3] nema vrednost za [2].",
+    "expAny": "Šifra iz [1]",
     "fix": "Preslikajte u centru preslikavanja",
     "blocked": "Pravljenje dokumenta je blokirano dok svako polje ne bude preslikano."
+  },
+  "validation": {
+    "seen": "Viđeno",
+    "expected": "Očekivano",
+    "reason": "Zašto",
+    "fix": "Ispravka",
+    "apply": "Primeni ispravku",
+    "nothing": "ništa (prazno)",
+    "from": "izvor: {{src}}",
+    "difference": "Razlika",
+    "same": "isto",
+    "src": {
+      "scan": "skenirani dokument",
+      "pdf": "PDF",
+      "sef": "SEF",
+      "erp": "ERP klijenta",
+      "ledger": "naša glavna knjiga",
+      "bank": "bankovni fajl",
+      "register": "registar privrednih subjekata",
+      "user": "ono što ste uneli",
+      "import": "fajl uvoza",
+      "po": "narudžbenica",
+      "master": "matični podaci dobavljača",
+      "rule": "skup pravila"
+    }
   }
 }

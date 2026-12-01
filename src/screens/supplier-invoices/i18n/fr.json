@@ -49,6 +49,37 @@
   "rule4": "SEF : une facture nationale existe dans SEF (obligatoire pour déduire la TVA déductible)",
   "rule5": "Bon de commande : la quantité et le prix correspondent à la commande et à la réception des marchandises",
   "passAll": "{{a}} factures sur {{b}} ont passé tous les contrôles. Un échantillon avec les exceptions est affiché.",
+  "fail": {
+    "title": "Pourquoi les exceptions ont échoué",
+    "lead": "Chaque contrôle échoué avec la valeur constatée, la valeur attendue et l'origine de la valeur.",
+    "pib": {
+      "field": "{{inv}} · chiffre de contrôle du numéro fiscal (PIB)",
+      "exp": "Chiffre de contrôle {{d}} pour les huit premiers chiffres (modulo 11)",
+      "why": "Le dernier chiffre est {{got}}, le contrôle donne {{d}} : le scan a sans doute mal lu un chiffre.",
+      "fix": "Utiliser {{pib}} des données fournisseur : nom, adresse et compte bancaire concordent."
+    },
+    "vat": {
+      "field": "{{inv}} · TVA incohérente avec le taux",
+      "exp": "{{v20}} à 20 % ou {{v10}} à 10 % du montant HT {{net}}",
+      "why": "La TVA de la facture ne correspond à aucun taux seul : les lignes sont sans doute à deux taux."
+    },
+    "dup": {
+      "field": "{{inv}} · doublon possible",
+      "diff": "Seul le tiret du numéro ; même fournisseur, montant et date",
+      "why": "{{earlier}} a été comptabilisée le {{date}}. La même facture est arrivée par SEF et par e-mail."
+    },
+    "sef": {
+      "field": "{{inv}} · absente de SEF",
+      "seen": "Aucune facture électronique sous ce numéro",
+      "exp": "Facture électronique {{inv}} dans SEF (le fournisseur est assujetti à la TVA en Serbie)",
+      "why": "Sans la facture électronique dans SEF, la TVA déductible ne peut pas être récupérée."
+    },
+    "po": {
+      "field": "{{inv}} · quantité supérieure au bon de commande",
+      "diff": "+{{n}} {{unit}}",
+      "why": "Le bon de commande {{ref}} couvre {{po}} {{unit}} ; la facture en facture {{inv}} {{unit}}."
+    }
+  },
   "chk": {
     "ok": "✓",
     "fail": "✗",

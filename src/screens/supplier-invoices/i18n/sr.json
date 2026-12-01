@@ -49,6 +49,37 @@
   "rule4": "SEF: domaća faktura postoji u SEF-u (uslov za odbitak prethodnog PDV-a)",
   "rule5": "Narudžbenica: količina i cena odgovaraju narudžbenici i prijemnici",
   "passAll": "{{a}} od {{b}} faktura je prošlo sve provere. Prikazan je uzorak sa izuzecima.",
+  "fail": {
+    "title": "Zašto izuzeci nisu prošli",
+    "lead": "Svaka neuspela provera sa viđenom vrednošću, očekivanom vrednošću i izvorom vrednosti.",
+    "pib": {
+      "field": "{{inv}} · kontrolna cifra PIB-a",
+      "exp": "Kontrolna cifra {{d}} za prvih osam cifara (modul 11)",
+      "why": "Poslednja cifra je {{got}}, provera daje {{d}}, pa je sken verovatno pogrešno pročitao jednu cifru.",
+      "fix": "Koristite {{pib}} iz matičnih podataka dobavljača: naziv, adresa i račun se poklapaju."
+    },
+    "vat": {
+      "field": "{{inv}} · PDV ne odgovara stopi",
+      "exp": "{{v20}} po stopi 20% ili {{v10}} po stopi 10% od osnovice {{net}}",
+      "why": "PDV na računu ne odgovara nijednoj stopi posebno: stavke su verovatno po dve stope."
+    },
+    "dup": {
+      "field": "{{inv}} · mogući duplikat",
+      "diff": "Samo crtica u broju; isti dobavljač, iznos i datum",
+      "why": "{{earlier}} je proknjižen {{date}}. Isti račun je stigao preko SEF-a i elektronskom poštom."
+    },
+    "sef": {
+      "field": "{{inv}} · nije u SEF-u",
+      "seen": "Nema e-fakture sa ovim brojem",
+      "exp": "E-faktura {{inv}} u SEF-u (dobavljač je domaći obveznik PDV-a)",
+      "why": "Bez e-fakture u SEF-u ulazni PDV ne može da se odbije."
+    },
+    "po": {
+      "field": "{{inv}} · količina veća od narudžbenice",
+      "diff": "+{{n}} {{unit}}",
+      "why": "Narudžbenica {{ref}} pokriva {{po}} {{unit}}; račun naplaćuje {{inv}} {{unit}}."
+    }
+  },
   "chk": {
     "ok": "✓",
     "fail": "✗",

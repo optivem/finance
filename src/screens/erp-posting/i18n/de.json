@@ -72,6 +72,7 @@
   "exportInstead": "keine Rückbuchung: stattdessen eine Datei exportieren",
   "reasonLabel": "Grund der Ablehnung",
   "reasonErr": "Der Grund hat {{len}} Zeichen; mindestens {{min}} sind nötig.",
+  "reasonExp": "Mindestens {{min}} Zeichen (jetzt {{len}}).",
   "rejectSave": "Buchung ablehnen",
   "approve": "Freigeben",
   "noneToApprove": "Nichts wartet auf Freigabe",

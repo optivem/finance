@@ -49,8 +49,6 @@
     "netChange": "Nettolohn um mehr als 15% verändert",
     "minWage": "Unter dem Mindestlohn"
   },
-  "seenL": "Gesehen",
-  "expectedL": "Erwartet",
   "seenNone": "nichts: der Mandant hat den Stundenzettel nicht geschickt",
   "seen": {
     "missingHours": "{{n}} h Arbeit und Krankheit",

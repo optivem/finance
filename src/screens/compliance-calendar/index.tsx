@@ -19,6 +19,7 @@ import {
   KINDS, NOTE_MAX, addDays, weekOf, REF_MAX, REF_MIN, bindData, kpis, monthGrid, monthsOf, noteProblem, refExample, refProblem, rows as buildRows,
   type Dec, type Extra, type Kind, type LogRow, type NoteProblem, type RefProblem, type Row,
 } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "compliance-calendar"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -120,17 +121,11 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
       ? e.code === "chars" ? <>{t("check.refChars")} <span className="mono">{e.bad.replace(/ /g, "␣")}</span></> : t(`check.ref_${e.code}`, { n: "n" in e ? e.n : 0 })
       : t(`check.note_${e.code}`, { n: "n" in e ? e.n : 0 });
     return (
-      <div className="cc-check" role="alert" id={`err-${r.d.id}`}>
-        <p><b>{what}</b></p>
-        <dl>
-          <dt>{t("check.seen")}</dt>
-          <dd className={seen ? "mono" : "muted"}>{seen ? `"${seen.length > 60 ? seen.slice(0, 60) + "…" : seen}"` : t("check.nothing")}</dd>
-          <dt>{t("check.expected")}</dt>
-          <dd>{form.mode === "file"
-            ? <>{t("check.refExpected", { min: REF_MIN, max: REF_MAX })} {t("check.example")} <span className="mono">{refExample(r.d)}</span></>
-            : t("check.noteExpected", { max: NOTE_MAX })}</dd>
-        </dl>
-      </div>
+      <ValidationIssue id={`err-${r.d.id}`} alert issue={`${form.mode}_${e.code}`} field={what} source="user" mono={form.mode === "file"}
+        seen={seen ? `"${seen.length > 60 ? seen.slice(0, 60) + "…" : seen}"` : ""}
+        expected={form.mode === "file"
+          ? <>{t("check.refExpected", { min: REF_MIN, max: REF_MAX })} {t("check.example")} <span className="mono">{refExample(r.d)}</span></>
+          : t("check.noteExpected", { max: NOTE_MAX })} />
     );
   };
 

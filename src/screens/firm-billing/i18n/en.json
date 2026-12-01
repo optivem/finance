@@ -92,10 +92,7 @@
     "amount_range": "The amount is outside the allowed range.",
     "amountExpected": "An amount in RSD without VAT, from 1 to {{max}}, digits only, for example {{example}}.",
     "reasonShort": "The reason is too short ({{len}} characters, at least {{min}}).",
-    "reasonExpected": "At least {{min}} characters saying why, for example \"Discount agreed with the owner for the slow season\".",
-    "seen": "You entered",
-    "expected": "Expected",
-    "nothing": "(nothing)"
+    "reasonExpected": "At least {{min}} characters saying why, for example \"Discount agreed with the owner for the slow season\"."
   },
   "pv": {
     "to": "Invoice to {{name}}",

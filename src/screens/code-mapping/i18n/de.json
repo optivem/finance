@@ -48,17 +48,29 @@
   "dirLabel": "Richtung",
   "empty": "leer",
   "anyCode": "ein Code aus deren System",
-  "err": {
-    "empty": "Gesehen: [1]. Erwartet einer von: [2].",
-    "notAllowed": "Gesehen: [1], das dieses System nicht kennt. Erwartet einer von: [2].",
-    "pib": "Gesehen: [1]. Erwartet eine Steuernummer (PIB) mit 9 Ziffern, zum Beispiel [2]."
+  "errF": {
+    "empty": "Kein Code eingegeben",
+    "notAllowed": "Code in diesem System unbekannt",
+    "pib": "Format der Steuernummer (PIB)"
   },
-  "acctErr": {
-    "format": "Gesehen: [1]. Erwartet ein inländisches Konto mit 3 + 13 + 2 Ziffern, zum Beispiel [2], oder eine IBAN.",
-    "control": "Gesehene Kontrollzahl: [1]. Erwartet nach der Modulo-97-Prüfung: [2].",
-    "country": "Gesehener Ländercode: [1]. Erwartet: [2], ein serbisches Konto.",
-    "length": "Gesehene Länge: [1] Zeichen. Erwartet: [2] Zeichen.",
-    "check": "Gesehene IBAN-Prüfziffern: [1]. Erwartet nach der Modulo-97-Prüfung: [2]."
+  "errE": {
+    "empty": "Einer von: [1]",
+    "notAllowed": "Einer von: [1]",
+    "pib": "9 Ziffern, zum Beispiel [1]"
+  },
+  "acctF": {
+    "format": "Format der Kontonummer",
+    "control": "Kontrollzahl (Modulo 97)",
+    "country": "IBAN-Ländercode",
+    "length": "IBAN-Länge",
+    "check": "IBAN-Prüfziffern (Modulo 97)"
+  },
+  "acctE": {
+    "format": "Ein inländisches Konto mit 3 + 13 + 2 Ziffern, zum Beispiel [1], oder eine IBAN",
+    "control": "[1], berechnet nach der Modulo-97-Prüfung",
+    "country": "[1], ein serbisches Konto",
+    "length": "[1] Zeichen",
+    "check": "[1], berechnet nach der Modulo-97-Prüfung"
   },
   "remapWarn": "Das Speichern ordnet {{n}} bereits mit dieser Zuordnung importierte Datensätze neu zu.",
   "save": "Zuordnung speichern",

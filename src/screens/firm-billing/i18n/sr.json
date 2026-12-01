@@ -94,10 +94,7 @@
     "amount_range": "Iznos je van dozvoljenog raspona.",
     "amountExpected": "Iznos u RSD bez PDV-a, od 1 do {{max}}, samo cifre, na primer {{example}}.",
     "reasonShort": "Razlog je prekratak ({{len}} znakova, najmanje {{min}}).",
-    "reasonExpected": "Najmanje {{min}} znakova koji kažu zašto, na primer „Popust dogovoren sa vlasnikom za van sezone”.",
-    "seen": "Uneli ste",
-    "expected": "Očekivano",
-    "nothing": "(ništa)"
+    "reasonExpected": "Najmanje {{min}} znakova koji kažu zašto, na primer „Popust dogovoren sa vlasnikom za van sezone”."
   },
   "pv": {
     "to": "Račun za {{name}}",

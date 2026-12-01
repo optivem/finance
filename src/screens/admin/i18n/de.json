@@ -395,8 +395,11 @@
       "sample": "Beispieltext",
       "button": "Schaltfläche",
       "ok": "{{ratio}}:1 zur Seite und zu den Karten, mindestens {{min}}:1 nötig: bestanden.",
-      "failLight": "Erhalten: {{seen}} ergibt {{ratio}}:1 zur hellen Seite. Erwartet: mindestens {{min}}:1, damit Text und Schaltflächen lesbar bleiben.",
-      "failDark": "Erhalten: {{seen}} ergibt {{ratio}}:1 zur dunklen Seite. Erwartet: mindestens {{min}}:1, damit Text und Schaltflächen lesbar bleiben.",
+      "failLight": "Kontrast zur hellen Seite",
+      "failDark": "Kontrast zur dunklen Seite",
+      "seenRatio": "{{ratio}}:1",
+      "minRatio": "Mindestens {{min}}:1",
+      "why": "Text und Schaltflächen in dieser Farbe müssen lesbar bleiben.",
       "nearest": "Nächste Farbe, die besteht: {{near}} ({{ratio}}:1).",
       "use": "{{near}} verwenden"
     },

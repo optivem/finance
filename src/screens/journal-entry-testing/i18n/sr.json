@@ -99,6 +99,7 @@
   "noteLabel": "Napomena uz nalaz",
   "notePh": "Šta nije u redu i ko preuzima",
   "noteErr": "Prvo upišite kratku napomenu.",
+  "noteExp": "Kratka napomena, od 1 do 160 znakova.",
   "reasonLabel": "Razlog razrešenja",
   "clearReasons": [
     "Vlasnik je pismeno odobrio",

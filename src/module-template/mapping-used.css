@@ -15,7 +15,7 @@
 .mu-rule { grid-column: 2; color: var(--t-muted); font-size: 12px; }
 .mu-item.mu-miss .mu-pair { color: var(--t-danger); }
 .mu-bad { color: var(--t-danger); font-weight: 600; }
-.mu-block { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--t-danger); background: var(--t-danger-bg); border-radius: 0 8px 8px 0; font-size: 14px; overflow-wrap: anywhere; }
+.mu-block { margin: 10px 0 0; }
 .mu-block a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
 .mu-name { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
 @media (max-width: 480px) {

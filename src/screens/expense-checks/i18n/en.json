@@ -103,6 +103,7 @@
   "noteLabel": "Note for the employee",
   "notePh": "What to correct or add",
   "noteErr": "Write a short note first.",
+  "noteExp": "A short note, 1 to 160 characters.",
   "reasonLabel": "Reason for accepting",
   "acceptReasons": [
     "Approved in writing by the manager",
@@ -114,8 +115,10 @@
   "catLabel": "Category",
   "catPh": "Choose a category",
   "catErr": "Choose a category first.",
+  "catExp": "One of: {{list}}.",
   "noteDiffLabel": "Note (needed when you change the AI suggestion)",
   "noteDiffErr": "Write a short note to explain why you decided differently.",
+  "noteDiffExp": "A short note on why you chose differently from the AI (1 to 160 characters).",
   "save": "Save decision",
   "tReturned": "Returned",
   "tAccepted": "Accepted",

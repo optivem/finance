@@ -37,11 +37,7 @@
 .fb .fb-form input, .fb .fb-form textarea { font: inherit; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; max-width: 100%; box-sizing: border-box; }
 .fb .fb-form [aria-invalid="true"] { border-color: var(--t-danger); }
 .fb .fb-form p { margin: 0; }
-.fb .fb-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); display: grid; gap: 8px; }
-.fb .fb-check p { margin: 0 0 4px; color: var(--t-danger); }
-.fb .fb-check dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
-.fb .fb-check dt { color: var(--t-muted); }
-.fb .fb-check dd { margin: 0; overflow-wrap: anywhere; }
+.fb .fb-check { margin-top: 8px; }
 
 /* Invoice preview */
 .fb .fb-preview { border: 1px dashed var(--t-border); border-radius: var(--t-radius-btn); padding: 12px; background: var(--t-bg); min-width: 0; }

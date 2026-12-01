@@ -119,9 +119,6 @@
     "ref_long": "Le numéro de dépôt est trop long ({{n}} caractères).",
     "note_empty": "La note est vide.",
     "note_long": "La note est trop longue ({{n}} caractères).",
-    "seen": "Saisi",
-    "nothing": "(rien de saisi)",
-    "expected": "Attendu",
     "refExpected": "{{min}} à {{max}} caractères : lettres, chiffres, « - », « / » ou « . ».",
     "example": "Exemple :",
     "noteExpected": "1 à {{max}} caractères."

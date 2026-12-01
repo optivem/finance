@@ -34,6 +34,7 @@
   "check": "Prüfen",
   "lowWarn": "Konfidenz unter 70%: Prüfen Sie den Beleg, bevor Sie entscheiden.",
   "effect": "Auswirkung auf den Entwurf",
+  "cmp": "SEF gegen unser Hauptbuch (netto / USt)",
   "effIn": "Vorsteuer",
   "effOut": "Umsatzsteuer",
   "effNone": "keine Auswirkung auf die Zahlen",

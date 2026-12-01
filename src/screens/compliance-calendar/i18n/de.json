@@ -119,9 +119,6 @@
     "ref_long": "Die Übermittlungsnummer ist zu lang ({{n}} Zeichen).",
     "note_empty": "Die Notiz ist leer.",
     "note_long": "Die Notiz ist zu lang ({{n}} Zeichen).",
-    "seen": "Eingegeben",
-    "nothing": "(nichts eingegeben)",
-    "expected": "Erwartet",
     "refExpected": "{{min}} bis {{max}} Zeichen: Buchstaben, Ziffern, „-“, „/“ oder „.“.",
     "example": "Beispiel:",
     "noteExpected": "1 bis {{max}} Zeichen."

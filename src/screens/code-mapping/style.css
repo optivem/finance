@@ -44,7 +44,7 @@
 .cm .cm-suggest p { margin: 0; }
 .cm .cm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .cm .cm-btn { min-height: 44px; }
-.cm .cm-err { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--t-danger); background: var(--t-danger-bg); border-radius: 0 8px 8px 0; font-size: 14px; overflow-wrap: anywhere; }
+.cm [data-problem], .cm #cm-acct-res .vi { margin-top: 8px; }
 .cm .cm-warn { color: var(--t-warn); font-weight: 600; margin: 8px 0 0; }
 .cm .cm-flash { min-height: 1em; margin: 8px 0 0; color: var(--t-success); font-weight: 600; }
 .cm .cm-imp .ai-line { overflow-wrap: anywhere; }

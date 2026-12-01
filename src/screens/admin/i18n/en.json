@@ -395,8 +395,11 @@
       "sample": "Sample text",
       "button": "Button",
       "ok": "{{ratio}}:1 against the page and the cards, at least {{min}}:1 needed: passes.",
-      "failLight": "Seen: {{seen}} gives {{ratio}}:1 against the light page. Expected: at least {{min}}:1, so that text and buttons stay readable.",
-      "failDark": "Seen: {{seen}} gives {{ratio}}:1 against the dark page. Expected: at least {{min}}:1, so that text and buttons stay readable.",
+      "failLight": "Contrast on the light page",
+      "failDark": "Contrast on the dark page",
+      "seenRatio": "{{ratio}}:1",
+      "minRatio": "At least {{min}}:1",
+      "why": "Text and buttons in this colour must stay readable.",
       "nearest": "Nearest colour that passes: {{near}} ({{ratio}}:1).",
       "use": "Use {{near}}"
     },

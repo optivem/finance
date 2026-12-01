@@ -49,8 +49,6 @@
     "netChange": "Net pay changed by more than 15%",
     "minWage": "Below the minimum wage"
   },
-  "seenL": "Seen",
-  "expectedL": "Expected",
   "seenNone": "nothing: the client has not sent the timesheet",
   "seen": {
     "missingHours": "{{n}} h worked and sick leave",

@@ -56,7 +56,8 @@ export const ERP_PREVIEW: { doc: string; customer: string; invoice: string; amou
   { doc: "1800004702", customer: "10230 Agro Nova Šabac", invoice: "2026-0640", amount: 54000, due: "26.11." },
 ];
 
-export interface AiItem { id: string; conf: number; payer: string; amount: number; target: string; flag?: boolean }
+/** `open`: the open invoice amount in RSD where the payment differs from it (shown bank vs ledger, #108). */
+export interface AiItem { id: string; conf: number; payer: string; amount: number; target: string; flag?: boolean; open?: number }
 export const AI: AiItem[] = [
   { id: "a1", conf: 96, payer: "Mlekara Sunce d.o.o.", amount: 120000, target: "2026-0451 (240.000,00)" },
   { id: "a2", conf: 93, payer: "Elektro Vat d.o.o.", amount: 87450, target: "2026-0871" },
@@ -65,7 +66,7 @@ export const AI: AiItem[] = [
   { id: "a5", conf: 88, payer: "Vinarija Fruška (EUR)", amount: 290580, target: "2026-0702 (EUR 2.500,00)" },
   { id: "a6", conf: 84, payer: "Agro Nova Holding", amount: 54000, target: "2026-0640 (Agro Nova Šabac)" },
   { id: "a7", conf: 79, payer: "Medic Line d.o.o.", amount: 64800, target: "—", flag: true },
-  { id: "a8", conf: 62, payer: "Tekstil Morava a.d.", amount: 45000, target: "2026-0655 (54.000,00)", flag: true },
+  { id: "a8", conf: 62, payer: "Tekstil Morava a.d.", amount: 45000, target: "2026-0655 (54.000,00)", flag: true, open: 54000 },
 ];
 
 export interface Manual { payer: string; amount: number; ref: string }

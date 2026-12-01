@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
@@ -21,8 +21,9 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { InvoiceDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
-import type { AiItem } from "./data";
-import { checks, EUR_RSD } from "./logic";
+import type { AiItem, Checked } from "./data";
+import { checks, EUR_RSD, pibCheckDigit } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { AllClear, BulkBar, changeText, DecisionButtons, Privacy, RoleBar, sysRow, sysText } from "./queue/parts";
 import { reason as reasonOf, useRole } from "./queue/roles";
 import { q } from "./queue/text";
@@ -188,6 +189,30 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     );
   };
 
+  // ---- The failed checks of one invoice: the value seen and what was expected (#108) ----
+  const failIssues = (r: Checked) => {
+    const k = checks(r), f = r.facts, inv = r.invoice, out: ReactNode[] = [];
+    if (!f) return out;
+    if (k.pib === "fail" && r.pib) {
+      const d = pibCheckDigit(r.pib);
+      out.push(<ValidationIssue key={`${r.id}-pib`} issue="pib_check" source={f.src} field={t("fail.pib.field", { inv })} seen={r.pib}
+        expected={t("fail.pib.exp", { d })} reason={t("fail.pib.why", { got: r.pib[8], d })} fix={f.master ? { text: t("fail.pib.fix", { pib: f.master }) } : undefined} />);
+    }
+    if (k.vat === "fail") out.push(<ValidationIssue key={`${r.id}-vat`} issue="vat_rate" source={f.src} field={t("fail.vat.field", { inv })} seen={`${money(r.vat)} ${cur(r)}`}
+      expected={t("fail.vat.exp", { v20: `${money(r.net * 0.2)} ${cur(r)}`, v10: `${money(r.net * 0.1)} ${cur(r)}`, net: `${money(r.net)} ${cur(r)}` })} reason={t("fail.vat.why")} />);
+    if (k.dup === "fail" && f.dupOf) out.push(<ValidationIssue key={`${r.id}-dup`} issue="duplicate" field={t("fail.dup.field", { inv })}
+      compare={{ a: { source: f.src, value: inv }, b: { source: "ledger", value: f.dupOf.invoice }, diff: t("fail.dup.diff") }} reason={t("fail.dup.why", { earlier: f.dupOf.invoice, date: f.dupOf.date })} />);
+    if (k.sef === "fail") out.push(<ValidationIssue key={`${r.id}-sef`} issue="sef_missing" source="sef" mono={false} field={t("fail.sef.field", { inv })} seen={t("fail.sef.seen")}
+      expected={t("fail.sef.exp", { inv })} reason={t("fail.sef.why")} />);
+    if (k.po === "fail" && f.qty) {
+      const q = f.qty;
+      out.push(<ValidationIssue key={`${r.id}-po`} issue="po_qty" field={t("fail.po.field", { inv })}
+        compare={{ a: { source: f.src, value: `${q.inv} ${q.unit}` }, b: { source: "po", value: `${q.po} ${q.unit}` }, diff: t("fail.po.diff", { n: q.inv - q.po, unit: q.unit }) }}
+        reason={t("fail.po.why", { ref: q.ref, po: q.po, inv: q.inv, unit: q.unit })} />);
+    }
+    return out;
+  };
+
   // ---- Step 2: checks ----
   const checksStep = () => {
     const mark = (v: string) => <span className={`chk ${v}`}>{t(`chk.${v}`)}</span>;
@@ -210,6 +235,11 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
             })}
           />
           <p className="muted small">{t("passAll", { a: AUTO, b: ALL })}</p>
+        </div>
+        <div className="card" data-failed-checks>
+          <h3>{t("fail.title")}</h3>
+          <p className="small muted">{t("fail.lead")}</p>
+          {CHECKED.flatMap((r) => failIssues(r))}
         </div>
         <Actions back={1} next={3} />
       </>

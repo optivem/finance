@@ -121,11 +121,6 @@
   "blockReason": "Reason to block",
   "block": "Block the account",
   "simNote": "Simulated: no call is placed and no payment run is changed. You enter what the call produced; it stays in your browser.",
-  "check": {
-    "seen": "Seen",
-    "nothing": "(nothing entered)",
-    "expected": "Expected"
-  },
   "acc": {
     "empty": "No account number was entered.",
     "chars": "The account number contains characters that are not allowed: {{bad}}",

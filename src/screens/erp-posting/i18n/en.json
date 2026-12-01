@@ -72,6 +72,7 @@
   "exportInstead": "no write-back: export a file instead",
   "reasonLabel": "Reason for rejecting",
   "reasonErr": "The reason has {{len}} characters; at least {{min}} are needed.",
+  "reasonExp": "At least {{min}} characters ({{len}} now).",
   "rejectSave": "Reject entry",
   "approve": "Approve",
   "noneToApprove": "Nothing waiting for approval",

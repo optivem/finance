@@ -48,17 +48,29 @@
   "dirLabel": "Smer",
   "empty": "prazno",
   "anyCode": "šifra iz njihovog sistema",
-  "err": {
-    "empty": "Viđeno: [1]. Očekuje se jedno od: [2].",
-    "notAllowed": "Viđeno: [1], a toga nema u ovom sistemu. Očekuje se jedno od: [2].",
-    "pib": "Viđeno: [1]. Očekuje se PIB od 9 cifara, na primer [2]."
+  "errF": {
+    "empty": "Šifra nije uneta",
+    "notAllowed": "Šifra ne postoji u ovom sistemu",
+    "pib": "Format PIB-a"
   },
-  "acctErr": {
-    "format": "Viđeno: [1]. Očekuje se domaći račun od 3 + 13 + 2 cifre, na primer [2], ili IBAN.",
-    "control": "Viđen kontrolni broj: [1]. Po proveri modulom 97 očekuje se: [2].",
-    "country": "Viđena oznaka zemlje: [1]. Očekuje se: [2], račun u Srbiji.",
-    "length": "Viđena dužina: [1] znakova. Očekuje se: [2] znakova.",
-    "check": "Viđene kontrolne cifre IBAN-a: [1]. Po proveri modulom 97 očekuje se: [2]."
+  "errE": {
+    "empty": "Jedno od: [1]",
+    "notAllowed": "Jedno od: [1]",
+    "pib": "9 cifara, na primer [1]"
+  },
+  "acctF": {
+    "format": "Format broja računa",
+    "control": "Kontrolni broj (modul 97)",
+    "country": "Oznaka zemlje u IBAN-u",
+    "length": "Dužina IBAN-a",
+    "check": "Kontrolne cifre IBAN-a (modul 97)"
+  },
+  "acctE": {
+    "format": "Domaći račun od 3 + 13 + 2 cifre, na primer [1], ili IBAN",
+    "control": "[1], izračunato proverom modulom 97",
+    "country": "[1], račun u Srbiji",
+    "length": "[1] znakova",
+    "check": "[1], izračunato proverom modulom 97"
   },
   "remapWarn": "Čuvanje ponovo preslikava zapise već uvezene sa ovim preslikavanjem: {{n}}.",
   "save": "Sačuvajte preslikavanje",

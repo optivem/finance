@@ -124,9 +124,6 @@
     "ref_long": "Broj potvrde je predugačak ({{n}} znakova).",
     "note_empty": "Beleška je prazna.",
     "note_long": "Beleška je predugačka ({{n}} znakova).",
-    "seen": "Uneto",
-    "nothing": "(ništa nije uneto)",
-    "expected": "Očekivano",
     "refExpected": "Od {{min}} do {{max}} znakova: slova, cifre, \"-\", \"/\" ili \".\".",
     "example": "Primer:",
     "noteExpected": "Od 1 do {{max}} znakova."

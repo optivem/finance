@@ -98,6 +98,7 @@
   "noteLabel": "Note du constat",
   "notePh": "Ce qui ne va pas et qui assure le suivi",
   "noteErr": "Rédigez d'abord une courte note.",
+  "noteExp": "Une courte note, de 1 à 160 caractères.",
   "reasonLabel": "Motif de la levée",
   "clearReasons": [
     "Approuvée par écrit par l'associé gérant",

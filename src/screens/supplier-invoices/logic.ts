@@ -2,10 +2,13 @@ import type { Checked } from "./data";
 
 /** Serbian tax ID (PIB): 9 digits, ISO 7064 MOD 11,10 check digit. */
 export function pibValid(pib: string): boolean {
-  if (!/^\d{9}$/.test(pib)) return false;
+  return /^\d{9}$/.test(pib) && pibCheckDigit(pib) === +pib[8];
+}
+/** The check digit the first eight digits of a PIB call for (ISO 7064 MOD 11,10). */
+export function pibCheckDigit(pib: string): number {
   let p = 10;
   for (let i = 0; i < 8; i++) { let s = (p + +pib[i]) % 10; if (s === 0) s = 10; p = (2 * s) % 11; }
-  return (11 - p) % 10 === +pib[8];
+  return (11 - p) % 10;
 }
 
 const vatOk = (r: Checked) => [0.2, 0.1].some((rate) => Math.abs(r.net * rate - r.vat) < 0.5);

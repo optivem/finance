@@ -22,6 +22,7 @@ import { api } from "@/lib/api";
 import type { VatDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Diff, Pair } from "./data";
+import { Diff as DiffMark, ValidationIssue } from "@/module-template/ValidationIssue";
 import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, docGap, effectOf, ledN, manualMin, needsRecord, netAll, openOf, ready, recAmount, recBox, recDone, recSummary, recordsOf, rulesOf, sefN, sumKey, totalN, type VatExtra, type VatLog } from "./logic";
 import { Privacy } from "./Privacy";
 import { SourceTrail } from "@/module-template/SourceTrail";
@@ -219,6 +220,15 @@ function Readiness({ dto }: { dto: VatDto }) {
     );
   };
 
+  // SEF against the ledger, side by side with the difference marked (#108); a missing side shows as missing.
+  const cmpIssue = (a: Diff) => {
+    if (a.type === "rc" || a.type === "wp") return null;
+    const side = (p: Pair | null, o: Pair | null) => (p ? <><DiffMark value={money(p[0])} other={o ? money(o[0]) : ""} /> / <DiffMark value={money(p[1])} other={o ? money(o[1]) : ""} /></> : <span className="muted">{t("missing")}</span>);
+    const net = (a.led?.[0] ?? 0) - (a.sef?.[0] ?? 0), vat = (a.led?.[1] ?? 0) - (a.sef?.[1] ?? 0);
+    return <ValidationIssue tone="warn" issue={`cmp_${a.type}`} field={t("cmp")}
+      compare={{ a: { source: "sef", value: side(a.sef, a.led) }, b: { source: "ledger", value: side(a.led, a.sef) }, diff: `${money(net)} / ${money(vat)}` }} />;
+  };
+
   const suggestions = () => (
     <>
       <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
@@ -234,6 +244,7 @@ function Readiness({ dto }: { dto: VatDto }) {
                 <div className="ai-main">
                   <div className="ai-kind">{types(a.type)}{level === "low" && <> <span className="tag warn">⚠ {t("check")}</span></>}</div>
                   <div className="ai-line"><strong>{nm(a.client)}</strong> · {tx(a.party)} · <span className="mono">{a.doc}</span>{a.eur ? ` · ${a.eur} EUR` : ""}</div>
+                  {cmpIssue(a)}
                   <p className="vr-sug"><b>{t("suggestion")}:</b> {t(`diffs.${a.id}.suggestion`)}</p>
                   <p>{t(`diffs.${a.id}.reason`)}</p>
                   <p className="vr-eff"><b>{t("effect")}:</b> {effect(a)}</p>

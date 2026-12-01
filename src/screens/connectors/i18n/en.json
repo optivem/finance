@@ -324,6 +324,10 @@
     "empty": "empty",
     "what": "What went wrong",
     "fix": "Proposed fix",
+    "expected": {
+      "map": "A code that is mapped to one of ours in the code mapping hub",
+      "supplier": "A tax number in the client's supplier list"
+    },
     "kind": {
       "account": "Unknown account",
       "vat": "Unknown VAT code",

@@ -49,6 +49,37 @@
   "rule4": "SEF: a domestic invoice exists in SEF (required to deduct input VAT)",
   "rule5": "Purchase order: quantity and price match the PO and the goods receipt",
   "passAll": "{{a}} of {{b}} invoices passed every check. A sample with the exceptions is shown.",
+  "fail": {
+    "title": "Why the exceptions failed",
+    "lead": "Each failed check with the value seen, what was expected and where the value came from.",
+    "pib": {
+      "field": "{{inv}} · Tax ID (PIB) check digit",
+      "exp": "Check digit {{d}} for the first eight digits (mod 11)",
+      "why": "The last digit is {{got}}, the check computes {{d}}, so the scan most likely misread one digit.",
+      "fix": "Use {{pib}} from supplier master data: name, address and bank account match."
+    },
+    "vat": {
+      "field": "{{inv}} · VAT does not fit the rate",
+      "exp": "{{v20}} at 20% or {{v10}} at 10% of the net {{net}}",
+      "why": "The VAT on the invoice fits neither rate on its own: the lines are probably at two rates."
+    },
+    "dup": {
+      "field": "{{inv}} · possible duplicate",
+      "diff": "Only the dash in the number; same supplier, amount and date",
+      "why": "{{earlier}} was posted on {{date}}. The same invoice arrived through SEF and by email."
+    },
+    "sef": {
+      "field": "{{inv}} · not in SEF",
+      "seen": "No e-invoice with this number",
+      "exp": "E-invoice {{inv}} in SEF (the supplier is a domestic VAT payer)",
+      "why": "Without the e-invoice in SEF, input VAT cannot be deducted."
+    },
+    "po": {
+      "field": "{{inv}} · quantity above the purchase order",
+      "diff": "+{{n}} {{unit}}",
+      "why": "Purchase order {{ref}} covers {{po}} {{unit}}; the invoice bills {{inv}} {{unit}}."
+    }
+  },
   "chk": {
     "ok": "✓",
     "fail": "✗",

@@ -98,6 +98,7 @@
   "noteLabel": "Note for the finding",
   "notePh": "What is wrong and who follows up",
   "noteErr": "Write a short note first.",
+  "noteExp": "A short note, 1 to 160 characters.",
   "reasonLabel": "Reason for clearing",
   "clearReasons": [
     "Approved in writing by the owner",

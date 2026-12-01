@@ -40,11 +40,7 @@
 .di .di-ask { margin-top: 10px; }
 
 /* Check message: what was seen and what was expected (#108) */
-.di .di-check { margin-top: 10px; padding: 8px 12px; border-radius: var(--t-radius-btn); background: var(--t-danger-bg); color: var(--t-ink); font-size: 14px; }
-.di .di-check p { margin: 4px 0; color: var(--t-danger); }
-.di .di-check dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 0 0 6px; }
-.di .di-check dt { font-weight: 600; }
-.di .di-check dd { margin: 0; overflow-wrap: anywhere; }
+.di .di-check { margin-top: 10px; }
 
 @media (max-width: 640px) {
   .di .di-doc { flex-direction: column; }

@@ -17,6 +17,7 @@ import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { Named } from "@/module-template/MappingUsed";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -178,12 +179,12 @@ function Hub({ dto }: { dto: MappingHubDto }) {
     const c = cellOf(book, sel), records = dto.data.RECORDS[sel] ?? 0, used = dto.data.USED_IN[sel] ?? [];
     const waiting = c?.rule === "ai" && (c.conf ?? 0) < CONFIRM_BELOW && isMapped(c);
     const allowed = dto.data.ALLOWED[`${k.target}|${k.type}`];
-    const problemText = (p: EditProblem) => {
+    const problemBox = (p: EditProblem) => {
       if (p.code === "account") {
         const [code, seen, expected] = p.expected.split(":");
-        return <Named text={t(`acctErr.${code}`)} names={[seen || t("empty"), expected]} />;
+        return <ValidationIssue id="cm-err" alert issue={p.code} source="user" field={t(`acctF.${code}`)} seen={seen} expected={<Named text={t(`acctE.${code}`)} names={[expected]} />} />;
       }
-      return <Named text={t(`err.${p.code}`)} names={[p.seen || t("empty"), p.expected || t("anyCode")]} />;
+      return <ValidationIssue id="cm-err" alert issue={p.code} source="user" field={t(`errF.${p.code}`)} seen={p.seen} expected={<Named text={t(`errE.${p.code}`)} names={[p.expected || t("anyCode")]} />} />;
     };
     return (
       <div className="card cm-editor" ref={editorRef} data-editor={sel} tabIndex={-1}>
@@ -217,7 +218,7 @@ function Hub({ dto }: { dto: MappingHubDto }) {
             </select>
           </div>
         </div>
-        {problem && <p id="cm-err" className="cm-err" role="alert" data-problem={problem.code}>{problemText(problem)}</p>}
+        {problem && <div data-problem={problem.code}>{problemBox(problem)}</div>}
         {records > 0 && c?.dir !== "out" && <p className="small cm-warn">{t("remapWarn", { n: nf(records) })}</p>}
         <div className="ai-btns cm-btns">
           <Button variant="primary" className="cm-btn" data-save-cell onClick={saveCell}>{t("save")}</Button>
@@ -384,7 +385,7 @@ function Hub({ dto }: { dto: MappingHubDto }) {
           <div id="cm-acct-res" role="status" aria-live="polite" data-acct-result={res ? (res.ok ? "ok" : res.error.code) : ""}>
             {res && (res.ok ? (
               <dl className="cm-dl"><div><dt>{t("domestic")}</dt><dd><code>{res.domestic}</code></dd></div><div><dt>IBAN</dt><dd><code>{formatIban(res.iban)}</code></dd></div></dl>
-            ) : <p className="cm-err"><Named text={t(`acctErr.${res.error.code}`)} names={[res.error.seen || t("empty"), res.error.expected]} /></p>)}
+            ) : <ValidationIssue issue={`acct_${res.error.code}`} source="user" field={t(`acctF.${res.error.code}`)} seen={res.error.seen} expected={<Named text={t(`acctE.${res.error.code}`)} names={[res.error.expected]} />} />)}
           </div>
         </div>
         <StepActions />

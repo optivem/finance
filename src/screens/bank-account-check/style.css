@@ -23,11 +23,7 @@
 .bc input[aria-invalid="true"] { border-color: var(--t-danger); }
 .bc .bc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .bc .bc-btns .mini { margin: 0; min-height: 44px; }
-.bc .bc-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); display: grid; gap: 8px; }
-.bc .bc-check p { margin: 0 0 6px; color: var(--t-danger); }
-.bc .bc-check dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
-.bc .bc-check dt { color: var(--t-muted); }
-.bc .bc-check dd { margin: 0; overflow-wrap: anywhere; }
+.bc .bc-problems { display: grid; gap: 8px; }
 .bc .bc-ok { border: 1px solid var(--t-success); background: var(--t-success-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; display: grid; gap: 4px; margin-top: 8px; }
 .bc .bc-ok p { margin: 0; overflow-wrap: anywhere; }
 .bc .bc-done { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: var(--t-bg); border-radius: var(--t-radius-btn); padding: 8px 12px; }

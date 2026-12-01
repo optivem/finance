@@ -121,11 +121,6 @@
   "blockReason": "Motif du blocage",
   "block": "Bloquer le compte",
   "simNote": "Simulé : aucun appel n'est passé et aucune campagne de paiement n'est modifiée. Vous saisissez ce que l'appel a donné ; cela reste dans votre navigateur.",
-  "check": {
-    "seen": "Constaté",
-    "nothing": "(rien saisi)",
-    "expected": "Attendu"
-  },
   "acc": {
     "empty": "Aucun numéro de compte n'a été saisi.",
     "chars": "Le numéro de compte contient des caractères non autorisés : {{bad}}",

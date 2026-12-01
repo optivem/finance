@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
 import { hubLink, missingOf, type Theirs, type UsedField } from "@/lib/mapping";
+import { ValidationIssue } from "./ValidationIssue";
 import "./mapping-used.css";
 
 /** A translated text with [1], [2] ... replaced by values kept as they are (codes, product names stay Latin in Serbian). */
@@ -51,10 +52,12 @@ export function MappingUsed({ fields, target, client, frozen, open, nameOf }: {
           ))}
         </ul>
         {miss.map((f) => (
-          <p key={f.key} className="mu-block" role="alert" data-missing={f.key}>
-            <Named text={t(f.expected.length ? "mapping.missing" : "mapping.missingAny", { type: t(`mapping.type.${f.type}`) })} names={[f.ours, target, client, f.expected.join(", ")]} />{" "}
-            <Link to={hubLink(f.entity, f.target, f.type, f.ours)} data-hub-link={f.key}>{t("mapping.fix")} →</Link>
-          </p>
+          <div key={f.key} className="mu-block" role="alert" data-missing={f.key}>
+            <ValidationIssue issue={`mapping_${f.type}`} mono={false} field={<>{t(`mapping.type.${f.type}`)} <span className="mu-name">{f.ours}</span> → {target}</>}
+              seen={t("mapping.notMapped")} expected={f.expected.length ? <span className="mu-name">{f.expected.join(", ")}</span> : <Named text={t("mapping.expAny")} names={[target]} />}
+              reason={<Named text={t("mapping.missing", { type: t(`mapping.type.${f.type}`) })} names={[f.ours, target, client]} />}
+              fix={{ text: <Link to={hubLink(f.entity, f.target, f.type, f.ours)} data-hub-link={f.key}>{t("mapping.fix")} →</Link> }} />
+          </div>
         ))}
         {miss.length > 0 && <p className="small mu-bad" data-blocked>{t("mapping.blocked")}</p>}
       </div>

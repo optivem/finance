@@ -69,10 +69,8 @@
   "check": {
     "type": "Keine Belegart gewählt.",
     "client": "Kein Mandant gewählt.",
-    "pib": "Die PIB ist ungültig.",
+    "pib": "Die PIB hat nicht 9 Ziffern.",
     "text": "Die Nachricht an den Mandanten ist leer oder zu lang.",
-    "seen": "Gesehen",
-    "expected": "Erwartet",
     "nothing": "(nichts gewählt)",
     "noClient": "(nicht erkannt, nichts gewählt)",
     "digits_one": "{{count}} Ziffer",

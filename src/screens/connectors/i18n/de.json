@@ -324,6 +324,10 @@
     "empty": "leer",
     "what": "Was schiefgelaufen ist",
     "fix": "Vorgeschlagene Lösung",
+    "expected": {
+      "map": "Ein Code, der im Code-Mapping-Hub einem unserer Codes zugeordnet ist",
+      "supplier": "Eine Steuernummer aus der Lieferantenliste des Mandanten"
+    },
     "kind": {
       "account": "Unbekanntes Konto",
       "vat": "Unbekannter Mehrwertsteuercode",

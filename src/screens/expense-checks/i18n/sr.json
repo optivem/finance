@@ -104,6 +104,7 @@
   "noteLabel": "Napomena za zaposlenog",
   "notePh": "Šta treba ispraviti ili dodati",
   "noteErr": "Prvo upišite kratku napomenu.",
+  "noteExp": "Kratka napomena, od 1 do 160 znakova.",
   "reasonLabel": "Razlog prihvatanja",
   "acceptReasons": [
     "Pismeno odobrio rukovodilac",
@@ -115,8 +116,10 @@
   "catLabel": "Kategorija",
   "catPh": "Izaberite kategoriju",
   "catErr": "Prvo izaberite kategoriju.",
+  "catExp": "Jedna od: {{list}}.",
   "noteDiffLabel": "Napomena (potrebna kada menjate AI predlog)",
   "noteDiffErr": "Upišite kratku napomenu zašto ste odlučili drugačije.",
+  "noteDiffExp": "Kratka napomena zašto ste izabrali drugačije od AI (od 1 do 160 znakova).",
   "save": "Sačuvaj odluku",
   "tReturned": "Vraćeno",
   "tAccepted": "Prihvaćeno",

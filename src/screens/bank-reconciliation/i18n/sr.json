@@ -418,5 +418,6 @@
       "5570": "Troškovi platnog prometa"
     }
   },
-  "raiTitle": "Odgovorna upotreba AI-ja"
+  "raiTitle": "Odgovorna upotreba AI-ja",
+  "cmpPaid": "Plaćeno naspram otvorene fakture (RSD)"
 }

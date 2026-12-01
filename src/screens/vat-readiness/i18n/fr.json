@@ -34,6 +34,7 @@
   "check": "Vérifier",
   "lowWarn": "Niveau de confiance inférieur à 70 % : vérifiez le document avant de décider.",
   "effect": "Effet sur le projet",
+  "cmp": "SEF contre notre grand livre (HT / TVA)",
   "effIn": "TVA déductible",
   "effOut": "TVA collectée",
   "effNone": "aucun effet sur les chiffres",

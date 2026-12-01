@@ -8,6 +8,7 @@ import { failKey, failStates, TRANSLATED_SYSTEMS, type Connection, type FailedRe
 import { cellKey, cellOf, entityOf, hubLink, useMappingBook, type Book } from "@/lib/mapping";
 import { Button } from "@/components/ui/button";
 import { Named } from "@/module-template/MappingUsed";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./failed.css";
 
 // Failed imports (#99): the list of records that did not fit, shared by the admin page's "Failed records" tab and the
@@ -78,7 +79,8 @@ export function FailedRecords({ records, decisions, list, put, showWho, sysName 
             </div>
             {who && <p className="small muted">{t(`fail.kind.${f.kind}`)} · {stamp(f.at)}</p>}
             {!who && <p className="small muted">{stamp(f.at)}</p>}
-            <p><b>{t("fail.what")}:</b> <Named text={t(reasonKey(f))} names={names(f)} /></p>
+            <ValidationIssue tone={done ? "warn" : "bad"} issue={f.kind} source="import" field={t("fail.what")} seen={f.seen} expected={f.expected ?? t(f.map ? "fail.expected.map" : "fail.expected.supplier")}
+              reason={<Named text={t(reasonKey(f))} names={names(f)} />} />
             <p className="small" data-count={f.count}>{t("fail.count", { count: f.count })}</p>
             {!done && (
               <div className="fr-fix">

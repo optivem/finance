@@ -48,17 +48,29 @@
   "dirLabel": "Sens",
   "empty": "vide",
   "anyCode": "un code de leur système",
-  "err": {
-    "empty": "Constaté : [1]. Attendu l'un de : [2].",
-    "notAllowed": "Constaté : [1], que ce système ne connaît pas. Attendu l'un de : [2].",
-    "pib": "Constaté : [1]. Attendu un numéro fiscal (PIB) de 9 chiffres, par exemple [2]."
+  "errF": {
+    "empty": "Aucun code saisi",
+    "notAllowed": "Code inconnu dans ce système",
+    "pib": "Format du numéro fiscal (PIB)"
   },
-  "acctErr": {
-    "format": "Constaté : [1]. Attendu un compte national de 3 + 13 + 2 chiffres, par exemple [2], ou un IBAN.",
-    "control": "Clé de contrôle constatée : [1]. Attendue selon le modulo 97 : [2].",
-    "country": "Code pays constaté : [1]. Attendu : [2], un compte serbe.",
-    "length": "Longueur constatée : [1] caractères. Attendue : [2] caractères.",
-    "check": "Chiffres de contrôle IBAN constatés : [1]. Attendus selon le modulo 97 : [2]."
+  "errE": {
+    "empty": "L'un de : [1]",
+    "notAllowed": "L'un de : [1]",
+    "pib": "9 chiffres, par exemple [1]"
+  },
+  "acctF": {
+    "format": "Format du numéro de compte",
+    "control": "Clé de contrôle (modulo 97)",
+    "country": "Code pays de l'IBAN",
+    "length": "Longueur de l'IBAN",
+    "check": "Chiffres de contrôle de l'IBAN (modulo 97)"
+  },
+  "acctE": {
+    "format": "Un compte national de 3 + 13 + 2 chiffres, par exemple [1], ou un IBAN",
+    "control": "[1], calculée selon le modulo 97",
+    "country": "[1], un compte serbe",
+    "length": "[1] caractères",
+    "check": "[1], calculés selon le modulo 97"
   },
   "remapWarn": "L'enregistrement réaffecte {{n}} enregistrements déjà importés avec cette correspondance.",
   "save": "Enregistrer la correspondance",

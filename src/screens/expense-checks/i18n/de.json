@@ -103,6 +103,7 @@
   "noteLabel": "Notiz für den Mitarbeiter",
   "notePh": "Was zu korrigieren oder zu ergänzen ist",
   "noteErr": "Schreiben Sie zuerst eine kurze Notiz.",
+  "noteExp": "Eine kurze Notiz, 1 bis 160 Zeichen.",
   "reasonLabel": "Begründung für die Akzeptanz",
   "acceptReasons": [
     "Schriftlich vom Vorgesetzten genehmigt",
@@ -114,8 +115,10 @@
   "catLabel": "Kategorie",
   "catPh": "Kategorie wählen",
   "catErr": "Wählen Sie zuerst eine Kategorie.",
+  "catExp": "Eine von: {{list}}.",
   "noteDiffLabel": "Notiz (erforderlich, wenn Sie den KI-Vorschlag ändern)",
   "noteDiffErr": "Schreiben Sie eine kurze Notiz, warum Sie anders entschieden haben.",
+  "noteDiffExp": "Eine kurze Notiz, warum Sie anders als die KI entschieden haben (1 bis 160 Zeichen).",
   "save": "Entscheidung speichern",
   "tReturned": "Zurückgegeben",
   "tAccepted": "Akzeptiert",

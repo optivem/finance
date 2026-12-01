@@ -402,8 +402,11 @@
       "sample": "Primer teksta",
       "button": "Dugme",
       "ok": "{{ratio}}:1 prema stranici i karticama, potrebno najmanje {{min}}:1: prolazi.",
-      "failLight": "Uneto: {{seen}} daje {{ratio}}:1 prema svetloj stranici. Očekivano: najmanje {{min}}:1, da bi tekst i dugmad ostali čitljivi.",
-      "failDark": "Uneto: {{seen}} daje {{ratio}}:1 prema tamnoj stranici. Očekivano: najmanje {{min}}:1, da bi tekst i dugmad ostali čitljivi.",
+      "failLight": "Kontrast prema svetloj stranici",
+      "failDark": "Kontrast prema tamnoj stranici",
+      "seenRatio": "{{ratio}}:1",
+      "minRatio": "Najmanje {{min}}:1",
+      "why": "Tekst i dugmad u ovoj boji moraju ostati čitljivi.",
       "nearest": "Najbliža boja koja prolazi: {{near}} ({{ratio}}:1).",
       "use": "Koristi {{near}}"
     },

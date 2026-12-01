@@ -22,6 +22,7 @@ import {
   parseAmount, personHours, profitOf, reasonProblem, receivables, remKey, xKey,
   type AmountProblem, type Dec, type ExtraLine, type Invoice, type Line, type LogAction, type LogRow, type ReasonProblem,
 } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "firm-billing"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -279,13 +280,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
     return (
       <div className="fb-check" role="alert" id={`err-${inv.client}`}>
         {rows.map((r) => (
-          <div key={r.what}>
-            <p><b>{r.what}</b></p>
-            <dl>
-              <dt>{t("check.seen")}</dt><dd className={r.seen ? "mono" : "muted"}>{r.seen ? `"${r.seen.length > 60 ? r.seen.slice(0, 60) + "…" : r.seen}"` : t("check.nothing")}</dd>
-              <dt>{t("check.expected")}</dt><dd>{r.expected}</dd>
-            </dl>
-          </div>
+          <ValidationIssue key={r.what} issue={r.what} field={r.what} source="user" seen={r.seen ? `"${r.seen.length > 60 ? r.seen.slice(0, 60) + "…" : r.seen}"` : ""} expected={r.expected} />
         ))}
       </div>
     );

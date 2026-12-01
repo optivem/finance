@@ -49,6 +49,37 @@
   "rule4": "SEF: eine inländische Rechnung liegt in SEF vor (Voraussetzung für den Vorsteuerabzug)",
   "rule5": "Bestellung: Menge und Preis stimmen mit der Bestellung und dem Wareneingang überein",
   "passAll": "{{a}} von {{b}} Rechnungen haben alle Prüfungen bestanden. Es wird eine Stichprobe mit den Ausnahmen angezeigt.",
+  "fail": {
+    "title": "Warum die Ausnahmen scheiterten",
+    "lead": "Jede gescheiterte Prüfung mit dem gesehenen Wert, dem erwarteten und der Herkunft des Werts.",
+    "pib": {
+      "field": "{{inv}} · Prüfziffer der Steuernummer (PIB)",
+      "exp": "Prüfziffer {{d}} für die ersten acht Ziffern (Modulo 11)",
+      "why": "Die letzte Ziffer ist {{got}}, die Prüfung ergibt {{d}}; der Scan hat wohl eine Ziffer falsch gelesen.",
+      "fix": "{{pib}} aus den Lieferantenstammdaten verwenden: Name, Adresse und Bankkonto stimmen überein."
+    },
+    "vat": {
+      "field": "{{inv}} · USt passt nicht zum Satz",
+      "exp": "{{v20}} bei 20 % oder {{v10}} bei 10 % des Nettobetrags {{net}}",
+      "why": "Die USt auf der Rechnung passt zu keinem Satz allein: Die Positionen haben wohl zwei Sätze."
+    },
+    "dup": {
+      "field": "{{inv}} · mögliche Doppelrechnung",
+      "diff": "Nur der Bindestrich in der Nummer; gleicher Lieferant, Betrag und Datum",
+      "why": "{{earlier}} wurde am {{date}} gebucht. Dieselbe Rechnung kam über SEF und per E-Mail."
+    },
+    "sef": {
+      "field": "{{inv}} · nicht in SEF",
+      "seen": "Keine E-Rechnung mit dieser Nummer",
+      "exp": "E-Rechnung {{inv}} in SEF (der Lieferant ist inländisch umsatzsteuerpflichtig)",
+      "why": "Ohne die E-Rechnung in SEF ist kein Vorsteuerabzug möglich."
+    },
+    "po": {
+      "field": "{{inv}} · Menge über der Bestellung",
+      "diff": "+{{n}} {{unit}}",
+      "why": "Die Bestellung {{ref}} umfasst {{po}} {{unit}}; die Rechnung berechnet {{inv}} {{unit}}."
+    }
+  },
   "chk": {
     "ok": "✓",
     "fail": "✗",

@@ -23,6 +23,7 @@ import {
 } from "./logic";
 import { entityOf, missingOf, resolve, useMappingBook } from "@/lib/mapping";
 import { MappingUsed } from "@/module-template/MappingUsed";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "payroll"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -205,11 +206,7 @@ function Run({ dto }: { dto: PayrollDto }) {
                   <ul className="pr-flags" data-list="flags">
                     {withFlags.flatMap((l) => l.open.map((f) => (
                       <li key={`${l.e.id}-${f.code}`} data-flagrow={`${l.e.id}-${f.code}`}>
-                        <p><strong>{tx(l.e.name)}</strong> · <span className="pr-warn">⚠ {t(`flag.${f.code}`)}</span></p>
-                        <dl className="pr-dl">
-                          <dt>{t("seenL")}</dt><dd>{flagSeen(f)}</dd>
-                          <dt>{t("expectedL")}</dt><dd>{flagExpected(f)}</dd>
-                        </dl>
+                        <ValidationIssue tone="warn" issue={f.code} mono={false} field={<>{tx(l.e.name)} · ⚠ {t(`flag.${f.code}`)}</>} seen={flagSeen(f)} expected={flagExpected(f)} />
                         <div className="pr-btns">
                           <Button variant="mini" disabled={locked} onClick={() => openEdit(l)}>{t("correct")}</Button>
                           {f.confirmable && <Button variant="ghost" disabled={locked} data-confirm={`${l.e.id}-${f.code}`} onClick={() => confirmFlag(l, f)}>{t("confirm")}</Button>}
@@ -250,10 +247,7 @@ function Run({ dto }: { dto: PayrollDto }) {
           ))}
         </div>
         {msg && (
-          <div className="pr-check" role="alert" id="pr-err">
-            <p><b>{msg.what}</b></p>
-            <dl className="pr-dl"><dt>{t("seenL")}</dt><dd>{msg.seen}</dd><dt>{t("expectedL")}</dt><dd>{msg.exp}</dd></dl>
-          </div>
+          <ValidationIssue className="pr-check" id="pr-err" alert issue={err.code} source="user" field={msg.what} seen={msg.seen} expected={msg.exp} />
         )}
         <div className="pr-btns">
           <Button variant="mini" data-save onClick={() => saveEdit(l)}>{t("save")}</Button>
@@ -328,13 +322,7 @@ function Run({ dto }: { dto: PayrollDto }) {
                 <textarea id="pr-reason" rows={3} value={rej.text} aria-invalid={!!rej.err} aria-describedby={rej.err ? "pr-rerr" : undefined}
                   onChange={(e) => setRej({ text: e.target.value, err: null })} />
                 {rej.err && (
-                  <div className="pr-check" role="alert" id="pr-rerr">
-                    <p><b>{t(`err.reason_${rej.err.code}`)}</b></p>
-                    <dl className="pr-dl">
-                      <dt>{t("seenL")}</dt><dd>{t("err.reasonSeen", { n: rej.err.n })}</dd>
-                      <dt>{t("expectedL")}</dt><dd>{t("err.reasonExp", { min: REASON_MIN, max: REASON_MAX })}</dd>
-                    </dl>
-                  </div>
+                  <ValidationIssue className="pr-check" id="pr-rerr" alert issue={`reason_${rej.err.code}`} source="user" mono={false} field={t(`err.reason_${rej.err.code}`)} seen={t("err.reasonSeen", { n: rej.err.n })} expected={t("err.reasonExp", { min: REASON_MIN, max: REASON_MAX })} />
                 )}
                 <div className="pr-btns">
                   <Button variant="mini" data-act="reject-save" onClick={submitReject}>{t("rejectSave")}</Button>

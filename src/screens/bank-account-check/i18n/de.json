@@ -121,11 +121,6 @@
   "blockReason": "Grund für die Sperre",
   "block": "Konto sperren",
   "simNote": "Simuliert: Es wird nicht angerufen und kein Zahlungslauf geändert. Sie tragen ein, was das Gespräch ergeben hat; es bleibt in Ihrem Browser.",
-  "check": {
-    "seen": "Gesehen",
-    "nothing": "(nichts eingegeben)",
-    "expected": "Erwartet"
-  },
   "acc": {
     "empty": "Es wurde keine Kontonummer eingegeben.",
     "chars": "Die Kontonummer enthält nicht erlaubte Zeichen: {{bad}}",

@@ -24,11 +24,6 @@
 .cc .cc-btns .mini { margin: 0; min-height: 44px; }
 .cc .cc-form { display: grid; gap: 8px; max-width: 560px; }
 .cc .cc-form > label { font-weight: 600; font-size: 14px; }
-.cc .cc-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); }
-.cc .cc-check p { margin: 0 0 6px; color: var(--t-danger); }
-.cc .cc-check dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
-.cc .cc-check dt { color: var(--t-muted); }
-.cc .cc-check dd { margin: 0; overflow-wrap: anywhere; }
 .cc .cc-kpi-sub { display: block; font-size: 12px; font-weight: 400; color: var(--t-muted); }
 
 /* Filters, month switch and view switch */

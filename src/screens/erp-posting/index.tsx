@@ -28,6 +28,7 @@ import {
   bindData, bindHub, canApprove, canPost, decOf, dateOf, kpis, linesOf, moduleOf, periodOf, post, reasonError, targetOf, total, unknownCc,
   mappingOf, type Check, type Dec, type LogRow, type Status, type Target,
 } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const TONE: Record<Status, string> = { pending: "warn", approved: "prog", rejected: "rejected", posted: "approved", failed: "rejected", asked: "warn", exported: "approved" };
@@ -281,7 +282,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             <textarea id={`rej-${e.id}`} className="ep-ta" rows={3} value={reason} data-reason={e.id} autoFocus
               aria-invalid={!!reasonErr} aria-describedby={reasonErr ? `rej-err-${e.id}` : undefined}
               onChange={(ev) => { setReason(ev.target.value); setReasonErr(null); }} />
-            {reasonErr && <p id={`rej-err-${e.id}`} className="why small" role="alert">{t("reasonErr", { len: reasonErr.len, min: reasonErr.min })}</p>}
+            {reasonErr && <ValidationIssue id={`rej-err-${e.id}`} alert issue="reason" source="user" mono={false} field={t("reasonErr", { len: reasonErr.len, min: reasonErr.min })} seen={reason.trim() ? `"${reason.trim()}"` : ""} expected={t("reasonExp", { len: reasonErr.len, min: reasonErr.min })} />}
             <div className="ai-btns ep-btns">
               <Button variant="no" data-reject-save={e.id} onClick={() => {
                 const err = reasonError(reason, MIN_REASON);
@@ -346,7 +347,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     if (d.error === "closedPeriod") {
       return (
         <div className="ep-fail" data-error="closedPeriod">
-          <p className="ep-reply"><b>{tl("replyFrom", { system: tg.system })}</b> {tl("err.closedPeriod", { period, co: D.COMPANY_CODE[e.client] })}</p>
+          <ValidationIssue issue="closedPeriod" source="erp" field={tl("replyFrom", { system: tg.system })} seen={period} expected={periodOf(tg.system, D.OPEN_DATE)} reason={tl("err.closedPeriod", { period, co: D.COMPANY_CODE[e.client] })} />
           <p className="small"><b>{t("fixLabel")}:</b> {t("fix.closedPeriod", { open: periodOf(tg.system, D.OPEN_DATE) })}</p>
           {d.status === "asked" ? (
             <>
@@ -372,7 +373,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     const pick = ccPick[e.id] ?? sug?.code ?? options[0]?.code ?? "";
     return (
       <div className="ep-fail" data-error="unknownCostCentre">
-        <p className="ep-reply"><b>{tl("replyFrom", { system: tg.system })}</b> {tl("err.unknownCostCentre", { cc: u.theirs, dim: "COSTCENTRE" })}</p>
+        <ValidationIssue issue="unknownCostCentre" source="erp" field={tl("replyFrom", { system: tg.system })} seen={u.theirs} expected={options.map((o) => o.code).join(", ")} reason={tl("err.unknownCostCentre", { cc: u.theirs, dim: "COSTCENTRE" })} />
         <p className="small"><b>{t("fixLabel")}:</b> {tl("fix.unknownCostCentre", { ours: u.ours, system: tg.system }, { name: tx(u.oursName) })}</p>
         {sug && (
           <div className="ep-sug">

@@ -22,6 +22,7 @@ import type { ExpenseDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Flag, Order } from "./data";
 import { D, bindData, catOf, stats, stOf, type Dec, type How, type Kind, type LogRow, type State } from "./logic";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "expense-checks";
@@ -103,24 +104,24 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   const [sel, setSel] = useState(kind === "confirm" && f.ai ? catOf(f.ai.sugg) : kind === "accept" ? "0" : "");
-  const [err, setErr] = useState<string | null>(null);
+  const [err, setErr] = useState<{ msg: string; exp: string } | null>(null);
   const [bad, setBad] = useState<"main" | "note" | null>(null);
   const reasons = t("acceptReasons", { returnObjects: true }) as string[];
   const enReasons = i18n.getFixedT("en", NS)("acceptReasons", { returnObjects: true }) as string[];
 
   useEffect(() => { document.getElementById(id)?.focus(); }, [id]);
-  const fail = (msg: string, which: "main" | "note", focusId: string) => { setErr(msg); setBad(which); document.getElementById(focusId)?.focus(); };
+  const fail = (msg: string, exp: string, which: "main" | "note", focusId: string) => { setErr({ msg, exp }); setBad(which); document.getElementById(focusId)?.focus(); };
 
   const save = () => {
     if (kind === "return") {
       const v = text.trim();
-      if (!v) return fail(t("noteErr"), "main", id);
+      if (!v) return fail(t("noteErr"), t("noteExp"), "main", id);
       onSave("returned", v, "");
     } else if (kind === "accept") onSave("accepted", enReasons[+sel], "");
     else {
-      if (!sel) return fail(t("catErr"), "main", id);
+      if (!sel) return fail(t("catErr"), t("catExp", { list: (["business", "private", "query"] as const).map((c) => t(`cat.${c}`)).join(", ") }), "main", id);
       const same = sel === catOf(f.ai!.sugg), n = note.trim();
-      if (!same && !n) return fail(t("noteDiffErr"), "note", `${id}-n`);
+      if (!same && !n) return fail(t("noteDiffErr"), t("noteDiffExp"), "note", `${id}-n`);
       onSave(sel as Kind, n, same ? "confirmed" : "changed");
     }
   };
@@ -135,7 +136,7 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
         <>
           <label htmlFor={id}>{t("noteLabel")}</label>
           <input id={id} type="text" maxLength={160} placeholder={t("notePh")} autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} aria-invalid={bad === "main" || undefined} />
-          {err && <p className="why small" role="alert">{err}</p>}
+          {err && <ValidationIssue alert issue={bad ?? ""} source="user" field={err.msg} seen={bad === "note" ? note.trim() : ""} expected={err.exp} />}
         </>
       )}
       {kind === "accept" && (
@@ -151,7 +152,7 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
             <option value="">{t("catPh")}</option>
             {(["business", "private", "query"] as const).map((c) => <option key={c} value={c}>{t(`cat.${c}`)}</option>)}
           </select>
-          {err && <p className="why small" role="alert">{err}</p>}
+          {err && <ValidationIssue alert issue={bad ?? ""} source="user" field={err.msg} seen={bad === "note" ? note.trim() : ""} expected={err.exp} />}
           <label htmlFor={`${id}-n`}>{t("noteDiffLabel")}</label>
           <input id={`${id}-n`} type="text" maxLength={160} autoComplete="off" value={note} onChange={(e) => setNote(e.target.value)} aria-invalid={bad === "note" || undefined} />
         </>

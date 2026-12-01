@@ -24,6 +24,7 @@ import { api } from "@/lib/api";
 import type { BankDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem } from "./data";
+import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
 const NS = "bank-reconciliation";
@@ -234,6 +235,8 @@ function Tracker({ dto }: { dto: BankDto }) {
                   <div className="ai-main">
                     <div className="ai-kind">{t(`${k}.kind`)}</div>
                     <div className="ai-line"><strong>{tx(a.payer)}</strong> · {money(a.amount)} RSD → <span className="mono">{tx(a.target)}</span></div>
+                    {a.open !== undefined && <ValidationIssue tone="warn" issue="paid_vs_open" field={t("cmpPaid")}
+                      compare={{ a: { source: "bank", value: money(a.amount) }, b: { source: "ledger", value: money(a.open) }, diff: money(a.amount - a.open) }} />}
                     <p>{t(`${k}.reason`)}</p>
                   </div>
                   <div className="ai-side">

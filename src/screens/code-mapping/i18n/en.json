@@ -48,17 +48,29 @@
   "dirLabel": "Direction",
   "empty": "empty",
   "anyCode": "a code of their system",
-  "err": {
-    "empty": "Seen: [1]. Expected one of: [2].",
-    "notAllowed": "Seen: [1], which this system does not have. Expected one of: [2].",
-    "pib": "Seen: [1]. Expected a tax number (PIB) of 9 digits, for example [2]."
+  "errF": {
+    "empty": "No code entered",
+    "notAllowed": "Code not known in this system",
+    "pib": "Tax number (PIB) format"
   },
-  "acctErr": {
-    "format": "Seen: [1]. Expected a domestic account of 3 + 13 + 2 digits, for example [2], or an IBAN.",
-    "control": "Control number seen: [1]. Expected by the mod-97 check: [2].",
-    "country": "Country code seen: [1]. Expected: [2], a Serbian account.",
-    "length": "Length seen: [1] characters. Expected: [2] characters.",
-    "check": "IBAN check digits seen: [1]. Expected by the mod-97 check: [2]."
+  "errE": {
+    "empty": "One of: [1]",
+    "notAllowed": "One of: [1]",
+    "pib": "9 digits, for example [1]"
+  },
+  "acctF": {
+    "format": "Account number format",
+    "control": "Control number (mod 97)",
+    "country": "IBAN country code",
+    "length": "IBAN length",
+    "check": "IBAN check digits (mod 97)"
+  },
+  "acctE": {
+    "format": "A domestic account of 3 + 13 + 2 digits, for example [1], or an IBAN",
+    "control": "[1], computed by the mod-97 check",
+    "country": "[1], a Serbian account",
+    "length": "[1] characters",
+    "check": "[1], computed by the mod-97 check"
   },
   "remapWarn": "Saving re-maps {{n}} records already imported with this mapping.",
   "save": "Save the mapping",

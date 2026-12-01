@@ -92,10 +92,7 @@
     "amount_range": "Le montant est hors de la plage autorisée.",
     "amountExpected": "Un montant en RSD hors TVA, de 1 à {{max}}, chiffres uniquement, par exemple {{example}}.",
     "reasonShort": "Le motif est trop court ({{len}} caractères, au moins {{min}}).",
-    "reasonExpected": "Au moins {{min}} caractères qui disent pourquoi, par exemple « Remise convenue avec le gérant pour la basse saison ».",
-    "seen": "Vous avez saisi",
-    "expected": "Attendu",
-    "nothing": "(rien)"
+    "reasonExpected": "Au moins {{min}} caractères qui disent pourquoi, par exemple « Remise convenue avec le gérant pour la basse saison »."
   },
   "pv": {
     "to": "Facture à {{name}}",
