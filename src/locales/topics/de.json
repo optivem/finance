@@ -398,7 +398,7 @@
       ]
     },
     "sef": {
-      "title": "SEF-E-Rechnungen",
+      "title": "E-Rechnungen (SEF und weitere)",
       "what": [
         "In Serbien läuft jede Rechnung zwischen Unternehmen über SEF, das staatliche E-Rechnungssystem. Der Verkäufer sendet sie aus seinem ERP; der Käufer muss sie in SEF innerhalb einer Frist annehmen oder ablehnen, und eine abgelehnte Rechnung muss korrigiert werden.",
         "Das ist wichtig, weil eine nicht rechtzeitig beantwortete Rechnung oder eine unbemerkte Ablehnung zu einem MwSt.-Problem oder einem unbezahlten Verkauf wird. Die Kanzlei behält das für alle Mandanten an einer Stelle im Blick."

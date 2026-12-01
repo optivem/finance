@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
@@ -16,7 +17,7 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
-import { REJECT_REASONS, STD_STATUSES, USER, WARN_DAYS, type RejectReason, type StdStatus } from "./data";
+import { MONTH, REJECT_REASONS, STD_STATUSES, USER, WARN_DAYS, type EInvoiceSystem, type RejectReason, type StdStatus } from "./data";
 import { D, bindData, inRows, kpis, mappingOf, outRows, postKey, suggestedReason, systemOf, type Dec, type InRow, type LogRow, type OutRow } from "./logic";
 import "./style.css";
 
@@ -37,6 +38,7 @@ function Sef({ dto }: { dto: SefDto }) {
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
   const stamp = (local: string) => `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(local.slice(0, 10) + "T00:00:00Z"))} ${local.slice(11, 16)}`;
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
+  const arrWith = (k: string, v: Record<string, string | number>) => t(k, { returnObjects: true, ...v }) as string[];
   const cname = (c: Parameters<typeof clientById>[0]) => tx(clientById(c).name);
   /** A status: the translated SEF name, the standard status it maps to, and (outside Serbian) SEF's own word. */
   const status = (system: Parameters<typeof systemOf>[0], code: string) => {
@@ -47,6 +49,16 @@ function Sef({ dto }: { dto: SefDto }) {
         {lang !== "sr" && <small className="muted" lang="sr-Latn"> {systemOf(system).name}: „{m.native}“</small>}
       </span>
     );
+  };
+
+  /** Country names from Intl in the display language (codes on an old browser). */
+  let regions: Intl.DisplayNames | null = null;
+  try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* show codes */ }
+  const countryName = (cc: string) => regions?.of(cc) ?? cc;
+  /** The country column of an invoice: country code and its system, shown as-is. */
+  const countryOf = (system: Parameters<typeof systemOf>[0]) => {
+    const s = systemOf(system);
+    return <span className="sef-cc" data-country={s.country} title={countryName(s.country)}>{s.country} · {s.name}</span>;
   };
 
   // ---- Decisions (each one goes to the decision log) ----
@@ -77,7 +89,76 @@ function Sef({ dto }: { dto: SefDto }) {
 
   const sef = systemOf("sef");
 
-  // ---- Step 1: outgoing invoices ----
+  // ---- Step 1: e-invoicing by country (#103): one standard view, one connector per national system ----
+  const monthName = (ym: string) => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-01T00:00:00Z`));
+  const mandates = (s: EInvoiceSystem) => (
+    <ul className="sef-mand">
+      {s.mandates.map((m) => (
+        <li key={m.scope} data-scope={m.scope}>
+          {m.phase === "receive"
+            ? t("mandateReceive", { scope: t(`scope.${m.scope}`), date: monthName(m.from), send: monthName(m.sendFrom ?? m.from) })
+            : t(m.from > MONTH ? "mandateFrom" : "mandateSince", { scope: t(`scope.${m.scope}`), date: monthName(m.from) })}
+        </li>
+      ))}
+    </ul>
+  );
+  const countries = ({ go }: StepNav) => (
+    <>
+      <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
+      <p className="small sef-law"><span className="tag warn">{t("demoData")}</span> {t("lawNote")}</p>
+      <div className="card">
+        <h3>{t("cTitle")}</h3>
+        <StackTable
+          className="sef-countries"
+          columns={[
+            { label: t("cCols.country"), role: "party" }, { label: t("cCols.system"), role: "status" },
+            { label: t("cCols.mandatory"), role: "date" }, { label: t("cCols.statuses") }, { label: t("cCols.connector") },
+          ]}
+          rows={D.EINV_COUNTRIES.map(({ code, system }) => {
+            const s = system ? systemOf(system) : null;
+            const n = s ? D.STATUS_MAP.filter((m) => m.system === s.id).length : 0;
+            return {
+              key: code,
+              cells: [
+                <span data-country-row={code}><strong>{countryName(code)}</strong> <small className="muted">{code}</small></span>,
+                s ? <span><strong>{s.name}</strong> <small className="muted" lang={code.toLowerCase()}>{s.native}</small></span> : <span className="muted">—</span>,
+                s ? mandates(s) : <span className="tag" data-no-mandate={code}>{t("noMandate")}</span>,
+                s ? t("statusesN", { count: n }) : "—",
+                s ? <Link to="/connectors/" className="sef-conn">{t("connectorLink")}</Link> : "—",
+              ],
+            };
+          })}
+        />
+      </div>
+      {D.SYSTEMS.map((s, i) => (
+        <details key={s.id} className="card sef-sys" data-system={s.id} open={i === 0}>
+          <summary><strong>{countryName(s.country)} · {s.name}</strong> <small className="muted" lang={s.country.toLowerCase()}>{s.native}</small></summary>
+          <div className="sef-sys-body">
+            <h4>{t("cCols.mandatory")}</h4>
+            {mandates(s)}
+            <p className="small">
+              <b>{t("formats")}:</b> <span lang="en">{s.formats}</span> · {s.deadlineDays ? t("deadlineLine", { days: s.deadlineDays }) : t("noAcceptStep")}
+            </p>
+            <h4>{t("limitsTitle")}</h4>
+            <ul className="rai" data-limits={s.id}>
+              {arrWith(`limits.${s.id}`, { mb: s.limits.maxFileMb ?? "", days: s.limits.sendWithinDays ?? s.deadlineDays ?? "" }).map((x) => <li key={x}>{x}</li>)}
+            </ul>
+            <h4>{t("mapCountry")}</h4>
+            <StackTable
+              columns={[{ label: t("cCols.code"), role: "party" }, { label: t("cCols.native"), role: "amount" }, { label: t("cols.std"), role: "status" }]}
+              rows={D.STATUS_MAP.filter((m) => m.system === s.id).map((m) => ({
+                key: m.code,
+                cells: [<span className="mono">{m.code}</span>, <span lang={s.country.toLowerCase()}>{m.native}</span>, <span className={`tag ${TONE[m.std]}`} data-std={m.std}>{t(`std.${m.std}`)}</span>],
+              }))}
+            />
+          </div>
+        </details>
+      ))}
+      <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toOutgoing")}</Button></div>
+    </>
+  );
+
+  // ---- Step 2: outgoing invoices ----
   const outgoing = ({ go }: StepNav) => (
     <>
       <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
@@ -93,7 +174,7 @@ function Sef({ dto }: { dto: SefDto }) {
             <article key={r.inv.id} className={`ai sef-card ${r.open ? "flag" : ""} ${r.std === "accepted" ? "approved" : ""}`} data-out={r.inv.id}>
               <div className="ai-row">
                 <div className="ai-main">
-                  <div className="ai-kind">{cname(r.inv.client)} · <span className="sef-erp">{t("fromErp", { erp: D.CLIENT_ERP[r.inv.client] })}</span></div>
+                  <div className="ai-kind">{countryOf(r.inv.system)} {cname(r.inv.client)} · <span className="sef-erp">{t("fromErp", { erp: D.CLIENT_ERP[r.inv.client] })}</span></div>
                   <div className="ai-line"><strong>{tx(r.inv.customer)}</strong> · <span className="mono">{r.inv.number}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
                   <p className="small">{t("issuedLine", { date: date(r.inv.issued), net: money(r.inv.net), vat: money(r.inv.vat) })}</p>
                   <ol className="sef-tl" aria-label={t("timeline")}>
@@ -130,25 +211,25 @@ function Sef({ dto }: { dto: SefDto }) {
             { label: t("cols.sefStatus"), role: "party" }, { label: t("cols.std"), role: "status" },
             { label: t("cols.meaning") }, { label: t("cols.code") },
           ]}
-          rows={D.STATUS_MAP.map((m) => ({
+          rows={D.STATUS_MAP.filter((m) => m.system === "sef").map((m) => ({
             key: `${m.system}-${m.code}`,
             cells: [<span><strong>{t(`sefStatus.${m.code}`)}</strong>{lang !== "sr" && <small className="muted" lang="sr-Latn"> „{m.native}“</small>}</span>,
               <span className={`tag ${TONE[m.std]}`}>{t(`std.${m.std}`)}</span>, t(`meaning.${m.code}`), <span className="mono">{systemOf(m.system).name} · {m.code}</span>],
           }))}
         />
       </div>
-      <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toInbox")}</Button></div>
+      <div className="actions"><Button variant="primary" onClick={() => go(2)}>{t("toInbox")}</Button></div>
     </>
   );
 
-  // ---- Step 2: incoming inbox ----
+  // ---- Step 3: incoming inbox ----
   const incoming = ({ go }: StepNav) => (
     <>
       <StepHeading title={t("s2Title")} lead={t("s2Lead", { days: sef.deadlineDays })} />
       <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
       <p className="small sef-law"><span className="tag warn">{t("demoValue")}</span> {t("deadlineNote", { days: sef.deadlineDays })}</p>
       {kpiTiles()}
-      {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(2)}>{t("toLog")}</Button></div>}
+      {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(3)}>{t("toLog")}</Button></div>}
       <div className="ai-list">
         {ins.map((r) => {
           const erp = D.CLIENT_ERP[r.inv.client];
@@ -156,7 +237,7 @@ function Sef({ dto }: { dto: SefDto }) {
             <article key={r.inv.id} className={`ai sef-card ${r.warn ? "flag" : ""} ${r.dec?.action === "accepted" ? "approved" : r.dec?.action === "rejected" ? "rejected" : ""}`} data-in={r.inv.id}>
               <div className="ai-row">
                 <div className="ai-main">
-                  <div className="ai-kind">{cname(r.inv.client)} · <span className="sef-erp">{erp}</span></div>
+                  <div className="ai-kind">{countryOf(r.inv.system)} {cname(r.inv.client)} · <span className="sef-erp">{erp}</span></div>
                   <div className="ai-line"><strong>{tx(r.inv.supplier)}</strong> · <span className="mono">{r.inv.invoice}</span> · <b className="sef-amt">{money(r.inv.net + r.inv.vat)}</b></div>
                   <p className="small">{t("receivedLine", { date: date(r.inv.received), pib: r.inv.pib })}</p>
                   {r.waiting && (
@@ -209,13 +290,13 @@ function Sef({ dto }: { dto: SefDto }) {
         })}
       </div>
       <div className="actions">
-        <Button onClick={() => go(0)}>{t("common:actions.backArrow")}</Button>
-        <Button variant="primary" onClick={() => go(2)}>{t("common:actions.nextArrow")}</Button>
+        <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
+        <Button variant="primary" onClick={() => go(3)}>{t("common:actions.nextArrow")}</Button>
       </div>
     </>
   );
 
-  // ---- Step 3: decision log and export ----
+  // ---- Step 4: decision log and export ----
   const sefName = (v?: string) => (!v ? "" : D.STATUS_MAP.some((m) => m.code === v) ? t(`sefStatus.${v}`) : t(`logState.${v}`));
   const auditRows = (): AuditRow[] => {
     const time = (d: Date) => new Date(d).toLocaleTimeString(locale, { hour12: false });
@@ -235,21 +316,21 @@ function Sef({ dto }: { dto: SefDto }) {
   const csvRows = () => {
     const en = i18n.getFixedT("en", NS);
     const ts = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["direction", "system", "client", "erp", "partner", "partner_pib", "invoice", "date", "net", "vat", "total", "currency", "sef_status", "sef_status_sr", "standard_status", "deadline", "days_left", "match", "decision", "reason", "posted_to_erp", "decided_by"]];
+    const out: (string | number)[][] = [["direction", "country", "system", "client", "erp", "partner", "partner_pib", "invoice", "date", "net", "vat", "total", "currency", "sef_status", "sef_status_sr", "standard_status", "deadline", "days_left", "match", "decision", "reason", "posted_to_erp", "decided_by"]];
     outs.forEach((r) => {
       const m = mappingOf(r.inv.system, r.code);
-      out.push(["outgoing", systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.customer, r.inv.pib, r.inv.number, r.inv.issued,
+      out.push(["outgoing", systemOf(r.inv.system).country, systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.customer, r.inv.pib, r.inv.number, r.inv.issued,
         r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, "", "", "",
         r.dec ? en(`audit.${r.dec.action}`) : "", r.inv.reason ? en(`data.reason.${r.inv.id}`) : "", "", r.dec ? USER : ""]);
     });
     ins.forEach((r) => {
       const m = mappingOf(r.inv.system, r.code);
-      out.push(["incoming", systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.supplier, r.inv.pib, r.inv.invoice, r.inv.received,
+      out.push(["incoming", systemOf(r.inv.system).country, systemOf(r.inv.system).name, clientById(r.inv.client).name, D.CLIENT_ERP[r.inv.client], r.inv.supplier, r.inv.pib, r.inv.invoice, r.inv.received,
         r.inv.net.toFixed(2), r.inv.vat.toFixed(2), (r.inv.net + r.inv.vat).toFixed(2), "RSD", m.code, m.native, m.std, r.deadline, r.waiting ? r.left : "", en(`match.${r.inv.match}.title`),
         r.dec ? en(`audit.${r.dec.action}`) : "", r.dec?.reason ? en(`rejectReason.${r.dec.reason}`) : "", r.posted ? "yes" : "no", r.dec ? USER : ""]);
     });
     log.slice().reverse().forEach((e) => {
-      out.push(["audit_log", "SEF", "", "", "", "", e.id, ts(e.at), "", "", "", "", e.before ?? "", "", e.after ?? "", "", "", "", en(`audit.${e.action}`), e.reason ? en(`rejectReason.${e.reason}`) : "", "", USER]);
+      out.push(["audit_log", "RS", "SEF", "", "", "", "", e.id, ts(e.at), "", "", "", "", e.before ?? "", "", e.after ?? "", "", "", "", en(`audit.${e.action}`), e.reason ? en(`rejectReason.${e.reason}`) : "", "", USER]);
     });
     return out;
   };
@@ -268,14 +349,14 @@ function Sef({ dto }: { dto: SefDto }) {
       <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
       <div className="card"><h3>{t("raiTitle")}</h3><ul className="rai">{arr("rai").map((s) => <li key={s}>{s}</li>)}</ul></div>
       <div className="actions">
-        <Button onClick={() => go(1)}>{t("common:actions.backArrow")}</Button>
+        <Button onClick={() => go(2)}>{t("common:actions.backArrow")}</Button>
         <CsvExportButton label={t("common:actions.export")} filename="sef-2026-11-30.csv" rows={csvRows} />
       </div>
     </>
   );
 
   const labels = arr("steps");
-  const steps = [outgoing, incoming, result].map((render, n) => ({ label: labels[n], render }));
+  const steps = [countries, outgoing, incoming, result].map((render, n) => ({ label: labels[n], render }));
   return <div className="sef"><ModulePage title={t("appName")} helpTo="/sef/help/" steps={steps} /></div>;
 }
 

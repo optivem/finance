@@ -1,6 +1,11 @@
 {
-  "appName": "SEF-E-Rechnungen",
-  "steps": ["Ausgang", "Eingang", "Protokoll und Export"],
+  "appName": "E-Rechnungen (SEF und weitere)",
+  "steps": [
+    "Länder",
+    "Ausgang",
+    "Eingang",
+    "Protokoll und Export"
+  ],
   "s1Title": "Ausgehende E-Rechnungen",
   "s1Lead": "Ausgangsrechnungen der Mandanten der Kanzlei, im ERP des jeweiligen Mandanten erstellt und über SEF versendet, Stand 30. November 2026. Rechnungen, die einen Schritt von Ihnen brauchen, stehen oben.",
   "plainTitle": "SEF einfach erklärt",
@@ -8,7 +13,7 @@
     "SEF (Sistem elektronskih faktura) ist das staatliche E-Rechnungssystem Serbiens. Rechnungen zwischen Unternehmen und an öffentliche Stellen müssen darüber laufen; ein PDF per E-Mail genügt nicht.",
     "Der Verkäufer erstellt die Rechnung in seinem ERP (hier SAP, Business Central oder NAV) und sendet sie an SEF. SEF stellt sie in den SEF-Posteingang des Käufers zu.",
     "Der Käufer nimmt sie dort an oder lehnt sie mit Begründung ab. Eine abgelehnte Rechnung ersetzt der Verkäufer durch eine korrigierte Rechnung; eine angenommene lässt sich nur mit einer Gutschrift mindern.",
-    "PIB ist die serbische Steuernummer eines Unternehmens. Jeder SEF-Status ist zusätzlich einem Standardstatus zugeordnet, damit derselbe Bildschirm später auch Systeme anderer Länder abbilden kann."
+    "PIB ist die serbische Steuernummer eines Unternehmens. Jeder SEF-Status ist zusätzlich einem Standardstatus zugeordnet, damit derselbe Bildschirm im Schritt Länder auch die Systeme anderer Länder abbildet."
   ],
   "kWaiting": "Eingang, wartet auf Entscheidung",
   "kDue3": "Entscheidung fällig in {{n}} Tagen",
@@ -48,7 +53,7 @@
   },
   "sendBtn": "An SEF senden",
   "mapTitle": "SEF-Status und ihre Bedeutung",
-  "mapLead": "Jeder Status, den SEF meldet, ist genau einem Standardstatus zugeordnet. Das E-Rechnungssystem eines anderen Landes ergänzt eigene Zeilen in dieser Tabelle; die Bildschirme arbeiten weiter mit den Standardstatus.",
+  "mapLead": "Jeder Status, den SEF meldet, ist genau einem Standardstatus zugeordnet. Die Systeme der anderen Länder ordnen ihre Status ebenso zu (siehe Schritt Länder); die Bildschirme arbeiten weiter mit den Standardstatus.",
   "cols": {
     "sefStatus": "SEF-Status",
     "std": "Standardstatus",
@@ -100,13 +105,28 @@
   "deadlineOn": "letzter Tag {{date}}",
   "warnText": "bitte jetzt entscheiden",
   "match": {
-    "ok": { "title": "Passt zu Bestellung und Wareneingang.", "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Beträge und Mengen stimmen überein." },
-    "diff": { "title": "Weicht von der Bestellung ab.", "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Es ist mehr berechnet als eingegangen." },
-    "none": { "title": "Keine Bestellung nötig.", "text": "Eine Dienstleistung oder Vertragskosten ohne Bestellung in {{erp}}; geprüft gegen Vertrag und Vormonate." },
-    "dup": { "title": "Mögliche Doppelrechnung.", "text": "Derselbe Lieferant, dieselbe Nummer und derselbe Betrag sind in diesem Monat bereits in {{erp}} gebucht." }
+    "ok": {
+      "title": "Passt zu Bestellung und Wareneingang.",
+      "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Beträge und Mengen stimmen überein."
+    },
+    "diff": {
+      "title": "Weicht von der Bestellung ab.",
+      "text": "Bestellung {{po}} und Wareneingang {{grn}} in {{erp}}: Es ist mehr berechnet als eingegangen."
+    },
+    "none": {
+      "title": "Keine Bestellung nötig.",
+      "text": "Eine Dienstleistung oder Vertragskosten ohne Bestellung in {{erp}}; geprüft gegen Vertrag und Vormonate."
+    },
+    "dup": {
+      "title": "Mögliche Doppelrechnung.",
+      "text": "Derselbe Lieferant, dieselbe Nummer und derselbe Betrag sind in diesem Monat bereits in {{erp}} gebucht."
+    }
   },
   "suggest": "Vorschlag: {{what}}",
-  "suggestWhat": { "accept": "annehmen", "reject": "ablehnen" },
+  "suggestWhat": {
+    "accept": "annehmen",
+    "reject": "ablehnen"
+  },
   "rejectReason": {
     "amount": "Betrag oder Menge weicht von der Bestellung ab",
     "noOrder": "Keine Bestellung und kein Wareneingang",
@@ -152,26 +172,138 @@
     "Jede Entscheidung und jedes Rückgängigmachen steht im Entscheidungsprotokoll und im Export."
   ],
   "help": {
-    "title": "So funktioniert es: SEF-E-Rechnungen",
-    "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "title": "So verwenden Sie dies: E-Rechnungen (SEF und weitere)",
+    "lead": "Vier Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
-      { "t": "Ausgangsrechnungen verfolgen", "d": "Sehen Sie den Status jeder Ausgangsrechnung in SEF und ihren Verlauf. Senden Sie die Entwürfe und lösen Sie abgelehnte mit einer korrigierten Rechnung." },
-      { "t": "Über Eingangsrechnungen entscheiden", "d": "Behalten Sie den Countdown bis zur Frist im Blick, lesen Sie den Abgleich mit Bestellung und Wareneingang und nehmen Sie an oder lehnen Sie mit Grund ab. Buchen Sie angenommene Rechnungen im ERP." },
-      { "t": "Protokoll prüfen und exportieren", "d": "Sehen Sie das Entscheidungsprotokoll und die Rechnungen nach Standardstatus und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolons." }
+      {
+        "t": "Länder vergleichen",
+        "d": "Sehen Sie je Land, was Pflicht ist, wie die Status seines Systems den Standardstatus zugeordnet sind und welche Grenzen gelten. Von dort öffnen Sie die Konnektor-Konfiguration."
+      },
+      {
+        "t": "Ausgangsrechnungen verfolgen",
+        "d": "Sehen Sie den Status jeder Ausgangsrechnung in SEF und ihren Verlauf. Senden Sie die Entwürfe und lösen Sie abgelehnte mit einer korrigierten Rechnung."
+      },
+      {
+        "t": "Über Eingangsrechnungen entscheiden",
+        "d": "Behalten Sie den Countdown bis zur Frist im Blick, lesen Sie den Abgleich mit Bestellung und Wareneingang und nehmen Sie an oder lehnen Sie mit Grund ab. Buchen Sie angenommene Rechnungen im ERP."
+      },
+      {
+        "t": "Protokoll prüfen und exportieren",
+        "d": "Sehen Sie das Entscheidungsprotokoll und die Rechnungen nach Standardstatus und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolons."
+      }
     ],
     "cheat": [
-      ["SEF", "das staatliche serbische System, über das jede Rechnung zwischen Unternehmen läuft"],
-      ["Annehmen / ablehnen", "die Antwort des Käufers in SEF; eine Ablehnung braucht einen Grund"],
-      ["Frist", "15 Tage ab Eingang (Demo-Wert, geltende Rechtslage prüfen)"],
-      ["Korrigierte Rechnung", "ersetzt eine abgelehnte Rechnung"],
-      ["Gutschrift", "mindert eine bereits angenommene Rechnung"],
-      ["Storno", "der Verkäufer hebt eine angenommene Rechnung auf"]
+      [
+        "SEF",
+        "das staatliche serbische System, über das jede Rechnung zwischen Unternehmen läuft"
+      ],
+      [
+        "Annehmen / ablehnen",
+        "die Antwort des Käufers in SEF; eine Ablehnung braucht einen Grund"
+      ],
+      [
+        "Frist",
+        "15 Tage ab Eingang (Demo-Wert, geltende Rechtslage prüfen)"
+      ],
+      [
+        "Korrigierte Rechnung",
+        "ersetzt eine abgelehnte Rechnung"
+      ],
+      [
+        "Gutschrift",
+        "mindert eine bereits angenommene Rechnung"
+      ],
+      [
+        "Storno",
+        "der Verkäufer hebt eine angenommene Rechnung auf"
+      ]
     ],
     "faq": [
-      { "q": "Wird wirklich etwas an SEF gesendet?", "a": "Nein. Senden, Annehmen, Ablehnen und Buchen sind simuliert und werden im Entscheidungsprotokoll festgehalten." },
-      { "q": "Warum haben die Status zwei Namen?", "a": "Der erste ist der eigene Status von SEF, der zweite der Standardstatus, dem er zugeordnet ist. E-Rechnungssysteme anderer Länder werden denselben Standardstatus zugeordnet." },
-      { "q": "Was passiert, wenn die Frist abläuft?", "a": "Die Demo warnt nur ab 3 Tagen vorher. Was das Gesetz für eine unbeantwortete Rechnung vorsieht, ändert sich; bitte prüfen Sie die geltende Rechtslage." },
-      { "q": "Woher kommt der Abgleich mit der Bestellung?", "a": "Aus dem ERP des Mandanten: Bestellung und Wareneingang werden nach Lieferant, Betrag und Mengen mit der Rechnung abgeglichen." }
+      {
+        "q": "Wird wirklich etwas an SEF gesendet?",
+        "a": "Nein. Senden, Annehmen, Ablehnen und Buchen sind simuliert und werden im Entscheidungsprotokoll festgehalten."
+      },
+      {
+        "q": "Warum haben die Status zwei Namen?",
+        "a": "Der erste ist der eigene Status von SEF, der zweite der Standardstatus, dem er zugeordnet ist. E-Rechnungssysteme anderer Länder werden denselben Standardstatus zugeordnet."
+      },
+      {
+        "q": "Was passiert, wenn die Frist abläuft?",
+        "a": "Die Demo warnt nur ab 3 Tagen vorher. Was das Gesetz für eine unbeantwortete Rechnung vorsieht, ändert sich; bitte prüfen Sie die geltende Rechtslage."
+      },
+      {
+        "q": "Woher kommt der Abgleich mit der Bestellung?",
+        "a": "Aus dem ERP des Mandanten: Bestellung und Wareneingang werden nach Lieferant, Betrag und Mengen mit der Rechnung abgeglichen."
+      }
+    ]
+  },
+  "s0Title": "E-Rechnungen nach Land",
+  "s0Lead": "Eine Standardansicht der Rechnungen für jedes Land und ein Konnektor je nationalem System. Die Status jedes Systems werden auf dieselben Standardstatus abgebildet, daher sehen die nächsten Schritte in jedem Land gleich aus.",
+  "demoData": "Demo-Daten",
+  "lawNote": "Pflichten, Termine und Grenzen unten sind vereinfachte Demo-Daten und keine Steuer- oder Rechtsberatung: Bitte prüfen Sie die aktuelle Rechtslage.",
+  "cTitle": "Länder und ihre E-Rechnungssysteme",
+  "cCols": {
+    "country": "Land",
+    "system": "System",
+    "mandatory": "Was Pflicht ist",
+    "statuses": "Status",
+    "connector": "Konnektor",
+    "code": "Code im System",
+    "native": "Name in der Landessprache"
+  },
+  "noMandate": "Keine Pflicht in dieser Demo",
+  "statusesN_one": "{{count}} Status einem Standardstatus zugeordnet",
+  "statusesN_other": "{{count}} Status Standardstatus zugeordnet",
+  "connectorLink": "Konnektor-Konfiguration",
+  "scope": {
+    "b2g": "B2G (an öffentliche Auftraggeber)",
+    "b2b": "B2B (zwischen Unternehmen)",
+    "reporting": "Meldung der Rechnungsdaten"
+  },
+  "mandateSince": "{{scope}} seit {{date}}",
+  "mandateFrom": "{{scope}} ab {{date}}",
+  "mandateReceive": "{{scope}}: Empfang seit {{date}}, Versand ab {{send}}",
+  "formats": "Formate",
+  "deadlineLine": "der Käufer nimmt innerhalb von {{days}} Tagen an oder lehnt ab",
+  "noAcceptStep": "kein Annehmen oder Ablehnen im System",
+  "limitsTitle": "Grenzen",
+  "mapCountry": "Status und der Standardstatus, dem sie zugeordnet sind",
+  "toOutgoing": "Zu den Ausgangsrechnungen",
+  "limits": {
+    "sef": [
+      "Der Käufer hat {{days}} Tage, um anzunehmen oder abzulehnen; danach warnt die Demo nur.",
+      "Eine Rechnungsdatei mit Anhängen bis {{mb}} MB (Demo-Wert).",
+      "Eine abgelehnte Rechnung kann nicht geändert werden: Der Verkäufer sendet eine korrigierte."
+    ],
+    "ksef": [
+      "Kein Annehmen oder Ablehnen: Eine Rechnung gilt als zugestellt, sobald das System ihr eine Nummer gibt.",
+      "Eine Rechnungsdatei ohne Anhänge bis {{mb}} MB (Demo-Wert).",
+      "Fällt das System aus, werden Rechnungen offline ausgestellt und bis zum nächsten Werktag gesendet."
+    ],
+    "ro-efactura": [
+      "Jede Rechnung wird innerhalb von {{days}} Arbeitstagen nach Ausstellung hochgeladen (Demo-Wert).",
+      "Der Käufer kann im System nicht annehmen oder ablehnen; Unstimmigkeiten werden per Nachricht oder Gutschrift geklärt.",
+      "Ein Upload bis {{mb}} MB (Demo-Wert)."
+    ],
+    "hu-online-szamla": [
+      "Nur Meldung: Die Rechnung selbst darf weiter auf Papier oder als PDF sein; ihre Daten gehen in Echtzeit an die Steuerbehörde.",
+      "Eine verarbeitete Meldung kann nicht geändert werden; eine falsche wird mit einer Änderungsrechnung oder technischen Annullierung korrigiert.",
+      "Es gibt keine Antwort des Käufers: „angenommen“ heißt, die Steuerbehörde hat die Daten verarbeitet."
+    ],
+    "hr-eracun": [
+      "Rechnungen an öffentliche Auftraggeber laufen über den staatlichen Dienst, Rechnungen zwischen Unternehmen über einen Informationsvermittler.",
+      "Zahlung und Ablehnung werden der Steuerbehörde innerhalb von {{days}} Tagen gemeldet (Demo-Wert).",
+      "Die Termine der neuen Fiskalisierung sind Demo-Daten."
+    ],
+    "at-erechnung": [
+      "Nur Rechnungen an Bundesdienststellen; zwischen Unternehmen gibt es keine Pflicht.",
+      "Eine Rechnung mit Anhängen bis {{mb}} MB (Demo-Wert).",
+      "Die Auftragsreferenz der Dienststelle ist Pflicht; eine abgewiesene Rechnung wird als neue Rechnung erneut eingebracht."
+    ],
+    "de-erechnung": [
+      "Keine staatliche Plattform: E-Rechnungen gehen direkt von Unternehmen zu Unternehmen (E-Mail oder PEPPOL).",
+      "Jedes Unternehmen muss E-Rechnungen empfangen können; der Versand wird nach einer Übergangszeit Pflicht.",
+      "Ein PDF allein ist keine E-Rechnung mehr; nur strukturierte Formate zählen."
     ]
   }
 }

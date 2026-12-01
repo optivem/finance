@@ -111,6 +111,8 @@ Tax rates and formulas come from a country pack, never from screen code. One fil
 
 `src/lib/clients.ts` also has `NEW_CLIENTS` (n1..n3): clients being taken on, kept out of `CLIENTS` so the monthly screens do not list them. The client setup wizard (`client-setup`) covers the six clients and the new ones and takes `?client=<id>`. Client onboarding (`client-onboarding`) keeps its six stages and tasks in `data.ts` (the firm's template); its stage 5 links to `/client-setup/?client=<id>`, and its stage 4 requests are read by the client view with `clientRequests()` (`/client-view/?client=<id>` opens a new client's view).
 
+An optional `eInvoicing` block (#103) holds the country's e-invoicing system: what is mandatory (B2G, B2B, reporting) and since when, formats, limits and its statuses mapped to the standard ones. The e-invoicing screen (`src/screens/sef/`, slug `sef`) lists every pack, shows "no mandate in this demo" for a pack without the block, and each system has a connector schema in `src/screens/connectors/systems/<id>.ts`. Mandates and dates are demo data ("check current law").
+
 ### Adding a country = one new file
 
 1. Copy `src/lib/country-rules/at.ts` to `<iso code in lower case>.ts` and fill in its rates, rounding, interest, filing period and return boxes. Mark every reference rate as a demo value in a comment.

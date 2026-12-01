@@ -23,5 +23,18 @@ const rules: CountryRules = {
       inTotal: { code: "—", label: "Vorsteuer gesamt" },
     },
   },
+  // E-invoicing (#103): no state platform; businesses must receive structured e-invoices, sending is phased in. Demo dates: check current law.
+  eInvoicing: {
+    id: "de-erechnung", name: "XRechnung / ZUGFeRD", native: "E-Rechnung (Wachstumschancengesetz, § 14 UStG)",
+    mandates: [{ scope: "b2g", from: "2020-11" }, { scope: "b2b", from: "2025-01", phase: "receive", sendFrom: "2027-01" }],
+    deadlineDays: null, formats: "XRechnung (UBL / CII), ZUGFeRD 2.x", limits: {},
+    statuses: [
+      { code: "Sent", native: "Versendet", std: "sent" },
+      { code: "Received", native: "Empfangen", std: "delivered" },
+      { code: "Approved", native: "Freigegeben", std: "accepted" },
+      { code: "Rejected", native: "Zurückgewiesen (Formatfehler)", std: "rejected" },
+      { code: "CreditNote", native: "Gutschrift / Stornorechnung", std: "reversed" },
+    ],
+  },
 };
 export default rules;

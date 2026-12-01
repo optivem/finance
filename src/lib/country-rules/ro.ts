@@ -25,5 +25,18 @@ const rules: CountryRules = {
       inTotal: { code: "R32", label: "Total TVA deductibilă" },
     },
   },
+  // E-invoicing (#103): RO e-Factura through the SPV portal. Demo dates and limits: check current law.
+  eInvoicing: {
+    id: "ro-efactura", name: "RO e-Factura", native: "Sistemul național RO e-Factura",
+    mandates: [{ scope: "b2g", from: "2022-07" }, { scope: "b2b", from: "2024-01" }],
+    deadlineDays: null, formats: "UBL 2.1 / CII (RO_CIUS)", limits: { maxFileMb: 10, sendWithinDays: 5 },
+    statuses: [
+      { code: "draft", native: "Ciornă", std: "draft" },
+      { code: "in prelucrare", native: "În prelucrare", std: "sent" },
+      { code: "ok", native: "Validată, pusă la dispoziția cumpărătorului", std: "delivered" },
+      { code: "nok", native: "Respinsă, erori de validare", std: "rejected" },
+      { code: "storno", native: "Factură de stornare", std: "reversed" },
+    ],
+  },
 };
 export default rules;

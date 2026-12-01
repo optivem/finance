@@ -23,5 +23,17 @@ const rules: CountryRules = {
       inTotal: { code: "—", label: "Vorsteuern gesamt" },
     },
   },
+  // E-invoicing (#103): e-invoices to federal public bodies only, through the USP / e-Rechnung.gv.at. Demo dates and limits: check current law.
+  eInvoicing: {
+    id: "at-erechnung", name: "e-Rechnung.gv.at", native: "E-Rechnung an den Bund (Unternehmensserviceportal)",
+    mandates: [{ scope: "b2g", from: "2014-01" }],
+    deadlineDays: null, formats: "ebInterface / PEPPOL BIS 3.0", limits: { maxFileMb: 15 },
+    statuses: [
+      { code: "Eingebracht", native: "Eingebracht", std: "sent" },
+      { code: "Angenommen", native: "Angenommen", std: "delivered" },
+      { code: "Abgewiesen", native: "Abgewiesen", std: "rejected" },
+      { code: "Storniert", native: "Storniert", std: "cancelled" },
+    ],
+  },
 };
 export default rules;

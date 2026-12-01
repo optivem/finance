@@ -25,5 +25,19 @@ const rules: CountryRules = {
       inTotal: { code: "IV.", label: "Ukupni pretporez" },
     },
   },
+  // E-invoicing (#103): Fina e-Račun to public bodies, and fiscalisation of B2B e-invoices with e-reporting. Demo dates: check current law.
+  eInvoicing: {
+    id: "hr-eracun", name: "Fina e-Račun", native: "e-Račun i Fiskalizacija 2.0",
+    mandates: [{ scope: "b2g", from: "2019-07" }, { scope: "b2b", from: "2026-01" }, { scope: "reporting", from: "2026-01" }],
+    deadlineDays: null, formats: "UBL 2.1 / CII (HR CIUS)", limits: { sendWithinDays: 5 },
+    statuses: [
+      { code: "Draft", native: "Nacrt", std: "draft" },
+      { code: "Sent", native: "Poslan", std: "sent" },
+      { code: "Received", native: "Zaprimljen", std: "delivered" },
+      { code: "Accepted", native: "Prihvaćen", std: "accepted" },
+      { code: "Rejected", native: "Odbijen", std: "rejected" },
+      { code: "Reversed", native: "Storniran", std: "reversed" },
+    ],
+  },
 };
 export default rules;

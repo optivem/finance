@@ -33,3 +33,19 @@
 }
 
 .sef .stack-table .mono, .sef .stack-table .num { white-space: nowrap; }
+
+/* #103 E-invoicing by country: country chip on each invoice, the country table and one card per system */
+.sef .sef-cc { display: inline-block; font-size: 12px; font-weight: 600; color: var(--t-ink-2); border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); padding: 1px 6px; margin-right: 4px; white-space: nowrap; }
+.sef .sef-mand { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sef .sef-countries small, .sef .sef-sys small { overflow-wrap: anywhere; }
+.sef .sef-conn { display: inline-flex; align-items: center; min-height: 44px; }
+.sef details.sef-sys > summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.sef details.sef-sys .sef-sys-body { margin-top: 8px; min-width: 0; }
+.sef details.sef-sys h4 { margin: 12px 0 4px; font-size: 14px; }
+.sef details.sef-sys .stack-table .mono { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  /* The mandates are long text: one full-width line each for country, system and mandates on phones */
+  .sef table.stack-table.sef-countries tr { grid-template-columns: minmax(0, 1fr); grid-template-areas: "party" "status" "date" "more" "act"; }
+  .sef table.stack-table.sef-countries .st-date { text-align: left; color: var(--t-ink); }
+}
+.sef details.sef-sys .stack-table .st-amount { white-space: normal; font-weight: 400; }

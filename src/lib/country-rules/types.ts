@@ -55,6 +55,8 @@ export interface CountryRules {
   vatReturn: { name: string; detail: string; boxes: Record<BoxSlot, BoxLabel> };
   /** Payroll tax and social contributions (#91). Optional: a pack without it shows "not in this demo" on the payroll screen. */
   payroll?: PayrollRules;
+  /** E-invoicing (#103). Optional: a pack without it shows "no mandate in this demo" on the e-invoicing screen. */
+  eInvoicing?: EInvoicingRules;
 }
 
 /** Social contributions on a salary, in percent of the contribution base. */
@@ -107,3 +109,39 @@ export interface RulesOverride {
 
 /** A pack with a client's override applied; `overridden` names what the override changed (for the rules panel). */
 export interface AppliedRules extends CountryRules { base: CountryRules; overridden: ("rates" | "rounding" | "interest")[] }
+
+// ---- E-invoicing (#103): the country's e-invoicing system, what is mandatory and its statuses mapped to standard ones ----
+
+/** The country-neutral invoice statuses every screen works with (the e-invoicing screen's STD_STATUSES). */
+export type EInvStd = "draft" | "sent" | "delivered" | "accepted" | "rejected" | "cancelled" | "reversed";
+/** What is mandatory: e-invoices to public bodies (B2G), between businesses (B2B), or only reporting invoice data. */
+export type EInvScope = "b2g" | "b2b" | "reporting";
+export const EINV_SCOPES: EInvScope[] = ["b2g", "b2b", "reporting"];
+export interface EInvMandate {
+  scope: EInvScope;
+  /** Month the obligation starts (ISO "2026-02"). Demo date: check current law. */
+  from: string;
+  /** "receive": businesses must be able to receive e-invoices, sending them comes later (`sendFrom`). */
+  phase?: "receive";
+  /** Month sending becomes mandatory for a "receive" phase. Demo date. */
+  sendFrom?: string;
+}
+/** One status of the system: its code (as the system reports it), its name in the country's language and the standard status. */
+export interface EInvStatus { code: string; native: string; std: EInvStd }
+export interface EInvoicingRules {
+  /** System id; also the connector schema id in src/screens/connectors/systems/<id>.ts. */
+  id: string;
+  /** Short name as shown, never translated. */
+  name: string;
+  /** Full name in the country's language, shown as-is. */
+  native: string;
+  /** What is mandatory and since when (scopes not listed are not mandatory). Demo dates: check current law. */
+  mandates: EInvMandate[];
+  /** Days the buyer has to accept or reject an incoming invoice; null = the system has no acceptance step. */
+  deadlineDays: number | null;
+  /** Invoice formats the system takes, shown as-is. */
+  formats: string;
+  /** Limits shown as text on the screen (texts under limits.<id> in the e-invoicing screen; these numbers go into them). */
+  limits: { maxFileMb?: number; sendWithinDays?: number };
+  statuses: EInvStatus[];
+}

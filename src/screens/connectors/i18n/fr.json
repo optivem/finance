@@ -64,6 +64,7 @@
     "consultantNo": "Numéro de conseiller",
     "account": "Compte (4 derniers chiffres)",
     "regNo": "Numéro d'immatriculation",
+    "taxId": "Numéro fiscal (TVA)",
     "docs": "Documents",
     "template": "Modèle",
     "folder": "Dossier de dépôt",

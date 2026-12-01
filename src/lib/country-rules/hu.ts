@@ -25,5 +25,19 @@ const rules: CountryRules = {
       inTotal: { code: "B/9", label: "Levonható adó összesen" },
     },
   },
+  // E-invoicing (#103): real-time invoice reporting to the tax authority (no e-invoice mandate). Demo dates: check current law.
+  eInvoicing: {
+    id: "hu-online-szamla", name: "NAV Online Számla", native: "Online Számla rendszer (valós idejű számlaadat-szolgáltatás)",
+    mandates: [{ scope: "reporting", from: "2018-07" }],
+    deadlineDays: null, formats: "Online Számla XML 3.0", limits: {},
+    statuses: [
+      { code: "RECEIVED", native: "Befogadva", std: "sent" },
+      { code: "PROCESSING", native: "Feldolgozás alatt", std: "sent" },
+      { code: "SAVED", native: "Elmentve", std: "sent" },
+      { code: "DONE", native: "Feldolgozva", std: "accepted" },
+      { code: "ABORTED", native: "Elutasítva", std: "rejected" },
+      { code: "ANNULMENT", native: "Technikai érvénytelenítés", std: "cancelled" },
+    ],
+  },
 };
 export default rules;

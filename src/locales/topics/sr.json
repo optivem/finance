@@ -398,7 +398,7 @@
       ]
     },
     "sef": {
-      "title": "SEF e-fakture",
+      "title": "E-fakture (SEF i drugi)",
       "what": [
         "U Srbiji svaka faktura između preduzeća ide kroz SEF, državni sistem elektronskih faktura. Prodavac je šalje iz svog ERP-a; kupac mora da je prihvati ili odbije u SEF-u u roku, a odbijenu fakturu treba ispraviti.",
         "To je važno jer faktura na koju se ne odgovori na vreme, ili odbijanje koje niko ne primeti, postaje problem sa PDV-om ili nenaplaćena prodaja. Agencija to prati za sve klijente na jednom mestu."

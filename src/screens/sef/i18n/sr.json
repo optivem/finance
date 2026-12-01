@@ -1,6 +1,11 @@
 {
-  "appName": "SEF e-fakture",
-  "steps": ["Izlazne", "Ulazne", "Dnevnik i izvoz"],
+  "appName": "E-fakture (SEF i drugi)",
+  "steps": [
+    "Zemlje",
+    "Izlazne",
+    "Ulazne",
+    "Dnevnik i izvoz"
+  ],
   "s1Title": "Izlazne e-fakture",
   "s1Lead": "Izlazne fakture klijenata agencije, napravljene u ERP-u svakog klijenta i poslate preko SEF-a, na dan 30. novembra 2026. Prvo su navedene one koje traže vaš korak.",
   "plainTitle": "SEF ukratko",
@@ -8,7 +13,7 @@
     "SEF (Sistem elektronskih faktura) je državni sistem za elektronske fakture u Srbiji. Fakture između preduzeća i prema javnom sektoru moraju ići kroz njega; PDF poslat mejlom nije dovoljan.",
     "Prodavac pravi fakturu u svom ERP-u (ovde SAP, Business Central ili NAV) i šalje je u SEF. SEF je dostavlja u SEF prijemno sanduče kupca.",
     "Kupac je tamo prihvata ili odbija, a uz odbijanje navodi razlog. Odbijenu fakturu prodavac ispravlja novom, ispravljenom fakturom; prihvaćena se može umanjiti samo knjižnim odobrenjem.",
-    "PIB je poreski identifikacioni broj preduzeća. Svaki status iz SEF-a preslikan je i na standardni status, pa isti ekran kasnije može da služi i sistemima drugih zemalja."
+    "PIB je poreski identifikacioni broj preduzeća. Svaki status iz SEF-a preslikan je i na standardni status, pa isti ekran u koraku Zemlje služi i sistemima drugih zemalja."
   ],
   "kWaiting": "Ulazne, čekaju odluku",
   "kDue3": "Rok za odluku u narednih {{n}} dana",
@@ -48,7 +53,7 @@
   },
   "sendBtn": "Pošalji u SEF",
   "mapTitle": "Statusi u SEF-u i šta znače",
-  "mapLead": "Svaki status koji SEF javlja preslikan je na jedan standardni status. Sistem za e-fakture druge zemlje dodaje svoje redove u ovu tabelu; ekrani i dalje rade sa standardnim statusima.",
+  "mapLead": "Svaki status koji SEF javlja preslikan je na jedan standardni status. Sistemi drugih zemalja na isti način preslikavaju svoje statuse (korak Zemlje); ekrani i dalje rade sa standardnim statusima.",
   "cols": {
     "sefStatus": "Status u SEF-u",
     "std": "Standardni status",
@@ -101,13 +106,28 @@
   "deadlineOn": "poslednji dan {{date}}",
   "warnText": "odlučite sada",
   "match": {
-    "ok": { "title": "Slaže se sa narudžbenicom i prijemnicom.", "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: iznosi i količine se slažu." },
-    "diff": { "title": "Odstupa od narudžbenice.", "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: fakturisano je više nego što je primljeno." },
-    "none": { "title": "Narudžbenica nije potrebna.", "text": "Usluga ili trošak po ugovoru bez narudžbenice u {{erp}}; provereno prema ugovoru i ranijim mesecima." },
-    "dup": { "title": "Moguć duplikat.", "text": "Isti dobavljač, broj i iznos već su proknjiženi u {{erp}} ovog meseca." }
+    "ok": {
+      "title": "Slaže se sa narudžbenicom i prijemnicom.",
+      "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: iznosi i količine se slažu."
+    },
+    "diff": {
+      "title": "Odstupa od narudžbenice.",
+      "text": "Narudžbenica {{po}} i prijemnica {{grn}} u {{erp}}: fakturisano je više nego što je primljeno."
+    },
+    "none": {
+      "title": "Narudžbenica nije potrebna.",
+      "text": "Usluga ili trošak po ugovoru bez narudžbenice u {{erp}}; provereno prema ugovoru i ranijim mesecima."
+    },
+    "dup": {
+      "title": "Moguć duplikat.",
+      "text": "Isti dobavljač, broj i iznos već su proknjiženi u {{erp}} ovog meseca."
+    }
   },
   "suggest": "Predlog: {{what}}",
-  "suggestWhat": { "accept": "prihvatiti", "reject": "odbiti" },
+  "suggestWhat": {
+    "accept": "prihvatiti",
+    "reject": "odbiti"
+  },
   "rejectReason": {
     "amount": "Iznos ili količina odstupa od narudžbenice",
     "noOrder": "Nema narudžbenice ni prijemnice",
@@ -153,26 +173,139 @@
     "Svaka odluka i svako poništavanje su u dnevniku odluka i u izvozu."
   ],
   "help": {
-    "title": "Kako se koristi: SEF e-fakture",
-    "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "title": "Kako se koristi: e-fakture (SEF i drugi)",
+    "lead": "Četiri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
     "steps": [
-      { "t": "Pratite izlazne fakture", "d": "Pogledajte status svake izlazne fakture u SEF-u i njenu istoriju. Pošaljite nacrte, a odbijene rešite ispravljenom fakturom." },
-      { "t": "Odlučite o ulaznim fakturama", "d": "Pratite odbrojavanje do roka, pročitajte poređenje sa narudžbenicom i prijemnicom, pa prihvatite ili odbijte uz razlog. Prihvaćene proknjižite u ERP-u." },
-      { "t": "Proverite dnevnik i izvezite", "d": "Pogledajte dnevnik odluka i fakture po standardnom statusu, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom." }
+      {
+        "t": "Uporedite zemlje",
+        "d": "Pogledajte po zemlji šta je obavezno, kako su statusi njenog sistema preslikani na standardne i koja su ograničenja. Odatle otvorite podešavanje konektora."
+      },
+      {
+        "t": "Pratite izlazne fakture",
+        "d": "Pogledajte status svake izlazne fakture u SEF-u i njenu istoriju. Pošaljite nacrte, a odbijene rešite ispravljenom fakturom."
+      },
+      {
+        "t": "Odlučite o ulaznim fakturama",
+        "d": "Pratite odbrojavanje do roka, pročitajte poređenje sa narudžbenicom i prijemnicom, pa prihvatite ili odbijte uz razlog. Prihvaćene proknjižite u ERP-u."
+      },
+      {
+        "t": "Proverite dnevnik i izvezite",
+        "d": "Pogledajte dnevnik odluka i fakture po standardnom statusu, pa kliknite „Izvezi u Excel (CSV)“ za datoteku sa tačkom i zarezom."
+      }
     ],
     "cheat": [
-      ["SEF", "državni sistem kroz koji idu sve fakture između preduzeća"],
-      ["Prihvatanje / odbijanje", "odgovor kupca u SEF-u; odbijanje traži razlog"],
-      ["Rok", "15 dana od prijema (demo vrednost, proverite važeći propis)"],
-      ["Ispravljena faktura", "zamenjuje odbijenu fakturu"],
-      ["Knjižno odobrenje", "umanjuje već prihvaćenu fakturu"],
-      ["Storno", "prodavac poništava prihvaćenu fakturu"]
+      [
+        "SEF",
+        "državni sistem kroz koji idu sve fakture između preduzeća"
+      ],
+      [
+        "Prihvatanje / odbijanje",
+        "odgovor kupca u SEF-u; odbijanje traži razlog"
+      ],
+      [
+        "Rok",
+        "15 dana od prijema (demo vrednost, proverite važeći propis)"
+      ],
+      [
+        "Ispravljena faktura",
+        "zamenjuje odbijenu fakturu"
+      ],
+      [
+        "Knjižno odobrenje",
+        "umanjuje već prihvaćenu fakturu"
+      ],
+      [
+        "Storno",
+        "prodavac poništava prihvaćenu fakturu"
+      ]
     ],
     "faq": [
-      { "q": "Da li se nešto zaista šalje u SEF?", "a": "Ne. Slanje, prihvatanje, odbijanje i knjiženje su simulirani i upisani u dnevnik odluka." },
-      { "q": "Zašto statusi imaju dva naziva?", "a": "Prvi je status iz SEF-a, drugi standardni status na koji se preslikava. Sistemi za e-fakture drugih zemalja preslikavaju se na iste standardne statuse." },
-      { "q": "Šta se dešava kada rok istekne?", "a": "Demo samo upozorava od 3 dana pre roka. Propis o fakturi na koju niko nije odgovorio se menja, pa proverite važeći propis." },
-      { "q": "Odakle dolazi poređenje sa narudžbenicom?", "a": "Iz ERP-a klijenta: narudžbenica i prijemnica se upoređuju sa fakturom po dobavljaču, iznosu i količinama." }
+      {
+        "q": "Da li se nešto zaista šalje u SEF?",
+        "a": "Ne. Slanje, prihvatanje, odbijanje i knjiženje su simulirani i upisani u dnevnik odluka."
+      },
+      {
+        "q": "Zašto statusi imaju dva naziva?",
+        "a": "Prvi je status iz SEF-a, drugi standardni status na koji se preslikava. Sistemi za e-fakture drugih zemalja preslikavaju se na iste standardne statuse."
+      },
+      {
+        "q": "Šta se dešava kada rok istekne?",
+        "a": "Demo samo upozorava od 3 dana pre roka. Propis o fakturi na koju niko nije odgovorio se menja, pa proverite važeći propis."
+      },
+      {
+        "q": "Odakle dolazi poređenje sa narudžbenicom?",
+        "a": "Iz ERP-a klijenta: narudžbenica i prijemnica se upoređuju sa fakturom po dobavljaču, iznosu i količinama."
+      }
+    ]
+  },
+  "s0Title": "E-fakture po zemljama",
+  "s0Lead": "Jedan standardni prikaz faktura za svaku zemlju i jedan konektor po nacionalnom sistemu. Statusi svakog sistema preslikani su na iste standardne statuse, pa sledeći koraci izgledaju isto u svakoj zemlji.",
+  "demoData": "Demo podaci",
+  "lawNote": "Obaveze, datumi i ograničenja ispod su pojednostavljeni demo podaci, a ne poreski ili pravni savet: proverite važeće propise.",
+  "cTitle": "Zemlje i njihovi sistemi za e-fakture",
+  "cCols": {
+    "country": "Zemlja",
+    "system": "Sistem",
+    "mandatory": "Šta je obavezno",
+    "statuses": "Statusi",
+    "connector": "Konektor",
+    "code": "Šifra u sistemu",
+    "native": "Naziv na jeziku zemlje"
+  },
+  "noMandate": "Nema obaveze u ovom demou",
+  "statusesN_one": "Preslikanih statusa: {{count}}",
+  "statusesN_few": "Preslikanih statusa: {{count}}",
+  "statusesN_other": "Preslikanih statusa: {{count}}",
+  "connectorLink": "Podešavanje konektora",
+  "scope": {
+    "b2g": "B2G (prema javnom sektoru)",
+    "b2b": "B2B (između preduzeća)",
+    "reporting": "Prijava podataka o fakturama"
+  },
+  "mandateSince": "{{scope}} od {{date}}",
+  "mandateFrom": "{{scope}} počev od {{date}}",
+  "mandateReceive": "{{scope}}: prijem od {{date}}, slanje počev od {{send}}",
+  "formats": "Formati",
+  "deadlineLine": "kupac prihvata ili odbija u roku od {{days}} dana",
+  "noAcceptStep": "sistem nema korak prihvatanja ili odbijanja",
+  "limitsTitle": "Ograničenja",
+  "mapCountry": "Statusi i standardni status na koji se preslikavaju",
+  "toOutgoing": "Na izlazne fakture",
+  "limits": {
+    "sef": [
+      "Kupac ima {{days}} dana da prihvati ili odbije; posle toga demo samo upozorava.",
+      "Jedna datoteka fakture sa prilozima do {{mb}} MB (demo vrednost).",
+      "Odbijena faktura ne može da se menja: prodavac šalje ispravljenu."
+    ],
+    "ksef": [
+      "Nema prihvatanja ni odbijanja: faktura se smatra dostavljenom čim joj sistem dodeli broj.",
+      "Jedna datoteka fakture bez priloga do {{mb}} MB (demo vrednost).",
+      "Kada sistem ne radi, fakture se izdaju van mreže i šalju najkasnije sledećeg radnog dana."
+    ],
+    "ro-efactura": [
+      "Svaka faktura se otprema u roku od {{days}} radnih dana od izdavanja (demo vrednost).",
+      "Kupac ne može da prihvati ili odbije u sistemu; neslaganje se rešava porukom ili knjižnim odobrenjem.",
+      "Jedno otpremanje do {{mb}} MB (demo vrednost)."
+    ],
+    "hu-online-szamla": [
+      "Samo prijava: sama faktura i dalje može biti na papiru ili u PDF obliku; njeni podaci odlaze poreskoj upravi u realnom vremenu.",
+      "Obrađena prijava ne može da se menja; pogrešna se ispravlja fakturom izmene ili tehničkim poništenjem.",
+      "Kupac ne daje odgovor: „prihvaćeno“ znači da je poreska uprava obradila podatke."
+    ],
+    "hr-eracun": [
+      "Fakture prema javnom sektoru idu preko državnog servisa, a fakture između preduzeća preko informacionog posrednika.",
+      "Plaćanje i odbijanje prijavljuju se poreskoj upravi u roku od {{days}} dana (demo vrednost).",
+      "Datumi nove fiskalizacije su demo podaci."
+    ],
+    "at-erechnung": [
+      "Samo fakture prema saveznim organima; između preduzeća nema obaveze.",
+      "Jedna faktura sa prilozima do {{mb}} MB (demo vrednost).",
+      "Broj narudžbenice organa je obavezan; odbijena faktura se šalje ponovo kao nova."
+    ],
+    "de-erechnung": [
+      "Nema državne platforme: e-fakture idu direktno od preduzeća do preduzeća (elektronskom poštom ili mrežom PEPPOL).",
+      "Svako preduzeće mora da može da primi e-fakture; slanje postaje obavezno kasnije, posle prelaznog perioda.",
+      "Sam PDF više nije e-faktura; računaju se samo strukturirani formati."
     ]
   }
 }

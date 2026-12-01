@@ -29,6 +29,7 @@
     "statements": "Kontoauszüge (Datei oder API, z. B. Exporte aus dem Online-Banking)",
     "cards": "Zahlungskarten und Zahlungsdienstleister",
     "sef": "SEF: das E-Rechnungssystem (Serbien)",
+    "einv": "E-Rechnungen in anderen Ländern: ein Konnektor je nationalem System",
     "portal": "Portal der Finanzverwaltung für Umsatzsteuer- und Lohnsteuermeldungen",
     "fiscal": "Fiskalkassen (ESIR) für Mandanten im Einzelhandel",
     "register": "Unternehmensregister (APR): Abfrage von Firma und USt-IdNr.",

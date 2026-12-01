@@ -29,6 +29,7 @@
     "statements": "Bank statements (file or API, e.g. e-banking exports)",
     "cards": "Payment cards and payment service providers",
     "sef": "SEF: the e-invoicing system (Serbia)",
+    "einv": "E-invoicing in other countries: one connector per national system",
     "portal": "Tax authority portal for VAT and payroll returns",
     "fiscal": "Fiscal cash registers (ESIR) for retail clients",
     "register": "Business register (APR): company and VAT number lookup",

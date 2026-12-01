@@ -64,6 +64,7 @@
     "consultantNo": "Beraternummer",
     "account": "Konto (letzte 4 Ziffern)",
     "regNo": "Registernummer der Firma",
+    "taxId": "Steuernummer bzw. USt-IdNr.",
     "docs": "Dokumente",
     "template": "Vorlage",
     "folder": "Upload-Ordner",

@@ -39,7 +39,7 @@
     "client-view": "Vue client",
     "client-setup": "Paramétrage client",
     "client-onboarding": "Intégration des clients",
-    "sef": "E-factures SEF",
+    "sef": "Facturation électronique (SEF et autres)",
     "start": "Se connecter en tant que",
     "admin": "Administration",
     "compliance-calendar": "Calendrier des obligations",

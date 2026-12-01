@@ -17,7 +17,7 @@ const DAY = 86_400_000;
 const utc = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
 const isoDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 /** Last day to accept or reject an incoming invoice: arrival + the system's deadline. */
-export const deadlineOf = (inv: Incoming) => isoDay(utc(inv.received) + systemOf(inv.system).deadlineDays * DAY);
+export const deadlineOf = (inv: Incoming) => isoDay(utc(inv.received) + (systemOf(inv.system).deadlineDays ?? 0) * DAY);
 /** Days left to the deadline on `on` (0 = today is the last day, negative = lapsed). */
 export const daysLeft = (inv: Incoming, on = TODAY) => Math.round((utc(deadlineOf(inv)) - utc(on)) / DAY);
 

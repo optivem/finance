@@ -64,6 +64,7 @@
     "consultantNo": "Consultant number",
     "account": "Account (last 4 digits)",
     "regNo": "Company registration number",
+    "taxId": "Tax number (VAT ID)",
     "docs": "Documents",
     "template": "Template",
     "folder": "Upload folder",

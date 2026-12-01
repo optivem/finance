@@ -1,6 +1,11 @@
 {
-  "appName": "SEF e-invoices",
-  "steps": ["Outgoing", "Incoming", "Log and export"],
+  "appName": "E-invoicing (SEF and others)",
+  "steps": [
+    "Countries",
+    "Outgoing",
+    "Incoming",
+    "Log and export"
+  ],
   "s1Title": "Outgoing e-invoices",
   "s1Lead": "Sales invoices of the firm's clients, created in each client's ERP and sent through SEF, on 30 November 2026. The ones that need a step from you come first.",
   "plainTitle": "SEF in plain words",
@@ -8,7 +13,7 @@
     "SEF (Sistem elektronskih faktura) is the Serbian state's e-invoicing system. Invoices between businesses, and to public bodies, must go through it; a PDF by email is not enough.",
     "The seller creates the invoice in its ERP (here SAP, Business Central or NAV) and sends it to SEF. SEF delivers it to the buyer's SEF inbox.",
     "The buyer accepts or rejects it there, giving a reason for a rejection. A rejected invoice is fixed by the seller with a corrected invoice; an accepted one can only be reduced with a credit note.",
-    "PIB is a Serbian company's tax number. Each SEF status is also mapped to a standard status, so the same screen can serve other countries' systems later."
+    "PIB is a Serbian company's tax number. Each SEF status is also mapped to a standard status, so the same screen serves the other countries' systems on the Countries step."
   ],
   "kWaiting": "Incoming, waiting for a decision",
   "kDue3": "Due for a decision within {{n}} days",
@@ -48,7 +53,7 @@
   },
   "sendBtn": "Send to SEF",
   "mapTitle": "SEF statuses and what they mean",
-  "mapLead": "Each status SEF reports is mapped to one standard status. Another country's e-invoicing system adds its own rows to this table; the screens keep working with the standard statuses.",
+  "mapLead": "Each status SEF reports is mapped to one standard status. The other countries' systems map their own statuses the same way (see the Countries step); the screens keep working with the standard statuses.",
   "cols": {
     "sefStatus": "SEF status",
     "std": "Standard status",
@@ -100,13 +105,28 @@
   "deadlineOn": "last day {{date}}",
   "warnText": "decide now",
   "match": {
-    "ok": { "title": "Matches order and receipt.", "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: amounts and quantities agree." },
-    "diff": { "title": "Differs from the order.", "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: more is invoiced than was received." },
-    "none": { "title": "No order needed.", "text": "A service or contract cost without a purchase order in {{erp}}; checked against the contract and earlier months." },
-    "dup": { "title": "Possible duplicate.", "text": "The same supplier, number and amount is already posted in {{erp}} this month." }
+    "ok": {
+      "title": "Matches order and receipt.",
+      "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: amounts and quantities agree."
+    },
+    "diff": {
+      "title": "Differs from the order.",
+      "text": "Order {{po}} and goods receipt {{grn}} in {{erp}}: more is invoiced than was received."
+    },
+    "none": {
+      "title": "No order needed.",
+      "text": "A service or contract cost without a purchase order in {{erp}}; checked against the contract and earlier months."
+    },
+    "dup": {
+      "title": "Possible duplicate.",
+      "text": "The same supplier, number and amount is already posted in {{erp}} this month."
+    }
   },
   "suggest": "Suggested: {{what}}",
-  "suggestWhat": { "accept": "accept", "reject": "reject" },
+  "suggestWhat": {
+    "accept": "accept",
+    "reject": "reject"
+  },
   "rejectReason": {
     "amount": "Amount or quantity differs from the order",
     "noOrder": "No order or goods receipt",
@@ -152,26 +172,138 @@
     "Every decision, and every undo, is in the decision log and in the export."
   ],
   "help": {
-    "title": "How to use this: SEF e-invoices",
-    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "title": "How to use this: e-invoicing (SEF and others)",
+    "lead": "Four steps through the demo. Each step opens the matching screen.",
     "steps": [
-      { "t": "Follow outgoing invoices", "d": "See each sales invoice's status in SEF and its history. Send the drafts, and fix the rejected ones with a corrected invoice." },
-      { "t": "Decide on incoming invoices", "d": "Watch the countdown to the deadline, read the match to the order and receipt, then accept or reject with a reason. Post accepted invoices in the ERP." },
-      { "t": "Check the log and export", "d": "See the decision log and the invoices by standard status, and click \"Export to Excel (CSV)\" for a semicolon-separated file." }
+      {
+        "t": "Compare the countries",
+        "d": "See per country what is mandatory, how its system's statuses map to the standard ones, and its limits. Open the connector configuration from there."
+      },
+      {
+        "t": "Follow outgoing invoices",
+        "d": "See each sales invoice's status in SEF and its history. Send the drafts, and fix the rejected ones with a corrected invoice."
+      },
+      {
+        "t": "Decide on incoming invoices",
+        "d": "Watch the countdown to the deadline, read the match to the order and receipt, then accept or reject with a reason. Post accepted invoices in the ERP."
+      },
+      {
+        "t": "Check the log and export",
+        "d": "See the decision log and the invoices by standard status, and click \"Export to Excel (CSV)\" for a semicolon-separated file."
+      }
     ],
     "cheat": [
-      ["SEF", "the Serbian state system every invoice between businesses goes through"],
-      ["Accept / reject", "the buyer's answer in SEF; a rejection needs a reason"],
-      ["Deadline", "15 days from arrival (demo value, check current law)"],
-      ["Corrected invoice", "replaces a rejected invoice"],
-      ["Credit note", "reduces an invoice that was already accepted"],
-      ["Storno", "the seller reverses an accepted invoice"]
+      [
+        "SEF",
+        "the Serbian state system every invoice between businesses goes through"
+      ],
+      [
+        "Accept / reject",
+        "the buyer's answer in SEF; a rejection needs a reason"
+      ],
+      [
+        "Deadline",
+        "15 days from arrival (demo value, check current law)"
+      ],
+      [
+        "Corrected invoice",
+        "replaces a rejected invoice"
+      ],
+      [
+        "Credit note",
+        "reduces an invoice that was already accepted"
+      ],
+      [
+        "Storno",
+        "the seller reverses an accepted invoice"
+      ]
     ],
     "faq": [
-      { "q": "Is anything really sent to SEF?", "a": "No. Sending, accepting, rejecting and posting are simulated and written to the decision log." },
-      { "q": "Why do the statuses have two names?", "a": "The first is SEF's own status, the second the standard status it maps to. Other countries' e-invoicing systems map to the same standard statuses." },
-      { "q": "What happens when the deadline passes?", "a": "The demo only warns from 3 days before. What the law says about an invoice nobody answered changes, so check current law." },
-      { "q": "Where does the order match come from?", "a": "From the client's ERP: the purchase order and goods receipt are matched with the invoice by supplier, amount and quantities." }
+      {
+        "q": "Is anything really sent to SEF?",
+        "a": "No. Sending, accepting, rejecting and posting are simulated and written to the decision log."
+      },
+      {
+        "q": "Why do the statuses have two names?",
+        "a": "The first is SEF's own status, the second the standard status it maps to. Other countries' e-invoicing systems map to the same standard statuses."
+      },
+      {
+        "q": "What happens when the deadline passes?",
+        "a": "The demo only warns from 3 days before. What the law says about an invoice nobody answered changes, so check current law."
+      },
+      {
+        "q": "Where does the order match come from?",
+        "a": "From the client's ERP: the purchase order and goods receipt are matched with the invoice by supplier, amount and quantities."
+      }
+    ]
+  },
+  "s0Title": "E-invoicing by country",
+  "s0Lead": "One standard invoice view for every country, and one connector per national system. Each system's statuses map to the same standard statuses, so the next steps look the same whatever the country.",
+  "demoData": "Demo data",
+  "lawNote": "Mandates, dates and limits below are simplified demo data, not tax or legal advice: check current law.",
+  "cTitle": "Countries and their e-invoicing systems",
+  "cCols": {
+    "country": "Country",
+    "system": "System",
+    "mandatory": "What is mandatory",
+    "statuses": "Statuses",
+    "connector": "Connector",
+    "code": "Code in the system",
+    "native": "Name in the country's language"
+  },
+  "noMandate": "No mandate in this demo",
+  "statusesN_one": "{{count}} status mapped to a standard status",
+  "statusesN_other": "{{count}} statuses mapped to standard statuses",
+  "connectorLink": "Connector configuration",
+  "scope": {
+    "b2g": "B2G (to public bodies)",
+    "b2b": "B2B (between businesses)",
+    "reporting": "Reporting of invoice data"
+  },
+  "mandateSince": "{{scope}} since {{date}}",
+  "mandateFrom": "{{scope}} from {{date}}",
+  "mandateReceive": "{{scope}}: receiving since {{date}}, sending from {{send}}",
+  "formats": "Formats",
+  "deadlineLine": "the buyer accepts or rejects within {{days}} days",
+  "noAcceptStep": "no accept or reject step in the system",
+  "limitsTitle": "Limits",
+  "mapCountry": "Statuses and the standard status they map to",
+  "toOutgoing": "To the outgoing invoices",
+  "limits": {
+    "sef": [
+      "The buyer has {{days}} days to accept or reject; after that the demo only warns.",
+      "One invoice file with attachments up to {{mb}} MB (demo value).",
+      "A rejected invoice cannot be edited: the seller sends a corrected one."
+    ],
+    "ksef": [
+      "No accept or reject step: an invoice counts as delivered once the system gives it its number.",
+      "One invoice file without attachments up to {{mb}} MB (demo value).",
+      "When the system is down, invoices are issued offline and sent by the next working day."
+    ],
+    "ro-efactura": [
+      "Each invoice is uploaded within {{days}} working days of issue (demo value).",
+      "The buyer cannot accept or reject in the system; a disagreement is settled with a message or a credit invoice.",
+      "One upload up to {{mb}} MB (demo value)."
+    ],
+    "hu-online-szamla": [
+      "Reporting only: the invoice itself may still be on paper or a PDF; its data goes to the tax authority in real time.",
+      "A processed report cannot be changed; a wrong one is fixed with a modifying invoice or a technical annulment.",
+      "There is no buyer answer: \"accepted\" means the tax authority has processed the data."
+    ],
+    "hr-eracun": [
+      "Invoices to public bodies go through the state service; invoices between businesses through an information intermediary.",
+      "Payment and rejection are reported to the tax authority within {{days}} days (demo value).",
+      "The dates of the new fiscalisation are demo data."
+    ],
+    "at-erechnung": [
+      "Only invoices to federal public bodies; between businesses there is no mandate.",
+      "One invoice with attachments up to {{mb}} MB (demo value).",
+      "The public body's order reference is required; a rejected invoice is sent again as a new one."
+    ],
+    "de-erechnung": [
+      "No state platform: e-invoices go straight from business to business (email or PEPPOL).",
+      "Every business must be able to receive e-invoices; sending them becomes mandatory later, after a transition period.",
+      "A PDF alone is no longer an e-invoice; only structured formats count."
     ]
   }
 }

@@ -65,6 +65,7 @@
     "consultantNo": "Broj savetnika",
     "account": "Račun (poslednje 4 cifre)",
     "regNo": "Matični broj preduzeća",
+    "taxId": "Poreski broj (PDV broj)",
     "docs": "Dokumenti",
     "template": "Šablon",
     "folder": "Fascikla za otpremanje",

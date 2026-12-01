@@ -398,7 +398,7 @@
       ]
     },
     "sef": {
-      "title": "E-factures SEF",
+      "title": "Facturation électronique (SEF et autres)",
       "what": [
         "En Serbie, toute facture entre entreprises passe par SEF, le système public de facturation électronique. Le vendeur l'envoie depuis son ERP ; l'acheteur doit l'accepter ou la rejeter dans SEF dans un délai donné, et une facture rejetée doit être corrigée.",
         "C'est important, car une facture sans réponse à temps, ou un rejet passé inaperçu, se transforme en problème de TVA ou en vente impayée. Le cabinet suit cela pour tous ses clients au même endroit."

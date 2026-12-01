@@ -398,7 +398,7 @@
       ]
     },
     "sef": {
-      "title": "SEF e-invoices",
+      "title": "E-invoicing (SEF and others)",
       "what": [
         "In Serbia every invoice between businesses goes through SEF, the state e-invoicing system. The seller sends it from its ERP; the buyer must accept or reject it in SEF within a deadline, and a rejected invoice has to be corrected.",
         "It matters because an invoice that is not answered in time, or a rejection nobody notices, ends up as a VAT problem or an unpaid sale. The firm watches this for every client in one place."

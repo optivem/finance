@@ -29,6 +29,7 @@
     "statements": "Izvodi banke (fajl ili API, npr. izvoz iz elektronskog bankarstva)",
     "cards": "Platne kartice i pružaoci platnih usluga",
     "sef": "SEF: Sistem e-faktura (Srbija)",
+    "einv": "E-fakture u drugim zemljama: jedan konektor po nacionalnom sistemu",
     "portal": "Portal Poreske uprave za PDV prijave i prijave za zarade",
     "fiscal": "Fiskalne kase (ESIR) za klijente u maloprodaji",
     "register": "Registar privrednih subjekata (APR): provera firme i PIB-a",

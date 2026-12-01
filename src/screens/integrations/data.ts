@@ -12,7 +12,9 @@ export const GROUPS: readonly SystemGroup[] = [
     { names: "Odoo" }, { names: "Pantheon" }, { key: "sheets", names: "Excel / CSV" },
   ] },
   { id: "bank", items: [{ key: "statements" }, { key: "cards" }] },
-  { id: "tax", items: [{ key: "sef", own: true }, { key: "portal", names: "ePorezi · ELSTER · impots.gouv" }, { key: "fiscal" }] },
+  // #103: the other countries' e-invoicing systems as plain text (product names as-is); each has a connector schema.
+  { id: "tax", items: [{ key: "sef", own: true }, { key: "einv", names: "KSeF (PL) · RO e-Factura (RO) · NAV Online Számla (HU) · Fina e-Račun (HR) · e-Rechnung.gv.at (AT) · XRechnung / ZUGFeRD (DE)" },
+    { key: "portal", names: "ePorezi · ELSTER · impots.gouv" }, { key: "fiscal" }] },
   { id: "reg", items: [{ key: "register" }, { key: "rates" }] },
   { id: "people", items: [{ key: "payroll" }, { key: "social" }] },
   { id: "sales", items: [{ key: "shop" }, { key: "crm" }] },

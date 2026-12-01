@@ -51,5 +51,21 @@ const rules: CountryRules = {
       unemployment: "Doprinos za slučaj nezaposlenosti",
     },
   },
+  // E-invoicing (#103): SEF. Demo dates and deadline: check current law.
+  eInvoicing: {
+    id: "sef", name: "SEF", native: "Sistem elektronskih faktura",
+    mandates: [{ scope: "b2g", from: "2022-05" }, { scope: "b2b", from: "2023-01" }],
+    deadlineDays: 15, formats: "UBL 2.1 (SRB CIUS)", limits: { maxFileMb: 25 },
+    statuses: [
+      { code: "Draft", native: "Nacrt", std: "draft" },
+      { code: "Sent", native: "Poslato", std: "sent" },
+      { code: "New", native: "Novo", std: "delivered" },
+      { code: "Seen", native: "Pregledano", std: "delivered" },
+      { code: "Approved", native: "Prihvaćeno", std: "accepted" },
+      { code: "Rejected", native: "Odbijeno", std: "rejected" },
+      { code: "Cancelled", native: "Otkazano", std: "cancelled" },
+      { code: "Storno", native: "Stornirano", std: "reversed" },
+    ],
+  },
 };
 export default rules;

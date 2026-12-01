@@ -1,6 +1,11 @@
 {
-  "appName": "E-factures SEF",
-  "steps": ["Émises", "Reçues", "Journal et export"],
+  "appName": "Facturation électronique (SEF et autres)",
+  "steps": [
+    "Pays",
+    "Émises",
+    "Reçues",
+    "Journal et export"
+  ],
   "s1Title": "E-factures émises",
   "s1Lead": "Factures de vente des clients du cabinet, créées dans l'ERP de chaque client et envoyées via SEF, au 30 novembre 2026. Celles qui attendent une action de votre part apparaissent en premier.",
   "plainTitle": "SEF en quelques mots",
@@ -8,7 +13,7 @@
     "SEF (Sistem elektronskih faktura) est le système public serbe de facturation électronique. Les factures entre entreprises, et vers les organismes publics, doivent passer par lui ; un PDF envoyé par e-mail ne suffit pas.",
     "Le vendeur crée la facture dans son ERP (ici SAP, Business Central ou NAV) et l'envoie à SEF. SEF la remet dans la boîte de réception SEF de l'acheteur.",
     "L'acheteur l'y accepte ou la rejette, en motivant un rejet. Le vendeur remplace une facture rejetée par une facture corrigée ; une facture acceptée ne peut être réduite que par un avoir.",
-    "Le PIB est le numéro fiscal d'une entreprise serbe. Chaque statut SEF est aussi rattaché à un statut standard, pour que le même écran puisse servir plus tard aux systèmes d'autres pays."
+    "Le PIB est le numéro fiscal d'une entreprise serbe. Chaque statut SEF est aussi rattaché à un statut standard, pour que le même écran serve aussi aux systèmes des autres pays à l'étape Pays."
   ],
   "kWaiting": "Reçues, en attente de décision",
   "kDue3": "Décision à prendre sous {{n}} jours",
@@ -48,7 +53,7 @@
   },
   "sendBtn": "Envoyer à SEF",
   "mapTitle": "Statuts SEF et leur signification",
-  "mapLead": "Chaque statut renvoyé par SEF est rattaché à un seul statut standard. Le système de facturation électronique d'un autre pays ajoute ses propres lignes à ce tableau ; les écrans continuent de travailler avec les statuts standard.",
+  "mapLead": "Chaque statut renvoyé par SEF est rattaché à un seul statut standard. Les systèmes des autres pays rattachent leurs statuts de la même façon (voir l'étape Pays) ; les écrans continuent de travailler avec les statuts standard.",
   "cols": {
     "sefStatus": "Statut SEF",
     "std": "Statut standard",
@@ -100,13 +105,28 @@
   "deadlineOn": "dernier jour le {{date}}",
   "warnText": "décidez maintenant",
   "match": {
-    "ok": { "title": "Conforme à la commande et à la réception.", "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : montants et quantités concordent." },
-    "diff": { "title": "Écart avec la commande.", "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : il est facturé plus que ce qui a été reçu." },
-    "none": { "title": "Pas de commande nécessaire.", "text": "Un service ou un coût contractuel sans bon de commande dans {{erp}} ; vérifié par rapport au contrat et aux mois précédents." },
-    "dup": { "title": "Doublon possible.", "text": "Le même fournisseur, le même numéro et le même montant sont déjà comptabilisés dans {{erp}} ce mois-ci." }
+    "ok": {
+      "title": "Conforme à la commande et à la réception.",
+      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : montants et quantités concordent."
+    },
+    "diff": {
+      "title": "Écart avec la commande.",
+      "text": "Commande {{po}} et réception {{grn}} dans {{erp}} : il est facturé plus que ce qui a été reçu."
+    },
+    "none": {
+      "title": "Pas de commande nécessaire.",
+      "text": "Un service ou un coût contractuel sans bon de commande dans {{erp}} ; vérifié par rapport au contrat et aux mois précédents."
+    },
+    "dup": {
+      "title": "Doublon possible.",
+      "text": "Le même fournisseur, le même numéro et le même montant sont déjà comptabilisés dans {{erp}} ce mois-ci."
+    }
   },
   "suggest": "Proposition : {{what}}",
-  "suggestWhat": { "accept": "accepter", "reject": "rejeter" },
+  "suggestWhat": {
+    "accept": "accepter",
+    "reject": "rejeter"
+  },
   "rejectReason": {
     "amount": "Montant ou quantité différent de la commande",
     "noOrder": "Ni commande ni réception",
@@ -152,26 +172,138 @@
     "Chaque décision, et chaque annulation, figure dans le journal des décisions et dans l'export."
   ],
   "help": {
-    "title": "Mode d'emploi : e-factures SEF",
-    "lead": "Trois étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
+    "title": "Mode d'emploi : facturation électronique (SEF et autres)",
+    "lead": "Quatre étapes dans la démo. Chaque étape ouvre l'écran correspondant.",
     "steps": [
-      { "t": "Suivre les factures émises", "d": "Consultez le statut de chaque facture de vente dans SEF et son historique. Envoyez les brouillons et régularisez les factures rejetées par une facture corrigée." },
-      { "t": "Décider des factures reçues", "d": "Surveillez le compte à rebours jusqu'au délai, lisez le rapprochement avec la commande et la réception, puis acceptez ou rejetez avec un motif. Comptabilisez les factures acceptées dans l'ERP." },
-      { "t": "Vérifier le journal et exporter", "d": "Consultez le journal des décisions et les factures par statut standard, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules." }
+      {
+        "t": "Comparer les pays",
+        "d": "Voyez par pays ce qui est obligatoire, comment les statuts de son système sont rattachés aux statuts standard et ses limites. Ouvrez de là la configuration du connecteur."
+      },
+      {
+        "t": "Suivre les factures émises",
+        "d": "Consultez le statut de chaque facture de vente dans SEF et son historique. Envoyez les brouillons et régularisez les factures rejetées par une facture corrigée."
+      },
+      {
+        "t": "Décider des factures reçues",
+        "d": "Surveillez le compte à rebours jusqu'au délai, lisez le rapprochement avec la commande et la réception, puis acceptez ou rejetez avec un motif. Comptabilisez les factures acceptées dans l'ERP."
+      },
+      {
+        "t": "Vérifier le journal et exporter",
+        "d": "Consultez le journal des décisions et les factures par statut standard, puis cliquez sur « Exporter vers Excel (CSV) » pour un fichier séparé par des points-virgules."
+      }
     ],
     "cheat": [
-      ["SEF", "le système public serbe par lequel passe toute facture entre entreprises"],
-      ["Accepter / rejeter", "la réponse de l'acheteur dans SEF ; un rejet exige un motif"],
-      ["Délai", "15 jours après réception (valeur de démo, vérifiez la réglementation en vigueur)"],
-      ["Facture corrigée", "remplace une facture rejetée"],
-      ["Avoir", "réduit une facture déjà acceptée"],
-      ["Storno", "le vendeur extourne une facture acceptée"]
+      [
+        "SEF",
+        "le système public serbe par lequel passe toute facture entre entreprises"
+      ],
+      [
+        "Accepter / rejeter",
+        "la réponse de l'acheteur dans SEF ; un rejet exige un motif"
+      ],
+      [
+        "Délai",
+        "15 jours après réception (valeur de démo, vérifiez la réglementation en vigueur)"
+      ],
+      [
+        "Facture corrigée",
+        "remplace une facture rejetée"
+      ],
+      [
+        "Avoir",
+        "réduit une facture déjà acceptée"
+      ],
+      [
+        "Storno",
+        "le vendeur extourne une facture acceptée"
+      ]
     ],
     "faq": [
-      { "q": "Envoie-t-on vraiment quelque chose à SEF ?", "a": "Non. L'envoi, l'acceptation, le rejet et la comptabilisation sont simulés et inscrits au journal des décisions." },
-      { "q": "Pourquoi les statuts ont-ils deux noms ?", "a": "Le premier est le statut propre à SEF, le second le statut standard auquel il est rattaché. Les systèmes de facturation électronique d'autres pays sont rattachés aux mêmes statuts standard." },
-      { "q": "Que se passe-t-il quand le délai expire ?", "a": "La démo avertit seulement à partir de 3 jours avant. Ce que prévoit la loi pour une facture restée sans réponse évolue ; vérifiez la réglementation en vigueur." },
-      { "q": "D'où vient le rapprochement avec la commande ?", "a": "De l'ERP du client : la commande et la réception sont rapprochées de la facture par fournisseur, montant et quantités." }
+      {
+        "q": "Envoie-t-on vraiment quelque chose à SEF ?",
+        "a": "Non. L'envoi, l'acceptation, le rejet et la comptabilisation sont simulés et inscrits au journal des décisions."
+      },
+      {
+        "q": "Pourquoi les statuts ont-ils deux noms ?",
+        "a": "Le premier est le statut propre à SEF, le second le statut standard auquel il est rattaché. Les systèmes de facturation électronique d'autres pays sont rattachés aux mêmes statuts standard."
+      },
+      {
+        "q": "Que se passe-t-il quand le délai expire ?",
+        "a": "La démo avertit seulement à partir de 3 jours avant. Ce que prévoit la loi pour une facture restée sans réponse évolue ; vérifiez la réglementation en vigueur."
+      },
+      {
+        "q": "D'où vient le rapprochement avec la commande ?",
+        "a": "De l'ERP du client : la commande et la réception sont rapprochées de la facture par fournisseur, montant et quantités."
+      }
+    ]
+  },
+  "s0Title": "Facturation électronique par pays",
+  "s0Lead": "Une vue standard des factures pour chaque pays et un connecteur par système national. Les statuts de chaque système sont rattachés aux mêmes statuts standard, les étapes suivantes sont donc identiques quel que soit le pays.",
+  "demoData": "Données de démo",
+  "lawNote": "Les obligations, dates et limites ci-dessous sont des données de démo simplifiées, pas un conseil fiscal ou juridique : vérifiez la loi en vigueur.",
+  "cTitle": "Les pays et leurs systèmes de facturation électronique",
+  "cCols": {
+    "country": "Pays",
+    "system": "Système",
+    "mandatory": "Ce qui est obligatoire",
+    "statuses": "Statuts",
+    "connector": "Connecteur",
+    "code": "Code dans le système",
+    "native": "Nom dans la langue du pays"
+  },
+  "noMandate": "Pas d'obligation dans cette démo",
+  "statusesN_one": "{{count}} statut rattaché à un statut standard",
+  "statusesN_other": "{{count}} statuts rattachés aux statuts standard",
+  "connectorLink": "Configuration du connecteur",
+  "scope": {
+    "b2g": "B2G (aux organismes publics)",
+    "b2b": "B2B (entre entreprises)",
+    "reporting": "Déclaration des données de facture"
+  },
+  "mandateSince": "{{scope}} depuis {{date}}",
+  "mandateFrom": "{{scope}} à partir de {{date}}",
+  "mandateReceive": "{{scope}} : réception depuis {{date}}, émission à partir de {{send}}",
+  "formats": "Formats",
+  "deadlineLine": "l'acheteur accepte ou rejette sous {{days}} jours",
+  "noAcceptStep": "pas d'acceptation ni de rejet dans le système",
+  "limitsTitle": "Limites",
+  "mapCountry": "Statuts et statut standard correspondant",
+  "toOutgoing": "Vers les factures émises",
+  "limits": {
+    "sef": [
+      "L'acheteur a {{days}} jours pour accepter ou rejeter ; ensuite, la démo ne fait qu'avertir.",
+      "Un fichier de facture avec pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
+      "Une facture rejetée ne peut pas être modifiée : le vendeur en envoie une corrigée."
+    ],
+    "ksef": [
+      "Pas d'acceptation ni de rejet : une facture est remise dès que le système lui attribue son numéro.",
+      "Un fichier de facture sans pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
+      "Si le système est indisponible, les factures sont émises hors ligne et envoyées au plus tard le jour ouvré suivant."
+    ],
+    "ro-efactura": [
+      "Chaque facture est déposée dans les {{days}} jours ouvrés suivant son émission (valeur de démo).",
+      "L'acheteur ne peut ni accepter ni rejeter dans le système ; un désaccord se règle par message ou par facture d'avoir.",
+      "Un dépôt jusqu'à {{mb}} Mo (valeur de démo)."
+    ],
+    "hu-online-szamla": [
+      "Déclaration seulement : la facture elle-même peut rester sur papier ou en PDF ; ses données partent en temps réel à l'administration fiscale.",
+      "Une déclaration traitée ne peut pas être modifiée ; une erreur se corrige par une facture rectificative ou une annulation technique.",
+      "Il n'y a pas de réponse de l'acheteur : « acceptée » signifie que l'administration fiscale a traité les données."
+    ],
+    "hr-eracun": [
+      "Les factures aux organismes publics passent par le service de l'État ; celles entre entreprises par un intermédiaire d'information.",
+      "Le paiement et le rejet sont déclarés à l'administration fiscale sous {{days}} jours (valeur de démo).",
+      "Les dates de la nouvelle fiscalisation sont des données de démo."
+    ],
+    "at-erechnung": [
+      "Seulement les factures aux organismes publics fédéraux ; entre entreprises, il n'y a pas d'obligation.",
+      "Une facture avec pièces jointes jusqu'à {{mb}} Mo (valeur de démo).",
+      "La référence de commande de l'organisme est obligatoire ; une facture rejetée est renvoyée comme une nouvelle facture."
+    ],
+    "de-erechnung": [
+      "Pas de plateforme de l'État : les factures électroniques vont directement d'entreprise à entreprise (e-mail ou PEPPOL).",
+      "Chaque entreprise doit pouvoir recevoir des factures électroniques ; leur émission devient obligatoire plus tard, après une période de transition.",
+      "Un PDF seul n'est plus une facture électronique ; seuls les formats structurés comptent."
     ]
   }
 }

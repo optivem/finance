@@ -25,5 +25,18 @@ const rules: CountryRules = {
       inTotal: { code: "P_48", label: "Podatek naliczony razem" },
     },
   },
+  // E-invoicing (#103): KSeF. Demo dates: check current law (the start was phased by company size).
+  eInvoicing: {
+    id: "ksef", name: "KSeF", native: "Krajowy System e-Faktur",
+    mandates: [{ scope: "b2b", from: "2026-02" }, { scope: "b2g", from: "2026-02" }],
+    deadlineDays: null, formats: "FA(3) XML", limits: { maxFileMb: 1 },
+    statuses: [
+      { code: "Draft", native: "Szkic", std: "draft" },
+      { code: "Processing", native: "W trakcie przetwarzania", std: "sent" },
+      { code: "Accepted", native: "Przyjęta, nadano numer KSeF", std: "delivered" },
+      { code: "Rejected", native: "Odrzucona", std: "rejected" },
+      { code: "Correction", native: "Faktura korygująca", std: "reversed" },
+    ],
+  },
 };
 export default rules;

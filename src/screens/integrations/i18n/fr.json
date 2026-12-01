@@ -29,6 +29,7 @@
     "statements": "Relevés bancaires (fichier ou API, p. ex. exports de la banque en ligne)",
     "cards": "Cartes de paiement et prestataires de paiement",
     "sef": "SEF : le système de facture électronique (Serbie)",
+    "einv": "Facturation électronique dans d'autres pays : un connecteur par système national",
     "portal": "Portail de l'administration fiscale pour les déclarations de TVA et de paie",
     "fiscal": "Caisses enregistreuses fiscales (ESIR) pour les clients du commerce de détail",
     "register": "Registre des entreprises (APR) : recherche de la société et du numéro de TVA",

@@ -3,8 +3,9 @@
 // Outgoing invoices are created in the client's ERP and sent to SEF; incoming ones arrive in SEF and must be accepted or
 // rejected within a deadline, then posted in the ERP. Incoming invoices reuse the supplier-invoices records (same suppliers,
 // numbers and amounts). Statuses are kept as a mapping table (system status -> standard status) so another country's
-// e-invoicing system (#103) is one more SYSTEMS row plus its STATUS_MAP rows.
+// e-invoicing system (#103) is one more country pack with an `eInvoicing` block (src/lib/country-rules/).
 import type { ClientId } from "@/lib/clients";
+import { COUNTRIES, type CountryCode, type EInvStd, type EInvoicingRules } from "@/lib/country-rules";
 import { CHECKED } from "@/screens/supplier-invoices/data";
 
 export const USER = "Ana Petrović"; // invented accountant
@@ -15,40 +16,33 @@ export const MONTH = "2026-11";
 /** Warn when this many days or fewer are left to accept or reject an incoming invoice. */
 export const WARN_DAYS = 3;
 
-// ---- E-invoicing systems and their statuses (one row per system; #103 adds more countries) ----
+// ---- E-invoicing systems and their statuses (#103: one per country, read from the country packs' `eInvoicing` block) ----
 
 /** The country-neutral statuses every screen works with. */
-export const STD_STATUSES = ["draft", "sent", "delivered", "accepted", "rejected", "cancelled", "reversed"] as const;
+export const STD_STATUSES = ["draft", "sent", "delivered", "accepted", "rejected", "cancelled", "reversed"] as const satisfies readonly EInvStd[];
 export type StdStatus = (typeof STD_STATUSES)[number];
 
-export type SystemId = "sef";
-export interface EInvoiceSystem {
-  id: SystemId;
-  /** ISO 3166 country code. */
-  country: string;
-  /** Short name as shown, never translated. */
-  name: string;
-  /** Full name in the country's language, shown as-is. */
-  native: string;
-  /** Days the buyer has to accept or reject an incoming invoice (demo value, check current law). */
-  deadlineDays: number;
-}
-export const SYSTEMS: EInvoiceSystem[] = [
-  { id: "sef", country: "RS", name: "SEF", native: "Sistem elektronskih faktura", deadlineDays: 15 },
-];
+/** System id ("sef", "ksef", ...): the pack's eInvoicing.id, also the connector schema id. */
+export type SystemId = string;
+/** One national e-invoicing system with its country (ISO 3166). Mandates and dates are demo data: check current law. */
+export interface EInvoiceSystem extends Omit<EInvoicingRules, "statuses"> { country: CountryCode }
+
+/** Countries in the order the screen lists them: the ones with a system first (as in #103), then the rest by code. */
+const FIRST = ["RS", "PL", "RO", "HU", "HR", "AT", "DE"];
+const rank = (c: string) => (FIRST.includes(c) ? FIRST.indexOf(c) : FIRST.length);
+const ORDERED = [...COUNTRIES].sort((a, b) => rank(a.code) - rank(b.code) || a.code.localeCompare(b.code));
+
+/** Every country with a pack, and its e-invoicing system (null = no mandate in this demo). */
+export const EINV_COUNTRIES: { code: CountryCode; system: SystemId | null }[] = ORDERED.map((c) => ({ code: c.code, system: c.eInvoicing?.id ?? null }));
+
+export const SYSTEMS: EInvoiceSystem[] = ORDERED.filter((c) => c.eInvoicing).map((c) => {
+  const { statuses: _s, ...sys } = c.eInvoicing!;
+  return { ...sys, country: c.code };
+});
 
 /** One status of a system: its code (as the system's API names it), its name in the country's language and the standard status. */
 export interface StatusMapping { system: SystemId; code: string; native: string; std: StdStatus }
-export const STATUS_MAP: StatusMapping[] = [
-  { system: "sef", code: "Draft", native: "Nacrt", std: "draft" },
-  { system: "sef", code: "Sent", native: "Poslato", std: "sent" },
-  { system: "sef", code: "New", native: "Novo", std: "delivered" },
-  { system: "sef", code: "Seen", native: "Pregledano", std: "delivered" },
-  { system: "sef", code: "Approved", native: "Prihvaćeno", std: "accepted" },
-  { system: "sef", code: "Rejected", native: "Odbijeno", std: "rejected" },
-  { system: "sef", code: "Cancelled", native: "Otkazano", std: "cancelled" },
-  { system: "sef", code: "Storno", native: "Stornirano", std: "reversed" },
-];
+export const STATUS_MAP: StatusMapping[] = ORDERED.flatMap((c) => (c.eInvoicing?.statuses ?? []).map((m) => ({ system: c.eInvoicing!.id, ...m })));
 
 /** The ERP each client runs (names as in the integrations diagram, shown as-is). */
 export const CLIENT_ERP: Record<ClientId, string> = {
