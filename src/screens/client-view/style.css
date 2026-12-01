@@ -2,9 +2,7 @@
    --cv-accent / --brand-on come from src/lib/brand.ts, set on the admin page's Branding tab). */
 .cv { --a: var(--t-primary); --a-on: var(--t-on-primary); --a-subtle: var(--t-primary-subtle); }
 .cv .cv-client { --a: var(--cv-accent); --a-on: var(--brand-on, #ffffff); --a-subtle: color-mix(in srgb, var(--cv-accent) 12%, var(--t-surface)); }
-@media (prefers-color-scheme: dark) {
-  .cv .cv-client { --a: var(--cv-accent-dark); --a-on: var(--brand-on-dark, #042f2e); --a-subtle: color-mix(in srgb, var(--cv-accent-dark) 16%, var(--t-surface)); }
-}
+:root[data-theme="dark"] .cv .cv-client { --a: var(--cv-accent-dark); --a-on: var(--brand-on-dark, #042f2e); --a-subtle: color-mix(in srgb, var(--cv-accent-dark) 16%, var(--t-surface)); }
 
 /* Client | Accountant switch */
 .cv-toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }

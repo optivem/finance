@@ -43,7 +43,7 @@
 
 /* White label (#113): the email preview carries the firm's own brand (--brand-* from src/lib/brand.ts). */
 .pr .pr-branded { --b: var(--brand-accent, var(--t-primary)); --b-on: var(--brand-on, var(--t-on-primary)); border-top: 4px solid var(--b); }
-@media (prefers-color-scheme: dark) { .pr .pr-branded { --b: var(--brand-accent-dark, var(--t-primary)); --b-on: var(--brand-on-dark, var(--t-on-primary)); } }
+:root[data-theme="dark"] .pr .pr-branded { --b: var(--brand-accent-dark, var(--t-primary)); --b-on: var(--brand-on-dark, var(--t-on-primary)); }
 .pr .pr-branded > summary { color: var(--b); }
 .pr .pr-mail-sig { display: flex; align-items: center; gap: 10px; margin: 0 12px 12px; padding-top: 10px; border-top: 1px solid var(--t-border); font-size: 14px; color: var(--t-ink-2); overflow-wrap: anywhere; }
 .pr .pr-mail-mono { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--b); color: var(--b-on); }

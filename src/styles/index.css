@@ -10,7 +10,8 @@
 @import "./topics.css";
 @import "./template.css";
 
-:root { color-scheme: light dark; }
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--t-bg); color: var(--t-ink); line-height: 1.5; font-family: var(--t-font); font-size: 15px; }
 /* German and French compounds ("Automatisierungslandkarte") must not push headings past a phone screen: hyphenate by <html lang>. */

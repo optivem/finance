@@ -125,7 +125,7 @@
 .ad-bp-laptop .ad-bp-screen { border-width: 6px 6px 10px; border-radius: 10px; }
 .ad-bp-inner { transform-origin: 0 0; }
 .ad-bp { --b: var(--brand-accent); --b-on: var(--brand-on); color: var(--t-ink); background: var(--t-bg); font-size: 16px; }
-@media (prefers-color-scheme: dark) { .ad-bp { --b: var(--brand-accent-dark); --b-on: var(--brand-on-dark); } }
+:root[data-theme="dark"] .ad-bp { --b: var(--brand-accent-dark); --b-on: var(--brand-on-dark); }
 .ad-bp-bar { padding: 6px 12px; font-size: 13px; color: var(--t-muted); background: var(--t-surface); border-bottom: 1px solid var(--t-border); overflow-wrap: anywhere; }
 .ad-bp-page { padding: 14px; display: grid; gap: 12px; }
 .ad-bp-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--t-radius-card); background: var(--b); color: var(--b-on); }

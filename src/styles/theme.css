@@ -18,21 +18,19 @@
   --t-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-family: var(--t-font);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --t-primary: #6ea8f0; --t-primary-hover: #9cc4f6; --t-primary-subtle: #12233a; --t-on-primary: #0b1626;
-    --link: #8bb9f5; --link-hover: #b5d3fa; 
-    --t-ink: #e6edf6; --t-ink-2: #c3cfdd; --t-muted: #9fb0c5;
-    --t-bg: #0b1626; --t-surface: #12233a; --t-border: #25395a;
-    --t-success: #4ade80; --t-success-bg: #0f2a1c;
-    --t-danger: #f87171; --t-danger-bg: #3a1717;
-    --t-info: #7dd3fc; --t-info-bg: #0c2a3d;
-    --t-warn: #fbbf24; --t-warn-bg: #33270f;
-    --t-topbar: #06101d;
-    --t-shadow-1: 0 1px 2px rgba(0, 0, 0, .35);
-    --t-row-hover: #172c48;
-    --t-neutral: #b6c3d4; --t-neutral-bg: #1c3050;
-  }
+:root[data-theme="dark"] {
+  --t-primary: #6ea8f0; --t-primary-hover: #9cc4f6; --t-primary-subtle: #12233a; --t-on-primary: #0b1626;
+  --link: #8bb9f5; --link-hover: #b5d3fa; 
+  --t-ink: #e6edf6; --t-ink-2: #c3cfdd; --t-muted: #9fb0c5;
+  --t-bg: #0b1626; --t-surface: #12233a; --t-border: #25395a;
+  --t-success: #4ade80; --t-success-bg: #0f2a1c;
+  --t-danger: #f87171; --t-danger-bg: #3a1717;
+  --t-info: #7dd3fc; --t-info-bg: #0c2a3d;
+  --t-warn: #fbbf24; --t-warn-bg: #33270f;
+  --t-topbar: #06101d;
+  --t-shadow-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --t-row-hover: #172c48;
+  --t-neutral: #b6c3d4; --t-neutral-bg: #1c3050;
 }
 /* Links never fall back to the browser default blue (class rules still win). */
 a { color: var(--link); }

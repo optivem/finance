@@ -35,4 +35,4 @@ html.tour-on body { padding-bottom: var(--tour-pad, 0px); }
   .tour-text { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .tour-ring { transition: none; } }
-@media (prefers-color-scheme: dark) { .tour-ring { box-shadow: 0 0 0 3px var(--t-primary), 0 0 0 9999px rgba(0, 0, 0, .55); } }
+:root[data-theme="dark"] .tour-ring { box-shadow: 0 0 0 3px var(--t-primary), 0 0 0 9999px rgba(0, 0, 0, .55); }

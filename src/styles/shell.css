@@ -11,6 +11,8 @@ a.shell-item:hover { background: var(--t-primary-subtle); }
 a.shell-item.cur { background: var(--t-primary-subtle); color: var(--t-primary); font-weight: 600; }
 span.shell-item { color: var(--t-muted); cursor: default; }
 .shell-soon { font-size: 12px; font-style: normal; background: var(--t-info-bg); color: var(--t-info); border-radius: 99px; padding: 1px 8px; flex: none; }
+.shell-theme { font: inherit; flex: none; display: inline-grid; place-items: center; min-height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: transparent; color: var(--t-ink-2); font-size: 18px; line-height: 1; cursor: pointer; }
+.shell-theme:hover { border-color: var(--t-primary); color: var(--t-primary); }
 .shell-lang { position: relative; flex: none; }
 .shell-lang-btn { font: inherit; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 6px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: transparent; color: var(--t-ink-2); cursor: pointer; }
 .shell-lang-btn:hover, .shell-lang-btn[aria-expanded="true"] { border-color: var(--t-primary); color: var(--t-primary); }

@@ -5,6 +5,7 @@ import { AREAS, MODULES } from "@/registry/modules";
 import { screenSlugs } from "@/router-data";
 import { ExplainerDialog, topicForPath } from "./ExplainerDialog";
 import { LangSwitch } from "./LangSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 import { ModuleLink } from "./ModuleLink";
 import { ResetDemoButton } from "./ResetDemoDialog";
 import { useAutoUpdate } from "@/lib/autoUpdate";
@@ -80,6 +81,7 @@ export function Shell() {
           <i aria-hidden="true">ⓘ</i><span>{t("shell.about")}</span>
         </button>
         <ResetDemoButton />
+        <ThemeToggle />
         <LangSwitch />
       </header>
       <aside className="shell-side" id="shellSide" ref={side}>

@@ -49,18 +49,18 @@ const VIEWS = {
   desktop: [{ viewport: { width: 1280, height: 800 } }],
   mobile: [{ ...strip(pixel), viewport: { width: 360, height: 800 } }, strip(pixelLand)],
 };
-const schemes = ['light', 'dark'] as const;
+const themes = ['light', 'dark'] as const;
 const langs = ['en', 'sr'] as const;
 
 for (const route of routes) {
   test(`smoke ${route}`, async ({ browser }, info) => {
     const mobile = info.project.name === 'mobile';
     for (const view of VIEWS[mobile ? 'mobile' : 'desktop'])
-      for (const colorScheme of schemes)
+      for (const theme of themes)
         for (const lang of langs) {
-          const label = `${route} ${view.viewport.width}px ${colorScheme} ${lang}`;
-          const context = await browser.newContext({ ...view, colorScheme });
-          await context.addInitScript(l => { try { localStorage.removeItem('finance-demo:v2'); localStorage.setItem('demo-lang', l); } catch {} }, lang);
+          const label = `${route} ${view.viewport.width}px ${theme} ${lang}`;
+          const context = await browser.newContext({ ...view, colorScheme: theme });
+          await context.addInitScript(([l, th]) => { try { localStorage.removeItem('finance-demo:v2'); localStorage.setItem('demo-lang', l); localStorage.setItem('demo-theme', th); } catch {} }, [lang, theme] as const);
           const page = await context.newPage();
           const errors: string[] = [];
           page.on('console', m => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
@@ -74,3 +74,18 @@ for (const route of routes) {
         }
   });
 }
+
+// #122: light is the default even on a dark OS; the top-bar toggle turns dark on and the choice survives a reload.
+test('theme: light by default, dark via the toggle', async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: 'dark' });
+  const page = await context.newPage();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme ?? 'light');
+  expect(await theme()).toBe('light');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  expect(await theme()).toBe('dark');
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(await theme()).toBe('dark');
+  await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
+  await context.close();
+});

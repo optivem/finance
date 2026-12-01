@@ -33,7 +33,7 @@
 .st-person .st-areas { font-size: 12px; }
 /* White label (#113): the client choice in the firm's own brand (--brand-* from src/lib/brand.ts); the firm and admin cards keep the product theme. */
 .st-branded { --b: var(--brand-accent, var(--t-success)); --b-on: var(--brand-on, var(--t-surface)); --b-subtle: color-mix(in srgb, var(--b) 12%, var(--t-surface)); }
-@media (prefers-color-scheme: dark) { .st-branded { --b: var(--brand-accent-dark, var(--t-success)); --b-on: var(--brand-on-dark, var(--t-surface)); --b-subtle: color-mix(in srgb, var(--b) 16%, var(--t-surface)); } }
+:root[data-theme="dark"] .st-branded { --b: var(--brand-accent-dark, var(--t-success)); --b-on: var(--brand-on-dark, var(--t-surface)); --b-subtle: color-mix(in srgb, var(--b) 16%, var(--t-surface)); }
 .st-branded .st-client-logo { background: var(--b); color: var(--b-on); font-size: 14px; }
 .st-card.st-branded.on { border-color: var(--b); }
 .st-branded .st-head:hover, .st-branded .st-person:hover, .st-branded .st-person:focus-visible { background: var(--b-subtle); }
