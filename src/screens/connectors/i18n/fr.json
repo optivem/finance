@@ -318,5 +318,68 @@
   "logLead": "Chaque enregistrement, test, import, renouvellement et coche pour cette connexion ; il apparaît aussi dans le journal système de l'administration.",
   "logEmpty": "Rien n'a encore changé.",
   "notFound": "Connexion introuvable",
-  "notFoundLead": "Il n'y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un."
+  "notFoundLead": "Il n'y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un.",
+  "fail": {
+    "none": "Aucun enregistrement en échec ici. Tout ce qui a été importé était conforme.",
+    "empty": "vide",
+    "what": "Ce qui s'est passé",
+    "fix": "Correction proposée",
+    "kind": {
+      "account": "Compte inconnu",
+      "vat": "Code de TVA inconnu",
+      "payType": "Type de paiement inconnu",
+      "supplier": "Fournisseur inconnu",
+      "bankFormat": "Format de ligne bancaire inconnu",
+      "excelDate": "Ligne Excel avec une date erronée"
+    },
+    "reason": {
+      "account": "Dans [1], le compte [4] n'est associé à aucun de nos comptes, donc les écritures qui l'utilisent n'ont pas été importées.",
+      "vat": "Dans [1], le code de TVA [4] n'est associé à aucun de nos codes de TVA, donc les documents qui l'utilisent n'ont pas été importés.",
+      "payType": "Dans [1], le type de paiement [4] (frais bancaires) n'est associé à aucun de nos types de paiement, donc ces lignes bancaires n'ont pas été importées.",
+      "supplier": "La facture SEF [1] provient du fournisseur au numéro fiscal [2], absent de la liste des fournisseurs du client ; elle n'a donc pu être rattachée à aucun fournisseur.",
+      "bankFormat": "Dans [1], la date est [2], mais les relevés de cette banque utilisent la forme [3] ; la ligne n'a donc pas pu être lue.",
+      "excelDate": "Dans [1], la date est [2], ce qui n'est pas une vraie date (attendu : une date comme [3]) ; la ligne n'a donc pas été importée.",
+      "excelDateEmpty": "Dans [1], la date est vide (attendu : une date comme [3]) ; la ligne n'a donc pas été importée."
+    },
+    "fixes": {
+      "account": "Associez le code [4] à l'un de nos comptes dans le hub de correspondance des codes, puis rejouez. Rien n'est comptabilisé avant qu'une personne ait confirmé la correspondance.",
+      "vat": "Associez le code [4] à l'un de nos codes de TVA dans le hub de correspondance des codes, puis rejouez. Un code erroné finirait dans la déclaration de TVA : vérifiez-le.",
+      "payType": "Associez le code [4] à l'un de nos types de paiement dans le hub de correspondance des codes, puis rejouez.",
+      "supplier": "Créez le fournisseur au numéro fiscal [2] (vérifiez-le au registre du commerce), puis rejouez. Ne devinez jamais un fournisseur.",
+      "bankFormat": "Réglez l'analyseur de cette banque sur la forme [3] ou corrigez la ligne dans le fichier, puis rejouez.",
+      "excelDate": "Corrigez la ligne dans le fichier Excel (par exemple en [3]) et téléversez-le à nouveau, puis rejouez."
+    },
+    "apply": {
+      "supplier": "Créer le fournisseur",
+      "bankFormat": "Utiliser la forme de date de cette banque",
+      "excelDate": "Corriger la ligne"
+    },
+    "applySim": "Simulé : rien n'est modifié dans un vrai système.",
+    "openHub": "Ouvrir la cellule dans le hub de correspondance des codes",
+    "mappedTag": "Associé",
+    "mappedLead": "Le code est maintenant associé dans le hub. Rejouez pour importer les enregistrements.",
+    "fixedTag": "Correction appliquée",
+    "fixedLead": "La correction est appliquée. Rejouez pour importer les enregistrements.",
+    "replay_one": "Rejouer {{count}} enregistrement",
+    "replay_other": "Rejouer {{count}} enregistrements",
+    "replaySim": "Simulé : rien n'est envoyé nulle part.",
+    "replayOk_one": "Rejoué : {{count}} enregistrement importé.",
+    "replayOk_other": "Rejoué : {{count}} enregistrements importés.",
+    "replayFail": "Échec de la relecture (essai {{tries}}), rien n'a été importé :",
+    "stillMap": "Associez d'abord le code [1], puis rejouez.",
+    "stillFix": "Appliquez d'abord la correction proposée, puis rejouez.",
+    "replayedAt_one": "Rejoué le {{at}} : {{count}} enregistrement importé.",
+    "replayedAt_other": "Rejoué le {{at}} : {{count}} enregistrements importés.",
+    "count_one": "{{count}} enregistrement attend à cause de ce motif.",
+    "count_other": "{{count}} enregistrements attendent à cause de ce motif.",
+    "stWaiting": "En attente",
+    "stReplayed": "Rejoué",
+    "secTitle": "Enregistrements en échec",
+    "secLead": "Les enregistrements de cette connexion qui n'étaient pas conformes. Ils ne sont pas perdus : chacun attend ici avec son motif, une correction proposée et Rejouer.",
+    "waiting_one": "{{count}} enregistrement en attente",
+    "waiting_other": "{{count}} enregistrements en attente",
+    "allClear": "Aucun enregistrement n'attend pour cette connexion.",
+    "adminLink": "Tous les enregistrements en échec (page d'administration)",
+    "fixedFlash": "Correction appliquée (simulée). Vous pouvez rejouer maintenant."
+  }
 }

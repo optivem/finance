@@ -9,7 +9,8 @@
     "Organizacija",
     "Ovlašćenja",
     "Paketi",
-    "Brend"
+    "Brend",
+    "Neuspeli zapisi"
   ],
   "users": {
     "title": "Korisnici",
@@ -119,7 +120,8 @@
       "onboarding": "Pauzirano dok traje uvođenje klijenta: veza sa SEF-om počinje kada se uvođenje završi.",
       "accessMissing": "Veza sa sistemom {{system}} još nema važeći pristup, pa ništa ne može da se uveze.",
       "accessExpired": "Pristup sistemu {{system}} je istekao, pa se uvoz zaustavlja.",
-      "accessSoon": "Pristup sistemu {{system}} uskoro ističe; posle toga se uvoz zaustavlja."
+      "accessSoon": "Pristup sistemu {{system}} uskoro ističe; posle toga se uvoz zaustavlja.",
+      "failedRecords": "Zapisi ove veze nisu odgovarali i čekaju među neuspelim zapisima. Ništa nije izgubljeno."
     },
     "fixes": {
       "noRead": "Zamolite administratora sistema {{system}} kod klijenta da dodeli pravo čitanja faktura, pa kliknite „Pokušaj ponovo”.",
@@ -127,7 +129,8 @@
       "onboarding": "Nastavite kada se uvođenje klijenta završi.",
       "accessMissing": "Završite jednokratno podešavanje na stranici veze (na primer objavite veb-servise ili dajte saglasnost), pa izaberite Pokušaj ponovo.",
       "accessExpired": "Otvorite vezu i izaberite Obnovi; IT služba klijenta možda treba to da potvrdi.",
-      "accessSoon": "Otvorite vezu i izaberite Obnovi pre nego što pristup istekne."
+      "accessSoon": "Otvorite vezu i izaberite Obnovi pre nego što pristup istekne.",
+      "failedRecords": "Otvorite neuspele zapise, za svaki razlog primenite predloženo rešenje i koristite ponovni uvoz."
     },
     "retry": "Pokušaj ponovo",
     "resume": "Nastavi",
@@ -149,7 +152,9 @@
     "sys": {
       "bank": "Izvodi banke",
       "sef": "SEF e-fakture"
-    }
+    },
+    "kWaiting": "Neuspeli zapisi na čekanju",
+    "failedGo": "Otvori neuspele zapise"
   },
   "log": {
     "title": "Sistemski dnevnik",
@@ -192,7 +197,15 @@
     "teamChanged": "Tim promenjen",
     "packageChanged": "Paket promenjen",
     "brandChanged": "Brend izmenjen",
-    "brandReset": "Brend vraćen na podrazumevani"
+    "brandReset": "Brend vraćen na podrazumevani",
+    "replayed": "Ponovljeno",
+    "replayFailed": "Ponovni uvoz nije uspeo",
+    "fixApplied": "Rešenje primenjeno",
+    "outageOn": "Ispad SEF-a uključen",
+    "outageOff": "Ispad SEF-a isključen",
+    "fbQueued": "U redu čekanja (rezervno rešenje)",
+    "fbSent": "Red poslat (rezervno rešenje)",
+    "fallback": "Rezervno rešenje"
   },
   "org": {
     "title": "Organizaciona šema",
@@ -415,5 +428,38 @@
       "from": "Pošiljalac",
       "mailBody": "Poštovani, faktura 2026-0412 je još uvek otvorena …"
     }
+  },
+  "failed": {
+    "title": "Neuspeli zapisi",
+    "lead": "Svaki zapis koji nije uvezen iz sistema klijenta: zašto nije uspeo, kako se ispravlja i ponovni uvoz. Ništa ne nestaje neprimećeno: zapis ovde čeka dok osoba ne ukloni uzrok.",
+    "kWaiting": "Zapisi na čekanju",
+    "kReasons": "Otvoreni razlozi",
+    "kReplayed": "Ponovljeni razlozi",
+    "stWaiting": "Čeka",
+    "stReplayed": "Ponovljeno",
+    "waitingLine_one": "{{count}} zapis nije mogao da se uveze i čeka ispravku.",
+    "waitingLine_other": "Zapisa koji nisu mogli da se uvezu i čekaju ispravku: {{count}}.",
+    "line": {
+      "replayed_one": "ponovljeno, uvezen {{count}} zapis",
+      "replayed_other": "ponovljeno, uvezeno zapisa: {{count}}",
+      "replayFailed_one": "ponovni uvoz nije uspeo, {{count}} zapis i dalje čeka",
+      "replayFailed_other": "ponovni uvoz nije uspeo, zapisa koji i dalje čekaju: {{count}}",
+      "fixApplied_one": "rešenje primenjeno (simulirano)",
+      "fixApplied_other": "rešenje primenjeno (simulirano)"
+    }
+  },
+  "outage": {
+    "title": "Ispad SEF-a",
+    "lead": "Za prezentere: uključite simulirani prozor održavanja ili ispad SEF-a. Ekran SEF tada izlazne fakture stavlja u red čekanja umesto da ih šalje i prikazuje traku sa obaveštenjem; kad isključite ispad, red se šalje u paketima.",
+    "turnOn": "Pokreni ispad SEF-a",
+    "turnOff": "Završi ispad SEF-a",
+    "on": "Ispad SEF-a: uključen",
+    "off": "Ispad SEF-a: isključen",
+    "sim": "Simulirano: SEF se nikada ne kontaktira.",
+    "saidOn": "Ispad SEF-a je pokrenut (simulirano). Izlazne fakture sada čekaju u redu na ekranu SEF.",
+    "saidOff": "Ispad SEF-a je završen. Fakture u redu mogu da se pošalju sa ekrana SEF.",
+    "queuedLine": "stavljena u red dok SEF ne radi",
+    "sentLine_one": "{{count}} faktura iz reda poslata u {{batches}} paketu",
+    "sentLine_other": "Faktura iz reda poslato u paketima ({{batches}}): {{count}}"
   }
 }

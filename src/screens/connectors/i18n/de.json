@@ -318,5 +318,68 @@
   "logLead": "Jedes Speichern, jeder Test, Import, jede Erneuerung und jedes Häkchen für diese Verbindung; es erscheint auch im Systemprotokoll der Administration.",
   "logEmpty": "Noch nichts geändert.",
   "notFound": "Verbindung nicht gefunden",
-  "notFoundLead": "Zu [1] gibt es keinen Mandanten oder kein System. Öffnen Sie den Katalog und wählen Sie eines."
+  "notFoundLead": "Zu [1] gibt es keinen Mandanten oder kein System. Öffnen Sie den Katalog und wählen Sie eines.",
+  "fail": {
+    "none": "Hier gibt es keine fehlgeschlagenen Datensätze. Alles, was importiert wurde, hat gepasst.",
+    "empty": "leer",
+    "what": "Was schiefgelaufen ist",
+    "fix": "Vorgeschlagene Lösung",
+    "kind": {
+      "account": "Unbekanntes Konto",
+      "vat": "Unbekannter Mehrwertsteuercode",
+      "payType": "Unbekannte Zahlungsart",
+      "supplier": "Unbekannter Lieferant",
+      "bankFormat": "Unbekanntes Format einer Bankzeile",
+      "excelDate": "Excel-Zeile mit falschem Datum"
+    },
+    "reason": {
+      "account": "In [1] ist das Konto [4] keinem unserer Konten zugeordnet, deshalb wurden die Buchungen mit diesem Konto nicht importiert.",
+      "vat": "In [1] ist der Mehrwertsteuercode [4] keinem unserer Mehrwertsteuercodes zugeordnet, deshalb wurden die Belege mit diesem Code nicht importiert.",
+      "payType": "In [1] ist die Zahlungsart [4] (Bankgebühren) keiner unserer Zahlungsarten zugeordnet, deshalb wurden diese Bankzeilen nicht importiert.",
+      "supplier": "Die SEF-Rechnung [1] stammt vom Lieferanten mit der Steuernummer [2], der nicht in der Lieferantenliste des Mandanten steht, deshalb konnte sie keinem Lieferanten zugeordnet werden.",
+      "bankFormat": "In [1] lautet das Datum [2], die Auszüge dieser Bank verwenden aber die Form [3], deshalb konnte die Zeile nicht gelesen werden.",
+      "excelDate": "In [1] lautet das Datum [2], das ist kein echtes Datum (erwartet: ein Datum wie [3]), deshalb wurde die Zeile nicht importiert.",
+      "excelDateEmpty": "In [1] ist das Datum leer (erwartet: ein Datum wie [3]), deshalb wurde die Zeile nicht importiert."
+    },
+    "fixes": {
+      "account": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einem unserer Konten zu und wiederholen Sie dann den Import. Gebucht wird erst, wenn eine Person die Zuordnung bestätigt hat.",
+      "vat": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einem unserer Mehrwertsteuercodes zu und wiederholen Sie dann den Import. Ein falscher Code landet in der Steuererklärung, prüfen Sie ihn daher.",
+      "payType": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einer unserer Zahlungsarten zu und wiederholen Sie dann den Import.",
+      "supplier": "Legen Sie den Lieferanten mit der Steuernummer [2] an (im Handelsregister prüfen) und wiederholen Sie dann den Import. Raten Sie nie einen Lieferanten.",
+      "bankFormat": "Stellen Sie den Parser dieser Bank auf die Form [3] um oder korrigieren Sie die Zeile in der Datei, und wiederholen Sie dann den Import.",
+      "excelDate": "Korrigieren Sie die Zeile in der Excel-Datei (zum Beispiel auf [3]), laden Sie sie erneut hoch und wiederholen Sie dann den Import."
+    },
+    "apply": {
+      "supplier": "Lieferanten anlegen",
+      "bankFormat": "Datumsform dieser Bank verwenden",
+      "excelDate": "Zeile korrigieren"
+    },
+    "applySim": "Simuliert: in einem echten System wird nichts geändert.",
+    "openHub": "Zelle im Code-Zuordnungs-Hub öffnen",
+    "mappedTag": "Zugeordnet",
+    "mappedLead": "Der Code ist jetzt im Hub zugeordnet. Wiederholen Sie den Import, um die Datensätze zu importieren.",
+    "fixedTag": "Lösung angewendet",
+    "fixedLead": "Die Lösung ist angewendet. Wiederholen Sie den Import, um die Datensätze zu importieren.",
+    "replay_one": "{{count}} Datensatz wiederholen",
+    "replay_other": "{{count}} Datensätze wiederholen",
+    "replaySim": "Simuliert: nichts wird irgendwohin gesendet.",
+    "replayOk_one": "Wiederholt: {{count}} Datensatz importiert.",
+    "replayOk_other": "Wiederholt: {{count}} Datensätze importiert.",
+    "replayFail": "Wiederholung fehlgeschlagen (Versuch {{tries}}), nichts wurde importiert:",
+    "stillMap": "Ordnen Sie zuerst den Code [1] zu und wiederholen Sie dann den Import.",
+    "stillFix": "Wenden Sie zuerst die vorgeschlagene Lösung an und wiederholen Sie dann den Import.",
+    "replayedAt_one": "Wiederholt am {{at}}: {{count}} Datensatz importiert.",
+    "replayedAt_other": "Wiederholt am {{at}}: {{count}} Datensätze importiert.",
+    "count_one": "{{count}} Datensatz wartet wegen dieses Grundes.",
+    "count_other": "{{count}} Datensätze warten wegen dieses Grundes.",
+    "stWaiting": "Wartet",
+    "stReplayed": "Wiederholt",
+    "secTitle": "Fehlgeschlagene Datensätze",
+    "secLead": "Datensätze dieser Verbindung, die nicht gepasst haben. Sie gehen nicht verloren: Jeder wartet hier mit Grund, vorgeschlagener Lösung und Wiederholen.",
+    "waiting_one": "{{count}} Datensatz wartet",
+    "waiting_other": "{{count}} Datensätze warten",
+    "allClear": "Für diese Verbindung wartet kein Datensatz.",
+    "adminLink": "Alle fehlgeschlagenen Datensätze (Admin-Seite)",
+    "fixedFlash": "Lösung angewendet (simuliert). Sie können jetzt wiederholen."
+  }
 }

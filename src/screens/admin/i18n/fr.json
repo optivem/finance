@@ -9,7 +9,8 @@
     "Organisation",
     "Droits",
     "Forfaits",
-    "Image de marque"
+    "Image de marque",
+    "Enregistrements en échec"
   ],
   "users": {
     "title": "Utilisateurs",
@@ -116,7 +117,8 @@
       "onboarding": "En pause pendant l’intégration du client : la connexion SEF démarre une fois l’intégration terminée.",
       "accessMissing": "La connexion à {{system}} n'a pas encore d'accès valide, rien ne peut être importé.",
       "accessExpired": "L'accès à {{system}} a expiré, l'import s'arrête.",
-      "accessSoon": "L'accès à {{system}} expire bientôt ; ensuite l'import s'arrêtera."
+      "accessSoon": "L'accès à {{system}} expire bientôt ; ensuite l'import s'arrêtera.",
+      "failedRecords": "Des enregistrements de cette connexion n'étaient pas conformes et attendent dans les enregistrements en échec. Rien n'est perdu."
     },
     "fixes": {
       "noRead": "Demandez à l’administrateur {{system}} du client d’accorder le droit de lecture sur les factures, puis « Réessayer ».",
@@ -124,7 +126,8 @@
       "onboarding": "Reprenez-la quand l’intégration du client est terminée.",
       "accessMissing": "Terminez la configuration unique sur la page du connecteur (par exemple publier les services web ou donner le consentement), puis choisissez Réessayer.",
       "accessExpired": "Ouvrez le connecteur et choisissez Renouveler ; le service informatique du client devra peut-être le confirmer.",
-      "accessSoon": "Ouvrez le connecteur et choisissez Renouveler avant l'expiration."
+      "accessSoon": "Ouvrez le connecteur et choisissez Renouveler avant l'expiration.",
+      "failedRecords": "Ouvrez les enregistrements en échec, appliquez la correction proposée pour chaque motif et utilisez Rejouer."
     },
     "retry": "Réessayer",
     "resume": "Reprendre",
@@ -145,7 +148,9 @@
     "sys": {
       "bank": "Relevés bancaires",
       "sef": "E-factures SEF"
-    }
+    },
+    "kWaiting": "Enregistrements en échec en attente",
+    "failedGo": "Ouvrir les enregistrements en échec"
   },
   "log": {
     "title": "Journal d’audit système",
@@ -187,7 +192,15 @@
     "teamChanged": "Équipe modifiée",
     "packageChanged": "Forfait modifié",
     "brandChanged": "Image de marque modifiée",
-    "brandReset": "Image de marque rétablie"
+    "brandReset": "Image de marque rétablie",
+    "replayed": "Rejoué",
+    "replayFailed": "Échec de la relecture",
+    "fixApplied": "Correction appliquée",
+    "outageOn": "Panne SEF activée",
+    "outageOff": "Panne SEF terminée",
+    "fbQueued": "En file d'attente (solution de repli)",
+    "fbSent": "File envoyée (solution de repli)",
+    "fallback": "Solution de repli"
   },
   "org": {
     "title": "Organigramme",
@@ -408,5 +421,38 @@
       "from": "De",
       "mailBody": "Madame, Monsieur, la facture 2026-0412 est toujours ouverte …"
     }
+  },
+  "failed": {
+    "title": "Enregistrements en échec",
+    "lead": "Chaque enregistrement qui n'a pas pu être importé depuis le système d'un client : pourquoi, comment le corriger et Rejouer. Rien ne disparaît en silence : il attend ici qu'une personne ait corrigé la cause.",
+    "kWaiting": "Enregistrements en attente",
+    "kReasons": "Motifs ouverts",
+    "kReplayed": "Motifs rejoués",
+    "stWaiting": "En attente",
+    "stReplayed": "Rejoué",
+    "waitingLine_one": "{{count}} enregistrement n'a pas pu être importé et attend une correction.",
+    "waitingLine_other": "{{count}} enregistrements n'ont pas pu être importés et attendent une correction.",
+    "line": {
+      "replayed_one": "rejoué, {{count}} enregistrement importé",
+      "replayed_other": "rejoué, {{count}} enregistrements importés",
+      "replayFailed_one": "échec de la relecture, {{count}} enregistrement attend encore",
+      "replayFailed_other": "échec de la relecture, {{count}} enregistrements attendent encore",
+      "fixApplied_one": "correction appliquée (simulée)",
+      "fixApplied_other": "correction appliquée (simulée)"
+    }
+  },
+  "outage": {
+    "title": "Panne SEF",
+    "lead": "Pour les présentateurs : activez une fenêtre de maintenance ou une panne SEF simulée. L'écran SEF met alors les factures sortantes en file d'attente au lieu de les envoyer et affiche une bannière ; une fois la panne terminée, la file est envoyée par lots.",
+    "turnOn": "Démarrer la panne SEF",
+    "turnOff": "Terminer la panne SEF",
+    "on": "Panne SEF : active",
+    "off": "Panne SEF : inactive",
+    "sim": "Simulé : SEF n'est jamais contacté.",
+    "saidOn": "Panne SEF démarrée (simulée). Les factures sortantes sont désormais mises en file d'attente sur l'écran SEF.",
+    "saidOff": "Panne SEF terminée. Les factures en file d'attente peuvent être envoyées depuis l'écran SEF.",
+    "queuedLine": "mise en file d'attente pendant la panne de SEF",
+    "sentLine_one": "{{count}} facture en attente envoyée en {{batches}} lot",
+    "sentLine_other": "{{count}} factures en attente envoyées en {{batches}} lots"
   }
 }

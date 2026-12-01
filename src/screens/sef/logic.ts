@@ -22,7 +22,7 @@ export const deadlineOf = (inv: Incoming) => isoDay(utc(inv.received) + (systemO
 export const daysLeft = (inv: Incoming, on = TODAY) => Math.round((utc(deadlineOf(inv)) - utc(on)) / DAY);
 
 // ---- Decisions: a person sends, fixes, accepts, rejects or posts; every change is logged ----
-export type Action = "sent" | "corrected" | "credit" | "accepted" | "rejected" | "posted";
+export type Action = "queued" | "sent" | "corrected" | "credit" | "accepted" | "rejected" | "posted";
 /** `map` (#109): the mapping an outgoing document was generated with (VAT code -> SEF category, customer -> PIB). */
 export interface Dec { action: Action; at: Date; reason?: RejectReason; map?: import("@/lib/mapping").UsedField[] }
 export type Decs = Record<string, Dec>;

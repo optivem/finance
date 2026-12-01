@@ -49,3 +49,9 @@
   .sef table.stack-table.sef-countries .st-date { text-align: left; color: var(--t-ink); }
 }
 .sef details.sef-sys .stack-table .st-amount { white-space: normal; font-weight: 400; }
+
+/* SEF outage and queue (#100) */
+.sef-banner { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--t-radius-card); overflow-wrap: anywhere; }
+.sef-banner p { margin: 0 0 6px; }
+.sef-banner.bad { background: var(--t-danger-bg); color: var(--t-ink); font-weight: 600; }
+.sef-banner.warn { background: var(--t-warn-bg); color: var(--t-ink); }

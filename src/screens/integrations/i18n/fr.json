@@ -43,9 +43,18 @@
     "storage": "Stockage des documents"
   },
   "connectors": {
-    "api": { "t": "API", "d": "Une liaison en direct : les données sont lues dès qu'elles changent." },
-    "file": { "t": "Export de fichier", "d": "Le système exporte un fichier (XML, CSV, relevé) qui est importé." },
-    "schedule": { "t": "Import planifié", "d": "Les données sont récupérées à heure fixe, par exemple chaque nuit." }
+    "api": {
+      "t": "API",
+      "d": "Une liaison en direct : les données sont lues dès qu'elles changent."
+    },
+    "file": {
+      "t": "Export de fichier",
+      "d": "Le système exporte un fichier (XML, CSV, relevé) qui est importé."
+    },
+    "schedule": {
+      "t": "Import planifié",
+      "d": "Les données sont récupérées à heure fixe, par exemple chaque nuit."
+    }
   },
   "connNote": "Chaque client ne reçoit que les connecteurs des systèmes qu'il utilise.",
   "entities": {
@@ -58,9 +67,18 @@
   },
   "extTag": "Point d'extension",
   "ext": {
-    "fields": { "t": "Champs du client", "d": "Des champs supplémentaires dont le client a besoin, comme un code projet ou un centre de coûts." },
-    "mapping": { "t": "Correspondance des comptes", "d": "Le plan comptable du client rapproché du nôtre." },
-    "country": { "t": "Règles par pays", "d": "Taux de TVA, formulaires et échéances de chaque pays." }
+    "fields": {
+      "t": "Champs du client",
+      "d": "Des champs supplémentaires dont le client a besoin, comme un code projet ou un centre de coûts."
+    },
+    "mapping": {
+      "t": "Correspondance des comptes",
+      "d": "Le plan comptable du client rapproché du nôtre."
+    },
+    "country": {
+      "t": "Règles par pays",
+      "d": "Taux de TVA, formulaires et échéances de chaque pays."
+    }
   },
   "ex": {
     "title": "Exemple : deux clients",
@@ -72,5 +90,128 @@
     "note": "Mêmes écrans, connecteurs différents. Un nouveau client, ce sont de nouveaux connecteurs, pas de nouveaux écrans."
   },
   "catalogLink": "Ouvrir le catalogue des connexions →",
-  "configure": "Configurer cette connexion →"
+  "configure": "Configurer cette connexion →",
+  "asof": {
+    "src": {
+      "bank": "Relevés bancaires",
+      "sef": "Factures électroniques SEF",
+      "erp": "ERP des clients",
+      "excel": "Fichiers Excel / CSV"
+    },
+    "line": "données au {{at}} (UTC)",
+    "noData": "pas encore de données",
+    "of_one": "la plus ancienne de {{count}} connexion",
+    "of_other": "la plus ancienne de {{count}} connexions",
+    "lateTag": "En retard",
+    "late": "{{src}} : retard pour {{clients}}, le dernier bon import date du {{at}} (UTC). Les chiffres de cet écran peuvent être incomplets jusqu'au prochain import.",
+    "open": "Ouvrir le connecteur",
+    "outage": "SEF n'est pas disponible (panne simulée). Les factures sortantes sont mises en file d'attente et envoyées plus tard ; les factures entrantes affichées ici peuvent être périmées.",
+    "sim": "Simulé : les heures proviennent des statuts de connecteurs de la démo ; rien n'est récupéré."
+  },
+  "lim": {
+    "title": "Limites et solutions de repli",
+    "lead": "Chaque système d'un client a ses limites. La démo ne prétend pas que tout est toujours en ligne et complet : voici ce que chaque système ne sait pas faire et ce que nous faisons.",
+    "limit": "Limite",
+    "fallback": "Solution de repli",
+    "simulate": "Simuler cette solution de repli",
+    "simNote": "Simulé : rien n'est envoyé ; la solution de repli laisse une ligne dans le journal d'audit du système (page d'administration).",
+    "logged": "Consigné dans le journal d'audit du système (page d'administration).",
+    "cards": {
+      "sef": {
+        "name": "SEF (facturation électronique)",
+        "link": "Ouvrir l'interrupteur de panne SEF",
+        "items": [
+          {
+            "l": "Fenêtres de maintenance et pannes : SEF est injoignable.",
+            "f": "Les factures sortantes sont mises en file d'attente et envoyées plus tard. Activez l'interrupteur de panne SEF sur la page d'administration pour le voir sur l'écran SEF."
+          },
+          {
+            "l": "Une facture envoyée ne peut pas être modifiée.",
+            "f": "Annulez-la ou émettez un avoir (storno) ; l'écran SEF propose les deux."
+          },
+          {
+            "l": "Limites de requêtes de l'API.",
+            "f": "Les factures en file d'attente sont envoyées par lots (la démo en utilise {{n}} par requête ; les vraies limites diffèrent)."
+          }
+        ]
+      },
+      "sap": {
+        "name": "SAP",
+        "link": "Ouvrir les connecteurs",
+        "items": [
+          {
+            "l": "Périodes comptables clôturées.",
+            "f": "L'écriture est retenue et une personne décide : rouvrir la période ou comptabiliser sur la prochaine période ouverte."
+          },
+          {
+            "l": "Limites d'autorisation de l'utilisateur technique.",
+            "f": "Une erreur claire nomme le droit manquant et la correction ; utilisez Réessayer dès que l'administrateur l'a accordé."
+          },
+          {
+            "l": "Champs personnalisés (champs Z).",
+            "f": "Ils sont associés dans le hub de correspondance des codes comme tout autre champ."
+          }
+        ]
+      },
+      "nav": {
+        "name": "Anciennes versions de NAV",
+        "link": "Ouvrir les connecteurs",
+        "items": [
+          {
+            "l": "Les anciennes versions de NAV n'ont pas de services web.",
+            "f": "Un export de fichier planifié remplace l'API : le connecteur passe en mode fichier et le changement est consigné."
+          }
+        ]
+      },
+      "bank": {
+        "name": "Banques",
+        "link": "Ouvrir le rapprochement bancaire",
+        "items": [
+          {
+            "l": "Les relevés n'arrivent qu'une fois par jour.",
+            "f": "Chaque écran affiche une heure de « données au » ; les chiffres sont indiqués à la date du dernier relevé."
+          },
+          {
+            "l": "Chaque banque utilise son propre format.",
+            "f": "Un analyseur par banque ; une ligne de format inconnu va dans les enregistrements en échec."
+          }
+        ]
+      },
+      "excel": {
+        "name": "Clients uniquement sous Excel",
+        "link": "Ouvrir la réception des documents",
+        "items": [
+          {
+            "l": "Les modèles diffèrent et des cellules peuvent être fausses.",
+            "f": "Le modèle est contrôlé avant l'import ; une ligne en échec va dans les enregistrements en échec avec la valeur vue et ce qui était attendu."
+          },
+          {
+            "l": "Pas de synchronisation automatique.",
+            "f": "Un rappel de téléversement s'affiche quand le fichier est en retard."
+          }
+        ]
+      },
+      "general": {
+        "name": "Tous les systèmes",
+        "items": [
+          {
+            "l": "Une source peut être en retard ou incomplète.",
+            "f": "Chaque écran qui lit des données externes affiche une heure de « données au » par source, et une bannière quand une source est en retard."
+          },
+          {
+            "l": "Une solution de repli ne doit pas se produire en silence.",
+            "f": "Mis en file d'attente, réessayé, basculé en fichier : chacun est une ligne du journal d'audit."
+          }
+        ]
+      }
+    },
+    "log": {
+      "sefQueue": "Fenêtre de maintenance SEF : 3 factures mises en file d'attente, envoyées plus tard en 2 lots",
+      "sapHold": "Période comptable SAP clôturée : écriture retenue, comptable consulté",
+      "navFile": "NAV sans services web : connecteur basculé sur l'export de fichier planifié",
+      "bankStamp": "Relevé bancaire pas encore arrivé : les écrans affichent les données au dernier relevé",
+      "excelRemind": "Pas de synchronisation automatique : rappel de téléversement du fichier Excel affiché",
+      "lateBanner": "Source en retard : bannière affichée sur les écrans qui la lisent"
+    }
+  }
 }

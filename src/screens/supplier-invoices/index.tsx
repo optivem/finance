@@ -9,6 +9,7 @@ import { ModuleLink } from "@/shell/ModuleLink";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { DataAsOf } from "@/module-template/DataAsOf";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -61,6 +62,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     return (
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+        <DataAsOf sources={["erp", "sef"]} />
         <details className="panel q-panel">
           <summary>{N("title")}</summary>
           <div className="panel-body">

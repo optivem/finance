@@ -147,7 +147,8 @@
     "posted": "Proknjiženo u ERP-u",
     "sent": "Poslato u SEF",
     "corrected": "Poslata ispravljena faktura",
-    "credit": "Poslato knjižno odobrenje"
+    "credit": "Poslato knjižno odobrenje",
+    "queued": "U redu"
   },
   "audit": {
     "sent": "Poslato u SEF",
@@ -156,7 +157,8 @@
     "accepted": "Prihvaćeno",
     "rejected": "Odbijeno",
     "posted": "Proknjiženo u ERP-u",
-    "undone": "Poništeno"
+    "undone": "Poništeno",
+    "queued": "U redu"
   },
   "dirOut": "Izlazne",
   "dirIn": "Ulazne",
@@ -307,5 +309,14 @@
       "Svako preduzeće mora da može da primi e-fakture; slanje postaje obavezno kasnije, posle prelaznog perioda.",
       "Sam PDF više nije e-faktura; računaju se samo strukturirani formati."
     ]
-  }
+  },
+  "outageBanner_one": "SEF nije dostupan (simulirani ispad). Nove fakture se stavljaju u red umesto da se šalju; u redu čeka {{count}} faktura.",
+  "outageBanner_other": "SEF nije dostupan (simulirani ispad). Nove fakture se stavljaju u red umesto da se šalju; faktura u redu: {{count}}.",
+  "queueBanner_one": "SEF ponovo radi. U redu čeka {{count}} faktura i šalje se u {{batches}} paketu (ograničenje zahteva u demou je {{size}} faktura).",
+  "queueBanner_other": "SEF ponovo radi. Faktura u redu: {{count}}; šalju se u paketima ({{batches}}), ograničenje zahteva u demou je {{size}} faktura.",
+  "sendQueue_one": "Pošalji {{count}} fakturu iz reda",
+  "sendQueue_other": "Pošalji fakture iz reda: {{count}}",
+  "queueSim": "Simulirano: ništa se ne šalje SEF-u.",
+  "queuedTag": "U redu: šalje se kada SEF ponovo radi",
+  "queueBtn": "Stavi u red za SEF"
 }

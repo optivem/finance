@@ -5,19 +5,20 @@ import { useTx } from "@/i18n/useTx";
 import { api } from "@/lib/api";
 import type { AdminDto, AdminLogRow } from "@/lib/contracts";
 import { CLIENTS, NEW_CLIENTS, clientName, isAnyClient, type AnyClientId } from "@/lib/clients";
-import { configPath, connKey, connViews, failedLast24h, retryRun, TRANSLATED_SYSTEMS, type ConnState, type ConnStatus, type ConnView } from "@/lib/connectors";
+import { configPath, connKey, connViews, failedLast24h, failStates, FAILED, OUTAGE_KEY, retryRun, sefOutageOn, TRANSLATED_SYSTEMS, type ConnState, type ConnStatus, type ConnView } from "@/lib/connectors";
 import { ADMIN_PERSON, landingOf, startViewAs, useSession } from "@/lib/session";
 import { usersNow, userKey, whoOf, type User, type UserChange } from "@/lib/users";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { KpiTiles } from "@/module-template/KpiTiles";
-import { ModulePage, StepActions, StepHeading } from "@/module-template/ModulePage";
+import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { UsersPanel, type UserEdit } from "./Users";
 import { systemLog, type SysRow } from "./logic";
 import { matrixNow, type PermRole } from "@/lib/permissions";
+import { FailedRecords } from "@/screens/connectors/FailedRecords";
 import { OrganisationTab } from "./Organisation";
 import { PermissionsTab } from "./Permissions";
 import { PackagesTab } from "./Packages";
@@ -32,6 +33,7 @@ const GLYPH: Record<ConnStatus, string> = { ok: "✓", warning: "◆", error: "�
 function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   const { t } = useTranslation("admin");
   const common = useTranslation().t;
+  const ti = useTranslation("integrations").t;
   const { tx, locale } = useTx();
   const nav = useNavigate();
   const session = useSession();
@@ -125,12 +127,70 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
     </>
   );
 
+  // ---- #100: the SEF outage switch (a presenter turns it on to show the queue; the SEF screen reads it) ----
+  const outage = sefOutageOn(decisions);
+  const toggleOutage = () => {
+    put(OUTAGE_KEY, { on: !outage, at: new Date().toISOString() }, { id: "sef", action: outage ? "outageOff" : "outageOn", subject: "sef" });
+    setSaid(t(outage ? "outage.saidOff" : "outage.saidOn"));
+  };
+  const outageCard = (
+    <div className={`card ad-outage ${outage ? "on" : ""}`} data-outage-card>
+      <h3>{t("outage.title")}</h3>
+      <p className="small">{t("outage.lead")}</p>
+      <div className="ad-ctl">
+        <Button className="ad-mini" variant={outage ? "no" : "default"} aria-pressed={outage} onClick={toggleOutage} data-outage-toggle>{outage ? t("outage.turnOff") : t("outage.turnOn")}</Button>
+        <span className={`tag ${outage ? "rejected" : "approved"}`} data-outage-state={outage ? "on" : "off"}>{outage ? t("outage.on") : t("outage.off")}</span>
+        <small className="muted">{t("outage.sim")}</small>
+      </div>
+    </div>
+  );
+
+  // ---- Tab 9: failed records (#99), the shared store of the connectors ----
+  const [ffc, setFfc] = useState(""), [ffs, setFfs] = useState("");
+  const failedTab = () => {
+    const st = failStates(decisions);
+    const list = views;
+    const recs = FAILED.filter((f) => { const c = list.find((x) => x.id === f.conn); return c && (!ffc || c.client === ffc) && (!ffs || (ffs === "done") === !!st[f.id]?.done); });
+    const waiting = FAILED.filter((f) => !st[f.id]?.done);
+    return (
+      <>
+        <StepHeading title={t("failed.title")} lead={t("failed.lead")} />
+        <KpiTiles items={[
+          { label: t("failed.kWaiting"), value: <span data-kpi="failed-waiting">{waiting.reduce((n, f) => n + f.count, 0)}</span>, tone: "warn" },
+          { label: t("failed.kReasons"), value: <span data-kpi="failed-reasons">{waiting.length}</span> },
+          { label: t("failed.kReplayed"), value: <span data-kpi="failed-replayed">{FAILED.length - waiting.length}</span>, tone: "good" },
+        ]} />
+        <div className="ad-fields ad-filters">
+          <div className="ad-field">
+            <label htmlFor="ff-client">{t("conn.fClient")}</label>
+            <select id="ff-client" value={ffc} onChange={(e) => setFfc(e.target.value)} data-filter="ff-client">
+              <option value="">{t("conn.all")}</option>
+              {[...new Set(FAILED.map((f) => list.find((c) => c.id === f.conn)?.client).filter(Boolean) as string[])].map((c) => <option key={c} value={c}>{cname(c)}</option>)}
+            </select>
+          </div>
+          <div className="ad-field">
+            <label htmlFor="ff-state">{t("conn.fStatus")}</label>
+            <select id="ff-state" value={ffs} onChange={(e) => setFfs(e.target.value)} data-filter="ff-state">
+              <option value="">{t("conn.all")}</option>
+              <option value="open">{t("failed.stWaiting")}</option>
+              <option value="done">{t("failed.stReplayed")}</option>
+            </select>
+          </div>
+        </div>
+        {flash}
+        <FailedRecords records={recs} decisions={decisions} list={list} showWho sysName={sysName} put={(key, value, entry) => put(key, value, entry)} />
+        <StepActions />
+      </>
+    );
+  };
+
   // ---- Tab 3: connectors ----
   const [fc, setFc] = useState(""), [fs, setFs] = useState(""), [fst, setFst] = useState("");
-  const connTab = () => {
+  const connTab = ({ go }: StepNav) => {
     const shown = views.filter((v) => (!fc || v.client === fc) && (!fs || v.system === fs) && (!fst || v.state === fst));
     const n = (s: ConnStatus) => views.filter((v) => v.state === s).length;
     const systems = [...new Set(views.map((v) => v.system))];
+    const waitingRecords = views.reduce((n, v) => n + v.failed, 0);
     const sel = (id: string, label: string, value: string, set: (v: string) => void, opts: [string, string][]) => (
       <div className="ad-field">
         <label htmlFor={id}>{label}</label>
@@ -146,8 +206,10 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
         <KpiTiles items={[
           { label: t("conn.kOk"), value: n("ok"), tone: "good" }, { label: t("conn.kWarn"), value: n("warning"), tone: "warn" },
           { label: t("conn.kErr"), value: n("error"), tone: "warn" }, { label: t("conn.kFailed"), value: failedLast24h(views), tone: "ai" },
+          { label: t("conn.kWaiting"), value: <span data-kpi="waiting">{waitingRecords}</span>, tone: "warn" },
         ]} />
         <p className="muted small">{t("conn.paused", { count: n("paused") })} {t("conn.simulated")}</p>
+        {outageCard}
         <div className="ad-fields ad-filters">
           {sel("f-client", t("conn.fClient"), fc, setFc, [...new Set(views.map((v) => v.client))].map((c) => [c, cname(c)]))}
           {sel("f-system", t("conn.fSystem"), fs, setFs, systems.map((s) => [s, sysName(s)]))}
@@ -173,6 +235,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
                       <p><b>{t("conn.fix")}:</b> {t(`conn.fixes.${v.code}`, { system: sysName(v.system) })}</p>
                     </div>
                   )}
+                  {v.failed > 0 && <p className="small" data-failed-line={v.id}>{t("failed.waitingLine", { count: v.failed })} <Button variant="link" className="ad-mini" onClick={() => go(8)} data-open-failed={v.id}>{t("conn.failedGo")}</Button></p>}
                   <div className="ad-ctl">
                     <Button className="ad-mini" disabled={v.state === "paused"} onClick={() => connAct(v, "retried")} data-retry={v.id}>{t("conn.retry")}</Button>
                     {v.state === "paused"
@@ -287,11 +350,21 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
       const [c, sys] = e.subject.split("|");
       return `${cname(c)} · ${sysName(sys ?? "")}${e.action === "retried" && e.detail ? ` · ${t(`conn.res.${e.detail}`)}` : ""}`;
     }
+    // #99: a failed record fixed or replayed (subject: client|system, detail: records or the kind of fix)
+    if (e.action === "replayed" || e.action === "replayFailed" || e.action === "fixApplied") {
+      const [c, sys] = e.subject.split("|");
+      return `${cname(c)} · ${sysName(sys ?? "")} · ${t(`failed.line.${e.action}`, { count: Number(e.detail) || 0 })}`;
+    }
+    // #100: the SEF outage switch and the fallbacks (queued invoice, queue sent in batches, a simulated fallback of the Integrations page)
+    if (e.action === "outageOn" || e.action === "outageOff") return t("outage.title");
+    if (e.action === "fbQueued") return `${e.subject} · ${t("outage.queuedLine")}`;
+    if (e.action === "fbSent") { const [n, b] = e.subject.split("|"); return t("outage.sentLine", { count: Number(n), batches: Number(b) }); }
+    if (e.action === "fallback") return ti(`lim.log.${e.subject}`);
     return tx(e.subject);
   }
 
   const labels = t("tabs", { returnObjects: true }) as string[];
-  const steps = [usersTab, clientsTab, connTab, logTab, orgTab, permTab, pkgTab, brandTab].map((render, i) => ({ label: labels[i], render }));
+  const steps = [usersTab, clientsTab, connTab, logTab, orgTab, permTab, pkgTab, brandTab, failedTab].map((render, i) => ({ label: labels[i], render }));
   return <ModulePage title={t("title")} steps={steps} />;
 }
 

@@ -10,7 +10,6 @@ import {
   CODE_TYPES, DIRS, cellKey, cellOf, entityOf, formatIban, isMapped, manyToOne, openUnmapped, parseAccount, sameAccount, splitKey, versionOf,
   type Book, type Cell, type CodeType, type Dir, type Entity, type OurRow, type Target, type Unmapped,
 } from "@/lib/mapping";
-import { MODULES } from "@/registry/modules";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
@@ -30,8 +29,8 @@ import "./style.css";
 const NS = "code-mapping"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const WIDE = "(min-width: 768px)";
 const GLYPH: Record<Dir, string> = { in: "←", out: "→", both: "⇄" };
-/** The failed imports queue (#99) once it exists: unmapped codes link there. */
-const FAILED_IMPORTS = MODULES.some((m) => m.slug === "failed-imports") ? "/failed-imports/" : null;
+/** The failed records of the connector an unmapped code was seen in (#99). */
+const failedLink = (u: Unmapped) => `/connectors/${u.entity}/${u.target}/#failed`;
 
 /** True from 768px: the matrix is a table there; below it one card per our code. */
 function useWide() {
@@ -324,7 +323,7 @@ function Hub({ dto }: { dto: MappingHubDto }) {
                   <div className="ai-kind">{ename(u.entity)} · {tname(tg, u.target)} · {typeName(u.type)}</div>
                   <div className="ai-line"><code>{u.theirs.code}</code> {u.theirs.name && tx(u.theirs.name)}</div>
                   <p className="small">{t("seenIn", { n: nf(u.records) })} <span className="mu-name">{u.file}</span></p>
-                  <p className="small">{FAILED_IMPORTS ? <Link to={FAILED_IMPORTS}>{t("failedLink", { n: nf(u.records) })}</Link> : t("failedWait", { n: nf(u.records) })}</p>
+                  <p className="small"><Link to={failedLink(u)} data-failed-link={u.id}>{t("failedLink", { n: nf(u.records) })}</Link></p>
                   {done ? <p className="small"><span className="tag approved">{t("mappedTag")}</span> {t("cleared", { n: nf(u.records) })}</p> : (
                     <>
                       {u.suggest && (

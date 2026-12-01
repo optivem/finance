@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { DataAsOf } from "@/module-template/DataAsOf";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -136,6 +137,7 @@ function Tracker({ dto }: { dto: BankDto }) {
   const importStep = () => (
     <>
       <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+      <DataAsOf sources={["bank"]} />
       <div className="grid2">
         <div className="card">
           <div className="card-head"><span className="badge">{t("bankBadge")}</span><h3 className="as-h2">{t("bankTitle")}</h3><p className="muted">{t("bankMeta")}</p></div>

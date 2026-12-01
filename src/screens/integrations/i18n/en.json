@@ -43,9 +43,18 @@
     "storage": "Document storage"
   },
   "connectors": {
-    "api": { "t": "API", "d": "A live link: data is read as soon as it changes." },
-    "file": { "t": "File export", "d": "The system exports a file (XML, CSV, statement file) that is read in." },
-    "schedule": { "t": "Scheduled import", "d": "Data is fetched at a set time, for example every night." }
+    "api": {
+      "t": "API",
+      "d": "A live link: data is read as soon as it changes."
+    },
+    "file": {
+      "t": "File export",
+      "d": "The system exports a file (XML, CSV, statement file) that is read in."
+    },
+    "schedule": {
+      "t": "Scheduled import",
+      "d": "Data is fetched at a set time, for example every night."
+    }
   },
   "connNote": "Each client gets only the connectors for the systems they have.",
   "entities": {
@@ -58,9 +67,18 @@
   },
   "extTag": "Extension point",
   "ext": {
-    "fields": { "t": "Client fields", "d": "Extra fields a client needs, such as a project code or a cost centre." },
-    "mapping": { "t": "Account mapping", "d": "The client's chart of accounts mapped to ours." },
-    "country": { "t": "Country rules", "d": "VAT rates, forms and deadlines per country." }
+    "fields": {
+      "t": "Client fields",
+      "d": "Extra fields a client needs, such as a project code or a cost centre."
+    },
+    "mapping": {
+      "t": "Account mapping",
+      "d": "The client's chart of accounts mapped to ours."
+    },
+    "country": {
+      "t": "Country rules",
+      "d": "VAT rates, forms and deadlines per country."
+    }
   },
   "ex": {
     "title": "Example: two clients",
@@ -72,5 +90,128 @@
     "note": "Same screens, different connectors. A new client means new connectors, not new screens."
   },
   "catalogLink": "Open the connections catalog →",
-  "configure": "Configure this connection →"
+  "configure": "Configure this connection →",
+  "asof": {
+    "src": {
+      "bank": "Bank statements",
+      "sef": "SEF e-invoices",
+      "erp": "Client ERP systems",
+      "excel": "Excel / CSV files"
+    },
+    "line": "data as of {{at}} (UTC)",
+    "noData": "no data yet",
+    "of_one": "oldest of {{count}} connection",
+    "of_other": "oldest of {{count}} connections",
+    "lateTag": "Late",
+    "late": "{{src}} are late for {{clients}}: the last good import was {{at}} (UTC). Figures on this screen may be incomplete until the next import.",
+    "open": "Open the connector",
+    "outage": "SEF is not available (simulated outage). Outgoing invoices are queued and sent later; incoming invoices shown here may be out of date.",
+    "sim": "Simulated: the times come from the demo's connector statuses; nothing is fetched."
+  },
+  "lim": {
+    "title": "Limitations and fallbacks",
+    "lead": "Every system a client runs has limits. The demo does not pretend everything is always online and complete: here is what each system cannot do and what we do about it.",
+    "limit": "Limit",
+    "fallback": "Fallback",
+    "simulate": "Simulate this fallback",
+    "simNote": "Simulated: nothing is sent anywhere; the fallback leaves a line in the system audit log (admin page).",
+    "logged": "Logged in the system audit log (admin page).",
+    "cards": {
+      "sef": {
+        "name": "SEF (e-invoicing)",
+        "link": "Open the SEF outage switch",
+        "items": [
+          {
+            "l": "Maintenance windows and outages: SEF cannot be reached.",
+            "f": "Outgoing invoices queue and are sent later. Turn on the SEF outage switch on the admin page to see it on the SEF screen."
+          },
+          {
+            "l": "A sent invoice cannot be edited.",
+            "f": "Cancel it or issue a credit note (storno); the SEF screen offers both."
+          },
+          {
+            "l": "API request limits.",
+            "f": "Queued invoices are sent in batches (the demo uses {{n}} per request; real limits differ)."
+          }
+        ]
+      },
+      "sap": {
+        "name": "SAP",
+        "link": "Open the connectors",
+        "items": [
+          {
+            "l": "Closed posting periods.",
+            "f": "The posting is held and a person is asked what to do: reopen the period or post to the next open one."
+          },
+          {
+            "l": "Authorisation limits of the technical user.",
+            "f": "A clear error names the missing right and the fix; use Retry now once the administrator has granted it."
+          },
+          {
+            "l": "Custom fields (Z-fields).",
+            "f": "They are mapped in the code mapping hub like any other field."
+          }
+        ]
+      },
+      "nav": {
+        "name": "Old NAV versions",
+        "link": "Open the connectors",
+        "items": [
+          {
+            "l": "Old NAV versions have no web services.",
+            "f": "A scheduled file export replaces the API: the connector is switched to file mode and the switch is logged."
+          }
+        ]
+      },
+      "bank": {
+        "name": "Banks",
+        "link": "Open bank reconciliation",
+        "items": [
+          {
+            "l": "Statements arrive only once a day.",
+            "f": "Every screen shows a \"data as of\" time; the figures are labelled as of the last statement."
+          },
+          {
+            "l": "Every bank uses its own format.",
+            "f": "One parser per bank; a line in an unknown format goes to the failed records."
+          }
+        ]
+      },
+      "excel": {
+        "name": "Excel-only clients",
+        "link": "Open document intake",
+        "items": [
+          {
+            "l": "Templates differ and cells can be wrong.",
+            "f": "The template is checked before import; a row that fails goes to the failed records with the value seen and what was expected."
+          },
+          {
+            "l": "No automatic sync.",
+            "f": "A reminder to upload is shown when the file is late."
+          }
+        ]
+      },
+      "general": {
+        "name": "All systems",
+        "items": [
+          {
+            "l": "A source can be late or incomplete.",
+            "f": "Every screen that reads external data shows a \"data as of\" time per source, and a banner when a source is late."
+          },
+          {
+            "l": "A fallback must not happen silently.",
+            "f": "Queued, retried, switched to file: each one is a line in the audit log."
+          }
+        ]
+      }
+    },
+    "log": {
+      "sefQueue": "SEF maintenance window: 3 invoices queued, sent later in 2 batches",
+      "sapHold": "SAP posting period closed: posting held, the accountant asked",
+      "navFile": "NAV without web services: connector switched to the scheduled file export",
+      "bankStamp": "Bank statement not in yet: screens show \"data as of\" the last statement",
+      "excelRemind": "No automatic sync: reminder to upload the Excel file shown",
+      "lateBanner": "Source late: banner shown on the screens that read it"
+    }
+  }
 }

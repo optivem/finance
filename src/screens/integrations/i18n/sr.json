@@ -43,9 +43,18 @@
     "storage": "Arhiva dokumenata"
   },
   "connectors": {
-    "api": { "t": "API", "d": "Direktna veza: podaci se čitaju čim se promene." },
-    "file": { "t": "Izvoz fajla", "d": "Sistem izvozi fajl (XML, CSV, izvod) koji se učitava." },
-    "schedule": { "t": "Zakazani uvoz", "d": "Podaci se preuzimaju u zadato vreme, na primer svake noći." }
+    "api": {
+      "t": "API",
+      "d": "Direktna veza: podaci se čitaju čim se promene."
+    },
+    "file": {
+      "t": "Izvoz fajla",
+      "d": "Sistem izvozi fajl (XML, CSV, izvod) koji se učitava."
+    },
+    "schedule": {
+      "t": "Zakazani uvoz",
+      "d": "Podaci se preuzimaju u zadato vreme, na primer svake noći."
+    }
   },
   "connNote": "Svaki klijent dobija samo konektore za sisteme koje koristi.",
   "entities": {
@@ -58,9 +67,18 @@
   },
   "extTag": "Tačka proširenja",
   "ext": {
-    "fields": { "t": "Polja klijenta", "d": "Dodatna polja koja su klijentu potrebna, na primer šifra projekta ili troškovno mesto." },
-    "mapping": { "t": "Mapiranje konta", "d": "Kontni plan klijenta povezan sa našim." },
-    "country": { "t": "Pravila po zemlji", "d": "Poreske stope, obrasci i rokovi za svaku zemlju." }
+    "fields": {
+      "t": "Polja klijenta",
+      "d": "Dodatna polja koja su klijentu potrebna, na primer šifra projekta ili troškovno mesto."
+    },
+    "mapping": {
+      "t": "Mapiranje konta",
+      "d": "Kontni plan klijenta povezan sa našim."
+    },
+    "country": {
+      "t": "Pravila po zemlji",
+      "d": "Poreske stope, obrasci i rokovi za svaku zemlju."
+    }
   },
   "ex": {
     "title": "Primer: dva klijenta",
@@ -73,5 +91,128 @@
     "note": "Isti ekrani, različiti konektori. Novi klijent znači nove konektore, a ne nove ekrane."
   },
   "catalogLink": "Otvori katalog veza →",
-  "configure": "Podesi ovu vezu →"
+  "configure": "Podesi ovu vezu →",
+  "asof": {
+    "src": {
+      "bank": "Izvodi banke",
+      "sef": "SEF elektronske fakture",
+      "erp": "ERP sistemi klijenata",
+      "excel": "Excel / CSV datoteke"
+    },
+    "line": "podaci od {{at}} (UTC)",
+    "noData": "još nema podataka",
+    "of_one": "najstariji od {{count}} veze",
+    "of_other": "najstariji od veza: {{count}}",
+    "lateTag": "Kasni",
+    "late": "{{src}} kasne za klijenta {{clients}}: poslednji dobar uvoz bio je {{at}} (UTC). Iznosi na ovom ekranu mogu biti nepotpuni do sledećeg uvoza.",
+    "open": "Otvori konektor",
+    "outage": "SEF nije dostupan (simulirani ispad). Izlazne fakture čekaju u redu i šalju se kasnije; ulazne fakture prikazane ovde mogu biti zastarele.",
+    "sim": "Simulirano: vremena potiču iz statusa konektora u demou; ništa se ne preuzima."
+  },
+  "lim": {
+    "title": "Ograničenja i rezervna rešenja",
+    "lead": "Svaki sistem koji klijent koristi ima svoja ograničenja. Demo se ne pretvara da je sve uvek na mreži i potpuno: ovde piše šta koji sistem ne može i šta mi radimo povodom toga.",
+    "limit": "Ograničenje",
+    "fallback": "Rezervno rešenje",
+    "simulate": "Simuliraj ovo rezervno rešenje",
+    "simNote": "Simulirano: ništa se nigde ne šalje; rezervno rešenje ostavlja stavku u sistemskom dnevniku (stranica administracije).",
+    "logged": "Upisano u sistemski dnevnik (stranica administracije).",
+    "cards": {
+      "sef": {
+        "name": "SEF (elektronske fakture)",
+        "link": "Otvori prekidač ispada SEF-a",
+        "items": [
+          {
+            "l": "Prozori održavanja i ispadi: SEF nije dostupan.",
+            "f": "Izlazne fakture čekaju u redu i šalju se kasnije. Uključite prekidač ispada SEF-a na stranici administracije da to vidite na ekranu SEF."
+          },
+          {
+            "l": "Poslata faktura ne može da se menja.",
+            "f": "Stornirajte je ili izdajte knjižno odobrenje; ekran SEF nudi oba."
+          },
+          {
+            "l": "Ograničenje broja zahteva ka API-ju.",
+            "f": "Fakture iz reda šalju se u paketima (demo koristi {{n}} po zahtevu; prava ograničenja se razlikuju)."
+          }
+        ]
+      },
+      "sap": {
+        "name": "SAP",
+        "link": "Otvori konektore",
+        "items": [
+          {
+            "l": "Zatvoreni periodi knjiženja.",
+            "f": "Knjiženje se zadržava i osoba odlučuje: da ponovo otvori period ili da knjiži u sledeći otvoreni."
+          },
+          {
+            "l": "Ograničenja ovlašćenja tehničkog korisnika.",
+            "f": "Jasna greška navodi koje pravo nedostaje i kako se ispravlja; kada administrator odobri pravo, koristite „Pokušaj ponovo”."
+          },
+          {
+            "l": "Sopstvena polja (Z-polja).",
+            "f": "Preslikavaju se u središtu za preslikavanje šifara kao i svako drugo polje."
+          }
+        ]
+      },
+      "nav": {
+        "name": "Stare verzije NAV-a",
+        "link": "Otvori konektore",
+        "items": [
+          {
+            "l": "Stare verzije NAV-a nemaju veb servise.",
+            "f": "Zakazani izvoz datoteke zamenjuje API: konektor se prebacuje na datoteke, a prebacivanje se upisuje u dnevnik."
+          }
+        ]
+      },
+      "bank": {
+        "name": "Banke",
+        "link": "Otvori usaglašavanje izvoda",
+        "items": [
+          {
+            "l": "Izvodi stižu samo jednom dnevno.",
+            "f": "Svaki ekran prikazuje vreme „podaci od”; iznosi su označeni stanjem poslednjeg izvoda."
+          },
+          {
+            "l": "Svaka banka koristi sopstveni format.",
+            "f": "Po jedan parser za svaku banku; stavka nepoznatog formata ide među neuspele zapise."
+          }
+        ]
+      },
+      "excel": {
+        "name": "Klijenti samo sa Excelom",
+        "link": "Otvori prijem dokumenata",
+        "items": [
+          {
+            "l": "Šabloni se razlikuju, a polja mogu biti pogrešna.",
+            "f": "Šablon se proverava pre uvoza; red koji ne prođe ide među neuspele zapise sa viđenom vrednošću i onim što se očekivalo."
+          },
+          {
+            "l": "Nema automatske sinhronizacije.",
+            "f": "Kada datoteka kasni, prikazuje se podsetnik za otpremanje."
+          }
+        ]
+      },
+      "general": {
+        "name": "Svi sistemi",
+        "items": [
+          {
+            "l": "Izvor može da kasni ili bude nepotpun.",
+            "f": "Svaki ekran koji čita spoljne podatke prikazuje vreme „podaci od” za svaki izvor i traku sa obaveštenjem kada izvor kasni."
+          },
+          {
+            "l": "Rezervno rešenje ne sme da se desi neprimećeno.",
+            "f": "Stavljeno u red, ponovljeno, prebačeno na datoteku: svaki korak je stavka u dnevniku."
+          }
+        ]
+      }
+    },
+    "log": {
+      "sefQueue": "Prozor održavanja SEF-a: 3 fakture stavljene u red, poslate kasnije u 2 paketa",
+      "sapHold": "Period knjiženja u SAP-u zatvoren: knjiženje zadržano, računovođa upitan",
+      "navFile": "NAV bez veb servisa: konektor prebačen na zakazani izvoz datoteke",
+      "bankStamp": "Izvod banke još nije stigao: ekrani prikazuju stanje poslednjeg izvoda",
+      "excelRemind": "Nema automatske sinhronizacije: prikazan podsetnik za otpremanje Excel datoteke",
+      "lateBanner": "Izvor kasni: traka sa obaveštenjem prikazana na ekranima koji ga čitaju"
+    }
+  }
 }

@@ -318,5 +318,68 @@
   "logLead": "Every save, test, import, renewal and tick for this connection; it also appears in the admin page's system log.",
   "logEmpty": "Nothing changed yet.",
   "notFound": "Connection not found",
-  "notFoundLead": "There is no client or system for [1]. Open the catalog and pick one."
+  "notFoundLead": "There is no client or system for [1]. Open the catalog and pick one.",
+  "fail": {
+    "none": "No failed records here. Everything that was imported fitted.",
+    "empty": "empty",
+    "what": "What went wrong",
+    "fix": "Proposed fix",
+    "kind": {
+      "account": "Unknown account",
+      "vat": "Unknown VAT code",
+      "payType": "Unknown payment type",
+      "supplier": "Unknown supplier",
+      "bankFormat": "Unknown bank line format",
+      "excelDate": "Excel row with a wrong date"
+    },
+    "reason": {
+      "account": "In [1] the account [4] is not mapped to any of our accounts, so the postings that use it were not imported.",
+      "vat": "In [1] the VAT code [4] is not mapped to any of our VAT codes, so the documents that use it were not imported.",
+      "payType": "In [1] the payment type [4] (bank fees) is not mapped to any of our payment types, so those bank lines were not imported.",
+      "supplier": "The SEF invoice [1] comes from the supplier with tax number [2], who is not in the client's supplier list, so it could not be matched to a supplier.",
+      "bankFormat": "In [1] the date reads [2], but this bank's statements use the form [3], so the line could not be read.",
+      "excelDate": "In [1] the date is [2], which is not a real date (expected a date such as [3]), so the row was not imported.",
+      "excelDateEmpty": "In [1] the date is empty (expected a date such as [3]), so the row was not imported."
+    },
+    "fixes": {
+      "account": "Map the code [4] to one of our accounts in the code mapping hub, then replay. Nothing is booked before a person has confirmed the mapping.",
+      "vat": "Map the code [4] to one of our VAT codes in the code mapping hub, then replay. A wrong VAT code would end up in the VAT return, so check it.",
+      "payType": "Map the code [4] to one of our payment types in the code mapping hub, then replay.",
+      "supplier": "Create the supplier with tax number [2] (check it in the business register), then replay. Never guess a supplier.",
+      "bankFormat": "Switch this bank's parser to the form [3] or correct the line in the file, then replay.",
+      "excelDate": "Correct the row in the Excel file (for example to [3]) and upload it again, then replay."
+    },
+    "apply": {
+      "supplier": "Create the supplier",
+      "bankFormat": "Use the date form of this bank",
+      "excelDate": "Correct the row"
+    },
+    "applySim": "Simulated: nothing is changed in a real system.",
+    "openHub": "Open the cell in the code mapping hub",
+    "mappedTag": "Mapped",
+    "mappedLead": "The code is mapped in the hub now. Replay to import the records.",
+    "fixedTag": "Fix applied",
+    "fixedLead": "The fix is applied. Replay to import the records.",
+    "replay_one": "Replay {{count}} record",
+    "replay_other": "Replay {{count}} records",
+    "replaySim": "Simulated: nothing is sent anywhere.",
+    "replayOk_one": "Replayed: {{count}} record imported.",
+    "replayOk_other": "Replayed: {{count}} records imported.",
+    "replayFail": "Replay failed (attempt {{tries}}), nothing was imported:",
+    "stillMap": "Map the code [1] first, then replay.",
+    "stillFix": "Apply the proposed fix first, then replay.",
+    "replayedAt_one": "Replayed on {{at}}: {{count}} record imported.",
+    "replayedAt_other": "Replayed on {{at}}: {{count}} records imported.",
+    "count_one": "{{count}} record waits behind this reason.",
+    "count_other": "{{count}} records wait behind this reason.",
+    "stWaiting": "Waiting",
+    "stReplayed": "Replayed",
+    "secTitle": "Failed records",
+    "secLead": "Records of this connection that did not fit. They are not lost: each one waits here with its reason, a proposed fix and Replay.",
+    "waiting_one": "{{count}} record waiting",
+    "waiting_other": "{{count}} records waiting",
+    "allClear": "No record is waiting for this connection.",
+    "adminLink": "All failed records (admin page)",
+    "fixedFlash": "Fix applied (simulated). You can replay now."
+  }
 }

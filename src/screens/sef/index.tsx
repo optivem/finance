@@ -7,7 +7,9 @@ import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { ApiScreen } from "@/components/ApiScreen";
 import { api } from "@/lib/api";
-import type { SefDto } from "@/lib/contracts";
+import type { AdminDto, AdminLogRow, SefDto } from "@/lib/contracts";
+import { SEF_BATCH, sefOutageOn } from "@/lib/connectors";
+import { DataAsOf } from "@/module-template/DataAsOf";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
@@ -26,16 +28,21 @@ import "./style.css";
 const NS = "sef"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const TONE: Record<StdStatus, string> = { draft: "", sent: "prog", delivered: "prog", accepted: "approved", rejected: "rejected", cancelled: "warn", reversed: "warn" };
 
-function Sef({ dto }: { dto: SefDto }) {
+function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
   bindData(dto.data);
   const { t } = useTranslation("sef");
   const { locale, tx, lang } = useTx();
   const { decisions, log, decide: put, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.sef.save });
+  // #100: the SEF outage switch (admin page) and the fallback lines it leaves in the system audit log.
+  const admin = useDecisionStore<unknown, AdminLogRow>({ saved: adm.state, save: api.admin.save });
+  const outage = sefOutageOn(admin.decisions);
+  const fbLog = (row: Omit<AdminLogRow, "at" | "by">) => admin.update((s) => ({ ...s, log: [{ at: new Date(), by: USER, ...row }, ...s.log] }));
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [why, setWhy] = useState<RejectReason | "">("");
   const [whyErr, setWhyErr] = useState(false);
 
   const outs = outRows(decisions), ins = inRows(decisions), K = kpis(outs, ins);
+  const queued = outs.filter((r) => r.dec?.action === "queued").length;
   const money = (n: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} RSD`;
   const date = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso.slice(0, 10) + "T00:00:00Z"));
   const stamp = (local: string) => `${new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(local.slice(0, 10) + "T00:00:00Z"))} ${local.slice(11, 16)}`;
@@ -76,7 +83,21 @@ function Sef({ dto }: { dto: SefDto }) {
     return out;
   };
   const blocked = (r: OutRow) => !book || usedOf(r).some((f) => !f.sent);
-  const sendOut = (r: OutRow) => put(r.inv.id, { action: "sent", at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "Draft", after: "Sent" }));
+  const sendOut = (r: OutRow) => {
+    // While SEF is down the invoice waits in the queue (the generated mapping is kept) and is sent later in a batch.
+    if (outage) {
+      put(r.inv.id, { action: "queued", at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action: "queued", before: "Draft", after: "queued" }));
+      fbLog({ id: r.inv.id, action: "fbQueued", subject: r.inv.number, client: r.inv.client });
+      return;
+    }
+    put(r.inv.id, { action: "sent", at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "Draft", after: "Sent" }));
+  };
+  /** Sends the queue once SEF is back: in batches of SEF_BATCH (a made-up request limit), one audit line for the whole queue. */
+  const sendQueue = () => {
+    const q = outs.filter((r) => r.dec?.action === "queued");
+    q.forEach((r) => put(r.inv.id, { action: "sent", at: now(), map: r.dec?.map }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "queued", after: "Sent" })));
+    fbLog({ id: "sef-queue", action: "fbSent", subject: `${q.length}|${Math.ceil(q.length / SEF_BATCH)}` });
+  };
   const fixOut = (r: OutRow) => {
     const action = r.inv.fix === "credit" ? "credit" : "corrected";
     put(r.inv.id, { action, at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action, before: r.code, after: action }));
@@ -175,6 +196,15 @@ function Sef({ dto }: { dto: SefDto }) {
   const outgoing = ({ go }: StepNav) => (
     <>
       <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+      <DataAsOf sources={["sef"]} outage={false} />
+      {outage && <p className="sef-banner bad" role="alert" data-outage-banner>{t("outageBanner", { count: queued })}</p>}
+      {!outage && queued > 0 && (
+        <div className="sef-banner warn" role="status" data-queue-banner>
+          <p>{t("queueBanner", { count: queued, batches: Math.ceil(queued / SEF_BATCH), size: SEF_BATCH })}</p>
+          <Button variant="primary" onClick={sendQueue} data-send-queue>{t("sendQueue", { count: queued })}</Button>
+          <small className="muted"> {t("queueSim")}</small>
+        </div>
+      )}
       <div className="card sef-plain">
         <h3>{t("plainTitle")}</h3>
         <ul className="rai">{arr("plain").map((s) => <li key={s}>{s}</li>)}</ul>
@@ -182,7 +212,7 @@ function Sef({ dto }: { dto: SefDto }) {
       {kpiTiles()}
       <div className="ai-list">
         {outs.map((r) => {
-          const done = r.dec && r.dec.action !== "sent";
+          const done = r.dec && r.dec.action !== "sent" && r.dec.action !== "queued";
           return (
             <article key={r.inv.id} className={`ai sef-card ${r.open ? "flag" : ""} ${r.std === "accepted" ? "approved" : ""}`} data-out={r.inv.id}>
               <div className="ai-row">
@@ -204,12 +234,13 @@ function Sef({ dto }: { dto: SefDto }) {
                   {(r.dec?.map || r.open) && (r.dec?.map ?? usedOf(r)).length > 0 && (
                     <MappingUsed fields={r.dec?.map ?? usedOf(r)} target={systemOf(r.inv.system).name} client={cname(r.inv.client)} frozen={!!r.dec?.map} />
                   )}
+                  {r.dec?.action === "queued" && <p className="small"><span className="tag warn" data-queued={r.inv.id}>{t("queuedTag")}</span></p>}
                   {done && <p className="small"><span className="tag approved">{t(`done.${r.dec!.action}`, { number: `${r.inv.number}-${r.dec!.action === "credit" ? "KO" : "K"}1` })}</span></p>}
                 </div>
                 <div className="ai-side">
                   {status(r.inv.system, r.code)}
                   <div className="ai-btns">
-                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t("sendBtn")}</Button>}
+                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t(outage ? "queueBtn" : "sendBtn")}</Button>}
                     {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} disabled={blocked(r)} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
                     {r.dec && <Button variant="link" onClick={() => undoOut(r)}>{t("common:template.undo")}</Button>}
                   </div>
@@ -377,5 +408,6 @@ function Sef({ dto }: { dto: SefDto }) {
 }
 
 export default function SefScreen() {
-  return moduleRoutes("sef", <ApiScreen load={api.sef.get}>{(dto) => <Sef dto={dto} />}</ApiScreen>);
+  const load = () => Promise.all([api.sef.get(), api.admin.get()]);
+  return moduleRoutes("sef", <ApiScreen load={load}>{([dto, adm]) => <Sef dto={dto} adm={adm} />}</ApiScreen>);
 }

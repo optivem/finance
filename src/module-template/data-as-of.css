@@ -1,0 +1,9 @@
+/* "Data as of" stamp (#100): tokens only, wraps on phones. */
+.dao { margin: 0 0 12px; }
+.dao-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dao-list li { overflow-wrap: anywhere; }
+.dao-banner { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--t-radius-card); overflow-wrap: anywhere; }
+.dao-banner.warn { background: var(--t-warn-bg); color: var(--t-ink); }
+.dao-banner.bad { background: var(--t-danger-bg); color: var(--t-ink); font-weight: 600; }
+.dao-banner a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.dao-sim { margin: 6px 0 0; }

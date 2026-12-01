@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import type { AdminDto, AdminLogRow, ConnectorsDto } from "@/lib/contracts";
 import { clientName, isAnyClient, type AnyClientId } from "@/lib/clients";
 import {
-  ADD_PREFIX, addedConnections, connKey, connViews, connectionFor, renewedAccess, retryRun, schemaOf, type ConnState, type Connection, type Run,
+  ADD_PREFIX, addedConnections, connKey, connViews, connectionFor, failStates, failedFor, renewedAccess, retryRun, schemaOf, type ConnState, type Connection, type Run,
 } from "@/lib/connectors";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import {
   type Action, type Cfg, type Dec, type LogRow, type Problem, type Result, type Ticks, type Values,
 } from "./logic";
 import { StatusChip } from "./StatusChip";
+import { FailedRecords, type PutFail } from "./FailedRecords";
 import { GROUPS, SCHEDULES, type Schedule, type SystemSchema } from "./types";
 import { MappingSlice } from "@/screens/code-mapping/Slice";
 import "./style.css";
@@ -157,6 +158,12 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
   const current = { values, schedule, from };
   const base = saved ? { values: saved.values, schedule: saved.schedule, from: saved.from } : start;
   const dirty = changedFields(base, current, schema.fields).length > 0;
+  // #99: this connection's failed records, kept in the shared store (the admin state) like its status.
+  const failedList = conn ? failedFor(conn.id) : [];
+  const waiting = failedList.filter((f) => !failStates(admin.decisions)[f.id]?.done).reduce((n, f) => n + f.count, 0);
+  const putFail: PutFail = (key, value, entry) =>
+    admin.update((s) => ({ ...s, decisions: { ...s.decisions, [key]: value }, log: [{ at: new Date(), by: USER, ...entry }, ...s.log] }));
+  useEffect(() => { if (location.hash === "#failed") document.getElementById("failed")?.scrollIntoView(); }, []);
   const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const stamp = (d: Date | string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(d));
 
@@ -297,6 +304,7 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
           {view ? <StatusChip state={view.state} /> : <span className="tag" data-status="new">{t("notConnected")}</span>}
           <span className="small muted">{t("vault")}: <b data-vault={vaultSet ? "set" : "missing"}>{t(vaultSet ? "vaultSet" : "vaultMissing")}</b></span>
           {view && <span className="small muted">{t("next")}: {view.next ? stamp(view.next) : t("noNext")}</span>}
+          {waiting > 0 && <a className="small cn-waiting" href="#failed" data-waiting={waiting}>{t("fail.waiting", { count: waiting })}</a>}
         </div>
         <p className="lead">{t("cfgLead")}</p>
 
@@ -375,6 +383,14 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
           </div>
           <p className="small muted">{t("runSim")}</p>
           {view && view.runs[0] && <p className="small">{t("lastRun")}: {stamp(view.runs[0].at)} · {t(`runRes.${view.runs[0].result}`)}</p>}
+        </section>
+
+        <section className="card" id="failed" aria-labelledby="cn-h-failed" data-failed-section>
+          <h2 id="cn-h-failed">{t("fail.secTitle")}</h2>
+          <p className="muted small">{t("fail.secLead")}</p>
+          <p className="small" data-waiting-line>{waiting > 0 ? t("fail.waiting", { count: waiting }) : t("fail.allClear")}</p>
+          <FailedRecords records={failedList} decisions={admin.decisions} list={list} put={putFail} sysName={(s) => (s === "bank" || s === "sef" ? t(`sys.${s}`) : s)} />
+          <p className="small"><Link to="/admin/#step-9">{t("fail.adminLink")}</Link></p>
         </section>
 
         <div className="cn-save" data-save>

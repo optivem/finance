@@ -35,3 +35,13 @@ export const EXAMPLES: readonly { client: ClientId; runs: string; connectors: (t
   { client: "c1", runs: "SAP S/4HANA", connectors: ["api", "schedule"], config: "sap-s4" },
   { client: "c3", runs: "Business Central + Excel", connectors: ["api", "file"], config: "dynamics" },
 ];
+
+/** Limitations and fallbacks (#100): one card per system. `log` names the audit line its simulated fallback writes (lim.log.<log> in the admin page's audit log); `link` is where the fallback can be tried. */
+export const LIMIT_CARDS: readonly { id: string; log: string; link?: string }[] = [
+  { id: "sef", log: "sefQueue", link: "/admin/#step-3" },
+  { id: "sap", log: "sapHold", link: "/connectors/" },
+  { id: "nav", log: "navFile", link: "/connectors/" },
+  { id: "bank", log: "bankStamp", link: "/bank-reconciliation/" },
+  { id: "excel", log: "excelRemind", link: "/document-intake/" },
+  { id: "general", log: "lateBanner" },
+];

@@ -1,0 +1,17 @@
+/* Limitations and fallbacks (#100): one card per system, stacked on phones, two columns from 768 px. Tokens only. */
+.lim { margin-top: 16px; }
+.lim h2 { margin: 0 0 6px; }
+.lim-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.lim-card { background: var(--t-bg); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; }
+.lim-card h3 { margin: 0 0 6px; font-size: 16px; }
+.lim-dl { margin: 0; display: grid; gap: 10px; }
+.lim-dl dt, .lim-dl dd { margin: 0; overflow-wrap: anywhere; }
+.lim-dl dd { margin-top: 2px; color: var(--t-ink); }
+.lim-k { display: inline-block; margin-right: 4px; padding: 0 8px; border-radius: 99px; background: var(--t-primary-subtle); color: var(--t-primary); font-size: 12px; font-weight: 700; }
+.lim-act { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 10px; }
+.lim-btn { min-height: 44px; }
+.lim-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
+.lim-card p { margin: 4px 0 0; }
+.lim-flash { color: var(--t-success); font-weight: 600; }
+.lim-flash:empty { display: none; }
+@media (min-width: 768px) { .lim-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

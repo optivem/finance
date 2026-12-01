@@ -9,7 +9,8 @@
     "Organisation",
     "Permissions",
     "Packages",
-    "Branding"
+    "Branding",
+    "Failed records"
   ],
   "users": {
     "title": "Users",
@@ -116,7 +117,8 @@
       "onboarding": "Paused while the client is being taken on: the SEF connection starts once onboarding is finished.",
       "accessMissing": "The connection to {{system}} has no valid access yet, so nothing can be imported.",
       "accessExpired": "The access to {{system}} has expired, so the import stops.",
-      "accessSoon": "The access to {{system}} expires soon; after that the import stops."
+      "accessSoon": "The access to {{system}} expires soon; after that the import stops.",
+      "failedRecords": "Records of this connection did not fit and wait in the failed records. Nothing is lost."
     },
     "fixes": {
       "noRead": "Ask the client's {{system}} administrator to grant read rights for the invoices, then use Retry now.",
@@ -124,7 +126,8 @@
       "onboarding": "Resume it when the client's onboarding is complete.",
       "accessMissing": "Finish the one-time setup on the connector page (for example publish the web services or grant consent), then use Retry now.",
       "accessExpired": "Open the connector and use Renew; the client's IT may need to confirm it.",
-      "accessSoon": "Open the connector and use Renew before it expires."
+      "accessSoon": "Open the connector and use Renew before it expires.",
+      "failedRecords": "Open the failed records, apply the proposed fix for each reason and use Replay."
     },
     "retry": "Retry now",
     "resume": "Resume",
@@ -145,7 +148,9 @@
     "sys": {
       "bank": "Bank statements",
       "sef": "SEF e-invoices"
-    }
+    },
+    "kWaiting": "Failed records waiting",
+    "failedGo": "Open failed records"
   },
   "log": {
     "title": "System audit log",
@@ -187,7 +192,15 @@
     "teamChanged": "Team changed",
     "packageChanged": "Package changed",
     "brandChanged": "Branding changed",
-    "brandReset": "Branding reset"
+    "brandReset": "Branding reset",
+    "replayed": "Replayed",
+    "replayFailed": "Replay failed",
+    "fixApplied": "Fix applied",
+    "outageOn": "SEF outage on",
+    "outageOff": "SEF outage off",
+    "fbQueued": "Queued (fallback)",
+    "fbSent": "Queue sent (fallback)",
+    "fallback": "Fallback"
   },
   "org": {
     "title": "Organisation chart",
@@ -408,5 +421,38 @@
       "from": "From",
       "mailBody": "Dear Sir or Madam, invoice 2026-0412 is still open …"
     }
+  },
+  "failed": {
+    "title": "Failed records",
+    "lead": "Every record that did not import from a client's system, why it failed, how to fix it and Replay. Nothing goes missing silently: it waits here until a person has fixed the cause.",
+    "kWaiting": "Records waiting",
+    "kReasons": "Reasons open",
+    "kReplayed": "Reasons replayed",
+    "stWaiting": "Waiting",
+    "stReplayed": "Replayed",
+    "waitingLine_one": "{{count}} record failed to import and waits for a fix.",
+    "waitingLine_other": "{{count}} records failed to import and wait for a fix.",
+    "line": {
+      "replayed_one": "replayed, {{count}} record imported",
+      "replayed_other": "replayed, {{count}} records imported",
+      "replayFailed_one": "replay failed, {{count}} record still waiting",
+      "replayFailed_other": "replay failed, {{count}} records still waiting",
+      "fixApplied_one": "fix applied (simulated)",
+      "fixApplied_other": "fix applied (simulated)"
+    }
+  },
+  "outage": {
+    "title": "SEF outage",
+    "lead": "For presenters: switch on a simulated SEF maintenance window or outage. The SEF screen then queues outgoing invoices instead of sending them and shows a banner; switch it off and the queue is sent in batches.",
+    "turnOn": "Start SEF outage",
+    "turnOff": "End SEF outage",
+    "on": "SEF outage: on",
+    "off": "SEF outage: off",
+    "sim": "Simulated: SEF is never reached.",
+    "saidOn": "SEF outage started (simulated). Outgoing invoices now queue on the SEF screen.",
+    "saidOff": "SEF outage ended. Queued invoices can be sent from the SEF screen.",
+    "queuedLine": "queued while SEF is down",
+    "sentLine_one": "{{count}} queued invoice sent in {{batches}} batch",
+    "sentLine_other": "{{count}} queued invoices sent in {{batches}} batches"
   }
 }

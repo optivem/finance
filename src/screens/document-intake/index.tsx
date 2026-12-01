@@ -11,6 +11,7 @@ import type { IntakeDto } from "@/lib/contracts";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { DataAsOf } from "@/module-template/DataAsOf";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -134,6 +135,7 @@ function Intake({ dto }: { dto: IntakeDto }) {
     <>
       <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
       <p className="small di-sim"><span className="tag warn">{t("simTag")}</span> {t("simNote")}</p>
+      <DataAsOf sources={["excel"]} />
       <div className="card">
         <h3>{t("addrTitle")}</h3>
         <p className="muted small">{t("addrLead")}</p>

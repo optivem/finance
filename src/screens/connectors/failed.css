@@ -1,0 +1,15 @@
+/* Failed imports (#99): one card per reason, phone first, tokens only. */
+.fr-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.fr-card { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-warn); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; }
+.fr-card.done { border-left-color: var(--t-success); }
+.fr-card p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.fr-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.fr-who { margin-right: auto; overflow-wrap: anywhere; }
+.fr-fix { margin-top: 8px; padding: 8px 10px; border-radius: var(--t-radius-card); background: var(--t-bg); }
+.fr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.fr-btn { min-height: 44px; }
+.fr-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-primary); font-weight: 600; }
+.fr-err { color: var(--t-danger); font-weight: 600; }
+.fr-flash { min-height: 0; color: var(--t-success); font-weight: 600; }
+.fr-flash:empty { display: none; }
+.fr-hint { margin: 0 0 8px; }

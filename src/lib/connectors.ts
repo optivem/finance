@@ -10,7 +10,7 @@ export type ConnMethod = "api" | "file" | "schedule";
 export interface Connection {
   id: string; client: AnyClientId; system: string; method: ConnMethod;
   /** Seeded status; `code` names the message and the suggested fix for a warning or an error. */
-  status: ConnStatus; code?: "noRead" | "late" | "onboarding" | "accessMissing" | "accessExpired" | "accessSoon";
+  status: ConnStatus; code?: "noRead" | "late" | "onboarding" | "accessMissing" | "accessExpired" | "accessSoon" | "failedRecords";
   /** Records imported per run (typical), and minutes between runs. */
   records: number; every: number;
   /** Results of "Retry now", one per attempt (the last one repeats). */
@@ -75,9 +75,9 @@ export function seededRuns(c: Connection): Run[] {
   });
 }
 
-export interface ConnView extends Connection { state: ConnStatus; runs: Run[]; lastOk: string | null; next: string | null; lastRecords: number; attempts: number; access: Access }
+export interface ConnView extends Connection { state: ConnStatus; runs: Run[]; lastOk: string | null; next: string | null; lastRecords: number; attempts: number; access: Access; /** #99: failed records still waiting (records, not reasons). */ failed: number }
 /** A connection as it stands now: seeded runs plus retries (newest first), and the pause flag. */
-export function connView(c: Connection, st: ConnState | undefined): ConnView {
+export function connView(c: Connection, st: ConnState | undefined, failed = 0): ConnView {
   // Saved runs may come back with their times revived as Dates: normalise to ISO strings.
   const extra = (st?.runs ?? []).map((r) => ({ ...r, at: new Date(r.at).toISOString() }));
   const runs = [...extra, ...seededRuns(c)].slice(0, 10);
@@ -89,12 +89,14 @@ export function connView(c: Connection, st: ConnState | undefined): ConnView {
   const access = accessOf(c, st);
   if (state !== "paused" && (access.state === "missing" || access.state === "expired")) state = "error";
   else if (state === "ok" && access.state === "soon") state = "warning";
+  // #99: records that failed to import and are not replayed yet turn an otherwise healthy connection into a warning.
+  if (state === "ok" && failed > 0) state = "warning";
   const lastOk = runs.find((r) => r.result === "ok")?.at ?? null;
   const every = st?.every ?? c.every;
   const from = runs[0] ? Date.parse(runs[0].at) : 0;
   const next = state === "paused" || every <= 0 ? null : new Date(Math.max(from, Date.parse(CONN_NOW)) + every * 60000).toISOString();
-  const code = c.code ?? (access.state === "missing" ? "accessMissing" : access.state === "expired" ? "accessExpired" : access.state === "soon" ? "accessSoon" : undefined);
-  return { ...c, code, every, state, runs, lastOk, next, lastRecords: runs[0]?.records ?? 0, attempts: extra.length, access };
+  const code = c.code ?? (access.state === "missing" ? "accessMissing" : access.state === "expired" ? "accessExpired" : access.state === "soon" ? "accessSoon" : failed > 0 ? "failedRecords" : undefined);
+  return { ...c, code, every, state, runs, lastOk, next, lastRecords: runs[0]?.records ?? 0, attempts: extra.length, access, failed };
 }
 /** The scripted result of the next "Retry now". */
 export function retryRun(c: Connection, attempts: number): Run {
@@ -114,7 +116,8 @@ export function connStates(decisions: Record<string, unknown> | undefined): Reco
 }
 export const connViews = (decisions: Record<string, unknown> | undefined, list: Connection[] = CONNECTIONS) => {
   const st = connStates(decisions);
-  return [...list, ...addedConnections(decisions)].map((c) => connView(c, st[c.id]));
+  const open = openFailedByConn(decisions);
+  return [...list, ...addedConnections(decisions)].map((c) => connView(c, st[c.id], open[c.id] ?? 0));
 };
 
 // ---- Connector configuration (#93) and sign-in (#110) ----
@@ -163,3 +166,51 @@ export const ADD_PREFIX = "connAdd:";
 export function addedConnections(decisions: Record<string, unknown> | undefined): Connection[] {
   return Object.entries(decisions ?? {}).filter(([k, v]) => k.startsWith(ADD_PREFIX) && typeof v === "object" && v).map(([, v]) => v as Connection);
 }
+
+// ---- Failed imports (#99) ----
+// Records that did not fit: each has the reason in plain words, a proposed fix and Replay. One store for the admin page's
+// "Failed records" tab and the per-connector view (src/screens/connectors/). A record's state is kept in the admin state's
+// decisions under `fail:<id>`; texts live in the connectors namespace under fail.* (names and values are shown as-is).
+export type FailKind = "account" | "vat" | "payType" | "supplier" | "bankFormat" | "excelDate" | "excelAmount";
+export interface FailedRecord {
+  id: string; /** The connection (k01 ...). */ conn: string; kind: FailKind;
+  /** When the import failed (ISO). */ at: string;
+  /** Records waiting behind this reason (the hub's count for a mapping problem). */ count: number;
+  /** Their document or row, as the system names it (shown as-is). */ ref: string;
+  /** The value seen, and what was expected (shown as-is); a mapping problem has neither, it has `map`. */ seen: string; expected?: string;
+  /** A mapping problem: the code of theirs that maps to nothing (the hub cell: entity, column, type, code). */
+  map?: { entity: string; target: string; type: "account" | "vat" | "payType"; code: string };
+}
+export const FAILED: FailedRecord[] = [
+  { id: "f01", conn: "k01", kind: "account", at: "2026-11-30T08:00:00Z", count: 38, ref: "SAP S/4HANA · FI 2026-11-30 08:00", seen: "113150", map: { entity: "c1", target: "sap-s4", type: "account", code: "113150" } },
+  { id: "f02", conn: "k11", kind: "vat", at: "2026-11-30T07:00:00Z", count: 5, ref: "SAP Business One · OINV 2026-11-30 07:00", seen: "X0", map: { entity: "c5", target: "sap-b1", type: "vat", code: "X0" } },
+  { id: "f03", conn: "k04", kind: "account", at: "2026-11-30T06:00:00Z", count: 22, ref: "Odoo · account.move 2026-11-30 06:00", seen: "433000", map: { entity: "c2", target: "odoo", type: "account", code: "433000" } },
+  { id: "f04", conn: "k08", kind: "payType", at: "2026-11-29T21:00:00Z", count: 7, ref: "izvod-205-2026-11-29.xml", seen: "289", map: { entity: "c3", target: "bank", type: "payType", code: "289" } },
+  { id: "f05", conn: "k03", kind: "supplier", at: "2026-11-30T08:30:00Z", count: 1, ref: "SEF 2026-1187", seen: "109876543" },
+  { id: "f06", conn: "k02", kind: "bankFormat", at: "2026-11-30T06:15:00Z", count: 1, ref: "izvod-101-2026-11-29.csv · line 14", seen: "29/11/26", expected: "29.11.2026" },
+  { id: "f07", conn: "k07", kind: "excelDate", at: "2026-11-29T18:00:00Z", count: 1, ref: "fakture-novembar.xlsx · row 23", seen: "", expected: "30.11.2026" },
+  { id: "f08", conn: "k14", kind: "excelDate", at: "2026-11-29T17:40:00Z", count: 1, ref: "troskovi-2026.xlsx · row 8", seen: "31.11.2026", expected: "30.11.2026" },
+];
+/** Saved per record (decision `fail:<id>`): the fix was applied (kinds that are not a mapping), replays tried, and when it was replayed OK. */
+export interface FailState { fixed?: boolean; tries?: number; done?: string }
+export const failKey = (id: string) => `fail:${id}`;
+export function failStates(decisions: Record<string, unknown> | undefined): Record<string, FailState> {
+  const out: Record<string, FailState> = {};
+  for (const [k, v] of Object.entries(decisions ?? {})) if (k.startsWith("fail:") && typeof v === "object" && v) out[k.slice(5)] = v as FailState;
+  return out;
+}
+/** Records waiting per connection (a replayed record no longer counts). */
+export function openFailedByConn(decisions: Record<string, unknown> | undefined): Record<string, number> {
+  const st = failStates(decisions), out: Record<string, number> = {};
+  for (const f of FAILED) if (!st[f.id]?.done) out[f.conn] = (out[f.conn] ?? 0) + f.count;
+  return out;
+}
+export const failedFor = (conn: string) => FAILED.filter((f) => f.conn === conn);
+export const failedOfClient = (client: string, list: Connection[] = CONNECTIONS) => FAILED.filter((f) => list.find((c) => c.id === f.conn)?.client === client);
+
+// ---- SEF outage (#100) ----
+/** The "SEF outage" switch of the admin page (decision `sefOutage`): while on, outgoing invoices queue instead of being sent. */
+export const OUTAGE_KEY = "sefOutage";
+export const sefOutageOn = (decisions: Record<string, unknown> | undefined) => (decisions?.[OUTAGE_KEY] as { on?: boolean } | undefined)?.on === true;
+/** Invoices per request SEF accepts when the queue is sent later (a made-up limit; real limits differ). */
+export const SEF_BATCH = 2;

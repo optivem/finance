@@ -43,9 +43,18 @@
     "storage": "Dokumentenablage"
   },
   "connectors": {
-    "api": { "t": "API", "d": "Eine Live-Verbindung: Daten werden gelesen, sobald sie sich ändern." },
-    "file": { "t": "Dateiexport", "d": "Das System exportiert eine Datei (XML, CSV, Kontoauszugsdatei), die eingelesen wird." },
-    "schedule": { "t": "Geplanter Import", "d": "Daten werden zu einer festen Zeit abgeholt, zum Beispiel jede Nacht." }
+    "api": {
+      "t": "API",
+      "d": "Eine Live-Verbindung: Daten werden gelesen, sobald sie sich ändern."
+    },
+    "file": {
+      "t": "Dateiexport",
+      "d": "Das System exportiert eine Datei (XML, CSV, Kontoauszugsdatei), die eingelesen wird."
+    },
+    "schedule": {
+      "t": "Geplanter Import",
+      "d": "Daten werden zu einer festen Zeit abgeholt, zum Beispiel jede Nacht."
+    }
   },
   "connNote": "Jeder Mandant erhält nur die Konnektoren für die Systeme, die er nutzt.",
   "entities": {
@@ -58,9 +67,18 @@
   },
   "extTag": "Erweiterungspunkt",
   "ext": {
-    "fields": { "t": "Mandantenfelder", "d": "Zusätzliche Felder, die ein Mandant braucht, etwa eine Projektnummer oder eine Kostenstelle." },
-    "mapping": { "t": "Kontenzuordnung", "d": "Der Kontenplan des Mandanten, auf unseren abgebildet." },
-    "country": { "t": "Länderregeln", "d": "Steuersätze, Formulare und Fristen je Land." }
+    "fields": {
+      "t": "Mandantenfelder",
+      "d": "Zusätzliche Felder, die ein Mandant braucht, etwa eine Projektnummer oder eine Kostenstelle."
+    },
+    "mapping": {
+      "t": "Kontenzuordnung",
+      "d": "Der Kontenplan des Mandanten, auf unseren abgebildet."
+    },
+    "country": {
+      "t": "Länderregeln",
+      "d": "Steuersätze, Formulare und Fristen je Land."
+    }
   },
   "ex": {
     "title": "Beispiel: zwei Mandanten",
@@ -72,5 +90,128 @@
     "note": "Dieselben Ansichten, andere Konnektoren. Ein neuer Mandant bedeutet neue Konnektoren, nicht neue Ansichten."
   },
   "catalogLink": "Verbindungskatalog öffnen →",
-  "configure": "Diese Verbindung konfigurieren →"
+  "configure": "Diese Verbindung konfigurieren →",
+  "asof": {
+    "src": {
+      "bank": "Kontoauszüge",
+      "sef": "SEF-E-Rechnungen",
+      "erp": "ERP-Systeme der Mandanten",
+      "excel": "Excel- und CSV-Dateien"
+    },
+    "line": "Datenstand {{at}} (UTC)",
+    "noData": "noch keine Daten",
+    "of_one": "ältester von {{count}} Verbindung",
+    "of_other": "ältester von {{count}} Verbindungen",
+    "lateTag": "Verspätet",
+    "late": "{{src}} sind verspätet für {{clients}}: Der letzte gute Import war {{at}} (UTC). Die Zahlen auf diesem Bildschirm können bis zum nächsten Import unvollständig sein.",
+    "open": "Konnektor öffnen",
+    "outage": "SEF ist nicht verfügbar (simulierter Ausfall). Ausgehende Rechnungen werden eingereiht und später gesendet; hier gezeigte eingehende Rechnungen können veraltet sein.",
+    "sim": "Simuliert: Die Zeiten stammen aus den Konnektor-Status der Demo; es wird nichts abgerufen."
+  },
+  "lim": {
+    "title": "Grenzen und Ausweichlösungen",
+    "lead": "Jedes System eines Mandanten hat Grenzen. Die Demo tut nicht so, als wäre immer alles online und vollständig: Hier steht, was jedes System nicht kann und was wir dagegen tun.",
+    "limit": "Grenze",
+    "fallback": "Ausweichlösung",
+    "simulate": "Diese Ausweichlösung simulieren",
+    "simNote": "Simuliert: Es wird nichts gesendet; die Ausweichlösung hinterlässt eine Zeile im System-Prüfprotokoll (Admin-Seite).",
+    "logged": "Im System-Prüfprotokoll vermerkt (Admin-Seite).",
+    "cards": {
+      "sef": {
+        "name": "SEF (E-Rechnung)",
+        "link": "SEF-Ausfallschalter öffnen",
+        "items": [
+          {
+            "l": "Wartungsfenster und Ausfälle: SEF ist nicht erreichbar.",
+            "f": "Ausgehende Rechnungen werden eingereiht und später gesendet. Schalten Sie auf der Admin-Seite den SEF-Ausfall ein, um es im SEF-Bildschirm zu sehen."
+          },
+          {
+            "l": "Eine gesendete Rechnung kann nicht bearbeitet werden.",
+            "f": "Stornieren Sie sie oder stellen Sie eine Gutschrift aus; der SEF-Bildschirm bietet beides an."
+          },
+          {
+            "l": "Begrenzung der API-Anfragen.",
+            "f": "Eingereihte Rechnungen werden in Stapeln gesendet (die Demo nutzt {{n}} pro Anfrage; echte Grenzen weichen ab)."
+          }
+        ]
+      },
+      "sap": {
+        "name": "SAP",
+        "link": "Konnektoren öffnen",
+        "items": [
+          {
+            "l": "Geschlossene Buchungsperioden.",
+            "f": "Die Buchung wird angehalten und eine Person gefragt: Periode wieder öffnen oder in die nächste offene Periode buchen."
+          },
+          {
+            "l": "Berechtigungsgrenzen des technischen Benutzers.",
+            "f": "Eine klare Fehlermeldung nennt das fehlende Recht und die Lösung; nutzen Sie „Jetzt wiederholen“, sobald der Administrator es erteilt hat."
+          },
+          {
+            "l": "Eigene Felder (Z-Felder).",
+            "f": "Sie werden im Code-Zuordnungs-Hub wie jedes andere Feld zugeordnet."
+          }
+        ]
+      },
+      "nav": {
+        "name": "Alte NAV-Versionen",
+        "link": "Konnektoren öffnen",
+        "items": [
+          {
+            "l": "Alte NAV-Versionen haben keine Webservices.",
+            "f": "Ein geplanter Dateiexport ersetzt die API: Der Konnektor wird auf Dateimodus umgestellt und die Umstellung protokolliert."
+          }
+        ]
+      },
+      "bank": {
+        "name": "Banken",
+        "link": "Bankabstimmung öffnen",
+        "items": [
+          {
+            "l": "Kontoauszüge kommen nur einmal täglich.",
+            "f": "Jeder Bildschirm zeigt einen Datenstand; die Zahlen sind als Stand des letzten Auszugs gekennzeichnet."
+          },
+          {
+            "l": "Jede Bank hat ihr eigenes Format.",
+            "f": "Ein Parser pro Bank; eine Zeile in unbekanntem Format landet bei den fehlgeschlagenen Datensätzen."
+          }
+        ]
+      },
+      "excel": {
+        "name": "Mandanten nur mit Excel",
+        "link": "Belegeingang öffnen",
+        "items": [
+          {
+            "l": "Vorlagen weichen ab und Zellen können falsch sein.",
+            "f": "Die Vorlage wird vor dem Import geprüft; eine fehlerhafte Zeile landet mit dem gesehenen Wert und dem Erwarteten bei den fehlgeschlagenen Datensätzen."
+          },
+          {
+            "l": "Keine automatische Synchronisierung.",
+            "f": "Eine Erinnerung zum Hochladen erscheint, wenn die Datei zu spät ist."
+          }
+        ]
+      },
+      "general": {
+        "name": "Alle Systeme",
+        "items": [
+          {
+            "l": "Eine Quelle kann verspätet oder unvollständig sein.",
+            "f": "Jeder Bildschirm, der externe Daten liest, zeigt je Quelle einen Datenstand und ein Banner, wenn eine Quelle verspätet ist."
+          },
+          {
+            "l": "Eine Ausweichlösung darf nicht unbemerkt geschehen.",
+            "f": "Eingereiht, wiederholt, auf Datei umgestellt: Jedes ist eine Zeile im Prüfprotokoll."
+          }
+        ]
+      }
+    },
+    "log": {
+      "sefQueue": "SEF-Wartungsfenster: 3 Rechnungen eingereiht, später in 2 Stapeln gesendet",
+      "sapHold": "SAP-Buchungsperiode geschlossen: Buchung angehalten, Buchhalter gefragt",
+      "navFile": "NAV ohne Webservices: Konnektor auf geplanten Dateiexport umgestellt",
+      "bankStamp": "Kontoauszug noch nicht da: Bildschirme zeigen den Datenstand des letzten Auszugs",
+      "excelRemind": "Keine automatische Synchronisierung: Erinnerung zum Hochladen der Excel-Datei angezeigt",
+      "lateBanner": "Quelle verspätet: Banner auf den Bildschirmen angezeigt, die sie lesen"
+    }
+  }
 }

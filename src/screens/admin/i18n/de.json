@@ -9,7 +9,8 @@
     "Organigramm",
     "Berechtigungen",
     "Pakete",
-    "Markenauftritt"
+    "Markenauftritt",
+    "Fehlgeschlagene Datensätze"
   ],
   "users": {
     "title": "Nutzer",
@@ -116,7 +117,8 @@
       "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach dem Onboarding.",
       "accessMissing": "Die Verbindung zu {{system}} hat noch keinen gültigen Zugang, daher kann nichts importiert werden.",
       "accessExpired": "Der Zugang zu {{system}} ist abgelaufen, daher stoppt der Import.",
-      "accessSoon": "Der Zugang zu {{system}} läuft bald ab; danach stoppt der Import."
+      "accessSoon": "Der Zugang zu {{system}} läuft bald ab; danach stoppt der Import.",
+      "failedRecords": "Datensätze dieser Verbindung haben nicht gepasst und warten bei den fehlgeschlagenen Datensätzen. Nichts geht verloren."
     },
     "fixes": {
       "noRead": "Bitten Sie den {{system}}-Administrator des Mandanten, Leserechte für die Rechnungen zu vergeben, dann „Jetzt erneut versuchen“.",
@@ -124,7 +126,8 @@
       "onboarding": "Fortsetzen, sobald das Onboarding des Mandanten abgeschlossen ist.",
       "accessMissing": "Schließen Sie die einmalige Einrichtung auf der Verbindungsseite ab (z. B. Webdienste veröffentlichen oder Zustimmung erteilen) und wählen Sie dann Erneut versuchen.",
       "accessExpired": "Öffnen Sie die Verbindung und wählen Sie Erneuern; die IT des Mandanten muss dies eventuell bestätigen.",
-      "accessSoon": "Öffnen Sie die Verbindung und wählen Sie Erneuern, bevor der Zugang abläuft."
+      "accessSoon": "Öffnen Sie die Verbindung und wählen Sie Erneuern, bevor der Zugang abläuft.",
+      "failedRecords": "Öffnen Sie die fehlgeschlagenen Datensätze, wenden Sie je Grund die vorgeschlagene Lösung an und nutzen Sie Wiederholen."
     },
     "retry": "Jetzt erneut versuchen",
     "resume": "Fortsetzen",
@@ -145,7 +148,9 @@
     "sys": {
       "bank": "Kontoauszüge",
       "sef": "SEF-E-Rechnungen"
-    }
+    },
+    "kWaiting": "Wartende fehlgeschlagene Datensätze",
+    "failedGo": "Fehlgeschlagene Datensätze öffnen"
   },
   "log": {
     "title": "System-Protokoll",
@@ -187,7 +192,15 @@
     "teamChanged": "Team geändert",
     "packageChanged": "Paket geändert",
     "brandChanged": "Markenauftritt geändert",
-    "brandReset": "Markenauftritt zurückgesetzt"
+    "brandReset": "Markenauftritt zurückgesetzt",
+    "replayed": "Wiederholt",
+    "replayFailed": "Wiederholung fehlgeschlagen",
+    "fixApplied": "Lösung angewendet",
+    "outageOn": "SEF-Ausfall an",
+    "outageOff": "SEF-Ausfall aus",
+    "fbQueued": "Eingereiht (Ausweichlösung)",
+    "fbSent": "Warteschlange gesendet (Ausweichlösung)",
+    "fallback": "Ausweichlösung"
   },
   "org": {
     "title": "Organigramm",
@@ -408,5 +421,38 @@
       "from": "Von",
       "mailBody": "Sehr geehrte Damen und Herren, die Rechnung 2026-0412 ist noch offen …"
     }
+  },
+  "failed": {
+    "title": "Fehlgeschlagene Datensätze",
+    "lead": "Jeder Datensatz, der aus dem System eines Mandanten nicht importiert wurde: warum, wie er behoben wird und Wiederholen. Nichts geht still verloren: Er wartet hier, bis eine Person die Ursache behoben hat.",
+    "kWaiting": "Wartende Datensätze",
+    "kReasons": "Offene Gründe",
+    "kReplayed": "Wiederholte Gründe",
+    "stWaiting": "Wartet",
+    "stReplayed": "Wiederholt",
+    "waitingLine_one": "{{count}} Datensatz konnte nicht importiert werden und wartet auf eine Lösung.",
+    "waitingLine_other": "{{count}} Datensätze konnten nicht importiert werden und warten auf eine Lösung.",
+    "line": {
+      "replayed_one": "wiederholt, {{count}} Datensatz importiert",
+      "replayed_other": "wiederholt, {{count}} Datensätze importiert",
+      "replayFailed_one": "Wiederholung fehlgeschlagen, {{count}} Datensatz wartet noch",
+      "replayFailed_other": "Wiederholung fehlgeschlagen, {{count}} Datensätze warten noch",
+      "fixApplied_one": "Lösung angewendet (simuliert)",
+      "fixApplied_other": "Lösung angewendet (simuliert)"
+    }
+  },
+  "outage": {
+    "title": "SEF-Ausfall",
+    "lead": "Für Vorführende: Schalten Sie ein simuliertes SEF-Wartungsfenster oder einen Ausfall ein. Der SEF-Bildschirm stellt dann ausgehende Rechnungen in eine Warteschlange, statt sie zu senden, und zeigt ein Banner. Nach dem Ausschalten wird die Warteschlange in Stapeln gesendet.",
+    "turnOn": "SEF-Ausfall starten",
+    "turnOff": "SEF-Ausfall beenden",
+    "on": "SEF-Ausfall: an",
+    "off": "SEF-Ausfall: aus",
+    "sim": "Simuliert: SEF wird nie erreicht.",
+    "saidOn": "SEF-Ausfall gestartet (simuliert). Ausgehende Rechnungen werden jetzt im SEF-Bildschirm eingereiht.",
+    "saidOff": "SEF-Ausfall beendet. Eingereihte Rechnungen können im SEF-Bildschirm gesendet werden.",
+    "queuedLine": "eingereiht, solange SEF ausfällt",
+    "sentLine_one": "{{count}} eingereihte Rechnung in {{batches}} Stapel gesendet",
+    "sentLine_other": "{{count}} eingereihte Rechnungen in {{batches}} Stapeln gesendet"
   }
 }

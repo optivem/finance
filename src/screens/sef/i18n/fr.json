@@ -146,7 +146,8 @@
     "posted": "Comptabilisée dans l'ERP",
     "sent": "Envoyée à SEF",
     "corrected": "Facture corrigée envoyée",
-    "credit": "Avoir envoyé"
+    "credit": "Avoir envoyé",
+    "queued": "En file d'attente"
   },
   "audit": {
     "sent": "Envoyée à SEF",
@@ -155,7 +156,8 @@
     "accepted": "Acceptée",
     "rejected": "Rejetée",
     "posted": "Comptabilisée dans l'ERP",
-    "undone": "Annulé"
+    "undone": "Annulé",
+    "queued": "En file d'attente"
   },
   "dirOut": "Émises",
   "dirIn": "Reçues",
@@ -305,5 +307,14 @@
       "Chaque entreprise doit pouvoir recevoir des factures électroniques ; leur émission devient obligatoire plus tard, après une période de transition.",
       "Un PDF seul n'est plus une facture électronique ; seuls les formats structurés comptent."
     ]
-  }
+  },
+  "outageBanner_one": "SEF n'est pas disponible (panne simulée). Les nouvelles factures sont mises en file d'attente au lieu d'être envoyées ; {{count}} facture attend dans la file.",
+  "outageBanner_other": "SEF n'est pas disponible (panne simulée). Les nouvelles factures sont mises en file d'attente au lieu d'être envoyées ; {{count}} factures attendent dans la file.",
+  "queueBanner_one": "SEF est de retour. {{count}} facture attend dans la file et est envoyée en {{batches}} lot (la limite de requêtes de la démo est de {{size}} factures).",
+  "queueBanner_other": "SEF est de retour. {{count}} factures attendent dans la file et sont envoyées en {{batches}} lots (la limite de requêtes de la démo est de {{size}} factures).",
+  "sendQueue_one": "Envoyer {{count}} facture en attente",
+  "sendQueue_other": "Envoyer {{count}} factures en attente",
+  "queueSim": "Simulé : rien n'est envoyé à SEF.",
+  "queuedTag": "En file d'attente : envoyée quand SEF est de retour",
+  "queueBtn": "Mettre en file pour SEF"
 }

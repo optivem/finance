@@ -323,5 +323,68 @@
   "logLead": "Svako čuvanje, provera, uvoz, obnova i oznaka za ovu vezu; vidi se i u sistemskom dnevniku na stranici administracije.",
   "logEmpty": "Još ništa nije promenjeno.",
   "notFound": "Veza nije pronađena",
-  "notFoundLead": "Za [1] ne postoji klijent ili sistem. Otvorite katalog i izaberite jedan."
+  "notFoundLead": "Za [1] ne postoji klijent ili sistem. Otvorite katalog i izaberite jedan.",
+  "fail": {
+    "none": "Ovde nema neuspelih zapisa. Sve što je uvezeno bilo je u redu.",
+    "empty": "prazno",
+    "what": "Šta nije uspelo",
+    "fix": "Predloženo rešenje",
+    "kind": {
+      "account": "Nepoznat konto",
+      "vat": "Nepoznata šifra PDV-a",
+      "payType": "Nepoznata vrsta plaćanja",
+      "supplier": "Nepoznat dobavljač",
+      "bankFormat": "Nepoznat format stavke izvoda",
+      "excelDate": "Excel red sa pogrešnim datumom"
+    },
+    "reason": {
+      "account": "U [1] konto [4] nije preslikan ni na jedan naš konto, pa knjiženja koja ga koriste nisu uvezena.",
+      "vat": "U [1] šifra PDV-a [4] nije preslikana ni na jednu našu šifru PDV-a, pa dokumenti koji je koriste nisu uvezeni.",
+      "payType": "U [1] vrsta plaćanja [4] (provizija banke) nije preslikana ni na jednu našu vrstu plaćanja, pa te stavke izvoda nisu uvezene.",
+      "supplier": "SEF faktura [1] dolazi od dobavljača sa PIB-om [2], koga nema na spisku dobavljača klijenta, pa nije mogla da se poveže sa dobavljačem.",
+      "bankFormat": "U [1] datum glasi [2], a izvodi ove banke koriste oblik [3], pa se stavka nije mogla pročitati.",
+      "excelDate": "U [1] datum je [2], što nije pravi datum (očekuje se datum poput [3]), pa red nije uvezen.",
+      "excelDateEmpty": "U [1] datum je prazan (očekuje se datum poput [3]), pa red nije uvezen."
+    },
+    "fixes": {
+      "account": "Preslikajte šifru [4] na jedan od naših konta u središtu za preslikavanje šifara, pa ponovite uvoz. Ništa se ne knjiži dok osoba ne potvrdi preslikavanje.",
+      "vat": "Preslikajte šifru [4] na jednu od naših šifara PDV-a u središtu za preslikavanje šifara, pa ponovite uvoz. Pogrešna šifra bi završila u PDV prijavi, zato je proverite.",
+      "payType": "Preslikajte šifru [4] na jednu od naših vrsta plaćanja u središtu za preslikavanje šifara, pa ponovite uvoz.",
+      "supplier": "Otvorite dobavljača sa PIB-om [2] (proverite ga u registru privrednih subjekata), pa ponovite uvoz. Dobavljača nikada ne pogađajte.",
+      "bankFormat": "Prebacite parser ove banke na oblik [3] ili ispravite stavku u datoteci, pa ponovite uvoz.",
+      "excelDate": "Ispravite red u Excel datoteci (na primer na [3]) i ponovo je otpremite, pa ponovite uvoz."
+    },
+    "apply": {
+      "supplier": "Otvori dobavljača",
+      "bankFormat": "Koristi oblik datuma ove banke",
+      "excelDate": "Ispravi red"
+    },
+    "applySim": "Simulirano: ništa se ne menja u pravom sistemu.",
+    "openHub": "Otvori polje u središtu za preslikavanje šifara",
+    "mappedTag": "Preslikano",
+    "mappedLead": "Šifra je sada preslikana u središtu. Ponovite uvoz da se zapisi uvezu.",
+    "fixedTag": "Rešenje primenjeno",
+    "fixedLead": "Rešenje je primenjeno. Ponovite uvoz da se zapisi uvezu.",
+    "replay_one": "Ponovi uvoz {{count}} zapisa",
+    "replay_other": "Ponovi uvoz {{count}} zapisa",
+    "replaySim": "Simulirano: ništa se nigde ne šalje.",
+    "replayOk_one": "Ponovljeno: uvezen {{count}} zapis.",
+    "replayOk_other": "Ponovljeno: uvezeno zapisa: {{count}}.",
+    "replayFail": "Ponovni uvoz nije uspeo (pokušaj {{tries}}), ništa nije uvezeno:",
+    "stillMap": "Prvo preslikajte šifru [1], pa ponovite uvoz.",
+    "stillFix": "Prvo primenite predloženo rešenje, pa ponovite uvoz.",
+    "replayedAt_one": "Ponovljeno {{at}}: uvezen {{count}} zapis.",
+    "replayedAt_other": "Ponovljeno {{at}}: uvezeno zapisa: {{count}}.",
+    "count_one": "Zbog ovog razloga čeka {{count}} zapis.",
+    "count_other": "Zbog ovog razloga čeka zapisa: {{count}}.",
+    "stWaiting": "Čeka",
+    "stReplayed": "Ponovljeno",
+    "secTitle": "Neuspeli zapisi",
+    "secLead": "Zapisi ove veze koji nisu odgovarali. Nisu izgubljeni: svaki ovde čeka sa razlogom, predloženim rešenjem i ponovnim uvozom.",
+    "waiting_one": "Čeka {{count}} zapis",
+    "waiting_other": "Čeka zapisa: {{count}}",
+    "allClear": "Za ovu vezu ne čeka nijedan zapis.",
+    "adminLink": "Svi neuspeli zapisi (stranica administracije)",
+    "fixedFlash": "Rešenje je primenjeno (simulirano). Sada možete da ponovite uvoz."
+  }
 }

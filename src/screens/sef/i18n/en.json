@@ -146,7 +146,8 @@
     "posted": "Posted in the ERP",
     "sent": "Sent to SEF",
     "corrected": "Corrected invoice sent",
-    "credit": "Credit note sent"
+    "credit": "Credit note sent",
+    "queued": "Queued"
   },
   "audit": {
     "sent": "Sent to SEF",
@@ -155,7 +156,8 @@
     "accepted": "Accepted",
     "rejected": "Rejected",
     "posted": "Posted in the ERP",
-    "undone": "Undone"
+    "undone": "Undone",
+    "queued": "Queued"
   },
   "dirOut": "Outgoing",
   "dirIn": "Incoming",
@@ -305,5 +307,14 @@
       "Every business must be able to receive e-invoices; sending them becomes mandatory later, after a transition period.",
       "A PDF alone is no longer an e-invoice; only structured formats count."
     ]
-  }
+  },
+  "outageBanner_one": "SEF is not available (simulated outage). New invoices are queued instead of sent; {{count}} invoice is waiting in the queue.",
+  "outageBanner_other": "SEF is not available (simulated outage). New invoices are queued instead of sent; {{count}} invoices are waiting in the queue.",
+  "queueBanner_one": "SEF is back. {{count}} invoice waits in the queue and is sent in {{batches}} batch (the demo's request limit is {{size}} invoices).",
+  "queueBanner_other": "SEF is back. {{count}} invoices wait in the queue and are sent in {{batches}} batches (the demo's request limit is {{size}} invoices).",
+  "sendQueue_one": "Send {{count}} queued invoice",
+  "sendQueue_other": "Send {{count}} queued invoices",
+  "queueSim": "Simulated: nothing is sent to SEF.",
+  "queuedTag": "Queued: sent when SEF is back",
+  "queueBtn": "Queue for SEF"
 }

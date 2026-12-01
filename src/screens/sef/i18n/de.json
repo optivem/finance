@@ -146,7 +146,8 @@
     "posted": "Im ERP gebucht",
     "sent": "An SEF gesendet",
     "corrected": "Korrigierte Rechnung gesendet",
-    "credit": "Gutschrift gesendet"
+    "credit": "Gutschrift gesendet",
+    "queued": "Eingereiht"
   },
   "audit": {
     "sent": "An SEF gesendet",
@@ -155,7 +156,8 @@
     "accepted": "Angenommen",
     "rejected": "Abgelehnt",
     "posted": "Im ERP gebucht",
-    "undone": "Rückgängig gemacht"
+    "undone": "Rückgängig gemacht",
+    "queued": "Eingereiht"
   },
   "dirOut": "Ausgang",
   "dirIn": "Eingang",
@@ -305,5 +307,14 @@
       "Jedes Unternehmen muss E-Rechnungen empfangen können; der Versand wird nach einer Übergangszeit Pflicht.",
       "Ein PDF allein ist keine E-Rechnung mehr; nur strukturierte Formate zählen."
     ]
-  }
+  },
+  "outageBanner_one": "SEF ist nicht verfügbar (simulierter Ausfall). Neue Rechnungen werden eingereiht statt gesendet; {{count}} Rechnung wartet in der Warteschlange.",
+  "outageBanner_other": "SEF ist nicht verfügbar (simulierter Ausfall). Neue Rechnungen werden eingereiht statt gesendet; {{count}} Rechnungen warten in der Warteschlange.",
+  "queueBanner_one": "SEF ist wieder da. {{count}} Rechnung wartet in der Warteschlange und wird in {{batches}} Stapel gesendet (das Anfragelimit der Demo sind {{size}} Rechnungen).",
+  "queueBanner_other": "SEF ist wieder da. {{count}} Rechnungen warten in der Warteschlange und werden in {{batches}} Stapeln gesendet (das Anfragelimit der Demo sind {{size}} Rechnungen).",
+  "sendQueue_one": "{{count}} eingereihte Rechnung senden",
+  "sendQueue_other": "{{count}} eingereihte Rechnungen senden",
+  "queueSim": "Simuliert: Es wird nichts an SEF gesendet.",
+  "queuedTag": "Eingereiht: wird gesendet, sobald SEF wieder da ist",
+  "queueBtn": "Für SEF einreihen"
 }

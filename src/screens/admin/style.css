@@ -146,3 +146,8 @@
 .ad-br button.ad-mini:not(.ghost) { font: inherit; font-weight: 600; padding: 8px 16px; border: 1px solid var(--t-primary); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-primary); cursor: pointer; }
 .ad-br button.ad-mini.primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); }
 .ad-br button.ad-mini:disabled { opacity: .5; cursor: not-allowed; }
+
+/* SEF outage switch (#100) */
+.ad-outage { margin: 0 0 12px; }
+.ad-outage h3 { margin: 0 0 4px; }
+.ad-outage.on { border-color: var(--t-danger); background: var(--t-danger-bg); }
