@@ -19,6 +19,8 @@ import { ConfidenceChip } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { MONTH, REJECT_REASONS, STD_STATUSES, USER, WARN_DAYS, type EInvoiceSystem, type RejectReason, type StdStatus } from "./data";
 import { D, bindData, inRows, kpis, mappingOf, outRows, postKey, suggestedReason, systemOf, type Dec, type InRow, type LogRow, type OutRow } from "./logic";
+import { entityOf, resolve, useMappingBook, type UsedField } from "@/lib/mapping";
+import { MappingUsed } from "@/module-template/MappingUsed";
 import "./style.css";
 
 const NS = "sef"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -63,10 +65,21 @@ function Sef({ dto }: { dto: SefDto }) {
 
   // ---- Decisions (each one goes to the decision log) ----
   const now = () => new Date();
-  const sendOut = (r: OutRow) => put(r.inv.id, { action: "sent", at: now() }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "Draft", after: "Sent" }));
+  // #109: an outgoing e-invoice translates our VAT code to a SEF category and our customer to their PIB with the code mapping hub.
+  const book = useMappingBook();
+  const usedOf = (r: OutRow): UsedField[] => {
+    if (!book) return [];
+    const rate = Math.round((r.inv.vat / r.inv.net) * 100), vat = rate === 10 ? "OV10" : "OV20";
+    const cust = entityOf(book, r.inv.client)?.rows.find((x) => x.type === "customer" && x.name === r.inv.customer);
+    const out = [resolve(book, r.inv.client, "sef", "vat", vat)];
+    if (cust) out.push(resolve(book, r.inv.client, "sef", "customer", cust.code, cust.name));
+    return out;
+  };
+  const blocked = (r: OutRow) => !book || usedOf(r).some((f) => !f.sent);
+  const sendOut = (r: OutRow) => put(r.inv.id, { action: "sent", at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action: "sent", before: "Draft", after: "Sent" }));
   const fixOut = (r: OutRow) => {
     const action = r.inv.fix === "credit" ? "credit" : "corrected";
-    put(r.inv.id, { action, at: now() }, () => ({ at: now(), id: r.inv.id, action, before: r.code, after: action }));
+    put(r.inv.id, { action, at: now(), map: usedOf(r) }, () => ({ at: now(), id: r.inv.id, action, before: r.code, after: action }));
   };
   const undoOut = (r: OutRow) => drop(r.inv.id, (prev) => ({ at: now(), id: r.inv.id, action: "undone", before: prev?.action, after: r.inv.code }));
   const accept = (r: InRow) => put(r.inv.id, { action: "accepted", at: now() }, () => ({ at: now(), id: r.inv.id, action: "accepted", before: r.inv.code, after: "Approved" }));
@@ -188,13 +201,16 @@ function Sef({ dto }: { dto: SefDto }) {
                     </p>
                   )}
                   {r.inv.fix && <p className="small sef-fix"><b>{t(`fix.${r.inv.fix}.title`)}</b> {t(`fix.${r.inv.fix}.how`, { amount: money((r.inv.creditNet ?? 0) + (r.inv.creditVat ?? 0)) })}</p>}
+                  {(r.dec?.map || r.open) && (r.dec?.map ?? usedOf(r)).length > 0 && (
+                    <MappingUsed fields={r.dec?.map ?? usedOf(r)} target={systemOf(r.inv.system).name} client={cname(r.inv.client)} frozen={!!r.dec?.map} />
+                  )}
                   {done && <p className="small"><span className="tag approved">{t(`done.${r.dec!.action}`, { number: `${r.inv.number}-${r.dec!.action === "credit" ? "KO" : "K"}1` })}</span></p>}
                 </div>
                 <div className="ai-side">
                   {status(r.inv.system, r.code)}
                   <div className="ai-btns">
-                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} onClick={() => sendOut(r)}>{t("sendBtn")}</Button>}
-                    {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
+                    {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t("sendBtn")}</Button>}
+                    {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} disabled={blocked(r)} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
                     {r.dec && <Button variant="link" onClick={() => undoOut(r)}>{t("common:template.undo")}</Button>}
                   </div>
                 </div>

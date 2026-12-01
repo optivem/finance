@@ -183,5 +183,7 @@
   },
   "liveStatus": "État actuel",
   "liveNone": "pas encore connecté",
-  "configure": "Configurer la connexion"
+  "configure": "Configurer la connexion",
+  "mapHub": "Les correspondances sont conservées dans le hub des correspondances, partagé avec la configuration des connecteurs et chaque document que nous générons. Ci-dessous : les systèmes de ce client, filtrés depuis le hub. Confirmez les suggestions et comblez les manques là-bas.",
+  "mapSumHub": "{{ok}} établies, {{gap}} sans correspondance, {{waiting}} suggestions à confirmer dans le hub des correspondances."
 }

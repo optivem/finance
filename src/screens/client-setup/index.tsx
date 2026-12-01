@@ -11,7 +11,6 @@ import { StatusChip } from "@/screens/connectors/StatusChip";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
-import { ConfidenceChip } from "@/module-template/confidence";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading } from "@/module-template/ModulePage";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -21,9 +20,12 @@ import { useDecisionStore } from "@/module-template/useDecisions";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { FREQS, RATE_CHOICES, STANDARD, STEP_KEYS, USER, type Company, type Connector, type Freq, type Setup, type StdId, type StepKey } from "./data";
 import {
-  bindData, changesOf, chosen, D, defaultOf, familyOf, hasKind, mapRows, mappedTo, needsConfirm, nextTest, openRows, OVERRIDE_FIELDS, overrideCount,
+  bindData, changesOf, chosen, D, defaultOf, hasKind, nextTest, OVERRIDE_FIELDS, overrideCount,
   overrideOf, same, sectionOf, setupOf, systemDef, testsFailed, testsPassed, withOverride, type Change, type Extra, type LogRow, type OverrideField,
 } from "./logic";
+import { entityOf, hubLink, useMappingBook } from "@/lib/mapping";
+import { MappingSlice } from "@/screens/code-mapping/Slice";
+import { counts } from "@/screens/code-mapping/logic";
 import "./style.css";
 import { offersSystem } from "@/lib/packages";
 import { useAdminDecisions } from "@/lib/permissions";
@@ -45,7 +47,8 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
   const [flash, setFlash] = useState("");
   const [testing, setTesting] = useState<string | null>(null);
   const pickId = useId();
-  const pkgDecs = useAdminDecisions(); // #112: the package decides which connectors are offered
+  const pkgDecs = useAdminDecisions();
+  const book = useMappingBook(); // #109: the client's mappings live in the code mapping hub // #112: the package decides which connectors are offered
   // Live connector status from the shared store (#89), read-only (#116).
   const live = connViews((adm.state?.decisions ?? {}) as Record<string, unknown>, adm.data.connections);
   const liveOf = (sys: string) => live.find((v) => v.client === cur && schemaOf(v.system) === SCHEMA_OF_SETUP[sys]);
@@ -229,55 +232,24 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
     </>
   );
 
-  // ---- Step 3: mapping ----
-  const mapping = () => {
-    const rows = mapRows(draft);
-    const open = openRows(draft).length;
-    const setRow = (id: string, v: StdId) => edit("mapping", { ...draft.mapping, [id]: v });
-    return (
-      <>
-        <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
-        {picker}
-        <ResponsibleAiNote>{t("mapGuard")}</ResponsibleAiNote>
-        <KpiTiles items={[
-          { label: t("kAuto"), value: rows.filter((r) => !needsConfirm(r)).length, tone: "good" },
-          { label: t("kToConfirm"), value: <span data-kpi="open">{open}</span>, tone: open ? "warn" : "good" },
-        ]} />
-        <p className="muted small" data-template>{t("kTemplate")}: <b>{t(`family.${familyOf(draft)}`)}</b></p>
-        <div className="card">
-          <StackTable
-            className="cs-map"
-            columns={[
-              { label: t("mc.theirs"), role: "party" }, { label: t("mc.status"), role: "status" }, { label: t("mc.reason") },
-              { label: t("mc.ours"), role: "act" },
-            ]}
-            rows={rows.map((r) => {
-              const chosenStd = mappedTo(draft, r), person = draft.mapping[r.id];
-              const st = person ? (person === r.std ? "confirmed" : "changed") : needsConfirm(r) ? "open" : "auto";
-              return {
-                key: r.id,
-                cells: [
-                  <><span className="mono">{tx(r.theirs)}</span> <small className="muted">{tx(r.desc)}</small></>,
-                  <span className="cs-st" data-row={r.id} data-st={st}><span className={`tag ${st === "open" ? "warn" : st === "auto" ? "prog" : "approved"}`}>{t(`mst.${st}`)}</span> <ConfidenceChip value={r.conf} /></span>,
-                  <>{t(`reason.${r.why}`)} <small className="muted">({r.conf}%)</small></>,
-                  <div className="cs-mapact">
-                    <label className="sr-only" htmlFor={`cs-map-${r.id}`}>{t("mc.ours")}: {tx(r.theirs)}</label>
-                    <select id={`cs-map-${r.id}`} value={chosenStd} onChange={(e) => setRow(r.id, e.target.value as StdId)}>
-                      {STANDARD.map((s) => <option key={s.id} value={s.id}>{s.code} · {t(`std.${s.id}`)}</option>)}
-                    </select>
-                    {st === "open" && <Button className="cs-btn" data-confirm={r.id} onClick={() => setRow(r.id, chosenStd)}>{t("confirm")}</Button>}
-                  </div>,
-                ],
-              };
-            })}
-          />
-        </div>
-        {saveBar("mapping")}
-        {flashLine}
-        <StepActions />
-      </>
-    );
+  // ---- Step 3: mapping (#109: a filtered view of the code mapping hub, the one store of all mappings) ----
+  const hubTargets = (x: Setup) => chosen(x).map((c) => SCHEMA_OF_SETUP[c.id]).filter(Boolean);
+  const hubCounts = (x: Setup) => {
+    const e = book ? entityOf(book, cur) : undefined;
+    return book && e ? counts(book, { ...e, targets: e.targets.filter((tg) => hubTargets(x).includes(tg.id)) }) : { ok: 0, gap: 0, waiting: 0, rows: 0 };
   };
+  const mapping = () => (
+    <>
+      <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
+      {picker}
+      <ResponsibleAiNote>{t("mapGuard")}</ResponsibleAiNote>
+      <p className="small" data-hub-note>{t("mapHub")}</p>
+      <MappingSlice entity={cur} targets={hubTargets(draft)} />
+      {saveBar("mapping")}
+      {flashLine}
+      <StepActions />
+    </>
+  );
 
   // ---- Step 4: tax rules ----
   const valueText = (f: OverrideField, v: string) => (f === "rounding" ? t(`round.${v}`) : pct(v));
@@ -329,11 +301,11 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
   const summary = () => {
     const s = saved;
     const sys = chosen(s);
-    const open = openRows(s);
+    const hc = hubCounts(s);
     const failed = testsFailed(s), passed = testsPassed(s);
     const notSaved = STEP_KEYS.filter((k) => !s.saved.includes(k));
     const untested = sys.filter((x) => !s.tests[x.id]).length;
-    const ready = !notSaved.length && !open.length && !failed && !untested && sys.length > 0;
+    const ready = !notSaved.length && !hc.waiting && !failed && !untested && sys.length > 0;
     const sourceOf = (kinds: readonly string[]) => kinds.map((k) => {
       const have = sys.filter((x) => x.kind === k);
       return have.length ? have.map((x) => sysName(x.id)).join(", ") : t("byHand", { what: t(`kind.${k}`) });
@@ -389,8 +361,8 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
           </div>
           <div className="card" data-sum="mapping">
             <h3>{t("stepName.mapping")}</h3>
-            <p>{t("mapSum", { n: mapRows(s).length, family: t(`family.${familyOf(s)}`), open: open.length })}</p>
-            {open.length > 0 && <ul className="cs-plain">{open.map((r) => <li key={r.id}><span className="mono">{tx(r.theirs)}</span> → {STD_CODE[mappedTo(s, r)]}</li>)}</ul>}
+            <p>{t("mapSumHub", { ok: hc.ok, gap: hc.gap, waiting: hc.waiting })}</p>
+            <Link to={hubLink(cur)} data-hub-open>{t("code-mapping:openHub")} →</Link>
           </div>
           <div className="card" data-sum="tax">
             <h3>{t("stepName.tax")}</h3>

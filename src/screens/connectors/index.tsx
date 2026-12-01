@@ -21,6 +21,7 @@ import {
 } from "./logic";
 import { StatusChip } from "./StatusChip";
 import { GROUPS, SCHEDULES, type Schedule, type SystemSchema } from "./types";
+import { MappingSlice } from "@/screens/code-mapping/Slice";
 import "./style.css";
 
 type Both = [ConnectorsDto, AdminDto];
@@ -362,6 +363,9 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
             rows={schema.mapping.map((m) => ({ key: m.theirs, cells: [<code className="cn-id" lang="en">{m.theirs}</code>, t(`std.${m.ours}`), <span className="cn-id" lang="en">{m.sample}</span>] }))}
           />
         </section>
+
+        {/* #109: the code mapping of this client and system, filtered from the one hub. */}
+        <MappingSlice entity={client} targets={[schema.id]} />
 
         <section className="card" aria-labelledby="cn-h-run">
           <h2 id="cn-h-run">{t("secRun")}</h2>

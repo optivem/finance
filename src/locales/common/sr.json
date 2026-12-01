@@ -50,6 +50,7 @@
     "group-reporting": "Izveštavanje grupe",
     "firm-billing": "Vreme i naplata agencije",
     "erp-posting": "Knjiženje u ERP klijenta",
+    "code-mapping": "Preslikavanje šifara",
     "security": "Bezbednost i podaci",
     "bank-account-check": "Provera tekućeg računa dobavljača",
     "time-saved": "Kalkulator uštede vremena"
@@ -236,5 +237,43 @@
     "internal": "Nema spoljnog dokumenta: interno knjiženje (na primer obračun amortizacije ili rezultat godine).",
     "note": "Samo za čitanje. Simulirano: brojevi dokumenata su izmišljeni u formatu svakog sistema i nijedan sistem se ne poziva.",
     "row": "red {{n}} u fajlu {{file}}"
+  },
+  "mapping": {
+    "title": "Korišćeno preslikavanje",
+    "summary": "{{target}} · verzija preslikavanja {{v}} · polja: {{n}}",
+    "frozen": "Kako je napravljeno: verzija preslikavanja {{v}}, sačuvana uz dokument. Kasnije izmene u centru preslikavanja ga ne menjaju.",
+    "live": "Preslikavanje kakvo je sada (verzija {{v}}). Čuva se uz dokument kada se dokument napravi.",
+    "missingN": "Bez preslikavanja: {{n}}",
+    "notMapped": "nije preslikano",
+    "sentAs": "šalje se kao",
+    "cellV": "pravilo iz verzije {{v}}",
+    "rule": {
+      "seed": "podešeno sa klijentom",
+      "ai": "predlog veštačke inteligencije, {{conf}}%",
+      "person": "podesio/la {{by}}"
+    },
+    "type": {
+      "account": "Konto",
+      "vat": "Šifra PDV-a",
+      "costCentre": "Troškovno mesto",
+      "payType": "Vrsta plaćanja",
+      "wageType": "Vrsta zarade",
+      "customer": "Kupac",
+      "bankAccount": "Tekući račun"
+    },
+    "dir": {
+      "in": "Ulazno",
+      "out": "Izlazno",
+      "both": "U oba smera"
+    },
+    "target": {
+      "bank": "Banka",
+      "sef": "SEF",
+      "group": "Kontni plan grupe"
+    },
+    "missing": "Naša stavka ({{type}}) [1] kod klijenta [3] nema vrednost za [2]. Viđeno: nema preslikavanja. Očekuje se jedno od: [4].",
+    "missingAny": "Naša stavka ({{type}}) [1] kod klijenta [3] nema vrednost za [2]. Viđeno: nema preslikavanja. Očekuje se: šifra iz [2].",
+    "fix": "Preslikajte u centru preslikavanja",
+    "blocked": "Pravljenje dokumenta je blokirano dok svako polje ne bude preslikano."
   }
 }

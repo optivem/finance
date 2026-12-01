@@ -13,6 +13,7 @@ import type { ConnectorsDto } from "./contracts";
 import type { GroupDto } from "./contracts";
 import type { BillingDto } from "./contracts";
 import type { ErpDto } from "./contracts";
+import type { MappingHubDto } from "./contracts";
 import type { TimeSavedDto } from "./contracts";
 
 export class ApiError extends Error {
@@ -66,6 +67,7 @@ export const api = {
   groupReporting: stateful<GroupDto>("group-reporting"),
   firmBilling: stateful<BillingDto>("firm-billing"),
   erpPosting: stateful<ErpDto>("erp-posting"),
+  codeMapping: stateful<MappingHubDto>("code-mapping"),
   bankAccountCheck: stateful<BankAccountDto>("bank-account-check"),
   timeSaved: stateful<TimeSavedDto>("time-saved"),
   demo: {

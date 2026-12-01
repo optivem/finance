@@ -1,0 +1,24 @@
+/* Mapping used (#109): the panel on every generated document, field by field. Tokens only; a list, never a wide table. */
+.mu { border: 1px solid var(--t-border); border-radius: var(--t-radius-card); background: var(--t-surface); margin: 10px 0; min-width: 0; }
+.mu > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 44px; padding: 8px 12px; cursor: pointer; list-style-position: inside; }
+.mu > summary b { color: var(--t-ink); }
+.mu > summary .mu-sum { color: var(--t-ink-2); font-size: 13px; overflow-wrap: anywhere; }
+.mu-body { padding: 0 12px 12px; }
+.mu-note { margin: 0 0 8px; color: var(--t-muted); font-size: 13px; }
+.mu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mu-item { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 2px 12px; padding: 6px 0; border-top: 1px solid var(--t-border); font-size: 14px; }
+.mu-item:first-child { border-top: 0; }
+.mu-type { color: var(--t-muted); font-size: 13px; }
+.mu-pair { min-width: 0; overflow-wrap: anywhere; }
+.mu-pair code, .mu-code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.mu-arrow { color: var(--t-muted); padding: 0 4px; }
+.mu-rule { grid-column: 2; color: var(--t-muted); font-size: 12px; }
+.mu-item.mu-miss .mu-pair { color: var(--t-danger); }
+.mu-bad { color: var(--t-danger); font-weight: 600; }
+.mu-block { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--t-danger); background: var(--t-danger-bg); border-radius: 0 8px 8px 0; font-size: 14px; overflow-wrap: anywhere; }
+.mu-block a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; }
+.mu-name { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+@media (max-width: 480px) {
+  .mu-item { grid-template-columns: minmax(0, 1fr); }
+  .mu-rule { grid-column: 1; }
+}

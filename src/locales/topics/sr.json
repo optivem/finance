@@ -140,6 +140,11 @@
         "ai": "Predlaže na koje troškovno mesto klijenta preslikati naše troškovno mesto koje njegov sistem ne poznaje, sa obrazloženjem i pouzdanošću.",
         "gain": "Nema prekucavanja naloga u sistem klijenta, a odbijeno knjiženje (zatvoren period, nepoznato troškovno mesto) vraća se sa ispravkom umesto sa nizom poruka."
       },
+      "code-mapping": {
+        "does": "Jedno mesto po klijentu za to kako se svaka naša šifra (konta, šifre PDV-a, troškovna mesta, vrste plaćanja, vrste zarada, kupci, tekući računi) preslikava u šifru svakog sistema, u oba smera, šta još nije preslikano i u kojim dokumentima je svako preslikavanje korišćeno.",
+        "ai": "Predlaže preslikavanje za šifru viđenu pri uvozu, sa razlogom (isti naziv ili ranija upotreba) i pouzdanošću; čovek ga potvrđuje ili menja.",
+        "gain": "Nedostajuće preslikavanje zaustavlja dokument pre slanja, sa vezom ka jednoj ćeliji koju treba ispraviti, umesto odbijene e-fakture ili pogrešnog knjiženja."
+      },
       "security": {
         "does": "Objašnjava gde su podaci, ko šta vidi, kako se beleže izmene, kako se veštačka inteligencija drži pod kontrolom i kako se poštuju GDPR i srpski zakon.",
         "ai": "Nema: jednostavan opis kako je proizvod osmišljen.",
@@ -549,6 +554,22 @@
       "value": [
         "Ručno se nalozi prekucavaju u sistem svakog klijenta, a odbijeno knjiženje se otkrije danima kasnije. Ovde svaki nalog nosi svoj broj dokumenta ili razlog.",
         "Klijenti koji imaju samo Excel dobijaju datoteku za knjiženje; ništa se ne knjiži bez odobrenja."
+      ]
+    },
+    "code-mapping": {
+      "title": "Preslikavanje šifara",
+      "what": [
+        "Svaki sistem govori svojim šiframa: naš konto 2410 je u SAP-u klijenta konto glavne knjige 113100, datoteka banke navodi šifru plaćanja 221, SEF ima svoje kategorije PDV-a, a obračun zarada svoje šifre prijave.",
+        "Jedan centar pokazuje kako se svaka naša šifra preslikava u svaki sistem, šta još nije preslikano i šta puca ako preslikavanje nedostaje."
+      ],
+      "auto": [
+        "Softver: prevodi šifre pri uvozu (njihove u naše) i pri svakom dokumentu koji pravimo (naše u njihove) i na svakom dokumentu pokazuje koje je preslikavanje korišćeno.",
+        "AI: predlaže preslikavanje za nepoznatu šifru iz poslednjeg uvoza, sa razlogom i pouzdanošću.",
+        "Čovek: potvrđuje ili menja svaki predlog; svaka izmena se upisuje u dnevnik sa brojem zapisa koje ponovo preslikava."
+      ],
+      "value": [
+        "Nedostajuće preslikavanje blokira dokument uz viđenu i očekivanu vrednost i vezu ka ćeliji.",
+        "Stari dokument i dalje može da se objasni posle izmene preslikavanja: čuva verziju sa kojom je napravljen."
       ]
     },
     "security": {

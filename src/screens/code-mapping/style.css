@@ -1,0 +1,69 @@
+/* Code mapping hub (#109) only; shared page parts live in src/styles/template.css. `.cm-slice` is also shown by client setup and connectors. */
+.cm .cm-picker select { max-width: 100%; }
+.cm .cm-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.cm .cm-field { display: grid; gap: 4px; flex: 1 1 180px; min-width: 0; }
+.cm .cm-field label { font-size: 14px; font-weight: 600; }
+.cm .cm-field small { overflow-wrap: anywhere; }
+.cm select, .cm input:not([type="checkbox"]) { font: inherit; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.cm input[aria-invalid="true"] { border-color: var(--t-danger); }
+.cm .cm-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; flex: 1 1 180px; }
+.cm .cm-check input { width: 20px; height: 20px; }
+.cm .cm-wrap { padding: 0; overflow: hidden; }
+.cm .cm-scroll { overflow-x: auto; max-width: 100%; }
+.cm .cm-t { border-collapse: collapse; width: 100%; font-size: 14px; }
+.cm .cm-t th, .cm .cm-t td { border-bottom: 1px solid var(--t-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+.cm .cm-t thead th { position: sticky; top: 0; background: var(--t-surface); font-size: 13px; white-space: nowrap; }
+.cm .cm-t tbody th { min-width: 12rem; max-width: 18rem; font-weight: 400; overflow-wrap: anywhere; }
+.cm .cm-t td { min-width: 9rem; }
+.cm .cm-type { display: block; }
+.cm .cm-cell { display: block; width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cm .cm-cell:hover, .cm .cm-cell:focus-visible { border-color: var(--t-primary); background: var(--t-primary-subtle); }
+.cm .cm-cell.on { border-color: var(--t-primary); background: var(--t-primary-subtle); }
+.cm .cm-val { display: grid; gap: 2px; min-width: 0; }
+.cm .cm-codes { display: flex; flex-wrap: wrap; gap: 2px 8px; overflow-wrap: anywhere; }
+.cm .cm-code { min-width: 0; overflow-wrap: anywhere; }
+.cm .cm-code code, .cm code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; overflow-wrap: anywhere; }
+.cm .cm-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 12px; color: var(--t-muted); }
+.cm .cm-cards { display: grid; gap: 10px; }
+.cm .cm-card { min-width: 0; }
+.cm .cm-card h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.cm .cm-card > p { margin: 2px 0 6px; }
+.cm .cm-sys { margin: 0; display: grid; gap: 6px; }
+.cm .cm-sys > div { border-top: 1px solid var(--t-border); padding-top: 6px; }
+.cm .cm-sys dt { font-size: 13px; color: var(--t-muted); }
+.cm .cm-sys dd { margin: 0; }
+.cm .cm-editor { border: 2px solid var(--t-primary); scroll-margin-top: 80px; }
+.cm .cm-editor h3 { margin: 0 0 4px; }
+.cm .cm-edhead { margin: 0 0 8px; overflow-wrap: anywhere; }
+.cm .cm-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0 0 10px; font-size: 14px; }
+.cm .cm-dl > div { display: contents; }
+.cm .cm-dl dt { color: var(--t-muted); }
+.cm .cm-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.cm .cm-form { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.cm .cm-suggest { display: grid; gap: 6px; margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--t-info-bg); }
+.cm .cm-suggest p { margin: 0; }
+.cm .cm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cm .cm-btn { min-height: 44px; }
+.cm .cm-err { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--t-danger); background: var(--t-danger-bg); border-radius: 0 8px 8px 0; font-size: 14px; overflow-wrap: anywhere; }
+.cm .cm-warn { color: var(--t-warn); font-weight: 600; margin: 8px 0 0; }
+.cm .cm-flash { min-height: 1em; margin: 8px 0 0; color: var(--t-success); font-weight: 600; }
+.cm .cm-imp .ai-line { overflow-wrap: anywhere; }
+.cm .cm-imp p { margin: 4px 0; overflow-wrap: anywhere; }
+.cm .cm-sug { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.cm .cm-imp-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.cm .cm-imp-act select, .cm .cm-imp-act input { flex: 1 1 220px; width: auto; }
+.cm .cm-accts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin-bottom: 16px; }
+.cm .cm-acct h3 { margin: 0 0 6px; font-size: 16px; }
+.cm .cm-ok { color: var(--t-success); font-weight: 600; margin: 0; }
+.cm .cm-bad { color: var(--t-danger); font-weight: 600; margin: 0; }
+.cm .cm-checker #cm-acct-res { margin-top: 10px; }
+.cm-slice h3 { margin: 0 0 4px; }
+.cm-slice .cm-slice-sys { border-top: 1px solid var(--t-border); }
+.cm-slice .cm-slice-sys > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; }
+.cm-slice .cm-slice-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.cm-slice .cm-slice-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 4px 0; border-top: 1px dashed var(--t-border); overflow-wrap: anywhere; min-width: 0; }
+.cm-slice .cm-slice-list li > span { min-width: 0; }
+.cm-slice .cm-slice-v a { display: inline-flex; align-items: center; min-height: 40px; }
+.cm-slice code { font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.cm-slice .cm-hublink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.cm .cm-t tbody th { text-transform: none; letter-spacing: normal; font-size: 14px; color: var(--t-ink); }

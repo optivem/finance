@@ -183,5 +183,7 @@
   },
   "liveStatus": "Live status",
   "liveNone": "not connected yet",
-  "configure": "Configure connection"
+  "configure": "Configure connection",
+  "mapHub": "Mappings are kept in the code mapping hub, one store shared with the connector configuration and every document we generate. Below: this client's systems, filtered from the hub. Confirm suggestions and fill gaps there.",
+  "mapSumHub": "{{ok}} mapped, {{gap}} not mapped yet, {{waiting}} suggestions to confirm in the code mapping hub."
 }

@@ -19,14 +19,34 @@ import {
   IS_ROWS, bindData, company, currencyOf, fixKey, flows, groupView, isOf, kpis, pairs, pkgKey, pkgLines, ratesOf,
   reasonError, statusOf, unmapped, type Dec, type LogRow, type Pair, type PkgStatus,
 } from "./logic";
+import { cellKey, cellOf, isMapped, resolve, useMappingBook, type Book } from "@/lib/mapping";
+import type { MappingHubData } from "@/lib/contracts";
+import { MappingUsed } from "@/module-template/MappingUsed";
+import { SUBS as SUB_IDS } from "./data";
 import "./style.css";
+
+/** The package data with every subsidiary account's line as the hub maps it (a removed or unknown mapping = no line). */
+function withHub(d: GroupDto["data"], book: Book): GroupDto["data"] {
+  const chart = (book.data as unknown as MappingHubData).GROUP_CHART ?? {};
+  const lineOf = Object.fromEntries(Object.entries(chart).map(([line, th]) => [th.code, line]));
+  const ACCOUNTS = { ...d.ACCOUNTS };
+  for (const s of SUB_IDS) {
+    ACCOUNTS[s] = d.ACCOUNTS[s].map((a) => {
+      const c = cellOf(book, cellKey(`g-${s}`, "group", "account", a.code));
+      return { ...a, line: isMapped(c) && c!.dir !== "in" ? lineOf[c!.theirs[0].code] ?? "unmapped" : "unmapped" };
+    });
+  }
+  return { ...d, ACCOUNTS };
+}
 
 const NS = "group-reporting"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 /** Lines of the group chart that are not in the financial statements' line labels. */
 const OWN_LINES = new Set(["icRec", "icPay"]);
 
 function GroupReporting({ dto }: { dto: GroupDto }) {
-  bindData(dto.data);
+  // #109: each local account's group line comes from the code mapping hub (its column "group chart"); not loaded yet = the package's own.
+  const book = useMappingBook();
+  bindData(book ? withHub(dto.data, book) : dto.data);
   const { t } = useTranslation("group-reporting");
   const { locale, tx } = useTx();
   const { decisions: decs, log, decide: put, undo: drop } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.groupReporting.save });
@@ -174,6 +194,10 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
             <span aria-hidden="true">{miss.length ? "✗" : "✓"}</span>{" "}
             {miss.length ? t("mapMissing", { n: miss.length, total: n }) : t("mapOk", { total: n })}
           </p>
+          {book && (
+            <MappingUsed target={t("common:mapping.target.group")} client={coName(cur)} nameOf={(_f, th) => th.name}
+              fields={dto.data.ACCOUNTS[cur].map((a) => resolve(book, `g-${cur}`, "group", "account", a.code, cur === "rs" ? a.name : undefined))} />
+          )}
           {pkgTable(cur)}
           <p className="muted small">{t("pkgNote")}</p>
           <div className="ai-btns gr-actions">

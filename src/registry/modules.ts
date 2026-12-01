@@ -30,6 +30,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "group-reporting", area: "close", help: true },
   { slug: "firm-billing", area: "ctrl", help: true },
   { slug: "erp-posting", area: "close", help: true },
+  { slug: "code-mapping", area: "ctrl", help: true },
   { slug: "security", area: "ctrl", help: false },
   { slug: "bank-account-check", area: "pay", help: true },
   { slug: "time-saved", area: "ctrl", help: false },

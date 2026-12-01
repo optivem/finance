@@ -50,6 +50,7 @@
     "group-reporting": "Group reporting",
     "firm-billing": "Firm time and billing",
     "erp-posting": "Posting to the client's ERP",
+    "code-mapping": "Code mapping",
     "security": "Security and data",
     "bank-account-check": "Supplier bank-account check",
     "time-saved": "Time saved calculator"
@@ -236,5 +237,43 @@
     "internal": "No outside document: an internal booking (for example a depreciation run or the year-end result).",
     "note": "Read-only. Simulated: document numbers are made up in each system's own format and no system is reached.",
     "row": "row {{n}} of {{file}}"
+  },
+  "mapping": {
+    "title": "Mapping used",
+    "summary": "{{target}} · mapping version {{v}} · {{n}} fields",
+    "frozen": "As generated: mapping version {{v}}, kept with the document. Later changes in the hub do not change it.",
+    "live": "The mapping as it stands (version {{v}}). It is kept with the document when it is generated.",
+    "missingN": "{{n}} not mapped",
+    "notMapped": "not mapped",
+    "sentAs": "sent as",
+    "cellV": "rule of version {{v}}",
+    "rule": {
+      "seed": "set up with the client",
+      "ai": "AI suggestion, {{conf}}%",
+      "person": "set by {{by}}"
+    },
+    "type": {
+      "account": "Account",
+      "vat": "VAT code",
+      "costCentre": "Cost centre",
+      "payType": "Payment type",
+      "wageType": "Wage type",
+      "customer": "Customer",
+      "bankAccount": "Bank account"
+    },
+    "dir": {
+      "in": "Inbound",
+      "out": "Outbound",
+      "both": "Both ways"
+    },
+    "target": {
+      "bank": "Bank",
+      "sef": "SEF",
+      "group": "Group chart"
+    },
+    "missing": "Our {{type}} [1] for [3] has no [2] value. Seen: no mapping. Expected one of: [4].",
+    "missingAny": "Our {{type}} [1] for [3] has no [2] value. Seen: no mapping. Expected: a code of [2].",
+    "fix": "Map it in the code mapping hub",
+    "blocked": "Generation is blocked until every field is mapped."
   }
 }

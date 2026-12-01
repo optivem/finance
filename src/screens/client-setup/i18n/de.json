@@ -183,5 +183,7 @@
   },
   "liveStatus": "Aktueller Status",
   "liveNone": "noch nicht verbunden",
-  "configure": "Verbindung konfigurieren"
+  "configure": "Verbindung konfigurieren",
+  "mapHub": "Zuordnungen liegen im Zuordnungs-Hub, einem Speicher für die Verbindungskonfiguration und jedes Dokument, das wir erzeugen. Unten: die Systeme dieses Mandanten, aus dem Hub gefiltert. Vorschläge bestätigen und Lücken füllen Sie dort.",
+  "mapSumHub": "{{ok}} zugeordnet, {{gap}} noch nicht zugeordnet, {{waiting}} Vorschläge im Zuordnungs-Hub zu bestätigen."
 }

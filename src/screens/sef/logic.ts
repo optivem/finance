@@ -23,7 +23,8 @@ export const daysLeft = (inv: Incoming, on = TODAY) => Math.round((utc(deadlineO
 
 // ---- Decisions: a person sends, fixes, accepts, rejects or posts; every change is logged ----
 export type Action = "sent" | "corrected" | "credit" | "accepted" | "rejected" | "posted";
-export interface Dec { action: Action; at: Date; reason?: RejectReason }
+/** `map` (#109): the mapping an outgoing document was generated with (VAT code -> SEF category, customer -> PIB). */
+export interface Dec { action: Action; at: Date; reason?: RejectReason; map?: import("@/lib/mapping").UsedField[] }
 export type Decs = Record<string, Dec>;
 export interface LogRow { at: Date; id: string; action: Action | "undone"; before?: string; after?: string; reason?: RejectReason }
 

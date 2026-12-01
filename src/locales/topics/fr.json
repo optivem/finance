@@ -140,6 +140,11 @@
         "ai": "Suggère à quel centre de coûts du client faire correspondre l'un des nôtres qu'il ne connaît pas, avec son motif et sa confiance.",
         "gain": "Plus de ressaisie des écritures dans le système du client, et une écriture refusée (période clôturée, centre de coûts inconnu) revient avec une correction plutôt qu'un fil d'e-mails."
       },
+      "code-mapping": {
+        "does": "Un seul endroit par client pour voir comment chacun de nos codes (comptes, codes TVA, centres de coûts, types de paiement, éléments de paie, clients, comptes bancaires) correspond au code de chaque système, dans les deux sens, ce qui manque encore et quels documents ont utilisé chaque correspondance.",
+        "ai": "Propose une correspondance pour un code vu lors d'un import, avec sa raison (nom identique ou historique d'utilisation) et sa confiance ; une personne la confirme ou la modifie.",
+        "gain": "Une correspondance manquante arrête un document avant son envoi, avec un lien vers la cellule à corriger, au lieu d'une facture électronique rejetée ou d'une écriture erronée."
+      },
       "security": {
         "does": "Explique où se trouvent les données, qui voit quoi, comment les modifications sont journalisées, comment l'IA est encadrée et comment le RGPD et le droit serbe sont respectés.",
         "ai": "Aucune : une description simple de la conception du produit.",
@@ -549,6 +554,22 @@
       "value": [
         "À la main, les écritures sont ressaisies dans chaque système client, et un refus se découvre des jours plus tard. Ici, chaque écriture porte son numéro de pièce ou son motif.",
         "Les clients sur Excel reçoivent un fichier d'écritures ; rien n'est comptabilisé sans approbation."
+      ]
+    },
+    "code-mapping": {
+      "title": "Correspondance des codes",
+      "what": [
+        "Chaque système parle ses propres codes : notre compte 2410 est le compte général 113100 dans le SAP du client, le fichier bancaire indique le code de paiement 221, SEF a ses propres catégories de TVA et la paie ses propres codes de déclaration.",
+        "Un hub montre comment chacun de nos codes correspond à chaque système, ce qui manque encore et ce qui casse si une correspondance manque."
+      ],
+      "auto": [
+        "Logiciel : traduit les codes à l'import (les leurs vers les nôtres) et à chaque document généré (les nôtres vers les leurs), et montre sur chaque document la correspondance utilisée.",
+        "IA : propose une correspondance pour un code inconnu du dernier import, avec sa raison et sa confiance.",
+        "Personne : confirme ou modifie chaque suggestion ; chaque changement est journalisé avec les enregistrements qu'il réaffecte."
+      ],
+      "value": [
+        "Une correspondance manquante bloque le document avec la valeur constatée, la valeur attendue et un lien vers la cellule.",
+        "Un ancien document reste explicable après un changement de correspondance : il garde la version avec laquelle il a été généré."
       ]
     },
     "security": {

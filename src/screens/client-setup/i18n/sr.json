@@ -187,5 +187,7 @@
   },
   "liveStatus": "Trenutno stanje",
   "liveNone": "još nije povezano",
-  "configure": "Podesi vezu"
+  "configure": "Podesi vezu",
+  "mapHub": "Preslikavanja se čuvaju u centru preslikavanja, jednom mestu za podešavanje veza i svaki dokument koji pravimo. Ispod: sistemi ovog klijenta, izdvojeni iz centra. Predloge potvrđujete i praznine popunjavate tamo.",
+  "mapSumHub": "Preslikano {{ok}}, još nije preslikano {{gap}}, predloga za potvrdu u centru preslikavanja {{waiting}}."
 }

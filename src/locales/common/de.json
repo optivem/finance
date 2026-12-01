@@ -50,6 +50,7 @@
     "group-reporting": "Konzernreporting",
     "firm-billing": "Zeit und Abrechnung der Kanzlei",
     "erp-posting": "Buchen im ERP des Mandanten",
+    "code-mapping": "Code-Zuordnung",
     "security": "Sicherheit und Daten",
     "bank-account-check": "Prüfung der Lieferanten-Bankverbindung",
     "time-saved": "Rechner für eingesparte Zeit"
@@ -236,5 +237,43 @@
     "internal": "Kein externer Beleg: eine interne Buchung (zum Beispiel ein Abschreibungslauf oder das Jahresergebnis).",
     "note": "Nur zur Ansicht. Simuliert: Belegnummern sind im Format des jeweiligen Systems erfunden, kein System wird aufgerufen.",
     "row": "Zeile {{n}} in {{file}}"
+  },
+  "mapping": {
+    "title": "Verwendete Zuordnung",
+    "summary": "{{target}} · Zuordnungsversion {{v}} · {{n}} Felder",
+    "frozen": "Wie erzeugt: Zuordnungsversion {{v}}, mit dem Dokument gespeichert. Spätere Änderungen im Zuordnungs-Hub ändern es nicht.",
+    "live": "Die Zuordnung, wie sie jetzt gilt (Version {{v}}). Sie wird beim Erzeugen mit dem Dokument gespeichert.",
+    "missingN": "{{n}} nicht zugeordnet",
+    "notMapped": "nicht zugeordnet",
+    "sentAs": "gesendet als",
+    "cellV": "Regel aus Version {{v}}",
+    "rule": {
+      "seed": "mit dem Mandanten eingerichtet",
+      "ai": "KI-Vorschlag, {{conf}} %",
+      "person": "gesetzt von {{by}}"
+    },
+    "type": {
+      "account": "Konto",
+      "vat": "Steuerschlüssel",
+      "costCentre": "Kostenstelle",
+      "payType": "Zahlungsart",
+      "wageType": "Lohnart",
+      "customer": "Kunde",
+      "bankAccount": "Bankkonto"
+    },
+    "dir": {
+      "in": "Eingehend",
+      "out": "Ausgehend",
+      "both": "Beide Richtungen"
+    },
+    "target": {
+      "bank": "Bank",
+      "sef": "SEF",
+      "group": "Konzernkontenplan"
+    },
+    "missing": "Unser {{type}} [1] bei [3] hat keinen Wert für [2]. Gesehen: keine Zuordnung. Erwartet einer von: [4].",
+    "missingAny": "Unser {{type}} [1] bei [3] hat keinen Wert für [2]. Gesehen: keine Zuordnung. Erwartet: ein Code aus [2].",
+    "fix": "Im Zuordnungs-Hub zuordnen",
+    "blocked": "Das Erzeugen ist gesperrt, bis jedes Feld zugeordnet ist."
   }
 }

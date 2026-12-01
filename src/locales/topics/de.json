@@ -140,6 +140,11 @@
         "ai": "Schlägt vor, welcher Kostenstelle des Mandanten eine dort unbekannte Kostenstelle von uns zugeordnet wird, mit Begründung und Konfidenz.",
         "gain": "Kein Abtippen von Buchungen im System des Mandanten, und eine abgelehnte Buchung (geschlossene Periode, unbekannte Kostenstelle) kommt mit einer Korrektur zurück statt mit einer E-Mail-Kette."
       },
+      "code-mapping": {
+        "does": "Ein Ort pro Mandant dafür, wie jeder unserer Codes (Konten, Steuerschlüssel, Kostenstellen, Zahlungsarten, Lohnarten, Kunden, Bankkonten) dem Code jedes Systems in beiden Richtungen entspricht, was noch fehlt und welche Dokumente jede Zuordnung verwendet haben.",
+        "ai": "Schlägt für einen beim Import gesehenen Code eine Zuordnung vor, mit Begründung (Namensgleichheit oder bisherige Verwendung) und Sicherheit; ein Mensch bestätigt oder ändert sie.",
+        "gain": "Eine fehlende Zuordnung hält ein Dokument auf, bevor es hinausgeht, mit einem Link auf die eine Zelle zum Korrigieren, statt einer abgelehnten E-Rechnung oder einer falschen Buchung."
+      },
       "security": {
         "does": "Erklärt, wo die Daten liegen, wer was sieht, wie Änderungen protokolliert werden, wie KI kontrolliert wird und wie DSGVO und serbisches Recht erfüllt werden.",
         "ai": "Keine: eine einfache Beschreibung, wie das Produkt konzipiert ist.",
@@ -549,6 +554,22 @@
       "value": [
         "Von Hand werden Buchungen in jedes Mandantensystem abgetippt, und eine abgelehnte Buchung fällt Tage später auf. Hier trägt jede Buchung ihre Belegnummer oder ihren Grund.",
         "Mandanten nur mit Excel erhalten stattdessen eine Buchungsdatei; nichts wird ohne Freigabe gebucht."
+      ]
+    },
+    "code-mapping": {
+      "title": "Code-Zuordnung",
+      "what": [
+        "Jedes System spricht seine eigenen Codes: unser Konto 2410 ist im SAP des Mandanten das Sachkonto 113100, die Bankdatei nennt den Zahlungscode 221, SEF hat eigene Steuerkategorien und die Lohnabrechnung eigene Meldecodes.",
+        "Ein Hub zeigt, wie jeder unserer Codes jedem System entspricht, was noch fehlt und was bricht, wenn eine Zuordnung fehlt."
+      ],
+      "auto": [
+        "Software: übersetzt Codes beim Import (deren zu unseren) und bei jedem erzeugten Dokument (unsere zu deren) und zeigt auf jedem Dokument die verwendete Zuordnung.",
+        "KI: schlägt eine Zuordnung für einen unbekannten Code aus dem letzten Import vor, mit Begründung und Sicherheit.",
+        "Mensch: bestätigt oder ändert jeden Vorschlag; jede Änderung wird mit den neu zugeordneten Datensätzen protokolliert."
+      ],
+      "value": [
+        "Eine fehlende Zuordnung sperrt das Dokument mit dem gesehenen und dem erwarteten Wert und einem Link auf die Zelle.",
+        "Ein altes Dokument bleibt erklärbar, auch wenn sich die Zuordnung geändert hat: Es behält die Zuordnungsversion, mit der es erzeugt wurde."
       ]
     },
     "security": {

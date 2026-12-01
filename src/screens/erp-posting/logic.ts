@@ -43,6 +43,8 @@ export interface Dec {
   cc?: { ours: string; theirs: string };
   /** The client was asked to reopen the closed period. */
   asked?: boolean;
+  /** #109: the mapping used when it was posted or exported (kept, so the document can be explained after the mapping changes). */
+  map?: import("@/lib/mapping").UsedField[];
 }
 export type Decs = Record<string, Dec>;
 export type LogAction = "approved" | "rejected" | "refused" | "posted" | "failed" | "mapped" | "moved" | "asked" | "exported" | "undone";
@@ -71,17 +73,25 @@ export interface PostingLine { konto: string; kontoName: string; gl: Theirs | nu
 /** One field the posting maps from our code to theirs: an account or a cost centre. */
 export interface MapField { kind: "account" | "costCentre"; ours: string; oursName: string; theirs: string | null; theirsName: string | null; fixed: boolean }
 
+// ---- #109: the code mapping hub is the one store of these maps; GL_MAP / CC_MAP are its seed ----
+/** The hub's outbound value for one of our codes: a code, null (removed there: not mapped), or undefined (hub not loaded: the seed). */
+export type HubLookup = (client: ClientId, type: "account" | "costCentre", ours: string) => Theirs | null | undefined;
+let HUB: HubLookup = () => undefined;
+export const bindHub = (f: HubLookup) => { HUB = f; };
+const hubGl = (client: ClientId, konto: string): Theirs | null => { const h = HUB(client, "account", konto); return h === undefined ? D.GL_MAP[client][konto] ?? null : h; };
+const hubCc = (client: ClientId, ours: string): string | undefined => { const h = HUB(client, "costCentre", ours); return h === undefined ? D.CC_MAP[client]?.[ours] : h?.code; };
+
 export function ccOf(client: ClientId, ours: string, d: Dec): CcMap {
   const list = D.THEIR_CC[client];
   const over = d.cc?.ours === ours ? d.cc.theirs : undefined;
-  const fixed = !!over && D.CC_MAP[client]?.[ours] !== over;
-  const theirs = over ?? D.CC_MAP[client]?.[ours] ?? ours;
+  const fixed = !!over && hubCc(client, ours) !== over;
+  const theirs = over ?? hubCc(client, ours) ?? ours;
   const hit = list?.find((c) => c.code === theirs) ?? null;
   return { ours, oursName: D.OUR_CC[client]?.[ours] ?? ours, theirs, theirsName: hit?.name ?? null, known: !list || !!hit, fixed };
 }
 export function linesOf(e: Entry, d: Dec): PostingLine[] {
   return e.lines.map((l) => ({
-    konto: l.konto, kontoName: D.KONTO[l.konto] ?? l.konto, gl: D.GL_MAP[e.client][l.konto] ?? null,
+    konto: l.konto, kontoName: D.KONTO[l.konto] ?? l.konto, gl: hubGl(e.client, l.konto),
     cc: l.cc ? ccOf(e.client, l.cc, d) : null,
     debit: l.side === "d" ? l.amount : 0, credit: l.side === "c" ? l.amount : 0,
   }));

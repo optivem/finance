@@ -50,6 +50,7 @@
     "group-reporting": "Reporting de groupe",
     "firm-billing": "Temps et facturation du cabinet",
     "erp-posting": "Comptabilisation dans l'ERP du client",
+    "code-mapping": "Correspondance des codes",
     "security": "Sécurité et données",
     "bank-account-check": "Contrôle du compte bancaire des fournisseurs",
     "time-saved": "Calculateur de temps gagné"
@@ -236,5 +237,43 @@
     "internal": "Aucun document externe : une écriture interne (par exemple un calcul d'amortissement ou le résultat de l'exercice).",
     "note": "Lecture seule. Simulé : les numéros de documents sont inventés au format de chaque système et aucun système n'est appelé.",
     "row": "ligne {{n}} de {{file}}"
+  },
+  "mapping": {
+    "title": "Correspondance utilisée",
+    "summary": "{{target}} · version de correspondance {{v}} · {{n}} champs",
+    "frozen": "Tel que généré : version de correspondance {{v}}, conservée avec le document. Les modifications ultérieures dans le hub ne le changent pas.",
+    "live": "La correspondance en vigueur (version {{v}}). Elle est conservée avec le document lors de sa génération.",
+    "missingN": "{{n}} sans correspondance",
+    "notMapped": "sans correspondance",
+    "sentAs": "envoyé comme",
+    "cellV": "règle de la version {{v}}",
+    "rule": {
+      "seed": "définie avec le client",
+      "ai": "suggestion de l'IA, {{conf}} %",
+      "person": "définie par {{by}}"
+    },
+    "type": {
+      "account": "Compte",
+      "vat": "Code TVA",
+      "costCentre": "Centre de coûts",
+      "payType": "Type de paiement",
+      "wageType": "Élément de paie",
+      "customer": "Client",
+      "bankAccount": "Compte bancaire"
+    },
+    "dir": {
+      "in": "Entrant",
+      "out": "Sortant",
+      "both": "Dans les deux sens"
+    },
+    "target": {
+      "bank": "Banque",
+      "sef": "SEF",
+      "group": "Plan de comptes du groupe"
+    },
+    "missing": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2]. Constaté : aucune correspondance. Attendu l'un de : [4].",
+    "missingAny": "Notre {{type}} [1] chez [3] n'a pas de valeur pour [2]. Constaté : aucune correspondance. Attendu : un code de [2].",
+    "fix": "Établir la correspondance dans le hub",
+    "blocked": "La génération est bloquée tant qu'un champ n'a pas de correspondance."
   }
 }

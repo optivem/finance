@@ -21,6 +21,8 @@ import {
   FIELDS, NET_CHANGE_PCT, REASON_MAX, REASON_MIN, bindData, empKey, inputProblem, lines as buildLines, parseNum, reasonProblem, runKey, statusOf, totals,
   type Dec, type Extra, type Field, type Flag, type InputProblem, type Line, type LogRow, type ReasonProblem, type RunStatus,
 } from "./logic";
+import { entityOf, missingOf, resolve, useMappingBook } from "@/lib/mapping";
+import { MappingUsed } from "@/module-template/MappingUsed";
 import "./style.css";
 
 const NS = "payroll"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -387,6 +389,14 @@ function Run({ dto }: { dto: PayrollDto }) {
     );
   };
 
+  // #109: our wage types are translated to the PPP-PD's income code with the code mapping hub.
+  const book = useMappingBook();
+  const pppFields = () => {
+    if (!book) return [];
+    const rows = entityOf(book, client)?.rows.filter((r) => r.type === "wageType") ?? [];
+    const used = rows.filter((r) => r.code === "REG" || ls.some((l) => (r.code === "BOL" ? l.i.sick : l.i.overtime) > 0));
+    return used.map((r) => resolve(book, client, "ppp-pd", "wageType", r.code, r.name));
+  };
   const outStep = ({ go }: StepNav) => {
     const sel = ls.find((l) => l.e.id === slipId) ?? ls[0];
     return (
@@ -416,7 +426,8 @@ function Run({ dto }: { dto: PayrollDto }) {
             <div className="card" data-ppp>
               <h3>{t("pppTitle", { form: pr.returnName })}</h3>
               <p className="small muted">{t("pppLead")}</p>
-              <dl className="pr-ppp">
+              {book && <MappingUsed fields={pppFields()} target={pr.returnName} client={cname(client)} />}
+              {(!book || missingOf(pppFields()).length > 0) ? null : <dl className="pr-ppp">
                 <div className="pr-row"><dt>{t("ppp.code")}</dt><dd className="mono">{pr.incomeCode}</dd></div>
                 <div className="pr-row"><dt>{t("ppp.period")}</dt><dd>{month}</dd></div>
                 <div className="pr-row"><dt>{t("ppp.due")}</dt><dd>{date(payday)}</dd></div>
@@ -426,7 +437,7 @@ function Run({ dto }: { dto: PayrollDto }) {
                   const split = (s === "pension" || s === "health" || s === "unemployment") ? t("ppp.split", { ee: num(T.ee[s]), er: num(T.er[s]) }) : "";
                   return <div key={s} className="pr-row" data-box={s}><dt lang={country.toLowerCase()}>{packText(pr.boxes[s])}</dt><dd>{v}{split && <small className="muted"> {split}</small>}</dd></div>;
                 })}
-              </dl>
+              </dl>}
             </div>
             <div className="card">
               <h3>{t("payTitle")}</h3>

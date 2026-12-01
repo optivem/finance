@@ -26,6 +26,8 @@ import { BOX_ORDER, SLOT, bindData, autoMin, avgReady, boxPct, calc, diffsOf, do
 import { Privacy } from "./Privacy";
 import { SourceTrail } from "@/module-template/SourceTrail";
 import { overridesOf } from "@/screens/client-setup/logic";
+import { missingOf, resolve, useMappingBook } from "@/lib/mapping";
+import { MappingUsed } from "@/module-template/MappingUsed";
 import "./style.css";
 
 const NS = "vat-readiness";
@@ -36,6 +38,9 @@ function Readiness({ dto }: { dto: VatDto }) {
   const { t } = useTranslation("vat-readiness");
   const { tx, locale } = useTx();
   const [sel, setSel] = useState<ClientId>("c1");
+  // #109: our VAT codes are translated to the POPDV boxes with the code mapping hub (Serbian return only).
+  const book = useMappingBook();
+  const popdvFields = () => (book ? ["OV20", "OV10", "RC20", "PV20", "PV10"].map((v) => resolve(book, sel, "popdv", "vat", v)) : []);
   const store = useDecisionStore<Decision, VatLog, VatExtra>({ saved: dto.state, save: api.vatReadiness.save }, { country: HOME_COUNTRY, rec: {} });
   const { decisions: dec, log, update } = store;
   const decide = (id: string, action: LogAction) => {
@@ -277,14 +282,15 @@ function Readiness({ dto }: { dto: VatDto }) {
           </div>
           <div className="card">
             <h3>{native(pack.vatReturn.detail)} · {t("popdv")}</h3>
-            <StackTable
+            {country === "RS" && book && <MappingUsed fields={popdvFields()} target={pack.vatReturn.detail} client={tx(clientById(sel).name)} />}
+            {country === "RS" && missingOf(popdvFields()).length > 0 ? null : <StackTable
               className="vr-boxes"
               columns={[{ label: `${t("box")} · ${t("descr")}`, role: "party" }, { label: t("base"), className: "num" }, { label: t("vat"), role: "amount", className: "num" }]}
               rows={BOX_ORDER.map((b) => {
                 const bx = pack.vatReturn.boxes[SLOT[b].slot];
                 return { key: b, cells: [<><strong className="mono vr-code">{bx.code}</strong> {t(b, { r: pctF(boxPct(rules, b)) })}<small className="vr-sub">{native(bx.label)}</small></>, money(now.b[b][0]), <>{money(now.b[b][1])}<SourceTrail figure={`vat:${b}`} amount={now.b[b][1]} label={`${bx.code} · ${t(b, { r: pctF(boxPct(rules, b)) })}`} client={sel} currency={cur} /></>] };
               })}
-            />
+            />}
           </div>
         </div>
         {rulesPanel(rules)}

@@ -140,6 +140,11 @@
         "ai": "Suggests which of the client's cost centres an unknown one of ours should map to, with its reason and confidence.",
         "gain": "No retyping of entries into the client's system, and a refused posting (closed period, unknown cost centre) comes back with a fix instead of an email thread."
       },
+      "code-mapping": {
+        "does": "One place per client for how each of our codes (konto, VAT codes, cost centres, payment types, wage types, customers, bank accounts) maps to each system's code, in both directions, what is not mapped yet and which documents used each mapping.",
+        "ai": "Suggests a mapping for a code seen in an import, with its reason (name match or usage history) and confidence; a person confirms or changes it.",
+        "gain": "A missing mapping stops a document before it goes out, with a link to the one cell to fix, instead of a rejected e-invoice or a wrong posting."
+      },
       "security": {
         "does": "Explains where the data is, who sees what, how changes are logged, how AI is kept under control and how GDPR and Serbian law are met.",
         "ai": "None: a plain description of how the product is designed.",
@@ -549,6 +554,22 @@
       "value": [
         "By hand, entries are retyped into each client's system, and a refused posting is found days later. Here every entry carries its document number or its reason.",
         "Clients with only Excel get a posting file instead; nothing is ever posted without an approval."
+      ]
+    },
+    "code-mapping": {
+      "title": "Code mapping",
+      "what": [
+        "Every system speaks its own codes: our konto 2410 is G/L 113100 in the client's SAP, the bank file says payment code 221, SEF has its own VAT categories and payroll its own return codes.",
+        "One hub shows how each of our codes maps to each system, what is not mapped yet and what breaks if a mapping is missing."
+      ],
+      "auto": [
+        "Software: translates codes when we import (theirs to ours) and whenever we generate a document (ours to theirs), and shows on every document which mapping it used.",
+        "AI: suggests a mapping for an unknown code from the last import, with its reason and confidence.",
+        "Person: confirms or changes every suggestion; every change is logged with the records it re-maps."
+      ],
+      "value": [
+        "A missing mapping blocks the document with what was seen and what was expected, and a link to the cell.",
+        "An old document can still be explained after the mapping changed: it keeps the mapping version it was made with."
       ]
     },
     "security": {

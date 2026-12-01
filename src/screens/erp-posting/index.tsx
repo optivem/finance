@@ -21,10 +21,12 @@ import { buildCsv, downloadCsv } from "@/lib/csv";
 import { matrixNow, useAdminDecisions, type PermRole } from "@/lib/permissions";
 import { FIRM_PEOPLE, FIRM_ROLES, actingWho, useSession, type FirmRole } from "@/lib/session";
 import { StatusChip } from "@/screens/connectors/StatusChip";
+import { cellKey, cellOf, resolve, schemaOfConn, useMappingBook, type UsedField } from "@/lib/mapping";
+import { MappingUsed } from "@/module-template/MappingUsed";
 import { MIN_REASON, type Entry } from "./data";
 import {
-  bindData, canApprove, canPost, decOf, dateOf, kpis, linesOf, moduleOf, periodOf, post, reasonError, targetOf, total, unknownCc,
-  type Check, type Dec, type LogRow, type Status, type Target,
+  bindData, bindHub, canApprove, canPost, decOf, dateOf, kpis, linesOf, moduleOf, periodOf, post, reasonError, targetOf, total, unknownCc,
+  mappingOf, type Check, type Dec, type LogRow, type Status, type Target,
 } from "./logic";
 import "./style.css";
 
@@ -65,6 +67,24 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     return <span>{text.split(/§(\d+)§/).map((part, i) => (i % 2 ? <span key={i} className="ep-name">{keep[names[Number(part)]] ?? ""}</span> : part))}</span>;
   };
   const target = (id: ClientId): Target => targetOf(id, adminDecs ?? undefined);
+  // #109: our konto and cost centres are translated with the code mapping hub (its column for the client's ERP or file).
+  const book = useMappingBook();
+  const hubTarget = (c: ClientId) => { const tg = target(c); return tg.conn ? schemaOfConn(tg.conn.system) : tg.file ? "excel" : null; };
+  bindHub((c, type, ours) => {
+    const tid = hubTarget(c);
+    if (!book || !tid) return undefined;
+    const cell = cellOf(book, cellKey(c, tid, type, ours));
+    return cell && cell.theirs.length && cell.dir !== "in" ? { code: cell.theirs[0].code, name: cell.theirs[0].name ?? cell.theirs[0].code } : null;
+  });
+  /** The fields the posting translates, as the hub resolves them now (a per-entry cost-centre fix shows as set by a person). */
+  const usedOf = (e: Entry, d: Dec): UsedField[] => {
+    const tid = hubTarget(e.client);
+    if (!book || !tid) return [];
+    return mappingOf(e, d).map((m) => {
+      const f = resolve(book, e.client, tid, m.kind, m.ours, m.oursName);
+      return m.fixed && m.theirs ? { ...f, sent: [{ code: m.theirs, ...(m.theirsName ? { name: m.theirsName } : {}) }], rule: "person" as const, by: d.by ?? person } : f;
+    });
+  };
   const sysName = (tg: Target) => tg.system ?? "Excel / CSV";
   const clientsWith = [...new Set(D.ENTRIES.map((e) => e.client))];
   const shown = (pred: (s: Status) => boolean) => D.ENTRIES.filter((e) => (client === "all" || e.client === client) && pred(decOf(e, decs).status));
@@ -109,6 +129,8 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     setRefusal(null);
     const d0 = pre?.dec ?? decOf(e, decs);
     const r = post(e, d0, target(e.client));
+    // The document keeps the mapping it was generated with.
+    if (r.next.status === "posted" || r.next.status === "exported") r.next = { ...r.next, map: usedOf(e, r.next) };
     apply(e, r.next, pre ? [pre.row, r.row] : [r.row]);
     return r;
   };
@@ -375,6 +397,14 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
       </div>
     );
   };
+  /** #109 "Mapping used": live while the entry waits, the saved fields once it was posted or exported. */
+  const mappingPanel = (e: Entry, d: Dec, tg: Target) => {
+    const frozen = (d.status === "posted" || d.status === "exported") && !!d.map;
+    const fields = frozen ? d.map! : usedOf(e, d);
+    return fields.length ? <MappingUsed fields={fields} target={sysName(tg)} client={cname(e.client)} frozen={frozen} /> : null;
+  };
+  /** A konto or cost centre without an outbound mapping blocks the posting (or the hub has not loaded yet). */
+  const blocked = (e: Entry, d: Dec) => !book || usedOf(e, d).some((f) => !f.sent);
   const postCard = (e: Entry) => {
     const d = decOf(e, decs), tg = target(e.client), conn = tg.conn;
     return (
@@ -386,14 +416,15 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
           </p>
         )}
         {linesTable(e, d, tg)}
+        {mappingPanel(e, d, tg)}
         {refusalLine(e)}
         {(d.status === "failed" || d.status === "asked") && failBox(e, d, tg)}
         {d.status === "approved" && (
           <>
             <div className="ai-btns ep-btns">
               {tg.system
-                ? <Button variant="ok" data-post={e.id} onClick={() => doPost(e)}>{tl("postTo", { system: tg.system })}</Button>
-                : <Button variant="ok" data-export={e.id} onClick={() => exportFile(e)}>{t("exportFile")}</Button>}
+                ? <Button variant="ok" data-post={e.id} disabled={blocked(e, d)} onClick={() => doPost(e)}>{tl("postTo", { system: tg.system })}</Button>
+                : <Button variant="ok" data-export={e.id} disabled={blocked(e, d)} onClick={() => exportFile(e)}>{t("exportFile")}</Button>}
             </div>
             <p className="small muted ep-sim">{tg.system ? tl("postSim", { system: tg.system }) : t("exportSim")}</p>
           </>
