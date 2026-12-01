@@ -124,6 +124,11 @@
         "does": "Un catalogue de tous les systèmes qu'un client peut connecter, et un formulaire de configuration par client et par système : ce qui est lu, à quelle fréquence, comment il s'authentifie et comment les champs correspondent à notre couche standard.",
         "ai": "Aucune : les formulaires, tests et imports sont des règles fixes et scénarisées.",
         "gain": "Connecter SAP ou Navision est un écran de configuration, pas un projet de développement."
+      },
+      "group-reporting": {
+        "does": "Un groupe inventé avec la mère en Autriche et des filiales en Serbie, en Croatie et en Hongrie : le mois de chaque filiale en EUR rattaché au plan du groupe, les soldes intragroupe rapprochés et une vue de tout le groupe.",
+        "ai": "Propose la cause probable de chaque écart intragroupe (change, décalage, facture manquante) et une correction, avec une confiance.",
+        "gain": "Liasses, rapprochement intragroupe et vue du groupe sur un seul écran au lieu de tableurs échangés entre pays."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -476,6 +481,22 @@
       "value": [
         "Une nouvelle connexion est un formulaire rempli en quelques minutes au lieu d'un projet informatique. L'expiration de chaque jeton est visible des semaines à l'avance.",
         "Les secrets ne sont jamais saisis ni affichés ici : ils restent dans le coffre du cabinet, et l'écran indique seulement s'il y en a un."
+      ]
+    },
+    "group-reporting": {
+      "title": "Reporting de groupe",
+      "what": [
+        "Beaucoup de clients d'un cabinet régional sont des groupes : une société mère avec des filiales dans plusieurs pays. Chaque filiale tient sa comptabilité localement, dans sa devise et son plan de comptes, et envoie chaque mois à la mère une liasse de reporting en EUR.",
+        "C'est important car la mère a besoin d'une vue de tout le groupe, et des soldes intragroupe qui ne concordent pas retardent chaque mois la clôture du groupe."
+      ],
+      "auto": [
+        "Logiciel : convertit chaque liasse en EUR aux cours de clôture et moyen, rattache les comptes locaux au plan du groupe, compare les soldes intragroupe et élimine les ventes intragroupe dans la vue du groupe.",
+        "IA : propose la cause probable de chaque écart intragroupe et une correction, avec une confiance.",
+        "Personne : vérifie et envoie chaque liasse, approuve ou refuse chaque correction ; chaque décision est journalisée."
+      ],
+      "value": [
+        "À la main, liasses et confirmations intragroupe circulent par e-mail pendant des jours. Ici, les écarts et leurs causes probables sont visibles tout de suite.",
+        "La vue du groupe est simplifiée pour la démo et signalée comme telle : seules les ventes intragroupe sont éliminées."
       ]
     }
   },

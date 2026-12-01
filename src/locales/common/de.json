@@ -46,7 +46,8 @@
     "financial-statements": "Finanzberichte",
     "document-intake": "Belegeingang",
     "payroll": "Lohnabrechnung",
-    "connectors": "Verbindungen"
+    "connectors": "Verbindungen",
+    "group-reporting": "Konzernreporting"
   },
   "clients": {
     "c1": {

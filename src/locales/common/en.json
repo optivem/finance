@@ -46,7 +46,8 @@
     "financial-statements": "Financial statements",
     "document-intake": "Document intake",
     "payroll": "Payroll",
-    "connectors": "Connections"
+    "connectors": "Connections",
+    "group-reporting": "Group reporting"
   },
   "clients": {
     "c1": {

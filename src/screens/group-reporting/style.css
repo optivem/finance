@@ -1,0 +1,71 @@
+/* Group reporting only; shared page parts live in src/styles/template.css. */
+
+/* Subsidiary switch: one button per package with its status */
+.gr .gr-subs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 0 0 16px; }
+.gr .gr-sub-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 44px; padding: 10px 14px; text-align: left; font: inherit; color: var(--t-ink); background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); cursor: pointer; min-width: 0; }
+.gr .gr-sub-btn strong { overflow-wrap: anywhere; }
+.gr .gr-sub-btn.on { border-color: var(--t-primary); box-shadow: inset 0 0 0 1px var(--t-primary); }
+.gr .gr-sub-btn:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+
+.gr .gr-pad { padding: 12px 18px; }
+.gr .gr-country { white-space: nowrap; }
+
+/* Tables scroll inside their card, the first column stays put */
+.gr .gr-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--t-border); border-radius: 8px; margin: 8px 0; }
+.gr .gr-scroll:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.gr .gr-t { min-width: 620px; }
+.gr .gr-t-rates { min-width: 420px; }
+.gr .gr-t th, .gr .gr-t td { padding: 6px 10px; }
+.gr .gr-t tbody th { text-align: left; font-weight: 400; border-bottom: 1px solid var(--t-border); text-transform: none; letter-spacing: 0; color: var(--t-ink); font-size: 14px; }
+.gr .gr-t th:first-child { position: sticky; left: 0; z-index: 1; background: var(--t-surface); min-width: 170px; max-width: 260px; box-shadow: 1px 0 0 var(--t-border); }
+.gr .gr-t td.num { white-space: nowrap; }
+.gr .gr-t thead th.num { text-align: right; white-space: nowrap; }
+.gr .gr-head th, .gr .gr-head th:first-child { background: var(--t-bg); font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; color: var(--t-muted); }
+.gr .gr-sub th, .gr .gr-sub td { font-weight: 600; }
+.gr .gr-total th, .gr .gr-total td { font-weight: 700; border-top: 2px solid var(--t-ink); }
+.gr .gr-ic th:first-child { box-shadow: inset 3px 0 0 var(--t-primary), 1px 0 0 var(--t-border); }
+.gr .gr-ictag { margin-left: 6px; }
+.gr .gr-elim { color: var(--t-danger); }
+.gr .gr-grp { font-weight: 700; }
+.gr .gr-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 5px; vertical-align: middle; background: var(--t-warn); }
+.gr .gr-dot.reviewed { background: var(--t-primary); }
+.gr .gr-dot.sent { background: var(--t-success); }
+
+.gr .gr-status { margin: 4px 0; }
+.gr .gr-check { font-weight: 600; margin: 6px 0; overflow-wrap: anywhere; }
+.gr .gr-check.ok { color: var(--t-success); }
+.gr .gr-check.bad { color: var(--t-warn); }
+.gr .gr-actions { justify-content: flex-start; }
+.gr .gr-sim { margin-top: 6px; }
+
+/* Intercompany pairs */
+.gr .gr-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+.gr .gr-side { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: var(--t-bg); border-radius: 8px; min-width: 0; overflow-wrap: anywhere; }
+.gr .gr-ok { color: var(--t-success); }
+.gr .gr-bad { color: var(--t-danger); }
+.gr .gr-ai { border-top: 1px solid var(--t-border); padding-top: 10px; }
+.gr .ai-main { min-width: 0; }
+.gr .ai-main p { margin: 4px 0; overflow-wrap: anywhere; }
+.gr .ai-side { width: 230px; }
+.gr .gr-l { display: block; font-size: 13px; color: var(--t-muted); margin-top: 6px; }
+.gr .gr-ta { width: 100%; font: inherit; color: var(--t-ink); background: var(--t-bg); border: 1px solid var(--t-border); border-radius: 8px; padding: 8px; margin: 4px 0 8px; resize: vertical; }
+.gr .gr-ta[aria-invalid="true"] { border-color: var(--t-danger); }
+
+/* Group view */
+.gr .gr-simplified { margin-bottom: 16px; }
+.gr .gr-simplified .rai { margin-top: 6px; }
+.gr .gr-legend { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 2px; }
+.gr .gr-flows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.gr .gr-flows li { border: 1px solid var(--t-border); border-radius: 8px; padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.gr .gr-flows p { margin: 4px 0 0; }
+.gr .gr-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 12px; margin: 6px 0 0; }
+.gr .gr-dl div { min-width: 0; }
+.gr .gr-dl dt { font-size: 12px; color: var(--t-muted); }
+.gr .gr-dl dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.gr .gr-exports { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 640px) {
+  .gr .ai-side { width: auto; }
+  .gr .gr-exports > button { flex: 1 1 100%; }
+  .gr .gr-t th:first-child { min-width: 140px; max-width: 180px; }
+}

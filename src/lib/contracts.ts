@@ -117,3 +117,6 @@ export type PayrollDto = ScreenDto<PayrollData, DecisionsState<import("@/screens
 /** Connector configuration (#93, #110): the system schemas (systems/*.ts); state = saved configurations, checklist ticks and the log. */
 export type ConnectorsData = DataOf<typeof import("@/screens/connectors/data")>;
 export type ConnectorsDto = ScreenDto<ConnectorsData, DecisionsState<import("@/screens/connectors/logic").Dec, import("@/screens/connectors/logic").LogRow>>;
+/** Group reporting (#104): the made-up group, its local accounts, demo FX rates and the intercompany pairs. */
+export type GroupData = DataOf<typeof import("@/screens/group-reporting/data")>;
+export type GroupDto = ScreenDto<GroupData, DecisionsState<import("@/screens/group-reporting/logic").Dec, import("@/screens/group-reporting/logic").LogRow>>;

@@ -1,0 +1,217 @@
+{
+  "appName": "Group reporting",
+  "steps": [
+    "Packages",
+    "Intercompany",
+    "Group view"
+  ],
+  "s1Title": "Reporting packages to the parent",
+  "s1Lead": "A made-up group: the parent in Austria, subsidiaries in Serbia, Croatia and Hungary. Each subsidiary keeps its books locally; its month is translated to EUR and mapped to the group chart. Review each package and send it to the parent.",
+  "s2Title": "Intercompany matching",
+  "s2Lead": "Receivables and payables between group companies are compared in EUR at the closing rate. For each difference the AI suggests the likely cause and a fix; you approve or reject it.",
+  "s3Title": "Group view",
+  "s3Lead": "Revenue, result and cash per company and for the whole group, with the intercompany sales of the month eliminated. A simplified consolidation for this demo.",
+  "kSent": "Packages sent to the parent",
+  "kCleared": "Intercompany pairs matched or fixed",
+  "kOpen": "Open differences",
+  "kRevenue": "Group revenue (November)",
+  "kResult": "Group result (November)",
+  "kCash": "Group cash (30 Nov)",
+  "money": "{{cur}} {{v}}",
+  "subsLabel": "Subsidiary",
+  "status": {
+    "draft": "Draft",
+    "reviewed": "Reviewed",
+    "sent": "Sent to parent"
+  },
+  "statusLabel": "Status",
+  "parent": "parent",
+  "ratesTitle": "Exchange rates used (demo values)",
+  "ratesLead": "Units of the local currency per 1 EUR, November 2026. Closing rate (30 Nov) for balances, average rate of the month for the income statement.",
+  "ratesNote": "Fixed demo rates, not the rates of any central bank. The currency of each company comes from its country pack.",
+  "cols": {
+    "company": "Company",
+    "currency": "Currency",
+    "closing": "Closing rate",
+    "average": "Average rate",
+    "account": "Local account",
+    "groupLine": "Group line",
+    "local": "Amount ({{cur}})",
+    "rate": "Rate",
+    "eur": "EUR",
+    "line": "Line",
+    "elim": "Elim.",
+    "group": "Group"
+  },
+  "section": {
+    "pl": "Income statement (average rate)",
+    "bs": "Balances (closing rate)"
+  },
+  "lines": {
+    "icRec": "Receivables from group companies",
+    "icPay": "Payables to group companies"
+  },
+  "icTag": "Group: {{co}}",
+  "pkgTable": "Package of {{co}}",
+  "pkgTitle": "Package: {{co}}",
+  "pkgLead": "{{country}}, {{city}} · books in {{cur}} · {{chart}} · November 2026",
+  "chart": {
+    "rs": "Serbian chart of accounts",
+    "hr": "Croatian chart of accounts",
+    "hu": "Hungarian chart of accounts"
+  },
+  "netRow": "Net result for the month",
+  "mapOk": "All {{total}} local accounts are mapped to the group chart.",
+  "mapMissing": "{{n}} of {{total}} local accounts are not mapped to the group chart.",
+  "pkgNote": "Account names as in the local books. Marked rows are with group companies and are matched under Intercompany.",
+  "markReviewed": "Mark as reviewed",
+  "sendParent": "Send to parent",
+  "sendSim": "Simulated: nothing is sent to the parent; the package is only marked as sent in this browser.",
+  "exportTitle": "Export (CSV)",
+  "exportLead": "The package of {{co}}: every local account with its group line, rate and EUR amount. UTF-8, separated by semicolons, opens in Excel.",
+  "exportGroupLead": "The group view per company with eliminations, and the package of the selected subsidiary. UTF-8, separated by semicolons.",
+  "csvPkg": "Package (CSV)",
+  "csvPkgOf": "Package {{co}} (CSV)",
+  "csvGroup": "Group view (CSV)",
+  "guard": "The software compares the balances; the AI only suggests a likely cause and a fix, with its reason and confidence. A person approves or rejects every fix, and every decision is logged.",
+  "what": {
+    "goods": "Goods",
+    "fee": "Management fee",
+    "services": "Services"
+  },
+  "side": {
+    "rec": "Receivable in the books of {{co}}",
+    "pay": "Payable in the books of {{co}}"
+  },
+  "atClosing": "at the closing rate",
+  "diffLabel": "Difference",
+  "tolerance": "Matched up to {{v}} (rounding)",
+  "matched": "Matched",
+  "fix": {
+    "open": "Difference open",
+    "accepted": "Fix approved",
+    "rejected": "Fix rejected"
+  },
+  "causeLabel": "Likely cause",
+  "causes": {
+    "fx": "Exchange rate",
+    "timing": "Timing",
+    "missing": "Missing invoice"
+  },
+  "basisLabel": "Reason",
+  "fixLabel": "Proposed fix",
+  "causeBy": "Cause suggested by AI",
+  "lowFlag": "Low confidence: ask the subsidiary before you approve the fix.",
+  "cause": {
+    "p1": {
+      "why": "Velkora d.o.o. booked the EUR 200,000 invoice at the rate of its date (117.00) and did not revalue it at the closing rate (117.20). The parent shows EUR 200,000; the difference is exactly the rate change on that amount.",
+      "fix": "Velkora d.o.o. revalues the EUR receivable at 30 November: debit 202, credit 663 positive exchange differences, RSD 40,000. The difference then closes."
+    },
+    "p3": {
+      "why": "Velkora Adria paid the EUR 10,000 management fee on 30 November (its bank statement); the money reached the parent's bank on 1 December. Same amount, different dates.",
+      "fix": "The parent records cash in transit at 30 November: debit cash in transit, credit 2320, EUR 10,000. Nothing changes at Velkora Adria."
+    },
+    "p4": {
+      "why": "The parent invoiced a EUR 15,000 management fee on 30 November; Velkora Hungária shows neither a payable nor a cost for it. Most likely the invoice was not received or not yet booked.",
+      "fix": "Velkora Hungária books the invoice in November: debit 5291 services from group companies, credit 4551, HUF 5,925,000 (EUR 15,000 at the closing rate 395.00). Ask its accountant to confirm receipt first."
+    }
+  },
+  "acceptFix": "Approve fix",
+  "reasonLabel": "Reason for rejecting",
+  "reasonErr": "The reason has {{len}} characters; at least {{min}} are needed.",
+  "rejectSave": "Reject fix",
+  "allClear": "Every difference has a decision",
+  "allClearText": "Each pair is matched or its fix is approved or rejected. A rejected fix leaves its difference under Open differences until the companies agree.",
+  "fixSim": "Simulated: an approved fix is noted for the subsidiary's accountant; nothing is posted in any ledger.",
+  "simpTitle": "Simplified consolidation",
+  "simp": [
+    "A simplified consolidation for this demo, not a full consolidation under IFRS or local law.",
+    "Only this month's intercompany sales and the matching costs are eliminated. Intercompany balances are matched in the Intercompany step, not eliminated here.",
+    "Not in this demo: unrealised profit in stock, the parent's investment against the subsidiaries' equity, minority interests and the translation reserve.",
+    "Income statement at the average rate, cash at the closing rate (fixed demo rates)."
+  ],
+  "draftWarn": "Not yet sent to the parent, figures still provisional: {{list}}.",
+  "gvTitle": "Income statement and cash by company",
+  "gvLead": "Whole euros, November 2026. The coloured dot next to each subsidiary shows its package status.",
+  "gvNote": "Elimination: minus the intercompany income in the seller's books and minus the intercompany costs in the buyer's books. Where the two differ, the difference stays in the group result until it is fixed.",
+  "elimTitle": "Eliminated intercompany sales",
+  "elimLead": "One line per flow between group companies this month, in EUR at the average rate.",
+  "flow": {
+    "sales": "Income eliminated",
+    "costs": "Costs eliminated",
+    "diff": "Left in the group result",
+    "missing": "The buyer has not booked the cost: the whole amount stays in the group result until the invoice is booked (see Intercompany).",
+    "missingFixed": "Fix approved under Intercompany: the buyer books the invoice in November. Until its package is sent again, the amount stays in the group result.",
+    "rates": "A small difference from the exchange rates: the two companies translate at different rates or dates.",
+    "equal": "Income and costs are equal: fully eliminated."
+  },
+  "pkgWord": "Package",
+  "fixWord": "Intercompany fix",
+  "auditLead": "Every package status change and every intercompany fix decision, newest first.",
+  "auditEmpty": "No decisions yet.",
+  "audit": {
+    "reviewed": "Package reviewed",
+    "sent": "Sent to parent",
+    "accepted": "Fix approved",
+    "rejected": "Fix rejected",
+    "undone": "Undone"
+  },
+  "help": {
+    "title": "How to use this: group reporting",
+    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      {
+        "t": "Review the packages",
+        "d": "Pick a subsidiary, check its local accounts translated to EUR and mapped to the group chart, mark it reviewed and send it to the parent."
+      },
+      {
+        "t": "Match intercompany",
+        "d": "See each receivable against the payable in the other company. For a difference, read the AI's likely cause and proposed fix, then approve or reject it."
+      },
+      {
+        "t": "Read the group view",
+        "d": "Revenue, result and cash per company and for the group, with the intercompany sales eliminated. Export the CSV and read the decision log."
+      }
+    ],
+    "cheat": [
+      [
+        "Closing rate",
+        "the rate at 30 November, for balances"
+      ],
+      [
+        "Average rate",
+        "the rate for the month, for the income statement"
+      ],
+      [
+        "Intercompany",
+        "a receivable or payable, a sale or a cost between two group companies"
+      ],
+      [
+        "Elimination",
+        "intercompany income and costs taken out of the group total"
+      ],
+      [
+        "Simplified",
+        "only intercompany sales are eliminated in this demo"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Is this a real group?",
+        "a": "No. The group, its companies, accounts and amounts are made up. The currencies come from the country packs; the exchange rates are fixed demo values."
+      },
+      {
+        "q": "Why do the two sides of a pair differ?",
+        "a": "Usually because of the exchange rate (one side not revalued), timing (money or an invoice on the way) or an invoice the other company has not booked."
+      },
+      {
+        "q": "Does approving a fix change the books?",
+        "a": "No. It is simulated: the fix is noted for the subsidiary's accountant and logged; nothing is posted."
+      },
+      {
+        "q": "Is the group view a full consolidation?",
+        "a": "No. It is labelled as simplified: only intercompany sales and costs of the month are eliminated."
+      }
+    ]
+  }
+}

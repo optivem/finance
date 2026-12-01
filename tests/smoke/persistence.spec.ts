@@ -66,6 +66,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.locator('button[data-accept]'); await reachStep(page, b); await b.first().click(); } },
   { slug: 'payroll', key: 'payroll', field: 'decisions', change: async (page) => {
     await page.locator('button[data-confirm]').first().click(); } }, // confirm the first open payroll check
+  { slug: 'group-reporting', key: 'group-reporting', field: 'decisions', change: async (page) => {
+    await page.locator('button[data-review]').first().click(); } }, // mark the first subsidiary package reviewed
 ];
 
 for (const m of modules) {

@@ -46,7 +46,8 @@
     "financial-statements": "Finansijski izveštaji",
     "document-intake": "Prijem dokumenata",
     "payroll": "Obračun zarada",
-    "connectors": "Veze sa sistemima"
+    "connectors": "Veze sa sistemima",
+    "group-reporting": "Izveštavanje grupe"
   },
   "clients": {
     "c1": {

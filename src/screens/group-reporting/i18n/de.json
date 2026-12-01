@@ -1,0 +1,217 @@
+{
+  "appName": "Konzernreporting",
+  "steps": [
+    "Reporting-Packages",
+    "Konzerninterne Salden",
+    "Konzernsicht"
+  ],
+  "s1Title": "Reporting-Packages an die Muttergesellschaft",
+  "s1Lead": "Ein erfundener Konzern: die Muttergesellschaft in Österreich, Tochtergesellschaften in Serbien, Kroatien und Ungarn. Jede Tochter bucht lokal; ihr Monat wird in EUR umgerechnet und dem Konzernkontenplan zugeordnet. Prüfen Sie jedes Package und senden Sie es an die Muttergesellschaft.",
+  "s2Title": "Abstimmung konzerninterner Salden",
+  "s2Lead": "Forderungen und Verbindlichkeiten zwischen Konzerngesellschaften werden in EUR zum Stichtagskurs verglichen. Für jede Differenz schlägt die KI eine wahrscheinliche Ursache und eine Korrektur vor; Sie genehmigen oder lehnen sie ab.",
+  "s3Title": "Konzernsicht",
+  "s3Lead": "Umsatz, Ergebnis und liquide Mittel je Gesellschaft und für den ganzen Konzern, mit Eliminierung der konzerninternen Umsätze des Monats. Eine vereinfachte Konsolidierung für diese Demo.",
+  "kSent": "Packages an die Mutter gesendet",
+  "kCleared": "Paare abgestimmt oder korrigiert",
+  "kOpen": "Offene Differenzen",
+  "kRevenue": "Konzernumsatz (November)",
+  "kResult": "Konzernergebnis (November)",
+  "kCash": "Liquide Mittel Konzern (30. Nov.)",
+  "money": "{{cur}} {{v}}",
+  "subsLabel": "Tochtergesellschaft",
+  "status": {
+    "draft": "Entwurf",
+    "reviewed": "Geprüft",
+    "sent": "An die Mutter gesendet"
+  },
+  "statusLabel": "Status",
+  "parent": "Muttergesellschaft",
+  "ratesTitle": "Verwendete Wechselkurse (Demowerte)",
+  "ratesLead": "Einheiten der Landeswährung je 1 EUR, November 2026. Stichtagskurs (30. Nov.) für Salden, Durchschnittskurs des Monats für die Gewinn- und Verlustrechnung.",
+  "ratesNote": "Feste Demokurse, nicht die Kurse einer Zentralbank. Die Währung jeder Gesellschaft stammt aus ihrem Länderpaket.",
+  "cols": {
+    "company": "Gesellschaft",
+    "currency": "Währung",
+    "closing": "Stichtagskurs",
+    "average": "Durchschnittskurs",
+    "account": "Lokales Konto",
+    "groupLine": "Konzernposition",
+    "local": "Betrag ({{cur}})",
+    "rate": "Kurs",
+    "eur": "EUR",
+    "line": "Position",
+    "elim": "Elim.",
+    "group": "Konzern"
+  },
+  "section": {
+    "pl": "Gewinn- und Verlustrechnung (Durchschnittskurs)",
+    "bs": "Salden (Stichtagskurs)"
+  },
+  "lines": {
+    "icRec": "Forderungen gegenüber verbundenen Unternehmen",
+    "icPay": "Verbindlichkeiten gegenüber verbundenen Unternehmen"
+  },
+  "icTag": "Konzern: {{co}}",
+  "pkgTable": "Package von {{co}}",
+  "pkgTitle": "Package: {{co}}",
+  "pkgLead": "{{country}}, {{city}} · Bücher in {{cur}} · {{chart}} · November 2026",
+  "chart": {
+    "rs": "serbischer Kontenplan",
+    "hr": "kroatischer Kontenplan",
+    "hu": "ungarischer Kontenplan"
+  },
+  "netRow": "Nettoergebnis des Monats",
+  "mapOk": "Alle {{total}} lokalen Konten sind dem Konzernkontenplan zugeordnet.",
+  "mapMissing": "{{n}} von {{total}} lokalen Konten sind dem Konzernkontenplan nicht zugeordnet.",
+  "pkgNote": "Kontenbezeichnungen wie in den lokalen Büchern. Markierte Zeilen betreffen Konzerngesellschaften und werden unter „Konzerninterne Salden“ abgestimmt.",
+  "markReviewed": "Als geprüft markieren",
+  "sendParent": "An die Mutter senden",
+  "sendSim": "Simuliert: Es wird nichts an die Muttergesellschaft gesendet; das Package wird nur in diesem Browser als gesendet markiert.",
+  "exportTitle": "Export (CSV)",
+  "exportLead": "Das Package von {{co}}: jedes lokale Konto mit Konzernposition, Kurs und EUR-Betrag. UTF-8, durch Semikolons getrennt, öffnet sich in Excel.",
+  "exportGroupLead": "Die Konzernsicht je Gesellschaft mit Eliminierungen und das Package der gewählten Tochter. UTF-8, durch Semikolons getrennt.",
+  "csvPkg": "Package (CSV)",
+  "csvPkgOf": "Package {{co}} (CSV)",
+  "csvGroup": "Konzernsicht (CSV)",
+  "guard": "Die Software vergleicht die Salden; die KI schlägt nur eine wahrscheinliche Ursache und eine Korrektur vor, mit Begründung und Konfidenz. Ein Mensch genehmigt oder lehnt jede Korrektur ab, und jede Entscheidung wird protokolliert.",
+  "what": {
+    "goods": "Waren",
+    "fee": "Konzernumlage",
+    "services": "Dienstleistungen"
+  },
+  "side": {
+    "rec": "Forderung in den Büchern von {{co}}",
+    "pay": "Verbindlichkeit in den Büchern von {{co}}"
+  },
+  "atClosing": "zum Stichtagskurs",
+  "diffLabel": "Differenz",
+  "tolerance": "Abgestimmt bis {{v}} (Rundung)",
+  "matched": "Abgestimmt",
+  "fix": {
+    "open": "Differenz offen",
+    "accepted": "Korrektur genehmigt",
+    "rejected": "Korrektur abgelehnt"
+  },
+  "causeLabel": "Wahrscheinliche Ursache",
+  "causes": {
+    "fx": "Wechselkurs",
+    "timing": "Zeitliche Differenz",
+    "missing": "Fehlende Rechnung"
+  },
+  "basisLabel": "Begründung",
+  "fixLabel": "Vorgeschlagene Korrektur",
+  "causeBy": "Ursache von der KI vorgeschlagen",
+  "lowFlag": "Niedrige Konfidenz: Fragen Sie bei der Tochter nach, bevor Sie die Korrektur genehmigen.",
+  "cause": {
+    "p1": {
+      "why": "Velkora d.o.o. hat die Rechnung über EUR 200.000 zum Kurs des Rechnungsdatums (117,00) gebucht und nicht zum Stichtagskurs (117,20) bewertet. Die Mutter zeigt EUR 200.000; die Differenz entspricht genau der Kursänderung auf diesen Betrag.",
+      "fix": "Velkora d.o.o. bewertet die EUR-Forderung zum 30. November: Soll 202, Haben 663 Kursgewinne, RSD 40.000. Danach ist die Differenz geschlossen."
+    },
+    "p3": {
+      "why": "Velkora Adria hat die Konzernumlage von EUR 10.000 am 30. November bezahlt (ihr Kontoauszug); das Geld ist am 1. Dezember bei der Bank der Mutter eingegangen. Gleicher Betrag, unterschiedliche Daten.",
+      "fix": "Die Mutter bucht zum 30. November Geld unterwegs: Soll Geld unterwegs, Haben 2320, EUR 10.000. Bei Velkora Adria ändert sich nichts."
+    },
+    "p4": {
+      "why": "Die Mutter hat am 30. November eine Konzernumlage von EUR 15.000 fakturiert; Velkora Hungária zeigt dafür weder Verbindlichkeit noch Aufwand. Wahrscheinlich ist die Rechnung nicht eingegangen oder noch nicht gebucht.",
+      "fix": "Velkora Hungária bucht die Rechnung im November: Soll 5291 Leistungen verbundener Unternehmen, Haben 4551, HUF 5.925.000 (EUR 15.000 zum Stichtagskurs 395,00). Lassen Sie sich den Eingang zuerst von ihrer Buchhaltung bestätigen."
+    }
+  },
+  "acceptFix": "Korrektur genehmigen",
+  "reasonLabel": "Grund der Ablehnung",
+  "reasonErr": "Der Grund hat {{len}} Zeichen; mindestens {{min}} sind nötig.",
+  "rejectSave": "Korrektur ablehnen",
+  "allClear": "Jede Differenz ist entschieden",
+  "allClearText": "Jedes Paar ist abgestimmt oder seine Korrektur genehmigt oder abgelehnt. Eine abgelehnte Korrektur lässt ihre Differenz unter „Offene Differenzen“, bis sich die Gesellschaften einigen.",
+  "fixSim": "Simuliert: Eine genehmigte Korrektur wird für die Buchhaltung der Tochter vermerkt; in keinem Hauptbuch wird etwas gebucht.",
+  "simpTitle": "Vereinfachte Konsolidierung",
+  "simp": [
+    "Eine vereinfachte Konsolidierung für diese Demo, keine vollständige Konsolidierung nach IFRS oder lokalem Recht.",
+    "Eliminiert werden nur die konzerninternen Umsätze dieses Monats und die zugehörigen Aufwendungen. Konzerninterne Salden werden im Schritt „Konzerninterne Salden“ abgestimmt, hier nicht eliminiert.",
+    "Nicht in dieser Demo: Zwischengewinne im Vorrat, Kapitalkonsolidierung, Minderheitenanteile und die Währungsumrechnungsrücklage.",
+    "Gewinn- und Verlustrechnung zum Durchschnittskurs, liquide Mittel zum Stichtagskurs (feste Demokurse)."
+  ],
+  "draftWarn": "Noch nicht an die Mutter gesendet, Zahlen vorläufig: {{list}}.",
+  "gvTitle": "Gewinn- und Verlustrechnung und liquide Mittel je Gesellschaft",
+  "gvLead": "Ganze Euro, November 2026. Der farbige Punkt neben jeder Tochter zeigt den Status ihres Packages.",
+  "gvNote": "Eliminierung: minus die konzerninternen Erträge in den Büchern des Verkäufers und minus die konzerninternen Aufwendungen in den Büchern des Käufers. Weichen beide ab, bleibt die Differenz im Konzernergebnis, bis sie korrigiert ist.",
+  "elimTitle": "Eliminierte konzerninterne Umsätze",
+  "elimLead": "Eine Zeile je Leistungsfluss zwischen Konzerngesellschaften in diesem Monat, in EUR zum Durchschnittskurs.",
+  "flow": {
+    "sales": "Eliminierte Erträge",
+    "costs": "Eliminierte Aufwendungen",
+    "diff": "Verbleibt im Konzernergebnis",
+    "missing": "Der Käufer hat den Aufwand nicht gebucht: Der ganze Betrag bleibt im Konzernergebnis, bis die Rechnung gebucht ist (siehe Konzerninterne Salden).",
+    "missingFixed": "Korrektur unter „Konzerninterne Salden“ genehmigt: Der Käufer bucht die Rechnung im November. Bis sein Package erneut gesendet ist, bleibt der Betrag im Konzernergebnis.",
+    "rates": "Eine kleine Differenz aus den Wechselkursen: Die beiden Gesellschaften rechnen zu unterschiedlichen Kursen oder Daten um.",
+    "equal": "Erträge und Aufwendungen sind gleich: vollständig eliminiert."
+  },
+  "pkgWord": "Package",
+  "fixWord": "Konzerninterne Korrektur",
+  "auditLead": "Jede Statusänderung eines Packages und jede Entscheidung über eine konzerninterne Korrektur, neueste zuerst.",
+  "auditEmpty": "Noch keine Entscheidungen.",
+  "audit": {
+    "reviewed": "Package geprüft",
+    "sent": "An die Mutter gesendet",
+    "accepted": "Korrektur genehmigt",
+    "rejected": "Korrektur abgelehnt",
+    "undone": "Rückgängig gemacht"
+  },
+  "help": {
+    "title": "So funktioniert es: Konzernreporting",
+    "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
+    "steps": [
+      {
+        "t": "Packages prüfen",
+        "d": "Wählen Sie eine Tochter, prüfen Sie ihre lokalen Konten in EUR und ihre Zuordnung zum Konzernkontenplan, markieren Sie das Package als geprüft und senden Sie es an die Mutter."
+      },
+      {
+        "t": "Konzerninterne Salden abstimmen",
+        "d": "Sehen Sie jede Forderung neben der Verbindlichkeit der anderen Gesellschaft. Bei einer Differenz lesen Sie die wahrscheinliche Ursache und die vorgeschlagene Korrektur der KI und genehmigen oder lehnen sie ab."
+      },
+      {
+        "t": "Konzernsicht lesen",
+        "d": "Umsatz, Ergebnis und liquide Mittel je Gesellschaft und für den Konzern, mit eliminierten konzerninternen Umsätzen. Exportieren Sie die CSV und lesen Sie das Entscheidungsprotokoll."
+      }
+    ],
+    "cheat": [
+      [
+        "Stichtagskurs",
+        "der Kurs am 30. November, für Salden"
+      ],
+      [
+        "Durchschnittskurs",
+        "der Kurs des Monats, für die Gewinn- und Verlustrechnung"
+      ],
+      [
+        "Konzernintern",
+        "Forderung, Verbindlichkeit, Umsatz oder Aufwand zwischen zwei Konzerngesellschaften"
+      ],
+      [
+        "Eliminierung",
+        "konzerninterne Erträge und Aufwendungen aus der Konzernsumme herausgenommen"
+      ],
+      [
+        "Vereinfacht",
+        "in dieser Demo werden nur konzerninterne Umsätze eliminiert"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Ist das ein echter Konzern?",
+        "a": "Nein. Der Konzern, seine Gesellschaften, Konten und Beträge sind erfunden. Die Währungen stammen aus den Länderpaketen; die Wechselkurse sind feste Demowerte."
+      },
+      {
+        "q": "Warum weichen die beiden Seiten eines Paares ab?",
+        "a": "Meist wegen des Wechselkurses (eine Seite nicht bewertet), des Zeitpunkts (Geld oder Rechnung unterwegs) oder einer Rechnung, die die andere Gesellschaft nicht gebucht hat."
+      },
+      {
+        "q": "Ändert eine genehmigte Korrektur die Bücher?",
+        "a": "Nein. Sie ist simuliert: Die Korrektur wird für die Buchhaltung der Tochter vermerkt und protokolliert; gebucht wird nichts."
+      },
+      {
+        "q": "Ist die Konzernsicht eine vollständige Konsolidierung?",
+        "a": "Nein. Sie ist als vereinfacht gekennzeichnet: Eliminiert werden nur konzerninterne Umsätze und Aufwendungen des Monats."
+      }
+    ]
+  }
+}

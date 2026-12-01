@@ -124,6 +124,11 @@
         "does": "A catalog of every system a client can connect, and one configuration form per client and system: what is read, how often, how it signs in and how the fields map to our standard layer.",
         "ai": "None: the forms, tests and imports are fixed, scripted rules.",
         "gain": "Connecting SAP or Navision is a configuration screen, not a development project."
+      },
+      "group-reporting": {
+        "does": "A made-up group with a parent in Austria and subsidiaries in Serbia, Croatia and Hungary: each subsidiary's month in EUR mapped to the group chart, intercompany balances matched and one view of the whole group.",
+        "ai": "Suggests the likely cause of each intercompany difference (exchange rate, timing, missing invoice) and a fix, with a confidence.",
+        "gain": "Packages, intercompany matching and the group view on one screen instead of spreadsheets passed between countries."
       }
     },
     "hWhy": "Why automate",
@@ -476,6 +481,22 @@
       "value": [
         "A new connection is a form filled in within minutes instead of an IT project. The expiry of every token is visible weeks ahead.",
         "Secrets are never typed in or shown here: they stay in the firm's vault, and the screen only shows whether one is set."
+      ]
+    },
+    "group-reporting": {
+      "title": "Group reporting",
+      "what": [
+        "Many clients of a regional firm are groups: a parent company with subsidiaries in several countries. Each subsidiary keeps its books locally, in its own currency and chart of accounts, and sends the parent a monthly reporting package in EUR.",
+        "It matters because the parent needs one view of the whole group, and intercompany balances that do not agree hold up the group close every month."
+      ],
+      "auto": [
+        "Software: translates each package to EUR at the closing and average rates, maps the local accounts to the group chart, compares intercompany balances and eliminates intercompany sales in the group view.",
+        "AI: suggests the likely cause of each intercompany difference and a fix, with a confidence.",
+        "Person: reviews and sends each package, approves or rejects each fix; every decision is logged."
+      ],
+      "value": [
+        "By hand, packages and intercompany confirmations go back and forth by email for days. Here the differences and their likely causes are visible at once.",
+        "The group view is simplified for the demo and labelled as such: only intercompany sales are eliminated."
       ]
     }
   },

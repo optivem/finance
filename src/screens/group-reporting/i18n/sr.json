@@ -1,0 +1,217 @@
+{
+  "appName": "Izveštavanje grupe",
+  "steps": [
+    "Izveštaji društava",
+    "Povezana lica",
+    "Pregled grupe"
+  ],
+  "s1Title": "Izveštaji zavisnih društava za matično društvo",
+  "s1Lead": "Izmišljena grupa: matično društvo u Austriji, zavisna društva u Srbiji, Hrvatskoj i Mađarskoj. Svako zavisno društvo vodi knjige lokalno; njegov mesec se preračunava u EUR i raspoređuje na kontni plan grupe. Pregledajte svaki izveštaj i pošaljite ga matičnom društvu.",
+  "s2Title": "Uparivanje potraživanja i obaveza povezanih lica",
+  "s2Lead": "Potraživanja i obaveze između društava grupe porede se u EUR po zaključnom kursu. Za svaku razliku AI predlaže verovatan uzrok i ispravku; vi je odobravate ili odbijate.",
+  "s3Title": "Pregled grupe",
+  "s3Lead": "Prihodi, rezultat i gotovina po društvu i za celu grupu, uz eliminaciju prodaje između povezanih lica u ovom mesecu. Pojednostavljena konsolidacija za ovaj demo.",
+  "kSent": "Izveštaji poslati matičnom društvu",
+  "kCleared": "Parovi upareni ili ispravljeni",
+  "kOpen": "Otvorene razlike",
+  "kRevenue": "Prihodi grupe (novembar)",
+  "kResult": "Rezultat grupe (novembar)",
+  "kCash": "Gotovina grupe (30. nov.)",
+  "money": "{{cur}} {{v}}",
+  "subsLabel": "Zavisno društvo",
+  "status": {
+    "draft": "Nacrt",
+    "reviewed": "Pregledano",
+    "sent": "Poslato matičnom društvu"
+  },
+  "statusLabel": "Stanje",
+  "parent": "matično društvo",
+  "ratesTitle": "Korišćeni kursevi (demo vrednosti)",
+  "ratesLead": "Jedinica lokalne valute za 1 EUR, novembar 2026. Zaključni kurs (30. nov.) za stanja, prosečni kurs meseca za bilans uspeha.",
+  "ratesNote": "Stalni demo kursevi, ne kursevi bilo koje centralne banke. Valuta svakog društva dolazi iz paketa pravila njegove zemlje.",
+  "cols": {
+    "company": "Društvo",
+    "currency": "Valuta",
+    "closing": "Zaključni kurs",
+    "average": "Prosečni kurs",
+    "account": "Lokalni konto",
+    "groupLine": "Pozicija grupe",
+    "local": "Iznos ({{cur}})",
+    "rate": "Kurs",
+    "eur": "EUR",
+    "line": "Pozicija",
+    "elim": "Elim.",
+    "group": "Grupa"
+  },
+  "section": {
+    "pl": "Bilans uspeha (prosečni kurs)",
+    "bs": "Stanja (zaključni kurs)"
+  },
+  "lines": {
+    "icRec": "Potraživanja od povezanih lica",
+    "icPay": "Obaveze prema povezanim licima"
+  },
+  "icTag": "Grupa: {{co}}",
+  "pkgTable": "Izveštaj društva {{co}}",
+  "pkgTitle": "Izveštaj: {{co}}",
+  "pkgLead": "{{country}}, {{city}} · knjige u {{cur}} · {{chart}} · novembar 2026",
+  "chart": {
+    "rs": "srpski kontni plan",
+    "hr": "hrvatski kontni plan",
+    "hu": "mađarski kontni plan"
+  },
+  "netRow": "Neto rezultat meseca",
+  "mapOk": "Svih {{total}} lokalnih konta raspoređeno je na kontni plan grupe.",
+  "mapMissing": "{{n}} od {{total}} lokalnih konta nije raspoređeno na kontni plan grupe.",
+  "pkgNote": "Nazivi konta kao u lokalnim knjigama. Označeni redovi su sa povezanim licima i uparuju se u koraku Povezana lica.",
+  "markReviewed": "Označi kao pregledano",
+  "sendParent": "Pošalji matičnom društvu",
+  "sendSim": "Simulacija: ništa se ne šalje matičnom društvu; izveštaj je samo označen kao poslat u ovom pregledaču.",
+  "exportTitle": "Izvoz (CSV)",
+  "exportLead": "Izveštaj društva {{co}}: svaki lokalni konto sa pozicijom grupe, kursom i iznosom u EUR. UTF-8, razdvojeno tačkom i zarezom, otvara se u Excelu.",
+  "exportGroupLead": "Pregled grupe po društvima sa eliminacijama i izveštaj izabranog zavisnog društva. UTF-8, razdvojeno tačkom i zarezom.",
+  "csvPkg": "Izveštaj (CSV)",
+  "csvPkgOf": "Izveštaj {{co}} (CSV)",
+  "csvGroup": "Pregled grupe (CSV)",
+  "guard": "Softver poredi stanja; AI samo predlaže verovatan uzrok i ispravku, sa obrazloženjem i pouzdanošću. Čovek odobrava ili odbija svaku ispravku, a svaka odluka se beleži.",
+  "what": {
+    "goods": "Roba",
+    "fee": "Naknada za upravljanje",
+    "services": "Usluge"
+  },
+  "side": {
+    "rec": "Potraživanje u knjigama društva {{co}}",
+    "pay": "Obaveza u knjigama društva {{co}}"
+  },
+  "atClosing": "po zaključnom kursu",
+  "diffLabel": "Razlika",
+  "tolerance": "Upareno do {{v}} (zaokruživanje)",
+  "matched": "Upareno",
+  "fix": {
+    "open": "Razlika otvorena",
+    "accepted": "Ispravka odobrena",
+    "rejected": "Ispravka odbijena"
+  },
+  "causeLabel": "Verovatan uzrok",
+  "causes": {
+    "fx": "Kurs",
+    "timing": "Vremenska razlika",
+    "missing": "Nedostaje faktura"
+  },
+  "basisLabel": "Obrazloženje",
+  "fixLabel": "Predložena ispravka",
+  "causeBy": "Uzrok predložio AI",
+  "lowFlag": "Niska pouzdanost: pitajte zavisno društvo pre nego što odobrite ispravku.",
+  "cause": {
+    "p1": {
+      "why": "Velkora d.o.o. je proknjižila fakturu od EUR 200.000 po kursu na dan fakture (117,00) i nije je preračunala po zaključnom kursu (117,20). Matično društvo iskazuje EUR 200.000; razlika je tačno promena kursa na taj iznos.",
+      "fix": "Velkora d.o.o. vrši preračun deviznih stavki na dan 30. novembra: duguje 202, potražuje 663 pozitivne kursne razlike, RSD 40.000. Razlika se tada zatvara."
+    },
+    "p3": {
+      "why": "Velkora Adria je platila naknadu za upravljanje od EUR 10.000 30. novembra (njen izvod); novac je stigao na račun matičnog društva 1. decembra. Isti iznos, različiti datumi.",
+      "fix": "Matično društvo knjiži novac na putu na dan 30. novembra: duguje novac na putu, potražuje 2320, EUR 10.000. Kod društva Velkora Adria ništa se ne menja."
+    },
+    "p4": {
+      "why": "Matično društvo je 30. novembra fakturisalo naknadu za upravljanje od EUR 15.000; Velkora Hungária nema ni obavezu ni trošak za nju. Najverovatnije faktura nije primljena ili još nije proknjižena.",
+      "fix": "Velkora Hungária knjiži fakturu u novembru: duguje 5291 usluge povezanih lica, potražuje 4551, HUF 5.925.000 (EUR 15.000 po zaključnom kursu 395,00). Prvo zamolite njenog računovođu da potvrdi prijem."
+    }
+  },
+  "acceptFix": "Odobri ispravku",
+  "reasonLabel": "Razlog odbijanja",
+  "reasonErr": "Razlog ima {{len}} znakova; potrebno je najmanje {{min}}.",
+  "rejectSave": "Odbij ispravku",
+  "allClear": "Za svaku razliku postoji odluka",
+  "allClearText": "Svaki par je uparen ili je njegova ispravka odobrena ili odbijena. Odbijena ispravka ostavlja razliku među otvorenim razlikama dok se društva ne usaglase.",
+  "fixSim": "Simulacija: odobrena ispravka se beleži za računovođu zavisnog društva; ništa se ne knjiži ni u jednoj glavnoj knjizi.",
+  "simpTitle": "Pojednostavljena konsolidacija",
+  "simp": [
+    "Pojednostavljena konsolidacija za ovaj demo, ne potpuna konsolidacija po MSFI ili lokalnim propisima.",
+    "Eliminišu se samo prodaje između povezanih lica u ovom mesecu i odgovarajući troškovi. Potraživanja i obaveze povezanih lica uparuju se u koraku Povezana lica, ovde se ne eliminišu.",
+    "Nije u ovom demou: nerealizovana dobit u zalihama, ulaganje matičnog društva naspram kapitala zavisnih društava, manjinski interesi i rezerva po osnovu preračuna.",
+    "Bilans uspeha po prosečnom kursu, gotovina po zaključnom kursu (stalni demo kursevi)."
+  ],
+  "draftWarn": "Još nije poslato matičnom društvu, iznosi su privremeni: {{list}}.",
+  "gvTitle": "Bilans uspeha i gotovina po društvima",
+  "gvLead": "Celi evri, novembar 2026. Obojena tačka pored svakog zavisnog društva pokazuje stanje njegovog izveštaja.",
+  "gvNote": "Eliminacija: minus prihodi od povezanih lica u knjigama prodavca i minus troškovi prema povezanim licima u knjigama kupca. Kada se razlikuju, razlika ostaje u rezultatu grupe dok se ne ispravi.",
+  "elimTitle": "Eliminisane prodaje između povezanih lica",
+  "elimLead": "Jedan red po toku između društava grupe u ovom mesecu, u EUR po prosečnom kursu.",
+  "flow": {
+    "sales": "Eliminisani prihodi",
+    "costs": "Eliminisani troškovi",
+    "diff": "Ostaje u rezultatu grupe",
+    "missing": "Kupac nije proknjižio trošak: ceo iznos ostaje u rezultatu grupe dok se faktura ne proknjiži (videti Povezana lica).",
+    "missingFixed": "Ispravka odobrena u koraku Povezana lica: kupac knjiži fakturu u novembru. Dok ponovo ne pošalje izveštaj, iznos ostaje u rezultatu grupe.",
+    "rates": "Mala razlika zbog kurseva: dva društva preračunavaju po različitim kursevima ili datumima.",
+    "equal": "Prihodi i troškovi su jednaki: potpuno eliminisano."
+  },
+  "pkgWord": "Izveštaj",
+  "fixWord": "Ispravka za povezana lica",
+  "auditLead": "Svaka promena stanja izveštaja i svaka odluka o ispravci za povezana lica, najnovije prvo.",
+  "auditEmpty": "Još nema odluka.",
+  "audit": {
+    "reviewed": "Izveštaj pregledan",
+    "sent": "Poslato matičnom društvu",
+    "accepted": "Ispravka odobrena",
+    "rejected": "Ispravka odbijena",
+    "undone": "Poništeno"
+  },
+  "help": {
+    "title": "Kako se koristi: izveštavanje grupe",
+    "lead": "Tri koraka kroz demo. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      {
+        "t": "Pregledajte izveštaje",
+        "d": "Izaberite zavisno društvo, proverite lokalna konta preračunata u EUR i raspoređena na kontni plan grupe, označite izveštaj kao pregledan i pošaljite ga matičnom društvu."
+      },
+      {
+        "t": "Uparite povezana lica",
+        "d": "Pogledajte svako potraživanje naspram obaveze u drugom društvu. Za razliku pročitajte verovatan uzrok i predloženu ispravku od AI, pa je odobrite ili odbijte."
+      },
+      {
+        "t": "Pročitajte pregled grupe",
+        "d": "Prihodi, rezultat i gotovina po društvu i za grupu, uz eliminisanu prodaju između povezanih lica. Izvezite CSV i pročitajte dnevnik odluka."
+      }
+    ],
+    "cheat": [
+      [
+        "Zaključni kurs",
+        "kurs na dan 30. novembra, za stanja"
+      ],
+      [
+        "Prosečni kurs",
+        "kurs za mesec, za bilans uspeha"
+      ],
+      [
+        "Povezana lica",
+        "potraživanje ili obaveza, prodaja ili trošak između dva društva grupe"
+      ],
+      [
+        "Eliminacija",
+        "prihodi i troškovi između povezanih lica izuzeti iz zbira grupe"
+      ],
+      [
+        "Pojednostavljeno",
+        "u ovom demou eliminiše se samo prodaja između povezanih lica"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Da li je ovo stvarna grupa?",
+        "a": "Ne. Grupa, njena društva, konta i iznosi su izmišljeni. Valute dolaze iz paketa pravila zemalja; kursevi su stalne demo vrednosti."
+      },
+      {
+        "q": "Zašto se dve strane para razlikuju?",
+        "a": "Obično zbog kursa (jedna strana nije preračunata), vremena (novac ili faktura su na putu) ili fakture koju drugo društvo nije proknjižilo."
+      },
+      {
+        "q": "Da li odobrena ispravka menja knjige?",
+        "a": "Ne. To je simulacija: ispravka se beleži za računovođu zavisnog društva i upisuje u dnevnik; ništa se ne knjiži."
+      },
+      {
+        "q": "Da li je pregled grupe potpuna konsolidacija?",
+        "a": "Ne. Označen je kao pojednostavljen: eliminišu se samo prodaje i troškovi između povezanih lica u ovom mesecu."
+      }
+    ]
+  }
+}

@@ -124,6 +124,11 @@
         "does": "Ein Katalog aller Systeme, die ein Mandant anbinden kann, und ein Konfigurationsformular je Mandant und System: was gelesen wird, wie oft, wie die Anmeldung erfolgt und wie die Felder auf unsere Standardebene abgebildet werden.",
         "ai": "Keine: Formulare, Tests und Importe sind feste, vorbereitete Regeln.",
         "gain": "SAP oder Navision anzubinden ist eine Konfigurationsmaske, kein Entwicklungsprojekt."
+      },
+      "group-reporting": {
+        "does": "Ein erfundener Konzern mit Mutter in Österreich und Töchtern in Serbien, Kroatien und Ungarn: der Monat jeder Tochter in EUR, dem Konzernkontenplan zugeordnet, konzerninterne Salden abgestimmt und eine Sicht auf den ganzen Konzern.",
+        "ai": "Schlägt für jede konzerninterne Differenz die wahrscheinliche Ursache (Wechselkurs, Zeitpunkt, fehlende Rechnung) und eine Korrektur vor, mit Konfidenz.",
+        "gain": "Packages, Abstimmung und Konzernsicht auf einem Bildschirm statt Tabellen, die zwischen Ländern hin- und hergehen."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -476,6 +481,22 @@
       "value": [
         "Eine neue Verbindung ist ein in Minuten ausgefülltes Formular statt eines IT-Projekts. Der Ablauf jedes Tokens ist Wochen vorher sichtbar.",
         "Geheimnisse werden hier nie eingegeben oder angezeigt: Sie bleiben im Tresor der Kanzlei, und die Maske zeigt nur, ob eines hinterlegt ist."
+      ]
+    },
+    "group-reporting": {
+      "title": "Konzernreporting",
+      "what": [
+        "Viele Mandanten einer regionalen Kanzlei sind Konzerne: eine Muttergesellschaft mit Töchtern in mehreren Ländern. Jede Tochter bucht lokal, in eigener Währung und mit eigenem Kontenplan, und sendet der Mutter monatlich ein Reporting-Package in EUR.",
+        "Das ist wichtig, weil die Mutter eine Sicht auf den ganzen Konzern braucht und nicht übereinstimmende konzerninterne Salden jeden Monat den Konzernabschluss aufhalten."
+      ],
+      "auto": [
+        "Software: rechnet jedes Package zum Stichtags- und Durchschnittskurs in EUR um, ordnet die lokalen Konten dem Konzernkontenplan zu, vergleicht die konzerninternen Salden und eliminiert konzerninterne Umsätze in der Konzernsicht.",
+        "KI: schlägt für jede konzerninterne Differenz die wahrscheinliche Ursache und eine Korrektur vor, mit Konfidenz.",
+        "Mensch: prüft und sendet jedes Package, genehmigt oder lehnt jede Korrektur ab; jede Entscheidung wird protokolliert."
+      ],
+      "value": [
+        "Von Hand gehen Packages und Saldenbestätigungen tagelang per E-Mail hin und her. Hier sind die Differenzen und ihre wahrscheinlichen Ursachen sofort sichtbar.",
+        "Die Konzernsicht ist für die Demo vereinfacht und so gekennzeichnet: Eliminiert werden nur konzerninterne Umsätze."
       ]
     }
   },

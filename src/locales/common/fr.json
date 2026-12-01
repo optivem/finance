@@ -46,7 +46,8 @@
     "financial-statements": "États financiers",
     "document-intake": "Réception des documents",
     "payroll": "Paie",
-    "connectors": "Connexions"
+    "connectors": "Connexions",
+    "group-reporting": "Reporting de groupe"
   },
   "clients": {
     "c1": {

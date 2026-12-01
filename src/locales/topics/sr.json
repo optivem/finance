@@ -124,6 +124,11 @@
         "does": "Katalog svih sistema koje klijent može da poveže i jedan obrazac za podešavanje po klijentu i sistemu: šta se čita, koliko često, kako se prijavljuje i kako se polja preslikavaju na naš standardni sloj.",
         "ai": "Nema: obrasci, provere i uvozi su stalna, unapred pripremljena pravila.",
         "gain": "Povezivanje sa SAP-om ili drugim ERP-om je ekran za podešavanje, a ne razvojni projekat."
+      },
+      "group-reporting": {
+        "does": "Izmišljena grupa sa matičnim društvom u Austriji i zavisnim društvima u Srbiji, Hrvatskoj i Mađarskoj: mesec svakog zavisnog društva u EUR raspoređen na kontni plan grupe, upareni odnosi povezanih lica i jedan pregled cele grupe.",
+        "ai": "Predlaže verovatan uzrok svake razlike između povezanih lica (kurs, vremenska razlika, nedostaje faktura) i ispravku, sa pouzdanošću.",
+        "gain": "Izveštaji, uparivanje povezanih lica i pregled grupe na jednom ekranu umesto tabela koje kruže između zemalja."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -476,6 +481,22 @@
       "value": [
         "Nova veza je obrazac popunjen za nekoliko minuta umesto IT projekta. Istek svakog pristupnog ključa vidi se nedeljama unapred.",
         "Tajni podaci se ovde nikada ne unose niti prikazuju: ostaju u sefu agencije, a ekran pokazuje samo da li je podatak postavljen."
+      ]
+    },
+    "group-reporting": {
+      "title": "Izveštavanje grupe",
+      "what": [
+        "Mnogi klijenti regionalne agencije su grupe: matično društvo sa zavisnim društvima u više zemalja. Svako zavisno društvo vodi knjige lokalno, u svojoj valuti i po svom kontnom planu, i matičnom društvu šalje mesečni izveštaj u EUR.",
+        "Važno je jer matičnom društvu treba jedan pregled cele grupe, a neusaglašena stanja povezanih lica svakog meseca zadržavaju zaključak grupe."
+      ],
+      "auto": [
+        "Softver: preračunava svaki izveštaj u EUR po zaključnom i prosečnom kursu, raspoređuje lokalna konta na kontni plan grupe, poredi stanja povezanih lica i eliminiše prodaju između povezanih lica u pregledu grupe.",
+        "AI: predlaže verovatan uzrok svake razlike između povezanih lica i ispravku, sa pouzdanošću.",
+        "Čovek: pregleda i šalje svaki izveštaj, odobrava ili odbija svaku ispravku; svaka odluka se beleži."
+      ],
+      "value": [
+        "Ručno, izveštaji i potvrde stanja povezanih lica danima kruže elektronskom poštom. Ovde su razlike i njihovi verovatni uzroci odmah vidljivi.",
+        "Pregled grupe je za demo pojednostavljen i tako označen: eliminiše se samo prodaja između povezanih lica."
       ]
     }
   },
