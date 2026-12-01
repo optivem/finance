@@ -327,5 +327,66 @@
     "ledger": "In den Büchern",
     "none": "Kein offener Posten in den Büchern",
     "rule": "Regel {{n}}"
+  },
+  "tour": {
+    "take": "Tour starten",
+    "takeHint": "Setzt die Demo-Daten zurück und erzählt dann eine Geschichte über die Seiten hinweg. Esc beendet sie.",
+    "label": "Geführte Tour",
+    "count": "{{n}} von {{count}}",
+    "as": "Angezeigt als {{who}}",
+    "back": "Zurück",
+    "next": "Weiter",
+    "finish": "Fertig",
+    "exit": "Tour beenden",
+    "stops": {
+      "start": {
+        "title": "Eine Demo, klar gekennzeichnet",
+        "text": "Alles hier ist erfunden und bleibt in diesem Browser: Es wird nichts versendet. Die Tour hat die Demo-Daten gerade zurückgesetzt, jede Seite beginnt also neu."
+      },
+      "calendar": {
+        "title": "Montagmorgen: Was ist fällig?",
+        "text": "Ana, Buchhalterin in der Kanzlei, beginnt die Woche hier: alle Steuer- und Meldefristen der Mandanten, die gefährdeten zuerst."
+      },
+      "intake": {
+        "title": "Belege kommen per E-Mail",
+        "text": "Jeder Mandant schickt Scans und PDFs an eine eigene Adresse. Die KI liest sie und sortiert sie in Warteschlangen; was unsicher ist, wartet auf einen Menschen."
+      },
+      "sef": {
+        "title": "Eingehende E-Rechnungen aus SEF",
+        "text": "Lieferanten-E-Rechnungen kommen aus SEF, mit einem Countdown bis zur Frist für Annahme oder Ablehnung. Die KI prüft sie gegen Bestellung und Wareneingang; Ana entscheidet."
+      },
+      "bank": {
+        "title": "Bankabstimmung, Zeile für Zeile",
+        "text": "Jede Bankzeile steht neben der Buchung, die die KI vorschlägt, mit Begründung und Konfidenz. Ein Mensch bestätigt oder verwirft jede Zuordnung."
+      },
+      "supplier": {
+        "title": "Prüfungen, die sich selbst erklären",
+        "text": "Fällt eine Rechnung durch eine Prüfung, zeigt die Meldung den gesehenen Wert, den erwarteten, den Grund, die Herkunft des Werts und die Lösung. Nie nur \"ungültig\"."
+      },
+      "reminders": {
+        "title": "Wer schuldet was, und wie lange schon?",
+        "text": "Offene Kundenrechnungen nach Alter. Für die überfälligen wird eine Mahnung entworfen; ein Mensch prüft sie, bevor sie rausgeht (simuliert)."
+      },
+      "close": {
+        "title": "Monatsabschluss für jeden Mandanten",
+        "text": "Marko, der Prüfer, sieht die Abschluss-Checkliste jedes Mandanten, die Blocker und den prognostizierten Abschlusstag gegenüber dem Ziel."
+      },
+      "statements": {
+        "title": "Woher kommt diese Zahl?",
+        "text": "Vesna, die Partnerin, prüft die Abschlüsse. Das (i) neben einem Betrag verfolgt ihn zurück bis zur Buchung, zum Beleg im System des Mandanten und zur SEF-E-Rechnung oder Bankzeile."
+      },
+      "client": {
+        "title": "Dieselbe Arbeit aus Sicht des Mandanten",
+        "text": "Jetzt als Jelena, CFO eines Mandanten: Das Portal im Design der Kanzlei zeigt nur ihr Unternehmen: was fehlt, Fragen der Buchhaltung und ihre Zahlen."
+      },
+      "admin": {
+        "title": "Zustand der Anbindungen und der SEF-Ausfall-Schalter",
+        "text": "Als Administrator: der Zustand jeder Verbindung zu ERP-Systemen, Banken und SEF. Schalten Sie den simulierten SEF-Ausfall ein, um zu zeigen, wie ausgehende Rechnungen gesammelt und später gesendet werden."
+      },
+      "timeSaved": {
+        "title": "Gesparte Zeit",
+        "text": "Die Stunden, die die Kanzlei pro Monat spart, und ihr Wert, aus Mengen, die Sie ändern können. Das ist die Geschichte: Die KI macht die Routine, Menschen entscheiden."
+      }
+    }
   }
 }

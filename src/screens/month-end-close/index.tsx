@@ -74,7 +74,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
         ]} />
         <div className="card"><h3>{t("strip.title", { ns: "common" })}</h3><ClientStrip /></div>
         {(
-          <div className="card">
+          <div className="card" data-tour="close-overview">
             <CardTop title={t("ovTitle")} action={<Button variant="primary" onClick={() => { setCur("c4"); go(1); }}>{t("openBtn")}</Button>} />
             <StackTable
               columns={[

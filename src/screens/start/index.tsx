@@ -10,6 +10,7 @@ import {
 import { MODULES, matrixNow, permRoleOf, useAdminDecisions, visibleModules } from "@/lib/permissions";
 import { brandOf, brandStyle } from "@/lib/brand";
 import { DemoNotice } from "@/shell/DemoNotice";
+import { TourButton } from "@/shell/Tour";
 import { useWhoText } from "@/shell/SessionChip";
 import "./style.css";
 
@@ -58,6 +59,7 @@ export function StartScreen() {
         <h1 className="page-title">{t("title")}</h1>
         <p className="lead st-lead">{t("lead")}</p>
         <p className="st-note st-top-note">{t("noLogin")}</p>
+        <p className="st-tour"><TourButton /> <span className="muted small">{common("tour.takeHint")}</span></p>
         {now && (
           <p className="st-now" data-now>
             {t("current", { who: whoText(now) })} <button type="button" className="st-cont" onClick={() => nav(landingOf(now))}>{t("continue")}</button>
@@ -108,7 +110,7 @@ export function StartScreen() {
           </section>
         </div>
         {/* The notice follows the choices so all three fit on a phone screen without scrolling (#88); it is never hidden (#114). */}
-        <div className="st-notice"><DemoNotice /></div>
+        <div className="st-notice" data-tour="demo-notice"><DemoNotice /></div>
         <p className="muted small st-deep">{t("deepLinks")}</p>
       </main>
       <footer>{common("footer")}</footer>

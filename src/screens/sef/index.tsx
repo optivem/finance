@@ -277,7 +277,7 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
       <p className="small sef-law"><span className="tag warn">{t("demoValue")}</span> {t("deadlineNote", { days: sef.deadlineDays })}</p>
       {kpiTiles()}
       {K.waiting === 0 && <div className="done-card" role="status"><h3>{t("allDone")}</h3><Button variant="link" onClick={() => go(3)}>{t("toLog")}</Button></div>}
-      <div className="ai-list">
+      <div className="ai-list" data-tour="sef-inbox">
         {ins.map((r) => {
           const erp = D.CLIENT_ERP[r.inv.client];
           return (

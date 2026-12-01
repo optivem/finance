@@ -222,8 +222,8 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
         <h3 className="sub">{t("riskTitle")}</h3>
         <p className="lead">{t("riskLead")}</p>
         {risky.length === 0
-          ? <div className="done-card" role="status"><h3>{t("noRisk")}</h3></div>
-          : <div className="cc-items" data-list="risk">{risky.map((r) => card(r))}</div>}
+          ? <div className="done-card" role="status" data-tour="calendar-risk"><h3>{t("noRisk")}</h3></div>
+          : <div className="cc-items" data-list="risk" data-tour="calendar-risk">{risky.map((r) => card(r))}</div>}
         <div className="actions"><Button variant="primary" onClick={() => go(1)}>{t("toCalendar")}</Button></div>
       </>
     );

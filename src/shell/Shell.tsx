@@ -10,6 +10,7 @@ import { ResetDemoButton } from "./ResetDemoDialog";
 import { useAutoUpdate } from "@/lib/autoUpdate";
 import { actingWho, useSession } from "@/lib/session";
 import { DemoTag } from "./DemoNotice";
+import { Tour } from "./Tour";
 import { SessionChip, ViewAsBanner } from "./SessionChip";
 import { ATTENTION, useAttention } from "@/module-template/NeedsAttention";
 import { formatInt } from "@/lib/format";
@@ -104,6 +105,7 @@ export function Shell() {
       <div className="shell-scrim" onClick={() => setOpen(false)} />
       <div className="shell-main"><ViewAsBanner /><Suspense fallback={null}><Outlet /></Suspense></div>
       <ExplainerDialog topic={topic} onTopic={setTopic} onClose={() => setTopic(null)} />
+      <Tour />
     </div>
   );
 }

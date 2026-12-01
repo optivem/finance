@@ -327,5 +327,66 @@
     "ledger": "U knjigama",
     "none": "Nema otvorene stavke u knjigama",
     "rule": "Pravilo {{n}}"
+  },
+  "tour": {
+    "take": "Pokreni obilazak",
+    "takeHint": "Vraća početne podatke, pa ispriča jednu priču kroz ekrane. Esc ga prekida.",
+    "label": "Vođeni obilazak",
+    "count": "{{n}} od {{count}}",
+    "as": "Prikazano kao {{who}}",
+    "back": "Nazad",
+    "next": "Dalje",
+    "finish": "Kraj",
+    "exit": "Izađi iz obilaska",
+    "stops": {
+      "start": {
+        "title": "Demo, jasno označen",
+        "text": "Sve ovde je izmišljeno i ostaje u ovom pregledaču: ništa se nigde ne šalje. Obilazak je upravo vratio početne podatke, pa svaki ekran kreće iz početka."
+      },
+      "calendar": {
+        "title": "Ponedeljak ujutru: šta dospeva",
+        "text": "Ana, knjigovođa u agenciji, počinje nedelju ovde: svi poreski i izveštajni rokovi svih klijenata, ugroženi na vrhu."
+      },
+      "intake": {
+        "title": "Dokumenti stižu mejlom",
+        "text": "Svaki klijent šalje skenove i PDF fajlove na svoju adresu. AI ih čita i razvrstava u redove; ono u šta nije siguran čeka čoveka."
+      },
+      "sef": {
+        "title": "Ulazne e-fakture iz SEF-a",
+        "text": "E-fakture dobavljača stižu iz SEF-a sa odbrojavanjem do roka za prihvatanje ili odbijanje. AI ih upoređuje sa porudžbinom i prijemnicom; Ana odlučuje."
+      },
+      "bank": {
+        "title": "Usaglašavanje banke, stavku po stavku",
+        "text": "Svaka stavka izvoda stoji pored knjiženja koje AI predlaže, sa razlogom i pouzdanošću. Čovek potvrđuje ili odbija svako uparivanje."
+      },
+      "supplier": {
+        "title": "Provere koje se same objašnjavaju",
+        "text": "Kada faktura padne na proveri, poruka pokazuje viđenu vrednost, očekivanu, razlog, odakle vrednost potiče i kako da se ispravi. Nikad samo \"neispravno\"."
+      },
+      "reminders": {
+        "title": "Ko koliko duguje, i koliko dugo",
+        "text": "Otvorene fakture kupaca po starosti. Za dospele se priprema opomena; čovek je pregleda pre slanja (simulirano)."
+      },
+      "close": {
+        "title": "Zatvaranje meseca za svakog klijenta",
+        "text": "Marko, kontrolor u agenciji, vidi listu zadataka za zatvaranje svakog klijenta, prepreke i predviđeni dan zatvaranja u odnosu na cilj."
+      },
+      "statements": {
+        "title": "Odakle dolazi ovaj broj?",
+        "text": "Vesna, partnerka, pregleda finansijske izveštaje. Znak (i) pored iznosa prati ga unazad do knjiženja, dokumenta u sistemu klijenta i SEF e-fakture ili stavke izvoda."
+      },
+      "client": {
+        "title": "Isti posao, iz ugla klijenta",
+        "text": "Sada kao Jelena, finansijska direktorka klijenta: portal, u bojama agencije, prikazuje samo njenu firmu: šta nedostaje, pitanja knjigovođe i njene brojke."
+      },
+      "admin": {
+        "title": "Stanje veza i prekidač za pad SEF-a",
+        "text": "Kao administrator: stanje svake veze sa ERP sistemima, bankama i SEF-om. Uključite simulirani pad SEF-a da pokažete kako se izlazne fakture stavljaju u red i šalju kasnije."
+      },
+      "timeSaved": {
+        "title": "Ušteđeno vreme",
+        "text": "Sati koje agencija štedi svakog meseca i njihova vrednost, iz obima koji možete menjati. To je priča: AI radi rutinu, ljudi odlučuju."
+      }
+    }
   }
 }

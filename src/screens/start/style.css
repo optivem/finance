@@ -41,3 +41,4 @@
 .st-branded .st-cos button.on { border-color: var(--b); background: var(--b-subtle); color: var(--b); }
 .st-branded .st-ini { background: var(--b-subtle); color: var(--b); }
 .st-portal { margin: 10px 0 0; color: var(--b); font-weight: 600; overflow-wrap: anywhere; }
+.st-tour { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px; }

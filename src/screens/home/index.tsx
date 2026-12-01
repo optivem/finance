@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import { useTx } from "@/i18n/useTx";
 import { FIRM_NAME, actingWho, landingOf, useSession } from "@/lib/session";
 import { DemoNotice } from "@/shell/DemoNotice";
+import { TourButton } from "@/shell/Tour";
 import { whoParts } from "@/shell/SessionChip";
 import { StartScreen } from "@/screens/start";
 import { CLIENTS } from "@/lib/clients";
@@ -37,7 +38,7 @@ function FirmHome() {
       <main>
         <header className="page-head home-title">
           <div className="page-head-text"><h1 className="page-title">{t("title")}</h1><p className="lead">{t("lead")}</p></div>
-          <div className="page-head-actions"><IntegrationsInfo /></div>
+          <div className="page-head-actions"><TourButton /><IntegrationsInfo /></div>
         </header>
         <p className="home-who" data-home-who>{t("signedIn", { name: tx(who.name), role: p.role, firm: tx(FIRM_NAME) })}</p>
         <DemoNotice />

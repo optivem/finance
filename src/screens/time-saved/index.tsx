@@ -113,7 +113,7 @@ function Calculator({ dto }: { dto: TimeSavedDto }) {
         </div>
       </section>
 
-      <div aria-live="polite" className="ts-kpis">
+      <div aria-live="polite" className="ts-kpis" data-tour="time-kpis">
         <KpiTiles items={[
           { label: t("kHours"), value: `${nf(T.hoursSaved, 1)} ${t("h")}`, tone: "good" },
           { label: t("kShare", { today: nf(T.hoursToday, 1) }), value: `${T.sharePct}%`, tone: "ai" },

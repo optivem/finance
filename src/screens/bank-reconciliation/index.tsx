@@ -249,7 +249,7 @@ function Tracker({ dto }: { dto: BankDto }) {
         />
         <BalanceStrip label={t("bal.label")} items={balanceItems()} />
         <MatchTabs label={t("tabs.label")} view={view} onChange={setView} tabs={(["toMatch", "confirmed", "rules", "manual"] as const).map((k) => ({ key: k, label: t(`tabs.${k}`), count: tabCount[k] }))} />
-        <div className="mr-list" data-view={view}>
+        <div className="mr-list" data-view={view} data-tour="bank-match">
           {view === "rules" ? (
             <>
               {AUTO.slice(0, 10).map((r, i) => (

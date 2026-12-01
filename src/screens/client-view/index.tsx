@@ -210,7 +210,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
         {signedClient && <p className="cv-role small" data-cv-role={role}>{t("roleNote", { role: t(`common:access.clientRole.${role}`), company: tx(client.name) })}</p>}
         {sees.company && <p className="cv-mine"><Link className="cv-btn cv-link" to="/client-view/company/" data-my-company>{t("company.open")}</Link></p>}
 
-        <section className="card cv-sec" id="cv-todo" aria-labelledby="cv-todo-h">
+        <section className="card cv-sec" id="cv-todo" aria-labelledby="cv-todo-h" data-tour="client-todo">
           <h3 id="cv-todo-h">{t("todoTitle")}</h3>
           {todoNow.total === 0 && <p className="muted">{t("allClear")}</p>}
           <ul className="cv-list">

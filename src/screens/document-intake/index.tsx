@@ -138,7 +138,7 @@ function Intake({ dto }: { dto: IntakeDto }) {
         </ul>
       </div>
       {kpiTiles()}
-      <div className="di-mails">
+      <div className="di-mails" data-tour="intake-mails">
         {D.MAILS.map((m) => {
           const docs = rs.filter((r) => r.doc.mail === m.id);
           return (

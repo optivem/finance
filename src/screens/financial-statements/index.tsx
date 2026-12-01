@@ -153,7 +153,7 @@ function Statements({ dto }: { dto: FsDto }) {
             ))}
           </div>
         </div>
-        <div className="card">
+        <div className="card" data-tour="fs-statement">
           <h3>{t(`stmt.${stmt}`)} · {name(cur)}</h3>
           <p className="muted small">{t("unit")} {t(`note.${stmt}`)}</p>
           {table(stmt, period)}

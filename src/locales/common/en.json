@@ -327,5 +327,66 @@
     "ledger": "In the books",
     "none": "No open item in the books",
     "rule": "Rule {{n}}"
+  },
+  "tour": {
+    "take": "Take the tour",
+    "takeHint": "Resets the demo data, then tells one story across the screens. Esc ends it.",
+    "label": "Guided tour",
+    "count": "{{n}} of {{count}}",
+    "as": "Shown as {{who}}",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "exit": "Exit tour",
+    "stops": {
+      "start": {
+        "title": "A demo, clearly marked",
+        "text": "Everything here is made up and stays in this browser: nothing is sent anywhere. The tour has just reset the demo data, so every screen starts fresh."
+      },
+      "calendar": {
+        "title": "Monday morning: what is due",
+        "text": "Ana, an accountant at the firm, starts the week here: every tax and reporting deadline across the clients, with the ones at risk on top."
+      },
+      "intake": {
+        "title": "Documents arrive by e-mail",
+        "text": "Each client sends scans and PDFs to its own address. AI reads and sorts them into queues; anything it is unsure about waits for a person."
+      },
+      "sef": {
+        "title": "Incoming e-invoices from SEF",
+        "text": "Supplier e-invoices arrive from SEF with a countdown to the deadline for accepting or rejecting them. AI checks them against the order and the goods receipt; Ana decides."
+      },
+      "bank": {
+        "title": "Bank reconciliation, line by line",
+        "text": "Each bank line sits next to the ledger entry the AI suggests, with its reason and confidence. A person confirms or rejects every match."
+      },
+      "supplier": {
+        "title": "Checks that explain themselves",
+        "text": "When an invoice fails a check, the message shows the value seen, what was expected, why, where the value came from and how to fix it. Never a bare \"invalid\"."
+      },
+      "reminders": {
+        "title": "Who owes what, and for how long",
+        "text": "Open customer invoices by age. For the overdue ones a reminder is drafted; a person reviews it before it goes out (simulated)."
+      },
+      "close": {
+        "title": "Month-end close for every client",
+        "text": "Marko, the reviewer, sees each client's close checklist, the blockers and the forecast close day against the target."
+      },
+      "statements": {
+        "title": "Where does this number come from?",
+        "text": "Vesna, the partner, reviews the statements. The (i) next to an amount traces it back to the posting, the document in the client's own system and the SEF e-invoice or bank line."
+      },
+      "client": {
+        "title": "The same work, seen by the client",
+        "text": "Now as Jelena, CFO of a client company: the portal, in the firm's brand, shows only her company: what is missing, the accountant's questions and her numbers."
+      },
+      "admin": {
+        "title": "Connector health and the SEF outage switch",
+        "text": "As the administrator: the state of every connection to ERPs, banks and SEF. Turn on the simulated SEF outage to show outgoing invoices being queued and sent later."
+      },
+      "timeSaved": {
+        "title": "Time saved",
+        "text": "The hours the firm saves each month and what they are worth, from volumes you can change. That is the story: AI does the routine work, people decide."
+      }
+    }
   }
 }

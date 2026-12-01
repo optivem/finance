@@ -236,7 +236,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           />
           <p className="muted small">{t("passAll", { a: AUTO, b: ALL })}</p>
         </div>
-        <div className="card" data-failed-checks>
+        <div className="card" data-failed-checks data-tour="supplier-validation">
           <h3>{t("fail.title")}</h3>
           <p className="small muted">{t("fail.lead")}</p>
           {CHECKED.flatMap((r) => failIssues(r))}

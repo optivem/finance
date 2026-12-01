@@ -327,5 +327,66 @@
     "ledger": "En comptabilité",
     "none": "Aucun poste ouvert en comptabilité",
     "rule": "Règle {{n}}"
+  },
+  "tour": {
+    "take": "Faire la visite",
+    "takeHint": "Réinitialise les données de démo, puis raconte une histoire à travers les écrans. Échap y met fin.",
+    "label": "Visite guidée",
+    "count": "{{n}} sur {{count}}",
+    "as": "Vu en tant que {{who}}",
+    "back": "Retour",
+    "next": "Suivant",
+    "finish": "Terminer",
+    "exit": "Quitter la visite",
+    "stops": {
+      "start": {
+        "title": "Une démo, clairement signalée",
+        "text": "Tout ici est inventé et reste dans ce navigateur : rien n’est envoyé. La visite vient de réinitialiser les données de démo, chaque écran repart donc de zéro."
+      },
+      "calendar": {
+        "title": "Lundi matin : ce qui est dû",
+        "text": "Ana, comptable du cabinet, commence la semaine ici : toutes les échéances fiscales et déclaratives des clients, les plus à risque en tête."
+      },
+      "intake": {
+        "title": "Les pièces arrivent par e-mail",
+        "text": "Chaque client envoie scans et PDF à sa propre adresse. L’IA les lit et les range dans des files ; ce dont elle n’est pas sûre attend une personne."
+      },
+      "sef": {
+        "title": "E-factures reçues de SEF",
+        "text": "Les e-factures fournisseurs arrivent de SEF avec un compte à rebours jusqu’au délai d’acceptation ou de refus. L’IA les rapproche de la commande et de la réception ; Ana décide."
+      },
+      "bank": {
+        "title": "Rapprochement bancaire, ligne par ligne",
+        "text": "Chaque ligne bancaire est à côté de l’écriture que l’IA propose, avec sa raison et sa confiance. Une personne confirme ou refuse chaque rapprochement."
+      },
+      "supplier": {
+        "title": "Des contrôles qui s’expliquent",
+        "text": "Quand une facture échoue à un contrôle, le message montre la valeur vue, la valeur attendue, la raison, d’où vient la valeur et comment corriger. Jamais un simple « invalide »."
+      },
+      "reminders": {
+        "title": "Qui doit quoi, et depuis quand",
+        "text": "Factures clients ouvertes par ancienneté. Pour celles en retard, une relance est rédigée ; une personne la relit avant l’envoi (simulé)."
+      },
+      "close": {
+        "title": "La clôture mensuelle de chaque client",
+        "text": "Marko, le réviseur, voit la liste de clôture de chaque client, les points bloquants et le jour de clôture prévu face à l’objectif."
+      },
+      "statements": {
+        "title": "D’où vient ce chiffre ?",
+        "text": "Vesna, l’associée, revoit les états financiers. Le (i) à côté d’un montant remonte jusqu’à l’écriture, la pièce dans le système du client et l’e-facture SEF ou la ligne bancaire."
+      },
+      "client": {
+        "title": "Le même travail, vu par le client",
+        "text": "Maintenant en tant que Jelena, directrice financière d’un client : le portail, aux couleurs du cabinet, ne montre que son entreprise : ce qui manque, les questions du comptable et ses chiffres."
+      },
+      "admin": {
+        "title": "État des connecteurs et l’interrupteur de panne SEF",
+        "text": "En tant qu’administrateur : l’état de chaque connexion aux ERP, aux banques et à SEF. Activez la panne SEF simulée pour montrer les factures sortantes mises en file puis envoyées plus tard."
+      },
+      "timeSaved": {
+        "title": "Temps gagné",
+        "text": "Les heures que le cabinet gagne chaque mois et leur valeur, à partir de volumes modifiables. Voilà l’histoire : l’IA fait la routine, les personnes décident."
+      }
+    }
   }
 }

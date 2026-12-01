@@ -102,7 +102,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
           { label: t("kCustomers"), value: new Set(list.map((r) => r.customer.id)).size },
           { label: t("kOldest"), value: Math.max(...list.map((r) => r.days)) },
         ]} />
-        <div className="card">
+        <div className="card" data-tour="reminders-ageing">
           <h3>{t("ageTitle")}</h3>
           <p className="muted small">{t("ageLead", { rate: EUR_RSD })}</p>
           <div className="bars pr-age">

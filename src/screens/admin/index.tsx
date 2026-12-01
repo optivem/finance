@@ -134,7 +134,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
     setSaid(t(outage ? "outage.saidOff" : "outage.saidOn"));
   };
   const outageCard = (
-    <div className={`card ad-outage ${outage ? "on" : ""}`} data-outage-card>
+    <div className={`card ad-outage ${outage ? "on" : ""}`} data-outage-card data-tour="sef-outage">
       <h3>{t("outage.title")}</h3>
       <p className="small">{t("outage.lead")}</p>
       <div className="ad-ctl">
