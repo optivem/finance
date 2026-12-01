@@ -40,10 +40,13 @@ async function reachStep(page: import('@playwright/test').Page, target: import('
   throw new Error('decision step not found');
 }
 
-const modules: { slug: string; key: string; field: string; change: (page: import('@playwright/test').Page) => Promise<void> }[] = [
-  { slug: 'bank-reconciliation', key: 'bank-reconciliation', field: 'decisions', change: async (page) => {
+// A visit starts as the default person, the accountant (#145). A module whose decision needs another role signs in as that person.
+const PARTNER = { who: { side: 'firm', role: 'partner', name: 'Vesna Kostić' }, role: 'owner' };
+const REVIEWER = { who: { side: 'firm', role: 'reviewer', name: 'Marko Ilić' }, role: 'approver' };
+const modules: { slug: string; key: string; field: string; as?: { who: object; role: string }; change: (page: import('@playwright/test').Page) => Promise<void> }[] = [
+  { slug: 'bank-reconciliation', key: 'bank-reconciliation', field: 'decisions', as: PARTNER, change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
-  { slug: 'supplier-invoices', key: 'supplier-invoices', field: 'decisions', change: async (page) => {
+  { slug: 'supplier-invoices', key: 'supplier-invoices', field: 'decisions', as: PARTNER, change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve|Odobri|Одобри)$/ }); await reachStep(page, b); await b.first().click(); } },
   { slug: 'payment-reminders', key: 'payment-reminders', field: 'decisions', change: async (page) => {
     const b = page.getByRole('button', { name: /^(Approve and send|Odobri i pošalji|Одобри и пошаљи)$/ }); await reachStep(page, b); await b.first().click(); } },
@@ -72,9 +75,9 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     await page.locator('button[data-confirm]').first().click(); } }, // confirm the first open payroll check
   { slug: 'group-reporting', key: 'group-reporting', field: 'decisions', change: async (page) => {
     await page.locator('button[data-review]').first().click(); } }, // mark the first subsidiary package reviewed
-  { slug: 'firm-billing', key: 'firm-billing', field: 'decisions', change: async (page) => {
+  { slug: 'firm-billing', key: 'firm-billing', field: 'decisions', as: PARTNER, change: async (page) => {
     const b = page.locator('button[data-approve]'); await reachStep(page, b); await b.first().click(); } }, // approve the first invoice of the run
-  { slug: 'erp-posting', key: 'erp-posting', field: 'decisions', change: async (page) => {
+  { slug: 'erp-posting', key: 'erp-posting', field: 'decisions', as: REVIEWER, change: async (page) => {
     await page.locator('button[data-approve=p01]').click(); } }, // the reviewer approves an entry prepared by someone else
   { slug: 'code-mapping', key: 'code-mapping', field: 'decisions', change: async (page) => {
     const b = page.locator('button[data-map=u1]'); await reachStep(page, b); await b.click(); } }, // map a code the last import did not know
@@ -89,6 +92,7 @@ for (const m of modules) {
   test(`${m.slug}: a change persists across a reload and is reset to the seed`, async ({ page }) => {
     const errors: string[] = [];
     page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
+    if (m.as) await page.addInitScript(a => { localStorage.setItem('demo-signin', JSON.stringify({ who: a.who })); localStorage.setItem('demo-role', a.role); }, m.as);
     await page.goto(`/${m.slug}/`, { waitUntil: 'networkidle' });
     expect(await store(page)).toBeNull(); // seed data: nothing stored yet
 
@@ -159,18 +163,21 @@ test('client view: an upload, approval and answer reach the accountant side and 
   expect(errors).toEqual([]);
 });
 
-// Sign-in (#88, #89): the start screen on a first visit, a client lands on their own company, the admin's actions reach the system log.
-test('sign in: start screen, client company, admin connector retry and view-as are logged', async ({ page }) => {
+// Sign-in (#88, #89, #145): a first visit starts as the default person on her home page; switching person from the user
+// menu lands a client on their own company; the switches and the admin's actions reach the system log.
+test('sign in: default person, switch to a client and the admin, connector retry and view-as are logged', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', c => { if (c.type() === 'error' || c.type() === 'warning') errors.push(c.text()); });
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('/', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-card]')).toHaveCount(3);
+  await expect(page.locator('[data-card]')).toHaveCount(0);
   await expect(page.locator('[data-demo-notice]')).toHaveCount(1);
+  await expect(page.locator('[data-user-menu]')).toHaveAttribute('title', /Ana Petrović/);
+  expect(await store(page)).toBeNull(); // the default sign-in is not a choice, so nothing is logged
 
-  await page.locator('[data-card=client]').click();
-  await page.locator('[data-company=c3]').click();
-  await page.locator('[data-person=client-user]').click();
+  await page.locator('[data-user-menu]').click();
+  await expect(page.locator('[data-switch=firm-accountant]')).toHaveAttribute('aria-current', 'true');
+  await page.locator('[data-switch=client-c3-user]').click();
   await expect(page).toHaveURL(/\/client-view\/$/);
   await expect(page.locator('.cv-brand')).toContainText('Hotel Obala');
   await expect(page.locator('[data-sec=numbers]')).toHaveCount(0);
@@ -179,11 +186,7 @@ test('sign in: start screen, client company, admin connector retry and view-as a
   await expect(page.locator('[data-user-menu]')).toHaveAttribute('title', /Luka/);
 
   await page.locator('[data-user-menu]').click();
-  await page.locator('[data-signout]').click();
-  await expect(page).toHaveURL(/\/start\/$/);
-  expect(await page.evaluate(() => localStorage.getItem('demo-signin'))).toBeNull();
-  await page.locator('[data-card=admin]').click();
-  await page.locator('[data-person=admin]').click();
+  await page.locator('[data-switch=admin]').click();
   await expect(page).toHaveURL(/\/admin\/$/);
   await page.locator('nav#steps button').nth(2).click();
   await page.locator('[data-conn=k06] summary').click();

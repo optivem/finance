@@ -446,6 +446,8 @@
   "userMenu": {
     "open": "Account menu: {{name}}",
     "settings": "Settings",
-    "signOut": "Sign out"
+    "switchPerson": "Switch person",
+    "adminGroup": "Administration",
+    "current": "current"
   }
 }

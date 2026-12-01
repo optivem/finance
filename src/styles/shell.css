@@ -217,12 +217,36 @@ a.tag, .tag-link { display: inline-flex; align-items: center; }
 .shell-period { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 12px; border: 1px solid var(--t-border); border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--t-ink-2); text-decoration: none; white-space: nowrap; flex: none; }
 .shell-period:hover { border-color: var(--t-primary); color: var(--t-primary); }
 .shell-period.locked { background: var(--t-success-bg); border-color: var(--t-success); color: var(--t-success); }
-.um { position: relative; display: flex; align-items: center; gap: 8px; flex: none; }
-.um-avatar, .um-gear { font: inherit; flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer; }
-.um-avatar { border: 2px solid var(--t-primary); background: var(--t-primary-subtle); color: var(--t-primary); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
+.um { position: relative; display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; }
+.um-avatar, .um-gear { font: inherit; flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; }
+.um-gear { cursor: pointer; }
+.um-avatar { box-sizing: border-box; border: 2px solid var(--t-primary); background: var(--t-primary-subtle); color: var(--t-primary); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
 .um-gear { border: 1px solid var(--t-border); background: transparent; color: var(--t-ink-2); font-size: 18px; }
-.um-avatar:hover, .um-avatar[aria-expanded="true"], .um-gear:hover, .um-gear[aria-expanded="true"] { border-color: var(--t-primary); }
-.um-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; width: min(300px, calc(100vw - 16px)); padding: 6px; display: flex; flex-direction: column; background: var(--t-surface); color: var(--t-ink); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); font-family: var(--t-font); }
+.um-gear:hover, .um-gear[aria-expanded="true"] { border-color: var(--t-primary); }
+/* #145: the avatar button; from 900px it also shows "name · role", which ellipsizes rather than widen the bar. */
+.um-btn { font: inherit; display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding: 0; border: 0; border-radius: 99px; background: transparent; color: var(--t-ink); cursor: pointer; }
+.um-btn:hover .um-avatar, .um-btn[aria-expanded="true"] .um-avatar { border-color: var(--t-primary); background: var(--t-surface); }
+.um-who { display: none; }
+@media (min-width: 900px) {
+  .um-btn { padding: 0 14px 0 0; border: 1px solid var(--t-border); }
+  .um-btn:hover, .um-btn[aria-expanded="true"] { border-color: var(--t-primary); }
+  .um-btn .um-avatar { margin: -1px 0 -1px -1px; }
+  .um-who { display: block; min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
+}
+.um-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 45; width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain; padding: 6px; display: flex; flex-direction: column; background: var(--t-surface); color: var(--t-ink); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); font-family: var(--t-font); }
+.um-panel > * { flex: none; }
+/* The switch list (#145) scrolls inside the panel, so on a short screen (phone landscape) the settings below stay reachable. */
+.um-panel > .um-switch { flex: 0 1 auto; min-height: 150px; }
+.um-people { overflow-y: auto; overscroll-behavior: contain; min-height: 0; max-height: 46dvh; }
+.um-grp { display: block; padding: 8px 8px 2px; font-size: 12px; font-weight: 600; color: var(--t-ink-2); overflow-wrap: anywhere; }
+.um-person { width: 100%; }
+.um-person .um-small { width: 32px; height: 32px; font-size: 12px; border-width: 1px; }
+.um-person .um-pn { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; line-height: 1.25; }
+.um-person .um-pn b { font-size: 14px; overflow-wrap: anywhere; }
+.um-person .um-pn small { font-size: 13px; color: var(--t-ink-2); overflow-wrap: anywhere; }
+.um-person.on { background: var(--t-primary-subtle); }
+.um-person.on b { color: var(--t-primary); }
+.um-person > i { color: var(--t-primary); font-weight: 700; }
 .um-head { display: flex; align-items: center; gap: 10px; padding: 8px 8px 10px; border-bottom: 1px solid var(--t-border); }
 .um-head .um-big { display: inline-grid; place-items: center; border-radius: 50%; flex: none; }
 .um-head div { display: flex; flex-direction: column; min-width: 0; font-size: 13px; color: var(--t-ink-2); }
@@ -237,8 +261,6 @@ a.tag, .tag-link { display: inline-flex; align-items: center; }
 .um-langs button:hover, .um-item:hover, .um-langs button:focus-visible, .um-item:focus-visible { background: var(--t-primary-subtle); }
 .um-item i { font-style: normal; width: 1.4em; text-align: center; color: var(--t-ink-2); }
 .um-item[aria-pressed="true"] { font-weight: 700; }
-.um-out { color: var(--t-danger); }
-.um-out i { color: var(--t-danger); }
 @media (max-width: 820px) {
   .shell-ctx { order: 10; flex: 1 0 100%; margin: 0 0 6px; }
   .shell-client { flex: 1 1 0; }

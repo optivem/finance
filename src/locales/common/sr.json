@@ -446,6 +446,8 @@
   "userMenu": {
     "open": "Meni naloga: {{name}}",
     "settings": "Podešavanja",
-    "signOut": "Odjavi se"
+    "switchPerson": "Promeni osobu",
+    "adminGroup": "Administracija",
+    "current": "trenutno"
   }
 }

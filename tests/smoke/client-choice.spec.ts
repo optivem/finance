@@ -45,7 +45,7 @@ test('home client strip opens that client with the switcher set', async ({ page 
   await expect(page.locator('.picker select')).toHaveValue('c6');
 });
 
-test('period chip: open, locked after the month-end sign-off; sign out', async ({ page }) => {
+test('period chip: open, locked after the month-end sign-off; switch person from the user menu', async ({ page }) => {
   await page.goto('/month-end-close/#step-4', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-period]')).toHaveAttribute('data-period', 'open');
   await page.locator('[data-signoff]').click();
@@ -61,7 +61,9 @@ test('period chip: open, locked after the month-end sign-off; sign out', async (
   await expect(page.locator('[data-user-panel]')).toBeHidden();
   await expect(page.locator('[data-user-menu]')).toBeFocused();
   await page.locator('[data-user-menu]').click();
-  await page.locator('[data-signout]').click();
-  await expect(page).toHaveURL(/\/start\/$/);
-  expect(await page.evaluate(() => localStorage.getItem('demo-signin'))).toBeNull();
+  await expect(page.locator('[data-signout]')).toHaveCount(0);
+  await page.locator('[data-switch=firm-reviewer]').click();
+  await expect(page.locator('[data-user-panel]')).toBeHidden();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator('[data-user-menu]')).toHaveAttribute('title', /Marko Ilić/);
 });

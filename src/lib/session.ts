@@ -1,5 +1,6 @@
-// Simulated sign-in (#88, #89): who is using the demo. No password, no e-mail: a choice on the start screen, kept in
-// localStorage under "demo-signin" like the language, so a reload keeps it and "Reset demo data" does not touch it.
+// Simulated sign-in (#88, #89, #145): who is using the demo. No password, no e-mail: a visitor starts as the default person
+// and switches from the user menu (or the start screen). Kept in localStorage under "demo-signin" like the language, so a
+// reload keeps it; "Reset demo data" returns to the default person.
 // Every person is made up. The super administrator (#89) can "view as" any user; that adds `viewingAs` and a banner.
 import { useSyncExternalStore } from "react";
 import type { Role } from "@/screens/roles/data";
@@ -121,10 +122,23 @@ export function stopViewAs() {
   write({ who: s.who });
   if (w) void logAccess({ id: subjectOf(w), action: "viewAsEnd", by: s.who.name, subject: `${w.name}|${subjectOf(w)}`, ...(w.side === "client" ? { client: w.company } : {}) });
 }
-/** Sign out (#142): ends any "view as" (logged), then nobody is signed in. */
-export function signOut() {
+/** Switching person from the user menu (#145): ends any "view as" (logged), then signs in as `w` (logged). */
+export function switchPerson(w: Who) {
   if (getSession()?.viewingAs) stopViewAs();
-  write(null);
+  signIn(w);
 }
+
+// ---- The default person (#145): there is always somebody signed in ----
+/** Ana Petrović, the firm's accountant: she drives the month-end story. */
+export const DEFAULT_WHO: Who = { side: "firm", role: "accountant", name: FIRM_PEOPLE.accountant };
+/** Signs in as the default person without an access-log entry (no one chose anything): a first visit, a deep link, a reset. */
+export function signInDefault() {
+  write({ who: DEFAULT_WHO });
+  setRole(ROLES_SCREEN_ROLE.accountant);
+}
+// A first visit or a deep link with no session: sign in before the first screen renders, so no screen sees "nobody".
+try {
+  if (typeof window !== "undefined" && !getSession()) { localStorage.setItem(SIGNIN_KEY, JSON.stringify({ who: DEFAULT_WHO })); setRole(ROLES_SCREEN_ROLE.accountant); }
+} catch { /* storage blocked: the start screen stays the fallback */ }
 /** Logs a company switch made inside the client view (firm side or no sign-in). */
 export const logCompanySwitch = (by: string, company: string) => logAccess({ id: company, action: "switchedCompany", by, subject: company, client: company });
