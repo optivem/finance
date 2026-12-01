@@ -8,15 +8,17 @@ The flow shared by the module screens: steps, a queue of AI suggestions, human d
 
 | Component | Use |
 | --- | --- |
-| `ModulePage`, `StepHeading`, `StepActions`, `CardTop`, `useStepNav` | Page with a title, step navigation and a help link; each step is `{ label, render }` |
+| `ModulePage`, `StepHeading`, `StepActions`, `CardTop`, `useStepNav` | Page with a title, step navigation and a help link; each step is `{ label, render }`. Step navigation (#79) is a thin segmented progress line with "Step 4 of 6 · Match" above it; every segment is a button (`nav#steps button`), labels show under the segments from 641px and are visually hidden on phones. `StepHeading({ title, lead, actions? })` is the page header: title 24px in ink, lead muted, optional actions on the right (no navy band). `useStepNav()` also gives `labels` |
 | `ClientPicker` | Select for one of the six invented clients |
-| `KpiTiles` | Row of tiles (`good`, `warn`, `ai` tones) |
-| `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`) |
-| `SuggestionQueue` | AI suggestions with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged |
-| `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` (`confidence.tsx`) | The one confidence scale: 90% and over high, 70-89% medium, under 70% low. Chip = colour + glyph + word; meter = bar + "NN% confidence". A screen's own "flag for a check" threshold is a separate rule |
+| `KpiTiles` | Row of tiles: label above, value in ink with an optional `unit`, optional `delta` (`{ value, vs, good?, dir? }`, e.g. "▲ 12% vs plan"; `good` colours the figure green/red). The tone (`good`, `warn`, `ai`) never colours the big number: it shows as a thin top edge (#79) |
+| `StackTable` | Table whose rows become stacked cards on phones; columns have a role (`party`, `amount`, `status`, `date`, `act`). Optional `footer` (one cell per column) renders a totals row in `<tfoot>` (#79). Every table gets row hover, a sticky header (inside its own scroll box) and 44px rows from 900px via `template.css` |
+| `SuggestionQueue` | AI suggestions as compact rows with reason and confidence; confirm, reject (with a reason) and undo; low confidence is flagged. Status tabs with counts (`QueueTabs`), a checkbox per open row that is not low confidence, "Select all open" and "Confirm N selected" (a sticky bar at the bottom on phones); all-clear through `EmptyState` (#79) |
+| `QueueTabs`, `inView` (`QueueTabs.tsx`) | Open · Decided · All tabs with a count badge (`.tabs .count`) above any review queue; default view All. Used by `SuggestionQueue`, supplier invoices and bank reconciliation |
+| `EmptyState` | The one empty / all-clear state (#79): `title`, optional `text`, `totals` (`{ label, value }[]`) and `action`; renders `.done-card`, which `.clear-card`, `.card.clear` and `.card.clear-note` share |
+| `ConfidenceChip`, `ConfidenceMeter`, `confidenceBand` (`confidence.tsx`) | The one confidence scale: 90% and over high, 70-89% medium, under 70% low. Chip = colour + glyph + word, on the chip tones (high = ok, medium = info, low = warn); meter = bar + "NN% confidence". A screen's own "flag for a check" threshold is a separate rule |
 | `DecisionButtons` | Accept / reject / decide differently (`other`) / undo, 40px or taller; `blocked` greys out a button the role may not press; `acceptAttrs` / `undoAttrs` carry data-attributes for focus. Supplier invoices wraps it with role checks |
 | `ResponsibleAiNote` | The "AI suggests, a person decides" note at the top of a screen (`small` variant) |
-| `SourceBadge` | Where a line came from: `ai`, `auto` or `manual`, label passed in |
+| `SourceBadge` | Where a line came from: `ai`, `auto` or `manual`, label passed in; maps onto the chip tones info / ok / warn |
 | `useDecisions` | The one decision hook: decide / undo / audit entries / persistence. `useDecisions` (confirm / reject / undo with `meta`), `useDecisionStore` (own decision and log shapes, e.g. expense checks, CFO dashboard) and `useQueueDecisions` (AI queue with bulk approval and all-clear; role rules passed in as `rules`). State is always `{ decisions, log, ...extras }`; the hook only sees `persist: { saved, save }`, so the transport can change without touching screens |
 | `InsightLines` | AI comments with the numbers they are based on |
 | `AuditLog` | List of the decision log; every screen with decisions renders it from `AuditRow`s (`tone`, `change`, `reason`, `badge` are optional) |
@@ -130,3 +132,10 @@ An optional `eInvoicing` block (#103) holds the country's e-invoicing system: wh
 ## Styles (`src/styles/`)
 
 `theme.css` (tokens), `base.css` (cards, panels, tags, tabs, text helpers), `shell.css`, `template.css`, `client-strip.css`, `insight.css`, `topics.css`.
+
+Look and feel (#79, from [look-and-feel-review.md](look-and-feel-review.md)):
+
+- **Tokens:** `--t-radius-card` 10px, `--t-radius-btn` 8px, `--t-radius-chip`, `--t-shadow-1` (on `.card`, `.panel`, `.kpi`, `.ai`), `--t-row-h` (44px), `--t-row-hover`, `--t-head-bg`, `--t-neutral` / `--t-neutral-bg` (the neutral chip); each has a dark value. The hero tokens are gone.
+- **Page header:** `h1`, `h2.hero`, `.page-title` are a plain 24px title in ink; `.page-head` (text left, `.page-head-actions` right) wraps title and lead. Home uses it too, so its lead sits with its title.
+- **Status chip:** `.tag` is the one chip, dot + word, tones `.ok`, `.warn`, `.bad`, `.info` and neutral. `.approved` / `.clear` / `.src-auto` = ok, `.rejected` = bad, `.warn` / `.src-manual` = warn, `.prog` / `.dec` / `.src-ai` / `.ai` = info. Confidence chips (`.band-*`) use the same tones with their glyph instead of the dot.
+- **Money:** `src/lib/format.ts`: `formatMoney(n, locale, currency?)`, `formatInt`, `useFormat()`. One locale-aware formatter for every amount (minus sign, never brackets); amounts quoted in AI texts are interpolated through it.

@@ -112,8 +112,8 @@
     "ai": {
       "a1": {
         "kind": "USt. passt nicht zum Steuersatz",
-        "suggestion": "Nettobetrag aufteilen: 96.000 zu 20 % und 24.000 zu 10 %",
-        "reason": "Die Positionen 3–5 sind Lebensmittel (ermäßigter Satz 10 %). Mit der Aufteilung geht die USt. genau auf: 19.200 + 2.400 = 21.600."
+        "suggestion": "Nettobetrag aufteilen: {{n1}} zu 20 % und {{n2}} zu 10 %",
+        "reason": "Die Positionen 3–5 sind Lebensmittel (ermäßigter Satz 10 %). Mit der Aufteilung geht die USt. genau auf: {{v1}} + {{v2}} = {{v}}."
       },
       "a2": {
         "kind": "Mögliche Dublette",

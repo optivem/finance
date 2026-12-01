@@ -108,7 +108,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
         {scope && <p className="cf-scope" data-scope={scope}>{t("scope.note", { name: name(scope) })}</p>}
         <KpiTiles items={[
           { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
-          { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), tone: "good" },
+          { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), unit: "h", tone: "good" },
         ]} />
         <h3 className="sect">{t("clientsTitle")}</h3>
         <div className="cl-grid">

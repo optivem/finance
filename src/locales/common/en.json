@@ -111,7 +111,18 @@
     "moreDetails": "More details",
     "clientLabel": "Client",
     "helpLink": "How to use this demo",
-    "print": "Print the cheat sheet"
+    "print": "Print the cheat sheet",
+    "stepOf": "Step {{n}} of {{count}}",
+    "tabAll": "All",
+    "tabOpen": "Open",
+    "tabDone": "Decided",
+    "selectAll": "Select all open",
+    "pick": "Select",
+    "confirmSelected": "Confirm {{count}} selected",
+    "clearSelection": "Clear selection",
+    "total": "Total",
+    "decided": "{{confirmed}} confirmed, {{rejected}} rejected",
+    "nothingHere": "Nothing in this view."
   },
   "insight": {
     "ai": "AI-drafted",

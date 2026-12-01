@@ -15,6 +15,8 @@ import { ModulePage, StepHeading, useStepNav, type StepNav } from "@/module-temp
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
+import { QueueTabs, inView, type QueueView } from "@/module-template/QueueTabs";
+import { formatMoney, formatInt } from "@/lib/format";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
 import type { InvoiceDto } from "@/lib/contracts";
@@ -32,6 +34,8 @@ const cur = (r: { cur?: string }) => r.cur || "RSD";
 const total = (c: { sef: number; email: number; scan: number }) => c.sef + c.email + c.scan;
 const rsd = (a: AiItem) => (a.cur === "EUR" ? a.amount * EUR_RSD : a.amount);
 const textKey = (id: string) => (id.startsWith("s") ? "sample" : id);
+/** Amounts quoted inside the AI texts, formatted like every other amount on the line (#79). */
+const textNums = (fmt: (n: number) => string) => ({ n1: fmt(96000), n2: fmt(24000), v1: fmt(19200), v2: fmt(2400), v: fmt(21600) });
 
 function Tracker({ dto }: { dto: InvoiceDto }) {
   const { AI, AISETUP, CHECKED, ERP_LAYOUT, IMPACT_SERIES, INBOX, LOW_CONF, MANUAL, POSTING, SAMPLES, USER } = dto.data;
@@ -41,6 +45,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   const { t } = useTranslation("supplier-invoices");
   const { lang, locale, tx } = useTx();
   const [sample, setSample] = useState(2);
+  const [view, setView] = useState<QueueView>("all");
   const role = useRole();
   const Q = useQueueDecisions(
     { saved: dto.state, save: api.supplierInvoices.save }, AI,
@@ -48,8 +53,9 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   );
   const { items, decisions, log, counts: c } = Q;
 
-  const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
-  const int = (n: number) => new Intl.NumberFormat(locale).format(n);
+  const money = (n: number) => formatMoney(n, locale);
+  const int = (n: number) => formatInt(n, locale);
+  const nums = textNums(money);
   const cname = (id: AiItem["client"]) => tx(clientById(id).name);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
 
@@ -234,8 +240,9 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
           blocked={Q.canAny ? "" : reasonText("role")} note={Q.canAny && Q.over ? `${Q.over} · ${reasonText("limit")}` : ""}
           items={Q.highPending.map((a) => ({ id: a.id, label: `${cname(a.client)} · ${a.invoice}`, amount: money2(a) }))}
         />
+        <QueueTabs view={view} counts={{ open: c.pending, done: items.length - c.pending, all: items.length }} onChange={setView} />
         <div className="ai-list">
-          {items.map((a) => {
+          {items.filter((a) => inView(view, !!decisions[a.id])).map((a) => {
             const d = decisions[a.id];
             const level = a.conf >= 90 ? "high" : a.conf >= LOW_CONF ? "mid" : "low";
             const k = `data.ai.${textKey(a.id)}`;
@@ -245,8 +252,8 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                   <div className="ai-main">
                     <div className="ai-kind">{t(`${k}.kind`)}</div>
                     <div className="ai-line"><strong>{cname(a.client)}</strong> · {tx(a.supplier)} · <span className="mono">{a.invoice}</span> · {money2(a)}</div>
-                    <p className="ai-sug"><b>{t("suggestion")}:</b> {t(`${k}.suggestion`)}</p>
-                    <p>{t(`${k}.reason`)}</p>
+                    <p className="ai-sug"><b>{t("suggestion")}:</b> {t(`${k}.suggestion`, nums)}</p>
+                    <p>{t(`${k}.reason`, nums)}</p>
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
@@ -397,7 +404,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     const en = i18n.getFixedT("en", NS);
     const stamp = (d: Date) => d.toISOString().replace("T", " ").slice(0, 19);
     const rows: (string | number)[][] = [["client", "supplier", "invoice", "amount", "currency", "check_failed", "resolution", "status"]];
-    items.forEach((a) => rows.push([clientById(a.client).name, a.supplier, a.invoice, a.amount.toFixed(2), cur(a), en(`data.ai.${textKey(a.id)}.kind`), en(`data.ai.${textKey(a.id)}.suggestion`), decisions[a.id] || "pending"]));
+    items.forEach((a) => rows.push([clientById(a.client).name, a.supplier, a.invoice, a.amount.toFixed(2), cur(a), en(`data.ai.${textKey(a.id)}.kind`), en(`data.ai.${textKey(a.id)}.suggestion`, textNums((n) => n.toFixed(2))), decisions[a.id] || "pending"]));
     MANUAL.forEach((m, i) => rows.push([clientById(m.client).name, m.supplier, "", m.amount.toFixed(2), "RSD", en(`data.manual.${i}.reason`), "", "open"]));
     INBOX.forEach((x) => rows.push([clientById(x.client).name, "", "", "", "", "", `${total(x)} invoices received`, "summary"]));
     log.slice().reverse().forEach((e) => {

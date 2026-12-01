@@ -111,7 +111,18 @@
     "moreDetails": "Plus de détails",
     "clientLabel": "Client",
     "helpLink": "Comment utiliser cette démo",
-    "print": "Imprimer l'aide-mémoire"
+    "print": "Imprimer l'aide-mémoire",
+    "stepOf": "Étape {{n}} sur {{count}}",
+    "tabAll": "Tout",
+    "tabOpen": "Ouverts",
+    "tabDone": "Décidés",
+    "selectAll": "Sélectionner tous les ouverts",
+    "pick": "Sélectionner",
+    "confirmSelected": "Confirmer la sélection ({{count}})",
+    "clearSelection": "Effacer la sélection",
+    "total": "Total",
+    "decided": "{{confirmed}} confirmé(s), {{rejected}} rejeté(s)",
+    "nothingHere": "Rien dans cette vue."
   },
   "insight": {
     "ai": "Rédigé par l'IA",

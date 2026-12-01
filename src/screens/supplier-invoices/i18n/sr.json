@@ -112,8 +112,8 @@
     "ai": {
       "a1": {
         "kind": "PDV ne odgovara stopi",
-        "suggestion": "Podeli osnovicu: 96.000 po stopi 20% i 24.000 po stopi 10%",
-        "reason": "Stavke 3–5 su prehrambeni proizvodi (posebna stopa 10%). Sa podelom se PDV tačno slaže: 19.200 + 2.400 = 21.600."
+        "suggestion": "Podeli osnovicu: {{n1}} po stopi 20% i {{n2}} po stopi 10%",
+        "reason": "Stavke 3–5 su prehrambeni proizvodi (posebna stopa 10%). Sa podelom se PDV tačno slaže: {{v1}} + {{v2}} = {{v}}."
       },
       "a2": {
         "kind": "Moguć duplikat",

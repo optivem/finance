@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 // The module page template. Every screen follows the same flow (overview, import, rule checks, AI suggestions,
 // a person decides, audit log, CSV export), so a screen is typed data plus a list of steps rendered with these parts.
 
-export interface StepNav { step: number; count: number; go: (n: number) => void }
+export interface StepNav { step: number; count: number; go: (n: number) => void; labels?: string[] }
 const StepContext = createContext<StepNav>({ step: 0, count: 1, go: () => {} });
 export const useStepNav = () => useContext(StepContext);
 
@@ -17,8 +17,8 @@ const fromHash = () => { const m = /^#step-([1-9])$/.exec(location.hash); return
 export function ModulePage({ title, steps, helpTo }: { title: string; steps: StepDef[]; helpTo?: string }) {
   const { t } = useTranslation();
   const [step, setStep] = useState(() => Math.min(fromHash() ?? 0, steps.length - 1));
-  const nav = useRef<HTMLElement>(null);
 
+  const labels = steps.map((s) => s.label);
   const go = (n: number) => { setStep(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
   useEffect(() => {
     const onHash = () => { const h = fromHash(); if (h !== null && h < steps.length) { setStep(h); window.scrollTo(0, 0); } };
@@ -26,44 +26,39 @@ export function ModulePage({ title, steps, helpTo }: { title: string; steps: Ste
     return () => window.removeEventListener("hashchange", onHash);
   }, [steps.length]);
 
-  // Step tabs: edge fades while more tabs are off-screen; the active tab is kept in view (horizontal only).
-  useEffect(() => {
-    const el = nav.current; if (!el) return;
-    const fades = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      el.classList.toggle("fade-l", el.scrollLeft > 2);
-      el.classList.toggle("fade-r", el.scrollLeft < max - 2);
-    };
-    const on = el.querySelector<HTMLElement>("button.on");
-    if (on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2;
-    fades();
-    el.addEventListener("scroll", fades, { passive: true });
-    window.addEventListener("resize", fades);
-    return () => { el.removeEventListener("scroll", fades); window.removeEventListener("resize", fades); };
-  }, [step, steps.length]);
-
   return (
-    <StepContext.Provider value={{ step, count: steps.length, go }}>
-      <nav className="steps" id="steps" ref={nav} aria-label={t("shell.steps")}>
-        {steps.map((s, i) => (
-          <button key={i} type="button" className={i === step ? "on" : i < step ? "done" : undefined} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}>
-            <i>{i + 1}</i>{s.label}
-          </button>
-        ))}
+    <StepContext.Provider value={{ step, count: steps.length, go, labels }}>
+      {/* #79 item 9: a thin segmented progress line with "Step 4 of 6 · Match"; every segment stays a button. */}
+      <nav className="steps" id="steps" aria-label={t("shell.steps")}>
+        <p className="steps-now" aria-live="polite">{t("template.stepOf", { n: step + 1, count: steps.length })} · <b>{steps[step].label}</b></p>
+        <ol>
+          {steps.map((s, i) => (
+            <li key={i}>
+              <button type="button" className={i === step ? "on" : i < step ? "done" : undefined} aria-current={i === step ? "step" : undefined} title={s.label} onClick={() => go(i)}>
+                <span><i>{i + 1}</i><span className="steps-label"> {s.label}</span></span>
+              </button>
+            </li>
+          ))}
+        </ol>
       </nav>
       <main>
         <h1 className="sr-only">{title}</h1>
         {helpTo && <p className="helpbar"><Link className="helplink" to={helpTo}>{t("template.helpLink")}</Link></p>}
-        <section className="screen on" key={step}>{steps[step].render({ step, count: steps.length, go })}</section>
+        <section className="screen on" key={step}>{steps[step].render({ step, count: steps.length, go, labels })}</section>
       </main>
       <footer><span>{t("footer")}</span></footer>
     </StepContext.Provider>
   );
 }
 
-/** Step heading in the hero band plus its lead paragraph. */
-export function StepHeading({ title, lead }: { title: string; lead: string }) {
-  return <><h2 className="hero">{title}</h2><p className="lead">{lead}</p></>;
+/** Page header of a step (#79 item 1): title, lead below it, optional actions on the right (below on phones). */
+export function StepHeading({ title, lead, actions }: { title: string; lead: string; actions?: ReactNode }) {
+  return (
+    <header className="page-head">
+      <div className="page-head-text"><h2 className="hero">{title}</h2><p className="lead">{lead}</p></div>
+      {actions && <div className="page-head-actions">{actions}</div>}
+    </header>
+  );
 }
 
 /** Back / Next buttons at the bottom of a step; `extra` replaces Next (for example the CSV export on the last step). */

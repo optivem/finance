@@ -10,8 +10,9 @@ export interface StackColumn {
   className?: string;
 }
 
-/** Table that turns into one card per row on phones; columns without a role go into a "More details" disclosure. */
-export function StackTable({ columns, rows, className = "" }: { columns: StackColumn[]; rows: { key: string; cells: ReactNode[] }[]; className?: string }) {
+/** Table that turns into one card per row on phones; columns without a role go into a "More details" disclosure.
+ *  `footer` (#79 item 6) is a totals row: one cell per column (null leaves it empty); on phones it stays one card. */
+export function StackTable({ columns, rows, className = "", footer }: { columns: StackColumn[]; rows: { key: string; cells: ReactNode[] }[]; className?: string; footer?: ReactNode[] }) {
   const { t } = useTranslation();
   const more = columns.map((c, i) => ({ c, i })).filter(({ c }) => !c.role);
   return (
@@ -34,6 +35,16 @@ export function StackTable({ columns, rows, className = "" }: { columns: StackCo
           </tr>
         ))}
       </tbody>
+      {footer && (
+        <tfoot>
+          <tr>
+            {footer.map((cell, i) => {
+              const c = columns[i];
+              return <td key={i} data-label={c.label} className={[c.role ? `st-${c.role}` : "st-more", c.className].filter(Boolean).join(" ")}>{cell}</td>;
+            })}
+          </tr>
+        </tfoot>
+      )}
     </table>
   );
 }

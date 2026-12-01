@@ -41,7 +41,7 @@
 .vr-imp-m { grid-column: 1 / -1; color: var(--t-muted); }
 @media (max-width: 640px) { .vr-imp { grid-template-columns: 1fr; } }
 @media (max-width: 800px) { .vr-overview th, .vr-overview td { padding: 6px 4px; font-size: 13px; } }
-.vr-kpis .kpi span { font-size: 22px; }
+.vr-kpis .kpi > span { font-size: 22px; }
 
 /* Draft return with the "Rules in use" panel: side by side on wide screens, the panel under the results on phones and tablets. */
 .vr-withrules { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }

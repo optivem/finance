@@ -9,7 +9,9 @@ import { CLIENTS } from "@/lib/clients";
 import { AREAS, MODULES } from "@/registry/modules";
 import { ClientStrip } from "@/shell/ClientStrip";
 import { ModuleLink } from "@/shell/ModuleLink";
+import { KpiTiles } from "@/module-template/KpiTiles";
 import { AgencyImpact } from "./AgencyImpact";
+import { NeedsAttention } from "./NeedsAttention";
 import { IntegrationsInfo } from "./IntegrationsInfo";
 import { DAYS_LEFT } from "./data";
 import "./style.css";
@@ -33,11 +35,14 @@ function FirmHome() {
   return (
     <>
       <main>
-        <div className="home-title"><h1 className="page-title">{t("title")}</h1><IntegrationsInfo /></div>
-        <p className="lead">{t("lead")}</p>
+        <header className="page-head home-title">
+          <div className="page-head-text"><h1 className="page-title">{t("title")}</h1><p className="lead">{t("lead")}</p></div>
+          <div className="page-head-actions"><IntegrationsInfo /></div>
+        </header>
         <p className="home-who" data-home-who>{t("signedIn", { name: tx(who.name), role: p.role, firm: tx(FIRM_NAME) })}</p>
         <DemoNotice />
-        <div className="facts">{facts.map(([k, v]) => <div className="fact" key={k}><b>{v}</b><small>{k}</small></div>)}</div>
+        <KpiTiles items={facts.map(([label, value]) => ({ label, value }))} />
+        <NeedsAttention />
         <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip /></div>
         <AgencyImpact />
         <div className="card">

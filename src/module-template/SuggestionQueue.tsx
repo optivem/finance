@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import type { Decisions } from "./useDecisions";
 import { ConfidenceChip, ConfidenceMeter } from "./confidence";
+import { EmptyState } from "./EmptyState";
+import { QueueTabs, inView, type QueueView } from "./QueueTabs";
 
 export interface Suggestion {
   id: string;
@@ -27,16 +29,27 @@ interface Props {
   onUndo: (id: string) => void;
 }
 
-/** AI suggestion queue: each card shows reason and confidence; a person confirms, rejects (with a reason) or undoes. */
+/** AI suggestion queue (#79 item 2): compact rows with status tabs and counts, a checkbox per open row and "Confirm N selected"
+ *  (sticky at the bottom on phones). Each row shows reason and confidence; a person confirms, rejects (with a reason) or undoes.
+ *  Low-confidence rows are flagged and never bulk-selectable: a person checks them one by one. */
 export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, lowFlag, empty, onConfirm, onReject, onUndo }: Props) {
   const { t } = useTranslation();
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
+  const [view, setView] = useState<QueueView>("all");
+  const [picked, setPicked] = useState<string[]>([]);
   const select = useRef<HTMLSelectElement>(null);
 
   useEffect(() => { if (rejecting) select.current?.focus(); }, [rejecting]);
 
-  if (!items.length) return <div className="card clear"><h3><span aria-hidden="true">✓</span> {empty}</h3></div>;
+  if (!items.length) return <EmptyState title={empty} />;
+
+  const open = items.filter((s) => !decisions[s.id]);
+  const pickable = open.filter((s) => s.confidence >= lowBelow).map((s) => s.id);
+  const sel = picked.filter((id) => pickable.includes(id));
+  const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const confirmed = Object.values(decisions).filter((d) => d.action === "confirmed").length;
+  const shown = items.filter((s) => inView(view, !!decisions[s.id]));
 
   const cancel = (id: string) => {
     setRejecting(null); setInvalid(false);
@@ -50,13 +63,30 @@ export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, low
   };
 
   return (
-    <div className="ai-list">
-      {items.map((s) => {
+    <div className="q-wrap">
+      {open.length === 0 && (
+        <EmptyState title={empty} totals={[{ label: t("template.total"), value: t("template.decided", { confirmed, rejected: items.length - confirmed }) }]} />
+      )}
+      <div className="q-tools">
+        <QueueTabs view={view} counts={{ open: open.length, done: items.length - open.length, all: items.length }} onChange={setView} />
+        {pickable.length > 1 && (
+          <div className="q-bulk">
+            <label><input type="checkbox" checked={sel.length === pickable.length} onChange={(e) => setPicked(e.target.checked ? pickable : [])} />{t("template.selectAll")}</label>
+          </div>
+        )}
+      </div>
+      {shown.length === 0 && <p className="muted">{t("template.nothingHere")}</p>}
+      <div className="ai-list">
+      {shown.map((s) => {
         const d = decisions[s.id];
         const low = s.confidence < lowBelow;
+        const canPick = pickable.includes(s.id);
         return (
           <article key={s.id} className={`ai ${d ? d.action : ""} ${low ? "flag" : ""}`} id={`b-${s.id}`}>
             <div className="ai-row">
+              {canPick && (
+                <label className="ai-pick"><input type="checkbox" checked={sel.includes(s.id)} onChange={() => toggle(s.id)} aria-label={`${t("template.pick")}: ${s.title}`} /></label>
+              )}
               <div className="ai-main">
                 <div className="ai-kind">{s.kicker}</div>
                 <div className="ai-line"><strong>{s.title}</strong></div>
@@ -98,6 +128,11 @@ export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, low
           </article>
         );
       })}
+      </div>
+      <div className="q-bulk-bar" hidden={sel.length === 0}>
+        <Button variant="ghost" onClick={() => setPicked([])}>{t("template.clearSelection")}</Button>
+        <Button variant="ok" onClick={() => { sel.forEach((id) => onConfirm(id)); setPicked([]); }}>{t("template.confirmSelected", { count: sel.length })}</Button>
+      </div>
     </div>
   );
 }

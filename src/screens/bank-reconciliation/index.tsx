@@ -6,6 +6,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { QueueTabs, inView, type QueueView } from "@/module-template/QueueTabs";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { DataAsOf } from "@/module-template/DataAsOf";
@@ -34,6 +35,7 @@ function Tracker({ dto }: { dto: BankDto }) {
   const { lang, locale, tx } = useTx();
   const [openPost, setOpenPost] = useState<Set<string>>(new Set());
   const [beforeOpen, setBeforeOpen] = useState(false);
+  const [view, setView] = useState<QueueView>("all");
   const role = useRole();
   const Q = useQueueDecisions({ saved: dto.state, save: api.bankReconciliation.save }, AI, queueRules<AiItem>({ rsd: (a) => a.amount, label: (a) => a.payer }));
   const { items, decisions, log, counts: c } = Q;
@@ -218,8 +220,9 @@ function Tracker({ dto }: { dto: BankDto }) {
           blocked={Q.canAny ? "" : reasonText("role")} note={Q.canAny && Q.over ? `${Q.over} · ${reasonText("limit")}` : ""}
           items={Q.highPending.map((a) => ({ id: a.id, label: tx(a.payer), amount: `${money(a.amount)} RSD` }))}
         />
+        <QueueTabs view={view} counts={{ open: c.pending, done: items.length - c.pending, all: items.length }} onChange={setView} />
         <div className="ai-list">
-          {items.map((a) => {
+          {items.filter((a) => inView(view, !!decisions[a.id])).map((a) => {
             const d = decisions[a.id];
             const lines = POSTING[a.id] ?? [];
             const open = openPost.has(a.id);

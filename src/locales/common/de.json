@@ -111,7 +111,18 @@
     "moreDetails": "Weitere Details",
     "clientLabel": "Mandant",
     "helpLink": "So nutzen Sie diese Demo",
-    "print": "Spickzettel drucken"
+    "print": "Spickzettel drucken",
+    "stepOf": "Schritt {{n}} von {{count}}",
+    "tabAll": "Alle",
+    "tabOpen": "Offen",
+    "tabDone": "Entschieden",
+    "selectAll": "Alle offenen auswählen",
+    "pick": "Auswählen",
+    "confirmSelected": "{{count}} ausgewählte bestätigen",
+    "clearSelection": "Auswahl aufheben",
+    "total": "Summe",
+    "decided": "{{confirmed}} bestätigt, {{rejected}} abgelehnt",
+    "nothingHere": "In dieser Ansicht ist nichts."
   },
   "insight": {
     "ai": "KI-Entwurf",

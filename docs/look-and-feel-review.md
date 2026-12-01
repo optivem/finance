@@ -83,3 +83,18 @@ Items 1, 2, 8, 9. Tabs with counts, filter chips by confidence, a checkbox per r
 | Before (360) | After (360) |
 | --- | --- |
 | ![Review queue before, 360 px](screenshots/look-and-feel/queue-before-360.png) | ![Review queue after, 360 px](screenshots/look-and-feel/queue-after-360.png) |
+
+## What shipped (#79) and where it differs from the mockups
+
+All changes go through the tokens (`theme.css`), `base.css`, `template.css`, `shell.css` and the shared components, so every screen picks them up; screen markup changed only where a screen had to use a shared component (home, supplier invoices, bank reconciliation, CFO dashboard).
+
+1. **Page header:** shipped as in the mockup (no band, 24px title, muted lead, optional actions in `StepHeading`). The home title and its lead now sit together.
+2. **Review queue:** compact rows, tabs with counts and a checkbox per row with "Confirm N selected" in `SuggestionQueue` (month-end close). Supplier invoices and bank reconciliation got the tabs; their bulk approval stays the existing "Review and confirm" bar (role limits and the summary before confirming), not row checkboxes. Rows still show the full reason (responsible AI), so they are taller than in the mockup. Default tab is **All**, not "To review", so decided items and Undo stay in view.
+3. **Bank reconciliation match rows:** **not shipped.** The `MatchRow` layout, its tabs (To match / Matched by rules / Manual / Excluded) and the balance strip are left for a follow-up; bank reconciliation has the restyled queue rows and tabs.
+4. **KPI tiles:** label above, value in ink, `unit` and `delta` in `KpiTiles`; tone moved to a thin top edge. Home's facts are now KPI tiles. No screen passes a delta yet (the demo data has no prior-period figures for those tiles); the CFO dashboard keeps its per-client actual vs plan rows.
+5. **Needs attention:** a home card with the open items of bank reconciliation and supplier invoices, each linking into its decision step. CFO comments, journal entries and clients over plan, and the sidebar count badge, are not in it yet.
+6. **Tables:** totals row (`StackTable` `footer`, styled `<tfoot>`), row hover, sticky header and 44px rows from 900px. A header only sticks where the table scrolls in its own box (cards scroll sideways, so in a card it scrolls with the page). One money formatter (`src/lib/format.ts`) fixes the mixed formats in supplier invoices.
+7. **Radius and elevation:** as proposed.
+8. **Chip scale:** as proposed; dot + word.
+9. **Step navigation:** a segmented progress line with "Step 4 of 6 · Match", but **above** the step title (in `ModulePage`) rather than under it, so screens did not need changes; labels show under the segments on wide screens.
+10. **Empty / all-clear:** one style for `.done-card`, `.clear-card`, `.card.clear` and `.clear-note`, plus `EmptyState` (sentence, totals, next action). Screens that write their own `.done-card` markup keep their wording.

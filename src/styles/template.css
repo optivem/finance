@@ -1,31 +1,60 @@
-/* Module page template: hero heading, KPI tiles, AI suggestion queue, audit log, tables, step actions.
+/* Module page template: page header, KPI tiles, AI suggestion queue, audit log, tables, step actions.
    Used by every screen through src/module-template/. Only --t-* tokens from theme.css. */
-h1, h2.hero { font-size: 26px; margin: 24px 0 0; padding: 24px 28px 4px; background: var(--t-hero); color: var(--t-hero-ink); border-radius: var(--t-radius-card) var(--t-radius-card) 0 0; line-height: 1.25; }
-h2.hero + .lead { margin: 0 0 24px; padding: 4px 28px 24px; background: var(--t-hero); color: var(--t-hero-sub); max-width: none; border-radius: 0 0 var(--t-radius-card) var(--t-radius-card); }
+/* Page header (#79 item 1): title 24px in ink, lead in muted, actions on the right. No band. */
+h1, h2.hero, .page-title { font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--t-ink); margin: 20px 0 4px; }
+h2.hero + .lead { margin: 0 0 20px; color: var(--t-muted); }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin: 20px 0 20px; }
+.page-head-text { flex: 1 1 320px; min-width: 0; }
+.page-head h2.hero, .page-head h1 { margin: 0 0 4px; }
+.page-head h2.hero + .lead, .page-head .lead { margin: 0; }
+.page-head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 h3 { font-size: 15px; margin: 0 0 12px; }
-.page-title { font-size: 24px; margin: 24px 0 4px; }
 
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--t-muted); font-weight: 600; border-bottom: 1px solid var(--t-border); padding: 6px 8px; }
+thead th { position: sticky; top: 0; z-index: 1; background: var(--t-head-bg); }
 td { border-bottom: 1px solid var(--t-border); padding: 8px; }
 tr:last-child td { border-bottom: 0; }
+/* #79 item 6: row rhythm, hover and a totals row (StackTable footer, or any <tfoot>) */
+@media (min-width: 900px) { tbody tr { height: var(--t-row-h); } }
+@media (hover: hover) { tbody tr:hover > td { background: var(--t-row-hover); } }
+tfoot td, tfoot th { border-top: 2px solid var(--t-ink-2); border-bottom: 0; padding: 10px 8px; font-weight: 700; color: var(--t-ink); font-size: 14px; text-transform: none; letter-spacing: 0; }
+tbody tr:last-child td { border-bottom: 0; }
 td.mono { white-space: nowrap; }
 .cact { white-space: normal; }
 
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.kpi { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 16px 18px; }
-.kpi span { display: block; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.kpi small { color: var(--t-muted); }
-.kpi.good span { color: var(--t-success); }
-.kpi.ai span { color: var(--t-primary); }
-.kpi.warn span { color: var(--t-warn); }
+/* KPI tile (#79 item 4): label above the value, value in ink with its unit, the tone on the comparison line
+   (or, without a comparison, as a thin top edge), never on the big number. */
+.kpi { display: flex; flex-direction: column; gap: 2px; min-width: 0; background: var(--t-surface); border: 1px solid var(--t-border); border-top-width: 3px; border-top-color: var(--t-border); border-radius: var(--t-radius-card); box-shadow: var(--t-shadow-1); padding: 12px 16px 14px; }
+.kpi > span { order: 2; display: block; font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--t-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi > small { order: 1; color: var(--t-muted); font-size: 13px; overflow-wrap: anywhere; hyphens: auto; }
+.kpi .kpi-unit { margin-left: 4px; font-size: 14px; font-weight: 600; color: var(--t-muted); }
+.kpi .kpi-delta { order: 3; margin: 2px 0 0; font-size: 13px; color: var(--t-muted); overflow-wrap: anywhere; }
+.kpi .kpi-delta b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .kpi-delta b.good { color: var(--t-success); }
+.kpi .kpi-delta b.bad { color: var(--t-danger); }
+.kpi.good { border-top-color: var(--t-success); }
+.kpi.ai { border-top-color: var(--t-primary); }
+.kpi.warn { border-top-color: var(--t-warn); }
 
 .rai { margin: 0; padding-left: 18px; }
 .rai li { margin: 6px 0; }
 
-.ai-list { display: grid; gap: 12px; }
-.ai-row { display: flex; gap: 20px; justify-content: space-between; }
-.ai { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 16px; }
+.ai-list { display: grid; gap: 8px; }
+/* Review queue (#79 item 2): compact rows. Checkbox | kind, party -> document, reason | confidence + decision. */
+.ai-row { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
+.ai { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); box-shadow: var(--t-shadow-1); padding: 12px 14px; }
+.ai-pick { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -8px -10px -10px; cursor: pointer; }
+.ai-pick input { width: 18px; height: 18px; margin: 0; accent-color: var(--t-primary); cursor: pointer; }
+.q-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 10px; }
+.q-tools .tabs { margin: 0; }
+.q-bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.q-bulk label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--t-ink-2); cursor: pointer; }
+.q-bulk input { width: 18px; height: 18px; accent-color: var(--t-primary); }
+.q-bulk-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.q-bulk-bar[hidden] { display: none; }
+.q-bulk-bar .ok { background: var(--t-success); color: var(--t-surface); border: 0; padding: 10px 16px; min-height: 44px; border-radius: var(--t-radius-btn); font-weight: 600; }
 .ai.flag { border-left: 4px solid var(--t-warn); }
 .ai.confirmed, .ai.approved, .ai.accepted, .ai.edited { border-color: var(--t-success); }
 .ai.rejected { opacity: .65; }
@@ -39,14 +68,15 @@ td.mono { white-space: nowrap; }
 .ai .lowflag { color: var(--t-warn); font-weight: 600; margin-top: 6px; }
 .ai .impact { margin-top: 8px; color: var(--t-ink); }
 .ai-main { min-width: 0; flex: 1; overflow-wrap: anywhere; }
-.ai-side { flex: none; width: 190px; text-align: right; }
+.ai-side { flex: none; width: 200px; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.ai-side .conf { width: 100%; }
 .ai-side small { color: var(--t-muted); }
 .conf { height: 6px; background: var(--t-border); border-radius: 99px; overflow: hidden; }
 .conf span { display: block; height: 100%; }
 .conf.high span { background: var(--t-success); }
 .conf.mid span { background: var(--t-primary); }
 .conf.low span { background: var(--t-warn); }
-.ai-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 10px; }
+.ai-btns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 6px; }
 .ai-btns .ok { background: var(--t-success); color: var(--t-surface); border: 0; padding: 10px 16px; min-height: 44px; border-radius: var(--t-radius-btn); }
 .ai-btns .no { background: transparent; color: var(--t-ink-2); border: 1px solid var(--t-muted); padding: 9px 16px; min-height: 44px; border-radius: var(--t-radius-btn); }
 .rej { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--t-border); display: grid; gap: 8px; max-width: 480px; }
@@ -56,8 +86,6 @@ td.mono { white-space: nowrap; }
 .rej-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .rej-btns button { min-height: 44px; padding: 8px 16px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-border); background: var(--t-surface); color: var(--t-ink); }
 .rej-btns .no { background: transparent; color: var(--t-ink-2); border-color: var(--t-muted); }
-.clear h3 { margin: 0; color: var(--t-success); }
-.tag.prog { background: var(--t-primary-subtle); color: var(--t-primary); }
 
 .audit { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .audit li { padding: 8px 0; border-bottom: 1px solid var(--t-border); font-size: 14px; overflow-wrap: anywhere; }
@@ -75,20 +103,22 @@ a.mini { color: var(--t-on-primary); }
 .picker select { flex: 1 1 220px; }
 
 @media (max-width: 640px) {
-  h2.hero { padding: 20px 18px 4px; font-size: 22px; }
-  h2.hero + .lead { padding: 4px 18px 20px; }
+  h1, h2.hero, .page-title { font-size: 22px; }
+  .page-head { margin: 16px 0; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .kpi span { font-size: 22px; }
-  .ai-row { flex-direction: column; gap: 10px; }
-  .ai-side { width: auto; text-align: left; }
+  .kpi { padding: 10px 12px 12px; }
+  .kpi > span { font-size: 20px; }
+  .ai-row { flex-wrap: wrap; gap: 8px; }
+  .ai-main { flex: 1 1 0; }
+  .ai-side { width: 100%; text-align: left; align-items: stretch; }
   .ai-btns { justify-content: flex-start; }
+  /* Bulk action sits in a sticky bar at the bottom of the screen on phones */
+  .q-bulk-bar { position: sticky; bottom: 0; z-index: 20; margin: 8px -16px 0; padding: 8px 16px; background: var(--t-surface); border-top: 1px solid var(--t-border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .12); }
+  .q-bulk-bar .ok { flex: 1 1 auto; }
   .picker select { flex-basis: 100%; }
 }
 
-/* SourceBadge: AI / automatic rule / manual */
-.tag.src-ai { background: var(--t-info-bg); color: var(--t-info); }
-.tag.src-auto { background: var(--t-success-bg); color: var(--t-success); }
-.tag.src-manual { background: var(--t-warn-bg); color: var(--t-warn); }
+/* SourceBadge: AI / automatic rule / manual map onto the chip tones in base.css (info / ok / warn). */
 
 /* Shared by several screens (moved out of the per-screen style.css files) */
 .ai-side > .link { margin-top: 2px; }
@@ -134,10 +164,15 @@ a.mini { color: var(--t-on-primary); }
 .fl-form .why { margin: 0; color: var(--t-danger); }
 .fl-res { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 .fl-note { overflow-wrap: anywhere; font-size: 14px; flex: 1 1 200px; min-width: 0; }
-.done-card { background: var(--t-success-bg); border: 1px solid var(--t-success); border-radius: var(--t-radius-card); padding: 14px 18px; margin-bottom: 16px; }
-.done-card h3 { margin: 0 0 4px; color: var(--t-success); }
-.done-card p { margin: 0 0 4px; }
-.tag.dec { background: var(--t-primary-subtle); color: var(--t-primary); }
+/* One empty / all-clear state (#79 item 10): EmptyState, .done-card, the queue's .clear-card and the older .card.clear / .clear-note.
+   One sentence, the totals that were decided, the next action. */
+.done-card, .clear-card, .card.clear, .card.clear-note { background: var(--t-success-bg); border: 1px solid var(--t-success); border-left-width: 4px; border-radius: var(--t-radius-card); box-shadow: none; padding: 12px 16px; margin: 0 0 16px; color: var(--t-ink); }
+.done-card h3, .clear-card h3, .card.clear h3 { margin: 0 0 4px; font-size: 16px; color: var(--t-success); }
+.done-card p, .clear-card p, .card.clear-note p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.done-card > :last-child, .clear-card > :last-child, .card.clear > :last-child { margin-bottom: 0; }
+.done-totals { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 6px; padding: 0; list-style: none; font-size: 14px; }
+.done-totals b { font-variant-numeric: tabular-nums; }
+.done-card .done-next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .aud-note { font-style: italic; overflow-wrap: anywhere; }
 .privacy { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); margin: 0 0 16px; color: var(--t-ink); }
 .privacy > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 10px 18px; font-weight: 600; color: var(--t-primary); list-style-position: inside; }

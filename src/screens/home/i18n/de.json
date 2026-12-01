@@ -31,5 +31,11 @@
     "note": "Eine Schätzung, kein Versprechen. Der Buchhalter prüft weiterhin jeden KI-Vorschlag, und die Einsparung hängt davon ab, wie vollständig die Unterlagen der Mandanten sind. Die voreingestellten Stunden pro Mandant sind der Durchschnitt der geplanten Stunden der sechs Demo-Mandanten.",
     "mio": "{{n}} Mio. RSD"
   },
-  "signedIn": "Angemeldet als {{name}}, {{role}}, {{firm}}."
+  "signedIn": "Angemeldet als {{name}}, {{role}}, {{firm}}.",
+  "attention": {
+    "title": "Braucht Aufmerksamkeit",
+    "bank": "Bankzeilen, die auf eine Zuordnungsentscheidung warten",
+    "invoices": "Lieferantenrechnungen, die auf eine Entscheidung warten",
+    "clear": "Im Moment wartet nichts auf eine Entscheidung."
+  }
 }

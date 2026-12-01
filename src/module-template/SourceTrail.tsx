@@ -1,3 +1,4 @@
+import { formatMoney } from "@/lib/format";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
@@ -19,7 +20,7 @@ export function SourceTrail({ figure, amount, label, client = "c1", currency = "
   const btn = useRef<HTMLButtonElement>(null);
   if (!hasTrail(figure) || !amount) return null;
   const tr = trailOf(figure, amount, client);
-  const money = (n: number) => `${new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} ${currency}`;
+  const money = (n: number) => formatMoney(n, locale, currency);
   const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
   const pct = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n);
 

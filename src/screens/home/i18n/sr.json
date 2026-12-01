@@ -31,5 +31,11 @@
     "note": "Ovo je procena, a ne obećanje. Računovođa i dalje pregleda svaki AI predlog, a ušteda zavisi od toga koliko su dokumenti klijenata potpuni. Podrazumevani broj sati po klijentu je prosek planiranih sati šest klijenata iz demonstracije.",
     "mio": "{{n}} mil. RSD"
   },
-  "signedIn": "Prijavljeni ste kao {{name}}, {{role}}, {{firm}}."
+  "signedIn": "Prijavljeni ste kao {{name}}, {{role}}, {{firm}}.",
+  "attention": {
+    "title": "Čeka na vas",
+    "bank": "Stavke izvoda koje čekaju odluku o sparivanju",
+    "invoices": "Ulazne fakture koje čekaju odluku",
+    "clear": "Trenutno ništa ne čeka odluku."
+  }
 }

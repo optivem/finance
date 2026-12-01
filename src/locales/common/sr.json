@@ -111,7 +111,18 @@
     "moreDetails": "Više detalja",
     "clientLabel": "Klijent",
     "helpLink": "Kako se koristi ovaj demo",
-    "print": "Odštampaj podsetnik"
+    "print": "Odštampaj podsetnik",
+    "stepOf": "Korak {{n}} od {{count}}",
+    "tabAll": "Sve",
+    "tabOpen": "Otvoreno",
+    "tabDone": "Odlučeno",
+    "selectAll": "Izaberi sve otvorene",
+    "pick": "Izaberi",
+    "confirmSelected": "Potvrdi izabrane ({{count}})",
+    "clearSelection": "Poništi izbor",
+    "total": "Ukupno",
+    "decided": "potvrđeno: {{confirmed}}, odbijeno: {{rejected}}",
+    "nothingHere": "U ovom prikazu nema ničega."
   },
   "insight": {
     "ai": "AI nacrt",

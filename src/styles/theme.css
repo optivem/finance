@@ -9,8 +9,12 @@
   --t-danger: #991b1b; --t-danger-bg: #fef2f2;
   --t-info: #075985; --t-info-bg: #e0f2fe;
   --t-warn: #92400e; --t-warn-bg: #fffbeb;
-  --t-hero: #0b3a6f; --t-hero-ink: #ffffff; --t-hero-sub: #cfe0f5; --t-topbar: #0b3a6f;
-  --t-radius-card: 14px; --t-radius-btn: 10px;
+  --t-topbar: #0b3a6f;
+  /* #79: calmer shapes and table rhythm (docs/look-and-feel-review.md items 6 and 7) */
+  --t-radius-card: 10px; --t-radius-btn: 8px; --t-radius-chip: 99px;
+  --t-shadow-1: 0 1px 2px rgba(15, 27, 45, .06), 0 1px 1px rgba(15, 27, 45, .04);
+  --t-row-h: 44px; --t-row-hover: #f3f6fb; --t-head-bg: var(--t-surface);
+  --t-neutral: #475569; --t-neutral-bg: #eef1f5;
   --t-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-family: var(--t-font);
 }
@@ -24,7 +28,10 @@
     --t-danger: #f87171; --t-danger-bg: #3a1717;
     --t-info: #7dd3fc; --t-info-bg: #0c2a3d;
     --t-warn: #fbbf24; --t-warn-bg: #33270f;
-    --t-hero: #0f2f57; --t-hero-ink: #ffffff; --t-hero-sub: #b9cde6; --t-topbar: #06101d;
+    --t-topbar: #06101d;
+    --t-shadow-1: 0 1px 2px rgba(0, 0, 0, .35);
+    --t-row-hover: #172c48;
+    --t-neutral: #b6c3d4; --t-neutral-bg: #1c3050;
   }
 }
 /* Links never fall back to the browser default blue (class rules still win). */
