@@ -48,7 +48,8 @@
     "payroll": "Lohnabrechnung",
     "connectors": "Verbindungen",
     "group-reporting": "Konzernreporting",
-    "firm-billing": "Zeit und Abrechnung der Kanzlei"
+    "firm-billing": "Zeit und Abrechnung der Kanzlei",
+    "erp-posting": "Buchen im ERP des Mandanten"
   },
   "clients": {
     "c1": {

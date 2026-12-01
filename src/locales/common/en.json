@@ -48,7 +48,8 @@
     "payroll": "Payroll",
     "connectors": "Connections",
     "group-reporting": "Group reporting",
-    "firm-billing": "Firm time and billing"
+    "firm-billing": "Firm time and billing",
+    "erp-posting": "Posting to the client's ERP"
   },
   "clients": {
     "c1": {

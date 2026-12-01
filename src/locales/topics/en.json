@@ -134,6 +134,11 @@
         "does": "The firm's own business: hours per client and person against the fixed monthly fee, which clients lose money, the monthly billing run and who owes the firm.",
         "ai": "None: fees come from the service packages, hours from the client strip and the rules are fixed.",
         "gain": "The firm CFO sees margin, unbilled hours and receivables in one place, and the billing run takes minutes."
+      },
+      "erp-posting": {
+        "does": "Entries the firm prepares (accruals, corrections, payroll, depreciation) are approved by a second person and posted into the client's own SAP, NAV / Business Central, Odoo, Pantheon or SAP Business One, with the document number it gives back.",
+        "ai": "Suggests which of the client's cost centres an unknown one of ours should map to, with its reason and confidence.",
+        "gain": "No retyping of entries into the client's system, and a refused posting (closed period, unknown cost centre) comes back with a fix instead of an email thread."
       }
     },
     "hWhy": "Why automate",
@@ -518,6 +523,22 @@
       "value": [
         "By hand, the hours come from a timesheet export and the invoices are typed one by one. Here the proposal is ready on the last day of the month.",
         "Sending via SEF is simulated: nothing leaves the browser."
+      ]
+    },
+    "erp-posting": {
+      "title": "Posting to the client's ERP",
+      "what": [
+        "The firm prepares the month's accruals, corrections, payroll and depreciation, but the books live in the client's own system. Someone has to get every approved entry into that system: SAP, NAV / Business Central and the others.",
+        "It matters because an entry that is not posted, or posted into a closed month or to a cost centre the client does not have, leaves the client's books wrong without anyone noticing."
+      ],
+      "auto": [
+        "Software: translates our konto and cost centres into the client's codes, posts each approved entry, keeps the document number the system gives back and shows its reply when it refuses.",
+        "AI: suggests a mapping for a cost centre the client's system does not know, with a confidence.",
+        "Person: a second person approves every entry before posting (four-eyes, per the Permissions matrix) and chooses the fix for every refusal; every post, failure and retry is logged."
+      ],
+      "value": [
+        "By hand, entries are retyped into each client's system, and a refused posting is found days later. Here every entry carries its document number or its reason.",
+        "Clients with only Excel get a posting file instead; nothing is ever posted without an approval."
       ]
     }
   },

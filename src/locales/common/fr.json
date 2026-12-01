@@ -48,7 +48,8 @@
     "payroll": "Paie",
     "connectors": "Connexions",
     "group-reporting": "Reporting de groupe",
-    "firm-billing": "Temps et facturation du cabinet"
+    "firm-billing": "Temps et facturation du cabinet",
+    "erp-posting": "Comptabilisation dans l'ERP du client"
   },
   "clients": {
     "c1": {

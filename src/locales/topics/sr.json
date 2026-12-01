@@ -134,6 +134,11 @@
         "does": "Sopstveno poslovanje agencije: sati po klijentu i osobi naspram fiksne mesečne naknade, koji klijenti donose gubitak, mesečno fakturisanje i ko duguje agenciji.",
         "ai": "Nema: naknade dolaze iz paketa usluga, sati iz trake klijenata, a pravila su fiksna.",
         "gain": "Finansijski direktor agencije vidi maržu, nefakturisane sate i potraživanja na jednom mestu, a fakturisanje traje nekoliko minuta."
+      },
+      "erp-posting": {
+        "does": "Naloge koje agencija pripremi (razgraničenja, ispravke, zarade, amortizacija) odobrava drugo lice i oni se knjiže u sopstveni ERP klijenta, uz broj dokumenta koji sistem vrati.",
+        "ai": "Predlaže na koje troškovno mesto klijenta preslikati naše troškovno mesto koje njegov sistem ne poznaje, sa obrazloženjem i pouzdanošću.",
+        "gain": "Nema prekucavanja naloga u sistem klijenta, a odbijeno knjiženje (zatvoren period, nepoznato troškovno mesto) vraća se sa ispravkom umesto sa nizom poruka."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -518,6 +523,22 @@
       "value": [
         "Ručno, sati dolaze iz izvoza evidencije vremena, a računi se kucaju jedan po jedan. Ovde je predlog spreman poslednjeg dana u mesecu.",
         "Slanje preko SEF-a je simulirano: ništa ne napušta pregledač."
+      ]
+    },
+    "erp-posting": {
+      "title": "Knjiženje u ERP klijenta",
+      "what": [
+        "Agencija priprema mesečna razgraničenja, ispravke, zarade i amortizaciju, ali knjige se vode u sistemu samog klijenta. Svaki odobreni nalog mora da stigne u taj sistem, bilo da je to SAP ili neki drugi ERP.",
+        "To je važno jer nalog koji nije proknjižen, ili je proknjižen u zatvoren mesec ili na troškovno mesto koje klijent nema, ostavlja knjige klijenta netačnim, a da to niko ne primeti."
+      ],
+      "auto": [
+        "Softver: prevodi naša konta i troškovna mesta u šifre klijenta, knjiži svaki odobreni nalog, čuva broj dokumenta koji sistem vrati i prikazuje odgovor kada sistem odbije knjiženje.",
+        "AI: predlaže preslikavanje za troškovno mesto koje sistem klijenta ne poznaje, sa pouzdanošću.",
+        "Čovek: drugo lice odobrava svaki nalog pre knjiženja (četiri oka, prema matrici ovlašćenja) i bira ispravku za svako odbijanje; svako knjiženje, odbijanje i ponovni pokušaj upisuje se u dnevnik."
+      ],
+      "value": [
+        "Ručno se nalozi prekucavaju u sistem svakog klijenta, a odbijeno knjiženje se otkrije danima kasnije. Ovde svaki nalog nosi svoj broj dokumenta ili razlog.",
+        "Klijenti koji imaju samo Excel dobijaju datoteku za knjiženje; ništa se ne knjiži bez odobrenja."
       ]
     }
   },

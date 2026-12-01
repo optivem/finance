@@ -134,6 +134,11 @@
         "does": "Das eigene Geschäft der Kanzlei: Stunden je Mandant und Person gegen das feste Monatshonorar, welche Mandanten Verlust bringen, der monatliche Abrechnungslauf und wer der Kanzlei Geld schuldet.",
         "ai": "Keine: Honorare kommen aus den Leistungspaketen, Stunden aus der Mandantenleiste, die Regeln sind fest.",
         "gain": "Der CFO der Kanzlei sieht Marge, nicht abgerechnete Stunden und Forderungen an einem Ort, der Abrechnungslauf dauert Minuten."
+      },
+      "erp-posting": {
+        "does": "Von der Kanzlei vorbereitete Buchungen (Abgrenzungen, Korrekturen, Lohn, Abschreibungen) werden von einer zweiten Person freigegeben und im eigenen SAP, NAV / Business Central, Odoo, Pantheon oder SAP Business One des Mandanten gebucht, mit der zurückgegebenen Belegnummer.",
+        "ai": "Schlägt vor, welcher Kostenstelle des Mandanten eine dort unbekannte Kostenstelle von uns zugeordnet wird, mit Begründung und Konfidenz.",
+        "gain": "Kein Abtippen von Buchungen im System des Mandanten, und eine abgelehnte Buchung (geschlossene Periode, unbekannte Kostenstelle) kommt mit einer Korrektur zurück statt mit einer E-Mail-Kette."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -518,6 +523,22 @@
       "value": [
         "Von Hand kommen die Stunden aus einem Zeiterfassungsexport und die Rechnungen werden einzeln getippt. Hier liegt der Vorschlag am letzten Tag des Monats bereit.",
         "Der Versand über SEF ist simuliert: Nichts verlässt den Browser."
+      ]
+    },
+    "erp-posting": {
+      "title": "Buchen im ERP des Mandanten",
+      "what": [
+        "Die Kanzlei bereitet Abgrenzungen, Korrekturen, Lohn und Abschreibungen des Monats vor, aber die Bücher liegen im eigenen System des Mandanten. Jede freigegebene Buchung muss dort ankommen: SAP, NAV / Business Central und die anderen.",
+        "Das zählt, weil eine nicht gebuchte Buchung, oder eine in einem geschlossenen Monat oder auf einer Kostenstelle, die der Mandant nicht hat, seine Bücher unbemerkt falsch lässt."
+      ],
+      "auto": [
+        "Software: übersetzt unsere Konten und Kostenstellen in die Codes des Mandanten, bucht jede freigegebene Buchung, behält die zurückgegebene Belegnummer und zeigt die Antwort, wenn das System ablehnt.",
+        "KI: schlägt eine Zuordnung für eine Kostenstelle vor, die das System des Mandanten nicht kennt, mit Konfidenz.",
+        "Mensch: Eine zweite Person gibt jede Buchung vor dem Buchen frei (Vier-Augen-Prinzip, laut Berechtigungsmatrix) und wählt die Korrektur jeder Ablehnung; jede Buchung, Ablehnung und Wiederholung wird protokolliert."
+      ],
+      "value": [
+        "Von Hand werden Buchungen in jedes Mandantensystem abgetippt, und eine abgelehnte Buchung fällt Tage später auf. Hier trägt jede Buchung ihre Belegnummer oder ihren Grund.",
+        "Mandanten nur mit Excel erhalten stattdessen eine Buchungsdatei; nichts wird ohne Freigabe gebucht."
       ]
     }
   },

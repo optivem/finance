@@ -123,3 +123,6 @@ export type GroupDto = ScreenDto<GroupData, DecisionsState<import("@/screens/gro
 /** Firm time and billing (#92): staff, hours split, rates for extra work, trend, prior revenue and the firm's receivables. */
 export type BillingData = DataOf<typeof import("@/screens/firm-billing/data")>;
 export type BillingDto = ScreenDto<BillingData, DecisionsState<import("@/screens/firm-billing/logic").Dec, import("@/screens/firm-billing/logic").LogRow>>;
+/** ERP posting (#97): entries to post into the clients' systems, their charts and cost centres, the scripted replies. */
+export type ErpData = DataOf<typeof import("@/screens/erp-posting/data")>;
+export type ErpDto = ScreenDto<ErpData, DecisionsState<import("@/screens/erp-posting/logic").Dec, import("@/screens/erp-posting/logic").LogRow>>;

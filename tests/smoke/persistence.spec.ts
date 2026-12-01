@@ -70,6 +70,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     await page.locator('button[data-review]').first().click(); } }, // mark the first subsidiary package reviewed
   { slug: 'firm-billing', key: 'firm-billing', field: 'decisions', change: async (page) => {
     const b = page.locator('button[data-approve]'); await reachStep(page, b); await b.first().click(); } }, // approve the first invoice of the run
+  { slug: 'erp-posting', key: 'erp-posting', field: 'decisions', change: async (page) => {
+    await page.locator('button[data-approve=p01]').click(); } }, // the reviewer approves an entry prepared by someone else
 ];
 
 for (const m of modules) {

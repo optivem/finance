@@ -48,7 +48,8 @@
     "payroll": "Obračun zarada",
     "connectors": "Veze sa sistemima",
     "group-reporting": "Izveštavanje grupe",
-    "firm-billing": "Vreme i naplata agencije"
+    "firm-billing": "Vreme i naplata agencije",
+    "erp-posting": "Knjiženje u ERP klijenta"
   },
   "clients": {
     "c1": {

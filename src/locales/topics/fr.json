@@ -134,6 +134,11 @@
         "does": "L'activité propre du cabinet : heures par client et par personne face aux honoraires mensuels fixes, les clients déficitaires, la facturation mensuelle et qui doit de l'argent au cabinet.",
         "ai": "Aucune : les honoraires viennent des offres de services, les heures du bandeau clients, les règles sont fixes.",
         "gain": "Le DAF du cabinet voit marge, heures non facturées et créances au même endroit, et la facturation prend quelques minutes."
+      },
+      "erp-posting": {
+        "does": "Les écritures préparées par le cabinet (régularisations, corrections, paie, amortissements) sont approuvées par une deuxième personne et comptabilisées dans le propre SAP, NAV / Business Central, Odoo, Pantheon ou SAP Business One du client, avec le numéro de pièce renvoyé.",
+        "ai": "Suggère à quel centre de coûts du client faire correspondre l'un des nôtres qu'il ne connaît pas, avec son motif et sa confiance.",
+        "gain": "Plus de ressaisie des écritures dans le système du client, et une écriture refusée (période clôturée, centre de coûts inconnu) revient avec une correction plutôt qu'un fil d'e-mails."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -518,6 +523,22 @@
       "value": [
         "À la main, les heures viennent d'un export de feuilles de temps et les factures sont saisies une à une. Ici, la proposition est prête le dernier jour du mois.",
         "L'envoi via SEF est simulé : rien ne quitte le navigateur."
+      ]
+    },
+    "erp-posting": {
+      "title": "Comptabilisation dans l'ERP du client",
+      "what": [
+        "Le cabinet prépare les régularisations, corrections, paie et amortissements du mois, mais la comptabilité vit dans le système du client. Chaque écriture approuvée doit y arriver : SAP, NAV / Business Central et les autres.",
+        "C'est important, car une écriture non comptabilisée, ou passée dans un mois clôturé ou sur un centre de coûts que le client n'a pas, laisse ses comptes faux sans que personne ne le remarque."
+      ],
+      "auto": [
+        "Logiciel : traduit nos comptes et centres de coûts dans les codes du client, comptabilise chaque écriture approuvée, garde le numéro de pièce renvoyé et affiche la réponse en cas de refus.",
+        "IA : suggère une correspondance pour un centre de coûts que le système du client ne connaît pas, avec une confiance.",
+        "Personne : une deuxième personne approuve chaque écriture avant la comptabilisation (quatre yeux, selon la matrice des autorisations) et choisit la correction de chaque refus ; chaque comptabilisation, refus et nouvelle tentative est journalisé."
+      ],
+      "value": [
+        "À la main, les écritures sont ressaisies dans chaque système client, et un refus se découvre des jours plus tard. Ici, chaque écriture porte son numéro de pièce ou son motif.",
+        "Les clients sur Excel reçoivent un fichier d'écritures ; rien n'est comptabilisé sans approbation."
       ]
     }
   },
