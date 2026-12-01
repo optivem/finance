@@ -5,6 +5,7 @@ import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
+import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { ApiScreen } from "@/components/ApiScreen";
 import { api } from "@/lib/api";
 import type { AdminDto, AdminLogRow, SefDto } from "@/lib/contracts";
@@ -243,6 +244,7 @@ function Sef({ dto, adm }: { dto: SefDto; adm: AdminDto }) {
                     {r.std === "draft" && !r.dec && <Button variant="ok" data-send={r.inv.id} disabled={blocked(r)} onClick={() => sendOut(r)}>{t(outage ? "queueBtn" : "sendBtn")}</Button>}
                     {r.inv.fix && !r.dec && <Button variant="ok" data-fix={r.inv.id} disabled={blocked(r)} onClick={() => fixOut(r)}>{t(`fix.${r.inv.fix}.btn`)}</Button>}
                     {r.dec && <Button variant="link" onClick={() => undoOut(r)}>{t("common:template.undo")}</Button>}
+                    {!r.dec && ((r.std === "draft") || r.inv.fix) && <SimulatedNote />}
                   </div>
                 </div>
               </div>

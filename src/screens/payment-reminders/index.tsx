@@ -6,6 +6,7 @@ import { reminderMail } from "./mail";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
+import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
@@ -242,6 +243,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
                     <div className="ai-btns">
                       {r.status === "pending" && <>
                         <Button variant="ok" onClick={() => send(r)}>{t("sendBtn")}</Button>
+                        <SimulatedNote />
                         <Button variant="no" aria-expanded={skipping === r.inv.id} onClick={() => openSkip(r.inv.id)}>{t("skipBtn")}</Button>
                         <Button variant="ghost" onClick={() => pause(r.customer.id)}>{t("pauseBtn")}</Button>
                       </>}

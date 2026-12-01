@@ -10,6 +10,7 @@ import { ADMIN_PERSON, landingOf, startViewAs, useSession } from "@/lib/session"
 import { usersNow, userKey, whoOf, type User, type UserChange } from "@/lib/users";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
+import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
@@ -241,6 +242,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
                     {v.state === "paused"
                       ? <Button className="ad-mini" onClick={() => connAct(v, "resumed")} data-resume={v.id}>{t("conn.resume")}</Button>
                       : <Button className="ad-mini" onClick={() => connAct(v, "paused")} data-pause={v.id}>{t("conn.pause")}</Button>}
+                    <SimulatedNote />
                     <span className="ad-links"><Link to={configPath(v.client, v.system)} data-config={v.id}>{common("modules.connectors")} →</Link></span>
                   </div>
                   <h4 className="ad-h4">{t("conn.runs")}</h4>

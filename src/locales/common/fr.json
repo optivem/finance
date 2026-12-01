@@ -114,6 +114,7 @@
     "helpLink": "Comment utiliser cette démo",
     "print": "Imprimer l’aide-mémoire",
     "stepOf": "Étape {{n}} sur {{count}}",
+    "simulated": "Simulé : rien ne quitte votre navigateur.",
     "tabAll": "Tout",
     "tabOpen": "Ouverts",
     "tabDone": "Décidés",

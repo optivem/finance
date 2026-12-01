@@ -10,6 +10,7 @@ import { connViews, schemaOf } from "@/lib/connectors";
 import { StatusChip } from "@/screens/connectors/StatusChip";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
+import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading } from "@/module-template/ModulePage";
@@ -218,6 +219,7 @@ function Wizard({ dto, adm }: { dto: SetupDto; adm: AdminDto }) {
                   <div className="cs-testbox">
                     <Button className="cs-btn" data-test-btn={s.id} disabled={testing !== null} onClick={() => runTest(s.id)}>{t("testBtn")}</Button>
                     {testLine(s.id)}
+                    <SimulatedNote />
                   </div>
                 </div>
               )}

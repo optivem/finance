@@ -114,6 +114,7 @@
     "helpLink": "How to use this demo",
     "print": "Print the cheat sheet",
     "stepOf": "Step {{n}} of {{count}}",
+    "simulated": "Simulated: nothing leaves your browser.",
     "tabAll": "All",
     "tabOpen": "Open",
     "tabDone": "Decided",

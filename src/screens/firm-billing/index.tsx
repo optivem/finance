@@ -7,6 +7,7 @@ import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { actingWho, FIRM_NAME, FIRM_PEOPLE, useSession, type Who } from "@/lib/session";
 import { useAdminDecisions } from "@/lib/permissions";
 import { Button } from "@/components/ui/button";
+import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
@@ -349,7 +350,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
           {inv.status !== "ready" && <Button variant="ghost" data-undo={inv.client} disabled={!rights.run} onClick={() => undoInvoice(inv)}>{inv.status === "held" ? t("release") : t("common:template.undo")}</Button>}
           {adj?.kind === "adj" && inv.status === "ready" && <Button variant="ghost" disabled={!rights.run} onClick={() => undoAdj(inv)}>{t("adjUndo")}</Button>}
         </div>
-        {inv.status === "ready" && <p className="small muted fb-sim">{t("simSend")}</p>}
+        {inv.status === "ready" && <SimulatedNote>{t("simSend")}</SimulatedNote>}
         {inv.status === "approved" && <p className="small muted">{t("undoNote")}</p>}
         {f && (
           <div className="fb-form">
