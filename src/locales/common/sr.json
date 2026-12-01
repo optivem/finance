@@ -47,7 +47,8 @@
     "document-intake": "Prijem dokumenata",
     "payroll": "Obračun zarada",
     "connectors": "Veze sa sistemima",
-    "group-reporting": "Izveštavanje grupe"
+    "group-reporting": "Izveštavanje grupe",
+    "firm-billing": "Vreme i naplata agencije"
   },
   "clients": {
     "c1": {

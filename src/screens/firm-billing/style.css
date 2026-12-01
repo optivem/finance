@@ -1,0 +1,72 @@
+/* Firm time and billing only; shared page parts live in src/styles/template.css. */
+.fb .fb-note { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-card); background: var(--t-info-bg); color: var(--t-ink); overflow-wrap: anywhere; }
+.fb .fb-neg { color: var(--t-danger); font-weight: 600; }
+.fb .fb-flags { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.fb .fb-sim { color: var(--t-muted); margin: 8px 0 0; overflow-wrap: anywhere; }
+.fb .fb-sim .link { margin-left: 4px; }
+.fb .fb-rem { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fb .fb-rem .mini { margin: 0; }
+
+/* Margin trend: six bars, losses in red, this month in the primary colour */
+.fb .fb-trend { display: inline-flex; align-items: flex-end; gap: 3px; height: 28px; width: 72px; vertical-align: middle; }
+.fb .fb-trend i { flex: 1; min-height: 2px; background: var(--t-border); border-radius: 2px 2px 0 0; }
+.fb .fb-trend i.now { background: var(--t-primary); }
+.fb .fb-trend i.neg { background: var(--t-danger); }
+
+/* Extra hours and invoices: one card each */
+.fb .fb-items { display: grid; gap: 10px; margin-bottom: 16px; }
+.fb .fb-item { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; display: grid; gap: 8px; }
+.fb .fb-item.st-approved { border-left-color: var(--t-success); }
+.fb .fb-item.st-held, .fb .fb-item.st-pending { border-left-color: var(--t-warn); }
+.fb .fb-item.st-rejected { border-left-color: var(--t-danger); }
+.fb .fb-item.st-ready { border-left-color: var(--t-primary); }
+.fb .fb-item > p { margin: 0; }
+.fb .fb-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.fb .fb-main { min-width: 0; overflow-wrap: anywhere; }
+.fb .fb-main p { margin: 2px 0 0; }
+.fb .fb-warn { color: var(--t-warn); font-weight: 600; }
+.fb .fb-ok { color: var(--t-success); font-weight: 600; }
+.fb .fb-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb .fb-btns > button { margin: 0; min-height: 44px; }
+.fb .fb-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+.fb .fb-bulk button { margin: 0; }
+
+/* Adjust / hold form and its check message */
+.fb .fb-form { display: grid; gap: 6px; max-width: 560px; }
+.fb .fb-form > label { font-weight: 600; font-size: 14px; }
+.fb .fb-form input, .fb .fb-form textarea { font: inherit; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; max-width: 100%; box-sizing: border-box; }
+.fb .fb-form [aria-invalid="true"] { border-color: var(--t-danger); }
+.fb .fb-form p { margin: 0; }
+.fb .fb-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); display: grid; gap: 8px; }
+.fb .fb-check p { margin: 0 0 4px; color: var(--t-danger); }
+.fb .fb-check dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.fb .fb-check dt { color: var(--t-muted); }
+.fb .fb-check dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Invoice preview */
+.fb .fb-preview { border: 1px dashed var(--t-border); border-radius: var(--t-radius-btn); padding: 12px; background: var(--t-bg); min-width: 0; }
+.fb .fb-ph { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-bottom: 10px; }
+.fb .fb-ph > div:first-child { display: grid; gap: 2px; }
+.fb .fb-pmeta { display: grid; gap: 2px; }
+.fb .fb-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.fb .fb-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--t-border); overflow-wrap: anywhere; }
+.fb .fb-lines .num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fb .fb-lines .fb-sub { font-weight: 600; }
+.fb .fb-lines .fb-total { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--t-ink); }
+
+@media (max-width: 480px) {
+  .fb .fb-sum { grid-template-columns: minmax(0, 1fr); }
+  .fb .fb-btns > button { flex: 1 1 auto; }
+}
+
+/* Tables keep to their card: the wide profit table scrolls inside it */
+.fb .fb-scroll { overflow-x: auto; max-width: 100%; }
+.fb .fb-scroll:focus-visible { outline: 2px solid var(--t-primary); outline-offset: 2px; }
+.fb .sub-line { display: block; font-size: 13px; color: var(--t-muted); font-weight: 400; }
+.fb .fb-flags .tag { white-space: nowrap; }
+@media (min-width: 481px) { .fb .fb-profit td:first-child { min-width: 140px; } }
+.fb .fb-sum > .tag { justify-self: start; }
+/* The main action of a card (approve) uses the call-to-action colours, as in .actions */
+.fb .fb-btns button.primary, .fb .fb-bulk button.primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); font-weight: 600; border-radius: var(--t-radius-btn); padding: 8px 16px; }
+.fb .fb-btns button.primary:hover:not(:disabled), .fb .fb-bulk button.primary:hover:not(:disabled) { background: var(--cta-hover); border-color: var(--cta-hover); }
+.fb button.primary:disabled { opacity: .45; cursor: not-allowed; }

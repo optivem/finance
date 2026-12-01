@@ -41,7 +41,6 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   // A client signed in (#88) sees only their own company; the firm (and a visitor who has not signed in) sees every client.
   const who = actingWho(useSession());
   const scope = who?.side === "client" ? who.company : null;
-  const firmCfo = who?.side === "firm" && who.role === "cfo";
   const data = scope ? { ...dto.data, DATA: dto.data.DATA.filter((c) => c.id === scope) } : dto.data;
   bindData(data);
   const { DATA, LOW_CONF } = data;
@@ -107,7 +106,6 @@ function Dashboard({ dto }: { dto: CfoDto }) {
       <>
         <StepHeading title={t("s0Title")} lead={scope ? t("scope.lead", { name: name(scope) }) : t("s0Lead")} />
         {scope && <p className="cf-scope" data-scope={scope}>{t("scope.note", { name: name(scope) })}</p>}
-        {firmCfo && <p className="cf-scope" data-firm-cfo>{t("scope.firmCfo")}</p>}
         <KpiTiles items={[
           { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
           { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), tone: "good" },

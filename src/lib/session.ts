@@ -81,10 +81,10 @@ export const actingWho = (s: Session | null): Who | null => s?.viewingAs ?? s?.w
 /** The client company the acting user belongs to (screens scope to it), or null for the firm, the admin and no sign-in. */
 export const companyScope = (s: Session | null): CompanyId | null => { const w = actingWho(s); return w?.side === "client" ? w.company : null; };
 
-/** Where each sign-in lands. Firm CFO: the firm's billing screen (#92) is not built yet, so the CFO dashboard's portfolio. */
+/** Where each sign-in lands. Firm CFO: the firm's own time and billing (#92); a client CFO: the CFO dashboard. */
 export function landingOf(w: Who): string {
   if (w.side === "admin") return "/admin/";
-  if (w.side === "firm") return w.role === "cfo" ? "/cfo-dashboard/" : "/";
+  if (w.side === "firm") return w.role === "cfo" ? "/firm-billing/" : "/";
   return w.role === "cfo" ? "/cfo-dashboard/" : "/client-view/";
 }
 

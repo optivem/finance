@@ -47,7 +47,8 @@
     "document-intake": "Document intake",
     "payroll": "Payroll",
     "connectors": "Connections",
-    "group-reporting": "Group reporting"
+    "group-reporting": "Group reporting",
+    "firm-billing": "Firm time and billing"
   },
   "clients": {
     "c1": {

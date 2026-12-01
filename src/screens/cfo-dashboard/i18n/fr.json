@@ -248,7 +248,6 @@
   "flowTitle": "Comment cela fonctionne",
   "scope": {
     "lead": "Les chiffres de {{name}} face au budget, avec des commentaires IA qu’une personne vérifie.",
-    "note": "Vous ne voyez que votre propre entreprise : {{name}}.",
-    "firmCfo": "DAF du cabinet : les finances propres du cabinet (honoraires vs heures par client, travail non facturé, taux d’occupation) viendront avec « Temps et facturation du cabinet », pas encore construit. D’ici là, vous voyez ici le portefeuille de tous les clients."
+    "note": "Vous ne voyez que votre propre entreprise : {{name}}."
   }
 }

@@ -30,7 +30,7 @@
       "accountant": "prepares and posts entries",
       "reviewer": "reviews and approves",
       "partner": "runs the firm",
-      "cfo": "the firm's own finances"
+      "cfo": "the firm's own finances: time and billing"
     },
     "client": {
       "admin": "sees everything, approves, manages users",

@@ -68,6 +68,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     await page.locator('button[data-confirm]').first().click(); } }, // confirm the first open payroll check
   { slug: 'group-reporting', key: 'group-reporting', field: 'decisions', change: async (page) => {
     await page.locator('button[data-review]').first().click(); } }, // mark the first subsidiary package reviewed
+  { slug: 'firm-billing', key: 'firm-billing', field: 'decisions', change: async (page) => {
+    const b = page.locator('button[data-approve]'); await reachStep(page, b); await b.first().click(); } }, // approve the first invoice of the run
 ];
 
 for (const m of modules) {

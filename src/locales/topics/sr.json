@@ -129,6 +129,11 @@
         "does": "Izmišljena grupa sa matičnim društvom u Austriji i zavisnim društvima u Srbiji, Hrvatskoj i Mađarskoj: mesec svakog zavisnog društva u EUR raspoređen na kontni plan grupe, upareni odnosi povezanih lica i jedan pregled cele grupe.",
         "ai": "Predlaže verovatan uzrok svake razlike između povezanih lica (kurs, vremenska razlika, nedostaje faktura) i ispravku, sa pouzdanošću.",
         "gain": "Izveštaji, uparivanje povezanih lica i pregled grupe na jednom ekranu umesto tabela koje kruže između zemalja."
+      },
+      "firm-billing": {
+        "does": "Sopstveno poslovanje agencije: sati po klijentu i osobi naspram fiksne mesečne naknade, koji klijenti donose gubitak, mesečno fakturisanje i ko duguje agenciji.",
+        "ai": "Nema: naknade dolaze iz paketa usluga, sati iz trake klijenata, a pravila su fiksna.",
+        "gain": "Finansijski direktor agencije vidi maržu, nefakturisane sate i potraživanja na jednom mestu, a fakturisanje traje nekoliko minuta."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -497,6 +502,22 @@
       "value": [
         "Ručno, izveštaji i potvrde stanja povezanih lica danima kruže elektronskom poštom. Ovde su razlike i njihovi verovatni uzroci odmah vidljivi.",
         "Pregled grupe je za demo pojednostavljen i tako označen: eliminiše se samo prodaja između povezanih lica."
+      ]
+    },
+    "firm-billing": {
+      "title": "Vreme i naplata agencije",
+      "what": [
+        "Knjigovodstvena agencija klijentima prodaje fiksnu mesečnu naknadu (paket usluga), a dodatni rad naplaćuje po satu. Zaposleni beleže sate koje provedu na svakom klijentu.",
+        "To je važno jer fiksna naknada krije klijente koji troše više sati nego što plaćaju, a dodatni rad koji nikad nije fakturisan je izgubljen prihod."
+      ],
+      "auto": [
+        "Softver: deli sate svakog klijenta na osobe, vrednuje ih po trošku, poredi ih sa naknadom, predlaže račun za svakog klijenta i čuva trend od 6 meseci.",
+        "Veštačka inteligencija: nema je na ovom ekranu; pravila su fiksna.",
+        "Čovek: partner odobrava dodatne sate pre nego što se naplate; finansijski direktor agencije odobrava, menja ili zadržava svaki račun; svaka odluka se beleži."
+      ],
+      "value": [
+        "Ručno, sati dolaze iz izvoza evidencije vremena, a računi se kucaju jedan po jedan. Ovde je predlog spreman poslednjeg dana u mesecu.",
+        "Slanje preko SEF-a je simulirano: ništa ne napušta pregledač."
       ]
     }
   },

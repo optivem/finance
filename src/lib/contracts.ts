@@ -120,3 +120,6 @@ export type ConnectorsDto = ScreenDto<ConnectorsData, DecisionsState<import("@/s
 /** Group reporting (#104): the made-up group, its local accounts, demo FX rates and the intercompany pairs. */
 export type GroupData = DataOf<typeof import("@/screens/group-reporting/data")>;
 export type GroupDto = ScreenDto<GroupData, DecisionsState<import("@/screens/group-reporting/logic").Dec, import("@/screens/group-reporting/logic").LogRow>>;
+/** Firm time and billing (#92): staff, hours split, rates for extra work, trend, prior revenue and the firm's receivables. */
+export type BillingData = DataOf<typeof import("@/screens/firm-billing/data")>;
+export type BillingDto = ScreenDto<BillingData, DecisionsState<import("@/screens/firm-billing/logic").Dec, import("@/screens/firm-billing/logic").LogRow>>;

@@ -129,6 +129,11 @@
         "does": "A made-up group with a parent in Austria and subsidiaries in Serbia, Croatia and Hungary: each subsidiary's month in EUR mapped to the group chart, intercompany balances matched and one view of the whole group.",
         "ai": "Suggests the likely cause of each intercompany difference (exchange rate, timing, missing invoice) and a fix, with a confidence.",
         "gain": "Packages, intercompany matching and the group view on one screen instead of spreadsheets passed between countries."
+      },
+      "firm-billing": {
+        "does": "The firm's own business: hours per client and person against the fixed monthly fee, which clients lose money, the monthly billing run and who owes the firm.",
+        "ai": "None: fees come from the service packages, hours from the client strip and the rules are fixed.",
+        "gain": "The firm CFO sees margin, unbilled hours and receivables in one place, and the billing run takes minutes."
       }
     },
     "hWhy": "Why automate",
@@ -497,6 +502,22 @@
       "value": [
         "By hand, packages and intercompany confirmations go back and forth by email for days. Here the differences and their likely causes are visible at once.",
         "The group view is simplified for the demo and labelled as such: only intercompany sales are eliminated."
+      ]
+    },
+    "firm-billing": {
+      "title": "Firm time and billing",
+      "what": [
+        "An accounting firm sells its clients a fixed monthly fee (the service package) and bills extra work by the hour. Its staff record the hours they spend on each client.",
+        "It matters because a fixed fee hides clients that cost more hours than they pay for, and extra work that is never billed is lost revenue."
+      ],
+      "auto": [
+        "Software: splits each client's hours between the people, prices them at cost, compares them with the fee, proposes each client's invoice and keeps the 6-month trend.",
+        "AI: none on this screen; the rules are fixed.",
+        "Person: a partner approves extra hours before they are billed; the firm CFO approves, adjusts or holds each invoice; every decision is logged."
+      ],
+      "value": [
+        "By hand, the hours come from a timesheet export and the invoices are typed one by one. Here the proposal is ready on the last day of the month.",
+        "Sending via SEF is simulated: nothing leaves the browser."
       ]
     }
   },

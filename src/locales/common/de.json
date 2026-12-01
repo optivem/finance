@@ -47,7 +47,8 @@
     "document-intake": "Belegeingang",
     "payroll": "Lohnabrechnung",
     "connectors": "Verbindungen",
-    "group-reporting": "Konzernreporting"
+    "group-reporting": "Konzernreporting",
+    "firm-billing": "Zeit und Abrechnung der Kanzlei"
   },
   "clients": {
     "c1": {

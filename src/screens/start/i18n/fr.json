@@ -30,7 +30,7 @@
       "accountant": "saisit et comptabilise",
       "reviewer": "contrôle et valide",
       "partner": "dirige le cabinet",
-      "cfo": "les finances du cabinet"
+      "cfo": "les finances propres du cabinet : temps et facturation"
     },
     "client": {
       "admin": "voit tout, valide, gère les utilisateurs",

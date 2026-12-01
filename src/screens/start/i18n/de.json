@@ -30,7 +30,7 @@
       "accountant": "erfasst und bucht",
       "reviewer": "prüft und gibt frei",
       "partner": "leitet die Kanzlei",
-      "cfo": "die Finanzen der Kanzlei"
+      "cfo": "die eigenen Finanzen der Kanzlei: Zeit und Abrechnung"
     },
     "client": {
       "admin": "sieht alles, gibt frei, verwaltet Nutzer",

@@ -129,6 +129,11 @@
         "does": "Ein erfundener Konzern mit Mutter in Österreich und Töchtern in Serbien, Kroatien und Ungarn: der Monat jeder Tochter in EUR, dem Konzernkontenplan zugeordnet, konzerninterne Salden abgestimmt und eine Sicht auf den ganzen Konzern.",
         "ai": "Schlägt für jede konzerninterne Differenz die wahrscheinliche Ursache (Wechselkurs, Zeitpunkt, fehlende Rechnung) und eine Korrektur vor, mit Konfidenz.",
         "gain": "Packages, Abstimmung und Konzernsicht auf einem Bildschirm statt Tabellen, die zwischen Ländern hin- und hergehen."
+      },
+      "firm-billing": {
+        "does": "Das eigene Geschäft der Kanzlei: Stunden je Mandant und Person gegen das feste Monatshonorar, welche Mandanten Verlust bringen, der monatliche Abrechnungslauf und wer der Kanzlei Geld schuldet.",
+        "ai": "Keine: Honorare kommen aus den Leistungspaketen, Stunden aus der Mandantenleiste, die Regeln sind fest.",
+        "gain": "Der CFO der Kanzlei sieht Marge, nicht abgerechnete Stunden und Forderungen an einem Ort, der Abrechnungslauf dauert Minuten."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -497,6 +502,22 @@
       "value": [
         "Von Hand gehen Packages und Saldenbestätigungen tagelang per E-Mail hin und her. Hier sind die Differenzen und ihre wahrscheinlichen Ursachen sofort sichtbar.",
         "Die Konzernsicht ist für die Demo vereinfacht und so gekennzeichnet: Eliminiert werden nur konzerninterne Umsätze."
+      ]
+    },
+    "firm-billing": {
+      "title": "Zeit und Abrechnung der Kanzlei",
+      "what": [
+        "Eine Kanzlei verkauft ihren Mandanten ein festes Monatshonorar (das Leistungspaket) und rechnet Zusatzarbeit nach Stunden ab. Die Mitarbeitenden erfassen ihre Stunden je Mandant.",
+        "Das ist wichtig, weil ein festes Honorar Mandanten verdeckt, die mehr Stunden kosten, als sie zahlen, und nicht abgerechnete Zusatzarbeit verlorener Umsatz ist."
+      ],
+      "auto": [
+        "Software: verteilt die Stunden jedes Mandanten auf die Personen, bewertet sie zu Kosten, vergleicht sie mit dem Honorar, schlägt die Rechnung je Mandant vor und führt den 6-Monats-Verlauf.",
+        "KI: keine auf diesem Bildschirm; die Regeln sind fest.",
+        "Mensch: Ein Partner genehmigt Zusatzstunden, bevor sie abgerechnet werden; der CFO der Kanzlei genehmigt, ändert oder hält jede Rechnung zurück; jede Entscheidung wird protokolliert."
+      ],
+      "value": [
+        "Von Hand kommen die Stunden aus einem Zeiterfassungsexport und die Rechnungen werden einzeln getippt. Hier liegt der Vorschlag am letzten Tag des Monats bereit.",
+        "Der Versand über SEF ist simuliert: Nichts verlässt den Browser."
       ]
     }
   },

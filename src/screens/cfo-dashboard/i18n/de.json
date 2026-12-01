@@ -248,7 +248,6 @@
   "flowTitle": "So funktioniert es",
   "scope": {
     "lead": "Die Zahlen von {{name}} gegenüber dem Budget, mit KI-Kommentaren, die ein Mensch prüft.",
-    "note": "Sie sehen nur Ihr eigenes Unternehmen: {{name}}.",
-    "firmCfo": "CFO der Kanzlei: Die eigenen Finanzen der Kanzlei (Honorare vs. Stunden je Mandant, nicht abgerechnete Arbeit, Auslastung) kommen mit „Zeit und Abrechnung der Kanzlei“, das noch nicht gebaut ist. Bis dahin sehen Sie hier das Portfolio aller Mandanten."
+    "note": "Sie sehen nur Ihr eigenes Unternehmen: {{name}}."
   }
 }

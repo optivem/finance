@@ -47,7 +47,8 @@
     "document-intake": "Réception des documents",
     "payroll": "Paie",
     "connectors": "Connexions",
-    "group-reporting": "Reporting de groupe"
+    "group-reporting": "Reporting de groupe",
+    "firm-billing": "Temps et facturation du cabinet"
   },
   "clients": {
     "c1": {

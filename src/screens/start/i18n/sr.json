@@ -30,7 +30,7 @@
       "accountant": "priprema i knjiži",
       "reviewer": "pregleda i odobrava",
       "partner": "vodi agenciju",
-      "cfo": "finansije same agencije"
+      "cfo": "finansije same agencije: vreme i naplata"
     },
     "client": {
       "admin": "vidi sve, odobrava, upravlja korisnicima",

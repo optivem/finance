@@ -129,6 +129,11 @@
         "does": "Un groupe inventé avec la mère en Autriche et des filiales en Serbie, en Croatie et en Hongrie : le mois de chaque filiale en EUR rattaché au plan du groupe, les soldes intragroupe rapprochés et une vue de tout le groupe.",
         "ai": "Propose la cause probable de chaque écart intragroupe (change, décalage, facture manquante) et une correction, avec une confiance.",
         "gain": "Liasses, rapprochement intragroupe et vue du groupe sur un seul écran au lieu de tableurs échangés entre pays."
+      },
+      "firm-billing": {
+        "does": "L'activité propre du cabinet : heures par client et par personne face aux honoraires mensuels fixes, les clients déficitaires, la facturation mensuelle et qui doit de l'argent au cabinet.",
+        "ai": "Aucune : les honoraires viennent des offres de services, les heures du bandeau clients, les règles sont fixes.",
+        "gain": "Le DAF du cabinet voit marge, heures non facturées et créances au même endroit, et la facturation prend quelques minutes."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -497,6 +502,22 @@
       "value": [
         "À la main, liasses et confirmations intragroupe circulent par e-mail pendant des jours. Ici, les écarts et leurs causes probables sont visibles tout de suite.",
         "La vue du groupe est simplifiée pour la démo et signalée comme telle : seules les ventes intragroupe sont éliminées."
+      ]
+    },
+    "firm-billing": {
+      "title": "Temps et facturation du cabinet",
+      "what": [
+        "Un cabinet comptable vend à ses clients des honoraires mensuels fixes (l'offre de services) et facture le travail supplémentaire à l'heure. Son équipe saisit les heures passées sur chaque client.",
+        "C'est important, car des honoraires fixes cachent les clients qui coûtent plus d'heures qu'ils ne paient, et un travail supplémentaire jamais facturé est du chiffre d'affaires perdu."
+      ],
+      "auto": [
+        "Logiciel : répartit les heures de chaque client entre les personnes, les valorise au coût, les compare aux honoraires, propose la facture de chaque client et garde la tendance sur 6 mois.",
+        "IA : aucune sur cet écran ; les règles sont fixes.",
+        "Personne : un associé approuve les heures supplémentaires avant leur facturation ; le DAF du cabinet approuve, ajuste ou suspend chaque facture ; chaque décision est journalisée."
+      ],
+      "value": [
+        "À la main, les heures viennent d'un export de feuilles de temps et les factures sont saisies une à une. Ici, la proposition est prête le dernier jour du mois.",
+        "L'envoi via SEF est simulé : rien ne quitte le navigateur."
       ]
     }
   },
