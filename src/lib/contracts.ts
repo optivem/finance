@@ -129,3 +129,6 @@ export type ErpDto = ScreenDto<ErpData, DecisionsState<import("@/screens/erp-pos
 /** Supplier bank-account check (#98): changes found in the clients' ERP supplier master data, the scripted register, the call-back log. */
 export type BankAccountData = DataOf<typeof import("@/screens/bank-account-check/data")>;
 export type BankAccountDto = ScreenDto<BankAccountData, DecisionsState<import("@/screens/bank-account-check/logic").Dec, import("@/screens/bank-account-check/logic").LogRow>>;
+
+/** Time saved calculator (#106): nothing to send but the saved state (the viewer's changed assumptions). */
+export type TimeSavedDto = ScreenDto<Record<string, never>, DecisionsState<import("@/screens/time-saved/logic").Dec, import("@/screens/time-saved/logic").LogRow>>;

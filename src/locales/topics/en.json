@@ -580,6 +580,11 @@
         "By hand, a change is rarely checked at all, or only by a look at the email. Here every change is held until a call-back is on record.",
         "Nothing is called or paid for real: the register is scripted and the actions are simulated."
       ]
+    },
+    "time-saved": {
+      "does": "Turns the firm's size and monthly volumes into hours saved per task and what they are worth, with each line linked to the screen that saves the time.",
+      "ai": "None: it is arithmetic on assumptions you can edit.",
+      "gain": "The buyer's question answered with the buyer's own numbers."
     }
   },
   "glossary": {
@@ -699,5 +704,20 @@
         "def": "Interest the law allows on a payment made late, counted per day from the due date."
       }
     }
+  },
+  "time-saved": {
+    "title": "Time saved calculator",
+    "what": [
+      "Every buyer asks how much time the system saves. The answer depends on the firm: how many clients, how many supplier invoices and bank lines a month, how many employees on payroll.",
+      "It matters because a general promise does not convince anyone, while the firm's own numbers do."
+    ],
+    "auto": [
+      "Software: multiplies each volume by the minutes saved per unit, adds the tasks up per month and per year and values the hours at the hourly cost.",
+      "Person: the accountant or the buyer changes the volumes and the minutes per task; the screen says they are estimates and where each default comes from."
+    ],
+    "value": [
+      "The hours saved are shown task by task, each linked to the screen that saves them, and can be exported to Excel.",
+      "The numbers are assumptions, not a promise: the more complete the clients' documents are, the closer a real result gets to the estimate."
+    ]
   }
 }

@@ -1,0 +1,95 @@
+{
+  "title": "Kalkulator uštede vremena",
+  "estimateTag": "Procena",
+  "lead": "Unesite veličinu agencije i mesečne količine da biste videli koliko sati sistem štedi po poslu, koliko to vredi i koji ekran to štedi. To su procene na osnovu pretpostavki koje možete menjati, a ne obećanje.",
+  "inTitle": "Vaša agencija",
+  "inLead": "Količine su mesečne za celu agenciju. Cena sata je ono što agenciju košta jedan sat računovođe.",
+  "in": {
+    "clients": "Klijenti",
+    "staff": "Računovođe u timu",
+    "invoices": "Ulazne fakture mesečno",
+    "lines": "Stavke izvoda banke mesečno",
+    "employees": "Zaposleni na platnom spisku",
+    "rate": "Cena sata (RSD)"
+  },
+  "kHours": "Ušteđeni sati mesečno",
+  "kShare": "Od {{today}} h koliko navedeni poslovi danas traju",
+  "kMonth": "Vrednost mesečno",
+  "kYear": "Vrednost godišnje",
+  "h": "h",
+  "rsd": "RSD",
+  "tasksTitle": "Ušteđeni sati po poslu",
+  "tasksLead": "Minuti po jedinici danas i sa sistemom su pretpostavke: promenite bilo koju i svi iznosi se prilagođavaju.",
+  "cols": {
+    "task": "Posao",
+    "volume": "Mesečno",
+    "today": "Minuti danas",
+    "with": "Minuti sa sistemom",
+    "saved": "Ušteđeni sati",
+    "value": "Vrednost",
+    "screen": "Ekran"
+  },
+  "tasks": {
+    "invoices": {
+      "name": "Unos ulaznih faktura",
+      "vol": "{{n}} faktura",
+      "per": "min po fakturi"
+    },
+    "bank": {
+      "name": "Usaglašavanje izvoda",
+      "vol": "{{n}} stavki izvoda",
+      "per": "min po stavci"
+    },
+    "vat": {
+      "name": "Priprema PDV prijave",
+      "vol": "{{n}} klijenata",
+      "per": "min po klijentu"
+    },
+    "reminders": {
+      "name": "Podsetnici za plaćanje",
+      "vol": "{{n}} klijenata",
+      "per": "min po klijentu"
+    },
+    "payroll": {
+      "name": "Obračun zarada",
+      "vol": "{{n}} zaposlenih",
+      "per": "min po zaposlenom"
+    },
+    "close": {
+      "name": "Zaključak meseca",
+      "vol": "{{n}} klijenata",
+      "per": "min po klijentu"
+    },
+    "questions": {
+      "name": "Pitanja klijenata",
+      "vol": "{{n}} klijenata",
+      "per": "min po klijentu"
+    }
+  },
+  "unit": {
+    "invoice": "faktura",
+    "line": "stavka izvoda",
+    "client": "klijent",
+    "employee": "zaposleni"
+  },
+  "totalMonth": "Ukupno mesečno",
+  "totalYear": "Ukupno godišnje",
+  "reset": "Vrati pretpostavke",
+  "exportNote": "Samo procene. Ništa se nigde ne šalje: vaše izmene ostaju u ovom pregledaču, a datoteka se pravi na vašem računaru.",
+  "howTitle": "Kako smo procenili",
+  "how": {
+    "p1": "Ušteđeni sati = količina × (minuti danas − minuti sa sistemom) ÷ 60; vrednost = ušteđeni sati × cena sata; godišnje = 12 × mesečno.",
+    "p2": "Unos faktura koristi brojeve iz ekrana Ulazne fakture i Prijem dokumenata: {{manual}} min ručno (6 min unos i 4 min razvrstavanje dokumenta) naspram {{auto}} min kada osoba samo proveri šta je softver pročitao.",
+    "p3": "Priprema PDV prijave koristi brojeve iz ekrana Spremnost za PDV, u proseku za šest demo klijenata: {{manual}} min ručno (2,5 min po stavci) naspram {{auto}} min sa sistemom. Usaglašavanje izvoda koristi 4 min naspram 2 min po stavci iz ekrana Usaglašavanje izvoda.",
+    "p4": "Za podsetnike, obračun zarada, zaključak meseca i pitanja klijenata ekrani još ne prikazuju broj, pa su ti minuti izmišljene pretpostavke za demo. Što su dokumenta klijenata potpunija, to je pravi rezultat bliži proceni.",
+    "home": "Usklađeno sa početnom stranom: njena kartica pretpostavlja {{pct}} % od {{staff}} računovođa × {{hours}} h, to jest {{home}} h mesečno. Ovaj ekran prikazuje {{mine}} h ušteđeno od {{today}} h u sedam navedenih poslova; razlika postoji jer ovaj ekran broji samo te poslove."
+  },
+  "err": {
+    "empty": "ništa",
+    "nan": "Uneli ste \"{{value}}\"; očekuje se broj između {{min}} i {{max}}.",
+    "range": "Uneli ste {{value}}; očekuje se broj između {{min}} i {{max}}.",
+    "int": "Uneli ste {{value}}; očekuje se ceo broj između {{min}} i {{max}}.",
+    "orderAuto": "Uneli ste {{value}} min; sa sistemom ne sme biti više od današnjih {{limit}} min.",
+    "orderManual": "Uneli ste {{value}} min; današnji minuti ne smeju biti manji od {{limit}} min sa sistemom."
+  }
+}

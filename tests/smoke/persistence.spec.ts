@@ -75,6 +75,8 @@ const modules: { slug: string; key: string; field: string; change: (page: import
   { slug: 'bank-account-check', key: 'bank-account-check', field: 'decisions', change: async (page) => {
     await page.locator('nav.steps button').nth(1).click(); await page.locator('[data-id=b03] .bc-open').click();
     await page.locator('[data-id=b03] [data-act=block]').click(); } }, // block the account that belongs to another company
+  { slug: 'time-saved', key: 'time-saved', field: 'decisions', change: async (page) => {
+    await page.locator('input[data-field="in.clients"]').fill('9'); } }, // change the number of clients
 ];
 
 for (const m of modules) {

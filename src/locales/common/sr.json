@@ -51,7 +51,8 @@
     "firm-billing": "Vreme i naplata agencije",
     "erp-posting": "Knjiženje u ERP klijenta",
     "security": "Bezbednost i podaci",
-    "bank-account-check": "Provera tekućeg računa dobavljača"
+    "bank-account-check": "Provera tekućeg računa dobavljača",
+    "time-saved": "Kalkulator uštede vremena"
   },
   "clients": {
     "c1": {

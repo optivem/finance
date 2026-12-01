@@ -43,7 +43,7 @@ import type { ErpData } from "@/lib/contracts";
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 /** Slices that hold a viewer's saved state; `null` = nothing saved yet, the screen starts from its seed. */
-export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "admin", "sef", "compliance-calendar", "financial-statements", "document-intake", "payroll", "connectors", "group-reporting", "firm-billing", "erp-posting", "bank-account-check"] as const;
+export const STATE_SLUGS = ["month-end-close", "bank-reconciliation", "supplier-invoices", "cfo-dashboard", "vat-readiness", "expense-checks", "journal-entry-testing", "payment-reminders", "client-view", "client-setup", "client-onboarding", "admin", "sef", "compliance-calendar", "financial-statements", "document-intake", "payroll", "connectors", "group-reporting", "firm-billing", "erp-posting", "bank-account-check", "time-saved"] as const;
 export type StateSlug = (typeof STATE_SLUGS)[number];
 
 export type Db = { [K in StateSlug]: Record<string, unknown> | null };
@@ -101,4 +101,6 @@ export const DATA = {
   "firm-billing": (): BillingData => ({ ...firmBilling }),
   "erp-posting": (): ErpData => ({ ...erp }),
   "bank-account-check": (): BankAccountData => ({ ...bankAccount }),
+  // Time saved calculator (#106): the defaults live in the screen's data.ts; only the changed assumptions are saved.
+  "time-saved": (): Record<string, never> => ({}),
 } as const;

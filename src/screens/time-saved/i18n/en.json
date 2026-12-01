@@ -1,0 +1,95 @@
+{
+  "title": "Time saved calculator",
+  "estimateTag": "Estimate",
+  "lead": "Enter the size of the firm and its monthly volumes to see the hours the system saves per task, what they are worth and which screen saves them. These are estimates from editable assumptions, not a promise.",
+  "inTitle": "Your firm",
+  "inLead": "Volumes are per month for the whole firm. The hourly cost is what one hour of an accountant costs the firm.",
+  "in": {
+    "clients": "Clients",
+    "staff": "Accountants on the team",
+    "invoices": "Supplier invoices per month",
+    "lines": "Bank statement lines per month",
+    "employees": "Employees on payroll",
+    "rate": "Hourly cost (RSD)"
+  },
+  "kHours": "Hours saved per month",
+  "kShare": "Of the {{today}} h the listed tasks take today",
+  "kMonth": "Worth per month",
+  "kYear": "Worth per year",
+  "h": "h",
+  "rsd": "RSD",
+  "tasksTitle": "Hours saved per task",
+  "tasksLead": "Minutes per unit today and with the system are assumptions: change any of them and every figure follows.",
+  "cols": {
+    "task": "Task",
+    "volume": "Per month",
+    "today": "Minutes today",
+    "with": "Minutes with the system",
+    "saved": "Hours saved",
+    "value": "Worth",
+    "screen": "Screen"
+  },
+  "tasks": {
+    "invoices": {
+      "name": "Invoice entry",
+      "vol": "{{n}} invoices",
+      "per": "min per invoice"
+    },
+    "bank": {
+      "name": "Bank reconciliation",
+      "vol": "{{n}} statement lines",
+      "per": "min per line"
+    },
+    "vat": {
+      "name": "VAT preparation",
+      "vol": "{{n}} clients",
+      "per": "min per client"
+    },
+    "reminders": {
+      "name": "Payment reminders",
+      "vol": "{{n}} clients",
+      "per": "min per client"
+    },
+    "payroll": {
+      "name": "Payroll",
+      "vol": "{{n}} employees",
+      "per": "min per employee"
+    },
+    "close": {
+      "name": "Month-end close",
+      "vol": "{{n}} clients",
+      "per": "min per client"
+    },
+    "questions": {
+      "name": "Client questions",
+      "vol": "{{n}} clients",
+      "per": "min per client"
+    }
+  },
+  "unit": {
+    "invoice": "invoice",
+    "line": "statement line",
+    "client": "client",
+    "employee": "employee"
+  },
+  "totalMonth": "Total per month",
+  "totalYear": "Total per year",
+  "reset": "Reset assumptions",
+  "exportNote": "Estimates only. Nothing is sent anywhere: your changes stay in this browser, and the file is created on your computer.",
+  "howTitle": "How we estimated this",
+  "how": {
+    "p1": "Hours saved = volume × (minutes today − minutes with the system) ÷ 60; worth = hours saved × hourly cost; per year = 12 × per month.",
+    "p2": "Invoice entry reuses the figures of Supplier invoices and Document intake: {{manual}} min by hand (6 min entry and 4 min sorting the document) against {{auto}} min when a person only checks what the software has read.",
+    "p3": "VAT preparation reuses the VAT readiness figures averaged over the six demo clients: {{manual}} min by hand (2.5 min per line) against {{auto}} min with the system. Bank reconciliation uses the 4 min against 2 min per line of Bank reconciliation.",
+    "p4": "Reminders, payroll, month-end close and client questions have no figure on their screens yet, so these minutes are invented assumptions for the demo. The more complete the clients' documents are, the closer a real result gets to the estimate.",
+    "home": "Consistent with the home page: its card assumes {{pct}}% of {{staff}} accountants × {{hours}} h, that is {{home}} h per month. This screen shows {{mine}} h saved of {{today}} h in the seven listed tasks; the two differ because this one counts only those tasks."
+  },
+  "err": {
+    "empty": "nothing",
+    "nan": "You entered \"{{value}}\"; expected a number between {{min}} and {{max}}.",
+    "range": "You entered {{value}}; expected a number between {{min}} and {{max}}.",
+    "int": "You entered {{value}}; expected a whole number between {{min}} and {{max}}.",
+    "orderAuto": "You entered {{value}} min; with the system it must not be more than today's {{limit}} min.",
+    "orderManual": "You entered {{value}} min; today's minutes must not be less than the {{limit}} min with the system."
+  }
+}

@@ -51,7 +51,8 @@
     "firm-billing": "Zeit und Abrechnung der Kanzlei",
     "erp-posting": "Buchen im ERP des Mandanten",
     "security": "Sicherheit und Daten",
-    "bank-account-check": "Prüfung der Lieferanten-Bankverbindung"
+    "bank-account-check": "Prüfung der Lieferanten-Bankverbindung",
+    "time-saved": "Rechner für eingesparte Zeit"
   },
   "clients": {
     "c1": {

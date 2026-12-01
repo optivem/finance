@@ -51,7 +51,8 @@
     "firm-billing": "Temps et facturation du cabinet",
     "erp-posting": "Comptabilisation dans l'ERP du client",
     "security": "Sécurité et données",
-    "bank-account-check": "Contrôle du compte bancaire des fournisseurs"
+    "bank-account-check": "Contrôle du compte bancaire des fournisseurs",
+    "time-saved": "Calculateur de temps gagné"
   },
   "clients": {
     "c1": {

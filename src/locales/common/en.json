@@ -51,7 +51,8 @@
     "firm-billing": "Firm time and billing",
     "erp-posting": "Posting to the client's ERP",
     "security": "Security and data",
-    "bank-account-check": "Supplier bank-account check"
+    "bank-account-check": "Supplier bank-account check",
+    "time-saved": "Time saved calculator"
   },
   "clients": {
     "c1": {

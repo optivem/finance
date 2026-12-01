@@ -13,6 +13,7 @@ import type { ConnectorsDto } from "./contracts";
 import type { GroupDto } from "./contracts";
 import type { BillingDto } from "./contracts";
 import type { ErpDto } from "./contracts";
+import type { TimeSavedDto } from "./contracts";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -66,6 +67,7 @@ export const api = {
   firmBilling: stateful<BillingDto>("firm-billing"),
   erpPosting: stateful<ErpDto>("erp-posting"),
   bankAccountCheck: stateful<BankAccountDto>("bank-account-check"),
+  timeSaved: stateful<TimeSavedDto>("time-saved"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

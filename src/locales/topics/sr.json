@@ -580,6 +580,11 @@
         "Ručno se promena retko proverava, ili samo pogledom na e-poštu. Ovde je svaka promena zadržana dok povratni poziv nije zabeležen.",
         "Ništa se zaista ne zove niti plaća: registar je unapred zadat, a radnje su simulirane."
       ]
+    },
+    "time-saved": {
+      "does": "Pretvara veličinu agencije i mesečne količine u ušteđene sate po poslu i njihovu vrednost, a svaka stavka vodi na ekran koji štedi vreme.",
+      "ai": "Nema: to je računanje na pretpostavkama koje možete menjati.",
+      "gain": "Pitanje kupca, odgovoreno njegovim sopstvenim brojevima."
     }
   },
   "glossary": {
@@ -699,5 +704,20 @@
         "def": "Kamata koju zakon dozvoljava na zakasnelo plaćanje, obračunata po danu od roka plaćanja."
       }
     }
+  },
+  "time-saved": {
+    "title": "Kalkulator uštede vremena",
+    "what": [
+      "Svaki kupac pita koliko vremena sistem štedi. Odgovor zavisi od agencije: koliko klijenata, koliko ulaznih faktura i stavki izvoda mesečno, koliko zaposlenih na platnom spisku.",
+      "Važno je jer opšte obećanje nikoga ne ubeđuje, a sopstveni brojevi agencije ubeđuju."
+    ],
+    "auto": [
+      "Softver: množi svaku količinu minutima ušteđenim po jedinici, sabira poslove mesečno i godišnje i sate vrednuje cenom sata.",
+      "Osoba: računovođa ili kupac menja količine i minute po poslu; ekran kaže da su to procene i odakle dolazi svaka početna vrednost."
+    ],
+    "value": [
+      "Ušteđeni sati se prikazuju posao po posao, svaki sa vezom na ekran koji ih štedi, i mogu se izvesti u Excel.",
+      "Brojevi su pretpostavke, a ne obećanje: što su dokumenta klijenata potpunija, to je pravi rezultat bliži proceni."
+    ]
   }
 }

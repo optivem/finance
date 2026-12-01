@@ -580,6 +580,11 @@
         "Von Hand wird eine Änderung selten geprüft, oft nur mit einem Blick in die E-Mail. Hier ist jede Änderung gesperrt, bis ein Rückruf protokolliert ist.",
         "Es wird nichts wirklich angerufen oder bezahlt: Das Register ist vorgegeben und die Aktionen sind simuliert."
       ]
+    },
+    "time-saved": {
+      "does": "Macht aus Größe und Monatsmengen der Kanzlei die eingesparten Stunden je Aufgabe und deren Wert, jede Zeile mit Link zum Bildschirm, der die Zeit spart.",
+      "ai": "Keine: Es ist Rechnen mit Annahmen, die Sie ändern können.",
+      "gain": "Die Frage des Käufers, beantwortet mit seinen eigenen Zahlen."
     }
   },
   "glossary": {
@@ -699,5 +704,20 @@
         "def": "Zinsen, die das Gesetz bei verspäteter Zahlung erlaubt, je Tag ab Fälligkeit berechnet."
       }
     }
+  },
+  "time-saved": {
+    "title": "Rechner für eingesparte Zeit",
+    "what": [
+      "Jeder Käufer fragt, wie viel Zeit das System spart. Die Antwort hängt von der Kanzlei ab: wie viele Mandanten, wie viele Lieferantenrechnungen und Bankzeilen im Monat, wie viele Beschäftigte in der Lohnabrechnung.",
+      "Das ist wichtig, weil ein allgemeines Versprechen niemanden überzeugt, die eigenen Zahlen der Kanzlei aber schon."
+    ],
+    "auto": [
+      "Software: Sie multipliziert jede Menge mit den eingesparten Minuten je Einheit, addiert die Aufgaben pro Monat und pro Jahr und bewertet die Stunden mit den Stundenkosten.",
+      "Person: Die Buchhalterin oder der Käufer ändert die Mengen und die Minuten je Aufgabe; der Bildschirm sagt, dass es Schätzungen sind und woher jeder Standardwert stammt."
+    ],
+    "value": [
+      "Die eingesparten Stunden werden Aufgabe für Aufgabe gezeigt, jede mit Link zum Bildschirm, der sie spart, und lassen sich nach Excel exportieren.",
+      "Die Zahlen sind Annahmen, kein Versprechen: Je vollständiger die Unterlagen der Mandanten sind, desto näher kommt ein echtes Ergebnis der Schätzung."
+    ]
   }
 }

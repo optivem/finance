@@ -1,0 +1,95 @@
+{
+  "title": "Calculateur de temps gagné",
+  "estimateTag": "Estimation",
+  "lead": "Saisissez la taille du cabinet et ses volumes mensuels pour voir les heures que le système fait gagner par tâche, ce qu'elles valent et quel écran les fait gagner. Ce sont des estimations à partir d'hypothèses modifiables, pas une promesse.",
+  "inTitle": "Votre cabinet",
+  "inLead": "Les volumes sont mensuels pour tout le cabinet. Le coût horaire est ce que coûte au cabinet une heure de comptable.",
+  "in": {
+    "clients": "Clients",
+    "staff": "Comptables dans l'équipe",
+    "invoices": "Factures fournisseurs par mois",
+    "lines": "Lignes de relevé bancaire par mois",
+    "employees": "Salariés en paie",
+    "rate": "Coût horaire (RSD)"
+  },
+  "kHours": "Heures gagnées par mois",
+  "kShare": "Sur les {{today}} h que les tâches listées demandent aujourd'hui",
+  "kMonth": "Valeur par mois",
+  "kYear": "Valeur par an",
+  "h": "h",
+  "rsd": "RSD",
+  "tasksTitle": "Heures gagnées par tâche",
+  "tasksLead": "Les minutes par unité aujourd'hui et avec le système sont des hypothèses : modifiez-en une et tous les chiffres suivent.",
+  "cols": {
+    "task": "Tâche",
+    "volume": "Par mois",
+    "today": "Minutes aujourd'hui",
+    "with": "Minutes avec le système",
+    "saved": "Heures gagnées",
+    "value": "Valeur",
+    "screen": "Écran"
+  },
+  "tasks": {
+    "invoices": {
+      "name": "Saisie des factures",
+      "vol": "{{n}} factures",
+      "per": "min par facture"
+    },
+    "bank": {
+      "name": "Rapprochement bancaire",
+      "vol": "{{n}} lignes de relevé",
+      "per": "min par ligne"
+    },
+    "vat": {
+      "name": "Préparation de la TVA",
+      "vol": "{{n}} clients",
+      "per": "min par client"
+    },
+    "reminders": {
+      "name": "Relances de paiement",
+      "vol": "{{n}} clients",
+      "per": "min par client"
+    },
+    "payroll": {
+      "name": "Paie",
+      "vol": "{{n}} salariés",
+      "per": "min par salarié"
+    },
+    "close": {
+      "name": "Clôture mensuelle",
+      "vol": "{{n}} clients",
+      "per": "min par client"
+    },
+    "questions": {
+      "name": "Questions des clients",
+      "vol": "{{n}} clients",
+      "per": "min par client"
+    }
+  },
+  "unit": {
+    "invoice": "facture",
+    "line": "ligne de relevé",
+    "client": "client",
+    "employee": "salarié"
+  },
+  "totalMonth": "Total par mois",
+  "totalYear": "Total par an",
+  "reset": "Réinitialiser les hypothèses",
+  "exportNote": "Estimations uniquement. Rien n'est envoyé nulle part : vos modifications restent dans ce navigateur et le fichier est créé sur votre ordinateur.",
+  "howTitle": "Comment nous avons estimé",
+  "how": {
+    "p1": "Heures gagnées = volume × (minutes aujourd'hui − minutes avec le système) ÷ 60 ; valeur = heures gagnées × coût horaire ; par an = 12 × par mois.",
+    "p2": "La saisie des factures reprend les chiffres de Factures fournisseurs et de Réception des documents : {{manual}} min à la main (6 min de saisie et 4 min pour trier le document) contre {{auto}} min quand une personne vérifie seulement ce que le logiciel a lu.",
+    "p3": "La préparation de la TVA reprend les chiffres de Préparation de la TVA, en moyenne sur les six clients de démonstration : {{manual}} min à la main (2,5 min par ligne) contre {{auto}} min avec le système. Le rapprochement bancaire utilise les 4 min contre 2 min par ligne de Rapprochement bancaire.",
+    "p4": "Pour les relances, la paie, la clôture mensuelle et les questions des clients, aucun écran n'affiche encore de chiffre : ces minutes sont des hypothèses inventées pour la démonstration. Plus les documents des clients sont complets, plus un résultat réel se rapproche de l'estimation.",
+    "home": "En accord avec la page d'accueil : sa carte suppose {{pct}} % de {{staff}} comptables × {{hours}} h, soit {{home}} h par mois. Cet écran montre {{mine}} h gagnées sur {{today}} h dans les sept tâches listées ; les deux diffèrent parce qu'il ne compte que ces tâches."
+  },
+  "err": {
+    "empty": "rien",
+    "nan": "Vous avez saisi « {{value}} » ; un nombre entre {{min}} et {{max}} est attendu.",
+    "range": "Vous avez saisi {{value}} ; un nombre entre {{min}} et {{max}} est attendu.",
+    "int": "Vous avez saisi {{value}} ; un nombre entier entre {{min}} et {{max}} est attendu.",
+    "orderAuto": "Vous avez saisi {{value}} min ; avec le système, cela ne doit pas dépasser les {{limit}} min d'aujourd'hui.",
+    "orderManual": "Vous avez saisi {{value}} min ; les minutes d'aujourd'hui ne doivent pas être inférieures aux {{limit}} min avec le système."
+  }
+}

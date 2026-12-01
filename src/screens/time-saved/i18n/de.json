@@ -1,0 +1,95 @@
+{
+  "title": "Rechner für eingesparte Zeit",
+  "estimateTag": "Schätzung",
+  "lead": "Geben Sie die Größe der Kanzlei und die monatlichen Mengen ein. Sie sehen, wie viele Stunden das System je Aufgabe spart, was diese wert sind und welcher Bildschirm sie spart. Es sind Schätzungen aus änderbaren Annahmen, kein Versprechen.",
+  "inTitle": "Ihre Kanzlei",
+  "inLead": "Die Mengen gelten je Monat für die ganze Kanzlei. Die Stundenkosten sind die Kosten einer Buchhalterstunde für die Kanzlei.",
+  "in": {
+    "clients": "Mandanten",
+    "staff": "Buchhalter im Team",
+    "invoices": "Lieferantenrechnungen pro Monat",
+    "lines": "Kontoauszugszeilen pro Monat",
+    "employees": "Beschäftigte in der Lohnabrechnung",
+    "rate": "Stundenkosten (RSD)"
+  },
+  "kHours": "Eingesparte Stunden pro Monat",
+  "kShare": "Von den {{today}} h, die die genannten Aufgaben heute brauchen",
+  "kMonth": "Wert pro Monat",
+  "kYear": "Wert pro Jahr",
+  "h": "Std.",
+  "rsd": "RSD",
+  "tasksTitle": "Eingesparte Stunden je Aufgabe",
+  "tasksLead": "Die Minuten je Einheit heute und mit dem System sind Annahmen: Ändern Sie eine davon, und alle Zahlen folgen.",
+  "cols": {
+    "task": "Aufgabe",
+    "volume": "Pro Monat",
+    "today": "Minuten heute",
+    "with": "Minuten mit dem System",
+    "saved": "Eingesparte Stunden",
+    "value": "Wert",
+    "screen": "Bildschirm"
+  },
+  "tasks": {
+    "invoices": {
+      "name": "Rechnungserfassung",
+      "vol": "{{n}} Rechnungen",
+      "per": "Min. je Rechnung"
+    },
+    "bank": {
+      "name": "Bankabstimmung",
+      "vol": "{{n}} Auszugszeilen",
+      "per": "Min. je Zeile"
+    },
+    "vat": {
+      "name": "USt-Vorbereitung",
+      "vol": "{{n}} Mandanten",
+      "per": "Min. je Mandant"
+    },
+    "reminders": {
+      "name": "Zahlungserinnerungen",
+      "vol": "{{n}} Mandanten",
+      "per": "Min. je Mandant"
+    },
+    "payroll": {
+      "name": "Lohnabrechnung",
+      "vol": "{{n}} Beschäftigte",
+      "per": "Min. je Beschäftigtem"
+    },
+    "close": {
+      "name": "Monatsabschluss",
+      "vol": "{{n}} Mandanten",
+      "per": "Min. je Mandant"
+    },
+    "questions": {
+      "name": "Fragen der Mandanten",
+      "vol": "{{n}} Mandanten",
+      "per": "Min. je Mandant"
+    }
+  },
+  "unit": {
+    "invoice": "Rechnung",
+    "line": "Auszugszeile",
+    "client": "Mandant",
+    "employee": "Beschäftigter"
+  },
+  "totalMonth": "Summe pro Monat",
+  "totalYear": "Summe pro Jahr",
+  "reset": "Annahmen zurücksetzen",
+  "exportNote": "Nur Schätzungen. Nichts wird irgendwohin gesendet: Ihre Änderungen bleiben in diesem Browser, und die Datei wird auf Ihrem Rechner erstellt.",
+  "howTitle": "So wurde geschätzt",
+  "how": {
+    "p1": "Eingesparte Stunden = Menge × (Minuten heute − Minuten mit dem System) ÷ 60; Wert = eingesparte Stunden × Stundenkosten; pro Jahr = 12 × pro Monat.",
+    "p2": "Die Rechnungserfassung übernimmt die Zahlen aus Lieferantenrechnungen und Dokumenteneingang: {{manual}} Min. von Hand (6 Min. Erfassung und 4 Min. Sortieren des Dokuments) gegenüber {{auto}} Min., wenn eine Person nur prüft, was die Software gelesen hat.",
+    "p3": "Die USt-Vorbereitung übernimmt die Zahlen der USt-Bereitschaft, gemittelt über die sechs Demo-Mandanten: {{manual}} Min. von Hand (2,5 Min. je Zeile) gegenüber {{auto}} Min. mit dem System. Die Bankabstimmung nutzt die 4 gegenüber 2 Min. je Zeile aus der Bankabstimmung.",
+    "p4": "Für Erinnerungen, Lohnabrechnung, Monatsabschluss und Mandantenfragen zeigen die Bildschirme noch keine Zahl, daher sind diese Minuten erfundene Annahmen für die Demo. Je vollständiger die Unterlagen der Mandanten sind, desto näher kommt ein echtes Ergebnis der Schätzung.",
+    "home": "Im Einklang mit der Startseite: Deren Karte nimmt {{pct}} % von {{staff}} Buchhaltern × {{hours}} Std. an, also {{home}} Std. pro Monat. Hier sind es {{mine}} Std. eingespart von {{today}} Std. in den sieben genannten Aufgaben; die beiden Werte weichen ab, weil dieser Bildschirm nur diese Aufgaben zählt."
+  },
+  "err": {
+    "empty": "nichts",
+    "nan": "Sie haben \"{{value}}\" eingegeben; erwartet wird eine Zahl zwischen {{min}} und {{max}}.",
+    "range": "Sie haben {{value}} eingegeben; erwartet wird eine Zahl zwischen {{min}} und {{max}}.",
+    "int": "Sie haben {{value}} eingegeben; erwartet wird eine ganze Zahl zwischen {{min}} und {{max}}.",
+    "orderAuto": "Sie haben {{value}} Min. eingegeben; mit dem System darf der Wert nicht über den heutigen {{limit}} Min. liegen.",
+    "orderManual": "Sie haben {{value}} Min. eingegeben; die heutigen Minuten dürfen nicht unter den {{limit}} Min. mit dem System liegen."
+  }
+}

@@ -580,6 +580,11 @@
         "À la main, une modification est rarement contrôlée, ou seulement d'un coup d'œil à l'e-mail. Ici chaque changement est bloqué jusqu'à ce qu'un rappel soit consigné.",
         "Rien n'est réellement appelé ni payé : le registre est scripté et les actions sont simulées."
       ]
+    },
+    "time-saved": {
+      "does": "Transforme la taille et les volumes mensuels du cabinet en heures gagnées par tâche et en valeur, chaque ligne renvoyant à l'écran qui fait gagner le temps.",
+      "ai": "Aucune : c'est du calcul sur des hypothèses que vous pouvez modifier.",
+      "gain": "La question de l'acheteur, traitée avec ses propres chiffres."
     }
   },
   "glossary": {
@@ -699,5 +704,20 @@
         "def": "Intérêts que la loi autorise sur un paiement tardif, comptés par jour à partir de l'échéance."
       }
     }
+  },
+  "time-saved": {
+    "title": "Calculateur de temps gagné",
+    "what": [
+      "Chaque acheteur demande combien de temps le système fait gagner. La réponse dépend du cabinet : combien de clients, combien de factures fournisseurs et de lignes bancaires par mois, combien de salariés en paie.",
+      "C'est important, car une promesse générale ne convainc personne, alors que les chiffres du cabinet convainquent."
+    ],
+    "auto": [
+      "Logiciel : il multiplie chaque volume par les minutes gagnées par unité, additionne les tâches par mois et par an et valorise les heures au coût horaire.",
+      "Personne : le comptable ou l'acheteur modifie les volumes et les minutes par tâche ; l'écran indique que ce sont des estimations et d'où vient chaque valeur par défaut."
+    ],
+    "value": [
+      "Les heures gagnées sont montrées tâche par tâche, chacune renvoyant à l'écran qui les fait gagner, et peuvent être exportées vers Excel.",
+      "Les chiffres sont des hypothèses, pas une promesse : plus les documents des clients sont complets, plus un résultat réel se rapproche de l'estimation."
+    ]
   }
 }
