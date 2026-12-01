@@ -1,5 +1,5 @@
 {
-  "appName": "USt-Bereitschaft",
+  "appName": "USt-Voranmeldung",
   "appSub": "Steuerberatung · Automatisierungs-Demo",
   "steps": [
     "Mandanten",
@@ -8,10 +8,10 @@
     "Entwurf der Voranmeldung",
     "Ergebnis"
   ],
-  "s1Title": "1. USt-Bereitschaft je Mandant",
+  "s1Title": "1. Vorbereitungsstand je Mandant",
   "s1Lead": "Für November 2026 vergleichen wir je Mandant das Einkaufs- und Verkaufsjournal mit SEF. Die USt-Voranmeldung ist am 15. Dezember 2026 fällig. Jede Differenz muss geklärt sein, bevor die Voranmeldung erstellt wird.",
   "kDiffs": "Differenzen",
-  "kReady": "Ø Bereitschaft",
+  "kReady": "Ø Vorbereitungsstand",
   "kDeadline": "Abgabefrist",
   "overviewTitle": "Mandanten und USt-Zeitraum",
   "runBtn": "Mit SEF abgleichen →",
@@ -28,11 +28,11 @@
   "matched": "Zugeordnet",
   "differs": "Differenzen",
   "s3Title": "3. KI-Vorschläge zu den Differenzen",
-  "s3Lead": "Zu jeder Differenz schlägt die KI eine Lösung mit Begründung und Konfidenz vor. Die Entscheidung des Buchhalters ändert die Bereitschaft des Mandanten und die Voranmeldung im Entwurf.",
-  "guard": "Die KI bucht nichts und reicht nichts ein. Vorschläge mit einer Konfidenz unter 70% werden zur Prüfung markiert. Jede Entscheidung wird protokolliert.",
+  "s3Lead": "Zu jeder Differenz schlägt die KI eine Lösung mit Begründung und Konfidenz vor. Die Entscheidung der Buchhaltung ändert den Vorbereitungsstand des Mandanten und die Voranmeldung im Entwurf.",
+  "guard": "Die KI bucht nichts und reicht nichts ein. Vorschläge mit einer Konfidenz unter 70 % werden zur Prüfung markiert. Jede Entscheidung wird protokolliert.",
   "suggestion": "Vorschlag",
   "check": "Prüfen",
-  "lowWarn": "Konfidenz unter 70%: Prüfen Sie den Beleg, bevor Sie entscheiden.",
+  "lowWarn": "Konfidenz unter 70 %: Prüfen Sie den Beleg, bevor Sie entscheiden.",
   "effect": "Auswirkung auf den Entwurf",
   "cmp": "SEF gegen unser Hauptbuch (netto / USt)",
   "effIn": "Vorsteuer",
@@ -53,24 +53,24 @@
   "descr": "Beschreibung",
   "base": "Bemessungsgrundlage",
   "vat": "USt",
-  "b32": "Lieferungen zum Normalsatz ({{r}}%)",
-  "b34": "Lieferungen zum ermäßigten Satz ({{r}}%)",
+  "b32": "Lieferungen zum Normalsatz ({{r}} %)",
+  "b34": "Lieferungen zum ermäßigten Satz ({{r}} %)",
   "b36": "Umsatzsteuer gesamt",
   "b3a": "Leistungen aus dem Ausland, Leistungsempfänger schuldet die USt",
-  "b8a": "Inlandseinkäufe, Normalsatz ({{r}}%)",
-  "b8g": "Inlandseinkäufe, ermäßigter Satz ({{r}}%)",
+  "b8a": "Inlandseinkäufe, Normalsatz ({{r}} %)",
+  "b8g": "Inlandseinkäufe, ermäßigter Satz ({{r}} %)",
   "b8e": "Leistungen aus dem Ausland, Abzug der geschuldeten USt",
   "b9": "Vorsteuer gesamt",
   "s5Title": "5. Ergebnis",
-  "s5Lead": "Die Wirkung für die gesamte Kanzlei: Bereitschaft je Mandant, eingesparte Zeit und ein prüfungsfähiges Entscheidungsprotokoll.",
+  "s5Lead": "Die Wirkung für die gesamte Kanzlei: Vorbereitungsstand je Mandant, eingesparte Zeit und ein prüfungsfähiges Entscheidungsprotokoll.",
   "kDiffsAll": "Differenzen",
   "kApproved": "KI-Vorschläge freigegeben",
   "kOpen": "Zur manuellen Bearbeitung",
   "kCheck": "Zur Prüfung markiert",
   "timeTitle": "Zeit je Mandant und Monat",
   "timeManual": "Manueller Abgleich",
-  "timeNote": "Schätzung für die Demo: 2.5 Min. je Rechnung von Hand, gegenüber Regeln, Prüfung der Differenzen und einem Entwurf.",
-  "readyTitle": "Bereitschaft je Mandant",
+  "timeNote": "Schätzung für die Demo: 2,5 Min. je Rechnung von Hand, gegenüber Regeln, Prüfung der Differenzen und einem Entwurf.",
+  "readyTitle": "Vorbereitungsstand je Mandant",
   "caughtTitle": "Vor der Einreichung erkannte Risiken",
   "auditLead": "Jede Entscheidung wird protokolliert: Zeit, Benutzer, Mandant und Beleg. Die KI bucht oder reicht nie von sich aus ein.",
   "auditEmpty": "Noch keine Entscheidungen. Geben Sie auf dem Bildschirm KI-Vorschläge einen Vorschlag frei oder lehnen Sie ihn ab.",
@@ -93,7 +93,7 @@
   "testTitle": "Vor dem Go-live getestet",
   "testNote": "Offline-Test mit historischen Fällen, kein Live-Modell. Die Fälle sind erfunden.",
   "tCases": "Fälle im Testdatensatz",
-  "tAcc": "Genauigkeit gegenüber der Entscheidung des Buchhalters",
+  "tAcc": "Genauigkeit gegenüber der Entscheidung der Buchhaltung",
   "tCorrect": "Richtig",
   "tFP": "Falsch positive (markiert, aber in Ordnung)",
   "tFN": "Falsch negative (übersehen)",
@@ -117,7 +117,7 @@
       },
       {
         "t": "Jeden KI-Vorschlag prüfen",
-        "d": "Lesen Sie Begründung und Konfidenz und geben Sie dann frei oder lehnen Sie ab. Positionen unter 70% sind markiert."
+        "d": "Lesen Sie Begründung und Konfidenz und geben Sie dann frei oder lehnen Sie ab. Positionen unter 70 % sind markiert."
       },
       {
         "t": "Entwurf der Voranmeldung prüfen",
@@ -139,7 +139,7 @@
       ],
       [
         "Konfidenz",
-        "70% oder mehr: normal. Unter 70%: zuerst den Beleg prüfen."
+        "70 % oder mehr: normal. Unter 70 %: zuerst den Beleg prüfen."
       ],
       [
         "Freigeben",
@@ -165,11 +165,11 @@
     "faq": [
       {
         "q": "Was tue ich, wenn die KI unsicher ist?",
-        "a": "Positionen mit einer Konfidenz unter 70% sind markiert. Öffnen Sie den Beleg, prüfen Sie den Punkt aus der Begründung (zum Beispiel das Lieferdatum oder die Lieferscheine) und geben Sie dann frei, lehnen Sie ab oder fragen Sie den Mandanten. Geben Sie eine markierte Position nie frei, ohne den Beleg anzusehen."
+        "a": "Positionen mit einer Konfidenz unter 70 % sind markiert. Öffnen Sie den Beleg, prüfen Sie den Punkt aus der Begründung (zum Beispiel das Lieferdatum oder die Lieferscheine) und geben Sie dann frei, lehnen Sie ab oder fragen Sie den Mandanten. Geben Sie eine markierte Position nie frei, ohne den Beleg anzusehen."
       },
       {
         "q": "Wie mache ich eine Freigabe rückgängig?",
-        "a": "Klicken Sie auf dem Bildschirm KI-Vorschläge neben der Entscheidung auf Rückgängig. Die Voranmeldung im Entwurf und die Bereitschaft kehren zu den gebuchten Zahlen zurück, und das Rückgängigmachen wird dem Entscheidungsprotokoll hinzugefügt."
+        "a": "Klicken Sie auf dem Bildschirm KI-Vorschläge neben der Entscheidung auf Rückgängig. Die Voranmeldung im Entwurf und der Vorbereitungsstand kehren zu den gebuchten Zahlen zurück, und das Rückgängigmachen wird dem Entscheidungsprotokoll hinzugefügt."
       },
       {
         "q": "Reicht die KI die Voranmeldung ein?",
@@ -192,7 +192,7 @@
     "ledger": "Belege im Hauptbuch",
     "sef": "SEF-Dokumente",
     "diffs": "Differenzen",
-    "ready": "Bereitschaft",
+    "ready": "Vorbereitungsstand",
     "doc": "Beleg",
     "sefAmt": "SEF (netto / USt)",
     "ledAmt": "Hauptbuch (netto / USt)",
@@ -214,7 +214,7 @@
   "openNote": "{{o}} von {{n}} Differenzen dieses Mandanten sind noch nicht freigegeben. Diese Positionen stehen im Entwurf wie gebucht.",
   "openNoteNone": "Alle Differenzen dieses Mandanten sind durch Freigabe geklärt.",
   "perMonth": "Rund {{h}} Std. Zeitersparnis pro Monat für die Kanzlei, im Schnitt {{avg}} Std. je Mandant.",
-  "tThr": "Unter {{n}}% Konfidenz geht eine Position zur Prüfung an eine Person.",
+  "tThr": "Unter {{n}} % Konfidenz geht eine Position zur Prüfung an eine Person.",
   "ins": {
     "diffsLabel": "Differenzen",
     "diffsText": "{{all}} Differenzen bei {{hit}} Mandanten, {{open}} noch offen; {{miss}} davon sind Rechnungen in SEF, die nie gebucht wurden.",
@@ -222,8 +222,8 @@
     "bOpen": "Noch offen",
     "bMiss": "In SEF, nicht gebucht",
     "bHit": "Mandanten mit Differenzen",
-    "readyLabel": "Ø Bereitschaft",
-    "readyText": "Die durchschnittliche Bereitschaft beträgt {{avg}}%; bei den meisten Mandanten ist fast jede Rechnung zugeordnet, die Differenzen konzentrieren sich auf wenige.",
+    "readyLabel": "Ø Vorbereitungsstand",
+    "readyText": "Der durchschnittliche Vorbereitungsstand beträgt {{avg}} %; bei den meisten Mandanten ist fast jede Rechnung zugeordnet, die Differenzen konzentrieren sich auf wenige.",
     "bAvg": "Durchschnitt"
   },
   "diffs": {
@@ -233,7 +233,7 @@
     },
     "d2": {
       "suggestion": "Zweite Buchung stornieren und die behalten, die zu SEF passt.",
-      "reason": "Doppelt gebucht: einmal aus SEF, einmal aus einer E-Mail-PDF mit der Nummer 'SV 3391'. Auch eine Teillieferung könnte zwei Buchungen erklären, prüfen Sie daher die Lieferscheine."
+      "reason": "Doppelt gebucht: einmal aus SEF, einmal aus einer E-Mail-PDF mit der Nummer „SV 3391“. Auch eine Teillieferung könnte zwei Buchungen erklären, prüfen Sie daher die Lieferscheine."
     },
     "d3": {
       "suggestion": "Auf Dezember verschieben; kein Vorsteuerabzug in der USt-Voranmeldung für November.",
@@ -241,7 +241,7 @@
     },
     "d4": {
       "suggestion": "Hauptbuch auf den SEF-Betrag korrigieren: netto 1.240.000 und USt 124.000.",
-      "reason": "Beim Buchen Ziffern vertauscht (1.420.000 statt 1.240.000). Die USt von 10% entspricht dem SEF-Dokument."
+      "reason": "Beim Buchen Ziffern vertauscht (1.420.000 statt 1.240.000). Die USt von 10 % entspricht dem SEF-Dokument."
     },
     "d5": {
       "suggestion": "Vorsteuerabzug zurückhalten, bis der Lieferant die SEF-E-Rechnung ausstellt.",
@@ -252,12 +252,12 @@
       "reason": "Hosting-Leistung eines EUR-Lieferanten (1.200 EUR zu 117,20), ohne USt als Aufwand gebucht. Der Mandant schuldet die Umsatzsteuer und kann sie als Vorsteuer abziehen, die Zahllast ändert sich also nicht."
     },
     "d7": {
-      "suggestion": "Ausgangsrechnung buchen; die Umsatzsteuer von 10% wird in die Voranmeldung aufgenommen.",
+      "suggestion": "Ausgangsrechnung buchen; die Umsatzsteuer von 10 % wird in die Voranmeldung aufgenommen.",
       "reason": "Beherbergungsrechnung am 24. Nov. über SEF ausgestellt. Nicht im Verkaufsjournal."
     },
     "d8": {
-      "suggestion": "USt im Hauptbuch auf 42.000 (20%) korrigieren.",
-      "reason": "Mit 10% USt gebucht, aber das SEF-Dokument zeigt für diese Leistung den Normalsatz von 20%."
+      "suggestion": "USt im Hauptbuch auf 42.000 (20 %) korrigieren.",
+      "reason": "Mit 10 % USt gebucht, aber das SEF-Dokument zeigt für diese Leistung den Normalsatz von 20 %."
     },
     "d9": {
       "suggestion": "Auf Dezember verschieben und die Vorsteuer von 370.000 aus der Voranmeldung für November entfernen.",
@@ -273,7 +273,7 @@
     },
     "d12": {
       "suggestion": "USt im Hauptbuch auf 146.000 korrigieren.",
-      "reason": "Mit 10% USt statt 20% gebucht. SEF zeigt 146.000 auf einen Nettobetrag von 730.000."
+      "reason": "Mit 10 % USt statt 20 % gebucht. SEF zeigt 146.000 auf einen Nettobetrag von 730.000."
     },
     "d13": {
       "suggestion": "Rechnung im November buchen und die Vorsteuer abziehen.",
@@ -284,8 +284,8 @@
       "reason": "Kalibrierung von Geräten durch einen EUR-Lieferanten (3.400 EUR zu 117,20), ohne USt gebucht. Die Umsatzsteuer wird geschuldet und ist abziehbar, die Zahllast ändert sich also nicht."
     },
     "d15": {
-      "suggestion": "Umsatzsteuer im Hauptbuch auf 115.000 (10%) korrigieren.",
-      "reason": "Arzneimittel werden mit 10% besteuert, das Hauptbuch hat 20% verwendet. Die SEF-Rechnung zeigt 115.000."
+      "suggestion": "Umsatzsteuer im Hauptbuch auf 115.000 (10 %) korrigieren.",
+      "reason": "Arzneimittel werden mit 10 % besteuert, das Hauptbuch hat 20 % verwendet. Die SEF-Rechnung zeigt 115.000."
     },
     "d16": {
       "suggestion": "Auf Oktober verschieben und prüfen, ob die Voranmeldung für Oktober korrigiert werden muss.",
@@ -293,7 +293,7 @@
     }
   },
   "flow": [
-    "Auslöser: Wiederholung am 1. Werktag des Monats",
+    "Auslöser: Zeitplan, am 1. Werktag des Monats",
     "Schleife: für jeden Mandanten",
     "Hauptbuch- und POPDV-Daten (ERP) und die SEF-Dokumente abrufen",
     "Regelprüfungen: Steuer-ID, Rechnungsnummer, Betrag und Zeitraum (Power-Automate-Ausdrücke)",
@@ -305,12 +305,12 @@
   "rai": [
     "Die KI bucht oder reicht nie eine Voranmeldung ein, sie schlägt nur vor.",
     "Jeder Vorschlag hat eine Begründung und eine Konfidenz.",
-    "Unter 70% Konfidenz wird ein Vorschlag zur Prüfung des Belegs markiert.",
+    "Unter 70 % Konfidenz wird ein Vorschlag zur Prüfung des Belegs markiert.",
     "Jede Entscheidung wird protokolliert: wer, wann, was.",
     "Der Entwurf ist klar gekennzeichnet und wird nie aus diesem Tool eingereicht."
   ],
   "need": {
-    "need": "Jeden Monat gleichen Buchhalter das Hauptbuch jedes Mandanten von Hand mit SEF ab; die Differenzen sollten durch Regeln gefunden werden, die KI sollte eine Lösung vorschlagen, und ein Buchhalter sollte immer die Entscheidung treffen.",
+    "need": "Jeden Monat gleichen Buchhalter das Hauptbuch jedes Mandanten von Hand mit SEF ab; die Differenzen sollten durch Regeln gefunden werden, die KI sollte eine Lösung vorschlagen, und die Buchhaltung sollte immer die Entscheidung treffen.",
     "stories": [
       {
         "s": "Als Buchhalter möchte ich jede Differenz zwischen SEF und Hauptbuch je Mandant sehen.",
@@ -326,7 +326,7 @@
       },
       {
         "s": "Als Buchhalter möchte ich, dass Positionen mit niedriger Konfidenz von einer Person geprüft werden.",
-        "g": "die Konfidenz unter 70% liegt",
+        "g": "die Konfidenz unter 70 % liegt",
         "w": "der Vorschlag angezeigt wird",
         "t": "ist er markiert, damit der Beleg geprüft wird, bevor ich entscheide"
       },
@@ -338,7 +338,7 @@
       },
       {
         "s": "Als Prüfer möchte ich ein Protokoll jeder Entscheidung.",
-        "g": "ein Buchhalter einen Vorschlag freigibt, ablehnt oder rückgängig macht",
+        "g": "die Buchhaltung einen Vorschlag freigibt, ablehnt oder rückgängig macht",
         "w": "ich das Ergebnis öffne",
         "t": "sehe ich Zeit, Benutzer, Mandant und Beleg"
       }
@@ -354,9 +354,9 @@
       "Buchungsdatei für das ERP",
       "Entscheidungsprotokoll"
     ],
-    "replaces": "Ersetzt die Excel-Arbeitsmappe \"USt-Kontrolle\", Blatt \"Differenzen\", Spalten A–G: Mandant, Rechnung, SEF-Betrag, Hauptbuch-Betrag, Differenz, Anmerkung, Status."
+    "replaces": "Ersetzt die Excel-Arbeitsmappe „USt-Kontrolle“, Blatt „Differenzen“, Spalten A–G: Mandant, Rechnung, SEF-Betrag, Hauptbuch-Betrag, Differenz, Anmerkung, Status."
   },
-  "prompt": "Sie unterstützen einen Steuerbuchhalter, der in Serbien eine USt-Voranmeldung erstellt. Sie erhalten eine Differenz zwischen SEF und dem Hauptbuch des Mandanten: beide Beträge, den Lieferanten, die Daten und den Differenztyp. Schlagen Sie eine Lösung in einem Satz vor, begründen Sie sie in höchstens zwei Sätzen und geben Sie eine Konfidenz von 0 bis 100 an. Wenn die Belege die Frage nicht klären, sagen Sie, was zu prüfen ist, und geben Sie eine Konfidenz unter 70 an. Buchen Sie nie, reichen Sie nie ein, ändern Sie nie einen Beleg. Der Buchhalter entscheidet.",
+  "prompt": "Sie unterstützen die Buchhaltung, die in Serbien eine USt-Voranmeldung erstellt. Sie erhalten eine Differenz zwischen SEF und dem Hauptbuch des Mandanten: beide Beträge, den Lieferanten, die Daten und den Differenztyp. Schlagen Sie eine Lösung in einem Satz vor, begründen Sie sie in höchstens zwei Sätzen und geben Sie eine Konfidenz von 0 bis 100 an. Wenn die Belege die Frage nicht klären, sagen Sie, was zu prüfen ist, und geben Sie eine Konfidenz unter 70 an. Buchen Sie nie, reichen Sie nie ein, ändern Sie nie einen Beleg. Die Buchhaltung entscheidet.",
   "impact": {
     "months": [
       "Jun.",
@@ -368,7 +368,7 @@
     ],
     "metrics": {
       "hours": "Eingesparte Stunden pro Monat",
-      "err": "Quote manueller Fehler",
+      "err": "Fehlerquote bei manueller Bearbeitung",
       "auto": "Automatisierter Anteil",
       "ovr": "Übersteuerungsquote (eine Person lehnt die KI ab)"
     },
@@ -383,7 +383,7 @@
       },
       {
         "reason": "Der Betrag liegt innerhalb der Rundungstoleranz",
-        "fix": "Die Toleranzregel von 0,50 RSD mit dem Senior-Buchhalter überprüfen"
+        "fix": "Die Toleranzregel von 0,50 RSD mit dem Bilanzbuchhalter überprüfen"
       }
     ]
   },
@@ -447,47 +447,47 @@
     "overrideTag": "Abweichung"
   },
   "rec": {
-    "step": "MwSt-Evidenzen (SEF)",
-    "title": "MwSt-Evidenzen auf SEF (Serbien)",
-    "lead": "Neben E-Rechnungen werden auf SEF auch MwSt-Evidenzen (evidencija PDV) eingereicht: je Hauptbuchzeile ohne E-Rechnung eine Einzelevidenz und je Mandant und Periode eine Sammelevidenz. Die Evidenzen unten stammen aus den Hauptbuchzeilen, die die SEF-E-Rechnungen nicht abdecken.",
-    "note": "Die Software bereitet die Evidenzen vor und markiert Lücken. Eine Person prüft und reicht sie ein. Das Einreichen ist simuliert: Es wird nichts an SEF gesendet.",
-    "banner": "Demo: Evidenzarten und Bezeichnungen sind einfach gehalten, nicht das amtliche Formular. Das Einreichen ist simuliert.",
-    "kIndiv": "Einzelevidenzen",
-    "kSum": "Sammelevidenzen",
+    "step": "USt-Aufzeichnungen (SEF)",
+    "title": "USt-Aufzeichnungen auf SEF (Serbien)",
+    "lead": "Neben E-Rechnungen werden auf SEF auch USt-Aufzeichnungen (evidencija PDV) eingereicht: je Hauptbuchzeile ohne E-Rechnung eine Einzelaufzeichnung und je Mandant und Periode eine Sammelaufzeichnung. Die Aufzeichnungen unten stammen aus den Hauptbuchzeilen, die die SEF-E-Rechnungen nicht abdecken.",
+    "note": "Die Software bereitet die Aufzeichnungen vor und markiert Lücken. Eine Person prüft und reicht sie ein. Das Einreichen ist simuliert: Es wird nichts an SEF gesendet.",
+    "banner": "Demo: Aufzeichnungsarten und Bezeichnungen sind einfach gehalten, nicht das amtliche Formular. Das Einreichen ist simuliert.",
+    "kIndiv": "Einzelaufzeichnungen",
+    "kSum": "Sammelaufzeichnungen",
     "kDone": "Eingereicht (simuliert)",
-    "kDoneShort": "MwSt-Evidenzen eingereicht (simuliert)",
+    "kDoneShort": "USt-Aufzeichnungen eingereicht (simuliert)",
     "kGaps": "Offene Lücken",
-    "kVat": "MwSt in Einzelevidenzen",
-    "indivTitle": "Einzelevidenzen",
-    "indivLead": "Eine Evidenz je Hauptbuchzeile ohne E-Rechnung in SEF (aus PDF, Scan oder von einem ausländischen Lieferanten gebucht).",
-    "colType": "Evidenzart",
+    "kVat": "USt in Einzelaufzeichnungen",
+    "indivTitle": "Einzelaufzeichnungen",
+    "indivLead": "Eine Aufzeichnung je Hauptbuchzeile ohne E-Rechnung in SEF (aus PDF, Scan oder von einem ausländischen Lieferanten gebucht).",
+    "colType": "Aufzeichnungsart",
     "colStatus": "Status",
-    "colN": "Einzelevidenzen",
-    "colRec": "MwSt-Evidenz (Basis / MwSt)",
+    "colN": "Einzelaufzeichnungen",
+    "colRec": "USt-Aufzeichnung (Basis / USt)",
     "kind": {
       "ms": "Einkauf ohne E-Rechnung",
-      "rc": "Dienstleistungsimport (Reverse Charge)"
+      "rc": "Dienstleistungsimport (Reverse-Charge)"
     },
     "prepared": "Vorbereitet",
     "submitted": "Eingereicht (simuliert)",
     "submit": "Einreichen (simuliert)",
     "withdraw": "Zurückziehen (simuliert)",
-    "submitAll": "Alle Einzelevidenzen einreichen (simuliert)",
-    "sumTitle": "Sammelevidenzen",
-    "sumLead": "Eine Sammelevidenz je Mandant und Periode, die dessen Einzelevidenzen summiert. Sie kann eingereicht werden, sobald alle Einzelevidenzen eingereicht sind.",
-    "sumBlocked": "Gesehen: {{n}} von {{all}} Einzelevidenzen eingereicht. Erwartet: zuerst alle {{all}} eingereicht.",
-    "noneFor": "Keine Sammelevidenz nötig für: {{names}} (jede Hauptbuchzeile hat eine E-Rechnung).",
-    "cmpTitle": "Hauptbuch vs. SEF-E-Rechnungen vs. MwSt-Evidenzen",
-    "cmpLead": "Jedes Dokument mit den drei Quellen nebeneinander. Eine Lücke bleibt offen, bis die Evidenz eingereicht oder die Abweichung im Schritt KI-Vorschläge freigegeben ist.",
+    "submitAll": "Alle Einzelaufzeichnungen einreichen (simuliert)",
+    "sumTitle": "Sammelaufzeichnungen",
+    "sumLead": "Eine Sammelaufzeichnung je Mandant und Periode, die dessen Einzelaufzeichnungen summiert. Sie kann eingereicht werden, sobald alle Einzelaufzeichnungen eingereicht sind.",
+    "sumBlocked": "Gesehen: {{n}} von {{all}} Einzelaufzeichnungen eingereicht. Erwartet: zuerst alle {{all}} eingereicht.",
+    "noneFor": "Keine Sammelaufzeichnung nötig für: {{names}} (jede Hauptbuchzeile hat eine E-Rechnung).",
+    "cmpTitle": "Hauptbuch vs. SEF-E-Rechnungen vs. USt-Aufzeichnungen",
+    "cmpLead": "Jedes Dokument mit den drei Quellen nebeneinander. Eine Lücke bleibt offen, bis die Aufzeichnung eingereicht oder die Abweichung im Schritt KI-Vorschläge freigegeben ist.",
     "viaEinvoice": "Nicht nötig (E-Rechnung vorhanden)",
-    "gapRecord": "Lücke: Evidenz nicht eingereicht",
+    "gapRecord": "Lücke: Aufzeichnung nicht eingereicht",
     "gapDiff": "Lücke: Abweichung offen",
     "noGap": "Keine Lücke",
     "fix": "Vorgeschlagene Korrektur",
-    "fixMs": "Einzelevidenz einreichen und den Vorsteuerabzug zurückhalten, bis der Lieferant die E-Rechnung ausstellt.",
-    "fixRc": "Einzelevidenz für den Reverse-Charge-Einkauf einreichen.",
-    "indivShort": "Einzelevidenz",
-    "logSubmit": "MwSt-Evidenz eingereicht (simuliert)",
-    "logWithdraw": "MwSt-Evidenz zurückgezogen (simuliert)"
+    "fixMs": "Einzelaufzeichnung einreichen und den Vorsteuerabzug zurückhalten, bis der Lieferant die E-Rechnung ausstellt.",
+    "fixRc": "Einzelaufzeichnung für den Reverse-Charge-Einkauf einreichen.",
+    "indivShort": "Einzelaufzeichnung",
+    "logSubmit": "USt-Aufzeichnung eingereicht (simuliert)",
+    "logWithdraw": "USt-Aufzeichnung zurückgezogen (simuliert)"
   }
 }

@@ -20,7 +20,7 @@
     "points": [
       "Jede Person meldet sich mit einer Rolle an: Inhaber, Buchhalter, Freigeber, Berater mit Leserechten oder eigener Benutzer eines Mandanten.",
       "Die Rollenseite zeigt, wer was erfassen, freigeben oder exportieren darf, mit dem Freigabelimit pro Zahlung.",
-      "Der Superadministrator verwaltet Benutzer und Berechtigungen auf der Admin-Seite. Rechteänderungen gelten sofort und werden protokolliert.",
+      "Der Super-Administrator verwaltet Benutzer und Berechtigungen auf der Admin-Seite. Rechteänderungen gelten sofort und werden protokolliert.",
       "Mandantenbenutzer sehen nur die Seiten ihres eigenen Unternehmens."
     ]
   },
@@ -40,14 +40,14 @@
     },
     "set": "gesetzt",
     "missing": "fehlt",
-    "exampleNote": "Erfundene Beispiele für den Status, den die Seite Verbindungen zeigt."
+    "exampleNote": "Erfundene Beispiele für den Status, den die Seite Schnittstellen zeigt."
   },
   "audit": {
     "title": "Prüfprotokoll",
     "intro": "Jede Änderung wird festgehalten: wer, was, wann und warum.",
     "points": [
       "Jeder Eintrag enthält die Person oder den KI-Assistenten, die Aktion, die Werte vorher und nachher, die Zeit und den Grund.",
-      "Freigaben, abgelehnte Versuche, Rechteänderungen und Verbindungsänderungen werden protokolliert.",
+      "Freigaben, abgelehnte Versuche, Rechteänderungen und Änderungen an Schnittstellen werden protokolliert.",
       "Einträge können nicht bearbeitet oder gelöscht, nur ergänzt werden. Prüfer können das Protokoll exportieren."
     ]
   },
@@ -55,7 +55,7 @@
     "title": "Verantwortungsvolle KI",
     "intro": "Die KI schlägt vor, ein Mensch gibt frei.",
     "points": [
-      "Der KI-Assistent hat kein Freigaberecht. Er schlägt Buchungen, Zuordnungen und Hinweise vor, jeweils mit Begründung und Sicherheit.",
+      "Der KI-Assistent hat kein Freigaberecht. Er schlägt Buchungen, Zuordnungen und Hinweise vor, jeweils mit Begründung und Konfidenz.",
       "Eine Person mit der passenden Rolle übernimmt, ändert oder lehnt jeden Vorschlag ab. Über dem Limit muss eine zweite Person ebenfalls freigeben.",
       "Die KI sieht nur die Belege und Felder des Mandanten, an dem gearbeitet wird, nie Daten anderer Mandanten und nie gespeicherte Geheimnisse.",
       "An das KI-Modell gesendete Daten werden nicht zum Training verwendet.",
@@ -79,7 +79,7 @@
   "links": {
     "roles": "Rollen und Freigabelimits öffnen",
     "admin": "Admin-Seite öffnen (Benutzer und Berechtigungen)",
-    "connectors": "Verbindungen öffnen"
+    "connectors": "Schnittstellen öffnen"
   },
   "footer": "Valentina Jemuović, Optivem"
 }

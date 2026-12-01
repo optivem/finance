@@ -1,7 +1,7 @@
 {
   "title": "Rollen und Freigabelimits",
   "lead": "Wer in den Finanz-Demos was tun darf. Die Rollen und das Limit sind erfunden, und der KI-Assistent hat überhaupt kein Freigaberecht.",
-  "note": "Die gewählte Rolle wird nur in diesem Browser gespeichert. Eingangsrechnungen und Bankabstimmung lesen sie aus, sodass Sie sehen, was jede Rolle tun darf und was nicht.",
+  "note": "Die gewählte Rolle wird nur in diesem Browser gespeichert. Eingangsrechnungen und Bankabgleich lesen sie aus, sodass Sie sehen, was jede Rolle tun darf und was nicht.",
   "helpSum": "So lesen Sie diese Seite",
   "matrixTitle": "Rollen nach Aktion",
   "help": [
@@ -11,7 +11,7 @@
     "Der KI-Assistent macht nur Vorschläge. Er gibt nie etwas frei, daher wartet jeder Vorschlag auf eine Person."
   ],
   "open": "Eingangsrechnungen öffnen",
-  "open2": "Bankabstimmung öffnen",
+  "open2": "Bankabgleich öffnen",
   "aiNote": "Der KI-Assistent hat kein Freigaberecht. Er schlägt Buchungen und Zuordnungen vor; eine Person mit der passenden Rolle entscheidet.",
   "footer": "Valentina Jemuović, Optivem",
   "names": {
@@ -25,16 +25,16 @@
   "acts": {
     "post": "Buchung erfassen",
     "approve": "Zahlung freigeben",
-    "vat": "USt-Code ändern",
+    "vat": "Steuerschlüssel ändern",
     "export": "Exportieren"
   },
   "desc": {
     "owner": "Leitet die Kanzlei. Gibt alles ohne Zahlungslimit frei und bucht selbst nicht (Funktionstrennung).",
-    "accountant": "Bereitet Buchungen vor und bucht sie, korrigiert USt-Codes. Gibt keine Zahlungen frei; das übernimmt ein Freigeber.",
+    "accountant": "Bereitet Buchungen vor und bucht sie, korrigiert Steuerschlüssel. Gibt keine Zahlungen frei; das übernimmt ein Freigeber.",
     "approver": "Gibt Zahlungen bis zum Limit frei. Darüber muss zusätzlich ein zweiter Freigeber unterschreiben.",
     "advisor": "Darf alles einsehen und nichts ändern.",
-    "ai": "Macht nur Vorschläge. Sie hat kein Freigaberecht, daher wartet jeder Vorschlag auf eine Person.",
-    "admin": "Verwaltet Nutzer, Mandanten und Verbindungen. Bucht nichts und gibt nichts frei, daher gibt es kein Limit. Meldet sich auf der Startseite an."
+    "ai": "Macht nur Vorschläge. Er hat kein Freigaberecht, daher wartet jeder Vorschlag auf eine Person.",
+    "admin": "Verwaltet Nutzer, Mandanten und Schnittstellen. Bucht nichts und gibt nichts frei, daher gibt es kein Limit. Meldet sich auf der Startseite an."
   },
   "yes": "Ja",
   "no": "Nein",

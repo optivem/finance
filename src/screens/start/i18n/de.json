@@ -6,7 +6,7 @@
   "continue": "Weiter",
   "deepLinks": "Direkte Links zu einer Seite öffnen diese Seite weiterhin ohne diesen Schritt.",
   "firm": {
-    "title": "Steuerkanzlei",
+    "title": "Kanzlei",
     "sub": "{{firm}}: der Arbeitsbereich der Buchhaltung",
     "pick": "Wer sind Sie in der Kanzlei?"
   },
@@ -24,7 +24,7 @@
   },
   "admin": {
     "title": "Super-Administrator",
-    "sub": "Betreibt das System für die Kanzlei: Nutzer, Mandanten und Verbindungen"
+    "sub": "Betreibt das System für die Kanzlei: Nutzer, Mandanten und Schnittstellen"
   },
   "hint": {
     "firm": {
@@ -38,7 +38,7 @@
       "cfo": "Zahlen, Freigaben, CFO-Dashboard",
       "user": "Aufgaben und Uploads"
     },
-    "admin": "Nutzer, Mandanten, Verbindungen, Protokoll"
+    "admin": "Nutzer, Mandanten, Schnittstellen, Protokoll"
   },
   "areas_one": "Zugriff auf {{count}} von {{total}} Bereichen",
   "areas_other": "Zugriff auf {{count}} von {{total}} Bereichen"

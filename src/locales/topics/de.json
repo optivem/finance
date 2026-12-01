@@ -19,11 +19,11 @@
       "cash": "Wissen, wo das Geld ist: Jede Bankposition wird täglich einer Rechnung oder Zahlung zugeordnet, und säumige Kunden werden rechtzeitig erinnert.",
       "tax": "Die Umsatzsteuer (PDV) pünktlich und korrekt melden: die Voranmeldung bis zum 15., mit Zahlen, die zu den Rechnungen passen.",
       "close": "Die Bücher jeden Monat abschließen und sicherstellen, dass die Buchungen der Prüfung standhalten.",
-      "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf und wo sich Automatisierung zuerst auszahlt, und wie das System an das anbindet, was jeder Mandant bereits nutzt."
+      "ctrl": "Das Unternehmen steuern: Management-Kennzahlen, wer was freigeben darf, wo sich Automatisierung zuerst auszahlt und wie das System an die vorhandenen Systeme jedes Mandanten angebunden wird."
     },
     "lDoes": "Macht",
     "lAi": "KI",
-    "lGain": "Gewinn",
+    "lGain": "Nutzen",
     "modules": {
       "supplier-invoices": {
         "does": "Liest E-Rechnungen (SEF), PDFs und Scans; prüft jede gegen die Bestellung und den USt-Satz.",
@@ -31,7 +31,7 @@
         "gain": "6 Min. → 30 Sek. pro Rechnung; ca. 120 Std./Monat Arbeit."
       },
       "expense-checks": {
-        "does": "Prüft jede Zeile einer Reisekostenabrechnung gegen sechs Regeln: Tagegeld, Kilometergeld, Belege, Duplikate, Richtlinie.",
+        "does": "Prüft jede Zeile einer Reisekostenabrechnung gegen sechs Regeln: Tagegeld, Kilometerpauschale, Belege, Duplikate, Richtlinie.",
         "ai": "Markiert Ausgaben, die privat oder unklar wirken.",
         "gain": "12 Min. → ca. 1 Min. pro Abrechnung, plus die Markierungen."
       },
@@ -58,7 +58,7 @@
       "journal-entry-testing": {
         "does": "Wendet Regeln auf jeden Buchungssatz an: runde Beträge, Buchungen am Wochenende, fehlende Freigabe.",
         "ai": "Ergänzt jede Markierung um einen Risikowert.",
-        "gain": "Alle Buchungen geprüft, nicht nur eine Stichprobe; Befunde vor der Prüfung."
+        "gain": "Alle Buchungen geprüft, nicht nur eine Stichprobe; Feststellungen liegen vor der Abschlussprüfung vor."
       },
       "cfo-dashboard": {
         "does": "Zeigt die wichtigsten Kennzahlen pro Mandant gegenüber Budget und Vormonat, mit Ampel.",
@@ -77,8 +77,8 @@
       },
       "integrations": {
         "does": "Zeigt, wie die Ansichten über eine einheitliche Datenschicht an ERP, Banken, SEF, Lohnsystem und Belege des Mandanten angebunden sind.",
-        "ai": "Keine: ein Bild der Anbindungen.",
-        "gain": "Ein neuer Mandant braucht neue Konnektoren, keine neuen Ansichten."
+        "ai": "Keine: eine Übersicht der Schnittstellen.",
+        "gain": "Ein neuer Mandant braucht neue Schnittstellen, keine neuen Ansichten."
       },
       "client-view": {
         "does": "Gibt jedem Mandanten eine einfache Handy-Ansicht: was zu senden und freizugeben ist, seine wichtigsten Zahlen und die Fragen der Buchhaltung.",
@@ -86,8 +86,8 @@
         "gain": "Weniger E-Mails hin und her; der Mandant weiß immer, wo er steht."
       },
       "client-setup": {
-        "does": "Richtet einen Mandanten Schritt für Schritt ein: Unternehmen, Verbindungen zu seinen Systemen, Zuordnung von Konten und Steuerkennzeichen sowie Abweichungen bei den Steuerregeln.",
-        "ai": "Schlägt die Zuordnung von Konten und Steuerkennzeichen vor; unklare Treffer warten auf eine Person.",
+        "does": "Richtet einen Mandanten Schritt für Schritt ein: Unternehmen, Schnittstellen zu seinen Systemen, Zuordnung von Konten und Steuerschlüsseln sowie Abweichungen bei den Steuerregeln.",
+        "ai": "Schlägt die Zuordnung von Konten und Steuerschlüsseln vor; unklare Treffer warten auf eine Person.",
         "gain": "Ein neuer Mandant ist Konfiguration auf dem Standard, kein Entwicklungsprojekt."
       },
       "client-onboarding": {
@@ -112,7 +112,7 @@
       },
       "document-intake": {
         "does": "Liest jede E-Mail und jeden Upload, den Mandanten an ihre Eingangsadresse senden, ordnet jeden Beleg ein und leitet ihn in die richtige Warteschlange.",
-        "ai": "Liest Art, Mandant und Schlüsselfelder jedes Belegs mit einer Sicherheit und erkennt Duplikate, auch solche, die schon in SEF sind.",
+        "ai": "Liest Art, Mandant und Schlüsselfelder jedes Belegs mit Konfidenz und erkennt Duplikate, auch solche, die schon in SEF sind.",
         "gain": "Niemand sortiert das Postfach von Hand; nur unklare Belege landen bei einem Menschen."
       },
       "payroll": {
@@ -142,7 +142,7 @@
       },
       "code-mapping": {
         "does": "Ein Ort pro Mandant dafür, wie jeder unserer Codes (Konten, Steuerschlüssel, Kostenstellen, Zahlungsarten, Lohnarten, Kunden, Bankkonten) dem Code jedes Systems in beiden Richtungen entspricht, was noch fehlt und welche Dokumente jede Zuordnung verwendet haben.",
-        "ai": "Schlägt für einen beim Import gesehenen Code eine Zuordnung vor, mit Begründung (Namensgleichheit oder bisherige Verwendung) und Sicherheit; ein Mensch bestätigt oder ändert sie.",
+        "ai": "Schlägt für einen beim Import gesehenen Code eine Zuordnung vor, mit Begründung (Namensgleichheit oder bisherige Verwendung) und Konfidenz; ein Mensch bestätigt oder ändert sie.",
         "gain": "Eine fehlende Zuordnung hält ein Dokument auf, bevor es hinausgeht, mit einem Link auf die eine Zelle zum Korrigieren, statt einer abgelehnten E-Rechnung oder einer falschen Buchung."
       },
       "security": {
@@ -200,7 +200,7 @@
       ]
     },
     "bank-reconciliation": {
-      "title": "Bankabstimmung",
+      "title": "Bankabgleich",
       "what": [
         "Jeden Tag wird der Kontoauszug mit der Buchhaltung verglichen: Welche Zahlung gehört zu welcher Rechnung? Wer das macht, hakt die Positionen einzeln ab.",
         "Das ist wichtig, weil eine übersehene oder doppelte Zahlung verborgen bleibt, bis jemand beides vergleicht, und dann ist der Monat womöglich schon abgeschlossen."
@@ -231,14 +231,14 @@
       ]
     },
     "vat-readiness": {
-      "title": "USt-Bereitschaft (PDV)",
+      "title": "USt-Voranmeldung (PDV)",
       "what": [
-        "Die Umsatzsteuer (in Serbien PDV) wird von der Kanzlei vereinnahmt und abgeführt. Jeden Monat muss die Voranmeldung bis zum 15. eingereicht werden, und ihre Zahlen müssen zu den Rechnungen passen.",
+        "Die Umsatzsteuer (in Serbien PDV) stellt das Unternehmen in Rechnung und führt sie ab. Jeden Monat muss die Voranmeldung bis zum 15. eingereicht werden, und ihre Zahlen müssen zu den Rechnungen passen.",
         "Ist die Voranmeldung verspätet oder falsch, kann das Finanzamt einen Zuschlag erheben, und ein falscher Vorsteuerabzug kann versagt werden."
       ],
       "auto": [
         "Software: vergleicht die Buchhaltung mit den Zahlen der Voranmeldung, listet jede Differenz auf und erstellt einen Entwurf der Voranmeldung.",
-        "Person: der Buchhalter entscheidet jede Differenz und reicht die Voranmeldung ein."
+        "Person: Die Buchhaltung entscheidet über jede Differenz und reicht die Voranmeldung ein."
       ],
       "value": [
         "Von Hand dauert es etwa 2,5 Minuten pro Rechnung. Wenn die Differenzen bereits gefunden sind, fließt die Zeit in Entscheidungen statt in die Suche.",
@@ -263,7 +263,7 @@
     "journal-entry-testing": {
       "title": "Prüfung von Buchungssätzen",
       "what": [
-        "Vor der Prüfung kontrolliert das Finanzteam jeden Eintrag des Journals anhand weniger Regeln, etwa runde Beträge, Buchungen am Wochenende oder fehlende Freigabe.",
+        "Vor der Abschlussprüfung kontrolliert das Finanzteam jeden Eintrag des Journals anhand weniger Regeln, etwa runde Beträge, Buchungen am Wochenende oder fehlende Freigabe.",
         "Das ist wichtig, weil der Prüfer nach ungewöhnlichen Buchungen fragen wird und es besser ist, sie zuerst selbst zu finden und zu erklären. Die Prüfung selbst bleibt unabhängig."
       ],
       "auto": [
@@ -272,18 +272,18 @@
       ],
       "value": [
         "Eine Stichprobe von Hand erfasst die meisten Buchungen nicht. Alle zu testen dauert Minuten, und die Person schaut nur auf die Markierungen.",
-        "Befunde liegen vor der Prüfung vor, nicht erst währenddessen."
+        "Feststellungen liegen vor der Abschlussprüfung vor, nicht erst währenddessen."
       ]
     },
     "expense-checks": {
       "title": "Prüfung von Reisekostenabrechnungen",
       "what": [
-        "Mitarbeitende reisen beruflich und fordern die Kosten über eine Reisekostenabrechnung (putni nalog) zurück: Tagegeld (dnevnica), Kilometergeld für den Privatwagen, Hotel, Verpflegung und Belege. Jemand muss jede Zeile prüfen, bevor gezahlt wird.",
+        "Mitarbeitende reisen beruflich und fordern die Kosten über eine Reisekostenabrechnung (putni nalog) zurück: Tagegeld (dnevnica), Kilometerpauschale für den Privatwagen, Hotel, Verpflegung und Belege. Jemand muss jede Zeile prüfen, bevor gezahlt wird.",
         "Das ist wichtig, weil ein Tagegeld über dem steuerfreien Limit, ein fehlender Beleg oder ein eingeschmuggelter privater Einkauf später Steuer- und Prüfungsprobleme verursachen. Es geht um die eigenen Abrechnungen der Mitarbeitenden, nicht um Rechnungen von Lieferanten."
       ],
       "auto": [
         "Software: prüft jede Zeile gegen sechs Regeln (Tagegeldlimit, Kilometersatz, Belegdaten, fehlende Belege, Duplikate, Richtlinienlimits des Mandanten). Die KI markiert nur Ausgaben, die privat oder unklar wirken, mit Begründung und Konfidenz.",
-        "Person: der Freigeber gibt eine Zeile zurück, akzeptiert sie mit Begründung oder bestätigt den KI-Vorschlag. Jede Entscheidung wird protokolliert."
+        "Person: Die Freigeberin gibt eine Zeile zurück, akzeptiert sie mit Begründung oder bestätigt den KI-Vorschlag. Jede Entscheidung wird protokolliert."
       ],
       "value": [
         "Von Hand dauert die Prüfung einer Reisekostenabrechnung etwa 12 Minuten. Hier sind es etwa 1 Minute plus 2,5 Minuten je Markierung, sodass jeden Monat und pro Mandant der größte Teil der Zeit zurückkommt.",
@@ -298,7 +298,7 @@
       ],
       "auto": [
         "Software: vergleicht die Zahlen, und die KI entwirft einen Kommentar für jede große Abweichung.",
-        "Person: der Buchhalter akzeptiert, bearbeitet oder lehnt jeden Kommentar ab, bevor der Bericht an den Inhaber geht."
+        "Person: Die Buchhaltung übernimmt, bearbeitet oder verwirft jeden Kommentar, bevor der Bericht an den Inhaber geht."
       ],
       "value": [
         "Die Abweichungskommentare von Hand zu schreiben ist der langsame Teil des Monatsberichts. Ein Entwurf, der nur geprüft wird, spart jeden Monat Stunden.",
@@ -316,7 +316,7 @@
         "Person: wählt anhand der eigenen Prioritäten der Kanzlei, was zuerst umgesetzt wird."
       ],
       "value": [
-        "In der Demo kommen Eingangsrechnungen (rund 120 Stunden im Monat), Bankabstimmung (rund 80) und USt (rund 50) zuerst, weil sie viele Stunden mit Fehlern und guten Daten verbinden.",
+        "In der Demo kommen Eingangsrechnungen (rund 120 Stunden im Monat), Bankabgleich (rund 80) und USt (rund 50) zuerst, weil sie viele Stunden mit Fehlern und guten Daten verbinden.",
         "Sie investieren dort, wo es am meisten zurückbringt."
       ]
     },
@@ -324,11 +324,11 @@
       "title": "Rollen und Freigabelimits",
       "what": [
         "Wer in der Kanzlei was erfassen, freigeben oder exportieren darf. Zum Beispiel darf eine Person Zahlungen nur bis zu einem festgelegten Betrag freigeben.",
-        "Das ist wichtig, weil ohne klare Limits ein einziger Fehler oder ein einziger Böswilliger viel Geld bewegen kann."
+        "Das ist wichtig, weil ohne klare Limits ein einziger Fehler oder eine einzige Person mit böser Absicht viel Geld bewegen kann."
       ],
       "auto": [
         "Software: blockiert eine Aktion, die die Rolle nicht ausführen darf, und nennt den Grund. Über dem Limit verlangt sie einen zweiten Freigeber.",
-        "Person: der Inhaber legt die Rollen und die Limits fest."
+        "Person: Der Inhaber legt die Rollen und die Limits fest."
       ],
       "value": [
         "In der Demo liegt das Limit bei 200.000 RSD pro Zahlung. Die Prüfung kostet keine Zeit, und niemand muss sich das Limit merken.",
@@ -338,15 +338,15 @@
     "integrations": {
       "title": "Integrationen",
       "what": [
-        "Ein Bild davon, wie sich das System an das anbindet, was ein Mandant bereits nutzt: ERP, Bank, SEF und Finanzverwaltung, Lohnabrechnung, Webshop und E-Mail-Postfach. Jedes System erhält einen Konnektor, und alle Daten landen in einer einheitlichen Schicht, die jede Ansicht liest.",
+        "Eine Übersicht, wie das System an die vorhandenen Systeme eines Mandanten angebunden wird: ERP, Bank, SEF und Finanzverwaltung, Lohnabrechnung, Webshop und E-Mail-Postfach. Jedes System erhält eine Schnittstelle, und alle Daten landen in einer einheitlichen Schicht, die jede Ansicht liest.",
         "Das ist wichtig, weil jeder Mandant etwas anderes nutzt. Müssten sich die Ansichten je Mandant ändern, wäre jeder neue Mandant ein neues Projekt."
       ],
       "auto": [
-        "Software: Konnektoren lesen die Systeme jedes Mandanten über eine API, einen Dateiexport oder einen geplanten Import und bilden die Daten auf ein gemeinsames Modell ab.",
+        "Software: Schnittstellen lesen die Systeme jedes Mandanten über eine API, einen Dateiexport oder einen geplanten Import und bilden die Daten auf ein gemeinsames Modell ab.",
         "Person: entscheidet je Mandant, welche Systeme angebunden werden und wie sein Kontenplan auf unseren abgebildet wird."
       ],
       "value": [
-        "Dieselben Ansichten dienen einem Mandanten mit SAP und einem mit Business Central und Tabellen; nur die Konnektoren unterscheiden sich.",
+        "Dieselben Ansichten dienen einem Mandanten mit SAP und einem mit Business Central und Tabellen; nur die Schnittstellen unterscheiden sich.",
         "Mandantenfelder, Kontenzuordnung und Länderregeln werden einmal eingerichtet, nicht in die Ansichten eingebaut."
       ]
     },
@@ -368,7 +368,7 @@
     "client-setup": {
       "title": "Mandanten-Einrichtung",
       "what": [
-        "Ein kurzer Assistent je Mandant: das Unternehmen und sein Land, die Systeme, die es bereits nutzt, und wie jedes verbunden wird, wie seine Konten und Steuerkennzeichen unseren zugeordnet sind, und etwaige steuerliche Sondervereinbarungen. Eine Übersicht zeigt, woher jede Seite ihre Daten liest.",
+        "Ein kurzer Assistent je Mandant: das Unternehmen und sein Land, die Systeme, die es bereits nutzt, und wie jedes angebunden wird, wie seine Konten und Steuerschlüssel unseren zugeordnet sind, und etwaige steuerliche Sondervereinbarungen. Eine Übersicht zeigt, woher jede Seite ihre Daten liest.",
         "Das ist wichtig, weil ein neuer Mandant Konfiguration auf einem Standard sein soll, keine Eigenentwicklung. Dieselben Seiten funktionieren dann für einen Mandanten mit SAP und einen kleinen Mandanten mit Tabellen."
       ],
       "auto": [
@@ -398,7 +398,7 @@
     "overview": {
       "title": "Das Gesamtbild",
       "what": [
-        "Die Demos verteilen sich auf fünf Bereiche eines Finanzbüros: Kreditoren, Liquidität und Bank, Steuern, Abschluss und Controlling. Das Diagramm zeigt, wer welchen Bereich nutzt und wo die KI hilft.",
+        "Die Demos verteilen sich auf fünf Bereiche einer Finanzabteilung: Kreditoren, Liquidität und Bank, Steuern, Abschluss und Controlling. Das Diagramm zeigt, wer welchen Bereich nutzt und wo die KI hilft.",
         "Die KI ist immer ein Helfer im Hintergrund: Sie schlägt vor, und eine Person entscheidet."
       ]
     },
@@ -421,11 +421,11 @@
       "title": "E-Rechnungen (SEF und weitere)",
       "what": [
         "In Serbien läuft jede Rechnung zwischen Unternehmen über SEF, das staatliche E-Rechnungssystem. Der Verkäufer sendet sie aus seinem ERP; der Käufer muss sie in SEF innerhalb einer Frist annehmen oder ablehnen, und eine abgelehnte Rechnung muss korrigiert werden.",
-        "Das ist wichtig, weil eine nicht rechtzeitig beantwortete Rechnung oder eine unbemerkte Ablehnung zu einem MwSt.-Problem oder einem unbezahlten Verkauf wird. Die Kanzlei behält das für alle Mandanten an einer Stelle im Blick."
+        "Das ist wichtig, weil eine nicht rechtzeitig beantwortete Rechnung oder eine unbemerkte Ablehnung zu einem USt-Problem oder einem unbezahlten Verkauf wird. Die Kanzlei behält das für alle Mandanten an einer Stelle im Blick."
       ],
       "auto": [
         "Software: liest den Status jeder Rechnung aus SEF, zeigt ihren Verlauf, zählt die Tage bis zur Frist herunter und gleicht jede Eingangsrechnung mit Bestellung und Wareneingang im ERP des Mandanten ab.",
-        "Mensch: sendet Entwürfe, korrigiert abgelehnte Rechnungen mit einer korrigierten Rechnung oder einer Gutschrift, nimmt Eingangsrechnungen mit Begründung an oder lehnt sie ab und bucht sie im ERP."
+        "Person: sendet Entwürfe, korrigiert abgelehnte Rechnungen mit einer korrigierten Rechnung oder einer Gutschrift, nimmt Eingangsrechnungen mit Begründung an oder lehnt sie ab und bucht sie im ERP."
       ],
       "value": [
         "SEF Mandant für Mandant zu prüfen dauert etwa 10 Minuten pro Mandant und Tag. Hier stehen die wartenden Rechnungen und die nahen Fristen auf einem Bildschirm.",
@@ -440,7 +440,7 @@
       ],
       "auto": [
         "Software: erstellt die Fristen aus den USt-Registrierungen und dem Länderpaket jedes Mandanten sowie den festen Jahrespflichten, zählt die verbleibenden Arbeitstage und markiert, was gefährdet ist.",
-        "Person: die Buchhaltung markiert eine Meldung mit ihrer Nummer als eingereicht, weist sie neu zu oder ergänzt eine Notiz; die Partnerin prüft die Liste der gefährdeten Fristen."
+        "Person: Die Buchhaltung markiert eine Meldung mit ihrer Nummer als eingereicht, weist sie neu zu oder ergänzt eine Notiz; die Partnerin prüft die Liste der gefährdeten Fristen."
       ],
       "value": [
         "Eine Fristenliste für sechs Mandanten von Hand zu pflegen dauert etwa eine Stunde pro Woche, und Änderungen gehen trotzdem verloren. Hier entsteht die Liste von selbst, und die Morgenkontrolle dauert wenige Minuten.",
@@ -466,12 +466,12 @@
     "document-intake": {
       "title": "Belegeingang",
       "what": [
-        "Mandanten senden ihre Belege auf jede erdenkliche Weise: Eingangsrechnungen, Quittungen, Kontoauszüge, Verträge und Lohndaten, oft mehrere in einer E-Mail mit \"siehe Anhang\". Sie einzusammeln und zu sortieren ist die größte Quelle manueller Arbeit in einer Kanzlei.",
+        "Mandanten senden ihre Belege auf jede erdenkliche Weise: Eingangsrechnungen, Quittungen, Kontoauszüge, Verträge und Lohndaten, oft mehrere in einer E-Mail mit „siehe Anhang“. Sie einzusammeln und zu sortieren ist die größte Quelle manueller Arbeit in einer Kanzlei.",
         "Hier hat jeder Mandant eine E-Mail-Adresse (und den Upload in der Mandantenansicht). Was ankommt, wird gelesen, eingeordnet und in die Warteschlange geschickt, in der die Arbeit passiert."
       ],
       "auto": [
-        "Software: liest jeden Anhang, erkennt Mandant, Art und Schlüsselfelder (Lieferant, PIB, Datum, Betrag, MwSt.), prüft auf Duplikate, auch gegen SEF, und leitet die klaren Belege weiter.",
-        "Mensch: entscheidet die unklaren: bestätigt, ändert Art oder Mandant, teilt einen Scan mit mehreren Belegen, verwirft ein Duplikat oder fragt den Mandanten."
+        "Software: liest jeden Anhang, erkennt Mandant, Art und Schlüsselfelder (Lieferant, PIB, Datum, Betrag, USt.), prüft auf Duplikate, auch gegen SEF, und leitet die klaren Belege weiter.",
+        "Person: entscheidet die unklaren: bestätigt, ändert Art oder Mandant, teilt einen Scan mit mehreren Belegen, verwirft ein Duplikat oder fragt den Mandanten."
       ],
       "value": [
         "Einen Beleg von Hand zu sortieren dauert etwa 4 Minuten (Annahme der Demo). Die klaren Belege laufen von selbst, diese Zeit wird jeden Tag frei.",
@@ -485,8 +485,8 @@
         "Das ist wichtig, weil jede beschäftigte Person einen falschen Lohn sofort bemerkt und eine verspätete oder falsche Meldung eine Strafe für den Mandanten bedeutet."
       ],
       "auto": [
-        "Software: berechnet jeden Lohn mit den Sätzen des Länderpakets, markiert einen fehlenden Stundenzettel, einen um mehr als 15% veränderten Nettolohn und Lohn unter dem Mindestlohn und erstellt Lohnzettel, Meldungsübersicht und Zahlungsliste.",
-        "Person: die Buchhaltung korrigiert eine Eingabe oder bestätigt eine Markierung mit dem Mandanten und gibt die Abrechnung frei oder lehnt sie ab; jeder Schritt wird protokolliert."
+        "Software: berechnet jeden Lohn mit den Sätzen des Länderpakets, markiert einen fehlenden Stundenzettel, einen um mehr als 15 % veränderten Nettolohn und Lohn unter dem Mindestlohn und erstellt Lohnzettel, Meldungsübersicht und Zahlungsliste.",
+        "Person: Die Buchhaltung korrigiert eine Eingabe oder bestätigt eine Markierung mit dem Mandanten und gibt die Abrechnung frei oder lehnt sie ab; jeder Schritt wird protokolliert."
       ],
       "value": [
         "Von Hand dauert eine Abrechnung für wenige Beschäftigte etwa eine Stunde pro Mandant in Tabellen, plus Prüfungen. Hier ist die Berechnung sofort da, und die Zeit geht in die Markierungen.",
@@ -494,17 +494,17 @@
       ]
     },
     "connectors": {
-      "title": "Verbindungen",
+      "title": "Schnittstellen",
       "what": [
         "Jeder Mandant hat eigene Systeme: ein ERP wie SAP oder Business Central, eine oder mehrere Banken, SEF, Lohn, Tabellen. Bevor ein Bildschirm arbeiten kann, muss jedes davon angebunden sein: was gelesen wird, woher, wie oft und welches seiner Felder in welchem unserer Felder landet.",
-        "Das ist wichtig, weil eine falsche, verspätete oder abgelaufene Verbindung danach überall falsche oder fehlende Zahlen bedeutet."
+        "Das ist wichtig, weil eine falsche, verspätete oder abgelaufene Schnittstelle danach überall falsche oder fehlende Zahlen bedeutet."
       ],
       "auto": [
         "Software: ein Formular je Systemtyp, eine Vorschau der Feldzuordnung mit Beispielwerten, ein Verbindungstest, der erste Import, der Zeitplan und der Zugriffsstatus mit Ablaufdatum.",
-        "Mensch: die Buchhalterin oder die IT des Mandanten füllt das Formular aus, hakt die einmalige Einrichtung ab, erneuert den Zugriff vor dem Ablauf und entscheidet, wann der erste Import startet; jeder Schritt wird protokolliert."
+        "Person: Die Buchhalterin oder die IT des Mandanten füllt das Formular aus, hakt die einmalige Einrichtung ab, erneuert den Zugriff vor dem Ablauf und entscheidet, wann der erste Import startet; jeder Schritt wird protokolliert."
       ],
       "value": [
-        "Eine neue Verbindung ist ein in Minuten ausgefülltes Formular statt eines IT-Projekts. Der Ablauf jedes Tokens ist Wochen vorher sichtbar.",
+        "Eine neue Schnittstelle ist ein in Minuten ausgefülltes Formular statt eines IT-Projekts. Der Ablauf jedes Tokens ist Wochen vorher sichtbar.",
         "Geheimnisse werden hier nie eingegeben oder angezeigt: Sie bleiben im Tresor der Kanzlei, und die Maske zeigt nur, ob eines hinterlegt ist."
       ]
     },
@@ -517,7 +517,7 @@
       "auto": [
         "Software: rechnet jedes Package zum Stichtags- und Durchschnittskurs in EUR um, ordnet die lokalen Konten dem Konzernkontenplan zu, vergleicht die konzerninternen Salden und eliminiert konzerninterne Umsätze in der Konzernsicht.",
         "KI: schlägt für jede konzerninterne Differenz die wahrscheinliche Ursache und eine Korrektur vor, mit Konfidenz.",
-        "Mensch: prüft und sendet jedes Package, genehmigt oder lehnt jede Korrektur ab; jede Entscheidung wird protokolliert."
+        "Person: prüft und sendet jedes Package, gibt jede Korrektur frei oder lehnt sie ab; jede Entscheidung wird protokolliert."
       ],
       "value": [
         "Von Hand gehen Packages und Saldenbestätigungen tagelang per E-Mail hin und her. Hier sind die Differenzen und ihre wahrscheinlichen Ursachen sofort sichtbar.",
@@ -533,7 +533,7 @@
       "auto": [
         "Software: verteilt die Stunden jedes Mandanten auf die Personen, bewertet sie zu Kosten, vergleicht sie mit dem Honorar, schlägt die Rechnung je Mandant vor und führt den 6-Monats-Verlauf.",
         "KI: keine auf diesem Bildschirm; die Regeln sind fest.",
-        "Mensch: Ein Partner genehmigt Zusatzstunden, bevor sie abgerechnet werden; der CFO der Kanzlei genehmigt, ändert oder hält jede Rechnung zurück; jede Entscheidung wird protokolliert."
+        "Person: Die Partnerin gibt Zusatzstunden frei, bevor sie abgerechnet werden; der CFO der Kanzlei gibt jede Rechnung frei, ändert sie oder hält sie zurück; jede Entscheidung wird protokolliert."
       ],
       "value": [
         "Von Hand kommen die Stunden aus einem Zeiterfassungsexport und die Rechnungen werden einzeln getippt. Hier liegt der Vorschlag am letzten Tag des Monats bereit.",
@@ -544,12 +544,12 @@
       "title": "Buchen im ERP des Mandanten",
       "what": [
         "Die Kanzlei bereitet Abgrenzungen, Korrekturen, Lohn und Abschreibungen des Monats vor, aber die Bücher liegen im eigenen System des Mandanten. Jede freigegebene Buchung muss dort ankommen: SAP, NAV / Business Central und die anderen.",
-        "Das zählt, weil eine nicht gebuchte Buchung, oder eine in einem geschlossenen Monat oder auf einer Kostenstelle, die der Mandant nicht hat, seine Bücher unbemerkt falsch lässt."
+        "Das ist wichtig, weil eine Buchung, die nicht ankommt, in einem geschlossenen Monat landet oder auf eine Kostenstelle geht, die der Mandant nicht hat, seine Bücher unbemerkt verfälscht."
       ],
       "auto": [
         "Software: übersetzt unsere Konten und Kostenstellen in die Codes des Mandanten, bucht jede freigegebene Buchung, behält die zurückgegebene Belegnummer und zeigt die Antwort, wenn das System ablehnt.",
         "KI: schlägt eine Zuordnung für eine Kostenstelle vor, die das System des Mandanten nicht kennt, mit Konfidenz.",
-        "Mensch: Eine zweite Person gibt jede Buchung vor dem Buchen frei (Vier-Augen-Prinzip, laut Berechtigungsmatrix) und wählt die Korrektur jeder Ablehnung; jede Buchung, Ablehnung und Wiederholung wird protokolliert."
+        "Person: Eine zweite Person gibt jede Buchung vor dem Buchen frei (Vier-Augen-Prinzip, laut Berechtigungsmatrix) und wählt die Korrektur jeder Ablehnung; jede Buchung, Ablehnung und Wiederholung wird protokolliert."
       ],
       "value": [
         "Von Hand werden Buchungen in jedes Mandantensystem abgetippt, und eine abgelehnte Buchung fällt Tage später auf. Hier trägt jede Buchung ihre Belegnummer oder ihren Grund.",
@@ -564,8 +564,8 @@
       ],
       "auto": [
         "Software: übersetzt Codes beim Import (deren zu unseren) und bei jedem erzeugten Dokument (unsere zu deren) und zeigt auf jedem Dokument die verwendete Zuordnung.",
-        "KI: schlägt eine Zuordnung für einen unbekannten Code aus dem letzten Import vor, mit Begründung und Sicherheit.",
-        "Mensch: bestätigt oder ändert jeden Vorschlag; jede Änderung wird mit den neu zugeordneten Datensätzen protokolliert."
+        "KI: schlägt eine Zuordnung für einen unbekannten Code aus dem letzten Import vor, mit Begründung und Konfidenz.",
+        "Person: bestätigt oder ändert jeden Vorschlag; jede Änderung wird mit den neu zugeordneten Datensätzen protokolliert."
       ],
       "value": [
         "Eine fehlende Zuordnung sperrt das Dokument mit dem gesehenen und dem erwarteten Wert und einem Link auf die Zelle.",
@@ -595,7 +595,7 @@
       ],
       "auto": [
         "Software: erkennt jedes seit dem letzten Import geänderte Konto, prüft das Format (serbisches Inlandskonto oder IBAN, mit Modulo-97-Prüfung), vergleicht es mit den eingetragenen Konten, setzt das Risikokennzeichen und sperrt die Zahlungen des Lieferanten.",
-        "Person: ruft den Lieferanten unter der Nummer aus dem Register zurück, nie unter der aus der E-Mail, trägt ein, mit wem gesprochen wurde und welches Konto genannt wurde, und gibt die Zahlungen frei oder sperrt das Konto."
+        "Person: ruft den Lieferanten unter der Nummer aus dem Register zurück, nie unter der aus der E-Mail, trägt ein, mit wem gesprochen wurde und welches Konto genannt wurde, und gibt die Zahlungen frei oder blockiert das Konto."
       ],
       "value": [
         "Von Hand wird eine Änderung selten geprüft, oft nur mit einem Blick in die E-Mail. Hier ist jede Änderung gesperrt, bis ein Rückruf protokolliert ist.",
@@ -630,10 +630,10 @@
       },
       "debitCredit": {
         "term": "Soll / Haben",
-        "def": "Die beiden Seiten jedes Kontos; jede Buchung belastet ein Konto im Soll und erkennt ein anderes im Haben um denselben Betrag."
+        "def": "Die beiden Seiten jedes Kontos; jede Buchung erfasst denselben Betrag auf einem Konto im Soll und auf einem anderen im Haben."
       },
       "trialBalance": {
-        "term": "Saldenliste",
+        "term": "Summen- und Saldenliste",
         "def": "Eine Liste aller Konten mit ihren Soll- und Haben-Summen, mit der die Buchhaltung vor dem Abschluss geprüft wird."
       },
       "bankStatement": {
@@ -641,7 +641,7 @@
         "def": "Die tägliche Aufstellung der Zahlungseingänge und -ausgänge eines Kontos durch die Bank."
       },
       "reconciliation": {
-        "term": "Abstimmung",
+        "term": "Bankabgleich",
         "def": "Jede Zeile des Kontoauszugs wird einer Rechnung oder Buchung in der Buchhaltung zugeordnet."
       },
       "supplierInvoice": {
@@ -685,7 +685,7 @@
         "def": "Die Prüfungen und Buchungen, die die Buchhaltung eines Monats vor der Berichterstattung abschließen."
       },
       "accruals": {
-        "term": "Abgrenzungen",
+        "term": "Rechnungsabgrenzung",
         "def": "Aufwendungen oder Erträge, die zu dieser Periode gehören, aber in einer anderen berechnet oder bezahlt werden."
       },
       "fixedAssets": {
@@ -729,7 +729,7 @@
   "time-saved": {
     "title": "Rechner für eingesparte Zeit",
     "what": [
-      "Jeder Käufer fragt, wie viel Zeit das System spart. Die Antwort hängt von der Kanzlei ab: wie viele Mandanten, wie viele Lieferantenrechnungen und Bankzeilen im Monat, wie viele Beschäftigte in der Lohnabrechnung.",
+      "Jeder Käufer fragt, wie viel Zeit das System spart. Die Antwort hängt von der Kanzlei ab: wie viele Mandanten, wie viele Eingangsrechnungen und Bankzeilen im Monat, wie viele Beschäftigte in der Lohnabrechnung.",
       "Das ist wichtig, weil ein allgemeines Versprechen niemanden überzeugt, die eigenen Zahlen der Kanzlei aber schon."
     ],
     "auto": [

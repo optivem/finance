@@ -1,6 +1,6 @@
 {
   "title": "Integrationen",
-  "lead": "Wie sich dieses System an das anbindet, was ein Mandant bereits nutzt: ein Konnektor pro System, eine einheitliche Datenschicht und dieselben Ansichten für jeden Mandanten.",
+  "lead": "Wie dieses System an die vorhandenen Systeme eines Mandanten angebunden wird: ein Konnektor pro System, eine einheitliche Datenschicht und dieselben Ansichten für jeden Mandanten.",
   "footer": "Valentina Jemuović, Optivem",
   "diagramLabel": "Integrationsdiagramm: Systeme des Mandanten, Konnektoren, einheitliche Datenschicht und unsere Ansichten",
   "info": "Anbindung an Ihre Systeme",
@@ -89,8 +89,8 @@
     "same_other": "Dieselben {{count}} Ansichten",
     "note": "Dieselben Ansichten, andere Konnektoren. Ein neuer Mandant bedeutet neue Konnektoren, nicht neue Ansichten."
   },
-  "catalogLink": "Verbindungskatalog öffnen →",
-  "configure": "Diese Verbindung konfigurieren →",
+  "catalogLink": "Schnittstellenkatalog öffnen →",
+  "configure": "Diese Schnittstelle konfigurieren →",
   "asof": {
     "src": {
       "bank": "Kontoauszüge",
@@ -100,10 +100,10 @@
     },
     "line": "Datenstand {{at}} (UTC)",
     "noData": "noch keine Daten",
-    "of_one": "ältester von {{count}} Verbindung",
-    "of_other": "ältester von {{count}} Verbindungen",
+    "of_one": "ältester Stand aus {{count}} Schnittstelle",
+    "of_other": "ältester Stand aus {{count}} Schnittstellen",
     "lateTag": "Verspätet",
-    "late": "{{src}} sind verspätet für {{clients}}: Der letzte gute Import war {{at}} (UTC). Die Zahlen auf diesem Bildschirm können bis zum nächsten Import unvollständig sein.",
+    "late": "{{src}} für {{clients}} sind verspätet: Der letzte erfolgreiche Import war am {{at}} (UTC). Die Zahlen auf diesem Bildschirm können bis zum nächsten Import unvollständig sein.",
     "open": "Konnektor öffnen",
     "outage": "SEF ist nicht verfügbar (simulierter Ausfall). Ausgehende Rechnungen werden eingereiht und später gesendet; hier gezeigte eingehende Rechnungen können veraltet sein.",
     "sim": "Simuliert: Die Zeiten stammen aus den Konnektor-Status der Demo; es wird nichts abgerufen."
@@ -137,7 +137,7 @@
       },
       "sap": {
         "name": "SAP",
-        "link": "Konnektoren öffnen",
+        "link": "Schnittstellen öffnen",
         "items": [
           {
             "l": "Geschlossene Buchungsperioden.",
@@ -155,7 +155,7 @@
       },
       "nav": {
         "name": "Alte NAV-Versionen",
-        "link": "Konnektoren öffnen",
+        "link": "Schnittstellen öffnen",
         "items": [
           {
             "l": "Alte NAV-Versionen haben keine Webservices.",
@@ -165,7 +165,7 @@
       },
       "bank": {
         "name": "Banken",
-        "link": "Bankabstimmung öffnen",
+        "link": "Bankabgleich öffnen",
         "items": [
           {
             "l": "Kontoauszüge kommen nur einmal täglich.",
@@ -183,7 +183,7 @@
         "items": [
           {
             "l": "Vorlagen weichen ab und Zellen können falsch sein.",
-            "f": "Die Vorlage wird vor dem Import geprüft; eine fehlerhafte Zeile landet mit dem gesehenen Wert und dem Erwarteten bei den fehlgeschlagenen Datensätzen."
+            "f": "Die Vorlage wird vor dem Import geprüft; eine fehlerhafte Zeile landet mit dem gesehenen und dem erwarteten Wert bei den fehlgeschlagenen Datensätzen."
           },
           {
             "l": "Keine automatische Synchronisierung.",
@@ -207,7 +207,7 @@
     },
     "log": {
       "sefQueue": "SEF-Wartungsfenster: 3 Rechnungen eingereiht, später in 2 Stapeln gesendet",
-      "sapHold": "SAP-Buchungsperiode geschlossen: Buchung angehalten, Buchhalter gefragt",
+      "sapHold": "SAP-Buchungsperiode geschlossen: Buchung angehalten, Buchhaltung gefragt",
       "navFile": "NAV ohne Webservices: Konnektor auf geplanten Dateiexport umgestellt",
       "bankStamp": "Kontoauszug noch nicht da: Bildschirme zeigen den Datenstand des letzten Auszugs",
       "excelRemind": "Keine automatische Synchronisierung: Erinnerung zum Hochladen der Excel-Datei angezeigt",

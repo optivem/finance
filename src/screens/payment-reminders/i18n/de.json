@@ -12,7 +12,7 @@
   "kOverdueN": "Überfällige Rechnungen",
   "kOverdue": "Überfällig gesamt (RSD)",
   "kCustomers": "Kunden",
-  "kOldest": "Älteste (Tage)",
+  "kOldest": "Älteste Rechnung (Tage)",
   "ageTitle": "Altersstruktur",
   "ageLead": "Beträge in RSD; EUR-Rechnungen zum Demokurs von {{rate}} RSD.",
   "bucket": {
@@ -47,7 +47,7 @@
     "paused": "Kunde pausiert"
   },
   "stage": {
-    "friendly": "Freundliche Erinnerung",
+    "friendly": "Zahlungserinnerung",
     "first": "Erste Mahnung",
     "final": "Letzte Mahnung"
   },
@@ -122,7 +122,7 @@
   "s4Title": "Ergebnis des Laufs",
   "s4Lead": "Was hinausging, was zurückgehalten wurde und was auf dem Bankkonto zu erwarten ist.",
   "perStageTitle": "Erinnerungen nach Stufe",
-  "expectedNote": "Der erwartete Zahlungseingang nimmt an, dass {{f}} % der freundlichen, {{s}} % der ersten und {{l}} % der letzten Mahnungen binnen 14 Tagen bezahlt werden (Demozahlen).",
+  "expectedNote": "Der erwartete Zahlungseingang nimmt an, dass {{f}} % der Zahlungserinnerungen, {{s}} % der ersten und {{l}} % der letzten Mahnungen binnen 14 Tagen bezahlt werden (Demozahlen).",
   "auditTitle": "Entscheidungsprotokoll",
   "auditLead": "Jede gesendete, übersprungene oder pausierte Erinnerung, jedes Rückgängigmachen und jede Änderung der Stufen, mit Zeit und Benutzer.",
   "auditEmpty": "Noch keine Entscheidungen.",
@@ -158,7 +158,7 @@
       "body": "Sehr geehrte Damen und Herren,\n\nlaut unseren Unterlagen ist die Rechnung {{number}} über {{amount}}, fällig am {{due}}, noch offen ({{days}} Tage überfällig). Sollten Sie bereits gezahlt haben, betrachten Sie diese Nachricht bitte als gegenstandslos.\n\nAndernfalls wären wir Ihnen dankbar, wenn Sie die Zahlung in den nächsten Tagen veranlassen.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
     },
     "first": {
-      "subject": "Zahlungserinnerung: Rechnung {{number}}",
+      "subject": "Mahnung: Rechnung {{number}}",
       "body": "Sehr geehrte Damen und Herren,\n\ndie Rechnung {{number}} über {{amount}} war am {{due}} fällig und ist nun {{days}} Tage überfällig. Wir bitten Sie, den vollen Betrag bis zum {{deadline}} zu begleichen.\n\nSollte es ein Problem mit der Rechnung geben, teilen Sie es uns bitte mit, damit wir es klären können.\n\nMit freundlichen Grüßen\nDebitorenbuchhaltung, {{client}}"
     },
     "final": {
@@ -190,7 +190,7 @@
     ],
     "cheat": [
       [
-        "Freundliche Erinnerung",
+        "Zahlungserinnerung",
         "ab Tag 3 im Verzug (Standard)"
       ],
       [

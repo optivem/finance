@@ -10,7 +10,7 @@
   "kDetected": "Gefundene Änderungen",
   "kHeld": "Zahlungen gesperrt",
   "kHigh": "Hohes Risiko, noch gesperrt",
-  "kDone": "Freigegeben oder gesperrt",
+  "kDone": "Freigegeben oder blockiert",
   "toCall": "Weiter zum Rückruf →",
   "probeTitle": "Kontonummer prüfen",
   "probeLead": "Geben Sie ein beliebiges Bankkonto ein, als 265-1040310000123-77 oder als IBAN. Prüfziffern (Modulo 97) und Register werden während der Eingabe geprüft. Simuliert: Das Register ist vorgegeben.",
@@ -23,19 +23,19 @@
   "probeOwner": "Im Register auf {{name}} eingetragen.",
   "probeNone": "Im Demo-Register keinem Unternehmen zugeordnet.",
   "s2Title": "Lieferanten zurückrufen",
-  "s2Lead": "Öffnen Sie eine Änderung, rufen Sie die Nummer aus dem Register an (nie die aus der E-Mail oder dem Brief) und tragen Sie ein, mit wem Sie gesprochen haben und welches Konto genannt wurde. Geben Sie dann die Zahlungen frei oder sperren Sie das Konto.",
+  "s2Lead": "Öffnen Sie eine Änderung, rufen Sie die Nummer aus dem Register an (nie die aus der E-Mail oder dem Brief) und tragen Sie ein, mit wem Sie gesprochen haben und welches Konto genannt wurde. Geben Sie dann die Zahlungen frei oder blockieren Sie das Konto.",
   "s3Title": "Protokoll und Export",
-  "s3Lead": "Jede Freigabe, Sperre und Rücknahme steht im Entscheidungsprotokoll; der Export enthält eine Zeile je Änderung und darunter das Protokoll.",
+  "s3Lead": "Jede Freigabe, Blockierung und Rücknahme steht im Entscheidungsprotokoll; der Export enthält eine Zeile je Änderung und darunter das Protokoll.",
   "auditTitle": "Entscheidungsprotokoll",
-  "auditLead": "Neueste zuerst. Jeder Eintrag nennt, wer angerufen hat, mit wem gesprochen wurde und welches Konto der Lieferant genannt hat, oder warum das Konto gesperrt wurde.",
+  "auditLead": "Neueste zuerst. Jeder Eintrag nennt, wer angerufen hat, mit wem gesprochen wurde und welches Konto der Lieferant genannt hat, oder warum das Konto blockiert wurde.",
   "auditEmpty": "Noch nichts entschieden.",
   "rulesTitle": "Verwendete Regeln",
   "rules": [
     "Ein geändertes Konto wird immer gesperrt, auch wenn das Register übereinstimmt: Zahlungen warten auf den Rückruf einer Person.",
     "Die Registerprüfung hat drei Ergebnisse: Das Konto ist für den Lieferanten eingetragen, es ist nicht eingetragen oder es gehört einem anderen Unternehmen.",
-    "Das Risiko ist hoch, wenn das Konto einem anderen Unternehmen gehört, wenn ein nicht eingetragenes Konto per E-Mail oder Telefon verlangt wurde oder wenn für ein nicht eingetragenes Konto Zahlungen von mindestens RSD 1.000.000 gesperrt sind (EUR zu 117,20).",
+    "Das Risiko ist hoch, wenn das Konto einem anderen Unternehmen gehört, wenn ein nicht eingetragenes Konto per E-Mail oder Telefon verlangt wurde oder wenn für ein nicht eingetragenes Konto Zahlungen von mindestens 1.000.000 RSD gesperrt sind (EUR zu 117,20).",
     "Der Rückruf erfolgt über die Nummer aus dem Register, nie über die Nummer in der E-Mail oder dem Brief, mit dem die Änderung verlangt wurde.",
-    "Die Freigabe braucht den Namen der Gesprächspartnerin oder des Gesprächspartners, die Registernummer und das im Gespräch genannte Konto, das dem neuen Konto entsprechen muss. Für die Sperre genügt ein Grund."
+    "Die Freigabe braucht den Namen der Gesprächspartnerin oder des Gesprächspartners, die Registernummer und das im Gespräch genannte Konto, das dem neuen Konto entsprechen muss. Für die Blockierung genügt ein Grund."
   ],
   "status": {
     "held": "Gesperrt",
@@ -118,8 +118,8 @@
   "readBack": "Vom Lieferanten genanntes Konto",
   "release_one": "{{count}} Zahlung freigeben",
   "release_other": "{{count}} Zahlungen freigeben",
-  "blockReason": "Grund für die Sperre",
-  "block": "Konto sperren",
+  "blockReason": "Grund für die Blockierung",
+  "block": "Konto blockieren",
   "simNote": "Simuliert: Es wird nicht angerufen und kein Zahlungslauf geändert. Sie tragen ein, was das Gespräch ergeben hat; es bleibt in Ihrem Browser.",
   "acc": {
     "empty": "Es wurde keine Kontonummer eingegeben.",
@@ -157,7 +157,7 @@
     "number_fromLetter": "Die Nummer aus dem Register: {{exp}}, nicht die aus der E-Mail.",
     "number_notRegister": "Die Nummer aus dem Register: {{exp}}.",
     "readBack_empty": "Das neue Konto: {{acc}}.",
-    "readBack_differs": "{{exp}}, das neue Konto im ERP. Nennt der Lieferant ein anderes Konto, sperren Sie das Konto."
+    "readBack_differs": "{{exp}}, das neue Konto im ERP. Nennt der Lieferant ein anderes Konto, blockieren Sie das Konto."
   },
   "audit": {
     "released": "Freigegeben",
@@ -174,11 +174,11 @@
       },
       {
         "t": "Lieferanten zurückrufen",
-        "d": "Rufen Sie die Nummer aus dem Register an, tragen Sie ein, mit wem Sie gesprochen haben und welches Konto genannt wurde, und geben Sie die Zahlungen frei oder sperren Sie das Konto."
+        "d": "Rufen Sie die Nummer aus dem Register an, tragen Sie ein, mit wem Sie gesprochen haben und welches Konto genannt wurde, und geben Sie die Zahlungen frei oder blockieren Sie das Konto."
       },
       {
         "t": "Protokoll prüfen und exportieren",
-        "d": "Sehen Sie jede Freigabe, Sperre und Rücknahme und klicken Sie auf \"Nach Excel exportieren (CSV)\" für eine Datei mit Semikolon."
+        "d": "Sehen Sie jede Freigabe, Blockierung und Rücknahme und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolon."
       }
     ],
     "cheat": [
@@ -195,7 +195,7 @@
         "der Lieferant liest das Konto vor; es muss dem neuen Konto entsprechen"
       ],
       [
-        "Sperren",
+        "Blockieren",
         "braucht nur einen Grund; die Zahlungen bleiben gesperrt"
       ],
       [

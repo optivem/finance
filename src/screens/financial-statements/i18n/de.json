@@ -164,10 +164,10 @@
   "noFlags": "Kein Posten hat sich gegenüber dem Vorjahr so stark verändert, dass er erläutert werden muss.",
   "up": "gestiegen",
   "down": "gesunken",
-  "generic": "{{line}} ist gegenüber dem Vorjahr um {{amt}} Mio. RSD ({{pct}} %) {{dir}}. In den Buchungsnotizen wurde kein Grund gefunden; bitte ergänzen Sie ihn.",
+  "generic": "{{line}}: gegenüber dem Vorjahr um {{amt}} Mio. RSD ({{pct}} %) {{dir}}. In den Buchungsnotizen wurde kein Grund gefunden; bitte ergänzen Sie ihn.",
   "expl": {
     "c1": {
-      "inv": "Die Vorräte liegen {{amt}} Mio. RSD ({{pct}} %) über dem Vorjahr: Dünger und Saatgut für das Frühjahr wurden im November zum Herbstpreis gekauft. Bestellungen und Lieferantenrechnungen sind gebucht.",
+      "inv": "Die Vorräte liegen {{amt}} Mio. RSD ({{pct}} %) über dem Vorjahr: Dünger und Saatgut für das Frühjahr wurden im November zum Herbstpreis gekauft. Bestellungen und Eingangsrechnungen sind gebucht.",
       "otherInc": "Die Subventionen liegen {{amt}} Mio. RSD ({{pct}} %) höher: Die Hektarprämie für 2026 wurde erhöht und in zwei Raten im Juni und Oktober ausgezahlt."
     },
     "c2": {

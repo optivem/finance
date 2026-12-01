@@ -17,7 +17,7 @@
   "kRevenue": "Konzernumsatz (November)",
   "kResult": "Konzernergebnis (November)",
   "kCash": "Liquide Mittel Konzern (30. Nov.)",
-  "money": "{{cur}} {{v}}",
+  "money": "{{v}} {{cur}}",
   "subsLabel": "Tochtergesellschaft",
   "status": {
     "draft": "Entwurf",
@@ -104,16 +104,16 @@
   "lowFlag": "Niedrige Konfidenz: Fragen Sie bei der Tochter nach, bevor Sie die Korrektur genehmigen.",
   "cause": {
     "p1": {
-      "why": "Velkora d.o.o. hat die Rechnung über EUR 200.000 zum Kurs des Rechnungsdatums (117,00) gebucht und nicht zum Stichtagskurs (117,20) bewertet. Die Mutter zeigt EUR 200.000; die Differenz entspricht genau der Kursänderung auf diesen Betrag.",
-      "fix": "Velkora d.o.o. bewertet die EUR-Forderung zum 30. November: Soll 202, Haben 663 Kursgewinne, RSD 40.000. Danach ist die Differenz geschlossen."
+      "why": "Velkora d.o.o. hat die Rechnung über 200.000 EUR zum Kurs des Rechnungsdatums (117,00) gebucht und nicht zum Stichtagskurs (117,20) bewertet. Die Mutter zeigt 200.000 EUR; die Differenz entspricht genau der Kursänderung auf diesen Betrag.",
+      "fix": "Velkora d.o.o. bewertet die EUR-Forderung zum 30. November: Soll 202, Haben 663 Kursgewinne, 40.000 RSD. Danach ist die Differenz geschlossen."
     },
     "p3": {
-      "why": "Velkora Adria hat die Konzernumlage von EUR 10.000 am 30. November bezahlt (ihr Kontoauszug); das Geld ist am 1. Dezember bei der Bank der Mutter eingegangen. Gleicher Betrag, unterschiedliche Daten.",
-      "fix": "Die Mutter bucht zum 30. November Geld unterwegs: Soll Geld unterwegs, Haben 2320, EUR 10.000. Bei Velkora Adria ändert sich nichts."
+      "why": "Velkora Adria hat die Konzernumlage von 10.000 EUR am 30. November bezahlt (ihr Kontoauszug); das Geld ist am 1. Dezember bei der Bank der Mutter eingegangen. Gleicher Betrag, unterschiedliche Daten.",
+      "fix": "Die Mutter bucht zum 30. November Geldtransit: Soll Geldtransit, Haben 2320, 10.000 EUR. Bei Velkora Adria ändert sich nichts."
     },
     "p4": {
-      "why": "Die Mutter hat am 30. November eine Konzernumlage von EUR 15.000 fakturiert; Velkora Hungária zeigt dafür weder Verbindlichkeit noch Aufwand. Wahrscheinlich ist die Rechnung nicht eingegangen oder noch nicht gebucht.",
-      "fix": "Velkora Hungária bucht die Rechnung im November: Soll 5291 Leistungen verbundener Unternehmen, Haben 4551, HUF 5.925.000 (EUR 15.000 zum Stichtagskurs 395,00). Lassen Sie sich den Eingang zuerst von ihrer Buchhaltung bestätigen."
+      "why": "Die Mutter hat am 30. November eine Konzernumlage von 15.000 EUR fakturiert; Velkora Hungária zeigt dafür weder Verbindlichkeit noch Aufwand. Wahrscheinlich ist die Rechnung nicht eingegangen oder noch nicht gebucht.",
+      "fix": "Velkora Hungária bucht die Rechnung im November: Soll 5291 Leistungen verbundener Unternehmen, Haben 4551, 5.925.000 HUF (15.000 EUR zum Stichtagskurs 395,00). Lassen Sie sich den Eingang zuerst von ihrer Buchhaltung bestätigen."
     }
   },
   "acceptFix": "Korrektur genehmigen",
@@ -140,7 +140,7 @@
     "sales": "Eliminierte Erträge",
     "costs": "Eliminierte Aufwendungen",
     "diff": "Verbleibt im Konzernergebnis",
-    "missing": "Der Käufer hat den Aufwand nicht gebucht: Der ganze Betrag bleibt im Konzernergebnis, bis die Rechnung gebucht ist (siehe Konzerninterne Salden).",
+    "missing": "Der Käufer hat den Aufwand nicht gebucht: Der ganze Betrag bleibt im Konzernergebnis, bis die Rechnung gebucht ist (siehe „Konzerninterne Salden“).",
     "missingFixed": "Korrektur unter „Konzerninterne Salden“ genehmigt: Der Käufer bucht die Rechnung im November. Bis sein Package erneut gesendet ist, bleibt der Betrag im Konzernergebnis.",
     "rates": "Eine kleine Differenz aus den Wechselkursen: Die beiden Gesellschaften rechnen zu unterschiedlichen Kursen oder Daten um.",
     "equal": "Erträge und Aufwendungen sind gleich: vollständig eliminiert."

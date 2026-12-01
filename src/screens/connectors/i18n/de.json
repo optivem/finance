@@ -1,6 +1,6 @@
 {
-  "title": "Verbindungen",
-  "lead": "Jedes System, das ein Mandant anbinden kann, nach Art gruppiert: wie es verbunden wird und wie viele Mandanten es nutzen. Wählen Sie Verbinden, dann den Mandanten, und füllen Sie das Formular für dieses System aus.",
+  "title": "Schnittstellen",
+  "lead": "Jedes System, das ein Mandant anbinden kann, nach Art gruppiert: wie es angebunden wird und wie viele Mandanten es nutzen. Wählen Sie Anbinden, dann den Mandanten, und füllen Sie das Formular für dieses System aus.",
   "simNote": "Simuliert: Alle Werte sind erfunden, nichts verbindet sich mit einem echten System, Tests und Importe liefern vorbereitete Ergebnisse.",
   "footer": "Demo: Valentina Jemuović, Optivem",
   "search": "Systeme suchen",
@@ -13,7 +13,7 @@
     "payroll": "Lohn",
     "file": "Excel und CSV"
   },
-  "howLabel": "Wie es verbunden wird",
+  "howLabel": "Wie es angebunden wird",
   "how": {
     "api": "API",
     "file": "Datei",
@@ -21,13 +21,13 @@
   },
   "usedBy_one": "Von {{count}} Mandanten genutzt",
   "usedBy_other": "Von {{count}} Mandanten genutzt",
-  "connect": "Verbinden",
+  "connect": "Anbinden",
   "pickClient": "Mandant",
   "pickPh": "Mandanten wählen",
-  "already": "verbunden",
+  "already": "angebunden",
   "openCfg": "Konfiguration öffnen",
   "cancel": "Abbrechen",
-  "catalogNote": "Die Verbindungen eines Mandanten öffnen sich auch aus der Mandanteneinrichtung (Schritt Verbindungen), dem Reiter Konnektoren der Administration und der Seite Integrationen.",
+  "catalogNote": "Die Schnittstellen eines Mandanten öffnen sich auch aus der Mandanten-Einrichtung (Schritt Schnittstellen), dem Reiter Schnittstellen der Administration und der Seite Integrationen.",
   "sys": {
     "bank": "Kontoauszüge",
     "sef": "SEF-E-Rechnungen",
@@ -39,8 +39,8 @@
     "error": "Fehler",
     "paused": "Pausiert"
   },
-  "back": "← Alle Verbindungen",
-  "notConnected": "Noch nicht verbunden",
+  "back": "← Alle Schnittstellen",
+  "notConnected": "Noch nicht angebunden",
   "vault": "Zugangsdaten im Tresor der Kanzlei",
   "vaultSet": "hinterlegt",
   "vaultMissing": "fehlt",
@@ -133,7 +133,7 @@
   "auth": {
     "bcOnline": {
       "title": "[2] Client Credentials ([1])",
-      "how": "Für die Kanzlei wird in [1] eine App mit API-Berechtigungen für [3] registriert. Der Administrator des Mandanten erteilt einmal die Zustimmung; danach holt sich die Verbindung selbst ein kurzlebiges Token.",
+      "how": "Für die Kanzlei wird in [1] eine App mit API-Berechtigungen für [3] registriert. Der Administrator des Mandanten erteilt einmal die Zustimmung; danach holt sich die Schnittstelle selbst ein kurzlebiges Token.",
       "note": "Das Geheimnis der App läuft ab, meist nach 6 bis 24 Monaten. Erneuern Sie es hier rechtzeitig; das neue Geheimnis geht direkt in den Tresor der Kanzlei.",
       "steps": [
         "Die App der Kanzlei in [1] registrieren (Tenant des Mandanten)",
@@ -282,7 +282,7 @@
     "testOk": "Verbindungstest bestanden (simuliert).",
     "importOk_one": "Erster Import erledigt (simuliert): {{count}} Datensatz ab {{from}} gelesen.",
     "importOk_other": "Erster Import erledigt (simuliert): {{count}} Datensätze ab {{from}} gelesen.",
-    "noAccess": "Fehlgeschlagen: Der Tresor der Kanzlei enthält keinen gültigen Zugriff für diese Verbindung. Richten Sie den Zugriff zuerst ein oder erneuern Sie ihn.",
+    "noAccess": "Fehlgeschlagen: Der Tresor der Kanzlei enthält keinen gültigen Zugriff für diese Schnittstelle. Richten Sie den Zugriff zuerst ein oder erneuern Sie ihn.",
     "noRead": "Fehlgeschlagen: Der Verbindungsbenutzer in [1] hat keine Leserechte für die Rechnungen. Bitten Sie den Administrator des Mandanten darum und testen Sie erneut.",
     "records_one": "{{count}} Datensatz",
     "records_other": "{{count}} Datensätze",
@@ -294,7 +294,7 @@
   "savedAt": "Gespeichert {{at}}.",
   "save": "Konfiguration speichern",
   "savedFlash": "Konfiguration gespeichert; der Zeitplan in der Administration folgt ihr.",
-  "savedNew": "Konfiguration gespeichert; die Verbindung erscheint jetzt in der Administration.",
+  "savedNew": "Konfiguration gespeichert; die Schnittstelle erscheint jetzt in der Administration.",
   "fixFirst_one": "{{count}} Feld muss vor dem Speichern korrigiert werden.",
   "fixFirst_other": "{{count}} Felder müssen vor dem Speichern korrigiert werden.",
   "err": {
@@ -312,12 +312,12 @@
     "ticked": "Schritt abgehakt",
     "unticked": "Häkchen entfernt"
   },
-  "newConn": "neue Verbindung",
+  "newConn": "neue Schnittstelle",
   "stepN": "Schritt {{n}}",
   "logTitle": "Entscheidungsprotokoll",
-  "logLead": "Jedes Speichern, jeder Test, Import, jede Erneuerung und jedes Häkchen für diese Verbindung; es erscheint auch im Systemprotokoll der Administration.",
+  "logLead": "Jedes Speichern, jeder Test, Import, jede Erneuerung und jedes Häkchen für diese Schnittstelle; es erscheint auch im Systemprotokoll der Administration.",
   "logEmpty": "Noch nichts geändert.",
-  "notFound": "Verbindung nicht gefunden",
+  "notFound": "Schnittstelle nicht gefunden",
   "notFoundLead": "Zu [1] gibt es keinen Mandanten oder kein System. Öffnen Sie den Katalog und wählen Sie eines.",
   "fail": {
     "none": "Hier gibt es keine fehlgeschlagenen Datensätze. Alles, was importiert wurde, hat gepasst.",
@@ -325,12 +325,12 @@
     "what": "Was schiefgelaufen ist",
     "fix": "Vorgeschlagene Lösung",
     "expected": {
-      "map": "Ein Code, der im Code-Mapping-Hub einem unserer Codes zugeordnet ist",
+      "map": "Ein Code, der im Code-Zuordnungs-Hub einem unserer Codes zugeordnet ist",
       "supplier": "Eine Steuernummer aus der Lieferantenliste des Mandanten"
     },
     "kind": {
       "account": "Unbekanntes Konto",
-      "vat": "Unbekannter Mehrwertsteuercode",
+      "vat": "Unbekannter Steuerschlüssel",
       "payType": "Unbekannte Zahlungsart",
       "supplier": "Unbekannter Lieferant",
       "bankFormat": "Unbekanntes Format einer Bankzeile",
@@ -338,7 +338,7 @@
     },
     "reason": {
       "account": "In [1] ist das Konto [4] keinem unserer Konten zugeordnet, deshalb wurden die Buchungen mit diesem Konto nicht importiert.",
-      "vat": "In [1] ist der Mehrwertsteuercode [4] keinem unserer Mehrwertsteuercodes zugeordnet, deshalb wurden die Belege mit diesem Code nicht importiert.",
+      "vat": "In [1] ist der Steuerschlüssel [4] keinem unserer Steuerschlüssel zugeordnet, deshalb wurden die Belege mit diesem Code nicht importiert.",
       "payType": "In [1] ist die Zahlungsart [4] (Bankgebühren) keiner unserer Zahlungsarten zugeordnet, deshalb wurden diese Bankzeilen nicht importiert.",
       "supplier": "Die SEF-Rechnung [1] stammt vom Lieferanten mit der Steuernummer [2], der nicht in der Lieferantenliste des Mandanten steht, deshalb konnte sie keinem Lieferanten zugeordnet werden.",
       "bankFormat": "In [1] lautet das Datum [2], die Auszüge dieser Bank verwenden aber die Form [3], deshalb konnte die Zeile nicht gelesen werden.",
@@ -347,7 +347,7 @@
     },
     "fixes": {
       "account": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einem unserer Konten zu und wiederholen Sie dann den Import. Gebucht wird erst, wenn eine Person die Zuordnung bestätigt hat.",
-      "vat": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einem unserer Mehrwertsteuercodes zu und wiederholen Sie dann den Import. Ein falscher Code landet in der Steuererklärung, prüfen Sie ihn daher.",
+      "vat": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einem unserer Steuerschlüssel zu und wiederholen Sie dann den Import. Ein falscher Code landet in der USt-Voranmeldung, prüfen Sie ihn daher.",
       "payType": "Ordnen Sie den Code [4] im Code-Zuordnungs-Hub einer unserer Zahlungsarten zu und wiederholen Sie dann den Import.",
       "supplier": "Legen Sie den Lieferanten mit der Steuernummer [2] an (im Handelsregister prüfen) und wiederholen Sie dann den Import. Raten Sie nie einen Lieferanten.",
       "bankFormat": "Stellen Sie den Parser dieser Bank auf die Form [3] um oder korrigieren Sie die Zeile in der Datei, und wiederholen Sie dann den Import.",
@@ -358,7 +358,7 @@
       "bankFormat": "Datumsform dieser Bank verwenden",
       "excelDate": "Zeile korrigieren"
     },
-    "applySim": "Simuliert: in einem echten System wird nichts geändert.",
+    "applySim": "Simuliert: In einem echten System wird nichts geändert.",
     "openHub": "Zelle im Code-Zuordnungs-Hub öffnen",
     "mappedTag": "Zugeordnet",
     "mappedLead": "Der Code ist jetzt im Hub zugeordnet. Wiederholen Sie den Import, um die Datensätze zu importieren.",
@@ -374,15 +374,15 @@
     "stillFix": "Wenden Sie zuerst die vorgeschlagene Lösung an und wiederholen Sie dann den Import.",
     "replayedAt_one": "Wiederholt am {{at}}: {{count}} Datensatz importiert.",
     "replayedAt_other": "Wiederholt am {{at}}: {{count}} Datensätze importiert.",
-    "count_one": "{{count}} Datensatz wartet wegen dieses Grundes.",
-    "count_other": "{{count}} Datensätze warten wegen dieses Grundes.",
+    "count_one": "{{count}} Datensatz wartet aus diesem Grund.",
+    "count_other": "{{count}} Datensätze warten aus diesem Grund.",
     "stWaiting": "Wartet",
     "stReplayed": "Wiederholt",
     "secTitle": "Fehlgeschlagene Datensätze",
-    "secLead": "Datensätze dieser Verbindung, die nicht gepasst haben. Sie gehen nicht verloren: Jeder wartet hier mit Grund, vorgeschlagener Lösung und Wiederholen.",
+    "secLead": "Datensätze dieser Schnittstelle, die nicht gepasst haben. Sie gehen nicht verloren: Jeder wartet hier mit Grund, vorgeschlagener Lösung und Wiederholen.",
     "waiting_one": "{{count}} Datensatz wartet",
     "waiting_other": "{{count}} Datensätze warten",
-    "allClear": "Für diese Verbindung wartet kein Datensatz.",
+    "allClear": "Für diese Schnittstelle wartet kein Datensatz.",
     "adminLink": "Alle fehlgeschlagenen Datensätze (Admin-Seite)",
     "fixedFlash": "Lösung angewendet (simuliert). Sie können jetzt wiederholen."
   }

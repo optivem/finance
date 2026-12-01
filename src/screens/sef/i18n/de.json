@@ -21,7 +21,7 @@
   "kToPost": "Angenommen, noch im ERP zu buchen",
   "kToFix": "Ausgang, braucht einen Schritt",
   "fromErp": "aus {{erp}}",
-  "issuedLine": "Ausgestellt {{date}} · netto {{net}} · MwSt. {{vat}}",
+  "issuedLine": "Ausgestellt {{date}} · netto {{net}} · USt. {{vat}}",
   "timeline": "Statusverlauf in SEF",
   "buyerReason": "Begründung des Käufers",
   "buyerRemark": "Hinweis des Käufers",
@@ -32,13 +32,13 @@
       "s7": "Es fehlt der Rabatt von 5 % aus dem Rahmenvertrag.",
       "s8": "Nach Annahme der Rechnung hat der Käufer 3 t Weizen minderer Qualität zurückgegeben; der Preis dafür ist zu mindern.",
       "s9": "Vom Verkäufer vor der Entscheidung des Käufers zurückgezogen: mit falscher PIB des Käufers versendet, neu versendet als MN-26-1230.",
-      "s10": "Nach der Annahme storniert: Die gesamte Lieferung wurde einvernehmlich abgesagt, die MwSt. wird im selben Zeitraum korrigiert."
+      "s10": "Nach der Annahme storniert: Die gesamte Lieferung wurde einvernehmlich abgesagt, die USt. wird im selben Zeitraum korrigiert."
     }
   },
   "fix": {
     "corrected": {
       "title": "Lösung: korrigierte Rechnung.",
-      "how": "Korrigieren Sie sie im ERP und senden Sie eine neue Rechnung an SEF. Die abgelehnte bleibt in SEF als abgelehnt und zählt nicht für die MwSt.",
+      "how": "Korrigieren Sie sie im ERP und senden Sie eine neue Rechnung an SEF. Die abgelehnte bleibt in SEF als abgelehnt und zählt nicht für die USt.",
       "btn": "Korrigierte Rechnung senden"
     },
     "credit": {
@@ -92,8 +92,8 @@
   },
   "toInbox": "Zum Eingang",
   "s2Title": "Eingehende E-Rechnungen annehmen oder ablehnen",
-  "s2Lead": "Lieferantenrechnungen, die in SEF für die Mandanten der Kanzlei eingegangen sind. Jede muss innerhalb von {{days}} Tagen nach Eingang angenommen oder abgelehnt werden; angenommene werden danach im ERP des Mandanten gebucht.",
-  "guard": "Die Software gleicht jede Rechnung mit Bestellung und Wareneingang im ERP ab und schlägt Annahme oder Ablehnung mit einer Sicherheit vor. Ein Mensch entscheidet; Annahme, Ablehnung und Buchung sind simuliert, und jede Entscheidung wird protokolliert.",
+  "s2Lead": "Eingangsrechnungen, die in SEF für die Mandanten der Kanzlei eingegangen sind. Jede muss innerhalb von {{days}} Tagen nach Eingang angenommen oder abgelehnt werden; angenommene werden danach im ERP des Mandanten gebucht.",
+  "guard": "Die Software gleicht jede Rechnung mit Bestellung und Wareneingang im ERP ab und schlägt Annahme oder Ablehnung mit einer Konfidenz vor. Ein Mensch entscheidet; Annahme, Ablehnung und Buchung sind simuliert, und jede Entscheidung wird protokolliert.",
   "demoValue": "Demo-Wert",
   "deadlineNote": "Frist von {{days}} Tagen ab Eingang in SEF: Bitte prüfen Sie vor dem echten Einsatz die geltende Rechtslage.",
   "allDone": "Über alle eingehenden Rechnungen ist entschieden.",
@@ -130,7 +130,7 @@
   "rejectReason": {
     "amount": "Betrag oder Menge weicht von der Bestellung ab",
     "noOrder": "Keine Bestellung und kein Wareneingang",
-    "duplicate": "Doppel einer bereits erhaltenen Rechnung",
+    "duplicate": "Duplikat einer bereits erhaltenen Rechnung",
     "buyer": "Falsche Käuferdaten (Name, PIB)",
     "other": "Anderer Grund"
   },
@@ -169,17 +169,17 @@
   "auditEmpty": "Noch keine Entscheidungen.",
   "raiTitle": "Wer entscheidet",
   "rai": [
-    "Die Software liest SEF, gleicht jede eingehende Rechnung mit Bestellung und Wareneingang ab und schlägt Annahme oder Ablehnung vor, mit Begründung und Sicherheit.",
+    "Die Software liest SEF, gleicht jede eingehende Rechnung mit Bestellung und Wareneingang ab und schlägt Annahme oder Ablehnung vor, mit Begründung und Konfidenz.",
     "Ein Mensch nimmt an, lehnt ab, sendet und bucht; in SEF und im ERP passiert nichts ohne Klick.",
     "Jede Entscheidung und jedes Rückgängigmachen steht im Entscheidungsprotokoll und im Export."
   ],
   "help": {
-    "title": "So verwenden Sie dies: E-Rechnungen (SEF und weitere)",
+    "title": "So funktioniert es: E-Rechnungen (SEF und weitere)",
     "lead": "Vier Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
       {
         "t": "Länder vergleichen",
-        "d": "Sehen Sie je Land, was Pflicht ist, wie die Status seines Systems den Standardstatus zugeordnet sind und welche Grenzen gelten. Von dort öffnen Sie die Konnektor-Konfiguration."
+        "d": "Sehen Sie je Land, was Pflicht ist, wie die Status seines Systems den Standardstatus zugeordnet sind und welche Grenzen gelten. Von dort öffnen Sie die Schnittstellenkonfiguration."
       },
       {
         "t": "Ausgangsrechnungen verfolgen",
@@ -240,7 +240,7 @@
     ]
   },
   "s0Title": "E-Rechnungen nach Land",
-  "s0Lead": "Eine Standardansicht der Rechnungen für jedes Land und ein Konnektor je nationalem System. Die Status jedes Systems werden auf dieselben Standardstatus abgebildet, daher sehen die nächsten Schritte in jedem Land gleich aus.",
+  "s0Lead": "Eine Standardansicht der Rechnungen für jedes Land und eine Schnittstelle je nationalem System. Die Status jedes Systems werden auf dieselben Standardstatus abgebildet, daher sehen die nächsten Schritte in jedem Land gleich aus.",
   "demoData": "Demo-Daten",
   "lawNote": "Pflichten, Termine und Grenzen unten sind vereinfachte Demo-Daten und keine Steuer- oder Rechtsberatung: Bitte prüfen Sie die aktuelle Rechtslage.",
   "cTitle": "Länder und ihre E-Rechnungssysteme",
@@ -249,14 +249,14 @@
     "system": "System",
     "mandatory": "Was Pflicht ist",
     "statuses": "Status",
-    "connector": "Konnektor",
+    "connector": "Schnittstelle",
     "code": "Code im System",
     "native": "Name in der Landessprache"
   },
   "noMandate": "Keine Pflicht in dieser Demo",
   "statusesN_one": "{{count}} Status einem Standardstatus zugeordnet",
-  "statusesN_other": "{{count}} Status Standardstatus zugeordnet",
-  "connectorLink": "Konnektor-Konfiguration",
+  "statusesN_other": "{{count}} Status den Standardstatus zugeordnet",
+  "connectorLink": "Schnittstellenkonfiguration",
   "scope": {
     "b2g": "B2G (an öffentliche Auftraggeber)",
     "b2b": "B2B (zwischen Unternehmen)",
@@ -311,7 +311,7 @@
   "outageBanner_one": "SEF ist nicht verfügbar (simulierter Ausfall). Neue Rechnungen werden eingereiht statt gesendet; {{count}} Rechnung wartet in der Warteschlange.",
   "outageBanner_other": "SEF ist nicht verfügbar (simulierter Ausfall). Neue Rechnungen werden eingereiht statt gesendet; {{count}} Rechnungen warten in der Warteschlange.",
   "queueBanner_one": "SEF ist wieder da. {{count}} Rechnung wartet in der Warteschlange und wird in {{batches}} Stapel gesendet (das Anfragelimit der Demo sind {{size}} Rechnungen).",
-  "queueBanner_other": "SEF ist wieder da. {{count}} Rechnungen warten in der Warteschlange und werden in {{batches}} Stapeln gesendet (das Anfragelimit der Demo sind {{size}} Rechnungen).",
+  "queueBanner_other": "SEF ist wieder da. {{count}} Rechnungen warten in der Warteschlange und werden gesendet, Stapel: {{batches}} (das Anfragelimit der Demo sind {{size}} Rechnungen).",
   "sendQueue_one": "{{count}} eingereihte Rechnung senden",
   "sendQueue_other": "{{count}} eingereihte Rechnungen senden",
   "queueSim": "Simuliert: Es wird nichts an SEF gesendet.",

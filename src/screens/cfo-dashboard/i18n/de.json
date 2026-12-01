@@ -4,7 +4,7 @@
     "Mandanten",
     "Mandantenansicht",
     "Abweichungskommentare",
-    "Management-Pack"
+    "Managementbericht"
   ],
   "guard": "Die KI entwirft nur Kommentare. Sie bucht nie und ändert nie eine Zahl: Der Controller übernimmt, bearbeitet oder lehnt jeden Kommentar ab, und jede Entscheidung wird protokolliert.",
   "s0Title": "1. November 2026 je Mandant",
@@ -27,11 +27,11 @@
     "a": "Beobachten",
     "r": "Außerhalb des Plans"
   },
-  "lightNote": "Ampel gegenüber Budget: im Plan bis 3% (1 PP bei der Marge, 2 Tage bei DSO und DPO), beobachten bis 10% (3 PP, 5 Tage), außerhalb des Plans darüber. Die Bezeichnung ist ausgeschrieben, die Farbe ist nicht das einzige Signal.",
+  "lightNote": "Ampel gegenüber Budget: im Plan bis 3 % (1 PP bei der Marge, 2 Tage bei DSO und DPO), beobachten bis 10 % (3 PP, 5 Tage), außerhalb des Plans darüber. Die Bezeichnung ist ausgeschrieben, die Farbe ist nicht das einzige Signal.",
   "open": "Öffnen",
   "toReview": "{{n}} zu prüfen",
   "noneToExplain": "Nichts zu erläutern",
-  "packReady": "Pack bereit",
+  "packReady": "Bericht bereit",
   "offTrack": "{{n}} außerhalb des Plans",
   "s1Title": "2. Mandantenansicht",
   "s1Lead": "Kennzahlen, der Verlauf über zwölf Monate und Budget gegenüber Ist je GuV-Position. Beträge in RSD.",
@@ -42,7 +42,7 @@
   "trendGm": "Rohertragsmarge, %",
   "trendLegend": "Gestrichelte Markierung: Budget November",
   "trendAlt": "Balkendiagramm des Monatsumsatzes von {{name}}, von {{first}} Mio. RSD im Dezember 2025 bis {{last}} Mio. RSD im November 2026.",
-  "gmAlt": "Liniendiagramm der Rohertragsmarge von {{name}}, von {{first}}% bis {{last}}%.",
+  "gmAlt": "Liniendiagramm der Rohertragsmarge von {{name}}, von {{first}} % bis {{last}} %.",
   "budTitle": "Budget gegenüber Ist, November 2026",
   "cols": {
     "line": "GuV-Position",
@@ -65,7 +65,7 @@
   "flagYes": "KI-Kommentar",
   "flagNo": "Innerhalb der Schwelle",
   "flagCalc": "Berechnet",
-  "thrNote": "Eine Abweichung erhält nur dann einen KI-Kommentar, wenn sie über ±10% und über ±500.000 RSD liegt. Kleinere bleiben unberührt.",
+  "thrNote": "Eine Abweichung erhält nur dann einen KI-Kommentar, wenn sie über ±10 % und über ±500.000 RSD liegt. Kleinere bleiben unberührt.",
   "s2Title": "3. Abweichungskommentare",
   "s2Lead": "Die KI hat zu jeder Abweichung über der Schwelle einen Kommentar entworfen, mit den zugrunde liegenden Konten und einer Konfidenz. Übernehmen, bearbeiten oder lehnen Sie jeden ab.",
   "s2None": "Keine Abweichung über der Schwelle bei diesem Mandanten, daher gibt es nichts zu kommentieren.",
@@ -82,49 +82,49 @@
     "edited": "Bearbeitet",
     "rejected": "Abgelehnt"
   },
-  "left": "Dem Controller überlassen: Kein Kommentar geht in das Pack.",
+  "left": "Dem Controller überlassen: Kein Kommentar geht in den Bericht.",
   "againstBud": "ggü. Budget",
   "ins": {
     "rev": "{{name}} hat im November {{v}} RSD fakturiert: {{b}} gegenüber Budget und {{o}} gegenüber Oktober.",
     "cash": "Die Liquidität beträgt {{v}} RSD ({{b}} gegenüber Budget). Kunden zahlen in {{d}} Tagen; das Budget ging von {{db}} aus."
   },
-  "s3Title": "4. Management-Pack und eingesparte Zeit",
-  "s3Lead": "Übernommene und bearbeitete Kommentare bilden die Anmerkungen im Management-Pack je Mandant. Abgelehnte bleiben dem Controller überlassen. Protokoll und CSV sind prüfungsfähig.",
+  "s3Title": "4. Managementbericht und eingesparte Zeit",
+  "s3Lead": "Übernommene und bearbeitete Kommentare bilden die Anmerkungen im Managementbericht je Mandant. Abgelehnte bleiben dem Controller überlassen. Protokoll und CSV sind prüfungsfähig.",
   "kDecided": "Entschiedene Kommentare",
-  "kNotes": "Anmerkungen im Pack",
+  "kNotes": "Anmerkungen im Bericht",
   "kLeft": "Dem Controller überlassen",
   "kHours": "Eingesparte Stunden",
   "kPct": "Eingesparte Zeit",
-  "packTitle": "Anmerkungen im Management-Pack, November 2026",
+  "packTitle": "Anmerkungen im Managementbericht, November 2026",
   "packEmpty": "Noch kein Kommentar übernommen. Entscheiden Sie die Kommentare in Schritt 3.",
   "packNone": "Nichts über der Schwelle, keine Anmerkungen nötig.",
   "packTag": {
     "accepted": "KI-Entwurf, übernommen",
     "edited": "KI-Entwurf, vom Controller bearbeitet"
   },
-  "timeTitle": "Zeit für die Erstellung des Monats-Packs",
+  "timeTitle": "Zeit für die Erstellung des Monatsberichts",
   "tc": {
     "client": "Mandant",
     "before": "Vorher",
     "after": "Nachher",
-    "saved": "Gespart",
-    "state": "Pack"
+    "saved": "Eingespart",
+    "state": "Bericht"
   },
   "timeBefore": "Vorher: Tabellen und E-Mails",
   "timeAfter": "Nachher: KI-Entwurf und Prüfung",
   "timeNote": "Schätzung für diese Demo: feste Prüfzeit je Mandant plus 15 Minuten je Kommentar und 30 Minuten zusätzlich für jeden Kommentar, den der Controller von Hand schreibt.",
   "flow": [
     "Die Hauptbuchzahlen des Monats werden je GuV-Position mit dem Budget verglichen.",
-    "Regel: Eine Abweichung über ±10% und ±500.000 RSD braucht einen Kommentar. Sonst nichts.",
+    "Regel: Eine Abweichung über ±10 % und ±500.000 RSD braucht einen Kommentar. Sonst nichts.",
     "Die KI entwirft den Kommentar aus den Kontenbuchungen und gibt eine Konfidenz an.",
-    "Der Controller übernimmt, bearbeitet oder lehnt ab. Erst dann gelangt er in das Pack."
+    "Der Controller übernimmt, bearbeitet oder lehnt ab. Erst dann gelangt der Kommentar in den Bericht."
   ],
   "rai": [
     "Die KI bucht nie und ändert nie eine Zahl. Sie schreibt nur einen Satz.",
     "Jeder Kommentar nennt die zugrunde liegenden Konten, damit der Controller ihn prüfen kann.",
     "Niedrige Konfidenz wird markiert und nie als Tatsache dargestellt.",
     "Jede Entscheidung wird mit Zeit, Benutzer sowie Vorher und Nachher protokolliert.",
-    "Ein abgelehnter Kommentar bleibt außerhalb des Packs: Der Controller schreibt ihn von Hand."
+    "Ein abgelehnter Kommentar bleibt außerhalb des Berichts: Der Controller schreibt ihn von Hand."
   ],
   "auditLead": "Jedes Übernehmen, Bearbeiten, Ablehnen und Rückgängigmachen mit Zeit, Benutzer und Statusänderung. Neueste zuerst.",
   "auditEmpty": "Noch keine Entscheidungen. Entscheiden Sie einen Kommentar in Schritt 3.",
@@ -137,7 +137,7 @@
   "auditUser": "Jelena Marić (Controllerin)",
   "export": "CSV exportieren",
   "help": {
-    "title": "So nutzen Sie das",
+    "title": "So nutzen Sie diese Demo",
     "lead": "Vier Schritte durch die Demo, ein einseitiger Spickzettel und Antworten auf häufige Fragen.",
     "steps": [
       {
@@ -153,12 +153,12 @@
         "d": "Lesen Sie Begründung und Konfidenz und übernehmen, bearbeiten oder lehnen Sie dann ab. Sie können rückgängig machen."
       },
       {
-        "t": "Pack prüfen und exportieren",
-        "d": "Übernommene Kommentare bilden die Anmerkungen im Pack. Sehen Sie die eingesparte Zeit und das Protokoll und exportieren Sie die CSV-Datei."
+        "t": "Bericht prüfen und exportieren",
+        "d": "Übernommene Kommentare bilden die Anmerkungen im Bericht. Sehen Sie die eingesparte Zeit und das Protokoll und exportieren Sie die CSV-Datei."
       }
     ],
     "cheat": [
-      "Ein Kommentar wird nur über ±10% und ±500.000 RSD entworfen.",
+      "Ein Kommentar wird nur über ±10 % und ±500.000 RSD entworfen.",
       "Die KI entwirft, der Controller entscheidet, nichts wird gebucht.",
       "Niedrige Konfidenz ist markiert: Prüfen Sie zuerst die Konten.",
       "Übernehmen, Bearbeiten und Ablehnen landen mit Zeit und Benutzer im Protokoll.",
@@ -168,7 +168,7 @@
     "faq": [
       {
         "q": "Warum hat ein Mandant keine Kommentare?",
-        "a": "Seine Abweichungen liegen unter der Schwelle. Solar Istok hat 24% Mehraufwand bei den sonstigen Kosten, aber das sind nur 0,45 Mio. RSD, unter der Untergrenze von 500.000 RSD."
+        "a": "Seine Abweichungen liegen unter der Schwelle. Solar Istok hat 24 % Mehraufwand bei den sonstigen Kosten, aber das sind nur 0,45 Mio. RSD, unter der Untergrenze von 500.000 RSD."
       },
       {
         "q": "Was ist, wenn die KI unsicher ist?",
@@ -208,40 +208,40 @@
   },
   "comments": {
     "c1-rev": {
-      "text": "Der Umsatz liegt 9.3 Mio. RSD (15%) über Budget. Die Herbsternte wurde zwei Wochen früher als geplant geliefert, daher wurden die für Dezember geplanten Getreideverkäufe bereits im November fakturiert.",
-      "reason": "Konten 6010 Getreideverkäufe (+7.1 Mio.) und 6020 Ölsaatenverkäufe (+2.2 Mio.); fünf Lieferscheine vom 17. bis 24. November."
+      "text": "Der Umsatz liegt 9,3 Mio. RSD (15 %) über Budget. Die Herbsternte wurde zwei Wochen früher als geplant geliefert, daher wurden die für Dezember geplanten Getreideverkäufe bereits im November fakturiert.",
+      "reason": "Konten 6010 Getreideverkäufe (+7,1 Mio.) und 6020 Ölsaatenverkäufe (+2,2 Mio.); fünf Lieferscheine vom 17. bis 24. November."
     },
     "c1-cogs": {
-      "text": "Der Wareneinsatz liegt 6.6 Mio. RSD (16%) über Budget, im Einklang mit der höheren verkauften Menge. Die Rohertragsmarge liegt 0.7 PP unter Budget.",
-      "reason": "Konten 5010 Einsatz verkauftes Getreide (+5.0 Mio.) und 5040 Trocknung und Lagerung (+1.6 Mio.)."
+      "text": "Der Wareneinsatz liegt 6,6 Mio. RSD (16 %) über Budget, im Einklang mit der höheren verkauften Menge. Die Rohertragsmarge liegt 0,7 PP unter Budget.",
+      "reason": "Konten 5010 Einsatz verkauftes Getreide (+5,0 Mio.) und 5040 Trocknung und Lagerung (+1,6 Mio.)."
     },
     "c2-staff": {
-      "text": "Der Personalaufwand liegt 1.1 Mio. RSD (11%) über Budget: Zwei im Oktober eingestellte Pflegekräfte kosten nun einen vollen Monat, und die neuen Klinikzeiten bringen Überstunden.",
-      "reason": "Konten 5200 Gehälter (+0.8 Mio.) und 5230 Überstundenvergütung (+0.3 Mio.)."
+      "text": "Der Personalaufwand liegt 1,1 Mio. RSD (11 %) über Budget: Zwei im Oktober eingestellte Pflegekräfte kosten nun einen vollen Monat, und die neuen Klinikzeiten bringen Überstunden.",
+      "reason": "Konten 5200 Gehälter (+0,8 Mio.) und 5230 Überstundenvergütung (+0,3 Mio.)."
     },
     "c3-rev": {
-      "text": "Der Umsatz liegt 4.8 Mio. RSD (17%) unter Budget: Die Auslastung sank nach Saisonende auf 41%, gegenüber 52% im Budget.",
-      "reason": "Konten 6110 Zimmererlöse (-3.9 Mio.) und 6120 Restauranterlöse (-0.9 Mio.)."
+      "text": "Der Umsatz liegt 4,8 Mio. RSD (17 %) unter Budget: Die Auslastung sank nach Saisonende auf 41 %, gegenüber 52 % im Budget.",
+      "reason": "Konten 6110 Zimmererlöse (-3,9 Mio.) und 6120 Restauranterlöse (-0,9 Mio.)."
     },
     "c3-cogs": {
-      "text": "Der Wareneinsatz liegt 1.5 Mio. RSD (14%) unter Budget. Er folgt den geringeren Restaurant- und Minibar-Verkäufen und ist daher keine Einsparung.",
-      "reason": "Konten 5110 Speisen und Getränke (-1.2 Mio.) und 5120 Wäsche und Verbrauchsmaterial (-0.3 Mio.)."
+      "text": "Der Wareneinsatz liegt 1,5 Mio. RSD (14 %) unter Budget. Er folgt den geringeren Restaurant- und Minibar-Verkäufen und ist daher keine Einsparung.",
+      "reason": "Konten 5110 Speisen und Getränke (-1,2 Mio.) und 5120 Wäsche und Verbrauchsmaterial (-0,3 Mio.)."
     },
     "c3-other": {
-      "text": "Der sonstige Betriebsaufwand liegt 0.9 Mio. RSD (15%) über Budget. Wahrscheinliche Ursache ist die frühe Heizsaison, die Rechnung ist aber noch nicht zugeordnet.",
-      "reason": "Konten 5420 Nebenkosten (+0.7 Mio.) und 5470 Instandhaltung (+0.2 Mio.); die Heizungsrechnung ist noch nicht zugeordnet."
+      "text": "Der sonstige Betriebsaufwand liegt 0,9 Mio. RSD (15 %) über Budget. Wahrscheinliche Ursache ist die frühe Heizsaison, die Rechnung ist aber noch nicht zugeordnet.",
+      "reason": "Konten 5420 Nebenkosten (+0,7 Mio.) und 5470 Instandhaltung (+0,2 Mio.); die Heizungsrechnung ist noch nicht zugeordnet."
     },
     "c5-rev": {
-      "text": "Der Umsatz liegt 8.5 Mio. RSD (16%) unter Budget. Zwei Meilensteine des Brückenvertrags wurden auf Dezember verschoben. Die KI kann nicht erkennen, ob die Arbeit verspätet ist oder nur die Rechnung.",
-      "reason": "Konto 6210 Bauverträge (-8.5 Mio.); die Meilensteinrechnungen 22 und 23 wurden nicht gestellt."
+      "text": "Der Umsatz liegt 8,5 Mio. RSD (16 %) unter Budget. Zwei Meilensteine des Brückenvertrags wurden auf Dezember verschoben. Die KI kann nicht erkennen, ob die Arbeit verspätet ist oder nur die Rechnung.",
+      "reason": "Konto 6210 Bauverträge (-8,5 Mio.); die Meilensteinrechnungen 22 und 23 wurden nicht gestellt."
     },
     "c5-other": {
-      "text": "Der sonstige Betriebsaufwand liegt 1.4 Mio. RSD (40%) über Budget wegen einer Geräte-Reparatur und einer Vertragsstrafe auf einer Baustelle.",
-      "reason": "Konten 5460 Geräte-Reparaturen (+0.9 Mio.) und 5490 Vertragsstrafen (+0.5 Mio.)."
+      "text": "Der sonstige Betriebsaufwand liegt 1,4 Mio. RSD (40 %) über Budget wegen einer Geräte-Reparatur und einer Vertragsstrafe auf einer Baustelle.",
+      "reason": "Konten 5460 Geräte-Reparaturen (+0,9 Mio.) und 5490 Vertragsstrafen (+0,5 Mio.)."
     },
     "c6-cogs": {
-      "text": "Der Wareneinsatz liegt 2.1 Mio. RSD (12%) über Budget, während der Umsatz nur 3.6% höher ist: Ein importierter Wirkstoff wurde teurer.",
-      "reason": "Konten 5020 Rohstoffe (+1.8 Mio.) und 5030 Verpackung (+0.3 Mio.)."
+      "text": "Der Wareneinsatz liegt 2,1 Mio. RSD (12 %) über Budget, während der Umsatz nur 3,6 % höher ist: Ein importierter Wirkstoff wurde teurer.",
+      "reason": "Konten 5020 Rohstoffe (+1,8 Mio.) und 5030 Verpackung (+0,3 Mio.)."
     }
   },
   "kSaved": "Eingesparte Stunden in diesem Monat",

@@ -33,7 +33,7 @@
     "wk": "Wochenende oder Feiertag",
     "rd": "Runder Betrag",
     "pr": "Ungewöhnliches Kontenpaar",
-    "rp": "Seltener Buchender, manuelle Buchung",
+    "rp": "Manuelle Buchung, selten buchender Benutzer",
     "cl": "Letzte 2 Tage vor Abschluss"
   },
   "ruleDesc": {
@@ -72,7 +72,7 @@
     "wk": "außerhalb der Arbeitstage gebucht",
     "rd": "runder Betrag",
     "pr": "Kontenpaar, das in normalen Buchungen nicht vorkommt",
-    "rp": "manuelle Buchung eines seltenen Buchenden",
+    "rp": "manuelle Buchung eines selten buchenden Benutzers",
     "cl": "kurz vor dem Abschluss gebucht"
   },
   "dr": "Soll",
@@ -81,8 +81,8 @@
   "dHoliday": "Gebucht am {{date}}, Tag des Waffenstillstands (Feiertag).",
   "dRound": "{{a}} RSD ist ein glatter, runder Betrag.",
   "dPair": "Soll {{d}} gegen Haben {{c}} kommt in den normalen Buchungen dieses Mandanten nicht vor.",
-  "dRare_one": "Manuelle Buchung von {{u}}, der in diesem Monat {{count}} Buchung vorgenommen hat.",
-  "dRare_other": "Manuelle Buchung von {{u}}, der in diesem Monat {{count}} Buchungen vorgenommen hat.",
+  "dRare_one": "Manuelle Buchung von {{u}}: nur {{count}} Buchung in diesem Monat.",
+  "dRare_other": "Manuelle Buchung von {{u}}: nur {{count}} Buchungen in diesem Monat.",
   "dClose": "Datiert auf {{date}}; der Abschlussstichtag ist der 30. Nov.",
   "days": [
     "Sonntag",
@@ -105,7 +105,7 @@
     "Wiederkehrende Buchung nach vereinbartem Plan",
     "Quellbeleg stützt den Betrag",
     "Arbeit am Wochenende oder Feiertag war geplant",
-    "Vom Buchhalter mit der Quelle abgeglichen"
+    "Von der Buchhaltung mit der Quelle abgeglichen"
   ],
   "save": "Entscheidung speichern",
   "tFinding": "Feststellung",
@@ -139,8 +139,8 @@
   "timeTitle": "Zeit im Vergleich zur manuellen Stichprobe",
   "timeManual": "Manuelle Stichprobe",
   "timeAuto": "Dieser Test",
-  "timeNote": "Manuell: 20 Buchungssätze je Mandant à 8 min. Hier: 5 min Einrichtung je Mandant plus 3 min je Markierung.",
-  "perMonth": "Rund {{h}} h beim Abschluss dieses Monats gespart.",
+  "timeNote": "Manuell: 20 Buchungssätze je Mandant à 8 Min. Hier: 5 Min. Einrichtung je Mandant plus 3 Min. je Markierung.",
+  "perMonth": "Rund {{h}} Std. beim Abschluss dieses Monats eingespart.",
   "rai": [
     "Regeln bestimmen, was markiert wird. Die KI ergänzt nur einen Wert und eine Begründung.",
     "Ein Mensch entscheidet über jede Markierung. Nichts wird automatisch geändert oder gebucht.",
@@ -196,7 +196,7 @@
       },
       {
         "t": "Ergebnis prüfen und exportieren",
-        "d": "Sehen Sie Abdeckung, Feststellungen nach Regel, die gesparte Zeit und das Entscheidungsprotokoll und exportieren Sie dann die CSV-Datei."
+        "d": "Sehen Sie Abdeckung, Feststellungen nach Regel, die eingesparte Zeit und das Entscheidungsprotokoll und exportieren Sie dann die CSV-Datei."
       }
     ],
     "cheat": [
@@ -211,7 +211,7 @@
     "faq": [
       {
         "q": "Ersetzt dies die Abschlussprüfung?",
-        "a": "Nein. Es ist die eigene Kontrolle des Finanzteams vor der Prüfung. Die Abschlussprüfung bleibt vom Finanzbereich unabhängig."
+        "a": "Nein. Es ist die eigene Kontrolle des Finanzteams vor der Abschlussprüfung. Die Abschlussprüfung bleibt vom Finanzbereich unabhängig."
       },
       {
         "q": "Was, wenn die KI unsicher ist?",

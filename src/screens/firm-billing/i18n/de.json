@@ -28,7 +28,7 @@
   },
   "profitTitle": "Honorare gegen die Kosten der Stunden, je Mandant",
   "profitLead": "Honorar = das feste Monatshonorar des Leistungspakets des Mandanten plus genehmigte Zusatzstunden. Kosten = die Stunden jeder Person zu dem, was eine Stunde die Kanzlei kostet. Die Stunden sind die aus der Mandantenleiste.",
-  "profitNote": "Beträge ohne MwSt. ({{pct}} % kommen auf der Rechnung hinzu). Der Verlauf zeigt die Marge von Juni bis November; der letzte Balken ist dieser Monat.",
+  "profitNote": "Beträge ohne USt. ({{pct}} % kommen auf der Rechnung hinzu). Der Verlauf zeigt die Marge von Juni bis November; der letzte Balken ist dieser Monat.",
   "cols": {
     "client": "Mandant",
     "margin": "Marge",
@@ -37,7 +37,7 @@
     "billed": "Honorar und Zusatz abgerechnet",
     "cost": "Kosten der Stunden",
     "trend": "Verlauf 6 Monate",
-    "amount": "Betrag mit MwSt.",
+    "amount": "Betrag mit USt.",
     "state": "Stand",
     "due": "Fällig am",
     "reminder": "Mahnung",
@@ -67,7 +67,7 @@
   "s2Title": "Zeit je Mandant und Person",
   "s2Lead": "Die Stunden dieses Monats, verteilt auf die Personen, die die Arbeit getan haben, und die Zusatzstunden, die auf die Abrechnung warten.",
   "perClient": "Je Mandant",
-  "perClientLead": "Dieselben Stunden wie in der Mandantenleiste oben auf jedem Bildschirm; die verantwortliche Buchhalterin hat die Stunden, die die anderen nicht hatten.",
+  "perClientLead": "Dieselben Stunden wie in der Mandantenleiste oben auf jedem Bildschirm; der verantwortlichen Buchhalterin werden die übrigen Stunden zugerechnet.",
   "perPerson": "Je Person",
   "staff": {
     "partner": "Partnerin",
@@ -78,10 +78,10 @@
   "utilNote": "Auslastung = {{h}} Std. auf Mandantenarbeit erfasst ÷ {{c}} Std. für diese Mandanten geplant = {{pct}} %.",
   "extraTitle": "Zusatzstunden",
   "extraLead": "Arbeit außerhalb des vereinbarten Umfangs und Monatsarbeit über den vereinbarten Stunden werden zum Stundensatz des Mandanten abgerechnet. Zuerst genehmigt eine Partnerin ({{partner}}); bis dahin wird nichts abgerechnet.",
-  "extraBlocked": "Nur ein Partner darf Zusatzstunden genehmigen. Fragen Sie {{partner}}; die Schaltflächen bleiben für Ihre Rolle grau.",
+  "extraBlocked": "Nur Partner dürfen Zusatzstunden genehmigen. Fragen Sie {{partner}}; die Schaltflächen bleiben für Ihre Rolle grau.",
   "extraCalc": "{{h}} Std. × {{rate}} = {{amount}}",
   "xst": {
-    "pending": "Wartet auf einen Partner",
+    "pending": "Wartet auf Partnerfreigabe",
     "approved": "Zur Abrechnung genehmigt",
     "rejected": "Nicht abgerechnet (abgeschrieben)"
   },
@@ -92,7 +92,7 @@
     "amount_empty": "Bitte geben Sie den Rechnungsbetrag ein.",
     "amount_nan": "Das ist kein Betrag.",
     "amount_range": "Der Betrag liegt außerhalb des erlaubten Bereichs.",
-    "amountExpected": "Ein Betrag in RSD ohne MwSt., von 1 bis {{max}}, nur Ziffern, zum Beispiel {{example}}.",
+    "amountExpected": "Ein Betrag in RSD ohne USt., von 1 bis {{max}}, nur Ziffern, zum Beispiel {{example}}.",
     "reasonShort": "Die Begründung ist zu kurz ({{len}} Zeichen, mindestens {{min}}).",
     "reasonExpected": "Mindestens {{min}} Zeichen, die den Grund nennen, zum Beispiel „Mit dem Inhaber vereinbarter Rabatt für die Nebensaison“."
   },
@@ -102,8 +102,8 @@
     "numberLater": "wird bei Genehmigung vergeben",
     "date": "Datum",
     "due": "Fällig",
-    "net": "Summe ohne MwSt.",
-    "vat": "MwSt. {{pct}} %",
+    "net": "Summe ohne USt.",
+    "vat": "USt. {{pct}} %",
     "total": "Zu zahlen",
     "sefSent": "Über SEF versendet (simuliert): Nichts hat Ihren Browser verlassen.",
     "sefWill": "Bei Genehmigung wird diese Rechnung über SEF versendet (simuliert).",
@@ -114,7 +114,7 @@
     "extra": "Zusatzarbeit",
     "adj": "Korrektur"
   },
-  "invLine": "{{net}} ohne MwSt. · {{gross}} mit MwSt.",
+  "invLine": "{{net}} ohne USt. · {{gross}} mit USt.",
   "pendingExtra": "{{h}} Std. Zusatzarbeit warten auf {{partner}}: erst nach Genehmigung auf dieser Rechnung.",
   "pendingLater": "{{h}} Std. Zusatzarbeit warten noch: werden nach Genehmigung in einem späteren Lauf abgerechnet.",
   "heldBy": "Zurückgehalten ({{name}}): {{reason}}",
@@ -135,7 +135,7 @@
   "adjUndo": "Korrektur zurücknehmen",
   "simSend": "Simuliert: Der Versand über SEF ist eine Demo, nichts verlässt Ihren Browser.",
   "undoNote": "Rückgängig gibt es nur in der Demo: Eine wirklich versendete Rechnung bräuchte eine Gutschrift.",
-  "adjAmount": "Neuer Betrag ohne MwSt. (RSD)",
+  "adjAmount": "Neuer Betrag ohne USt. (RSD)",
   "adjHint": "Vorgeschlagen: {{proposed}}.",
   "adjReason": "Grund der Korrektur",
   "holdReason": "Grund für das Zurückhalten",
@@ -166,10 +166,10 @@
   "auditEmpty": "Noch keine Entscheidungen.",
   "rulesTitle": "Wie die Zahlen entstehen",
   "rules": [
-    "Die Stunden je Mandant sind die der Mandantenleiste (Ist von Budget); die verantwortliche Buchhalterin hat die Stunden, die die anderen nicht hatten.",
+    "Die Stunden je Mandant sind die der Mandantenleiste (Ist von Budget); der verantwortlichen Buchhalterin werden die übrigen Stunden zugerechnet.",
     "Das feste Honorar ist das Monatshonorar des Leistungspakets des Mandanten (Administration, Pakete).",
     "Zusatzstunden = Arbeit außerhalb des vereinbarten Umfangs plus Monatsarbeit über den vereinbarten Stunden, zum Stundensatz des Mandanten. Zuerst genehmigt sie ein Partner.",
-    "Marge = abgerechnetes Honorar und Zusatz minus Kosten der Stunden (die Stunden jeder Person zu dem, was eine Stunde die Kanzlei kostet). Beträge ohne MwSt.",
+    "Marge = abgerechnetes Honorar und Zusatz minus Kosten der Stunden (die Stunden jeder Person zu dem, was eine Stunde die Kanzlei kostet). Beträge ohne USt.",
     "Auslastung = auf Mandantenarbeit erfasste Stunden geteilt durch die für diese Mandanten in diesem Monat geplanten Stunden.",
     "Alle Personen, Sätze und Beträge sind erfunden. Der Versand über SEF ist simuliert."
   ],
@@ -182,7 +182,7 @@
     }
   },
   "help": {
-    "title": "So nutzen Sie dies: Zeit und Abrechnung der Kanzlei",
+    "title": "So funktioniert es: Zeit und Abrechnung der Kanzlei",
     "lead": "Vier Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
       { "t": "Den Monat der Kanzlei lesen", "d": "Umsatz diesen Monat und seit Jahresbeginn, nicht abgerechnete Stunden und Auslastung; dann Honorare gegen die Kosten der Stunden je Mandant, verlustbringende markiert, und wer der Kanzlei Geld schuldet." },

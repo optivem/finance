@@ -61,8 +61,8 @@
     "days_one": "{{count}} Tag überfällig",
     "days_other": "{{count}} Tage überfällig",
     "stage": {
-      "friendly": "Freundliche Erinnerung",
-      "first": "Zweite Erinnerung mit neuer Frist",
+      "friendly": "Zahlungserinnerung",
+      "first": "Erste Mahnung mit neuer Frist",
       "final": "Letzte Mahnung, mit Verzugszinsen"
     },
     "status": {
@@ -185,14 +185,14 @@
   "company": {
     "open": "Mein Unternehmen: Nutzer, Systeme, Angaben",
     "title": "Mein Unternehmen",
-    "lead": "Die Nutzer Ihres Unternehmens, die mit Ihrer Kanzlei verbundenen Systeme und Ihre Unternehmensangaben.",
+    "lead": "Die Nutzer Ihres Unternehmens, die an Ihre Kanzlei angebundenen Systeme und Ihre Unternehmensangaben.",
     "preview": "Niemand ist angemeldet: Ansicht als Administrator des Standardunternehmens.",
     "onlyAdmin": "Die Seite „Mein Unternehmen“ ist für den Administrator Ihres Unternehmens.",
     "back": "← Zurück zur Mandantenansicht",
     "users": "Nutzer",
-    "usersLead": "Laden Sie Kollegen ein, ändern Sie ihre Rolle oder sperren Sie sie. Simuliert: Nichts wird versendet, jede Änderung steht im System-Protokoll.",
-    "systems": "Verbundene Systeme",
-    "systemsLead": "Wie Ihre Systeme Ihre Kanzlei erreichen und wie es ihnen geht. Nur lesend: Der Administrator der Kanzlei verwaltet die Verbindungen.",
+    "usersLead": "Laden Sie Kolleginnen und Kollegen ein, ändern Sie ihre Rolle oder sperren Sie sie. Simuliert: Nichts wird versendet, jede Änderung steht im System-Protokoll.",
+    "systems": "Angebundene Systeme",
+    "systemsLead": "Wie Ihre Systeme Ihre Kanzlei erreichen und wie es ihnen geht. Nur lesend: Der Administrator der Kanzlei verwaltet die Schnittstellen.",
     "details": "Unternehmensangaben",
     "name": "Name",
     "city": "Ort",

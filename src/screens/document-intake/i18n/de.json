@@ -17,7 +17,7 @@
   "noClient": "Mandant nicht erkannt",
   "noScreen": "kein Bildschirm in dieser Demo",
   "fNumber": "Nr.",
-  "fAmount": "netto {{net}} + MwSt. {{vat}} = {{total}} {{cur}}",
+  "fAmount": "netto {{net}} + USt. {{vat}} = {{total}} {{cur}}",
   "fNone": "Keine Schlüsselfelder gelesen.",
   "status": {
     "auto": "Automatisch weitergeleitet",
@@ -38,7 +38,7 @@
   "queue": {
     "invoices": "Eingangsrechnungen",
     "expenses": "Ausgabenprüfung",
-    "bank": "Bankabstimmung",
+    "bank": "Bankabgleich",
     "payroll": "Lohndaten",
     "file": "Mandantenakte",
     "none": "Noch keine Warteschlange"
@@ -50,7 +50,7 @@
     "noClient": "Mandant nicht erkannt",
     "noType": "Art nicht erkannt",
     "pib": "PIB sieht falsch aus",
-    "lowConf": "geringe Sicherheit"
+    "lowConf": "geringe Konfidenz"
   },
   "why": {
     "dupSef": "Duplikat: Rechnung {{ref}} mit derselben Lieferanten-PIB ist am {{date}} in SEF eingegangen. Dies ist eine per E-Mail gesendete Kopie; gebucht würde sie doppelt zählen.",
@@ -58,14 +58,14 @@
     "multi": "Ein Scan, {{n}} Belege: Die Seiten enthalten verschiedene Belege, die zuerst geteilt werden müssen.",
     "noClient": "An die allgemeine Adresse der Kanzlei gesendet, und der Absender ist kein bekannter Kontakt eines Mandanten.",
     "noType": "Die Software kann nicht erkennen, was das ist (kein Lieferant, keine Nummer, kein Betrag gefunden).",
-    "pib": "Die gelesene PIB ist \"{{pib}}\": Eine serbische PIB hat 9 Ziffern, wahrscheinlich wurde eine Ziffer falsch gelesen.",
-    "lowConf": "Die Sicherheit von {{conf}} % liegt unter den {{min}} %, die für eine Weiterleitung ohne Menschen nötig sind."
+    "pib": "Die gelesene PIB ist „{{pib}}“: Eine serbische PIB hat 9 Ziffern, wahrscheinlich wurde eine Ziffer falsch gelesen.",
+    "lowConf": "Die Konfidenz von {{conf}} % liegt unter den {{min}} %, die für eine Weiterleitung ohne menschliche Prüfung nötig sind."
   },
   "toReview": "Wartet auf Sie ({{n}}) →",
   "kToday": "Heute eingegangene Belege",
   "kAuto": "Automatisch sortiert",
   "kWaiting": "Wartet auf einen Menschen",
-  "kMinutes": "Gesparte Zeit",
+  "kMinutes": "Eingesparte Zeit",
   "check": {
     "type": "Keine Belegart gewählt.",
     "client": "Kein Mandant gewählt.",
@@ -81,7 +81,7 @@
     "textExpected": "1 bis {{max}} Zeichen (jetzt {{n}})."
   },
   "s2Title": "Wartet auf Sie",
-  "s2Lead": "Belege, die die Software nicht selbst weitergeleitet hat: Sicherheit unter {{conf}} %, Mandant oder Art nicht erkannt, eine PIB, die die Prüfung nicht besteht, ein Duplikat oder mehrere Belege in einer Datei. Sie entscheiden jeden einzeln.",
+  "s2Lead": "Belege, die die Software nicht selbst weitergeleitet hat: Konfidenz unter {{conf}} %, Mandant oder Art nicht erkannt, eine PIB, die die Prüfung nicht besteht, ein Duplikat oder mehrere Belege in einer Datei. Sie entscheiden jeden einzeln.",
   "guard": "Die Software liest und schlägt vor; ein Mensch entscheidet. Jeder Vorschlag zeigt, warum der Beleg wartet und wie sicher die Software ist, und jede Entscheidung kommt ins Entscheidungsprotokoll.",
   "allDone": "Nichts wartet auf Sie. Jeder Beleg ist in seiner Warteschlange.",
   "toLog": "Warteschlangen und Protokoll ansehen",
@@ -124,7 +124,7 @@
   "software": "Software",
   "s3Title": "Warteschlangen und Entscheidungsprotokoll",
   "s3Lead": "Wohin jeder Beleg ging, wer ihn dorthin geschickt hat, und jede Entscheidung. Warteschlangen mit einem Bildschirm in dieser Demo öffnen sich als Link.",
-  "minutesNote": "Gesparte Zeit: {{manual}} min für jeden automatisch weitergeleiteten Beleg, {{checked}} min für jeden, den ein Mensch mit bereits gelesenen Feldern entschieden hat (Annahmen der Demo).",
+  "minutesNote": "Eingesparte Zeit: {{manual}} Min. für jeden automatisch weitergeleiteten Beleg, {{checked}} Min. für jeden, den ein Mensch mit bereits gelesenen Feldern entschieden hat (Annahmen der Demo).",
   "queuesTitle": "Belege pro Warteschlange",
   "routedTitle": "Weitergeleitete Belege",
   "cols": {
@@ -140,7 +140,7 @@
   "auditEmpty": "Noch keine Entscheidungen.",
   "raiTitle": "Verantwortungsvolle KI",
   "rai": [
-    "Ohne Menschen werden nur Belege weitergeleitet, die mit 90 % Sicherheit oder mehr gelesen wurden, mit bekanntem Mandanten, gültiger PIB, ohne Duplikat und mit einem Beleg pro Datei.",
+    "Ohne menschliche Prüfung werden nur Belege weitergeleitet, die mit 90 % Konfidenz oder mehr gelesen wurden, mit bekanntem Mandanten, gültiger PIB, ohne Duplikat und mit einem Beleg pro Datei.",
     "Jeder wartende Beleg sagt, warum er wartet; der Mensch kann Art, Mandant und PIB vor der Weiterleitung ändern.",
     "Duplikate werden gegen SEF und gegen frühere Post geprüft, damit eine per E-Mail gesendete Kopie einer E-Rechnung nicht doppelt gebucht wird.",
     "Jede automatische Weiterleitung und jede Entscheidung steht im Entscheidungsprotokoll und im Export."
@@ -149,13 +149,13 @@
     "title": "So funktioniert es: Belegeingang",
     "lead": "Drei Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
-      { "t": "Posteingang ansehen", "d": "Sehen Sie die E-Mails, die an den Eingangsadressen der Mandanten angekommen sind, und zu jedem Anhang Art, Mandant, Schlüsselfelder, Sicherheit und die Warteschlange, in die er ging." },
+      { "t": "Posteingang ansehen", "d": "Sehen Sie die E-Mails, die an den Eingangsadressen der Mandanten angekommen sind, und zu jedem Anhang Art, Mandant, Schlüsselfelder, Konfidenz und die Warteschlange, in die er ging." },
       { "t": "Über Wartendes entscheiden", "d": "Lesen Sie zu jedem unklaren Beleg, warum er wartet, und bestätigen und leiten Sie ihn weiter, ändern Sie Art, Mandant oder PIB, teilen Sie einen Scan, verwerfen Sie ein Duplikat oder fragen Sie den Mandanten." },
-      { "t": "Warteschlangen prüfen und exportieren", "d": "Sehen Sie, wie viele Belege automatisch oder durch einen Menschen in jede Warteschlange kamen, lesen Sie das Entscheidungsprotokoll und klicken Sie auf \"Nach Excel exportieren (CSV)\" für eine Datei mit Semikolon als Trennzeichen." }
+      { "t": "Warteschlangen prüfen und exportieren", "d": "Sehen Sie, wie viele Belege automatisch oder durch einen Menschen in jede Warteschlange kamen, lesen Sie das Entscheidungsprotokoll und klicken Sie auf „Nach Excel exportieren (CSV)“ für eine Datei mit Semikolon als Trennzeichen." }
     ],
     "cheat": [
       ["Eingangsadresse", "eine E-Mail-Adresse pro Mandant; alles, was dort ankommt, wird gelesen"],
-      ["Automatisch weitergeleitet", "Sicherheit 90 % oder mehr, Mandant bekannt, gültige PIB, kein Duplikat"],
+      ["Automatisch weitergeleitet", "Konfidenz 90 % oder mehr, Mandant bekannt, gültige PIB, kein Duplikat"],
       ["Duplikat in SEF", "eine per E-Mail gesendete Kopie einer E-Rechnung, die schon in SEF ist; verwerfen"],
       ["Teilen", "ein Scan mit mehreren Belegen wird zu einem Beleg pro Teil"],
       ["PIB", "serbische Steuernummer, 9 Ziffern"]
@@ -164,7 +164,7 @@
       { "q": "Werden echte E-Mails gelesen?", "a": "Nein. Die E-Mails und was aus ihnen gelesen wird, sind vorbereitet; Weiterleitung und Fragen an Mandanten sind simuliert und werden ins Entscheidungsprotokoll geschrieben." },
       { "q": "Warum ist eine Rechnung per E-Mail ein Duplikat?", "a": "In Serbien laufen Rechnungen zwischen Unternehmen über SEF. Ein per E-Mail gesendetes PDF ist meist eine Kopie einer Rechnung, die SEF schon hat, und wird daher nicht erneut gebucht." },
       { "q": "Warum wird die PIB abgelehnt?", "a": "Die Meldung zeigt die gelesene PIB und was erwartet wird: genau 9 Ziffern. Korrigieren Sie sie anhand des Belegs und leiten Sie ihn dann weiter." },
-      { "q": "Wie wird die gesparte Zeit gezählt?", "a": "4 Minuten pro automatisch weitergeleitetem Beleg und 2 pro Beleg, den ein Mensch mit bereits gelesenen Feldern entschieden hat. Beides sind Annahmen der Demo." }
+      { "q": "Wie wird die eingesparte Zeit gezählt?", "a": "4 Minuten pro automatisch weitergeleitetem Beleg und 2 pro Beleg, den ein Mensch mit bereits gelesenen Feldern entschieden hat. Beides sind Annahmen der Demo." }
     ]
   }
 }

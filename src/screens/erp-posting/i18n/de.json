@@ -4,7 +4,7 @@
   "s1Title": "Buchungen vor dem Buchen freigeben",
   "s1Lead": "Buchungen, die die Kanzlei diesen Monat vorbereitet hat (Abgrenzungen, Korrekturen, Lohn, Abschreibungen), eine Karte pro Buchung und Mandant. Eine zweite Person gibt jede frei, bevor sie im System des Mandanten gebucht wird (Vier-Augen-Prinzip); wer freigeben darf, regelt die Berechtigungsmatrix.",
   "s2Title": "Im System des Mandanten buchen",
-  "s2Lead": "Jede freigegebene Buchung geht in das ERP des Mandanten: SAP, Business Central (NAV), Odoo, Pantheon oder SAP Business One, wie unter Verbindungen eingerichtet. Das System antwortet mit seiner eigenen Belegnummer oder lehnt die Buchung ab; dann wird eine Korrektur vorgeschlagen.",
+  "s2Lead": "Jede freigegebene Buchung geht in das ERP des Mandanten: SAP, Business Central (NAV), Odoo, Pantheon oder SAP Business One, wie unter Schnittstellen eingerichtet. Das System antwortet mit seiner eigenen Belegnummer oder lehnt die Buchung ab; dann wird eine Korrektur vorgeschlagen.",
   "s3Title": "Gebuchte Belege und Entscheidungsprotokoll",
   "s3Lead": "Jede Belegnummer, die die Systeme der Mandanten zurückgegeben haben, die CSV aller Buchungen mit der Zuordnung von Konten und Kostenstellen und das Protokoll jeder Freigabe, Buchung, Ablehnung und Wiederholung.",
   "money": "{{v}} RSD",
@@ -69,7 +69,7 @@
     "doc": "Belegnummer",
     "file": "Datei"
   },
-  "exportInstead": "keine Rückbuchung: stattdessen eine Datei exportieren",
+  "exportInstead": "kein Buchen im System: stattdessen eine Datei exportieren",
   "reasonLabel": "Grund der Ablehnung",
   "reasonErr": "Der Grund hat {{len}} Zeichen; mindestens {{min}} sind nötig.",
   "reasonExp": "Mindestens {{min}} Zeichen (jetzt {{len}}).",
@@ -84,9 +84,9 @@
     "post": "Abgelehnt: Die Rolle {{role}} darf {{module}} ansehen, aber nicht im System eines Mandanten buchen."
   },
   "targetsTitle": "Wohin die Buchungen jedes Mandanten gehen",
-  "targetsLead": "Das Zielsystem kommt aus der Verbindung des Mandanten (Verbindungen). Ein Mandant nur mit Excel / CSV hat kein System, in das gebucht wird.",
-  "targetsNote": "Hier nur gelesen, geändert unter Verbindungen. Der Status ist der letzte Import der Verbindung; das Buchen nutzt denselben Zugang.",
-  "configure": "Verbindung öffnen",
+  "targetsLead": "Das Zielsystem kommt aus der Schnittstelle des Mandanten (Seite Schnittstellen). Ein Mandant nur mit Excel / CSV hat kein System, in das gebucht wird.",
+  "targetsNote": "Hier nur gelesen, geändert unter Schnittstellen. Der Status ist der letzte Import über die Schnittstelle; das Buchen nutzt denselben Zugang.",
+  "configure": "Schnittstelle öffnen",
   "replyFrom": "{{system}} antwortete:",
   "err": {
     "closedPeriod": "Buchungsperiode {{period}} ist im Buchungskreis {{co}} geschlossen. Die Buchung wurde nicht angenommen.",
@@ -110,7 +110,7 @@
   "sugBy": "Zuordnung von der KI vorgeschlagen",
   "ccPickLabel": "Ihre Kostenstelle für unsere {{ours}} in {{system}}",
   "mapRetry": "Zuordnen und erneut buchen",
-  "connWarn": "Der letzte Import aus {{system}} ist fehlgeschlagen. Das Buchen nutzt denselben Zugang; prüfen Sie die Verbindung, falls auch diese Buchung scheitert.",
+  "connWarn": "Der letzte Import aus {{system}} ist fehlgeschlagen. Das Buchen nutzt denselben Zugang; prüfen Sie die Schnittstelle, falls auch diese Buchung scheitert.",
   "postTo": "In {{system}} buchen",
   "exportFile": "Buchungsdatei exportieren (CSV)",
   "postSim": "Simuliert: {{system}} wird nicht erreicht; seine Antwort und die Belegnummer sind erfunden.",
@@ -160,7 +160,7 @@
     ],
     "cheat": [
       ["Vier Augen", "wer eine Buchung vorbereitet, ist nicht die Person, die sie freigibt"],
-      ["Rückbuchung", "unsere Buchung im eigenen ERP des Mandanten erfassen"],
+      ["Übertragung ins ERP", "unsere Buchung im eigenen ERP des Mandanten erfassen"],
       ["Geschlossene Periode", "ein Monat, für den das System des Mandanten keine Buchungen mehr annimmt"],
       ["Kostenstelle", "wohin ein Aufwand im Unternehmen gehört; jedes System hat eigene Codes"],
       ["Zuordnung", "unser Konto oder unsere Kostenstelle, übersetzt in den Code des Mandanten"]

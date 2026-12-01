@@ -45,7 +45,7 @@
   "rulesTitle": "Regeln",
   "rule1": "Steuernummer: gültige Prüfziffer (MOD 11,10) und der Lieferant ist in den Stammdaten vorhanden",
   "rule2": "USt.: der USt-Betrag passt zum Nettobetrag und zum Satz (20 % oder 10 %)",
-  "rule3": "Dublette: gleicher Lieferant, Betrag und Datum, Rechnungsnummer ohne Leerzeichen und Bindestriche verglichen",
+  "rule3": "Duplikat: gleicher Lieferant, Betrag und Datum, Rechnungsnummer ohne Leerzeichen und Bindestriche verglichen",
   "rule4": "SEF: eine inländische Rechnung liegt in SEF vor (Voraussetzung für den Vorsteuerabzug)",
   "rule5": "Bestellung: Menge und Preis stimmen mit der Bestellung und dem Wareneingang überein",
   "passAll": "{{a}} von {{b}} Rechnungen haben alle Prüfungen bestanden. Es wird eine Stichprobe mit den Ausnahmen angezeigt.",
@@ -86,7 +86,7 @@
     "na": "–",
     "warn": "!"
   },
-  "s4Title": "4. Ausnahmen: Die KI schlägt vor, der Buchhalter entscheidet",
+  "s4Title": "4. Ausnahmen: Die KI schlägt vor, die Buchhaltung entscheidet",
   "s4Lead": "Bei Rechnungen, die eine Prüfung nicht bestanden haben, schlägt die KI eine Lösung vor, mit Begründung und Konfidenz. Ohne Freigabe wird nichts gebucht.",
   "guard": "Die KI schlägt nur vor. Jede Entscheidung wird protokolliert: wer, wann und warum.",
   "auditTitle": "Protokoll",
@@ -100,7 +100,7 @@
   "manualTitle": "Manuelle Bearbeitung",
   "manualLead": "Weder Regeln noch KI können diese Fälle zuverlässig lösen. Sie gehen mit dem gesamten Kontext an eine Person.",
   "s5Title": "5. Ergebnis",
-  "s5Lead": "Wir messen die Wirkung für die ganze Kanzlei: wie viel automatisch erledigt wurde, wie viel Zeit gespart wurde, welche Fehler gefunden wurden und wie bereit jeder Mandant für die USt-Voranmeldung ist.",
+  "s5Lead": "Wir messen die Wirkung für die ganze Kanzlei: wie viel automatisch erledigt wurde, wie viel Zeit eingespart wurde, welche Fehler gefunden wurden und wie bereit jeder Mandant für die USt-Voranmeldung ist.",
   "kAuto": "Automatisch",
   "kApproved": "Freigegeben",
   "kManual": "Offen",
@@ -120,7 +120,7 @@
   "acct": "Konto",
   "debit": "Soll",
   "credit": "Haben",
-  "nextLink": "Weiter: USt-Bereitschaft →",
+  "nextLink": "Weiter: USt-Voranmeldung →",
   "cols": {
     "client": "Mandant",
     "industry": "Branche",
@@ -133,7 +133,7 @@
     "total": "Gesamt",
     "pib": "Steuernr.",
     "vat": "USt.",
-    "dup": "Dubl.",
+    "dup": "Dupl.",
     "po": "Best.",
     "reason": "Grund",
     "owner": "Zuständig",
@@ -147,8 +147,8 @@
         "reason": "Die Positionen 3–5 sind Lebensmittel (ermäßigter Satz 10 %). Mit der Aufteilung geht die USt. genau auf: {{v1}} + {{v2}} = {{v}}."
       },
       "a2": {
-        "kind": "Mögliche Dublette",
-        "suggestion": "Nicht buchen: Dublette der Rechnung F-1043, gebucht am 12. Nov.",
+        "kind": "Mögliches Duplikat",
+        "suggestion": "Nicht buchen: Duplikat der Rechnung F-1043, gebucht am 12. Nov.",
         "reason": "Gleicher Lieferant, Betrag und Datum; die Nummer unterscheidet sich nur durch einen Bindestrich. Dieselbe Rechnung kam über SEF und per E-Mail."
       },
       "a3": {
@@ -164,7 +164,7 @@
       "a5": {
         "kind": "Ausländischer Lieferant: Reverse-Charge-USt.",
         "suggestion": "Mit 20 % Reverse-Charge-USt. buchen, NBS-Mittelkurs am Leistungsdatum 117,15",
-        "reason": "Gerätewartung aus dem Ausland, keine USt. auf der Rechnung. Der Leistungsempfänger schuldet die USt.; die KI schlägt Kurs und Konten vor, der Buchhalter bestätigt."
+        "reason": "Gerätewartung aus dem Ausland, keine USt. auf der Rechnung. Der Leistungsempfänger schuldet die USt.; die KI schlägt Kurs und Konten vor, die Buchhaltung bestätigt."
       },
       "a6": {
         "kind": "Menge über der Bestellung",
@@ -173,8 +173,8 @@
       }
     },
     "sample": {
-      "kind": "Beispiel: USt-Code",
-      "suggestion": "USt-Code 20 % für Büromaterial zuweisen",
+      "kind": "Beispiel: Steuerschlüssel",
+      "suggestion": "Steuerschlüssel 20 % für Büromaterial zuweisen",
       "reason": "Erfundene Position zum Ausprobieren der Warteschlange: Die Positionen sind Papier und Toner, Regelsatz 20 %, und der Betrag geht auf."
     },
     "manual": [
@@ -200,13 +200,13 @@
     "flow": [
       "Auslöser: eine neue Rechnung in SEF (API) oder eine neue E-Mail im gemeinsamen Postfach",
       "SEF-XML wird direkt gelesen; PDFs und Scans gehen an die KI-Feldextraktion (Claude)",
-      "Prüfungen: Steuernummer, USt., Dublette, SEF, Bestellung (Power-Automate-Ausdrücke + Stammdaten)",
-      "Ausnahmen gehen zur Freigabe an einen Buchhalter in Teams (Approvals)",
+      "Prüfungen: Steuernummer, USt., Duplikat, SEF, Bestellung (Power-Automate-Ausdrücke + Stammdaten)",
+      "Ausnahmen gehen zur Freigabe an die Buchhaltung in Teams (Approvals)",
       "Im ERP des Mandanten buchen + Entscheidungsprotokoll schreiben",
-      "Übersicht zur Bereitschaft für die USt-Voranmeldung je Mandant (Power BI)"
+      "Übersicht zum Vorbereitungsstand der USt-Voranmeldung je Mandant (Power BI)"
     ],
     "rai": [
-      "Die KI bucht nicht: Sie schlägt nur vor, ein Buchhalter gibt frei",
+      "Die KI bucht nicht: Sie schlägt nur vor, die Buchhaltung gibt frei",
       "SEF-E-Rechnungen gehen nicht an die KI; sie werden direkt gelesen",
       "Die Daten eines Mandanten werden nie mit denen eines anderen vermischt",
       "Jedes Feld und jeder Vorschlag hat eine Konfidenz; niedrige Konfidenz wird markiert",
@@ -232,7 +232,7 @@
       },
       {
         "who": "Als Buchhalter möchte ich, dass Regeln Fehler vor der Buchung erkennen.",
-        "given": "eine Rechnung hat eine ungültige Steuernummer, eine USt., die nicht zum Satz passt, oder ist eine Dublette",
+        "given": "eine Rechnung hat eine ungültige Steuernummer, eine USt., die nicht zum Satz passt, oder ist eine Duplikat",
         "when": "die Prüfungen laufen",
         "then": "wird die Rechnung mit klarer Begründung angehalten und geht in die Ausnahmen."
       },
@@ -256,7 +256,7 @@
     "hField": "Feld",
     "hType": "Typ",
     "hExample": "Beispiel",
-    "excel": "Ersetzt das Excel-Blatt \"Invoices_Nov\", Spalten A–H: Datum, Lieferant, Steuernummer, Rechnungsnr., Netto, USt., Konto, Anmerkung.",
+    "excel": "Ersetzt das Excel-Blatt „Invoices_Nov“, Spalten A–H: Datum, Lieferant, Steuernummer, Rechnungsnr., Netto, USt., Konto, Anmerkung.",
     "gwt": [
       "Gegeben",
       "Wenn",
@@ -266,21 +266,21 @@
   "aisetup": {
     "title": "Wie die KI eingerichtet und getestet wird",
     "promptTitle": "Die Anweisung, die der KI-Schritt erhält",
-    "prompt": "Sie helfen einem Buchhalter, eine Eingangsrechnung zu lesen. Extrahieren Sie diese Felder: Lieferant, Steuernummer, Rechnungsnummer, Leistungsdatum, Währung, Nettobetrag, USt., Gesamtbetrag und Referenz. Geben Sie jedem Feld eine Konfidenz von 0 bis 100. Wenn Sie unsicher sind, senken Sie die Konfidenz; raten Sie nicht. Wenn die Rechnung eine Prüfung nicht besteht, schlagen Sie eine Lösung vor und erklären Sie sie in einem Satz. Buchen Sie nie und ändern Sie nie Stammdaten: Der Buchhalter trifft die Entscheidung.",
+    "prompt": "Sie unterstützen die Buchhaltung beim Lesen einer Eingangsrechnung. Extrahieren Sie diese Felder: Lieferant, Steuernummer, Rechnungsnummer, Leistungsdatum, Währung, Nettobetrag, USt., Gesamtbetrag und Referenz. Geben Sie jedem Feld eine Konfidenz von 0 bis 100. Wenn Sie unsicher sind, senken Sie die Konfidenz; raten Sie nicht. Wenn die Rechnung eine Prüfung nicht besteht, schlagen Sie eine Lösung vor und erklären Sie sie in einem Satz. Buchen Sie nie und ändern Sie nie Stammdaten: Die Buchhaltung trifft die Entscheidung.",
     "testTitle": "Test vor dem Go-live",
     "testTag": "Vor dem Go-live getestet (kein Live-Modell)",
-    "testNote": "400 erfundene historische Fälle, verglichen mit der Entscheidung des Buchhalters.",
+    "testNote": "400 erfundene historische Fälle, verglichen mit der Entscheidung der Buchhaltung.",
     "kCases": "Fälle",
     "kAcc": "Genauigkeit",
     "kFp": "Falsch positive",
     "kFn": "Falsch negative",
-    "fpNote": "Die KI hat einen Fehler gemeldet, aber der Buchhalter hat die Rechnung akzeptiert.",
-    "fnNote": "Die KI hat einen Fehler übersehen, den der Buchhalter gefunden hat.",
+    "fpNote": "Die KI hat einen Fehler gemeldet, aber die Buchhaltung hat die Rechnung akzeptiert.",
+    "fnNote": "Die KI hat einen Fehler übersehen, den die Buchhaltung gefunden hat.",
     "sum": "{{c}} richtig + {{f}} falsch positive + {{n}} falsch negative = {{t}}",
     "thr": "Konfidenzschwelle: unter {{p}} % geht eine Position zur Prüfung an eine Person."
   },
   "impact": {
-    "title": "Wirkung seit dem Go-live (Jun–Nov 2026)",
+    "title": "Wirkung seit dem Go-live (Juni–Nov. 2026)",
     "lead": "Erfundene Daten für einen Pilot mit 6 Mandanten, Monat für Monat.",
     "labels": {
       "hours": "Eingesparte Stunden",
@@ -293,31 +293,31 @@
     "reasons": [
       {
         "r": "Falsches Konto bei Leistungen für mehrere Zwecke",
-        "n": "38%",
+        "n": "38 %",
         "fix": "Eine Kontoregel je Lieferant und Kostenstelle hinzufügen."
       },
       {
         "r": "Der vorgeschlagene Kurs galt nicht am Leistungsdatum",
-        "n": "27%",
+        "n": "27 %",
         "fix": "Den NBS-Mittelkurs strikt am Leistungsdatum verwenden."
       },
       {
         "r": "Lieferant einem ähnlich benannten zugeordnet",
-        "n": "21%",
+        "n": "21 %",
         "fix": "Lieferanten nur über die Steuernummer zuordnen, nie über den Namen."
       }
     ],
     "months": [
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Okt",
-      "Nov"
+      "Juni",
+      "Juli",
+      "Aug.",
+      "Sep.",
+      "Okt.",
+      "Nov."
     ]
   },
   "help": {
-    "title": "So nutzen Sie das: Eingangsrechnungen",
+    "title": "So funktioniert es: Eingangsrechnungen",
     "lead": "Sechs Schritte durch die Demo. Jeder Schritt öffnet den passenden Bildschirm.",
     "steps": [
       {
@@ -330,7 +330,7 @@
       },
       {
         "t": "Prüfungen ansehen",
-        "d": "Regeln prüfen Steuernummer, USt., Dubletten, SEF und die Bestellung. Ein Häkchen bedeutet bestanden."
+        "d": "Regeln prüfen Steuernummer, USt., Duplikate, SEF und die Bestellung. Ein Häkchen bedeutet bestanden."
       },
       {
         "t": "Über die Ausnahmen entscheiden",
@@ -338,11 +338,11 @@
       },
       {
         "t": "Ergebnis und Protokoll prüfen",
-        "d": "Sehen Sie die gesparte Zeit, die Wirkung seit dem Go-live und das Protokoll."
+        "d": "Sehen Sie die eingesparte Zeit, die Wirkung seit dem Go-live und das Protokoll."
       },
       {
         "t": "Export",
-        "d": "Klicken Sie auf dem Ergebnisbildschirm auf \"Nach Excel exportieren (CSV)\" für eine durch Semikolon getrennte Datei."
+        "d": "Klicken Sie auf dem Ergebnisbildschirm auf „Nach Excel exportieren (CSV)“ für eine durch Semikolon getrennte Datei."
       }
     ],
     "cheat": [
@@ -378,11 +378,11 @@
       },
       {
         "q": "Wie mache ich eine Freigabe rückgängig?",
-        "a": "Klicken Sie auf der Ausnahmekarte neben dem Kennzeichen \"Freigegeben\" auf \"Rückgängig\". Die Position geht zurück auf offen und das Rückgängigmachen wird im Protokoll festgehalten."
+        "a": "Klicken Sie auf der Ausnahmekarte neben dem Kennzeichen „Freigegeben“ auf „Rückgängig“. Die Position geht zurück auf offen und das Rückgängigmachen wird im Protokoll festgehalten."
       },
       {
         "q": "Kann die KI eine Rechnung selbstständig buchen?",
-        "a": "Nein. Die KI schlägt nur vor; ein Buchhalter gibt jede Buchung frei."
+        "a": "Nein. Die KI schlägt nur vor; die Buchhaltung gibt jede Buchung frei."
       },
       {
         "q": "Wo sehe ich, wer was freigegeben hat?",

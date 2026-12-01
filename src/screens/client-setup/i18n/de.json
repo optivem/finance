@@ -11,10 +11,10 @@
   "savedFlash": "{{step}} gespeichert. Die Änderung steht im Entscheidungsprotokoll.",
   "required": "Name und USt-IdNr. sind Pflichtfelder.",
   "default": "Standard",
-  "off": "nicht verbunden",
+  "off": "nicht angebunden",
   "stepName": {
     "company": "Unternehmen",
-    "connections": "Verbindungen",
+    "connections": "Schnittstellen",
     "mapping": "Zuordnung",
     "tax": "Steuerregeln",
     "summary": "Übersicht"
@@ -27,7 +27,7 @@
     "vatNo": "USt-IdNr.",
     "period": "Voranmeldungszeitraum",
     "currency": "Währung",
-    "method": "Art der Verbindung",
+    "method": "Art der Anbindung",
     "freq": "Wie oft"
   },
   "countryHint": "Ein Wechsel des Landes setzt Meldezeitraum und Währung auf die Standardwerte dieses Landes zurück.",
@@ -36,13 +36,13 @@
     "monthly": "Monatlich",
     "quarterly": "Vierteljährlich"
   },
-  "s1Title": "Verbindungen",
-  "s1Lead": "Kreuzen Sie die Systeme an, die der Mandant bereits nutzt. Wählen Sie für jedes, wie und wie oft es verbunden wird, und testen Sie dann die Verbindung.",
+  "s1Title": "Schnittstellen",
+  "s1Lead": "Kreuzen Sie die Systeme an, die der Mandant bereits nutzt. Wählen Sie für jedes, wie und wie oft es angebunden wird, und testen Sie dann die Verbindung.",
   "simNote": "Simuliert: Es wird keine Verbindung zu einem echten System aufgebaut. Jeder Test liefert ein festgelegtes Ergebnis, so wie eine erste Verbindung in der Praxis oft verläuft.",
   "noPasswords": "Den Zugang erteilt der Mandant in seinem eigenen System (ein technischer Benutzer mit Leserechten oder ein von ihm erstelltes Token). Diese Seite fragt nie nach Passwörtern.",
   "sys": {
     "bank": "Bank (Kontoauszüge)",
-    "sef": "SEF E-Rechnung"
+    "sef": "SEF (E-Rechnung)"
   },
   "kind": {
     "erp": "Buchhaltung oder ERP",
@@ -78,8 +78,8 @@
     "noFileFix": "Bitten Sie den Mandanten, den ersten Export im gemeinsamen Ordner abzulegen, und testen Sie erneut."
   },
   "s2Title": "Zuordnung",
-  "s2Lead": "Die Steuerkennzeichen und Konten des Mandanten, unseren Standardwerten zugeordnet. Eindeutige Treffer werden selbst übernommen; die unklaren warten auf Sie.",
-  "mapGuard": "Die KI schlägt jede Zuordnung mit Begründung und Konfidenz vor. Zuordnungen unter 80 % werden erst übernommen, wenn eine Person sie bestätigt oder ein anderes Kennzeichen wählt.",
+  "s2Lead": "Die Steuerschlüssel und Konten des Mandanten, unseren Standardwerten zugeordnet. Eindeutige Treffer werden automatisch übernommen; die unklaren warten auf Sie.",
+  "mapGuard": "Die KI schlägt jede Zuordnung mit Begründung und Konfidenz vor. Zuordnungen unter 80 % werden erst übernommen, wenn eine Person sie bestätigt oder einen anderen Code wählt.",
   "kAuto": "Automatisch zugeordnet",
   "kToConfirm": "Zu bestätigen",
   "kTemplate": "Vorlage",
@@ -89,10 +89,10 @@
     "generic": "Tabellenspalten"
   },
   "mc": {
-    "theirs": "Ihr Kennzeichen",
+    "theirs": "Ihr Code",
     "status": "Status",
     "reason": "Warum",
-    "ours": "Unser Kennzeichen"
+    "ours": "Unser Code"
   },
   "mst": {
     "open": "Zu bestätigen",
@@ -104,7 +104,7 @@
     "same": "Gleicher Name und gleiche Kontoart wie bei uns.",
     "rate": "Gleicher Satz und gleiche Richtung (Einkauf oder Verkauf).",
     "ambig": "Der Mandant hat zwei Bankkonten; dieses könnte jedes davon sein.",
-    "foreign": "Kein direkter Treffer: Das Kennzeichen deckt Auslands- oder steuerfreie Vorgänge ab."
+    "foreign": "Kein direkter Treffer: Der Code deckt Auslands- oder steuerfreie Vorgänge ab."
   },
   "confirm": "Bestätigen",
   "std": {
@@ -112,7 +112,7 @@
     "pv10": "Vorsteuer 10 %",
     "ov20": "Umsatzsteuer 20 %",
     "ov10": "Umsatzsteuer 10 %",
-    "rc": "Umsatzsteuer im Reverse-Charge",
+    "rc": "Umsatzsteuer nach Reverse-Charge",
     "ex0": "Steuerfrei oder Nullsatz",
     "cust": "Kunden, Inland",
     "supp": "Lieferanten, Inland",
@@ -139,7 +139,7 @@
   "replaces": "{{v}} statt {{d}}",
   "filing": "Meldezeitraum",
   "packSays": "Standard des Pakets: {{v}}",
-  "vatReturn": "Umsatzsteuererklärung",
+  "vatReturn": "USt-Voranmeldung",
   "vatReads": "Nach dem Speichern werden die Zahlen dieses Mandanten auf dieser Seite mit diesen Regeln neu berechnet:",
   "vatLaterNew": "Neuer Mandant: Die Umsatzsteuer-Seite übernimmt diese Regeln, sobald der erste Zeitraum gebucht ist.",
   "demoRates": "Die Sätze sind Demodaten, keine Steuerberatung.",
@@ -182,8 +182,8 @@
     "noChange": "ohne Änderungen gespeichert"
   },
   "liveStatus": "Aktueller Status",
-  "liveNone": "noch nicht verbunden",
-  "configure": "Verbindung konfigurieren",
-  "mapHub": "Zuordnungen liegen im Zuordnungs-Hub, einem Speicher für die Verbindungskonfiguration und jedes Dokument, das wir erzeugen. Unten: die Systeme dieses Mandanten, aus dem Hub gefiltert. Vorschläge bestätigen und Lücken füllen Sie dort.",
+  "liveNone": "noch nicht angebunden",
+  "configure": "Schnittstelle konfigurieren",
+  "mapHub": "Zuordnungen liegen im Zuordnungs-Hub, dem einen Speicher für die Schnittstellenkonfiguration und jedes Dokument, das wir erzeugen. Unten: die Systeme dieses Mandanten, aus dem Hub gefiltert. Vorschläge bestätigen und Lücken füllen Sie dort.",
   "mapSumHub": "{{ok}} zugeordnet, {{gap}} noch nicht zugeordnet, {{waiting}} Vorschläge im Zuordnungs-Hub zu bestätigen."
 }

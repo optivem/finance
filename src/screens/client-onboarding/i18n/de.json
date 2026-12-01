@@ -73,7 +73,7 @@
     "kyc": { "title": "Sorgfaltspflichten (Geldwäsche/KYC)", "lead": "Simuliert mit erfundenen Personen und Firmen: Hier werden keine echten Ausweisnummern erfasst." },
     "handover": { "title": "Übergabe vom bisherigen Berater", "lead": "Eröffnungssalden, letzter Jahresabschluss, offene Posten und welche Steuererklärungen schon abgegeben sind." },
     "docs": { "title": "Unterlagen und Zugänge vom Mandanten", "lead": "Jede Anfrage ist eine Aufgabe, die der Mandant in seiner eigenen Ansicht sieht." },
-    "setup": { "title": "Systemeinrichtung", "lead": "Verbindungen, Zuordnung und Steuerregeln, erledigt im Assistenten der Mandanten-Einrichtung." },
+    "setup": { "title": "Systemeinrichtung", "lead": "Schnittstellen, Zuordnung und Steuerregeln, erledigt im Assistenten der Mandanten-Einrichtung." },
     "first": { "title": "Erster Monat", "lead": "Erste Umsatzsteuer-Voranmeldung, erster Monatsabschluss und ein Abstimmungsgespräch. Danach ist der Mandant aufgenommen." }
   },
   "task": {
@@ -90,10 +90,10 @@
     "h3": "Offene Posten übergeben",
     "h4": "Abgegebene Steuererklärungen aufgelistet",
     "d1": "Kontoauszüge seit Jahresbeginn",
-    "d2": "Zugang zur SEF E-Rechnung",
+    "d2": "Zugang zu SEF (E-Rechnung)",
     "d3": "Verträge mit den wichtigsten Kunden und Lieferanten",
-    "s1": "Verbindungen eingerichtet und getestet",
-    "s2": "Konten und Steuerkennzeichen zugeordnet",
+    "s1": "Schnittstellen eingerichtet und getestet",
+    "s2": "Konten und Steuerschlüssel zugeordnet",
     "s3": "Steuerregeln geprüft",
     "f1": "Erste Umsatzsteuer-Voranmeldung abgegeben",
     "f2": "Erster Monatsabschluss erledigt",
@@ -102,7 +102,7 @@
   "services": "Leistungen",
   "service": {
     "bookkeeping": "Buchhaltung",
-    "vat": "Umsatzsteuererklärungen",
+    "vat": "Umsatzsteuer-Voranmeldungen",
     "payroll": "Lohnabrechnung"
   },
   "fee": "Honorar",

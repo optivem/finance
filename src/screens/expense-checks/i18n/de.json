@@ -7,7 +7,7 @@
     "Ergebnis"
   ],
   "s0Title": "Prüfung der Reiseaufträge, November 2026",
-  "s0Lead": "Jeder Reiseauftrag (putni nalog) wird vor der Erstattung anhand von sechs Regeln geprüft. Die KI markiert nur Ausgaben, die privat oder unklar wirken. Jede Markierung entscheidet ein Freigeber.",
+  "s0Lead": "Jeder Reiseauftrag (putni nalog) wird vor der Erstattung anhand von sechs Regeln geprüft. Die KI markiert nur Ausgaben, die privat oder unklar wirken. Über jede Markierung entscheidet eine Person mit Freigaberecht.",
   "frame": "Die Prüfungen und die Zahlen sind erfunden. Das Tagegeld (dnevnica) und der Kilometersatz sind Beispiele, nicht die gesetzlichen Beträge.",
   "clientsTitle": "Geprüfte Reiseaufträge, 28. Nov. 2026",
   "kOrders": "Reiseaufträge",
@@ -42,8 +42,8 @@
     "da": "Das pro Tag geltend gemachte Tagegeld liegt über dem steuerfreien Limit von {{limit}} RSD (erfunden).",
     "km": "Die Fahrten mit dem Privat-Pkw werden mit mehr als {{limit}} RSD pro km abgerechnet (erfundener Satz).",
     "od": "Der Beleg ist vor Reisebeginn oder nach Reiseende datiert.",
-    "mr": "Bei einer Kostenzeile fehlt der Beleg. Tagegeld und Kilometergeld brauchen keinen.",
-    "du": "Derselbe Mitarbeiter, Tag, Typ und Betrag erscheinen zweimal in einem Reiseauftrag.",
+    "mr": "Bei einer Kostenzeile fehlt der Beleg. Tagegeld und Kilometerpauschale brauchen keinen.",
+    "du": "Dieselbe Person, derselbe Tag, dieselbe Art und derselbe Betrag erscheinen zweimal in einem Reiseauftrag.",
     "pl": "Dieser Mandant erlaubt bis zu {{hotelCap}} RSD pro Hotelnacht und {{mealCap}} RSD pro Mahlzeit.",
     "ai": "Die KI liest die Beschreibung und schlägt geschäftlich, privat oder unklar vor. Sie schlägt nur vor; eine Person entscheidet."
   },
@@ -91,7 +91,7 @@
     "km": "{{km}} km zu {{r}} RSD pro km. Der steuerfreie Satz beträgt {{limit}} RSD.",
     "od": "Beleg datiert auf {{d}}, die Reise dauert aber von {{a}} bis {{b}}.",
     "mr": "Bei dieser Kostenzeile ist kein Beleg angehängt.",
-    "du": "Gleicher Tag, Typ und Betrag wie bei einer früheren Zeile dieses Auftrags.",
+    "du": "Gleicher Tag, gleiche Art und gleicher Betrag wie in einer früheren Zeile dieses Auftrags.",
     "pl": "{{what}}: {{v}} RSD gegenüber dem Limit des Mandanten von {{cap}} RSD."
   },
   "plHotel": "Hotelnacht",
@@ -181,7 +181,7 @@
   "auditUser": "Jovana Ilić (Freigeberin)",
   "auditHow": {
     "confirmed": "KI-Vorschlag bestätigt",
-    "changed": "von der Person festgelegt"
+    "changed": "manuell festgelegt"
   },
   "ins": {
     "orders": "{{n}} Reiseaufträge von sechs Mandanten, {{o}} Zeilen und {{v}} RSD wurden Zeile für Zeile geprüft.",
@@ -204,7 +204,7 @@
     "hours": "Eingesparte Stunden pro Monat"
   },
   "help": {
-    "title": "So verwenden Sie diese Anwendung",
+    "title": "So verwenden Sie diese Demo",
     "lead": "Vier Schritte durch die Demo, ein einseitiger Spickzettel und Antworten auf häufige Fragen.",
     "steps": [
       {
@@ -217,7 +217,7 @@
       },
       {
         "t": "Jede Markierung entscheiden",
-        "d": "Geben Sie eine Zeile mit einer Notiz zurück oder akzeptieren Sie sie mit einer Begründung. Bei KI-Markierungen klicken Sie auf Prüfen und bestätigen oder entscheiden anders."
+        "d": "Geben Sie eine Zeile mit einer Notiz zurück oder akzeptieren Sie sie mit einer Begründung. Bei KI-Markierungen klicken Sie auf „Prüfen und bestätigen“ oder entscheiden anders."
       },
       {
         "t": "Ergebnis prüfen und exportieren",

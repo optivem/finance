@@ -28,7 +28,7 @@
     },
     "rsd": "RSD",
     "arrow": "{{from}} → {{to}}",
-    "note": "Eine Schätzung, kein Versprechen. Der Buchhalter prüft weiterhin jeden KI-Vorschlag, und die Einsparung hängt davon ab, wie vollständig die Unterlagen der Mandanten sind. Die voreingestellten Stunden pro Mandant sind der Durchschnitt der geplanten Stunden der sechs Demo-Mandanten.",
+    "note": "Eine Schätzung, kein Versprechen. Die Buchhaltung prüft weiterhin jeden KI-Vorschlag, und die Einsparung hängt davon ab, wie vollständig die Unterlagen der Mandanten sind. Die voreingestellten Stunden pro Mandant sind der Durchschnitt der geplanten Stunden der sechs Demo-Mandanten.",
     "mio": "{{n}} Mio. RSD"
   },
   "signedIn": "Angemeldet als {{name}}, {{role}}, {{firm}}."

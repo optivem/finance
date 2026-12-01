@@ -4,7 +4,7 @@
   "tabs": [
     "Nutzer",
     "Mandanten",
-    "Konnektoren",
+    "Schnittstellen",
     "System-Protokoll",
     "Organigramm",
     "Berechtigungen",
@@ -68,31 +68,31 @@
   },
   "clients": {
     "title": "Mandanten",
-    "lead": "Jedes Mandantenunternehmen und sein Stand bei der Kanzlei, mit dem Weg zu Einrichtung und Onboarding.",
+    "lead": "Jedes Mandantenunternehmen und sein Stand bei der Kanzlei, mit dem Weg zu Einrichtung und Aufnahme.",
     "st": {
-      "onboarding": "Onboarding",
+      "onboarding": "In Aufnahme",
       "active": "Aktiv",
       "paused": "Pausiert"
     },
-    "line": "{{users}} Nutzer · {{conns}} Konnektoren",
-    "attention_one": "{{count}} Konnektor braucht Aufmerksamkeit",
-    "attention_other": "{{count}} Konnektoren brauchen Aufmerksamkeit"
+    "line": "{{users}} Nutzer · {{conns}} Schnittstellen",
+    "attention_one": "{{count}} Schnittstelle braucht Aufmerksamkeit",
+    "attention_other": "{{count}} Schnittstellen brauchen Aufmerksamkeit"
   },
   "conn": {
-    "title": "Konnektoren",
+    "title": "Schnittstellen",
     "lead": "Eine Zeile je Mandant und System: Anbindung, Status, letzte erfolgreiche Synchronisierung und nächster Lauf. Öffnen Sie eine Zeile für die letzten 10 Läufe.",
-    "kOk": "Konnektoren OK",
+    "kOk": "Schnittstellen OK",
     "kWarn": "Warnungen",
     "kErr": "Fehler",
     "kFailed": "Fehlgeschlagene Läufe in 24 Std.",
-    "paused_one": "{{count}} Konnektor ist pausiert.",
-    "paused_other": "{{count}} Konnektoren sind pausiert.",
+    "paused_one": "{{count}} Schnittstelle ist pausiert.",
+    "paused_other": "{{count}} Schnittstellen sind pausiert.",
     "simulated": "Simuliert: Kein System wird erreicht; neue Versuche liefern vorgegebene Ergebnisse.",
     "fClient": "Mandant",
     "fSystem": "System",
     "fStatus": "Status",
     "all": "Alle",
-    "none": "Kein Konnektor passt zu den Filtern.",
+    "none": "Keine Schnittstelle passt zu den Filtern.",
     "how": {
       "api": "API",
       "file": "Dateiexport",
@@ -114,7 +114,7 @@
     "msg": {
       "noRead": "Der Verbindungsnutzer in {{system}} hat keine Leserechte für die Rechnungen, daher bricht der Import ab.",
       "late": "Die letzte Kontoauszugsdatei kam verspätet und konnte nur teilweise gelesen werden.",
-      "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach dem Onboarding.",
+      "onboarding": "Pausiert, solange der Mandant aufgenommen wird: Die SEF-Verbindung startet nach der Aufnahme.",
       "accessMissing": "Die Verbindung zu {{system}} hat noch keinen gültigen Zugang, daher kann nichts importiert werden.",
       "accessExpired": "Der Zugang zu {{system}} ist abgelaufen, daher stoppt der Import.",
       "accessSoon": "Der Zugang zu {{system}} läuft bald ab; danach stoppt der Import.",
@@ -123,10 +123,10 @@
     "fixes": {
       "noRead": "Bitten Sie den {{system}}-Administrator des Mandanten, Leserechte für die Rechnungen zu vergeben, dann „Jetzt erneut versuchen“.",
       "late": "Bitten Sie den Mandanten, den vollständigen Auszug erneut zu exportieren, oder lesen Sie die Datei mit „Jetzt erneut versuchen“ neu ein.",
-      "onboarding": "Fortsetzen, sobald das Onboarding des Mandanten abgeschlossen ist.",
-      "accessMissing": "Schließen Sie die einmalige Einrichtung auf der Verbindungsseite ab (z. B. Webdienste veröffentlichen oder Zustimmung erteilen) und wählen Sie dann Erneut versuchen.",
-      "accessExpired": "Öffnen Sie die Verbindung und wählen Sie Erneuern; die IT des Mandanten muss dies eventuell bestätigen.",
-      "accessSoon": "Öffnen Sie die Verbindung und wählen Sie Erneuern, bevor der Zugang abläuft.",
+      "onboarding": "Fortsetzen, sobald die Aufnahme des Mandanten abgeschlossen ist.",
+      "accessMissing": "Schließen Sie die einmalige Einrichtung auf der Schnittstellenseite ab (z. B. Webdienste veröffentlichen oder Zustimmung erteilen) und wählen Sie dann Erneut versuchen.",
+      "accessExpired": "Öffnen Sie die Schnittstelle und wählen Sie Erneuern; die IT des Mandanten muss dies eventuell bestätigen.",
+      "accessSoon": "Öffnen Sie die Schnittstelle und wählen Sie Erneuern, bevor der Zugang abläuft.",
       "failedRecords": "Öffnen Sie die fehlgeschlagenen Datensätze, wenden Sie je Grund die vorgeschlagene Lösung an und nutzen Sie Wiederholen."
     },
     "retry": "Jetzt erneut versuchen",
@@ -154,7 +154,7 @@
   },
   "log": {
     "title": "System-Protokoll",
-    "lead": "Jede Änderung auf allen Seiten, neueste zuerst, nur lesend: die Entscheidungsprotokolle der Seiten zusammen mit Anmeldungen, Unternehmenswechseln, „Ansicht als“, Nutzer- und Konnektoränderungen.",
+    "lead": "Jede Änderung auf allen Seiten, neueste zuerst, nur lesend: die Entscheidungsprotokolle der Seiten zusammen mit Anmeldungen, Unternehmenswechseln, „Ansicht als“, Nutzer- und Schnittstellenänderungen.",
     "fUser": "Person",
     "everyone": "Alle",
     "fClient": "Mandant",
@@ -214,7 +214,7 @@
       "t1": "Buchhaltungsteam 1",
       "t2": "Buchhaltungsteam 2",
       "payroll": "Lohnteam",
-      "onboarding": "Onboarding-Team"
+      "onboarding": "Aufnahme-Team"
     },
     "members_one": "{{count}} Person",
     "members_other": "{{count}} Personen",
@@ -273,7 +273,7 @@
       "administer": "Verwalten"
     },
     "levelHelp": {
-      "none": "Kein Zugriff: das Modul ist ausgeblendet.",
+      "none": "Kein Zugriff: Das Modul ist ausgeblendet.",
       "view": "Darf ansehen, ändert nichts.",
       "edit": "Bereitet vor: bucht, erfasst und legt an. Darf nicht freigeben.",
       "approve": "Gibt frei, was andere vorbereitet haben, bis zum Limit. Darf nicht vorbereiten.",
@@ -285,11 +285,11 @@
     "upTo": "bis {{limit}}",
     "now": "Jetzt: {{level}}",
     "preview": "Was sich ändert",
-    "noChange": "Noch keine Änderung: wählen Sie ein anderes Recht oder Limit.",
+    "noChange": "Noch keine Änderung: Wählen Sie ein anderes Recht oder Limit.",
     "nobody": "Niemand hat derzeit die Rolle {{role}}; die Änderung gilt für alle, die sie später erhalten.",
     "apply": "Übernehmen (simuliert)",
     "cancel": "Abbrechen",
-    "simulated": "Simuliert: die Änderung bleibt in diesem Browser und wird im System-Protokoll vermerkt.",
+    "simulated": "Simuliert: Die Änderung bleibt in diesem Browser und wird im System-Protokoll vermerkt.",
     "saved": "{{role}} · {{module}} geändert und im System-Protokoll vermerkt.",
     "errLimit": "Limit nicht angenommen: Sie haben „{{got}}“ eingegeben; erwartet wird ein ganzer Betrag in RSD, etwa 500000, oder nichts für kein Limit.",
     "sodNone": "Keine Konflikte der Funktionstrennung: niemand bereitet Zahlungen, Eingangsrechnungen oder Buchungen vor und gibt sie zugleich frei.",
@@ -316,14 +316,14 @@
       "losesAdmin": "{{name}} verwaltet {{module}} nicht mehr"
     },
     "whoTitle": "Was darf diese Person?",
-    "whoLead": "Wählen Sie eine Person, um ihre Rechte pro Modul aus ihrer Rolle zu sehen. „Ansehen als“ öffnet die Demo mit ihren Augen.",
+    "whoLead": "Wählen Sie eine Person, um ihre Rechte pro Modul aus ihrer Rolle zu sehen. „Ansicht als“ öffnet die Demo mit ihren Augen.",
     "whoLbl": "Person",
-    "viewAs": "Ansehen als {{name}}",
-    "noSignIn": "Diese Person hat keine Demo-Anmeldung, daher ist „Ansehen als“ nicht möglich."
+    "viewAs": "Ansicht als {{name}}",
+    "noSignIn": "Diese Person hat keine Demo-Anmeldung, daher ist „Ansicht als“ nicht möglich."
   },
   "pkg": {
     "title": "Leistungspakete",
-    "lead": "Was jeder Mandant bei der Kanzlei bezieht: ein Basispaket und Zusatzleistungen. Die Mandantenansicht zeigt nur die Module des Pakets, die Mandanteneinrichtung bietet nur seine Konnektoren an, und die Abrechnung verwendet seine Monatsgebühr.",
+    "lead": "Was jeder Mandant bei der Kanzlei bezieht: ein Basispaket und Zusatzleistungen. Die Mandantenansicht zeigt nur die Module des Pakets, die Mandanteneinrichtung bietet nur seine Schnittstellen an, und die Abrechnung verwendet sein Monatshonorar.",
     "name": {
       "basic": "Basis-Buchhaltung",
       "plus": "Buchhaltung plus",
@@ -338,9 +338,9 @@
     "clients_one": "{{count}} Mandant",
     "clients_other": "{{count}} Mandanten",
     "kClients": "Mandanten mit gültigem Paket",
-    "kFees": "Monatsgebühren jetzt",
+    "kFees": "Monatshonorare jetzt",
     "kWaiting": "Änderungen, die auf ihr Datum warten",
-    "billing": "Erfundene Gebühren, ohne USt. Die Abrechnung der Kanzlei stellt jedem Mandanten diese Monatsgebühr in Rechnung.",
+    "billing": "Erfundene Honorare, ohne USt. Die Abrechnung der Kanzlei stellt jedem Mandanten dieses Monatshonorar in Rechnung.",
     "perClient": "Pro Mandant",
     "since": "Mandant seit {{start}} · dieses Paket seit {{since}}",
     "starts": "Beginnt am {{start}}",
@@ -349,15 +349,15 @@
     "base": "Basispaket",
     "addons": "Zusatzleistungen",
     "from": "Gültig ab",
-    "fxFee": "Monatsgebühr: {{before}} → {{after}}",
+    "fxFee": "Monatshonorar: {{before}} → {{after}}",
     "fxGain": "Die Mandantenansicht zeigt {{module}}",
     "fxLose": "Die Mandantenansicht zeigt {{module}} nicht mehr",
-    "simulated": "Simuliert: nichts geht an den Mandanten und keine Rechnung wird erstellt; die Änderung wird im System-Protokoll vermerkt.",
+    "simulated": "Simuliert: Nichts geht an den Mandanten und keine Rechnung wird erstellt; die Änderung wird im System-Protokoll vermerkt.",
     "saved": "Paket von {{client}} ab {{date}} geändert und im System-Protokoll vermerkt.",
     "savedLater": "Paket von {{client}} ändert sich am {{date}}; bis dahin gilt das bisherige.",
     "errDate": "Datum nicht angenommen: Sie haben „{{got}}“ eingegeben; erwartet wird ein Datum wie 2026-12-01.",
     "errBefore": "Datum nicht angenommen: Sie haben {{got}} eingegeben; erwartet wird {{min}} oder später, der Beginn des Mandats.",
-    "errSame": "Nicht gespeichert: am {{got}} hat der Mandant bereits dieses Paket; erwartet wird ein anderes Basispaket oder eine andere Zusatzleistung.",
+    "errSame": "Nicht gespeichert: Am {{got}} hat der Mandant bereits dieses Paket; erwartet wird ein anderes Basispaket oder eine andere Zusatzleistung.",
     "denied": "Nur der Super-Administrator und die Partner ändern Pakete. Sie sind angemeldet als {{role}}.",
     "fromShort": "ab {{date}}"
   },
@@ -407,11 +407,11 @@
     "save": "Markenauftritt speichern",
     "discard": "Änderungen verwerfen",
     "reset": "Auf Standard zurücksetzen",
-    "saved": "Markenauftritt gespeichert: Startseite, Mandantenansicht und Erinnerungs-E-Mails zeigen ihn jetzt. Im System-Prüfprotokoll vermerkt.",
-    "resetDone": "Markenauftritt auf den Standard ({{name}}) zurückgesetzt. Im System-Prüfprotokoll vermerkt.",
-    "noChange": "Nichts geändert: der Markenauftritt entspricht dem gespeicherten.",
-    "fix": "Nicht gespeichert: bitte zuerst die markierten Felder korrigieren (zu korrigieren: {{count}}).",
-    "simulated": "Simuliert: die eigene Adresse wird nur als Text angezeigt; es wird keine Domain und kein E-Mail-Absender eingerichtet und nichts versendet.",
+    "saved": "Markenauftritt gespeichert: Startseite, Mandantenansicht und Erinnerungs-E-Mails zeigen ihn jetzt. Im System-Protokoll vermerkt.",
+    "resetDone": "Markenauftritt auf den Standard ({{name}}) zurückgesetzt. Im System-Protokoll vermerkt.",
+    "noChange": "Nichts geändert: Der Markenauftritt entspricht dem gespeicherten.",
+    "fix": "Nicht gespeichert: Bitte zuerst die markierten Felder korrigieren (zu korrigieren: {{count}}).",
+    "simulated": "Simuliert: Die eigene Adresse wird nur als Text angezeigt; es wird keine Domain und kein E-Mail-Absender eingerichtet und nichts versendet.",
     "preview": {
       "title": "Live-Vorschau",
       "lead": "Die Vorschau zeigt Ihre Änderungen sofort; Mandanten sehen sie nach dem Speichern.",
@@ -456,6 +456,6 @@
     "saidOff": "SEF-Ausfall beendet. Eingereihte Rechnungen können im SEF-Bildschirm gesendet werden.",
     "queuedLine": "eingereiht, solange SEF ausfällt",
     "sentLine_one": "{{count}} eingereihte Rechnung in {{batches}} Stapel gesendet",
-    "sentLine_other": "{{count}} eingereihte Rechnungen in {{batches}} Stapeln gesendet"
+    "sentLine_other": "{{count}} eingereihte Rechnungen gesendet, Stapel: {{batches}}"
   }
 }

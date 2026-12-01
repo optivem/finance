@@ -1,8 +1,8 @@
 {
-  "appName": "Bankabstimmung",
+  "appName": "Bankabgleich",
   "s0Title": "Kontoauszüge je Mandant",
-  "s0Lead": "Die Kanzlei führt die Bücher für mehrere Mandanten. Jeden Morgen treffen Kontoauszüge ein, und jeder hat eine Frist: Er muss vor dem Monatsabschluss und der USt-Voranmeldung abgestimmt sein.",
-  "clientsTitle": "Abzustimmende Kontoauszüge, 27. Nov. 2026",
+  "s0Lead": "Die Kanzlei führt die Bücher für mehrere Mandanten. Jeden Morgen treffen Kontoauszüge ein, und jeder hat eine Frist: Er muss vor dem Monatsabschluss und der USt-Voranmeldung abgeglichen sein.",
+  "clientsTitle": "Abzugleichende Kontoauszüge, 27. Nov. 2026",
   "kStatements": "Kontoauszüge",
   "kOpen": "Zu prüfende Posten",
   "kDue": "Nächste Frist",
@@ -25,8 +25,8 @@
   "beforeShow": "So läuft es heute (Excel)",
   "beforeHide": "Excel-Ansicht ausblenden",
   "beforeTitle": "Vorher: eine Excel-Tabelle mit manuellen Häkchen",
-  "beforeLead": "Kontoauszug Nr. 214 in Excel. Der Buchhalter vergleicht Zahlungen Zeile für Zeile mit den offenen Posten und hakt sie ab.",
-  "beforeTime": "Von Hand: rund 2 h 48 min pro Kontoauszug (42 Transaktionen × 4 min), pro Mandant, jeden Tag.",
+  "beforeLead": "Kontoauszug Nr. 214 in Excel. Die Buchhaltung vergleicht Zahlungen Zeile für Zeile mit den offenen Posten und hakt sie ab.",
+  "beforeTime": "Von Hand: rund 2 Std. 48 Min. pro Kontoauszug (42 Transaktionen × 4 Min.), pro Mandant, jeden Tag.",
   "shCols": [
     "Datum",
     "Zahler",
@@ -71,7 +71,7 @@
   "erpBadge": "ERP",
   "erpTitle": "Offene Kundenposten",
   "erpMeta": "Export 27. Nov. 2026 · 58 Posten · SAP-Format",
-  "runBtn": "Abstimmung starten →",
+  "runBtn": "Abgleich starten →",
   "s2Title": "3. Automatische Zuordnungen",
   "s2Lead": "Eindeutige Fälle werden regelbasiert zugeordnet, ohne KI. Regeln sind vorhersehbar und leicht zu prüfen.",
   "rulesTitle": "Zuordnungsregeln",
@@ -79,13 +79,13 @@
   "rule2": "Gleicher Kunde (Steuernummer), gleicher Betrag, einzige offene Rechnung in dieser Höhe",
   "rule3": "Bankzinsen und -gebühren gehen auf vordefinierte Hauptbuchkonten",
   "shownOf": "{{a}} von {{b}} Zuordnungen angezeigt.",
-  "s3Title": "4. KI-Vorschläge — ein Mensch entscheidet",
+  "s3Title": "4. KI-Vorschläge: ein Mensch entscheidet",
   "s3Lead": "Bei unklaren Fällen schlägt die KI eine Zuordnung vor und nennt Begründung und Konfidenz. Ohne Freigabe wird nichts gebucht.",
   "guard": "Die KI schlägt nur vor. Jede Entscheidung wird protokolliert: wer, wann und warum.",
   "s4Title": "5. Manuelle Bearbeitung",
-  "s4Lead": "Was weder Regeln noch KI zuverlässig klären können, geht an einen Buchhalter, mit dem gesamten Kontext an einer Stelle.",
+  "s4Lead": "Was weder Regeln noch KI zuverlässig klären können, geht an die Buchhaltung, mit dem gesamten Kontext an einer Stelle.",
   "s5Title": "6. Ergebnis",
-  "s5Lead": "Wir messen die Wirkung: wie viel automatisch erledigt wurde, wie viel Zeit gespart wurde und welche Fehler gefunden wurden.",
+  "s5Lead": "Wir messen die Wirkung: wie viel automatisch erledigt wurde, wie viel Zeit eingespart wurde und welche Fehler gefunden wurden.",
   "kTx": "Transaktionen",
   "kAuto": "Automatisch",
   "kAi": "KI-Vorschläge",
@@ -93,7 +93,7 @@
   "kManual": "Manuell",
   "timeTitle": "Zeit pro Kontoauszug",
   "timeManual": "Manuell",
-  "timeNote": "Schätzung: ca. 4 min pro manuell zugeordnetem Posten, ca. 2 min pro geprüftem Vorschlag.",
+  "timeNote": "Schätzung: ca. 4 Min. pro manuell zugeordnetem Posten, ca. 2 Min. pro geprüftem Vorschlag.",
   "caughtTitle": "Gefundene Fehler",
   "cols": {
     "date": "Datum",
@@ -109,11 +109,11 @@
     "reason": "Begründung",
     "owner": "Zuständig"
   },
-  "perMonth": "≈ {{h}} h pro Monat",
+  "perMonth": "≈ {{h}} Std. pro Monat",
   "need": {
     "title": "Vom Bedarf zur Anforderung",
     "needLabel": "Fachlicher Bedarf",
-    "need": "Jeden Morgen muss die Kanzlei den Kontoauszug jedes Mandanten mit den offenen ERP-Posten abstimmen, vor dem Monatsabschluss und der USt-Voranmeldung, ohne stundenlanges manuelles Abhaken in Excel.",
+    "need": "Jeden Morgen muss die Kanzlei den Kontoauszug jedes Mandanten mit den offenen ERP-Posten abgleichen, vor dem Monatsabschluss und der USt-Voranmeldung, ohne stundenlanges manuelles Abhaken in Excel.",
     "storiesLabel": "User Stories und Akzeptanzkriterien",
     "gL": "Gegeben",
     "wL": "Wenn",
@@ -122,7 +122,7 @@
       {
         "s": "Als Buchhalter möchte ich, dass eindeutige Fälle automatisch zugeordnet werden, damit ich nur die Ausnahmen prüfe.",
         "g": "der Kontoauszug eine Zahlung mit exakter Referenz und dem Betrag einer offenen Rechnung enthält",
-        "w": "ich die Abstimmung starte",
+        "w": "ich den Abgleich starte",
         "t": "die Zahlung regelbasiert zugeordnet und mit der Regelnummer angezeigt wird"
       },
       {
@@ -140,7 +140,7 @@
       {
         "s": "Als Controller möchte ich sehen, welche Posten in die manuelle Bearbeitung gehen und wer dafür zuständig ist, damit die Frist eingehalten wird.",
         "g": "die KI einen Posten nicht zuverlässig klären kann",
-        "w": "die Abstimmung abgeschlossen ist",
+        "w": "der Abgleich abgeschlossen ist",
         "t": "der Posten mit Begründung und Zuständigem auf der manuellen Liste steht"
       },
       {
@@ -169,31 +169,31 @@
       "type": "Typ",
       "example": "Beispiel"
     },
-    "excel": "Ersetzt die Excel-Tabelle \"Kontoauszug 214 – Häkchen\", Spalten A–F: Datum, Zahler, Betrag, Rechnung, Abgehakt, Notiz."
+    "excel": "Ersetzt die Excel-Tabelle „Kontoauszug 214 – Häkchen“, Spalten A–F: Datum, Zahler, Betrag, Rechnung, Abgehakt, Notiz."
   },
   "ai": {
     "title": "So wird die KI eingerichtet und getestet",
     "promptLabel": "Die Anweisung, die der KI-Schritt erhält (Prompt)",
-    "prompt": "Du hilfst einem Buchhalter, Bankzahlungen offenen Kundenrechnungen zuzuordnen. Du erhältst eine Zahlung (Betrag, Datum, Referenz, Verwendungszweck) und die offenen Posten dieses Kunden. Schlage höchstens eine Zuordnung vor; sie kann einen Teil einer Rechnung oder mehrere Rechnungen abdecken. Nenne die Begründung in einem Satz und eine Konfidenz von 0 bis 100. Wenn du dir nicht sicher bist, sage es und senke die Konfidenz. Erfinde niemals Rechnungen. Buche niemals etwas: Ein Mensch entscheidet.",
+    "prompt": "Sie unterstützen die Buchhaltung dabei, Bankzahlungen offenen Kundenrechnungen zuzuordnen. Sie erhalten eine Zahlung (Betrag, Datum, Referenz, Verwendungszweck) und die offenen Posten dieses Kunden. Schlagen Sie höchstens eine Zuordnung vor; sie kann einen Teil einer Rechnung oder mehrere Rechnungen abdecken. Nennen Sie die Begründung in einem Satz und eine Konfidenz von 0 bis 100. Wenn Sie sich nicht sicher sind, sagen Sie es und senken Sie die Konfidenz. Erfinden Sie niemals Rechnungen. Buchen Sie niemals etwas: Ein Mensch entscheidet.",
     "testBadge": "Vor dem Go-live getestet (kein Live-Modell)",
     "testTitle": "Testdatensatz",
-    "testNote": "600 erfundene historische Fälle wurden mit der Entscheidung des Buchhalters verglichen.",
+    "testNote": "600 erfundene historische Fälle wurden mit der Entscheidung der Buchhaltung verglichen.",
     "kCases": "Fälle",
     "kAcc": "Genauigkeit",
     "kCorrect": "Korrekt",
     "kFp": "Falsch positiv",
     "kFn": "Falsch negativ",
-    "fpNote": "Falsch positiv: Die KI schlug eine Zuordnung vor, die der Buchhalter abgelehnt hat.",
-    "fnNote": "Falsch negativ: Die KI hat eine Zuordnung übersehen, die der Buchhalter gefunden hat.",
+    "fpNote": "Falsch positiv: Die KI schlug eine Zuordnung vor, die die Buchhaltung abgelehnt hat.",
+    "fnNote": "Falsch negativ: Die KI hat eine Zuordnung übersehen, die die Buchhaltung gefunden hat.",
     "thr": "Konfidenzschwelle: Unter {t} % wird ein Posten markiert und zur sorgfältigen Prüfung an einen Menschen weitergeleitet."
   },
   "sol": {
     "title": "Lösungssteckbrief",
-    "name": "Bankabstimmung v1.3",
+    "name": "Bankabgleich v1.3",
     "ownerLabel": "Verantwortlich",
     "owner": "Leiter Buchhaltung",
     "processLabel": "Prozess",
-    "process": "Tägliche Abstimmung der Kontoauszüge mit offenen Kundenposten",
+    "process": "Täglicher Abgleich der Kontoauszüge mit offenen Kundenposten",
     "partsLabel": "Inhalt",
     "parts": "3 Zuordnungsregeln und ein KI-Schritt mit menschlicher Freigabe",
     "versionLabel": "Version",
@@ -234,18 +234,18 @@
   },
   "impact": {
     "title": "Wirkung seit dem Go-live",
-    "period": "Jun–Nov 2026, drei Mandanten zusammen (erfundene Daten)",
+    "period": "Juni–Nov. 2026, drei Mandanten zusammen (erfundene Daten)",
     "months": [
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Okt",
-      "Nov"
+      "Juni",
+      "Juli",
+      "Aug.",
+      "Sep.",
+      "Okt.",
+      "Nov."
     ],
     "m": {
       "hours": "Eingesparte Stunden pro Monat",
-      "err": "Quote manueller Fehler",
+      "err": "Fehlerquote bei manueller Bearbeitung",
       "auto": "Automatisierter Anteil",
       "ovr": "Übersteuerungsquote (ein Mensch lehnt die KI ab)"
     },
@@ -283,7 +283,7 @@
       },
       {
         "t": "Import prüfen",
-        "d": "Vergleichen Sie den Kontoauszug mit den offenen ERP-Posten und starten Sie dann die Abstimmung."
+        "d": "Vergleichen Sie den Kontoauszug mit den offenen ERP-Posten und starten Sie dann den Abgleich."
       },
       {
         "t": "Automatische Zuordnungen prüfen",
@@ -299,7 +299,7 @@
       },
       {
         "t": "Ergebnis prüfen und exportieren",
-        "d": "Sehen Sie die gesparte Zeit und das Entscheidungsprotokoll und exportieren Sie die CSV-Datei."
+        "d": "Sehen Sie die eingesparte Zeit und das Entscheidungsprotokoll und exportieren Sie die CSV-Datei."
       }
     ],
     "cheat": [
@@ -350,11 +350,11 @@
       },
       "a4": {
         "kind": "Rechnungsnummer im Verwendungszweck",
-        "reason": "Die Referenz ist leer, aber der Verwendungszweck lautet \"payment for inv. 0688\". Der Betrag stimmt."
+        "reason": "Die Referenz ist leer, aber der Verwendungszweck lautet „payment for inv. 0688“. Der Betrag stimmt."
       },
       "a5": {
         "kind": "Bankgebühr abgezogen",
-        "reason": "Auslandszahlung von EUR 2.480,00 für eine Rechnung über EUR 2.500,00. Die Differenz von 20 EUR entspricht einer ausländischen Bankgebühr."
+        "reason": "Auslandszahlung von 2.480,00 EUR für eine Rechnung über 2.500,00 EUR. Die Differenz von 20 EUR entspricht einer ausländischen Bankgebühr."
       },
       "a6": {
         "kind": "Abweichender Zahler",
@@ -366,7 +366,7 @@
       },
       "a8": {
         "kind": "Falscher Betrag?",
-        "reason": "Die Referenz ist korrekt, aber es wurden 45.000 statt 54.000 gezahlt (vertauschte Ziffern). Niedrige Konfidenz — mit dem Kunden klären."
+        "reason": "Die Referenz ist korrekt, aber es wurden 45.000 statt 54.000 gezahlt (vertauschte Ziffern). Niedrige Konfidenz: mit dem Kunden klären."
       }
     },
     "sample": {
@@ -404,7 +404,7 @@
       "Wochenbericht an das Controlling"
     ],
     "rai": [
-      "Die KI bucht nicht — sie schlägt nur vor, ein Mensch gibt frei",
+      "Die KI bucht nicht: Sie schlägt nur vor, ein Mensch gibt frei",
       "Nur die für die Zuordnung nötigen Felder werden an die KI gesendet (Betrag, Datum, Referenz, Verwendungszweck)",
       "Jeder Vorschlag hat eine Begründung und eine Konfidenz und ist daher leicht zu prüfen",
       "Vorschläge mit niedriger Konfidenz werden markiert",

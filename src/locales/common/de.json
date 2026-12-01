@@ -26,10 +26,10 @@
   },
   "modules": {
     "supplier-invoices": "Eingangsrechnungen",
-    "bank-reconciliation": "Bankabstimmung",
+    "bank-reconciliation": "Bankabgleich",
     "payment-reminders": "Zahlungserinnerungen",
     "expense-checks": "Reisekostenabrechnungen",
-    "vat-readiness": "USt-Bereitschaft",
+    "vat-readiness": "USt-Voranmeldung",
     "month-end-close": "Monatsabschluss-Tracker",
     "journal-entry-testing": "Prüfung von Buchungssätzen",
     "roles": "Rollen und Freigabelimits",
@@ -46,7 +46,7 @@
     "financial-statements": "Finanzberichte",
     "document-intake": "Belegeingang",
     "payroll": "Lohnabrechnung",
-    "connectors": "Verbindungen",
+    "connectors": "Schnittstellen",
     "group-reporting": "Konzernreporting",
     "firm-billing": "Zeit und Abrechnung der Kanzlei",
     "erp-posting": "Buchen im ERP des Mandanten",
@@ -77,7 +77,8 @@
   },
   "strip": {
     "title": "Mandantenarbeit in diesem Monat",
-    "lead": "Status, Stunden gegenüber Budget und Verantwortliche pro Mandant.",
+    "lead": "Status, Stunden im Vergleich zum Budget und Verantwortliche je Mandant."
+,
     "st": {
       "prog": "In Bearbeitung",
       "review": "In Prüfung",
@@ -122,7 +123,7 @@
     "clearSelection": "Auswahl aufheben",
     "total": "Summe",
     "decided": "{{confirmed}} bestätigt, {{rejected}} abgelehnt",
-    "nothingHere": "In dieser Ansicht ist nichts."
+    "nothingHere": "In dieser Ansicht gibt es keine Einträge."
   },
   "insight": {
     "ai": "KI-Entwurf",
@@ -136,11 +137,11 @@
     "editLabel": "Satz bearbeiten",
     "logTitle": "Prüfprotokoll",
     "logEmpty": "Noch nichts bestätigt.",
-    "logC": "Von der KI entworfen, vom Buchhalter bestätigt",
-    "logE": "Von der KI entworfen, vom Buchhalter bearbeitet",
+    "logC": "Von der KI entworfen, von der Buchhaltung bestätigt",
+    "logE": "Von der KI entworfen, von der Buchhaltung bearbeitet",
     "date": "28. Nov.",
     "title": "Erkenntnisse in verständlicher Sprache",
-    "note": "Für diese Demo vorab geschrieben, nicht generiert. Ein Buchhalter bestätigt oder bearbeitet jede Zeile, bevor sie verwendet wird."
+    "note": "Für diese Demo vorab geschrieben, nicht generiert. Die Buchhaltung bestätigt oder bearbeitet jede Zeile, bevor sie verwendet wird."
   },
   "kpi": {
     "clients": "Mandanten",
@@ -239,7 +240,7 @@
     "amount": "Betrag",
     "by": "Geändert von",
     "byKey": {
-      "checked": "Vom Konnektor importiert, geprüft von {{who}}",
+      "checked": "Über die Schnittstelle importiert, geprüft von {{who}}",
       "posted": "Gebucht von {{who}}",
       "issuedUs": "Vom Mandanten über SEF ausgestellt",
       "issuedSupplier": "Vom Lieferanten über SEF ausgestellt",
@@ -282,7 +283,7 @@
       "sef": "SEF",
       "group": "Konzernkontenplan"
     },
-    "missing": "Unser {{type}} [1] bei [3] hat keinen Wert für [2].",
+    "missing": "Für {{type}} [1] fehlt bei [3] ein Wert für [2].",
     "expAny": "Ein Code aus [1]",
     "fix": "Im Zuordnungs-Hub zuordnen",
     "blocked": "Das Erzeugen ist gesperrt, bis jedes Feld zugeordnet ist."
@@ -316,10 +317,10 @@
   "attention": {
     "title": "Braucht Aufmerksamkeit",
     "bank": "Bankzeilen, die auf eine Zuordnungsentscheidung warten",
-    "invoices": "Lieferantenrechnungen, die auf eine Entscheidung warten",
-    "comments": "CFO-Abweichungskommentare zu prüfen",
-    "journal": "Buchungs-Hinweise zu entscheiden",
-    "badge": "{{n}} warten auf eine Entscheidung",
+    "invoices": "Eingangsrechnungen, die auf eine Entscheidung warten",
+    "comments": "Abweichungskommentare für den CFO, noch zu prüfen",
+    "journal": "Auffällige Buchungen, noch zu entscheiden",
+    "badge": "Offene Entscheidungen: {{n}}",
     "clear": "Im Moment wartet nichts auf eine Entscheidung."
   },
   "match": {
@@ -356,20 +357,20 @@
         "text": "Lieferanten-E-Rechnungen kommen aus SEF, mit einem Countdown bis zur Frist für Annahme oder Ablehnung. Die KI prüft sie gegen Bestellung und Wareneingang; Ana entscheidet."
       },
       "bank": {
-        "title": "Bankabstimmung, Zeile für Zeile",
+        "title": "Bankabgleich, Zeile für Zeile",
         "text": "Jede Bankzeile steht neben der Buchung, die die KI vorschlägt, mit Begründung und Konfidenz. Ein Mensch bestätigt oder verwirft jede Zuordnung."
       },
       "supplier": {
         "title": "Prüfungen, die sich selbst erklären",
-        "text": "Fällt eine Rechnung durch eine Prüfung, zeigt die Meldung den gesehenen Wert, den erwarteten, den Grund, die Herkunft des Werts und die Lösung. Nie nur \"ungültig\"."
+        "text": "Fällt eine Rechnung durch eine Prüfung, zeigt die Meldung den gesehenen Wert, den erwarteten, den Grund, die Herkunft des Werts und die Lösung. Nie nur „ungültig“."
       },
       "reminders": {
         "title": "Wer schuldet was, und wie lange schon?",
-        "text": "Offene Kundenrechnungen nach Alter. Für die überfälligen wird eine Mahnung entworfen; ein Mensch prüft sie, bevor sie rausgeht (simuliert)."
+        "text": "Offene Ausgangsrechnungen nach Alter. Für überfällige entwirft die KI eine Mahnung; ein Mensch prüft sie, bevor sie versendet wird (simuliert)."
       },
       "close": {
         "title": "Monatsabschluss für jeden Mandanten",
-        "text": "Marko, der Prüfer, sieht die Abschluss-Checkliste jedes Mandanten, die Blocker und den prognostizierten Abschlusstag gegenüber dem Ziel."
+        "text": "Marko, der Prüfer, sieht die Abschluss-Checkliste jedes Mandanten, die Blocker und den voraussichtlichen Abschlusstag im Vergleich zum Zieltag."
       },
       "statements": {
         "title": "Woher kommt diese Zahl?",
@@ -380,12 +381,12 @@
         "text": "Jetzt als Jelena, CFO eines Mandanten: Das Portal im Design der Kanzlei zeigt nur ihr Unternehmen: was fehlt, Fragen der Buchhaltung und ihre Zahlen."
       },
       "admin": {
-        "title": "Zustand der Anbindungen und der SEF-Ausfall-Schalter",
-        "text": "Als Administrator: der Zustand jeder Verbindung zu ERP-Systemen, Banken und SEF. Schalten Sie den simulierten SEF-Ausfall ein, um zu zeigen, wie ausgehende Rechnungen gesammelt und später gesendet werden."
+        "title": "Zustand der Schnittstellen und SEF-Ausfallschalter",
+        "text": "Als Administrator: der Zustand jeder Schnittstelle zu ERP-Systemen, Banken und SEF. Schalten Sie den simulierten SEF-Ausfall ein, um zu zeigen, wie ausgehende Rechnungen gesammelt und später gesendet werden."
       },
       "timeSaved": {
-        "title": "Gesparte Zeit",
-        "text": "Die Stunden, die die Kanzlei pro Monat spart, und ihr Wert, aus Mengen, die Sie ändern können. Das ist die Geschichte: Die KI macht die Routine, Menschen entscheiden."
+        "title": "Eingesparte Zeit",
+        "text": "Die Stunden, die die Kanzlei pro Monat spart, und ihr Wert, aus Mengen, die Sie ändern können. Das ist die Geschichte: Die KI erledigt die Routine, Menschen entscheiden."
       }
     }
   }
