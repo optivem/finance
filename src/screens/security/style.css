@@ -1,0 +1,21 @@
+/* Security and data (#107). Phone first, tokens only. */
+.sec h1 { overflow-wrap: anywhere; }
+.sec h2 { font-size: 17px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+.sec-glyph { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--t-primary-subtle); color: var(--t-primary); font-size: 16px; }
+.sec-mark { margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--t-primary); border-radius: var(--t-radius-card); background: var(--t-primary-subtle); }
+.sec-mark p { margin: 4px 0 0; }
+.sec-tag { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--t-primary); }
+.sec-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.sec-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); color: var(--t-primary); font-weight: 600; text-decoration: none; background: var(--t-surface); }
+.sec-card { margin: 0 0 16px; scroll-margin-top: 72px; overflow-wrap: anywhere; }
+.sec-intro { margin: 0 0 8px; color: var(--t-muted); }
+.sec-points { margin: 0 0 8px; padding-left: 20px; }
+.sec-points li { margin: 6px 0; }
+.sec-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; }
+.sec-links a { color: var(--t-primary); font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }
+.sec-vault { display: grid; gap: 6px; margin: 8px 0; max-width: 420px; }
+.sec-vrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+.sec-chip { display: inline-flex; gap: 6px; font-weight: 600; font-size: 13px; }
+.sec-chip.set { color: var(--t-success); }
+.sec-chip.missing { color: var(--t-warn); }
+.sec-disclaimer { margin: 8px 0 0; padding: 10px 12px; border-left: 4px solid var(--t-warn); background: var(--t-surface); font-weight: 600; }

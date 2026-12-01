@@ -139,6 +139,11 @@
         "does": "Von der Kanzlei vorbereitete Buchungen (Abgrenzungen, Korrekturen, Lohn, Abschreibungen) werden von einer zweiten Person freigegeben und im eigenen SAP, NAV / Business Central, Odoo, Pantheon oder SAP Business One des Mandanten gebucht, mit der zurückgegebenen Belegnummer.",
         "ai": "Schlägt vor, welcher Kostenstelle des Mandanten eine dort unbekannte Kostenstelle von uns zugeordnet wird, mit Begründung und Konfidenz.",
         "gain": "Kein Abtippen von Buchungen im System des Mandanten, und eine abgelehnte Buchung (geschlossene Periode, unbekannte Kostenstelle) kommt mit einer Korrektur zurück statt mit einer E-Mail-Kette."
+      },
+      "security": {
+        "does": "Erklärt, wo die Daten liegen, wer was sieht, wie Änderungen protokolliert werden, wie KI kontrolliert wird und wie DSGVO und serbisches Recht erfüllt werden.",
+        "ai": "Keine: eine einfache Beschreibung, wie das Produkt konzipiert ist.",
+        "gain": "Die Antworten auf die Fragen, die Finanzkäufer zuerst stellen, auf einer Seite."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -539,6 +544,21 @@
       "value": [
         "Von Hand werden Buchungen in jedes Mandantensystem abgetippt, und eine abgelehnte Buchung fällt Tage später auf. Hier trägt jede Buchung ihre Belegnummer oder ihren Grund.",
         "Mandanten nur mit Excel erhalten stattdessen eine Buchungsdatei; nichts wird ohne Freigabe gebucht."
+      ]
+    },
+    "security": {
+      "title": "Sicherheit und Daten",
+      "what": [
+        "Wie das Produkt Daten schützen soll: wo sie liegen, wer was sieht, wie jede Änderung protokolliert wird und wie Zugangsdaten im Tresor liegen.",
+        "Das ist wichtig, weil Finanzdaten sensibel sind und Käufer danach fragen, bevor sie nach Funktionen fragen."
+      ],
+      "auto": [
+        "Software: verschlüsselt Daten, setzt die Rollen durch, protokolliert jede Änderung und hält Geheimnisse im Tresor.",
+        "Person: Der Inhaber entscheidet, wer welche Rolle erhält. Die KI schlägt nur vor; ein Mensch gibt frei."
+      ],
+      "value": [
+        "Die Demo selbst hält ihre Daten in Ihrem Browser; diese Seite beschreibt das Konzept des echten Produkts.",
+        "Allgemein verständliche Zusammenfassung zu DSGVO und serbischem Recht, keine Rechtsberatung."
       ]
     }
   },

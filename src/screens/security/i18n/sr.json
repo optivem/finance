@@ -1,0 +1,85 @@
+{
+  "title": "Bezbednost i podaci",
+  "lead": "Pitanja koja finansijski timovi postavljaju prva: gde su podaci, ko šta vidi, kako se prati svaka izmena, kako se veštačka inteligencija drži pod kontrolom i kako se poštuju pravila o zaštiti podataka.",
+  "markTag": "Kako je proizvod osmišljen",
+  "mark": "Ova stranica opisuje kako je osmišljen pravi proizvod. Ne opisuje šta radi ova demonstracija: demonstracija nema server, pravu prijavu ni prave veze. Sve što unesete ostaje u ovom pregledaču i ništa se nigde ne šalje.",
+  "tocLabel": "Na ovoj stranici",
+  "data": {
+    "title": "Gde su podaci",
+    "intro": "U proizvodu su podaci svake kancelarije odvojeni od podataka svih ostalih.",
+    "points": [
+      "Čuvaju se u centru podataka u EU, u regionu koji kancelarija izabere. Ne napuštaju taj region.",
+      "Šifrovani su u prenosu (TLS) između Vašeg pregledača, aplikacije i povezanih sistema, kao i na disku.",
+      "Rezervna kopija se pravi svaki dan. Kopije su šifrovane, čuvaju se na drugoj lokaciji i svakog kvartala se probno vraćaju.",
+      "Klijenti su odvojeni i unutar kancelarije: svako vidi samo klijente koji su mu dodeljeni."
+    ]
+  },
+  "access": {
+    "title": "Ko šta sme da vidi i radi",
+    "intro": "Pristup sledi ulogu pri prijavi i niko nema više prava nego što posao zahteva.",
+    "points": [
+      "Svako se prijavljuje sa ulogom: vlasnik, računovođa, odobravalac, savetnik samo za čitanje ili korisnik samog klijenta.",
+      "Stranica uloga pokazuje ko sme da unosi, odobrava ili izvozi šta, sa limitom odobravanja po plaćanju.",
+      "Super administrator upravlja korisnicima i dozvolama na administratorskoj stranici. Izmene prava važe odmah i beleže se.",
+      "Korisnici klijenata vide samo stranice sopstvene firme."
+    ]
+  },
+  "vault": {
+    "title": "Pristupni podaci ostaju u sefu",
+    "intro": "Lozinke, tokeni i ključevi za banke, ERP i poreske portale nikada se ne unose na ekranu i nikada se ne prikazuju.",
+    "points": [
+      "Tajne se čuvaju šifrovane u sefu kancelarije. Ekran samo prikazuje da li je tajna postavljena ili nedostaje i kada ističe.",
+      "Obnavljanjem pristupa nova tajna ide pravo u sef, a stara se povlači.",
+      "Niko, pa ni administratori kancelarije, ne može da pročita tajnu nazad."
+    ],
+    "exampleLabel": "Primer statusa sefa",
+    "sys": {
+      "erp": "Pristup ERP-u (primer)",
+      "bank": "Pristup banci (primer)",
+      "payroll": "Pristup obračunu zarada (primer)"
+    },
+    "set": "postavljeno",
+    "missing": "nedostaje",
+    "exampleNote": "Izmišljeni primeri statusa koji prikazuje ekran Veze."
+  },
+  "audit": {
+    "title": "Dnevnik izmena",
+    "intro": "Svaka izmena se beleži: ko, šta, kada i zašto.",
+    "points": [
+      "Svaki unos beleži osobu ili AI asistenta, radnju, vrednosti pre i posle, vreme i razlog.",
+      "Odobrenja, odbijeni pokušaji, izmene prava i izmene veza se beleže.",
+      "Unosi se ne mogu menjati ni brisati, samo dodavati. Revizori mogu da izvezu dnevnik."
+    ]
+  },
+  "ai": {
+    "title": "Odgovorna veštačka inteligencija",
+    "intro": "Veštačka inteligencija predlaže, čovek odobrava.",
+    "points": [
+      "AI asistent nema pravo odobravanja. Predlaže knjiženja, uparivanja i upozorenja, svaki sa razlogom i nivoom pouzdanosti.",
+      "Osoba sa odgovarajućom ulogom prihvata, menja ili odbija svaki predlog. Iznad limita mora da odobri i druga osoba.",
+      "AI vidi samo dokumenta i polja klijenta na kome se radi, nikada podatke drugih klijenata ni sačuvane tajne.",
+      "Podaci poslati AI modelu ne koriste se za njegovo učenje.",
+      "Svaki predlog i svaka odluka se beleže, pa se rezultat uvek može objasniti."
+    ],
+    "note": "AI nikada sam ne knjiži, ne plaća i ne podnosi prijave. Konačnu odluku uvek donosi čovek."
+  },
+  "privacy": {
+    "title": "Zaštita podataka: GDPR i srpski zakon",
+    "intro": "Pojednostavljen pregled onoga što proizvod treba da radi. Dva zakona traže slične stvari.",
+    "points": [
+      "Primenjuju se: Opšta uredba EU o zaštiti podataka (GDPR) i srpski Zakon o zaštiti podataka o ličnosti. Srpski zakon je veoma blizak GDPR-u.",
+      "Kancelarija je obično obrađivač podataka svojih klijenata i sa svakim klijentom zaključuje ugovor o obradi podataka.",
+      "Prikupljaju se samo podaci potrebni za računovodstveni posao, i samo za tu svrhu.",
+      "Čuvanje: dokumentacija se čuva onoliko koliko zakon propisuje za računovodstvene isprave. Posle toga se briše ili anonimizuje.",
+      "Pravo na izvoz: klijent na zahtev može da dobije sve svoje podatke u standardnom formatu (CSV ili PDF).",
+      "Ostala prava: pristup, ispravka i, gde zakon dozvoljava, brisanje. Povrede podataka prijavljuju se nadzornom organu u roku od 72 sata."
+    ],
+    "disclaimer": "Ovo je pojednostavljen pregled, a ne pravni savet. Za sopstvene obaveze obratite se advokatu ili licu za zaštitu podataka."
+  },
+  "links": {
+    "roles": "Otvorite Uloge i limite odobravanja",
+    "admin": "Otvorite administratorsku stranicu (korisnici i dozvole)",
+    "connectors": "Otvorite Veze"
+  },
+  "footer": "Valentina Jemuović, Optivem"
+}

@@ -49,7 +49,8 @@
     "connectors": "Verbindungen",
     "group-reporting": "Konzernreporting",
     "firm-billing": "Zeit und Abrechnung der Kanzlei",
-    "erp-posting": "Buchen im ERP des Mandanten"
+    "erp-posting": "Buchen im ERP des Mandanten",
+    "security": "Sicherheit und Daten"
   },
   "clients": {
     "c1": {

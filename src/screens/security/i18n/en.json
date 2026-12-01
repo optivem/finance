@@ -1,0 +1,85 @@
+{
+  "title": "Security and data",
+  "lead": "The questions finance teams ask first: where the data is, who can see what, how every change is traced, how AI is kept under control and how data-protection rules are met.",
+  "markTag": "How the product is designed",
+  "mark": "This page describes how the real product is designed. It is not what this demo does: the demo has no server, no real sign-in and no real connections. Everything you enter stays in this browser, and nothing is sent anywhere.",
+  "tocLabel": "On this page",
+  "data": {
+    "title": "Where the data is",
+    "intro": "In the product, each firm's data is kept apart from every other firm's.",
+    "points": [
+      "Stored in a data centre inside the EU, in the region the firm chooses. It does not leave that region.",
+      "Encrypted in transit (TLS) between your browser, the app and the connected systems, and encrypted at rest on disk.",
+      "Backed up every day. Backups are encrypted, kept in a second location and restored in a test every quarter.",
+      "Clients are separated inside the firm too: a user sees only the clients assigned to them."
+    ]
+  },
+  "access": {
+    "title": "Who can see and do what",
+    "intro": "Access follows the sign-in role, and nobody holds more rights than the work needs.",
+    "points": [
+      "Every person signs in with a role: owner, accountant, approver, read-only advisor, or a client's own user.",
+      "The roles page shows who may enter, approve or export what, with the approval limit per payment.",
+      "The super administrator manages users and permissions on the admin page. Changes to rights take effect at once and are logged.",
+      "Client users see only their own company's pages."
+    ]
+  },
+  "vault": {
+    "title": "Credentials stay in a vault",
+    "intro": "Passwords, tokens and keys for banks, ERP and tax portals are never typed into a screen and never shown.",
+    "points": [
+      "Secrets live in the firm's vault, encrypted. A screen only shows whether one is set or missing, and when it expires.",
+      "Renewing access writes the new secret straight into the vault; the old one is withdrawn.",
+      "Nobody, including the firm's administrators, can read a secret back."
+    ],
+    "exampleLabel": "Example of vault status",
+    "sys": {
+      "erp": "ERP access (example)",
+      "bank": "Bank access (example)",
+      "payroll": "Payroll access (example)"
+    },
+    "set": "set",
+    "missing": "missing",
+    "exampleNote": "Invented examples of the status the Connections screen shows."
+  },
+  "audit": {
+    "title": "Audit log",
+    "intro": "Every change is written down: who, what, when, and why.",
+    "points": [
+      "Each entry records the person or the AI assistant, the action, the before and after values, the time and the reason.",
+      "Approvals, refused attempts, rights changes and connection changes are all logged.",
+      "Entries cannot be edited or deleted, only added to. Auditors can export the log."
+    ]
+  },
+  "ai": {
+    "title": "Responsible AI",
+    "intro": "AI suggests, a person approves.",
+    "points": [
+      "The AI assistant has no approval right. It proposes entries, matches and flags, each with its reason and confidence.",
+      "A person with the right role accepts, edits or rejects every suggestion. Above the limit a second person must also approve.",
+      "The AI sees only the documents and fields of the client being worked on, never other clients' data and never stored secrets.",
+      "Data sent to the AI model is not used to train it.",
+      "Every suggestion and every decision is logged, so the result can always be explained."
+    ],
+    "note": "AI never posts, pays or files by itself. A person always makes the final decision."
+  },
+  "privacy": {
+    "title": "Data protection: GDPR and Serbian law",
+    "intro": "A plain-language summary of what the product is designed to do. The two laws are similar in what they ask for.",
+    "points": [
+      "Applies: the EU General Data Protection Regulation (GDPR) and the Serbian Law on Personal Data Protection (Zakon o zaštiti podataka o ličnosti). Serbia's law follows the GDPR closely.",
+      "The firm is usually the processor of its clients' data and signs a data-processing agreement with each client.",
+      "Only the data needed for the accounting work is collected, and only for that purpose.",
+      "Retention: records are kept for the period the law requires for accounting documents. After that they are deleted or made anonymous.",
+      "Right to export: a client can receive all of its data in a standard format (CSV or PDF) on request.",
+      "Other rights: access, correction and, where the law allows, deletion. Breaches are reported to the supervisory authority within 72 hours."
+    ],
+    "disclaimer": "This is a plain-language summary, not legal advice. Ask your lawyer or data-protection officer about your own duties."
+  },
+  "links": {
+    "roles": "Open Roles and approval limits",
+    "admin": "Open the admin page (Users and Permissions)",
+    "connectors": "Open Connections"
+  },
+  "footer": "Valentina Jemuović, Optivem"
+}

@@ -139,6 +139,11 @@
         "does": "Naloge koje agencija pripremi (razgraničenja, ispravke, zarade, amortizacija) odobrava drugo lice i oni se knjiže u sopstveni ERP klijenta, uz broj dokumenta koji sistem vrati.",
         "ai": "Predlaže na koje troškovno mesto klijenta preslikati naše troškovno mesto koje njegov sistem ne poznaje, sa obrazloženjem i pouzdanošću.",
         "gain": "Nema prekucavanja naloga u sistem klijenta, a odbijeno knjiženje (zatvoren period, nepoznato troškovno mesto) vraća se sa ispravkom umesto sa nizom poruka."
+      },
+      "security": {
+        "does": "Objašnjava gde su podaci, ko šta vidi, kako se beleže izmene, kako se veštačka inteligencija drži pod kontrolom i kako se poštuju GDPR i srpski zakon.",
+        "ai": "Nema: jednostavan opis kako je proizvod osmišljen.",
+        "gain": "Odgovori na pitanja koja kupci u finansijama postavljaju prva, na jednoj stranici."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -539,6 +544,21 @@
       "value": [
         "Ručno se nalozi prekucavaju u sistem svakog klijenta, a odbijeno knjiženje se otkrije danima kasnije. Ovde svaki nalog nosi svoj broj dokumenta ili razlog.",
         "Klijenti koji imaju samo Excel dobijaju datoteku za knjiženje; ništa se ne knjiži bez odobrenja."
+      ]
+    },
+    "security": {
+      "title": "Bezbednost i podaci",
+      "what": [
+        "Kako je proizvod osmišljen da čuva podatke: gde se čuvaju, ko šta vidi, kako se beleži svaka izmena i kako se pristupni podaci čuvaju u sefu.",
+        "Važno je jer su finansijski podaci osetljivi, a kupci o tome pitaju pre nego što pitaju o funkcijama."
+      ],
+      "auto": [
+        "Softver: šifruje podatke, sprovodi uloge, beleži svaku izmenu i čuva tajne u sefu.",
+        "Osoba: vlasnik odlučuje ko dobija koju ulogu. AI samo predlaže, a čovek odobrava."
+      ],
+      "value": [
+        "Sama demonstracija čuva podatke u Vašem pregledaču; ova stranica opisuje dizajn pravog proizvoda.",
+        "Pojednostavljen pregled GDPR-a i srpskog zakona, ne pravni savet."
       ]
     }
   },

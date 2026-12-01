@@ -139,6 +139,11 @@
         "does": "Entries the firm prepares (accruals, corrections, payroll, depreciation) are approved by a second person and posted into the client's own SAP, NAV / Business Central, Odoo, Pantheon or SAP Business One, with the document number it gives back.",
         "ai": "Suggests which of the client's cost centres an unknown one of ours should map to, with its reason and confidence.",
         "gain": "No retyping of entries into the client's system, and a refused posting (closed period, unknown cost centre) comes back with a fix instead of an email thread."
+      },
+      "security": {
+        "does": "Explains where the data is, who sees what, how changes are logged, how AI is kept under control and how GDPR and Serbian law are met.",
+        "ai": "None: a plain description of how the product is designed.",
+        "gain": "The answers to the questions finance buyers ask first, on one page."
       }
     },
     "hWhy": "Why automate",
@@ -539,6 +544,21 @@
       "value": [
         "By hand, entries are retyped into each client's system, and a refused posting is found days later. Here every entry carries its document number or its reason.",
         "Clients with only Excel get a posting file instead; nothing is ever posted without an approval."
+      ]
+    },
+    "security": {
+      "title": "Security and data",
+      "what": [
+        "How the product is designed to keep data safe: where it is stored, who can see what, how every change is logged and how credentials are kept in a vault.",
+        "It matters because finance data is sensitive, and buyers ask about it before they ask about features."
+      ],
+      "auto": [
+        "Software: encrypts data, enforces the roles, logs every change and keeps secrets in a vault.",
+        "Person: the owner decides who gets which role. AI only suggests; a person approves."
+      ],
+      "value": [
+        "The demo itself keeps its data in your browser; this page describes the real product's design.",
+        "Plain-language GDPR and Serbian law summary, not legal advice."
       ]
     }
   },

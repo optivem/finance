@@ -139,6 +139,11 @@
         "does": "Les écritures préparées par le cabinet (régularisations, corrections, paie, amortissements) sont approuvées par une deuxième personne et comptabilisées dans le propre SAP, NAV / Business Central, Odoo, Pantheon ou SAP Business One du client, avec le numéro de pièce renvoyé.",
         "ai": "Suggère à quel centre de coûts du client faire correspondre l'un des nôtres qu'il ne connaît pas, avec son motif et sa confiance.",
         "gain": "Plus de ressaisie des écritures dans le système du client, et une écriture refusée (période clôturée, centre de coûts inconnu) revient avec une correction plutôt qu'un fil d'e-mails."
+      },
+      "security": {
+        "does": "Explique où se trouvent les données, qui voit quoi, comment les modifications sont journalisées, comment l'IA est encadrée et comment le RGPD et le droit serbe sont respectés.",
+        "ai": "Aucune : une description simple de la conception du produit.",
+        "gain": "Les réponses aux questions que posent d'abord les acheteurs financiers, sur une seule page."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -539,6 +544,21 @@
       "value": [
         "À la main, les écritures sont ressaisies dans chaque système client, et un refus se découvre des jours plus tard. Ici, chaque écriture porte son numéro de pièce ou son motif.",
         "Les clients sur Excel reçoivent un fichier d'écritures ; rien n'est comptabilisé sans approbation."
+      ]
+    },
+    "security": {
+      "title": "Sécurité et données",
+      "what": [
+        "Comment le produit est conçu pour protéger les données : où elles sont stockées, qui voit quoi, comment chaque modification est journalisée et comment les identifiants sont gardés dans un coffre-fort.",
+        "C'est important parce que les données financières sont sensibles et que les acheteurs posent ces questions avant celles sur les fonctions."
+      ],
+      "auto": [
+        "Logiciel : chiffre les données, applique les rôles, journalise chaque modification et garde les secrets dans un coffre-fort.",
+        "Personne : le propriétaire décide qui reçoit quel rôle. L'IA ne fait que suggérer ; une personne approuve."
+      ],
+      "value": [
+        "La démo garde elle-même ses données dans votre navigateur ; cette page décrit la conception du produit réel.",
+        "Résumé en langage clair du RGPD et du droit serbe, pas un conseil juridique."
       ]
     }
   },

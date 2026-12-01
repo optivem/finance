@@ -49,7 +49,8 @@
     "connectors": "Connexions",
     "group-reporting": "Reporting de groupe",
     "firm-billing": "Temps et facturation du cabinet",
-    "erp-posting": "Comptabilisation dans l'ERP du client"
+    "erp-posting": "Comptabilisation dans l'ERP du client",
+    "security": "Sécurité et données"
   },
   "clients": {
     "c1": {

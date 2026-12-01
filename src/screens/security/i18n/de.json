@@ -1,0 +1,85 @@
+{
+  "title": "Sicherheit und Daten",
+  "lead": "Die Fragen, die Finanzteams zuerst stellen: Wo liegen die Daten, wer sieht was, wie wird jede Änderung nachvollzogen, wie wird KI kontrolliert und wie werden Datenschutzregeln eingehalten.",
+  "markTag": "So ist das Produkt konzipiert",
+  "mark": "Diese Seite beschreibt, wie das echte Produkt konzipiert ist. Sie zeigt nicht, was diese Demo tut: Die Demo hat keinen Server, keine echte Anmeldung und keine echten Verbindungen. Alles, was Sie eingeben, bleibt in diesem Browser, und nichts wird irgendwohin gesendet.",
+  "tocLabel": "Auf dieser Seite",
+  "data": {
+    "title": "Wo die Daten liegen",
+    "intro": "Im Produkt werden die Daten jeder Kanzlei getrennt von denen aller anderen gehalten.",
+    "points": [
+      "Gespeichert in einem Rechenzentrum in der EU, in der Region, die die Kanzlei wählt. Die Daten verlassen diese Region nicht.",
+      "Verschlüsselt bei der Übertragung (TLS) zwischen Ihrem Browser, der App und den angebundenen Systemen sowie verschlüsselt auf dem Datenträger.",
+      "Tägliche Sicherung. Die Sicherungen sind verschlüsselt, an einem zweiten Standort abgelegt und werden vierteljährlich testweise wiederhergestellt.",
+      "Auch innerhalb der Kanzlei sind Mandanten getrennt: Jede Person sieht nur die ihr zugewiesenen Mandanten."
+    ]
+  },
+  "access": {
+    "title": "Wer was sehen und tun darf",
+    "intro": "Der Zugriff folgt der Anmelderolle, und niemand hat mehr Rechte, als die Arbeit braucht.",
+    "points": [
+      "Jede Person meldet sich mit einer Rolle an: Inhaber, Buchhalter, Freigeber, Berater mit Leserechten oder eigener Benutzer eines Mandanten.",
+      "Die Rollenseite zeigt, wer was erfassen, freigeben oder exportieren darf, mit dem Freigabelimit pro Zahlung.",
+      "Der Superadministrator verwaltet Benutzer und Berechtigungen auf der Admin-Seite. Rechteänderungen gelten sofort und werden protokolliert.",
+      "Mandantenbenutzer sehen nur die Seiten ihres eigenen Unternehmens."
+    ]
+  },
+  "vault": {
+    "title": "Zugangsdaten bleiben im Tresor",
+    "intro": "Passwörter, Token und Schlüssel für Banken, ERP und Steuerportale werden nie in einen Bildschirm eingegeben und nie angezeigt.",
+    "points": [
+      "Geheimnisse liegen verschlüsselt im Tresor der Kanzlei. Ein Bildschirm zeigt nur, ob eines gesetzt ist oder fehlt und wann es abläuft.",
+      "Beim Erneuern des Zugriffs wird das neue Geheimnis direkt im Tresor abgelegt; das alte wird zurückgezogen.",
+      "Niemand, auch nicht die Administratoren der Kanzlei, kann ein Geheimnis wieder auslesen."
+    ],
+    "exampleLabel": "Beispiel für den Tresorstatus",
+    "sys": {
+      "erp": "ERP-Zugang (Beispiel)",
+      "bank": "Bankzugang (Beispiel)",
+      "payroll": "Lohnzugang (Beispiel)"
+    },
+    "set": "gesetzt",
+    "missing": "fehlt",
+    "exampleNote": "Erfundene Beispiele für den Status, den die Seite Verbindungen zeigt."
+  },
+  "audit": {
+    "title": "Prüfprotokoll",
+    "intro": "Jede Änderung wird festgehalten: wer, was, wann und warum.",
+    "points": [
+      "Jeder Eintrag enthält die Person oder den KI-Assistenten, die Aktion, die Werte vorher und nachher, die Zeit und den Grund.",
+      "Freigaben, abgelehnte Versuche, Rechteänderungen und Verbindungsänderungen werden protokolliert.",
+      "Einträge können nicht bearbeitet oder gelöscht, nur ergänzt werden. Prüfer können das Protokoll exportieren."
+    ]
+  },
+  "ai": {
+    "title": "Verantwortungsvolle KI",
+    "intro": "Die KI schlägt vor, ein Mensch gibt frei.",
+    "points": [
+      "Der KI-Assistent hat kein Freigaberecht. Er schlägt Buchungen, Zuordnungen und Hinweise vor, jeweils mit Begründung und Sicherheit.",
+      "Eine Person mit der passenden Rolle übernimmt, ändert oder lehnt jeden Vorschlag ab. Über dem Limit muss eine zweite Person ebenfalls freigeben.",
+      "Die KI sieht nur die Belege und Felder des Mandanten, an dem gearbeitet wird, nie Daten anderer Mandanten und nie gespeicherte Geheimnisse.",
+      "An das KI-Modell gesendete Daten werden nicht zum Training verwendet.",
+      "Jeder Vorschlag und jede Entscheidung wird protokolliert, sodass sich das Ergebnis immer erklären lässt."
+    ],
+    "note": "Die KI bucht, zahlt oder meldet nie von selbst. Die endgültige Entscheidung trifft immer ein Mensch."
+  },
+  "privacy": {
+    "title": "Datenschutz: DSGVO und serbisches Recht",
+    "intro": "Eine allgemein verständliche Zusammenfassung dessen, was das Produkt leisten soll. Beide Gesetze verlangen Ähnliches.",
+    "points": [
+      "Anwendbar: die EU-Datenschutz-Grundverordnung (DSGVO) und das serbische Gesetz über den Schutz personenbezogener Daten (Zakon o zaštiti podataka o ličnosti). Das serbische Gesetz folgt der DSGVO eng.",
+      "Die Kanzlei ist in der Regel Auftragsverarbeiter der Daten ihrer Mandanten und schließt mit jedem Mandanten einen Auftragsverarbeitungsvertrag.",
+      "Es werden nur die für die Buchhaltung nötigen Daten erhoben, und nur für diesen Zweck.",
+      "Aufbewahrung: Unterlagen werden so lange aufbewahrt, wie das Gesetz es für Buchhaltungsunterlagen verlangt. Danach werden sie gelöscht oder anonymisiert.",
+      "Recht auf Export: Ein Mandant erhält auf Anfrage alle seine Daten in einem Standardformat (CSV oder PDF).",
+      "Weitere Rechte: Auskunft, Berichtigung und, wo das Gesetz es erlaubt, Löschung. Verletzungen werden der Aufsichtsbehörde innerhalb von 72 Stunden gemeldet."
+    ],
+    "disclaimer": "Dies ist eine allgemein verständliche Zusammenfassung, keine Rechtsberatung. Fragen Sie Ihre Anwältin, Ihren Anwalt oder Ihren Datenschutzbeauftragten nach Ihren eigenen Pflichten."
+  },
+  "links": {
+    "roles": "Rollen und Freigabelimits öffnen",
+    "admin": "Admin-Seite öffnen (Benutzer und Berechtigungen)",
+    "connectors": "Verbindungen öffnen"
+  },
+  "footer": "Valentina Jemuović, Optivem"
+}
