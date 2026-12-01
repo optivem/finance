@@ -197,5 +197,37 @@
     "less": "Prikaži manje",
     "more": "Pročitaj više",
     "close": "Zatvori"
+  },
+  "trail": {
+    "open": "Odakle je ovaj broj: {{label}}",
+    "title": "Odakle je ovaj broj?",
+    "summary": "Čini ga {{n}} knjiženja na kontu {{acc}}. Najveće ({{part}}, {{pct}} iznosa) praćeno do izvornog dokumenta:",
+    "sys": {
+      "ledger": "Naša glavna knjiga",
+      "sef": "SEF",
+      "bank": "Izvod banke"
+    },
+    "what": {
+      "sale": "izlazna faktura",
+      "purchase": "ulazna faktura",
+      "journal": "nalog za knjiženje",
+      "sef": "ID e-fakture",
+      "bank": "izvod / stavka",
+      "ledger": "stavka glavne knjige"
+    },
+    "number": "Broj",
+    "date": "Datum",
+    "amount": "Iznos",
+    "by": "Izmenio",
+    "byKey": {
+      "checked": "Preuzeo konektor, proverio(la) {{who}}",
+      "posted": "Proknjižio(la) {{who}}",
+      "issuedUs": "Izdao klijent preko SEF-a",
+      "issuedSupplier": "Izdao dobavljač preko SEF-a",
+      "bankImport": "Automatski preuzeto iz banke"
+    },
+    "internal": "Nema spoljnog dokumenta: interno knjiženje (na primer obračun amortizacije ili rezultat godine).",
+    "note": "Samo za čitanje. Simulirano: brojevi dokumenata su izmišljeni u formatu svakog sistema i nijedan sistem se ne poziva.",
+    "row": "red {{n}} u fajlu {{file}}"
   }
 }

@@ -197,5 +197,37 @@
     "less": "Weniger anzeigen",
     "more": "Mehr lesen",
     "close": "Schließen"
+  },
+  "trail": {
+    "open": "Woher kommt diese Zahl: {{label}}",
+    "title": "Woher kommt diese Zahl?",
+    "summary": "Besteht aus {{n}} Buchungen auf Konto {{acc}}. Die größte ({{part}}, {{pct}} des Betrags) bis zur Quelle verfolgt:",
+    "sys": {
+      "ledger": "Unser Hauptbuch",
+      "sef": "SEF",
+      "bank": "Kontoauszug"
+    },
+    "what": {
+      "sale": "Ausgangsrechnung",
+      "purchase": "Eingangsrechnung",
+      "journal": "Buchungsbeleg",
+      "sef": "E-Rechnungs-ID",
+      "bank": "Auszug / Position",
+      "ledger": "Hauptbuchzeile"
+    },
+    "number": "Nummer",
+    "date": "Datum",
+    "amount": "Betrag",
+    "by": "Geändert von",
+    "byKey": {
+      "checked": "Vom Konnektor importiert, geprüft von {{who}}",
+      "posted": "Gebucht von {{who}}",
+      "issuedUs": "Vom Mandanten über SEF ausgestellt",
+      "issuedSupplier": "Vom Lieferanten über SEF ausgestellt",
+      "bankImport": "Automatisch von der Bank importiert"
+    },
+    "internal": "Kein externer Beleg: eine interne Buchung (zum Beispiel ein Abschreibungslauf oder das Jahresergebnis).",
+    "note": "Nur zur Ansicht. Simuliert: Belegnummern sind im Format des jeweiligen Systems erfunden, kein System wird aufgerufen.",
+    "row": "Zeile {{n}} in {{file}}"
   }
 }

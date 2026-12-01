@@ -197,5 +197,37 @@
     "less": "Réduire",
     "more": "Lire la suite",
     "close": "Fermer"
+  },
+  "trail": {
+    "open": "D'où vient ce chiffre : {{label}}",
+    "title": "D'où vient ce chiffre ?",
+    "summary": "Composé de {{n}} écritures sur le compte {{acc}}. La plus importante ({{part}}, {{pct}} du montant) suivie jusqu'à sa source :",
+    "sys": {
+      "ledger": "Notre grand livre",
+      "sef": "SEF",
+      "bank": "Relevé bancaire"
+    },
+    "what": {
+      "sale": "facture de vente",
+      "purchase": "facture d'achat",
+      "journal": "pièce comptable",
+      "sef": "ID de la facture électronique",
+      "bank": "relevé / ligne",
+      "ledger": "ligne du grand livre"
+    },
+    "number": "Numéro",
+    "date": "Date",
+    "amount": "Montant",
+    "by": "Modifié par",
+    "byKey": {
+      "checked": "Importé par le connecteur, vérifié par {{who}}",
+      "posted": "Comptabilisé par {{who}}",
+      "issuedUs": "Émise par le client via SEF",
+      "issuedSupplier": "Émise par le fournisseur via SEF",
+      "bankImport": "Importé automatiquement depuis la banque"
+    },
+    "internal": "Aucun document externe : une écriture interne (par exemple un calcul d'amortissement ou le résultat de l'exercice).",
+    "note": "Lecture seule. Simulé : les numéros de documents sont inventés au format de chaque système et aucun système n'est appelé.",
+    "row": "ligne {{n}} de {{file}}"
   }
 }

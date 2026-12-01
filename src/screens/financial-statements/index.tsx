@@ -20,6 +20,7 @@ import {
   STMTS, accountsOf, bankKey, bindData, explanations, flags, kpis, openChecks, signKey, statement, ties,
   type Dec, type Flag, type Line, type LogRow, type Period, type Stmt,
 } from "./logic";
+import { SourceTrail } from "@/module-template/SourceTrail";
 import "./style.css";
 
 const NS = "financial-statements"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
@@ -116,7 +117,7 @@ function Statements({ dto }: { dto: FsDto }) {
                       </button>
                       {hot && <span className="tag warn fs-flagtag">{t("flagTag")}</span>}
                     </th>
-                    {cell(l.cur)}{cell(l.ly)}{change(l)}
+                    <td className="num">{nf(l.cur)}<SourceTrail figure={`fs:${id}`} amount={l.cur * 1000} label={t(`lines.${id}`)} client={cur} /></td>{cell(l.ly)}{change(l)}
                   </tr>
                   {isOpen && accountsOf(cur, st, l.row, p).map((a) => (
                     <tr key={`${id}-${a.code}`} className="fs-acc" data-acc={a.code}>

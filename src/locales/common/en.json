@@ -197,5 +197,37 @@
     "less": "Show less",
     "more": "Read more",
     "close": "Close"
+  },
+  "trail": {
+    "open": "Where does this number come from: {{label}}",
+    "title": "Where does this number come from?",
+    "summary": "Made up of {{n}} postings on account {{acc}}. The largest one ({{part}}, {{pct}} of the figure) traced back to its source:",
+    "sys": {
+      "ledger": "Our ledger",
+      "sef": "SEF",
+      "bank": "Bank statement"
+    },
+    "what": {
+      "sale": "sales invoice",
+      "purchase": "purchase invoice",
+      "journal": "journal entry",
+      "sef": "e-invoice ID",
+      "bank": "statement / line",
+      "ledger": "ledger line"
+    },
+    "number": "Number",
+    "date": "Date",
+    "amount": "Amount",
+    "by": "Changed by",
+    "byKey": {
+      "checked": "Imported by the connector, checked by {{who}}",
+      "posted": "Posted by {{who}}",
+      "issuedUs": "Issued by the client through SEF",
+      "issuedSupplier": "Issued by the supplier through SEF",
+      "bankImport": "Imported from the bank automatically"
+    },
+    "internal": "No outside document: an internal booking (for example a depreciation run or the year-end result).",
+    "note": "Read-only. Simulated: document numbers are made up in each system's own format and no system is reached.",
+    "row": "row {{n}} of {{file}}"
   }
 }

@@ -23,6 +23,7 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { bindData, dataOf, BASE, COST, LINES, allFlags, confOf, counts, findFlag, flags, hours, kpis, lineVal, stOf, totalHours, type Action, type Decision, type Flag, type Kpi, type LogEntry, type Status } from "./logic";
 import { GmChart, RevChart } from "./Charts";
 import { actingWho, useSession } from "@/lib/session";
+import { SourceTrail } from "@/module-template/SourceTrail";
 import "./style.css";
 
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
@@ -89,9 +90,9 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     return p ? { cls: "", txt: t("toReview", { n: p }) } : { cls: "approved", txt: t("packReady") };
   };
 
-  const kpiItem = (k: Kpi) => (
+  const kpiItem = (k: Kpi, cid: ClientId) => (
     <li className="kr" key={k.key}>
-      <div className="kr-top"><span className="kr-l">{t(`kpi.${k.key}`)}</span><b>{shown(k, k.act)}</b></div>
+      <div className="kr-top"><span className="kr-l">{t(`kpi.${k.key}`)}</span><b>{shown(k, k.act)}<SourceTrail figure={`cfo:${k.key}`} amount={k.act} label={`${name(cid)} · ${t(`kpi.${k.key}`)}`} client={cid} /></b></div>
       <div className="kr-sub">
         <span>{delta(k, k.bud)} {t("vsBud")} · {delta(k, k.oct)} {t("vsOct")}</span>
         <span className={`lt lt-${k.light}`}><i aria-hidden="true">{GLYPH[k.light]}</i>{t(`light.${k.light}`)}</span>
@@ -122,7 +123,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                   <Button variant="mini" aria-label={`${t("open")}: ${name(cl.id)}`} onClick={() => { setCur(cl.id); go(1); }}>{t("open")}</Button>
                 </div>
                 <p className="cl-state"><span className={`tag ${ps.cls}`}>{ps.txt}</span>{red > 0 && <span className="tag rejected">{t("offTrack", { n: red })}</span>}</p>
-                <ul className="krs">{k.map(kpiItem)}</ul>
+                <ul className="krs">{k.map((x) => kpiItem(x, cl.id))}</ul>
               </article>
             );
           })}
@@ -141,7 +142,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
         {!scope && <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />}
-        <ul className="krs wide">{k.map(kpiItem)}</ul>
+        <ul className="krs wide">{k.map((x) => kpiItem(x, cur))}</ul>
         <InsightLines items={[
           { id: `${c.id}-rev`, label: `${nm} · ${t("kpi.rev")}`, text: t("ins.rev", { name: nm, v: M(rev.act), b: delta(rev, rev.bud), o: delta(rev, rev.oct) }),
             basis: [[t("cols.budget"), M(rev.bud)], [t("cols.actual"), M(rev.act)], [t("vsOct"), M(rev.oct)]] },
