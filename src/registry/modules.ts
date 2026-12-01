@@ -3,8 +3,10 @@
 // Every module is a React screen served from src/screens/<slug>/.
 export type Area = "pay" | "cash" | "tax" | "close" | "ctrl";
 
-/** `help`: the module has a "How to use this" page (the generic HelpPage, fed by the module's help.* keys). */
-export interface ModuleEntry { slug: string; area: Area; help: boolean }
+/** `area`: its business area, or "overview" for a screen that sits next to Overview at the top of the sidebar, outside the
+ *  area groups (#123: the Time saved calculator is the case for adopting the system, not day-to-day accounting work).
+ *  `help`: the module has a "How to use this" page (the generic HelpPage, fed by the module's help.* keys). */
+export interface ModuleEntry { slug: string; area: Area | "overview"; help: boolean }
 
 export const MODULES: readonly ModuleEntry[] = [
   { slug: "supplier-invoices", area: "pay", help: true },
@@ -33,7 +35,7 @@ export const MODULES: readonly ModuleEntry[] = [
   { slug: "code-mapping", area: "ctrl", help: true },
   { slug: "security", area: "ctrl", help: false },
   { slug: "bank-account-check", area: "pay", help: true },
-  { slug: "time-saved", area: "ctrl", help: false },
+  { slug: "time-saved", area: "overview", help: false },
 ];
 
 export const AREAS: readonly Area[] = ["pay", "cash", "tax", "close", "ctrl"];

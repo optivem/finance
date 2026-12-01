@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS } from "@/lib/clients";
 import { KpiTiles } from "@/module-template/KpiTiles";
+import { ModuleLink } from "@/shell/ModuleLink";
 
 // "What this means for your agency": turns hours saved by automation into extra clients and fee income for the same team.
 type Field = "team" | "teamHours" | "clientHours" | "auto" | "fee";
@@ -57,6 +58,7 @@ export function AgencyImpact() {
         ]} />
       </div>
       <p className="impact-note">{t("impact.note")}</p>
+      <p className="impact-more"><ModuleLink slug="time-saved" data-impact-more>{t("impact.more")} →</ModuleLink></p>
     </div>
   );
 }

@@ -88,6 +88,7 @@ export function Shell() {
         {brand}
         <nav className="shell-nav" aria-label={t("shell.modules")}>
           {!clientNav && <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/" end>{t("shell.overview")}</NavLink>}
+          {!clientNav && MODULES.filter((m) => m.area === "overview").map((m) => <ModuleLink key={m.slug} slug={m.slug} className={`shell-item${seg === m.slug ? " cur" : ""}`} aria-current={seg === m.slug ? "page" : undefined}>{t(`modules.${m.slug}`)}</ModuleLink>)}
           {who?.side === "client" && who.role === "admin" && <NavLink className={({ isActive }) => `shell-item${isActive ? " cur" : ""}`} to="/client-view/company/">{t("access.myCompany")}</NavLink>}
           {session?.who.side === "admin" && <ModuleLink slug="admin" className={`shell-item${seg === "admin" ? " cur" : ""}`} aria-current={seg === "admin" ? "page" : undefined}>{t("modules.admin")}</ModuleLink>}
           {AREAS.map((a) => clientNav && !MODULES.some((m) => m.area === a && clientNav.includes(m.slug)) ? null : (

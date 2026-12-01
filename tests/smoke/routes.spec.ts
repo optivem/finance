@@ -89,3 +89,17 @@ test('theme: light by default, dark via the toggle', async ({ browser }) => {
   await expect(page.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'true');
   await context.close();
 });
+
+// #123: Time saved sits next to Overview, outside the area groups, and the home impact card links to it.
+test('time saved: beside Overview, not in an area group', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(s => { try { localStorage.setItem('demo-lang', 'en'); localStorage.setItem('demo-signin', s); } catch {} }, ADMIN_SIGNIN);
+  const page = await context.newPage();
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const nav = page.locator('.shell-nav');
+  const items = nav.locator(':scope > a.shell-item');
+  await expect(items.nth(1)).toHaveText('Time saved calculator');
+  await expect(nav.locator(':scope > div a[href="/time-saved/"]')).toHaveCount(0);
+  await expect(page.locator('[data-impact-more]')).toHaveAttribute('href', '/time-saved/');
+  await context.close();
+});

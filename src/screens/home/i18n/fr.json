@@ -29,6 +29,7 @@
     "rsd": "RSD",
     "arrow": "{{from}} → {{to}}",
     "note": "Une estimation, pas une promesse. Le comptable examine toujours chaque suggestion de l’IA, et le gain dépend du degré de complétude des documents des clients. Le nombre d’heures par client proposé par défaut est la moyenne des heures prévues des six clients de démonstration.",
+    "more": "Voir les heures gagnées par tâche dans le calculateur de temps gagné",
     "mio": "{{n}} M RSD"
   },
   "signedIn": "Connecté en tant que {{name}}, {{role}}, {{firm}}."

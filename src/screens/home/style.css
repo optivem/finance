@@ -10,6 +10,8 @@
 .impact-in input { font: inherit; font-variant-numeric: tabular-nums; min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); }
 .impact-in input:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
 .impact-note { margin: 0; font-size: 14px; color: var(--t-muted); }
+.impact-more { margin: 8px 0 0; }
+.impact-more a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .home-info { flex: none; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--t-primary); border-radius: 50%; background: var(--t-surface); color: var(--t-primary); font: inherit; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-style: italic; font-weight: 700; cursor: pointer; }
 .home-info:hover { background: var(--t-primary-subtle); }
 .home-info:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }

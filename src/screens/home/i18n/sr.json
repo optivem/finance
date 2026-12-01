@@ -29,6 +29,7 @@
     "rsd": "RSD",
     "arrow": "{{from}} → {{to}}",
     "note": "Ovo je procena, a ne obećanje. Računovođa i dalje pregleda svaki AI predlog, a ušteda zavisi od toga koliko su dokumenti klijenata potpuni. Podrazumevani broj sati po klijentu je prosek planiranih sati šest klijenata iz demonstracije.",
+    "more": "Pogledajte uštedene sate po zadatku u kalkulatoru uštede vremena",
     "mio": "{{n}} mil. RSD"
   },
   "signedIn": "Prijavljeni ste kao {{name}}, {{role}}, {{firm}}."
