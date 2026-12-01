@@ -33,6 +33,23 @@ i18n.use({
 });
 i18n.use(initReactI18next);
 
+/** A language given by link (?lang=de or ?language=de, any case): used and stored like a manual switch, then removed from the address bar (other params and the hash stay). */
+function takeLangParam(): Lang | null {
+  try {
+    const url = new URL(window.location.href);
+    let found: Lang | null = null;
+    for (const name of ["lang", "language"]) {
+      const v = url.searchParams.get(name)?.toLowerCase();
+      if (v && isLang(v) && !found) found = v;
+      if (url.searchParams.has(name)) url.searchParams.delete(name);
+    }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    return found;
+  } catch { return null; }
+}
+
+const fromLink = takeLangParam();
+if (fromLink) store.set(LANG_KEY, fromLink);
 const saved = store.get(LANG_KEY);
 const initial: Lang = isLang(saved) ? saved : "en";
 void i18n.init({

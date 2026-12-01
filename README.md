@@ -85,6 +85,10 @@ npm run preview     # serve the built dist/
 npm run test:smoke  # Playwright smoke tests against dist/ (uses the installed Chrome locally)
 ```
 
+## Share a link in a language
+
+Add `?lang=de` (or `?language=de`) to any address to open the demo in that language: `en`, `de`, `fr` or `sr` (upper or lower case). The link wins over the language stored in the browser and is stored like a manual switch. Unknown values are ignored. The parameter is removed from the address bar after loading (other parameters and the `#` part stay), so a later manual switch is not overridden on reload. Example: `https://finance.optivem.com/vat-readiness/?lang=fr`.
+
 ## Hosting
 
 Cloudflare Pages project `optivem-finance` (`optivem-finance.pages.dev`), connected to this repo (production branch `main`, build command `npm run build`, output directory `dist`, set in `wrangler.toml` so it is versioned with the code). `finance.optivem.com` is a `CNAME` to `optivem-finance.pages.dev`, set in Bluehost **Advanced DNS** (the authoritative store, not cPanel Zone Editor).
