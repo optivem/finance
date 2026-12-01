@@ -28,10 +28,11 @@ const store = (page: import('@playwright/test').Page) => page.evaluate(() => JSO
 /** Opens the steps one by one until `target` is visible (the screen's decision step). */
 async function reachStep(page: import('@playwright/test').Page, target: import('@playwright/test').Locator) {
   const steps = page.locator('nav#steps button');
+  await steps.first().waitFor();
   const n = await steps.count();
   for (let i = 0; i < n; i++) {
     await steps.nth(i).click();
-    if (await target.first().isVisible()) return;
+    try { await target.first().waitFor({ state: 'visible', timeout: 3000 }); return; } catch { /* not on this step, try the next */ }
   }
   throw new Error('decision step not found');
 }
