@@ -42,7 +42,7 @@ export function TourButton({ className }: { className?: string }) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   return (
-    <Button variant="primary" className={`tour-take${className ? " " + className : ""}`} disabled={busy} data-tour-start
+    <Button className={`tour-take${className ? " " + className : ""}`} disabled={busy} data-tour-start
       onClick={async () => { setBusy(true); try { await startTour(); } finally { setBusy(false); } }}>
       <span aria-hidden="true">▶ </span>{t("tour.take")}
     </Button>

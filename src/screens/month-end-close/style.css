@@ -23,3 +23,14 @@
 /* Period sign-off (#128): locks the period; the shell bar shows "locked". */
 .mc-signoff p { margin: 0 0 10px; overflow-wrap: anywhere; }
 .mc-signoff.done { border-color: var(--t-success); background: var(--t-success-bg); }
+/* Checklist (#137): one table, an area header row above its tasks so Owner / Due / Status line up. */
+.mc-check { width: 100%; }
+.mc-check .tag, .mc-check td.st-date { white-space: nowrap; }
+.mc-check tr.mc-group th { text-align: left; padding: 14px 8px 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--t-muted); background: var(--t-bg); border-bottom: 1px solid var(--t-border); }
+.mc-check tbody tr.mc-group:first-child th { padding-top: 8px; }
+@media (max-width: 480px) {
+  table.stack-table.mc-check tr { grid-template-areas: "party date" "owner owner" "status status" "act act"; }
+  table.stack-table.mc-check tr.mc-group { display: block; padding: 0; border-bottom: 0; }
+  table.stack-table.mc-check tr.mc-group th { display: block; padding: 14px 8px 6px; }
+  table.stack-table.mc-check .mc-owner { grid-area: owner; color: var(--t-muted); font-size: 14px; }
+}

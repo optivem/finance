@@ -225,5 +225,33 @@
         "a": "Domaći računi (banka, račun, kontrolni broj) i IBAN, oba sa proverom mod 97. Poruka pokazuje šta je viđeno i šta je očekivano."
       }
     ]
+  },
+  "csv": {
+    "title": "Promene računa dobavljača: zadržana plaćanja i provere pozivom",
+    "changes": "Promene računa",
+    "audit": "Dnevnik provere",
+    "client": "Klijent",
+    "erp": "ERP",
+    "supplier": "Dobavljač",
+    "registerId": "Matični broj",
+    "oldAccount": "Stari račun",
+    "newAccount": "Novi račun",
+    "changedOn": "Promenjeno dana",
+    "changedBy": "Promenio",
+    "channel": "Kanal",
+    "registerCheck": "Provera registra",
+    "risk": "Rizik",
+    "held": "Zadržana plaćanja",
+    "heldAmount": "Zadržani iznos (RSD)",
+    "status": "Status",
+    "calledBy": "Pozvao",
+    "spokenTo": "Razgovor sa",
+    "number": "Pozvani broj",
+    "readBack": "Pročitan račun",
+    "reason": "Razlog blokade",
+    "time": "Vreme",
+    "action": "Radnja",
+    "by": "Ko",
+    "detail": "Detalj"
   }
 }

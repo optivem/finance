@@ -70,3 +70,8 @@
   .ep .ep-btns > button { flex: 1 1 100%; }
   .ep .ep-t th:first-child { min-width: 130px; max-width: 170px; }
 }
+/* Journal lines (#130): Dr = Cr totals row with a balance flag. */
+.ep .ep-t tfoot th, .ep .ep-t tfoot td { border-top: 2px solid var(--t-ink-2); font-weight: 600; color: var(--t-ink); font-size: 14px; text-transform: none; letter-spacing: 0; text-align: left; }
+.ep .ep-t tfoot td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ep .ep-bal { margin-left: 6px; font-weight: 600; white-space: nowrap; }
+.ep .ep-bal.ok { color: var(--t-muted); }

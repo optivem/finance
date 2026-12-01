@@ -213,5 +213,24 @@
         "a": "Ne. Označen je kao pojednostavljen: eliminišu se samo prodaje i troškovi između povezanih lica u ovom mesecu."
       }
     ]
+  },
+  "csv": {
+    "company": "Društvo",
+    "country": "Zemlja",
+    "currency": "Valuta",
+    "status": "Status",
+    "section": "Odeljak",
+    "localAccount": "Lokalni konto",
+    "localName": "Naziv lokalnog konta",
+    "groupLine": "Pozicija grupe",
+    "partner": "Povezano lice u grupi",
+    "amountLocal": "Iznos (lokalna valuta)",
+    "rateType": "Vrsta kursa",
+    "rate": "Kurs za 1 EUR",
+    "amountEur": "Iznos (EUR)",
+    "line": "Pozicija",
+    "elim": "Eliminacije (EUR)",
+    "group": "Grupa (EUR)",
+    "eurOf": "{{c}} (EUR)"
   }
 }

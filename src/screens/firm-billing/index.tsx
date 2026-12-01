@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { setClient, useClientChoice } from "@/lib/clientChoice";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { actingWho, FIRM_NAME, FIRM_PEOPLE, useSession, type Who } from "@/lib/session";
@@ -12,6 +11,9 @@ import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { pageAction } from "@/module-template/DecisionButtons";
+import { formatDate, formatInt, formatMoney, formatMonth, formatPct, formatTime } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { KpiTiles, type KpiDelta } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
@@ -27,7 +29,6 @@ import {
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
-const NS = "firm-billing"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const TONE: Record<string, string> = { ready: "prog", approved: "approved", held: "warn", pending: "warn", rejected: "rejected" };
 
 type Form = { client: ClientId; mode: "adj" | "hold"; amount: string; reason: string; amountErr: AmountProblem | null; reasonErr: ReasonProblem | null } | null;
@@ -55,12 +56,14 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
   const INV = invoices(decs, admin);
 
   // ---- Formatting ----
-  const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
-  const money = (n: number) => t("money", { v: nf(n) });
+  // Shared formatting (#130): amounts with 2 decimals in tables and on the invoice, whole RSD on the tiles; hours whole unless they have a fraction.
+  const nf = (n: number) => (Number.isInteger(n) ? formatInt(n, locale) : formatMoney(n, locale));
+  const pct = (n: number, d = 0) => formatPct(n, locale, d);
+  const money = (n: number) => t("money", { v: formatMoney(n, locale) });
+  const tileMoney = (n: number) => t("money", { v: formatMoney(n, locale, undefined, { whole: true }) });
   const hrs = (n: number) => t("hours", { v: nf(n) });
-  const date = (iso: string, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) =>
-    new Intl.DateTimeFormat(locale, { ...o, timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
-  const monthName = (ym: string) => date(`${ym}-01`, { month: "long", year: "numeric" });
+  const date = (iso: string) => formatDate(iso, locale);
+  const monthName = (ym: string) => formatMonth(`${ym}-01`, locale, { long: true });
   const cname = (c: ClientId) => tx(clientById(c).name);
   const pkgName = (l: Line) => [l.base, ...(l.addons ?? [])].map((p) => t(`admin:pkg.name.${p}`)).join(" + ");
   const taskOf = (x: { task: string }) => t(`data.task.${x.task}`);
@@ -72,10 +75,13 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
   // Revenue this month against October (#117): a percentage once an invoice is approved, October's figure before that.
   const prevRevenue = D.REVENUE_PRIOR[D.REVENUE_PRIOR.length - 1];
   const revDelta = (): KpiDelta => {
-    if (!K.revenueMonth) return { value: money(prevRevenue), vs: t("k.inPrev") };
+    if (!K.revenueMonth) return { value: tileMoney(prevRevenue), vs: t("k.inPrev") };
     const p = ((K.revenueMonth - prevRevenue) / prevRevenue) * 100;
-    return { value: `${nf(Math.abs(p), 1)}%`, vs: t("k.vsPrev"), good: p >= 0, dir: p >= 0 ? "up" : "down" };
+    return { value: pct(Math.abs(p), 1), vs: t("k.vsPrev"), good: p >= 0, dir: p >= 0 ? "up" : "down" };
   };
+  // Tile state (#136): unbilled extra hours and held invoices need a look; invoices are done once approved and sent.
+  const unbilledState = { done: 0, total: 0, attention: K.unbilled > 0 ? 1 : 0 };
+  const invState = { done: K.approved, total: INV.length, attention: K.held };
   const isRs = (c: ClientId) => D.COUNTRY[c] === "RS";
 
   // ---- Changes: each one goes to the decision log ----
@@ -131,10 +137,10 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
   };
 
   // ---- Margin trend: six small bars, June to November ----
-  const months = Array.from({ length: 6 }, (_, i) => date(`2026-${String(6 + i).padStart(2, "0")}-01`, { month: "short" }));
+  const months = Array.from({ length: 6 }, (_, i) => formatMonth(`2026-${String(6 + i).padStart(2, "0")}-01`, locale, { year: false }));
   const trend = (vals: number[]) => {
     const max = Math.max(50, ...vals.map(Math.abs));
-    const label = t("trendLabel", { list: vals.map((v, i) => `${months[i]} ${v}%`).join(", ") });
+    const label = t("trendLabel", { list: vals.map((v, i) => `${months[i]} ${pct(v)}`).join(", ") });
     return (
       <span className="fb-trend" role="img" aria-label={label} title={label}>
         {vals.map((v, i) => <i key={i} className={v < 0 ? "neg" : i === vals.length - 1 ? "now" : ""} style={{ height: `${Math.max(2, (Math.abs(v) / max) * 100)}%` }} />)}
@@ -151,10 +157,10 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
         <StepHeading title={t("s1Title")} lead={t("s1Lead", { month: monthName(D.MONTH) })} />
         {actorNote()}
         <KpiTiles items={[
-          { label: t("k.revenueMonth"), value: <span data-kpi="revenue">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined, delta: revDelta() },
-          { label: t("k.revenueYtd"), value: <span data-kpi="ytd">{money(K.revenueYtd)}</span> },
-          { label: t("k.unbilled"), value: <span data-kpi="unbilled">{hrs(K.unbilled)}</span>, tone: K.unbilled ? "warn" : "good" },
-          { label: t("k.utilisation"), value: <span data-kpi="util">{nf(K.utilisation, 1)}%</span> },
+          { label: t("k.revenueMonth"), value: <span data-kpi="revenue">{tileMoney(K.revenueMonth)}</span>, delta: revDelta() },
+          { label: t("k.revenueYtd"), value: <span data-kpi="ytd">{tileMoney(K.revenueYtd)}</span> },
+          { label: t("k.unbilled"), value: <span data-kpi="unbilled">{hrs(K.unbilled)}</span>, state: unbilledState },
+          { label: t("k.utilisation"), value: <span data-kpi="util">{pct(K.utilisation, 1)}</span> },
         ]} />
         <div className="card">
           <h3>{t("profitTitle")}</h3>
@@ -171,7 +177,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
               return {
                 key: p.client, cells: [
                   <strong>{cname(p.client)}</strong>,
-                  <span className={p.margin < 0 ? "fb-neg" : ""} data-margin={p.client}>{money(p.margin)} <small>({p.pct}%)</small></span>,
+                  <span className={p.margin < 0 ? "fb-neg" : ""} data-margin={p.client}>{money(p.margin)} <small>({pct(p.pct)})</small></span>,
                   <span className="fb-flags">
                     {p.margin < 0 && <span className="tag rejected" data-flag="loss">▼ {t("flag.loss")}</span>}
                     {p.over && <span className="tag warn" data-flag="over">⚠ {t("flag.over")}</span>}
@@ -240,10 +246,10 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
             columns={[{ label: t("cols.person"), role: "party" }, { label: t("cols.hours"), role: "amount", className: "num" }, { label: t("cols.util"), role: "status", className: "num" }, { label: t("cols.costRate"), role: "date", className: "num" }]}
             rows={D.STAFF.map((s) => {
               const h = personHours(s.name);
-              return { key: s.name, cells: [<><strong>{tx(s.name)}</strong><span className="sub-line">{t(`staff.${s.role}`)}</span></>, t("hoursOf", { a: nf(h), b: nf(s.capacity) }), `${nf((h / s.capacity) * 100, 0)}%`, t("perHour", { v: money(costRate(s.name)) })] };
+              return { key: s.name, cells: [<><strong>{tx(s.name)}</strong><span className="sub-line">{t(`staff.${s.role}`)}</span></>, t("hoursOf", { a: nf(h), b: nf(s.capacity) }), pct((h / s.capacity) * 100), t("perHour", { v: money(costRate(s.name)) })] };
             })}
           />
-          <p className="small muted">{t("utilNote", { h: nf(K.hours), c: nf(K.capacity), pct: nf(K.utilisation, 1) })}</p>
+          <p className="small muted">{t("utilNote", { h: nf(K.hours), c: nf(K.capacity), pct: pct(K.utilisation, 1) })}</p>
         </div>
         <h3 className="sub">{t("extraTitle")}</h3>
         <p className="lead">{t("extraLead", { partner: tx(FIRM_PEOPLE.partner) })}</p>
@@ -265,7 +271,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
                   ? <p className="small muted">{t("extraLocked")}</p>
                   : st === "pending"
                     ? <div className="fb-btns">
-                        <Button variant="primary" data-xapprove={x.id} disabled={!rights.extra} onClick={() => decideExtra(x, "approved")}>{t("xApprove")}</Button>
+                        <Button className={pageAction(false)} data-xapprove={x.id} disabled={!rights.extra} onClick={() => decideExtra(x, "approved")}>{t("xApprove")}</Button>
                         <Button variant="ghost" disabled={!rights.extra} onClick={() => decideExtra(x, "rejected")}>{t("xReject")}</Button>
                       </div>
                     : <div className="fb-btns"><Button variant="ghost" data-xundo={x.id} disabled={!rights.extra} onClick={() => decideExtra(x, null)}>{t("common:template.undo")}</Button></div>}
@@ -345,7 +351,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
         <div className="fb-btns">
           <Button variant="ghost" aria-expanded={open} aria-controls={fid("pv")} data-pv={inv.client} onClick={() => { setPreview(open ? null : inv.client); if (!open) setClient(inv.client); }}>{open ? t("pvClose") : t("pvOpen")}</Button>
           {inv.status === "ready" && <>
-            <Button variant="primary" data-approve={inv.client} disabled={!rights.run} onClick={() => { approveAll([inv.client]); setForm(null); }}>{t("approveSend")}</Button>
+            <Button className={pageAction(false)} data-approve={inv.client} disabled={!rights.run} onClick={() => { approveAll([inv.client]); setForm(null); }}>{t("approveSend")}</Button>
             <Button variant="ghost" data-adjust={inv.client} disabled={!rights.run} aria-expanded={f?.mode === "adj"} onClick={() => openForm(inv.client, "adj", inv)}>{t("adjust")}</Button>
             <Button variant="ghost" data-hold={inv.client} disabled={!rights.run} aria-expanded={f?.mode === "hold"} onClick={() => openForm(inv.client, "hold", inv)}>{t("hold")}</Button>
           </>}
@@ -382,13 +388,13 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
     const ready = INV.filter((i) => i.status === "ready").map((i) => i.client);
     return (
       <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead", { month: monthName(D.MONTH) })} />
+        <StepHeading title={t("s3Title")} lead={t("s3Lead", { month: monthName(D.MONTH) })} actions={csvBtn(c("invoices"), `firm-billing-invoices-${D.MONTH}.csv`, invCols, () => INV)} />
         {actorNote()}
         <KpiTiles items={[
           { label: t("k.hours"), value: <span data-kpi="hours">{hrs(K.hours)}</span> },
-          { label: t("k.utilisation"), value: <span data-kpi="util2">{nf(K.utilisation, 1)}%</span> },
-          { label: t("k.ready"), value: <span data-kpi="ready">{K.ready}</span>, tone: K.ready ? "warn" : "good" },
-          { label: t("k.revenueMonth"), value: <span data-kpi="revenue2">{money(K.revenueMonth)}</span>, tone: K.revenueMonth ? "good" : undefined, delta: revDelta() },
+          { label: t("k.utilisation"), value: <span data-kpi="util2">{pct(K.utilisation, 1)}</span> },
+          { label: t("k.ready"), value: <span data-kpi="ready">{K.ready}</span>, state: invState },
+          { label: t("k.revenueMonth"), value: <span data-kpi="revenue2">{tileMoney(K.revenueMonth)}</span>, delta: revDelta() },
         ]} />
         <div className="fb-bulk">
           <Button variant="primary" data-approve-all disabled={!rights.run || !ready.length} onClick={() => { approveAll(ready); setForm(null); }}>{t("approveAll", { count: ready.length })}</Button>
@@ -411,47 +417,66 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
     const tone = /Approved|reminder$/.test(e.action) ? "approved" : /Rejected/.test(e.action) ? "rejected" : /Held|Adjusted/.test(e.action) ? "warn" : "prog";
     const rec = D.RECEIVABLES.find((r) => r.id === e.id);
     return {
-      key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: cname(e.client), subject: x ? taskOf(x) : rec ? rec.number : e.id.startsWith(D.INVOICE_PREFIX) ? e.id : undefined,
       by: tx(e.by), change: changeTxt, reason: e.reason, badge: e.bulk ? t("bulk") : undefined,
     };
   });
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS), enAdmin = i18n.getFixedT("en", "admin");
-    const stamp = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["client", "country", "package", "fixed_fee_rsd", "extra_hours_billed", "extra_amount_rsd", "adjustment_rsd", "net_rsd", "vat_pct", "vat_rsd", "total_rsd",
-      "status", "invoice_number", "due_date", "delivery", "hours_actual", "hours_budget", "extra_hours_waiting", "cost_of_hours_rsd", "margin_rsd", "margin_pct", "hold_reason"]];
-    for (const inv of INV) {
-      const fee = inv.lines.find((l) => l.kind === "fee")!, w = clientById(inv.client).work, p = profitOf(inv.client, decs, admin);
-      const ex = inv.lines.filter((l) => l.kind === "extra"), adj = inv.lines.filter((l) => l.kind === "adj").reduce((s, l) => s + l.amount, 0);
-      out.push([clientById(inv.client).name, D.COUNTRY[inv.client], [fee.base, ...(fee.addons ?? [])].map((x) => enAdmin(`pkg.name.${x}`)).join(" + "), fee.amount,
-        ex.reduce((s, l) => s + (l.hours ?? 0), 0), ex.reduce((s, l) => s + l.amount, 0), adj, inv.net, VAT_PCT(), inv.vat, inv.gross,
-        en(`ist.${inv.status}`), inv.number ?? "", inv.due, isRs(inv.client) ? (inv.status === "approved" ? "sent via SEF (simulated)" : "SEF (simulated) on approval") : "e-mail (simulated)",
-        w.actual, w.budget, inv.pendingHours, costOf(inv.client), p.margin, p.pct, inv.reason ?? ""]);
-    }
-    out.push([]);
-    out.push(["audit_time", "client", "action", "subject", "before", "after", "amount_rsd", "reason", "by"]);
-    log.slice().reverse().forEach((e) => {
-      const x = extraById.get(e.id);
-      out.push([stamp(e.at), clientById(e.client).name, en(`audit.${e.action}`), x ? en(`data.task.${x.task}`) : e.id, e.before ?? "", e.after ?? "", e.amount ?? "", e.reason ?? "", e.by]);
-    });
-    return out;
-  };
+  // CSV (#131): translated headers, amounts with the language's decimal mark, ISO dates and times.
+  const c = (k: string) => t(`csv.${k}`);
+  const num = (header: string, value: (x: Invoice) => number, decimals = 2): CsvColumn<Invoice> => ({ header, value, type: "number", decimals });
+  const feeOf = (inv: Invoice) => inv.lines.find((l) => l.kind === "fee")!;
+  const extrasOf = (inv: Invoice) => inv.lines.filter((l) => l.kind === "extra");
+  const invCols: CsvColumn<Invoice>[] = [
+    { header: t("cols.client"), value: (inv) => cname(inv.client) },
+    { header: c("package"), value: (inv) => pkgName(feeOf(inv)) },
+    num(c("fee"), (inv) => feeOf(inv).amount),
+    num(c("extraHours"), (inv) => extrasOf(inv).reduce((a, l) => a + (l.hours ?? 0), 0)),
+    num(c("extraAmount"), (inv) => extrasOf(inv).reduce((a, l) => a + l.amount, 0)),
+    num(c("adjustment"), (inv) => inv.lines.filter((l) => l.kind === "adj").reduce((a, l) => a + l.amount, 0)),
+    num(t("pv.net"), (inv) => inv.net),
+    num(c("vatPct"), () => VAT_PCT(), 0),
+    num(c("vat"), (inv) => inv.vat),
+    num(t("pv.total"), (inv) => inv.gross),
+    { header: t("cols.state"), value: (inv) => t(`ist.${inv.status}`) },
+    { header: t("pv.number"), value: (inv) => inv.number ?? "" },
+    { header: t("cols.due"), value: (inv) => inv.due, type: "date" },
+    num(c("hoursActual"), (inv) => clientById(inv.client).work.actual),
+    num(c("hoursBudget"), (inv) => clientById(inv.client).work.budget),
+    num(c("waiting"), (inv) => inv.pendingHours),
+    num(t("cols.cost"), (inv) => costOf(inv.client)),
+    num(t("cols.margin"), (inv) => profitOf(inv.client, decs, admin).margin),
+    num(c("marginPct"), (inv) => profitOf(inv.client, decs, admin).pct, 0),
+    { header: c("holdReason"), value: (inv) => inv.reason ?? "" },
+  ];
+  type Log = (typeof log)[number];
+  const logCols: CsvColumn<Log>[] = [
+    { header: c("time"), value: (e) => new Date(e.at), type: "datetime" },
+    { header: t("cols.client"), value: (e) => cname(e.client) },
+    { header: c("action"), value: (e) => t(`audit.${e.action}`) },
+    { header: c("subject"), value: (e) => { const x = extraById.get(e.id); return x ? taskOf(x) : e.id; } },
+    { header: c("before"), value: (e) => e.before ?? "" },
+    { header: c("after"), value: (e) => e.after ?? "" },
+    { header: c("amount"), value: (e) => e.amount, type: "number" },
+    { header: c("reason"), value: (e) => e.reason ?? "" },
+    { header: c("by"), value: (e) => tx(e.by) },
+  ];
+  const csvBtn = (label: string, file: string, columns: CsvColumn<never>[] | CsvColumn<Invoice>[] | CsvColumn<Log>[], data: () => unknown[]) =>
+    <CsvExportButton variant="default" className={pageAction(false)} label={label} filename={file} columns={columns as CsvColumn<unknown>[]} data={data} />;
 
   const result = () => (
     <>
-      <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
+      <StepHeading title={t("s4Title")} lead={t("s4Lead")} actions={csvBtn(t("common:actions.exportLog"), `firm-billing-log-${D.MONTH}.csv`, logCols, () => log.slice().reverse())} />
       <KpiTiles items={[
-        { label: t("k.approved"), value: <span data-kpi="approved">{K.approved}</span>, tone: "good" },
-        { label: t("k.held"), value: K.held, tone: K.held ? "warn" : undefined },
-        { label: t("k.revenueMonth"), value: money(K.revenueMonth), delta: revDelta() },
-        { label: t("k.unbilled"), value: hrs(K.unbilled), tone: K.unbilled ? "warn" : "good" },
+        { label: t("k.approved"), value: <span data-kpi="approved">{K.approved}</span>, state: { done: K.approved, total: INV.length } },
+        { label: t("k.held"), value: K.held, state: { done: 0, total: 0, attention: K.held } },
+        { label: t("k.revenueMonth"), value: tileMoney(K.revenueMonth), delta: revDelta() },
+        { label: t("k.unbilled"), value: hrs(K.unbilled), state: unbilledState },
       ]} />
       <AuditLog rows={auditRows()} title={t("auditTitle")} lead={t("auditLead")} empty={t("auditEmpty")} />
       <div className="card"><h3>{t("rulesTitle")}</h3><ul className="rai">{arr("rules").map((s) => <li key={s}>{s}</li>)}</ul></div>
-      <StepActions extra={<CsvExportButton label={t("common:actions.export")} filename={`firm-billing-${D.MONTH}.csv`} rows={csvRows} />} />
+      <StepActions />
     </>
   );
 

@@ -52,7 +52,14 @@
     "amount": "Iznos (RSD)",
     "accts": "Duguje / potražuje",
     "user": "Knjižio",
-    "flags": "Oznake"
+    "flags": "Oznake",
+    "risk": "AI rizik",
+    "status": "Status",
+    "note": "Napomena ili razlog",
+    "time": "Vreme",
+    "action": "Radnja",
+    "change": "Promena",
+    "by": "Odlučio/la"
   },
   "noFlags": "Bez oznaka",
   "manual": "ručno",
@@ -228,5 +235,15 @@
       }
     ]
   },
-  "footer": "Demo sa izmišljenim podacima. Provera finansijskog tima pre revizije; sama revizija ostaje nezavisna."
+  "footer": "Demo sa izmišljenim podacima. Provera finansijskog tima pre revizije; sama revizija ostaje nezavisna.",
+  "highRisk": "visok rizik",
+  "bulkBadge": "Grupno",
+  "bulkNote": "Nalozi sa ocenom ispod {{r}} i normalnom pouzdanošću mogu se izabrati i zajedno označiti kao objašnjeni. Nalozi visokog rizika i niske pouzdanosti odlučuju se jedan po jedan.",
+  "markExplained_one": "Označi {{count}} kao objašnjen",
+  "markExplained_few": "Označi {{count}} kao objašnjena",
+  "markExplained_other": "Označi {{count}} kao objašnjenih",
+  "flagCount_one": "{{count}} otvoreno upozorenje",
+  "flagCount_few": "{{count}} otvorena upozorenja",
+  "flagCount_other": "{{count}} otvorenih upozorenja",
+  "bulkEntryNote": "Svako otvoreno upozorenje ovih naloga zatvara se uz razlog „{{reason}}“. Svako upozorenje dobija svoj unos u dnevniku odluka i može se poništiti posebno."
 }

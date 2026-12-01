@@ -251,5 +251,36 @@
     "note": "Sie sehen nur Ihr eigenes Unternehmen: {{name}}."
   },
   "kPortRev": "Umsatz, alle Mandanten",
-  "kPortCash": "Liquidität, alle Mandanten"
+  "kPortCash": "Liquidität, alle Mandanten",
+  "mx": {
+    "title": "Mandanten im Überblick, November 2026",
+    "lead": "Jede Kennzahl mit ihrer Ampel gegenüber dem Budget. Wählen Sie eine Zahl, um zur Karte des Mandanten zu springen.",
+    "client": "Mandant",
+    "kpi": {
+      "rev": "Umsatz",
+      "gm": "Bruttomarge",
+      "ebitda": "EBITDA",
+      "cash": "Liquidität",
+      "dso": "DSO",
+      "dpo": "DPO"
+    },
+    "open": "{{client}}, {{kpi}}: {{value}}, {{light}}. Karte des Mandanten anzeigen"
+  },
+  "bulkAccept": "{{count}} ausgewählte annehmen",
+  "printTitle": "Management-Bericht für den CFO",
+  "printAll": "Alle Mandanten ({{n}})",
+  "csv": {
+    "section": "Abschnitt",
+    "client": "Mandant",
+    "line": "GuV-Position",
+    "variance": "Abweichung (RSD)",
+    "variancePct": "Abweichung %",
+    "confidence": "Konfidenz %",
+    "status": "Status",
+    "text": "Kommentar",
+    "decidedAt": "Entschieden am",
+    "decidedBy": "Entschieden von",
+    "note": "Berichtsnotiz",
+    "log": "Entscheidungsprotokoll"
+  }
 }

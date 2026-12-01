@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatDate, formatMoney, formatTime } from "@/lib/format";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
+import { langOf } from "@/i18n";
+import { csvDate, csvNumber } from "@/lib/csv";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,6 @@ import {
 } from "./logic";
 import "./style.css";
 
-const NS = "bank-account-check"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 const RISK_TONE = { high: "rejected", medium: "warn", low: "approved" } as const;
 const RISK_RANK = { high: 0, medium: 1, low: 2 } as const;
 const STATUS_TONE = { held: "warn", released: "approved", blocked: "rejected" } as const;
@@ -31,8 +31,9 @@ interface Form { id: string; by: string; spokenTo: string; number: string; readB
 
 function Tracker({ dto }: { dto: BankAccountDto }) {
   bindData(dto.data);
-  const { t } = useTranslation("bank-account-check");
+  const { t, i18n } = useTranslation("bank-account-check");
   const { locale, tx } = useTx();
+  const lang = langOf(i18n.language);
   const store = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.bankAccountCheck.save });
   const { decisions, log, update } = store;
   const list = buildRows(decisions);
@@ -241,7 +242,7 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
   // ---- Step 2: call-back, release or block ----
   const callback = ({ go }: StepNav) => (
     <>
-      <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
+      <StepHeading title={t("s2Title")} lead={t("s2Lead")} actions={<CsvExportButton variant="mini" label={t("common:actions.export")} filename={`bank-account-check-${D.TODAY}.csv`} rows={csvRows} />} />
       {kpiTiles()}
       <div className="bc-items" data-list="callback">{sorted.map((r) => card(r, true))}</div>
       <div className="actions">
@@ -258,25 +259,26 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
     const tone = e.action === "released" ? "approved" : e.action === "blocked" ? "rejected" : "warn";
     const change = e.action === "blocked" ? t(`reason.${e.text}`) : e.action === "undone" ? `${t(`status.${e.text}`)} → ${t("status.held")}` : e.text;
     return {
-      key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: r ? tx(r.c.supplier) : e.id, subject: r ? cname(r.c.client) : undefined, by: tx(e.by), change,
     };
   });
 
   const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const stamp = (d: Date) => new Date(d).toISOString().replace("T", " ").slice(0, 19);
-    const out: (string | number)[][] = [["client", "erp", "supplier", "register_id", "old_account", "new_account", "changed_on", "changed_by", "channel", "register_check", "risk", "held_payments", "held_amount_rsd", "status", "called_by", "spoken_to", "number_dialled", "account_read_back", "block_reason"]];
+    const c = (k: string) => t(`csv.${k}`);
+    const stamp = (d: Date) => csvDate(new Date(d), true);
+    const out: (string | number)[][] = [[c("changes")], [c("client"), c("erp"), c("supplier"), c("registerId"), c("oldAccount"), c("newAccount"), c("changedOn"), c("changedBy"), c("channel"), c("registerCheck"), c("risk"), c("held"), c("heldAmount"), c("status"), c("calledBy"), c("spokenTo"), c("number"), c("readBack"), c("reason")]];
     list.forEach((r) => out.push([
-      clientById(r.c.client).name, r.erp.system, r.c.supplier, r.c.regId, showRaw(r.c.old), showRaw(r.c.neu), r.c.changedOn, r.c.changedBy, r.c.channel,
-      en(`result.${r.check.result}`), r.check.risk, r.c.payments.length, Math.round(r.total), r.status,
-      r.dec?.by ?? "", r.dec?.spokenTo ?? "", r.dec?.number ?? "", r.dec?.readBack ?? "", r.dec?.reason ? en(`reason.${r.dec.reason}`) : "",
+      clientById(r.c.client).name, r.erp.system, r.c.supplier, r.c.regId, showRaw(r.c.old), showRaw(r.c.neu), r.c.changedOn, r.c.changedBy, t(`channel.${r.c.channel}`),
+      t(`result.${r.check.result}`), t(`risk.${r.check.risk}`), r.c.payments.length, csvNumber(r.total, lang, 0), t(`status.${r.status}`),
+      r.dec?.by ?? "", r.dec?.spokenTo ?? "", r.dec?.number ?? "", r.dec?.readBack ?? "", r.dec?.reason ? t(`reason.${r.dec.reason}`) : "",
     ]));
     out.push([]);
-    out.push(["audit_time", "supplier", "client", "action", "by", "detail"]);
+    out.push([c("audit")]);
+    out.push([c("time"), c("supplier"), c("client"), c("action"), c("by"), c("detail")]);
     log.slice().reverse().forEach((e) => {
       const r = byId.get(e.id);
-      out.push([stamp(e.at), r?.c.supplier ?? e.id, r ? clientById(r.c.client).name : "", en(`audit.${e.action}`), e.by, e.action === "blocked" ? en(`reason.${e.text}`) : e.text ?? ""]);
+      out.push([stamp(e.at), r?.c.supplier ?? e.id, r ? clientById(r.c.client).name : "", t(`audit.${e.action}`), e.by, e.action === "blocked" ? t(`reason.${e.text}`) : e.text ?? ""]);
     });
     return out;
   };

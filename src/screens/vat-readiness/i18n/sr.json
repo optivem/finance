@@ -198,7 +198,12 @@
     "ledAmt": "Knjiga (osnovica / PDV)",
     "type": "Vrsta razlike",
     "matched": "Uparene",
-    "differs": "Razlike"
+    "differs": "Razlike",
+    "sefNet": "SEF osnovica",
+    "sefVat": "SEF PDV",
+    "ledNet": "Knjige osnovica",
+    "ledVat": "Knjige PDV",
+    "diffAmt": "Razlika"
   },
   "period": "novembar 2026.",
   "deadlineVal": "15.12.2026.",
@@ -489,5 +494,25 @@
     "indivShort": "pojedinačna evidencija PDV",
     "logSubmit": "Evidencija PDV podneta (simulirano)",
     "logWithdraw": "Evidencija PDV povučena (simulirano)"
+  },
+  "diffNet": "osnovica {{v}}",
+  "matchAlt": "Upareno {{matched}} od {{all}} dokumenata, neupareno {{open}}",
+  "matchOpen": "Još nije upareno",
+  "csv": {
+    "section": "Odeljak",
+    "party": "Partner",
+    "net": "Osnovica",
+    "vat": "PDV",
+    "payable": "Za uplatu (+) / povraćaj (-)",
+    "status": "Status",
+    "note": "Napomena",
+    "user": "Korisnik",
+    "at": "Vreme",
+    "pending": "Za proveru",
+    "diff": "Razlika",
+    "return": "Nacrt prijave",
+    "record": "Evidencija PDV",
+    "log": "Dnevnik odluka",
+    "draftStatus": "Nacrt za proveru, nikad podnet"
   }
 }

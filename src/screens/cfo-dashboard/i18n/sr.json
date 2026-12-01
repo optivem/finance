@@ -251,5 +251,36 @@
     "note": "Vidite samo svoje preduzeće: {{name}}."
   },
   "kPortRev": "Prihodi, svi klijenti",
-  "kPortCash": "Gotovina, svi klijenti"
+  "kPortCash": "Gotovina, svi klijenti",
+  "mx": {
+    "title": "Klijenti na jednom mestu, novembar 2026",
+    "lead": "Svaki pokazatelj sa semaforom u odnosu na budžet. Izaberite broj da biste prešli na karticu klijenta.",
+    "client": "Klijent",
+    "kpi": {
+      "rev": "Prihod",
+      "gm": "Bruto marža",
+      "ebitda": "EBITDA",
+      "cash": "Gotovina",
+      "dso": "DSO",
+      "dpo": "DPO"
+    },
+    "open": "{{client}}, {{kpi}}: {{value}}, {{light}}. Prikaži karticu klijenta"
+  },
+  "bulkAccept": "Prihvati izabrane ({{count}})",
+  "printTitle": "Izveštaj za upravu finansijskog direktora",
+  "printAll": "Svi klijenti ({{n}})",
+  "csv": {
+    "section": "Odeljak",
+    "client": "Klijent",
+    "line": "Stavka bilansa uspeha",
+    "variance": "Odstupanje (RSD)",
+    "variancePct": "Odstupanje %",
+    "confidence": "Pouzdanost %",
+    "status": "Status",
+    "text": "Komentar",
+    "decidedAt": "Odlučeno",
+    "decidedBy": "Odlučio",
+    "note": "Napomena u izveštaju",
+    "log": "Dnevnik odluka"
+  }
 }

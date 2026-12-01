@@ -34,5 +34,11 @@ export function timeSaved(statementTx: number, suggestions: number, manual: numb
   return { manualMin, autoMin, savedPct: Math.round((1 - autoMin / manualMin) * 100) };
 }
 
-/** "1 h 5 min" or "45 min". */
-export const fmtMinutes = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
+/** The statement's booking dates are written "27.11." (day and month of 2026): the ISO date "2026-11-27" for formatting and sorting. */
+export const isoDay = (s: string) => {
+  const m = /^(\d{1,2})\.(\d{1,2})\.$/.exec(s);
+  return m ? `2026-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : s;
+};
+
+/** A client's statement deadline (day and month; December is still 2026) as an ISO date. */
+export const dueOf = (x: { d: number; m: number }) => `2026-${String(x.m).padStart(2, "0")}-${String(x.d).padStart(2, "0")}`;

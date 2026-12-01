@@ -122,18 +122,22 @@
     "Le rejet exige un motif, et chaque décision est consignée avec l’utilisateur et l’heure",
     "Seuls le statut de la tâche, le jour d’échéance et le rôle sont transmis à l’IA, aucune donnée personnelle"
   ],
-  "csvHead": [
-    "heure",
-    "client",
-    "blocage",
-    "suggestion",
-    "niveau_confiance",
-    "décision",
-    "motif",
-    "prévision_avant",
-    "prévision_après",
-    "utilisateur"
-  ],
+  "csv": {
+    "area": "Domaine",
+    "done": "Tâches terminées",
+    "total": "Tâches au total",
+    "time": "Heure",
+    "blocker": "Blocage",
+    "suggestion": "Suggestion",
+    "confidence": "Niveau de confiance (%)",
+    "decision": "Décision",
+    "reason": "Motif",
+    "fBefore": "Prévision avant",
+    "fAfter": "Prévision après",
+    "user": "Utilisateur",
+    "clients": "Exporter les clients (CSV)",
+    "tasks": "Exporter la checklist (CSV)"
+  },
   "help": {
     "title": "Mode d’emploi",
     "lead": "Quatre étapes pour parcourir la démo, un aide-mémoire d’une page et des réponses aux questions fréquentes.",

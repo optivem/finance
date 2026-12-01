@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useClient } from "@/lib/clientChoice";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -10,13 +9,17 @@ import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { ClientPicker } from "@/module-template/ClientPicker";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { PrintButton, PrintHeader } from "@/module-template/PrintButton";
+import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
+import { formatDate, formatNumber, formatMonth, formatPct, formatTime } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles, type KpiDelta } from "@/module-template/KpiTiles";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { StackTable } from "@/module-template/StackTable";
-import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { DecisionButtons, actionClass, pageAction, type Suggested } from "@/module-template/DecisionButtons";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
@@ -30,6 +33,9 @@ import "./style.css";
 
 const GLYPH = { g: "✓", a: "◆", r: "▼" } as const;
 const focusSoon = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
+/** The month the pack covers and the day its data is from. */
+const MONTH = "2026-11-15", AS_OF = "2026-11-30";
+const KPI_KEYS = ["rev", "gm", "ebitda", "cash", "dso", "dpo"] as const;
 
 // Units written next to numbers (Serbian already in Cyrillic: these strings skip t()).
 const UNITS = {
@@ -52,19 +58,25 @@ function Dashboard({ dto }: { dto: CfoDto }) {
   const [picked, setCur] = useClient("c1"); // the shared client choice (#128)
   const cur: ClientId = scope ?? picked;
   const [editing, setEditing] = useState<string | null>(null);
-  const { decisions: dec, log, decide: put, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first
+  const { decisions: dec, log, decide: put, decideMany, undo: drop } = useDecisionStore<Decision, LogEntry>({ saved: dto.state, save: api.cfoDashboard.save }); // log: newest first
 
-  const nf = (n: number, d = 0) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
-  const sgn = (n: number, d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d, signDisplay: "exceptZero" }).format(n);
+  const nf = (n: number, d = 0) => formatNumber(Number(n.toFixed(d)) || 0, locale, d);
+  const sgn = (n: number, d: number) => (Number(Math.abs(n).toFixed(d)) === 0 ? nf(0, d) : `${n > 0 ? "+" : "-"}${nf(Math.abs(n), d)}`);
+  const pctS = (p: number) => (Number(Math.abs(p).toFixed(1)) === 0 ? formatPct(0, locale, 1) : `${p > 0 ? "+" : "-"}${formatPct(Math.abs(p), locale, 1)}`);
   const M = (n: number, signed = false) => `${signed ? sgn(n / 1e6, 1) : nf(n / 1e6, 1)} ${U.m}`;
   const hh = (n: number) => `${nf(n, 1)} ${U.h}`;
   const unitPp = U.pp, unitD = U.d;
   const month = (i: number) => t(`months.${i}`);
-  const shown = (k: Kpi, v: number) => (k.key === "gm" ? `${nf(v, 1)}%` : k.kind === "d" ? `${nf(v)} ${unitD}` : M(v));
-  const delta = (k: Kpi, b: number) => (k.kind === "pct" ? `${sgn(((k.act - b) / Math.abs(b)) * 100, 1)}%` : k.kind === "pp" ? `${sgn(k.act - b, 1)} ${unitPp}` : `${sgn(k.act - b, 0)} ${unitD}`);
+  const shown = (k: Kpi, v: number) => (k.key === "gm" ? formatPct(v, locale, 1) : k.kind === "d" ? `${nf(v)} ${unitD}` : M(v));
+  const delta = (k: Kpi, b: number) => (k.kind === "pct" ? pctS(((k.act - b) / Math.abs(b)) * 100) : k.kind === "pp" ? `${sgn(k.act - b, 1)} ${unitPp}` : `${sgn(k.act - b, 0)} ${unitD}`);
   const name = (id: ClientId) => tx(clientById(id).name);
 
   const textOf = (f: Flag) => dec[f.id]?.text ?? t(`comments.${f.id}.text`);
+
+  // Bulk accept (#129): open comments of the client shown in step 3 that are not low confidence. One audit entry per comment.
+  const sel = useBulkSelection(flags(dataOf(cur)).filter((f) => stOf(dec, f.id) === "pending" && confOf(f.id) >= LOW_CONF).map((f) => f.id));
+  const acceptMany = (ids: string[]) =>
+    decideMany(ids, () => ({ status: "accepted" }), (id, prev): LogEntry => ({ at: new Date(), id, action: "accepted", before: prev?.status ?? "pending", after: "accepted" }));
 
   const record = (id: string, action: Action, after: Status, text?: string) => {
     const entry = (prev?: Decision): LogEntry => ({ at: new Date(), id, action, before: prev?.status ?? "pending", after });
@@ -101,6 +113,32 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     </li>
   );
 
+  // Client × KPI matrix (#139): one row per client, the six headline figures with their traffic light. On screen a figure
+  // jumps to that client's card; on paper (the CFO pack) the figures are plain text.
+  const showCard = (id: ClientId) => {
+    const el = document.getElementById(`cf-card-${id}`);
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    el?.focus({ preventScroll: true });
+  };
+  const matrix = (live: boolean) => (
+    <div className="cf-mx" tabIndex={live ? 0 : undefined} role={live ? "region" : undefined} aria-label={live ? t("mx.title") : undefined}>
+      <StackTable
+        className="cf-matrix"
+        columns={[{ label: t("mx.client"), role: "party" }, ...KPI_KEYS.map((k) => ({ label: t(`mx.kpi.${k}`), role: "amount" as const, className: "num" }))]}
+        rows={DATA.map((cl) => ({
+          key: cl.id,
+          cells: [<strong>{name(cl.id)}</strong>, ...kpis(cl).map((k) => {
+            const v = shown(k, k.act), light = t(`light.${k.light}`);
+            const body = <><span className="mx-v">{v}</span><span className={`mx-dot lt-${k.light}`} aria-hidden="true">{GLYPH[k.light]}</span><span className="sr-only">{light}</span></>;
+            return live
+              ? <button type="button" className="mx-cell" data-mx={`${cl.id}-${k.key}`} aria-label={t("mx.open", { client: name(cl.id), kpi: t(`kpi.${k.key}`), value: v, light })} onClick={() => showCard(cl.id)}>{body}</button>
+              : <span className="mx-cell">{body}</span>;
+          })],
+        }))}
+      />
+    </div>
+  );
+
   // ---- Step 1: overview ----
   const overview = ({ go }: StepNav) => {
     const c = counts(dec), th = totalHours(dec);
@@ -119,18 +157,23 @@ function Dashboard({ dto }: { dto: CfoDto }) {
           { label: t("kPortRev"), value: nf(rev / 1e6, 1), unit: U.m, delta: vsOct(rev, revOct) },
           { label: t("kPortCash"), value: nf(cash / 1e6, 1), unit: U.m, delta: vsOct(cash, cashOct) },
           { label: t("common:kpi.clients"), value: DATA.length }, { label: t("kFlagged"), value: c.total, tone: "ai" },
-          { label: t("kReview"), value: c.pending, tone: "warn" }, { label: t("kSaved"), value: nf(th.saved, 1), unit: "h", tone: "good" },
+          { label: t("kReview"), value: c.pending, state: { done: c.total - c.pending, total: c.total, attention: c.pending } }, { label: t("kSaved"), value: nf(th.saved, 1), unit: U.h },
         ]} />
         {!scope && <NeedsAttention />}
+        <div className="card cf-mx-card">
+          <h3>{t("mx.title")}</h3>
+          <p className="muted small">{t("mx.lead")}</p>
+          {matrix(true)}
+        </div>
         <h3 className="sect">{t("clientsTitle")}</h3>
         <div className="cl-grid">
           {DATA.map((cl) => {
             const k = kpis(cl), red = k.filter((x) => x.light === "r").length, ps = packState(cl);
             return (
-              <article className="cl-card" key={cl.id}>
+              <article className="cl-card" key={cl.id} id={`cf-card-${cl.id}`} tabIndex={-1} aria-label={name(cl.id)}>
                 <div className="cl-head">
                   <div><h4>{name(cl.id)}</h4><small>{tx(t(`sectors.${cl.id}`))}</small></div>
-                  <Button variant="mini" aria-label={`${t("open")}: ${name(cl.id)}`} onClick={() => { setCur(cl.id); go(1); }}>{t("open")}</Button>
+                  <Button variant="mini" className={pageAction(false)} aria-label={`${t("open")}: ${name(cl.id)}`} onClick={() => { setCur(cl.id); go(1); }}>{t("open")}</Button>
                 </div>
                 <p className="cl-state"><span className={`tag ${ps.cls}`}>{ps.txt}</span>{red > 0 && <span className="tag rejected">{t("offTrack", { n: red })}</span>}</p>
                 <ul className="krs">{k.map((x) => kpiItem(x, cl.id))}</ul>
@@ -205,15 +248,22 @@ function Dashboard({ dto }: { dto: CfoDto }) {
       <>
         <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
         <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
-        {!scope && <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); }} />}
+        {!scope && <ClientPicker value={cur} onChange={(id) => { setCur(id); setEditing(null); sel.clear(); }} />}
+        {fl.length > 0 && <div className="q-tools"><SelectAll sel={sel} /></div>}
         <div className="ai-list">
           {!fl.length && <div className="card clear-note"><p><span aria-hidden="true">✓</span> {t("s2None")}</p></div>}
           {fl.map((f) => {
             const s = stOf(dec, f.id), conf = confOf(f.id), low = conf < LOW_CONF;
             const isEd = editing === f.id;
+            // One filled action per row (#135): Accept for a confident draft, Edit for a low-confidence one.
+            const sug: Suggested = low ? "other" : "accept";
+            const edit = sug === "other"
+              ? <Button className={actionClass("other", sug)} data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>
+              : <Button variant="link" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>;
             return (
               <article key={f.id} className={`ai ${s} ${low ? "flag" : ""}`}>
                 <div className="ai-row">
+                  <RowPick sel={sel} id={f.id} label={`${t(`lines.${f.line}`)}, ${M(f.diff, true)} RSD`} />
                   <div className="ai-main">
                     <div className="ai-kind">{t(`lines.${f.line}`)}</div>
                     <div className="ai-line"><strong>{M(f.diff, true)} RSD</strong> ({sgn(f.pct, 1)}%) {t("againstBud")}</div>
@@ -222,8 +272,8 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                         <label className="ed-l" htmlFor={`ed-${f.id}`}>{t("editLabel")}</label>
                         <textarea id={`ed-${f.id}`} rows={4} data-ta={f.id} defaultValue={textOf(f)} autoFocus />
                         <div className="ai-btns">
-                          <Button variant="ok" onClick={() => saveEdit(f.id)}>{t("save")}</Button>
-                          <Button variant="no" onClick={() => { setEditing(null); focusSoon(`[data-edit="${f.id}"]`); }}>{t("common:template.cancel")}</Button>
+                          <Button variant="ok" className="fill" onClick={() => saveEdit(f.id)}>{t("save")}</Button>
+                          <Button variant="no" className="out" onClick={() => { setEditing(null); focusSoon(`[data-edit="${f.id}"]`); }}>{t("common:template.cancel")}</Button>
                         </div>
                       </>
                     ) : <p className="ai-text">{textOf(f)}</p>}
@@ -235,9 +285,9 @@ function Dashboard({ dto }: { dto: CfoDto }) {
                     <ConfidenceChip value={conf} />
                     <ConfidenceMeter value={conf} label={t("conf")} />
                     {!isEd && (
-                      <DecisionButtons decision={s === "pending" ? null : s === "rejected" ? "rejected" : "accepted"}
+                      <DecisionButtons decision={s === "pending" ? null : s === "rejected" ? "rejected" : "accepted"} suggested={sug} oneRow
                         labels={{ accept: t("accept"), reject: t("common:template.reject"), undo: t("common:template.undo"), accepted: t(`status.${s}`), rejected: t(`status.${s}`) }}
-                        other={<Button className="alt" data-edit={f.id} onClick={() => setEditing(f.id)}>{t("edit")}</Button>}
+                        other={edit}
                         acceptAttrs={{ "data-accept": f.id }} undoAttrs={{ "data-undo": f.id }}
                         onAccept={() => decide(f.id, "accepted")} onReject={() => decide(f.id, "rejected")} onUndo={() => decide(f.id, "undone")} />
                     )}
@@ -247,6 +297,8 @@ function Dashboard({ dto }: { dto: CfoDto }) {
             );
           })}
         </div>
+        <BulkConfirmBar sel={sel} action={(n) => t("bulkAccept", { count: n })} onConfirm={acceptMany}
+          items={fl.map((f) => ({ id: f.id, label: t(`lines.${f.line}`), detail: `${M(f.diff, true)} RSD` }))} />
         <StepActions />
       </>
     );
@@ -260,11 +312,20 @@ function Dashboard({ dto }: { dto: CfoDto }) {
     const tc = (k: string) => t(`tc.${k}`);
     return (
       <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
-        <KpiTiles items={[
-          { label: t("kDecided"), value: `${decided} / ${c.total}`, tone: "ai" }, { label: t("kNotes"), value: c.accepted + c.edited, tone: "good" },
-          { label: t("kLeft"), value: c.rejected, tone: "warn" }, { label: t("kHours"), value: nf(th.saved, 1), tone: "good" }, { label: t("kPct"), value: `${pct}%`, tone: "good" },
-        ]} />
+        <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<>
+          <PrintButton variant="default" className={pageAction(false)} />
+          <CsvExportButton variant="default" className={pageAction(false)} label={t("export")} filename="cfo-pack-nov-2026.csv" columns={csvCols} data={csvData} />
+        </>} />
+        <PrintHeader title={t("printTitle")} client={scope ? name(scope) : t("printAll", { n: DATA.length })}
+          period={formatMonth(MONTH, locale, { long: true })} asOf={formatDate(AS_OF, locale)} />
+        <div className="noprint"><KpiTiles items={[
+          { label: t("kDecided"), value: `${decided} / ${c.total}`, state: { done: decided, total: c.total } }, { label: t("kNotes"), value: c.accepted + c.edited },
+          { label: t("kLeft"), value: c.rejected, state: { done: 0, total: 0, attention: c.rejected } }, { label: t("kHours"), value: nf(th.saved, 1), unit: U.h }, { label: t("kPct"), value: formatPct(pct, locale) },
+        ]} /></div>
+        <div className="print-only cf-print-mx">
+          <h3>{t("mx.title")}</h3>
+          {matrix(false)}
+        </div>
         <div className="card">
           <h3>{t("packTitle")}</h3>
           <div>
@@ -286,7 +347,7 @@ function Dashboard({ dto }: { dto: CfoDto }) {
             })}
           </div>
         </div>
-        <div className="grid2">
+        <div className="grid2 noprint">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="bars">
@@ -310,36 +371,41 @@ function Dashboard({ dto }: { dto: CfoDto }) {
             <ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
-        <AuditLog rows={log.map((e, n): AuditRow => {
+        <div className="noprint"><AuditLog rows={log.map((e, n): AuditRow => {
           const f = findFlag(e.id);
           return {
-            key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }),
+            key: `${n}-${e.id}`, time: formatTime(e.at, locale, true),
             action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "rejected" ? "rejected" : e.action === "undone" ? "" : "approved",
             title: name(f.c.id), subject: `${t(`lines.${f.line}`)}, ${M(f.diff, true)} RSD`, by: t("auditUser"),
             change: `${t(`status.${e.before}`)} → ${t(`status.${e.after}`)}`,
           };
-        })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
+        })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} /></div>
 
-        <StepActions extra={<CsvExportButton label={t("export")} filename="cfo-pack-nov-2026.csv" rows={csvRows} />} />
+        <StepActions />
       </>
     );
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", "cfo-dashboard");
-    const stamp = (d: Date) => d.toISOString().replace("T", " ").slice(0, 19);
-    const rows: (string | number)[][] = [["section", "client", "line", "variance_rsd", "variance_pct", "confidence", "status", "text", "decided_at", "decided_by"]];
-    allFlags().forEach((f) => {
-      const d = dec[f.id];
-      rows.push(["note", clientById(f.c.id).name, en(`lines.${f.line}`), f.diff, f.pct.toFixed(1), confOf(f.id), stOf(dec, f.id), d?.text ?? en(`comments.${f.id}.text`), "", ""]);
-    });
-    log.slice().reverse().forEach((e) => {
-      const f = findFlag(e.id);
-      rows.push(["log", clientById(f.c.id).name, en(`lines.${f.line}`), f.diff, f.pct.toFixed(1), confOf(f.id), `${e.action} (${e.before} -> ${e.after})`, "", stamp(e.at), en("auditUser")]);
-    });
-    return rows;
-  };
+  // CSV (#131): one line per comment, then one per logged decision, in the active language.
+  interface CsvLine { section: "note" | "log"; f: Flag; status: string; text: string; at?: Date; by?: string }
+  const csvCols: CsvColumn<CsvLine>[] = [
+    { header: t("csv.section"), value: (r) => t(`csv.${r.section}`) },
+    { header: t("csv.client"), value: (r) => name(r.f.c.id) },
+    { header: t("csv.line"), value: (r) => t(`lines.${r.f.line}`) },
+    { header: t("csv.variance"), value: (r) => r.f.diff, type: "number", decimals: 0 },
+    { header: t("csv.variancePct"), value: (r) => r.f.pct, type: "number", decimals: 1 },
+    { header: t("csv.confidence"), value: (r) => confOf(r.f.id), type: "number", decimals: 0 },
+    { header: t("csv.status"), value: (r) => r.status },
+    { header: t("csv.text"), value: (r) => r.text },
+    { header: t("csv.decidedAt"), value: (r) => r.at, type: "datetime" },
+    { header: t("csv.decidedBy"), value: (r) => r.by },
+  ];
+  const csvData = (): CsvLine[] => [
+    ...allFlags().map((f): CsvLine => ({ section: "note", f, status: t(`status.${stOf(dec, f.id)}`), text: textOf(f) })),
+    ...log.slice().reverse().map((e): CsvLine => ({
+      section: "log", f: findFlag(e.id), status: `${t(`auditAct.${e.action}`)}: ${t(`status.${e.before}`)} → ${t(`status.${e.after}`)}`, text: "", at: e.at, by: t("auditUser"),
+    })),
+  ];
 
   const labels = t("steps", { returnObjects: true }) as string[];
   const steps = [overview, clientView, comments, result].map((render, n) => ({ label: labels[n], render }));

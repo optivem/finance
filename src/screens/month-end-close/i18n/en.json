@@ -122,18 +122,22 @@
     "Rejecting needs a reason, and every decision goes to the log with user and time",
     "Only the task status, due day and role go to the AI, no personal data"
   ],
-  "csvHead": [
-    "time",
-    "client",
-    "blocker",
-    "suggestion",
-    "confidence",
-    "decision",
-    "reason",
-    "forecast_before",
-    "forecast_after",
-    "user"
-  ],
+  "csv": {
+    "area": "Area",
+    "done": "Tasks done",
+    "total": "Tasks total",
+    "time": "Time",
+    "blocker": "Blocker",
+    "suggestion": "Suggestion",
+    "confidence": "Confidence (%)",
+    "decision": "Decision",
+    "reason": "Reason",
+    "fBefore": "Forecast before",
+    "fAfter": "Forecast after",
+    "user": "User",
+    "clients": "Export clients (CSV)",
+    "tasks": "Export checklist (CSV)"
+  },
   "help": {
     "title": "How to use this",
     "lead": "Four steps through the demo, a one-page cheat sheet and answers to common questions.",

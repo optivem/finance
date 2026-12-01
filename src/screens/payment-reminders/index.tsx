@@ -17,7 +17,7 @@ import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { actionClass, pageAction } from "@/module-template/DecisionButtons";
 import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
-import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
+import { formatDate, formatInt, formatMoney, formatPct, formatTime } from "@/lib/format";
 import type { CsvColumn } from "@/lib/csv";
 import { api } from "@/lib/api";
 import type { AdminDto, ClientViewDto, ReminderDto } from "@/lib/contracts";
@@ -337,7 +337,7 @@ function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: A
 
   // ---- Step 4: result, log and export ----
   const auditRows = (): AuditRow[] => {
-    const time = (d: Date) => new Date(d).toLocaleTimeString(locale, { hour12: false });
+    const time = (d: Date) => formatTime(d, locale, true);
     const out = log.map((e, n): AuditRow => {
       const base = { key: String(n), time: time(e.at), action: e.action, actionLabel: t(`audit.${e.action}`), by: tx(USER) };
       const tone = e.action === "sent" ? "approved" : e.action === "skipped" || e.action === "paused" ? "warn" : "";

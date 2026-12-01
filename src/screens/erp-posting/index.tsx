@@ -18,7 +18,9 @@ import { api } from "@/lib/api";
 import type { ErpDto } from "@/lib/contracts";
 import { clientById, type ClientId } from "@/lib/clients";
 import { configPath } from "@/lib/connectors";
-import { buildCsv, downloadCsv } from "@/lib/csv";
+import { buildCsv, downloadCsv, type CsvColumn } from "@/lib/csv";
+import { formatDate, formatMoney, formatTime } from "@/lib/format";
+import { emphasis, pageAction } from "@/module-template/DecisionButtons";
 import { matrixNow, useAdminDecisions, type PermRole } from "@/lib/permissions";
 import { FIRM_PEOPLE, FIRM_ROLES, actingWho, useSession, type FirmRole } from "@/lib/session";
 import { StatusChip } from "@/screens/connectors/StatusChip";
@@ -53,9 +55,10 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
   const [reasonErr, setReasonErr] = useState<{ len: number; min: number } | null>(null);
   const [ccPick, setCcPick] = useState<Record<string, string>>({});
 
-  const nf = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(n);
+  // Shared formatting (#130): amounts with 2 decimals in the entry, the journal lines and the documents table.
+  const nf = (n: number) => formatMoney(n, locale);
   const rsd = (n: number) => t("money", { v: nf(n) });
-  const day = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const day = (iso: string) => formatDate(iso, locale);
   const cname = (id: ClientId) => tx(clientById(id).name);
   /**
    * A translation with product names and codes kept as they are: Serbian is shown in Cyrillic, but "Business Central"
@@ -165,17 +168,29 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     for (const l of linesOf(e, d)) out.push([dateOf(e, d), e.id.toUpperCase(), l.gl?.code ?? l.konto, l.gl?.name ?? l.kontoName, l.cc?.theirs ?? "", l.debit.toFixed(2), l.credit.toFixed(2), i18n.getFixedT("en", "erp-posting")(`kind.${e.kind}`)]);
     return out;
   };
-  const allRows = () => {
-    const out: (string | number)[][] = [["entry", "client", "kind", "target_system", "status", "document", "period", "posting_date", "prepared_by", "approved_by", "our_konto", "our_konto_name", "their_gl_account", "their_gl_name", "our_cost_centre", "their_cost_centre", "debit", "credit"]];
-    for (const e of D.ENTRIES) {
-      const d = decOf(e, decs), tg = target(e.client);
-      for (const l of linesOf(e, d)) out.push([
-        e.id, clientById(e.client).name, e.kind, sysName(tg), d.status, d.doc ?? "", periodOf(tg.system, dateOf(e, d)), dateOf(e, d), e.preparedBy, d.status !== "pending" ? d.by ?? "" : "",
-        l.konto, l.kontoName, l.gl?.code ?? "", l.gl?.name ?? "", l.cc?.ours ?? "", l.cc?.theirs ?? "", l.debit.toFixed(2), l.credit.toFixed(2),
-      ]);
-    }
-    return out;
-  };
+  /** All postings, one row per journal line (#131): translated headers, amounts with the language's decimal mark, ISO dates. */
+  type CsvLine = { e: Entry; d: Dec; tg: Target; l: ReturnType<typeof linesOf>[number] };
+  const allLines = (): CsvLine[] => D.ENTRIES.flatMap((e) => { const d = decOf(e, decs), tg = target(e.client); return linesOf(e, d).map((l) => ({ e, d, tg, l })); });
+  const csvCols: CsvColumn<CsvLine>[] = [
+    { header: t("csv.entry"), value: (x) => x.e.id },
+    { header: t("csv.client"), value: (x) => cname(x.e.client) },
+    { header: t("csv.kind"), value: (x) => t(`kind.${x.e.kind}`) },
+    { header: t("cols.system"), value: (x) => sysName(x.tg) },
+    { header: t("csv.status"), value: (x) => t(`status.${x.d.status}`) },
+    { header: t("cols.doc"), value: (x) => x.d.doc ?? "" },
+    { header: t("cols.period"), value: (x) => periodOf(x.tg.system, dateOf(x.e, x.d)) },
+    { header: t("csv.date"), value: (x) => dateOf(x.e, x.d), type: "date" },
+    { header: t("f.prepared"), value: (x) => tx(x.e.preparedBy) },
+    { header: t("f.approved"), value: (x) => (x.d.status !== "pending" && x.d.by ? tx(x.d.by) : "") },
+    { header: t("cols.konto"), value: (x) => x.l.konto },
+    { header: t("csv.kontoName"), value: (x) => tx(x.l.kontoName) },
+    { header: t("csv.glCode"), value: (x) => x.l.gl?.code ?? "" },
+    { header: t("csv.glName"), value: (x) => (x.l.gl ? tx(x.l.gl.name) : "") },
+    { header: t("csv.ccOurs"), value: (x) => x.l.cc?.ours ?? "" },
+    { header: t("csv.ccTheirs"), value: (x) => x.l.cc?.theirs ?? "" },
+    { header: t("cols.debit"), value: (x) => x.l.debit, type: "number" },
+    { header: t("cols.credit"), value: (x) => x.l.credit, type: "number" },
+  ];
 
   // ---- Shared parts ----
   const roleWord = (r: PermRole) => t(`admin:perm.role.${r}`);
@@ -208,14 +223,19 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
   );
   const kpiTiles = () => (
     <KpiTiles items={[
-      { label: t("kPending"), value: String(K.pending), tone: "warn" },
-      { label: t("kReady"), value: String(K.ready), tone: "ai" },
-      { label: t("kFailed"), value: String(K.failed), tone: "warn" },
-      { label: t("kDone"), value: `${K.done} / ${K.total}`, tone: "good" },
+      // Tile tones from state (#136): to approve and still to post are work not done yet (neutral), failed postings are a problem.
+      { label: t("kPending"), value: String(K.pending), tone: "neutral" },
+      { label: t("kReady"), value: String(K.ready), tone: "neutral" },
+      { label: t("kFailed"), value: String(K.failed), state: { done: 0, total: 0, problems: K.failed } },
+      { label: t("kDone"), value: `${K.done} / ${K.total}`, state: { done: K.done, total: K.total } },
     ]} />
   );
-  const linesTable = (e: Entry, d: Dec, tg: Target) => (
-    <details className="ep-lines" data-lines={e.id}>
+  const linesTable = (e: Entry, d: Dec, tg: Target, open = false) => {
+    const lines = linesOf(e, d);
+    const dr = lines.reduce((a, l) => a + l.debit, 0), cr = lines.reduce((a, l) => a + l.credit, 0);
+    const diff = Math.round((dr - cr) * 100) / 100;
+    return (
+    <details className="ep-lines" data-lines={e.id} open={open}>
       <summary>{tl("linesTitle", { system: sysName(tg) }, { n: e.lines.length })}</summary>
       <div className="ep-scroll" role="region" aria-label={`${t("linesAria", { n: e.lines.length })} · ${sysName(tg)}`} tabIndex={0}>
         <table className="ep-t">
@@ -229,7 +249,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             </tr>
           </thead>
           <tbody>
-            {linesOf(e, d).map((l, n) => (
+            {lines.map((l, n) => (
               <tr key={n}>
                 <th scope="row"><span className="mono">{l.konto}</span> {tx(l.kontoName)}</th>
                 <td>{l.gl ? <><span className="mono">{l.gl.code}</span> {tx(l.gl.name)}</> : <span className="ep-bad">{t("notMapped")}</span>}</td>
@@ -245,11 +265,24 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr className="ep-total" data-balance={diff === 0 ? "ok" : "off"}>
+              <th scope="row" colSpan={3}>
+                {t("totalDrCr")}{" "}
+                {diff === 0
+                  ? <span className="ep-bal ok"><span aria-hidden="true">✓</span> {t("balanced")}</span>
+                  : <span className="tag rejected ep-bal" role="alert"><span aria-hidden="true">✕</span> {t("imbalance", { v: nf(Math.abs(diff)) })}</span>}
+              </th>
+              <td className="num">{nf(dr)}</td>
+              <td className="num">{nf(cr)}</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
       <p className="small muted">{t("linesNote")}</p>
     </details>
-  );
+    );
+  };
   const head = (e: Entry, d: Dec, tg: Target) => (
     <>
       <div className="ep-top">
@@ -278,7 +311,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
       <article key={e.id} className="card ep-entry" data-entry={e.id}>
         {head(e, d, tg)}
         {d.status === "rejected" && d.text && <p className="small"><b>{t("reasonLabel")}:</b> {d.text}</p>}
-        {linesTable(e, d, tg)}
+        {linesTable(e, d, tg, d.status === "pending")}
         {refusalLine(e)}
         {isRej && (
           <div className="ep-rej">
@@ -301,8 +334,8 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
           <div className="ai-btns ep-btns">
             {d.status === "pending" ? (
               <>
-                <Button variant="ok" data-approve={e.id} onClick={() => approve(e)}>{t("approve")}</Button>
-                <Button variant="no" data-reject={e.id} onClick={() => { setRejecting(e.id); setReason(""); setReasonErr(null); }}>{t("common:template.reject")}</Button>
+                <Button variant="ok" className={emphasis("accept", "none")} data-approve={e.id} onClick={() => approve(e)}>{t("approve")}</Button>
+                <Button variant="no" className={emphasis("reject", "none")} data-reject={e.id} onClick={() => { setRejecting(e.id); setReason(""); setReasonErr(null); }}>{t("common:template.reject")}</Button>
               </>
             ) : <Button variant="link" data-undo={e.id} onClick={() => undo(e)}>{t("common:template.undo")}</Button>}
           </div>
@@ -357,7 +390,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             <>
               <p className="small ep-wait" role="status">{t("waitingReopen", { period })}</p>
               <div className="ai-btns ep-btns">
-                <Button variant="ok" data-retry={e.id} onClick={() => doPost(e)}>{t("retryReopened")}</Button>
+                <Button variant="ok" className={emphasis("accept", "none")} data-retry={e.id} onClick={() => doPost(e)}>{t("retryReopened")}</Button>
                 <Button variant="link" data-undo={e.id} onClick={() => undo(e)}>{t("common:template.undo")}</Button>
               </div>
             </>
@@ -396,7 +429,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
           {options.map((o) => <option key={o.code} value={o.code}>{o.code} · {tx(o.name)}</option>)}
         </select>
         <div className="ai-btns ep-btns">
-          <Button variant="ok" data-fix-map={e.id} onClick={() => mapCc(e, pick)}>{t("mapRetry")}</Button>
+          <Button variant="ok" className={emphasis("accept", sug ? "accept" : "none")} data-fix-map={e.id} onClick={() => mapCc(e, pick)}>{t("mapRetry")}</Button>
           <Button variant="link" data-retry={e.id} onClick={() => doPost(e)}>{t("retry")}</Button>
         </div>
       </div>
@@ -428,8 +461,8 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
           <>
             <div className="ai-btns ep-btns">
               {tg.system
-                ? <Button variant="ok" data-post={e.id} disabled={blocked(e, d)} onClick={() => doPost(e)}>{tl("postTo", { system: tg.system })}</Button>
-                : <Button variant="ok" data-export={e.id} disabled={blocked(e, d)} onClick={() => exportFile(e)}>{t("exportFile")}</Button>}
+                ? <Button variant="ok" className={emphasis("accept", "none")} data-post={e.id} disabled={blocked(e, d)} onClick={() => doPost(e)}>{tl("postTo", { system: tg.system })}</Button>
+                : <Button variant="ok" className={emphasis("accept", "none")} data-export={e.id} disabled={blocked(e, d)} onClick={() => exportFile(e)}>{t("exportFile")}</Button>}
             </div>
             <p className="small muted ep-sim">{tg.system ? tl("postSim", { system: tg.system }) : t("exportSim")}</p>
           </>
@@ -438,7 +471,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
         {d.status === "exported" && (
           <>
             <p className="small ep-ok" role="status"><span aria-hidden="true">✓</span> {tl("exportedLine", { file: d.doc })}</p>
-            <div className="ai-btns ep-btns"><Button data-export-again={e.id} onClick={() => downloadCsv(d.doc ?? `${e.id}.csv`, buildCsv(fileRows(e)))}>{t("exportAgain")}</Button></div>
+            <div className="ai-btns ep-btns"><Button className={pageAction(false)} data-export-again={e.id} onClick={() => downloadCsv(d.doc ?? `${e.id}.csv`, buildCsv(fileRows(e)))}>{t("exportAgain")}</Button></div>
           </>
         )}
       </article>
@@ -467,7 +500,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     const done = D.ENTRIES.filter((e) => ["posted", "exported"].includes(decOf(e, decs).status));
     return (
       <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+        <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<CsvExportButton variant="default" className={pageAction(false)} label={t("csvAll")} filename="erp-postings-2026-11.csv" columns={csvCols} data={allLines} />} />
         {kpiTiles()}
         <div className="card">
           <h3>{t("docsTitle")}</h3>
@@ -501,11 +534,6 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             </table>
           </div>
         </div>
-        <div className="card">
-          <h3>{t("exportTitle")}</h3>
-          <p className="muted small">{t("exportLead")}</p>
-          <CsvExportButton label={t("csvAll")} filename="erp-postings-2026-11.csv" rows={allRows} />
-        </div>
         <AuditLog rows={auditRows()} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
         <StepActions />
       </>
@@ -530,7 +558,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     const e = D.ENTRIES.find((x) => x.id === r.id);
     return {
       key: String(n),
-      time: new Date(r.at).toLocaleTimeString(locale, { hour12: false }),
+      time: formatTime(r.at, locale, true),
       action: r.action,
       actionLabel: t(`audit.${r.action}`),
       tone: ["rejected", "refused", "failed"].includes(r.action) ? "rejected" : r.action === "undone" || r.action === "asked" ? "warn" : "approved",

@@ -13,7 +13,8 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { AgencyImpact } from "./AgencyImpact";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { IntegrationsInfo } from "./IntegrationsInfo";
-import { DEADLINE, TODAY } from "./data";
+import { DEADLINE, PORTFOLIO, TODAY } from "./data";
+import { useFormat } from "@/lib/format";
 import { daysLeft } from "./logic";
 import "./style.css";
 
@@ -29,7 +30,11 @@ function FirmHome() {
   const { t } = useTranslation("home");
   const common = useTranslation().t;
   const topics = useTranslation("topics").t;
-  const facts: [string, string | number][] = [[t("period"), t("periodValue")], [t("deadline"), t("deadlineValue")], [t("daysLeft"), daysLeft(TODAY, DEADLINE)], [t("clients"), CLIENTS.length]];
+  const f = useFormat();
+  // Tiles lead with money (#130): whole RSD with the unit shown. Overdue receivables need a look when any client has some (#136).
+  const sum = (k: "cash" | "overdue" | "vat") => CLIENTS.reduce((s, c) => s + PORTFOLIO[c.id][k], 0);
+  const lateClients = CLIENTS.filter((c) => PORTFOLIO[c.id].overdue > 0).length;
+  const rsd = (n: number) => f.money(n, undefined, { whole: true });
   return (
     <>
       <main>
@@ -38,7 +43,13 @@ function FirmHome() {
           <div className="page-head-actions"><TourButton /><IntegrationsInfo /></div>
         </header>
         <DemoNotice />
-        <KpiTiles items={facts.map(([label, value]) => ({ label, value }))} />
+        <KpiTiles items={[
+          { label: t("cash"), value: rsd(sum("cash")), unit: t("rsd") },
+          { label: t("overdue", { n: lateClients }), value: rsd(sum("overdue")), unit: t("rsd"), state: { done: 0, total: 0, attention: lateClients } },
+          { label: t("vatDue", { date: f.date(DEADLINE) }), value: rsd(sum("vat")), unit: t("rsd") },
+          { label: t("daysLeft"), value: f.int(daysLeft(TODAY, DEADLINE)) },
+          { label: t("clients"), value: f.int(CLIENTS.length) },
+        ]} />
         <NeedsAttention />
         <div className="card"><h2 className="as-h3">{common("strip.title")}</h2><ClientStrip linkTo={(id) => clientLink("/month-end-close/", id, "#step-2")} /></div>
         <AgencyImpact />

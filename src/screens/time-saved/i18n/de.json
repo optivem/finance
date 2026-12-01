@@ -91,5 +91,20 @@
     "int": "Sie haben {{value}} eingegeben; erwartet wird eine ganze Zahl zwischen {{min}} und {{max}}.",
     "orderAuto": "Sie haben {{value}} Min. eingegeben; mit dem System darf der Wert nicht über den heutigen {{limit}} Min. liegen.",
     "orderManual": "Sie haben {{value}} Min. eingegeben; die heutigen Minuten dürfen nicht unter den {{limit}} Min. mit dem System liegen."
+  },
+  "csv": {
+    "title": "Schätzung: vom System eingesparte Zeit, auf Basis bearbeitbarer Annahmen",
+    "assumption": "Annahme",
+    "value": "Wert",
+    "task": "Aufgabe",
+    "unit": "Einheit",
+    "volume": "Menge pro Monat",
+    "minToday": "Minuten je Einheit heute",
+    "minWith": "Minuten je Einheit mit dem System",
+    "hToday": "Stunden heute",
+    "hWith": "Stunden mit dem System",
+    "hSaved": "Eingesparte Stunden",
+    "worth": "Wert (RSD)",
+    "screen": "Bildschirm"
   }
 }

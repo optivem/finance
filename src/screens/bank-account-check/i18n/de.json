@@ -221,5 +221,33 @@
         "a": "Serbische Inlandskonten (Bank, Konto, Prüfziffern) und IBAN, beide mit der Modulo-97-Prüfung. Die Meldung zeigt, was gesehen und was erwartet wurde."
       }
     ]
+  },
+  "csv": {
+    "title": "Kontoänderungen bei Lieferanten: gehaltene Zahlungen und Rückruf-Prüfungen",
+    "changes": "Kontoänderungen",
+    "audit": "Prüfprotokoll",
+    "client": "Mandant",
+    "erp": "ERP",
+    "supplier": "Lieferant",
+    "registerId": "Registernummer",
+    "oldAccount": "Altes Konto",
+    "newAccount": "Neues Konto",
+    "changedOn": "Geändert am",
+    "changedBy": "Geändert von",
+    "channel": "Kanal",
+    "registerCheck": "Registerprüfung",
+    "risk": "Risiko",
+    "held": "Gehaltene Zahlungen",
+    "heldAmount": "Gehaltener Betrag (RSD)",
+    "status": "Status",
+    "calledBy": "Angerufen von",
+    "spokenTo": "Gesprochen mit",
+    "number": "Gewählte Nummer",
+    "readBack": "Konto zurückgelesen",
+    "reason": "Sperrgrund",
+    "time": "Zeit",
+    "action": "Aktion",
+    "by": "Von",
+    "detail": "Detail"
   }
 }

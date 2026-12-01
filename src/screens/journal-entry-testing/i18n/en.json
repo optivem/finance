@@ -52,7 +52,14 @@
     "amount": "Amount (RSD)",
     "accts": "Debit / credit",
     "user": "Posted by",
-    "flags": "Flags"
+    "flags": "Flags",
+    "risk": "AI risk",
+    "status": "Status",
+    "note": "Note or reason",
+    "time": "Time",
+    "action": "Action",
+    "change": "Change",
+    "by": "Decided by"
   },
   "noFlags": "No flags",
   "manual": "manual",
@@ -227,5 +234,13 @@
       }
     ]
   },
-  "footer": "Demo with invented data. The finance team's pre-audit check; the audit itself stays independent."
+  "footer": "Demo with invented data. The finance team's pre-audit check; the audit itself stays independent.",
+  "highRisk": "high risk",
+  "bulkBadge": "Bulk",
+  "bulkNote": "Entries scoring below {{r}} with normal confidence can be picked and marked explained together. High-risk and low-confidence entries are decided one by one.",
+  "markExplained_one": "Mark {{count}} explained",
+  "markExplained_other": "Mark {{count}} explained",
+  "flagCount_one": "{{count}} open flag",
+  "flagCount_other": "{{count}} open flags",
+  "bulkEntryNote": "Every open flag of these entries is cleared with the reason \"{{reason}}\". Each flag gets its own entry in the audit log and can be undone on its own."
 }

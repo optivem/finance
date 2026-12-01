@@ -139,19 +139,19 @@
   "kDecidedR": "Flags decided",
   "kHeld": "Held back (RSD)",
   "kOpenR": "Flags still open",
-  "kHours": "Hours saved per month",
+  "kHours": "Time saved per month",
   "timeTitle": "Time per month, all clients",
   "timeManual": "By hand",
   "timeAuto": "With these checks",
   "timeNote": "By hand: 12 min per travel order. Here: 1 min per order plus 2.5 min per flag.",
-  "perMonth": "About {{h}} h saved per month across all clients.",
+  "perMonth": "About {{h}} saved per month across all clients.",
   "clientTimeTitle": "Time saved per client per month",
   "tCols": {
     "client": "Client",
     "orders": "Orders",
-    "manual": "By hand (min)",
-    "auto": "Here (min)",
-    "saved": "Saved (h)"
+    "manual": "By hand",
+    "auto": "Here",
+    "saved": "Saved"
   },
   "ruleTitle": "Findings by rule",
   "rCols": {
@@ -186,7 +186,7 @@
   "ins": {
     "orders": "{{n}} travel orders of six clients, {{o}} lines and {{v}} RSD, were checked line by line.",
     "flags": "{{f}} flags were raised. {{d}} are decided and {{o}} are still open.",
-    "held": "{{v}} RSD of claims are held back so far. About {{h}} hours per month are saved."
+    "held": "{{v}} RSD of claims are held back so far. About {{h}} per month is saved."
   },
   "insLabel": {
     "orders": "Checked",
@@ -201,7 +201,7 @@
     "dec": "Decided",
     "open": "Open",
     "held": "Held back (RSD)",
-    "hours": "Hours saved per month"
+    "hours": "Time saved per month"
   },
   "help": {
     "title": "How to use this",
@@ -253,5 +253,23 @@
       }
     ]
   },
-  "footer": "Demo with invented data. The allowance limit and the mileage rate are invented, not the legal figures."
+  "footer": "Demo with invented data. The allowance limit and the mileage rate are invented, not the legal figures.",
+  "bulkBadge": "Bulk",
+  "bulkNote": "Lines whose open flags are all AI suggestions with normal confidence can be picked and confirmed together. Rule flags and low-confidence suggestions are decided one by one.",
+  "bulkEntryNote": "The AI's category is confirmed for every picked line. Each flag gets its own entry in the audit log and can be undone on its own.",
+  "csv": {
+    "savedMin": "Time saved (min)",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "line": "Line",
+    "amount": "Amount (RSD)",
+    "aiSugg": "AI suggestion",
+    "status": "Status",
+    "note": "Note or reason",
+    "time": "Time",
+    "action": "Action",
+    "change": "Change",
+    "by": "Decided by"
+  }
 }

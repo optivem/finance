@@ -1,6 +1,7 @@
 // Text of the shared queue parts (bulk bar, all-clear card, role bar, refusals, data protection panel).
 // Port of app/shared/queue.js, roles.js and privacy.js. Serbian is written in Latin and shown in Cyrillic.
 // Bank reconciliation imports these parts from here too (the template has no equivalent yet).
+import { formatTime } from "@/lib/format";
 import { toCyrillic } from "@/i18n/cyrillic";
 
 import { localeOf, type Lang } from "@/i18n";
@@ -118,7 +119,7 @@ export function q<K extends Exclude<keyof Strings, "names" | "verbs">>(lang: Lan
 export const verbOf = (lang: Lang, v: keyof Strings["verbs"]) => S[lang].verbs[v];
 export const roleName = (lang: Lang, r: keyof Strings["names"]) => show(lang, S[lang].names[r]);
 
-export const clock = (d: Date, lang: Lang) => d.toLocaleTimeString(localeOf(lang), { hour12: false });
+export const clock = (d: Date, lang: Lang) => formatTime(d, localeOf(lang), true);
 
 export const PRIVACY = {
   en: {

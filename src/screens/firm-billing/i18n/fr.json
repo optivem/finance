@@ -75,7 +75,8 @@
     "accountant": "Comptable",
     "junior": "Comptable junior"
   },
-  "utilNote": "Taux d’occupation = {{h}} h saisies sur le travail client ÷ {{c}} h prévues pour ces clients = {{pct}} %.",
+  "utilNote": "Taux d’occupation = {{h}} h saisies sur le travail client ÷ {{c}} h prévues pour ces clients = {{pct}}.",
+  "csv": { "invoices": "Exporter les factures (CSV)", "package": "Forfait", "fee": "Honoraires fixes (RSD)", "extraHours": "Heures supplémentaires facturées", "extraAmount": "Montant des heures supplémentaires (RSD)", "adjustment": "Ajustement (RSD)", "vatPct": "Taux de TVA (%)", "vat": "TVA (RSD)", "hoursActual": "Heures réelles", "hoursBudget": "Heures budgétées", "waiting": "Heures supplémentaires en attente", "marginPct": "Marge (%)", "holdReason": "Motif de la suspension", "time": "Heure", "action": "Action", "subject": "Objet", "before": "Avant", "after": "Après", "amount": "Montant (RSD)", "reason": "Motif", "by": "Par" },
   "extraTitle": "Heures supplémentaires",
   "extraLead": "Le travail hors du périmètre convenu, et le travail mensuel au-delà des heures convenues, est facturé au taux horaire du client. Une associée ({{partner}}) l’approuve d’abord ; d’ici là, rien n’est facturé.",
   "extraBlocked": "Seul un associé peut approuver des heures supplémentaires. Demandez à {{partner}} ; les boutons restent grisés pour votre rôle.",

@@ -198,7 +198,12 @@
     "ledAmt": "Grand livre (net / TVA)",
     "type": "Type d’écart",
     "matched": "Rapprochés",
-    "differs": "Écarts"
+    "differs": "Écarts",
+    "sefNet": "SEF HT",
+    "sefVat": "SEF TVA",
+    "ledNet": "Comptabilité HT",
+    "ledVat": "Comptabilité TVA",
+    "diffAmt": "Écart"
   },
   "period": "Novembre 2026",
   "deadlineVal": "15 déc. 2026",
@@ -489,5 +494,25 @@
     "indivShort": "registre TVA individuel",
     "logSubmit": "Registre TVA déposé (simulé)",
     "logWithdraw": "Registre TVA retiré (simulé)"
+  },
+  "diffNet": "HT {{v}}",
+  "matchAlt": "{{matched}} documents rapprochés sur {{all}}, {{open}} non rapprochés",
+  "matchOpen": "Pas encore rapprochés",
+  "csv": {
+    "section": "Section",
+    "party": "Tiers",
+    "net": "HT / base",
+    "vat": "TVA",
+    "payable": "À payer (+) / à rembourser (-)",
+    "status": "Statut",
+    "note": "Remarque",
+    "user": "Utilisateur",
+    "at": "Heure",
+    "pending": "À examiner",
+    "diff": "Écart",
+    "return": "Projet de déclaration",
+    "record": "Registre TVA",
+    "log": "Journal des décisions",
+    "draftStatus": "Projet à vérifier, jamais déposé"
   }
 }

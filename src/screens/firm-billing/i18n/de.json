@@ -75,7 +75,8 @@
     "accountant": "Buchhalterin",
     "junior": "Junior-Buchhalter"
   },
-  "utilNote": "Auslastung = {{h}} Std. auf Mandantenarbeit erfasst ÷ {{c}} Std. für diese Mandanten geplant = {{pct}} %.",
+  "utilNote": "Auslastung = {{h}} Std. auf Mandantenarbeit erfasst ÷ {{c}} Std. für diese Mandanten geplant = {{pct}}.",
+  "csv": { "invoices": "Rechnungen exportieren (CSV)", "package": "Paket", "fee": "Pauschale (RSD)", "extraHours": "Abgerechnete Zusatzstunden", "extraAmount": "Betrag Zusatzstunden (RSD)", "adjustment": "Anpassung (RSD)", "vatPct": "USt-Satz (%)", "vat": "USt (RSD)", "hoursActual": "Ist-Stunden", "hoursBudget": "Budgetstunden", "waiting": "Offene Zusatzstunden", "marginPct": "Marge (%)", "holdReason": "Grund für Zurückhalten", "time": "Zeit", "action": "Aktion", "subject": "Gegenstand", "before": "Vorher", "after": "Nachher", "amount": "Betrag (RSD)", "reason": "Begründung", "by": "Von" },
   "extraTitle": "Zusatzstunden",
   "extraLead": "Arbeit außerhalb des vereinbarten Umfangs und Monatsarbeit über den vereinbarten Stunden werden zum Stundensatz des Mandanten abgerechnet. Zuerst genehmigt eine Partnerin ({{partner}}); bis dahin wird nichts abgerechnet.",
   "extraBlocked": "Nur Partner dürfen Zusatzstunden genehmigen. Fragen Sie {{partner}}; die Schaltflächen bleiben für Ihre Rolle grau.",

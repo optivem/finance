@@ -23,7 +23,7 @@ import { SourceTrail } from "@/module-template/SourceTrail";
 import { hasTrail } from "@/mocks/lineage";
 import { PrintButton, PrintHeader } from "@/module-template/PrintButton";
 import { pageAction } from "@/module-template/DecisionButtons";
-import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
+import { formatDate, formatInt, formatMonth, formatMoney, formatPct, formatTime } from "@/lib/format";
 import type { CsvColumn } from "@/lib/csv";
 import "./style.css";
 
@@ -51,8 +51,7 @@ function Statements({ dto }: { dto: FsDto }) {
   const mil = (n: number) => formatMoney(Math.abs(n) / 1e6, locale);
   const name = (c: FsClient) => tx(clientById(c).name);
   const day = (iso: string) => formatDate(iso, locale);
-  const mon = (y: number, m: number, withYear: boolean) =>
-    new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString(locale, { month: "short", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
+  const mon = (y: number, m: number, withYear: boolean) => formatMonth(new Date(y, m - 1, 15), locale, { year: withYear });
   /** Column headings: the balance sheet at a date, the other two for the month or January to November. */
   const colLabel = (st: Stmt, p: Period, y: number) =>
     st === "bs" ? day(`${y}-11-30`) : p === "month" ? mon(y, 11, true) : `${mon(y, 1, false)}–${mon(y, 11, true)}`;
@@ -299,7 +298,7 @@ function Statements({ dto }: { dto: FsDto }) {
   const clientOfId = (id: string) => (id.startsWith("sign.") ? id.slice(5) : id.split(".")[0]) as FsClient;
   const auditRows = (): AuditRow[] => log.map((e, n) => ({
     key: String(n),
-    time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }),
+    time: formatTime(e.at, locale, true),
     action: e.action,
     actionLabel: t(`audit.${e.action}`),
     tone: e.action === "signed" || e.action === "accepted" ? "approved" : e.action === "edited" ? "prog" : "warn",

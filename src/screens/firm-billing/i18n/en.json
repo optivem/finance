@@ -75,7 +75,8 @@
     "accountant": "Accountant",
     "junior": "Junior accountant"
   },
-  "utilNote": "Utilisation = {{h}} h recorded on client work ÷ {{c}} h planned for these clients = {{pct}}%.",
+  "utilNote": "Utilisation = {{h}} h recorded on client work ÷ {{c}} h planned for these clients = {{pct}}.",
+  "csv": { "invoices": "Export invoices (CSV)", "package": "Package", "fee": "Fixed fee (RSD)", "extraHours": "Extra hours billed", "extraAmount": "Extra hours amount (RSD)", "adjustment": "Adjustment (RSD)", "vatPct": "VAT rate (%)", "vat": "VAT (RSD)", "hoursActual": "Hours actual", "hoursBudget": "Hours budget", "waiting": "Extra hours waiting", "marginPct": "Margin (%)", "holdReason": "Hold reason", "time": "Time", "action": "Action", "subject": "Subject", "before": "Before", "after": "After", "amount": "Amount (RSD)", "reason": "Reason", "by": "By" },
   "extraTitle": "Extra hours",
   "extraLead": "Work outside the agreed scope, and monthly work over the agreed hours, is billed at the client's hourly rate. A partner ({{partner}}) approves it first; until then it is not billed.",
   "extraBlocked": "Only a partner may approve extra hours. Ask {{partner}}; the buttons stay grey for your role.",

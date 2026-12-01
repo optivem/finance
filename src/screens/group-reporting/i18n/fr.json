@@ -213,5 +213,24 @@
         "a": "Non. Elle est signalée comme simplifiée : seules les ventes et charges intragroupe du mois sont éliminées."
       }
     ]
+  },
+  "csv": {
+    "company": "Société",
+    "country": "Pays",
+    "currency": "Devise",
+    "status": "Statut",
+    "section": "Section",
+    "localAccount": "Compte local",
+    "localName": "Libellé du compte local",
+    "groupLine": "Ligne groupe",
+    "partner": "Partenaire intragroupe",
+    "amountLocal": "Montant (devise locale)",
+    "rateType": "Type de taux",
+    "rate": "Taux pour 1 EUR",
+    "amountEur": "Montant (EUR)",
+    "line": "Ligne",
+    "elim": "Éliminations (EUR)",
+    "group": "Groupe (EUR)",
+    "eurOf": "{{c}} (EUR)"
   }
 }

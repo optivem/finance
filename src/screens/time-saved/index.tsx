@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
+import { langOf } from "@/i18n";
+import { csvNumber } from "@/lib/csv";
 import { useTx } from "@/i18n/useTx";
 import { Button } from "@/components/ui/button";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -10,18 +11,16 @@ import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { api } from "@/lib/api";
+import { formatNumber } from "@/lib/format";
 import type { TimeSavedDto } from "@/lib/contracts";
 import { HOME_AUTO_PCT, HOME_HOURS_PER_PERSON, INPUTS, INPUT_IDS, MODULE_SLUG, TASKS, type InputId } from "./data";
 import { inputField, lines, minField, parseField, totals, valuesOf, type Dec, type Field, type LogRow, type Problem } from "./logic";
 import "./style.css";
 
-const NS = "time-saved"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
-/** CSV headings: always English, whatever the display language. */
-const CSV = { estimate: "Estimate: time saved by the system, based on editable assumptions", assumption: "Assumption", value: "Value", task: "Task", unit: "Unit", volume: "Volume per month", minToday: "Minutes per unit today", minWith: "Minutes per unit with the system", hToday: "Hours today", hWith: "Hours with the system", hSaved: "Hours saved", valueRsd: "Worth (RSD)", screen: "Screen", totalMonth: "Total per month", totalYear: "Total per year" };
-const round = (n: number) => Math.round(n * 10) / 10;
 
 function Calculator({ dto }: { dto: TimeSavedDto }) {
-  const { t } = useTranslation("time-saved");
+  const { t, i18n } = useTranslation("time-saved");
+  const lang = langOf(i18n.language);
   const { locale, tx } = useTx();
   const store = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.timeSaved.save });
   const { decisions, update } = store;
@@ -32,7 +31,7 @@ function Calculator({ dto }: { dto: TimeSavedDto }) {
   // What is typed in each box; a value that is not valid stays on screen with its message and is not used.
   const [raw, setRaw] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<Record<string, Problem>>({});
-  const nf = (n: number, d = 0) => n.toLocaleString(locale, { maximumFractionDigits: d, minimumFractionDigits: d });
+  const nf = (n: number, d = 0) => formatNumber(n, locale, d);
   const rsd = (n: number) => `${nf(n)} ${t("rsd")}`;
 
   const current = (f: Field, def: number) => decisions[f.key]?.v ?? def;
@@ -80,18 +79,17 @@ function Calculator({ dto }: { dto: TimeSavedDto }) {
   const homeHours = Math.round((v.inputs.staff * HOME_HOURS_PER_PERSON * HOME_AUTO_PCT) / 100);
   const screenName = (slug: string) => t(`common:modules.${slug}`);
 
-  // The CSV is always English, whatever the display language.
+  // The CSV is in the display language: headers from the screen's JSON, numbers with the language's decimal mark.
   const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const enName = (slug: string) => i18n.getFixedT("en", "common")(`modules.${slug}`);
-    const out: (string | number)[][] = [[CSV.estimate], [], [CSV.assumption, CSV.value]];
-    INPUT_IDS.forEach((i) => out.push([en(`in.${i}`), v.inputs[i]]));
+    const c = (k: string) => t(`csv.${k}`), n1 = (n: number) => csvNumber(n, lang, 1), n0 = (n: number) => csvNumber(n, lang, 0);
+    const out: (string | number)[][] = [[c("title")], [], [c("assumption"), c("value")]];
+    INPUT_IDS.forEach((i) => out.push([t(`in.${i}`), n0(v.inputs[i])]));
     out.push([]);
-    out.push([CSV.task, CSV.unit, CSV.volume, CSV.minToday, CSV.minWith, CSV.hToday, CSV.hWith, CSV.hSaved, CSV.valueRsd, CSV.screen]);
-    ls.forEach((l) => out.push([en(`tasks.${l.task.id}.name`), en(`unit.${l.task.unit}`), l.volume, l.manual, l.auto, round(l.hoursToday), round(l.hoursWith), round(l.hoursSaved), Math.round(l.value), enName(l.task.slug)]));
+    out.push([c("task"), c("unit"), c("volume"), c("minToday"), c("minWith"), c("hToday"), c("hWith"), c("hSaved"), c("worth"), c("screen")]);
+    ls.forEach((l) => out.push([t(`tasks.${l.task.id}.name`), t(`unit.${l.task.unit}`), n0(l.volume), n0(l.manual), n0(l.auto), n1(l.hoursToday), n1(l.hoursWith), n1(l.hoursSaved), n0(l.value), screenName(l.task.slug)]));
     out.push([]);
-    out.push([CSV.totalMonth, "", "", "", "", round(T.hoursToday), round(T.hoursWith), round(T.hoursSaved), Math.round(T.value)]);
-    out.push([CSV.totalYear, "", "", "", "", round(T.hoursToday * 12), round(T.hoursWith * 12), round(T.hoursYear), Math.round(T.valueYear)]);
+    out.push([t("totalMonth"), "", "", "", "", n1(T.hoursToday), n1(T.hoursWith), n1(T.hoursSaved), n0(T.value)]);
+    out.push([t("totalYear"), "", "", "", "", n1(T.hoursToday * 12), n1(T.hoursWith * 12), n1(T.hoursYear), n0(T.valueYear)]);
     return out;
   };
 

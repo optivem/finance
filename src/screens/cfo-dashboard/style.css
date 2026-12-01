@@ -1,5 +1,4 @@
 /* CFO dashboard only; the shared page parts live in src/styles/template.css. */
-.kpi.ai { display: block; }
 .sect { margin: 4px 0 10px; }
 .sect2 { margin: 18px 0 8px; }
 
@@ -80,3 +79,40 @@ tr:has(.hotmark) td:first-child { box-shadow: inset 3px 0 0 var(--t-warn); }
 .fav { color: var(--t-success); }
 .unfav { color: var(--t-danger); }
 .cf-scope { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--t-radius-card); background: var(--t-info-bg); color: var(--t-ink); overflow-wrap: anywhere; }
+
+/* Client × KPI matrix (#139): a real table at every width; on phones it scrolls inside its card with the client column sticky. */
+.cf-mx-card > p { margin: 0 0 10px; }
+.cf-mx { position: relative; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.cf-mx:focus-visible { outline: 3px solid var(--t-info); outline-offset: 2px; }
+.cf-mx table.cf-matrix { width: 100%; min-width: 640px; }
+.cf-mx table.cf-matrix th, .cf-mx table.cf-matrix td { white-space: nowrap; }
+.cf-mx table.cf-matrix td { padding: 2px 4px; }
+.cf-mx table.cf-matrix td:first-child, .cf-mx table.cf-matrix th:first-child { position: sticky; left: 0; z-index: 2; background: var(--t-surface); padding-left: 0; padding-right: 10px; box-shadow: inset -1px 0 0 var(--t-border); }
+.cf-mx table.cf-matrix thead th:first-child { background: var(--t-head-bg); }
+.mx-cell { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; width: 100%; min-height: 44px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent; color: var(--t-ink); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+button.mx-cell:hover { background: var(--t-row-hover); }
+button.mx-cell:focus-visible { outline: 3px solid var(--t-info); outline-offset: -3px; }
+.mx-dot { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; font-weight: 700; flex: none; }
+.mx-dot.lt-g { background: var(--t-success-bg); color: var(--t-success); }
+.mx-dot.lt-a { background: var(--t-warn-bg); color: var(--t-warn); }
+.mx-dot.lt-r { background: var(--t-danger-bg); color: var(--t-danger); }
+@media (max-width: 480px) {
+  .cf-mx table.stack-table.cf-matrix { display: table; width: max-content; min-width: 100%; }
+  .cf-mx table.stack-table.cf-matrix thead { display: table-header-group; }
+  .cf-mx table.stack-table.cf-matrix tbody { display: table-row-group; }
+  .cf-mx table.stack-table.cf-matrix tr { display: table-row; padding: 0; }
+  .cf-mx table.stack-table.cf-matrix td { display: table-cell; border-bottom: 1px solid var(--t-border); padding: 2px 4px; white-space: nowrap; overflow-wrap: normal; }
+  .cf-mx table.stack-table.cf-matrix td:first-child { padding-left: 0; padding-right: 10px; max-width: 128px; white-space: normal; }
+}
+.cl-card { scroll-margin-top: 72px; }
+.cl-card:focus { outline: 3px solid var(--t-info); outline-offset: 2px; }
+
+/* CFO pack on paper (#132): the matrix prints above the notes. */
+@media print {
+  .cf-print-mx { margin: 0 0 8mm; }
+  .cf-print-mx .cf-mx { overflow: visible; }
+  .cf-print-mx table.cf-matrix { min-width: 0; }
+  .cf-print-mx .cf-matrix th:first-child, .cf-print-mx .cf-matrix td:first-child { position: static; box-shadow: none; background: none; }
+  .cf-print-mx .mx-cell { min-height: 0; padding: 2px 0; }
+  .pack-c { break-inside: avoid; }
+}

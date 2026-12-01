@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import { formatDate, formatInt, formatMoney, formatPct } from "@/lib/format";
+import { formatDate, formatInt, formatMoney, formatPct, formatTime } from "@/lib/format";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
@@ -460,7 +460,7 @@ function Run({ dto }: { dto: PayrollDto }) {
       : `${countryName(e.before ?? "")} → ${countryName(e.after ?? "")}`;
     const tone = e.action === "approved" || e.action === "confirmed" ? "approved" : e.action === "rejected" ? "rejected" : e.action === "reopened" ? "warn" : "prog";
     return {
-      key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: cname(e.client), subject: who ? tx(who.name) : undefined, by: tx(USER), change,
     };
   });

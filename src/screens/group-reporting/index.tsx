@@ -1,7 +1,8 @@
 import { Fragment, useState } from "react";
-import { formatInt, formatMoney } from "@/lib/format";
+import { formatInt, formatMoney, formatTime } from "@/lib/format";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
+import i18n, { langOf } from "@/i18n";
+import { csvNumber } from "@/lib/csv";
 import { useTx } from "@/i18n/useTx";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
@@ -40,7 +41,6 @@ function withHub(d: GroupDto["data"], book: Book): GroupDto["data"] {
   return { ...d, ACCOUNTS };
 }
 
-const NS = "group-reporting"; // i18n namespace (the same literal is passed to useTranslation, which the key check reads)
 /** Lines of the group chart that are not in the financial statements' line labels. */
 const OWN_LINES = new Set(["icRec", "icPay"]);
 
@@ -67,7 +67,6 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
   /** Account names are shown as-is in the country's language; Serbian ones follow the script of the display. */
   const accName = (id: CoId, s: string) => (id === "rs" ? tx(s) : s);
   const lineLabel = (id: string) => (OWN_LINES.has(id) ? t(`lines.${id}`) : t(`financial-statements:lines.${id}`));
-  const enLine = (id: string) => (OWN_LINES.has(id) ? i18n.getFixedT("en", NS)(`lines.${id}`) : i18n.getFixedT("en", "financial-statements")(`lines.${id}`));
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
   const K = kpis(decs);
   const P = pairs();
@@ -160,13 +159,15 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
     );
   };
 
-  // The CSV is always English, whatever the display language: one row per account of the package.
+  // The CSV is in the display language: headers from the screen's JSON, numbers with the language's decimal mark, ISO dates.
+  const lang = langOf(i18n.language);
+  const c = (k: string, o: Record<string, string> = {}) => t(`csv.${k}`, o);
   const pkgCsv = (id: SubId) => () => {
     const ccy = currencyOf(id);
-    const out: (string | number)[][] = [["company", "country", "currency", "status", "section", "local_account", "local_account_name", "group_line", "intercompany_partner", "amount_local", "rate_type", "rate_per_eur", "amount_eur"]];
+    const out: (string | number)[][] = [[c("company"), c("country"), c("currency"), c("status"), c("section"), c("localAccount"), c("localName"), c("groupLine"), c("partner"), c("amountLocal"), c("rateType"), c("rate"), c("amountEur")]];
     for (const l of pkgLines(id)) out.push([
-      company(id).name, company(id).country, ccy, statusOf(decs, id), l.acc.kind === "pl" ? "income statement" : "balance", l.acc.code, l.acc.name,
-      enLine(l.acc.line), l.acc.ic ? company(l.acc.ic).name : "", l.acc.amount, l.rateType, l.rate, l.eur.toFixed(2),
+      company(id).name, company(id).country, ccy, t(`status.${statusOf(decs, id)}`), t(`section.${l.acc.kind}`), l.acc.code, l.acc.name,
+      lineLabel(l.acc.line), l.acc.ic ? company(l.acc.ic).name : "", csvNumber(l.acc.amount, lang), t(`cols.${l.rateType}`), csvNumber(l.rate, lang, 4), csvNumber(l.eur, lang),
     ]);
     return out;
   };
@@ -313,13 +314,13 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
 
   // ---- Step 3: group view (simplified consolidation) ----
   const groupCsv = () => {
-    const g = groupView(), en = i18n.getFixedT("en", "financial-statements");
-    const out: (string | number)[][] = [["line", ...g.cols.map((c) => `${company(c).country}_eur`), "eliminations_eur", "group_eur"]];
+    const g = groupView(), n2 = (n: number) => csvNumber(n, lang);
+    const out: (string | number)[][] = [[c("line"), ...g.cols.map((k) => c("eurOf", { c: company(k).country })), c("elim"), c("group")]];
     for (const row of IS_ROWS) {
       if (row.type === "head") continue;
-      out.push([en(`lines.${row.id}`), ...g.cols.map((c) => (g.is[c].get(row.id) ?? 0).toFixed(2)), (g.elim.get(row.id) ?? 0).toFixed(2), (g.total.get(row.id) ?? 0).toFixed(2)]);
+      out.push([lineLabel(row.id), ...g.cols.map((k) => n2(g.is[k].get(row.id) ?? 0)), n2(g.elim.get(row.id) ?? 0), n2(g.total.get(row.id) ?? 0)]);
     }
-    out.push([en("lines.cash"), ...g.cols.map((c) => g.cash[c].toFixed(2)), "0.00", g.cashTotal.toFixed(2)]);
+    out.push([lineLabel("cash"), ...g.cols.map((k) => n2(g.cash[k])), n2(0), n2(g.cashTotal)]);
     return out;
   };
 
@@ -435,7 +436,7 @@ function GroupReporting({ dto }: { dto: GroupDto }) {
   const word = (id: string, s?: string) => (id.startsWith("pkg.") ? t(`status.${s ?? "draft"}`) : t(`fix.${s ?? "open"}`));
   const auditRows = (): AuditRow[] => log.map((e, n) => ({
     key: String(n),
-    time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }),
+    time: formatTime(e.at, locale, true),
     action: e.action,
     actionLabel: t(`audit.${e.action}`),
     tone: e.action === "rejected" ? "rejected" : e.action === "undone" ? "warn" : "approved",

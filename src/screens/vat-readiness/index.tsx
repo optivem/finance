@@ -4,13 +4,15 @@ import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { ConfidenceMeter } from "@/module-template/confidence";
 import { useTranslation } from "react-i18next";
 import { useClient } from "@/lib/clientChoice";
-import i18n from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
-import { DecisionButtons } from "@/module-template/DecisionButtons";
+import { DecisionButtons, pageAction } from "@/module-template/DecisionButtons";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
+import { PrintButton, PrintHeader } from "@/module-template/PrintButton";
+import { formatDate, formatDuration, formatNumber, formatMoney, formatMonth, formatPct, formatTime } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
@@ -32,7 +34,6 @@ import { missingOf, resolve, useMappingBook } from "@/lib/mapping";
 import { MappingUsed } from "@/module-template/MappingUsed";
 import "./style.css";
 
-const NS = "vat-readiness";
 function Readiness({ dto }: { dto: VatDto }) {
   bindData(dto.data);
   const { DIFFS, FIELDS, METRICS, OVERRIDES, PERIOD_END, REASON_COUNTS, TEST, THRESHOLD, USER, VAT_CLIENTS } = dto.data;
@@ -62,18 +63,19 @@ function Readiness({ dto }: { dto: VatDto }) {
   let regions: Intl.DisplayNames | null = null;
   try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* codes only */ }
   const countryName = (c: CountryCode) => regions?.of(c) ?? c;
-  const pctF = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
-  const dateF = (iso: string) => new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
+  const num = (n: number, max = 2) => formatNumber(Number(n.toFixed(max)) || 0, locale, 0, max);
+  const pctF = (n: number) => num(n, 2);
+  const dateF = (iso: string) => formatDate(iso, locale);
   /** Names from a pack (form names, legal basis) are shown as-is; Serbian ones follow the display script. */
   const native = (s: string) => (pack.code === "RS" ? tx(s) : <span lang={pack.code.toLowerCase()}>{s}</span>);
   const deadline = dateF(filingDeadline(pack, PERIOD_END));
   const periodLabel = pack.filing.period === "monthly" ? t("period") : t("periodQ");
   const switcher = () => <CountrySwitch value={country} onChange={setCountry} label={t("cr.switchLabel")} locale={locale} />;
-  const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+  const money = (n: number) => formatMoney(n, locale);
   const signed = (n: number) => (n > 0 ? "+" : n < 0 ? "−" : "") + money(Math.abs(n));
   const nm = (id: ClientId) => tx(clientById(id).name);
   const types = (ty: string) => t(`types.${ty}`);
-  const readyTag = (p: number) => <strong className={p === 100 ? "vr-ok" : ""}>{p}%</strong>;
+  const readyTag = (p: number) => <strong className={p === 100 ? "vr-ok" : ""}>{formatPct(p, locale)}</strong>;
   const amt = (p: Pair | null) => (p ? `${money(p[0])} / ${money(p[1])}` : <span className="muted">{t("missing")}</span>);
   const doc = (d: Diff) => <>{tx(d.party)}<small className="vr-sub mono">{d.doc}{d.eur ? ` · ${d.eur} EUR` : ""}</small></>;
 
@@ -108,7 +110,7 @@ function Readiness({ dto }: { dto: VatDto }) {
           <div className="vr-tblwrap" tabIndex={0}>
             <table className="vr-fields">
               <thead><tr><th>{t("fldName")}</th><th>{t("fldType")}</th><th>{t("fldEx")}</th></tr></thead>
-              <tbody>{FIELDS.map(([n, ty, ex]) => <tr key={n}><td className="mono">{n}</td><td className="mono">{ty}</td><td className="mono">{ex}</td></tr>)}</tbody>
+              <tbody>{FIELDS.map(([n, ty, ex]) => <tr key={n}><td className="mono">{n}</td><td>{ty}</td><td>{ex}</td></tr>)}</tbody>
             </table>
           </div>
           <p className="vr-replaces"><b>{t("needReplaces")}:</b> {N.replaces}</p>
@@ -127,15 +129,15 @@ function Readiness({ dto }: { dto: VatDto }) {
         {needPanel()}
         {switcher()}
         <div className="vr-kpis"><KpiTiles items={[
-          { label: t("common:kpi.clients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, tone: "warn" },
-          { label: t("kReady"), value: `${avg}%`, tone: "good" }, { label: t("kDeadline"), value: deadline },
-          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}`, tone: "ai" },
+          { label: t("common:kpi.clients"), value: VAT_CLIENTS.length }, { label: t("kDiffs"), value: DIFFS.length, state: { done: DIFFS.length - open, total: DIFFS.length, attention: open } },
+          { label: t("kReady"), value: formatPct(avg, locale), state: { done: VAT_CLIENTS.filter((c) => ready(c, dec) === 100).length, total: VAT_CLIENTS.length } }, { label: t("kDeadline"), value: deadline },
+          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}` },
         ]} /></div>
         <InsightLines items={[
           { id: "diffs", label: t("ins.diffsLabel"), text: t("ins.diffsText", { all: DIFFS.length, hit, open, miss }),
             basis: [[t("ins.bAll"), DIFFS.length], [t("ins.bOpen"), open], [t("ins.bMiss"), miss], [t("ins.bHit"), `${hit} / ${VAT_CLIENTS.length}`]] },
           { id: "ready", label: t("ins.readyLabel"), text: t("ins.readyText", { avg }),
-            basis: [...VAT_CLIENTS.map((c): [string, string] => [nm(c.id), `${ready(c, dec)}%`]).slice(0, 4), [t("ins.bAvg"), `${avg}%`] as [string, string]] },
+            basis: [...VAT_CLIENTS.map((c): [string, string] => [nm(c.id), formatPct(ready(c, dec), locale)]).slice(0, 4), [t("ins.bAvg"), formatPct(avg, locale)] as [string, string]] },
         ]} />
         <div className="card">
           <h3>{t("overviewTitle")}</h3>
@@ -168,10 +170,21 @@ function Readiness({ dto }: { dto: VatDto }) {
         <div className="card">
           <h3>{t("matchTitle")}</h3>
           <div className="bars vr-match">
-            {VAT_CLIENTS.map((c) => (
-              <div className="bar" key={c.id}><label>{nm(c.id)}</label><div><span className="b-auto" style={{ "--w": `${(c.matched / totalN(c)) * 100}%` } as CSSProperties} /></div><b>{c.matched} / {totalN(c)}</b></div>
-            ))}
+            {VAT_CLIENTS.map((c) => {
+              const all = totalN(c), un = all - c.matched;
+              return (
+                <div className="bar" key={c.id} data-unmatched={un}>
+                  <label>{nm(c.id)}</label>
+                  <div role="img" aria-label={t("matchAlt", { matched: c.matched, all, open: un })}>
+                    <span className="b-auto" style={{ "--w": `${(c.matched / all) * 100}%` } as CSSProperties} />
+                    {un > 0 && <span className="vr-b-warn" style={{ "--w": `${(un / all) * 100}%` } as CSSProperties} />}
+                  </div>
+                  <b>{c.matched} / {all}</b>
+                </div>
+              );
+            })}
           </div>
+          <p className="muted small vr-legend"><span><i className="b-auto" />{t("cols.matched")}</span><span><i className="vr-b-warn" />{t("matchOpen")}</span></p>
         </div>
       </div>
       <div className="card">
@@ -179,10 +192,21 @@ function Readiness({ dto }: { dto: VatDto }) {
         <StackTable
           className="vr-diffs"
           columns={[
-            { label: t("cols.client") }, { label: t("cols.doc"), role: "party" }, { label: t("cols.sefAmt"), role: "amount", className: "num" },
-            { label: t("cols.ledAmt"), className: "num" }, { label: t("cols.type"), role: "status" },
+            { label: t("cols.client") }, { label: t("cols.doc"), role: "party" },
+            { label: t("cols.sefNet"), className: "num" }, { label: t("cols.sefVat"), className: "num" },
+            { label: t("cols.ledNet"), className: "num" }, { label: t("cols.ledVat"), className: "num" },
+            { label: t("cols.diffAmt"), role: "amount", className: "num vr-dcol" }, { label: t("cols.type"), role: "status" },
           ]}
-          rows={DIFFS.map((d) => ({ key: d.id, cells: [nm(d.client), doc(d), amt(d.sef), amt(d.led), <span className={`tag ${d.type === "rc" ? "info" : ""}`}>{types(d.type)}</span>] }))}
+          rows={DIFFS.map((d) => {
+            const one = (p: Pair | null, i: 0 | 1) => (p ? money(p[i]) : <span className="muted">{t("missing")}</span>);
+            const dNet = (d.led?.[0] ?? 0) - (d.sef?.[0] ?? 0), dVat = (d.led?.[1] ?? 0) - (d.sef?.[1] ?? 0);
+            return {
+              key: d.id,
+              cells: [nm(d.client), doc(d), one(d.sef, 0), one(d.sef, 1), one(d.led, 0), one(d.led, 1),
+                <><strong>{signed(dVat)}</strong><small className="vr-sub">{t("diffNet", { v: signed(dNet) })}</small></>,
+                <span className={`tag ${d.type === "rc" ? "info" : ""}`}>{types(d.type)}</span>],
+            };
+          })}
         />
       </div>
       <StepActions />
@@ -199,7 +223,7 @@ function Readiness({ dto }: { dto: VatDto }) {
   };
 
   const aiSetup = () => {
-    const pct = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format((n / TEST.cases) * 100) + "%";
+    const pct = (n: number) => formatPct((n / TEST.cases) * 100, locale, 1);
     const row = (label: string, n: number, cls: string) => (
       <div className="bar"><label>{label}</label><div><span className={cls} style={{ "--w": `${(n / TEST.cases) * 100}%` } as CSSProperties} /></div><b>{n} · {pct(n)}</b></div>
     );
@@ -212,7 +236,7 @@ function Readiness({ dto }: { dto: VatDto }) {
           <div className="testcard">
             <span className="tag info">{t("testTitle")}</span>
             <p className="muted small">{t("testNote")}</p>
-            <KpiTiles items={[{ label: t("tCases"), value: TEST.cases }, { label: t("tAcc"), value: pct(TEST.correct), tone: "good" }]} />
+            <KpiTiles items={[{ label: t("tCases"), value: TEST.cases }, { label: t("tAcc"), value: pct(TEST.correct) }]} />
             <div className="bars testbars">{row(t("tCorrect"), TEST.correct, "b-auto")}{row(t("tFP"), TEST.fp, "b-manual")}{row(t("tFN"), TEST.fn, "b-bad")}</div>
             <p className="thr"><b>{t("tThr", { n: THRESHOLD })}</b></p>
           </div>
@@ -276,13 +300,15 @@ function Readiness({ dto }: { dto: VatDto }) {
     );
     return (
       <>
-        <StepHeading title={t("s4Title")} lead={t("s4Lead")} />
+        <StepHeading title={t("s4Title")} lead={t("s4Lead")} actions={<PrintButton variant="default" className={pageAction(false)} />} />
+        <PrintHeader title={`${pack.code === "RS" ? tx(pack.vatReturn.name) : pack.vatReturn.name} · ${pack.code === "RS" ? tx(pack.vatReturn.detail) : pack.vatReturn.detail} · ${t("draft")}`} client={nm(sel)}
+          period={pack.filing.period === "monthly" ? formatMonth(`${PERIOD_END}-15`, locale, { long: true }) : periodLabel} asOf={formatDate(`${PERIOD_END}-30`, locale)} />
         <div className="vr-banner" role="note">{t("draftBanner")}</div>
-        <div className="tabs" role="group">
+        <div className="tabs noprint" role="group">
           {VAT_CLIENTS.map((c) => <button type="button" key={c.id} className={c.id === sel ? "on" : ""} aria-pressed={c.id === sel} onClick={() => setSel(c.id)}>{nm(c.id)}</button>)}
         </div>
         <p className="muted small">{o ? t("openNote", { o, n }) : t("openNoteNone")}</p>
-        {switcher()}
+        <div className="noprint">{switcher()}</div>
         <div className="vr-withrules">
         <div className="vr-results">
           <div className="card">
@@ -380,8 +406,8 @@ function Readiness({ dto }: { dto: VatDto }) {
         <div className="vr-banner" role="note">{t("rec.banner")}</div>
         <div className="vr-kpis"><KpiTiles items={[
           { label: t("rec.kIndiv"), value: indiv.length }, { label: t("rec.kSum"), value: withRec.length },
-          { label: t("rec.kDone"), value: `${doneN + sumDone} / ${indiv.length + withRec.length}`, tone: "ai" },
-          { label: t("rec.kGaps"), value: gaps, tone: gaps ? "warn" : "good" }, { label: `${t("rec.kVat")} (${cur})`, value: money(vatTot) },
+          { label: t("rec.kDone"), value: `${doneN + sumDone} / ${indiv.length + withRec.length}`, state: { done: doneN + sumDone, total: indiv.length + withRec.length } },
+          { label: t("rec.kGaps"), value: gaps, state: { done: 0, total: 0, attention: gaps } }, { label: `${t("rec.kVat")} (${cur})`, value: money(vatTot) },
         ]} /></div>
         <div className="card vr-rec">
           <h3>{t("rec.indivTitle")}</h3>
@@ -439,21 +465,21 @@ function Readiness({ dto }: { dto: VatDto }) {
   const logRows = (): AuditRow[] => log.map((e, n) => {
     if (e.action === "country") {
       return {
-        key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t("countryLog"), tone: "info",
+        key: `${n}-${e.id}`, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t("countryLog"), tone: "info",
         title: t("countryTitle"), change: `${countryName(e.meta?.from ?? HOME_COUNTRY)} → ${countryName(e.meta?.to ?? country)}`, by: tx(USER),
       };
     }
     if (e.action === "recSubmit" || e.action === "recWithdraw") {
       const sum = e.id.startsWith("sum:"), a = sum ? null : DIFFS.find((x) => x.id === e.id)!;
       return {
-        key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw"), tone: e.action === "recSubmit" ? "approved" : "info",
+        key: `${n}-${e.id}`, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw"), tone: e.action === "recSubmit" ? "approved" : "info",
         title: nm((sum ? e.id.slice(4) : a!.client) as ClientId), subject: sum ? t("rec.sumTitle") : `${a!.doc} · ${t("rec.indivShort")}`, by: tx(USER),
       };
     }
     const a = DIFFS.find((x) => x.id === e.id)!;
     return {
       key: `${n}-${e.id}`,
-      time: e.at.toLocaleTimeString(locale, { hour12: false }),
+      time: formatTime(e.at, locale, true),
       action: e.action,
       actionLabel: t(e.action === "undone" ? "undone" : e.action === "confirmed" ? "approved" : "rejected"),
       title: nm(a.client),
@@ -470,28 +496,30 @@ function Readiness({ dto }: { dto: VatDto }) {
     const mTot = VAT_CLIENTS.reduce((s, x) => s + manualMin(x), 0);
     const aTot = VAT_CLIENTS.reduce((s, x) => s + autoMin(x), 0);
     const savedPct = Math.round((1 - aTot / mTot) * 100);
-    const fmt = (m: number) => { m = Math.round(m); return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
-    const fl = (x: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(x);
+    const fmt = (m: number) => formatDuration(m, locale);
+    const fl = (x: number) => num(x, 1);
     const caught = DIFFS.filter((d) => d.conf < THRESHOLD || d.type === "rc" || d.type === "ms");
     const reasons = t("impact.reasons", { returnObjects: true }) as { reason: string; fix: string }[];
     const months = t("impact.months", { returnObjects: true }) as string[];
-    const u = (unit: string, v: number) => (unit === "h" ? `${fl(v)} h` : `${fl(v)}%`);
+    const u = (unit: string, v: number) => (unit === "h" ? formatDuration(v * 60, locale) : formatPct(v, locale, Number.isInteger(v) ? 0 : 1));
     return (
       <>
-        <StepHeading title={t("s5Title")} lead={t("s5Lead")} />
+        <StepHeading title={t("s5Title")} lead={t("s5Lead")} actions={
+          <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.export")} filename="vat-readiness-2026-11.csv" columns={csvCols} data={csvData} />} />
         <div className="vr-kpis"><KpiTiles items={[
-          { label: t("kDiffsAll"), value: DIFFS.length }, { label: t("kApproved"), value: `${c.approved} / ${DIFFS.length}`, tone: "ai" },
-          { label: t("kOpen"), value: c.rejected + c.pending, tone: "warn" }, { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, tone: "warn" },
-          { label: t("common:kpi.timeSaved"), value: `${savedPct}%`, tone: "good" },
-          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}`, tone: "ai" },
-          ...(isRS ? [{ label: t("rec.kDoneShort"), value: `${recCount()} / ${recTotal()}`, tone: "ai" as const }] : []),
+          { label: t("kDiffsAll"), value: DIFFS.length }, { label: t("kApproved"), value: `${c.approved} / ${DIFFS.length}`, state: { done: c.approved, total: DIFFS.length } },
+          { label: t("kOpen"), value: c.rejected + c.pending, state: { done: 0, total: 0, attention: c.rejected + c.pending } },
+          { label: t("kCheck"), value: DIFFS.filter((d) => d.conf < THRESHOLD).length, state: { done: 0, total: 0, attention: DIFFS.filter((d) => d.conf < THRESHOLD && !dec[d.id]).length } },
+          { label: t("common:kpi.timeSaved"), value: formatPct(savedPct, locale) },
+          { label: t("kNet"), value: `${signed(netAll(dec, country)).replace("+", "")} ${cur}` },
+          ...(isRS ? [{ label: t("rec.kDoneShort"), value: `${recCount()} / ${recTotal()}`, state: { done: recCount(), total: recTotal() } }] : []),
         ]} /></div>
         <div className="grid2">
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="bars vr-time">
               {VAT_CLIENTS.map((x) => (
-                <div className="bar" key={x.id}><label>{nm(x.id)}</label><div><span className="b-auto" style={{ "--w": `${(autoMin(x) / manualMin(x)) * 100}%` } as CSSProperties} /></div><b>{fmt(manualMin(x))} → {fmt(autoMin(x))}</b></div>
+                <div className="bar" key={x.id}><label>{nm(x.id)}</label><div><span className="b-ai" style={{ "--w": `${(autoMin(x) / manualMin(x)) * 100}%` } as CSSProperties} /></div><b>{fmt(manualMin(x))} → {fmt(autoMin(x))}</b></div>
               ))}
               <p className="per-month">{t("perMonth", { h: fl((mTot - aTot) / 60), avg: fl((mTot - aTot) / 60 / VAT_CLIENTS.length) })}</p>
             </div>
@@ -502,7 +530,7 @@ function Readiness({ dto }: { dto: VatDto }) {
             <div className="bars vr-ready">
               {VAT_CLIENTS.map((cl) => {
                 const o = openOf(cl.id, dec).length, pct = ready(cl, dec);
-                return <div className="bar" key={cl.id}><label>{nm(cl.id)}</label><div><span className={o ? "b-ai" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{pct}%{o ? ` · ${o}` : " ✓"}</b></div>;
+                return <div className="bar" key={cl.id}><label>{nm(cl.id)}</label><div><span className={o ? "vr-b-warn" : "b-auto"} style={{ "--w": `${pct}%` } as CSSProperties} /></div><b>{formatPct(pct, locale)}{o ? ` · ${o}` : " ✓"}</b></div>;
               })}
             </div>
           </div>
@@ -546,49 +574,54 @@ function Readiness({ dto }: { dto: VatDto }) {
           <div className="card"><h3>{t("common:rai.title")}</h3><ul className="rai">{(t("rai", { returnObjects: true }) as string[]).map((s) => <li key={s}>{s}</li>)}</ul></div>
         </div>
         <Privacy fields={["name", "pib"]} />
-        <StepActions extra={<CsvExportButton label={t("common:actions.export")} filename="vat-readiness-2026-11.csv" rows={csvRows} />} />
+        <StepActions />
       </>
     );
   };
 
-  // The CSV is always English, whatever the display language.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const rows: (string | number)[][] = [["client", "document", "party", "type", "side", "confidence", "suggestion", "status"]];
-    DIFFS.forEach((d) => rows.push([clientById(d.client).name, d.doc, d.party, en(`types.${d.type}`), d.side === "p" ? "purchase" : "sales", d.conf + "%", en(`diffs.${d.id}.suggestion`),
-      dec[d.id] ? (dec[d.id].action === "confirmed" ? "approved" : "rejected") : "pending"]));
-    rows.push([]);
-    rows.push(["client", "readiness", "output_vat", "input_vat", "payable_or_refund", "status", "country_rules", "currency", "client_override"]);
+  // CSV (#131): one table in the active language. A line is a difference, a client's draft return, a VAT record or a log entry;
+  // the columns a line does not use stay empty.
+  interface CsvLine { section: string; client?: string; doc?: string; party?: string; type?: string; box?: string; net?: number; vat?: number; payable?: number; readiness?: number; conf?: number; status?: string; note?: string; user?: string; at?: Date }
+  const csvCols: CsvColumn<CsvLine>[] = [
+    { header: t("csv.section"), value: (r) => r.section }, { header: t("cols.client"), value: (r) => r.client }, { header: t("cols.doc"), value: (r) => r.doc },
+    { header: t("csv.party"), value: (r) => r.party }, { header: t("cols.type"), value: (r) => r.type }, { header: t("box"), value: (r) => r.box },
+    { header: t("csv.net"), value: (r) => r.net, type: "number" }, { header: t("csv.vat"), value: (r) => r.vat, type: "number" },
+    { header: t("csv.payable"), value: (r) => r.payable, type: "number" }, { header: t("cols.ready"), value: (r) => r.readiness, type: "number", decimals: 0 },
+    { header: t("common:kpi.confidence"), value: (r) => r.conf, type: "number", decimals: 0 }, { header: t("csv.status"), value: (r) => r.status },
+    { header: t("csv.note"), value: (r) => r.note }, { header: t("csv.user"), value: (r) => r.user }, { header: t("csv.at"), value: (r) => r.at, type: "datetime" },
+  ];
+  const csvData = (): CsvLine[] => {
+    const out: CsvLine[] = [];
+    const status = (id: string) => (dec[id] ? (dec[id].action === "confirmed" ? t("common:status.approved") : t("common:status.rejected")) : t("csv.pending"));
+    DIFFS.forEach((d) => out.push({ section: t("csv.diff"), client: nm(d.client), doc: d.doc, party: tx(d.party), type: types(d.type), conf: d.conf, status: status(d.id), note: t(`diffs.${d.id}.suggestion`),
+      net: (d.led?.[0] ?? 0) - (d.sef?.[0] ?? 0), vat: (d.led?.[1] ?? 0) - (d.sef?.[1] ?? 0) }));
     VAT_CLIENTS.forEach((c) => {
       const rules = rulesOf(c.id, country), r = calc(c.id, true, dec, rules);
-      rows.push([clientById(c.id).name, ready(c, dec) + "%", r.out.toFixed(2), r.inp.toFixed(2), r.net.toFixed(2), "DRAFT for review, never filed", `${country} (demo rates, check current law)`, rules.currency, rules.overridden.join(", ")]);
+      out.push({ section: t("csv.return"), client: nm(c.id), readiness: ready(c, dec), net: r.out, vat: r.inp, payable: r.net, status: t("csv.draftStatus"),
+        note: `${country} · ${rules.currency}${rules.overridden.length ? ` · ${rules.overridden.join(", ")}` : ""}` });
     });
     if (isRS) {
-      rows.push([]);
-      rows.push(["vat_record", "client", "document", "popdv_box", "base_rsd", "vat_rsd", "status"]);
       DIFFS.filter(needsRecord).forEach((d) => {
         const [b, v] = recAmount(d, rulesOf(d.client, country));
-        rows.push(["individual", clientById(d.client).name, d.doc, pack.vatReturn.boxes[SLOT[recBox(d)].slot].code, b.toFixed(2), v.toFixed(2), recDone(rec, d.id) ? "submitted (simulated)" : "prepared"]);
+        out.push({ section: t("csv.record"), client: nm(d.client), doc: d.doc, box: pack.vatReturn.boxes[SLOT[recBox(d)].slot].code, net: b, vat: v, status: recDone(rec, d.id) ? t("rec.submitted") : t("rec.prepared") });
       });
       D_CLIENTS_WITH().forEach((c) => {
         const [b, v] = recSummary(c.id, rulesOf(c.id, country));
-        rows.push(["summary", clientById(c.id).name, "", "", b.toFixed(2), v.toFixed(2), recDone(rec, sumKey(c.id)) ? "submitted (simulated)" : "prepared"]);
+        out.push({ section: t("csv.record"), client: nm(c.id), doc: t("rec.sumTitle"), net: b, vat: v, status: recDone(rec, sumKey(c.id)) ? t("rec.submitted") : t("rec.prepared") });
       });
     }
-    rows.push([]);
-    rows.push(["client", "document", "", "", "", "action", "user", "timestamp"]);
     log.slice().reverse().forEach((e) => {
-      const stamp = e.at.toISOString().replace("T", " ").slice(0, 19);
-      if (e.action === "country") { rows.push(["", "country_rules", "", "", "", `${en("countryLog")}: ${countryFlow(e)}`, USER, stamp]); return; }
+      const base = { section: t("csv.log"), user: tx(USER), at: e.at };
+      if (e.action === "country") { out.push({ ...base, status: t("countryLog"), note: countryFlow(e) }); return; }
       if (e.action === "recSubmit" || e.action === "recWithdraw") {
         const sum = e.id.startsWith("sum:"), a = sum ? null : DIFFS.find((x) => x.id === e.id)!;
-        rows.push([clientById((sum ? e.id.slice(4) : a!.client) as ClientId).name, a?.doc ?? "summary", "", "", "", `${en(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw")}`, USER, stamp]);
+        out.push({ ...base, client: nm((sum ? e.id.slice(4) : a!.client) as ClientId), doc: a?.doc ?? t("rec.sumTitle"), status: t(e.action === "recSubmit" ? "rec.logSubmit" : "rec.logWithdraw") });
         return;
       }
       const a = DIFFS.find((x) => x.id === e.id)!;
-      rows.push([clientById(a.client).name, a.doc, "", "", "", e.action === "undone" ? en("undone") : e.action === "confirmed" ? en("approved") : en("rejected"), USER, stamp]);
+      out.push({ ...base, client: nm(a.client), doc: a.doc, status: t(e.action === "undone" ? "undone" : e.action === "confirmed" ? "approved" : "rejected") });
     });
-    return rows;
+    return out;
   };
 
   const labels = t("steps", { returnObjects: true }) as string[];

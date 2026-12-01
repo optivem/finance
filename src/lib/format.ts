@@ -32,6 +32,8 @@ export const formatMoney = (n: number, locale: string, currency?: string, opts: 
 };
 /** Whole numbers and counts: "1,234". */
 export const formatInt = (n: number, locale: string) => nf(locale, 0, 0).format(n);
+/** A plain number with `digits` decimals (up to `maxDigits`, trailing zeros dropped), e.g. hours "12.5". Use formatMoney for amounts. */
+export const formatNumber = (n: number, locale: string, digits: number, maxDigits = digits) => nf(locale, digits, maxDigits).format(n);
 
 /** A percentage given in percent (12 means 12 %): "12%" (en, sr), "12 %" (de, fr). `digits` decimals, 0 by default. */
 export const formatPct = (pct: number, locale: string, digits = 0) =>

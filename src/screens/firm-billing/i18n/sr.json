@@ -77,7 +77,8 @@
     "accountant": "Knjigovođa",
     "junior": "Mlađi knjigovođa"
   },
-  "utilNote": "Iskorišćenost = {{h}} č zabeleženo na radu za klijente ÷ {{c}} č planirano za ove klijente = {{pct}}%.",
+  "utilNote": "Iskorišćenost = {{h}} č zabeleženo na radu za klijente ÷ {{c}} č planirano za ove klijente = {{pct}}.",
+  "csv": { "invoices": "Izvezi fakture (CSV)", "package": "Paket", "fee": "Fiksni honorar (RSD)", "extraHours": "Fakturisani dodatni sati", "extraAmount": "Iznos dodatnih sati (RSD)", "adjustment": "Korekcija (RSD)", "vatPct": "Stopa PDV-a (%)", "vat": "PDV (RSD)", "hoursActual": "Stvarni sati", "hoursBudget": "Planirani sati", "waiting": "Dodatni sati na čekanju", "marginPct": "Marža (%)", "holdReason": "Razlog zadržavanja", "time": "Vreme", "action": "Radnja", "subject": "Predmet", "before": "Pre", "after": "Posle", "amount": "Iznos (RSD)", "reason": "Razlog", "by": "Izvršio/la" },
   "extraTitle": "Dodatni sati",
   "extraLead": "Rad van ugovorenog obima i mesečni rad preko ugovorenih sati naplaćuju se po satnici klijenta. Prvo ih odobrava partnerka ({{partner}}); do tada se ne naplaćuju.",
   "extraBlocked": "Samo partner sme da odobri dodatne sate. Obratite se osobi {{partner}}; dugmad ostaju siva za vašu ulogu.",

@@ -91,5 +91,20 @@
     "int": "You entered {{value}}; expected a whole number between {{min}} and {{max}}.",
     "orderAuto": "You entered {{value}} min; with the system it must not be more than today's {{limit}} min.",
     "orderManual": "You entered {{value}} min; today's minutes must not be less than the {{limit}} min with the system."
+  },
+  "csv": {
+    "title": "Estimate: time saved by the system, based on editable assumptions",
+    "assumption": "Assumption",
+    "value": "Value",
+    "task": "Task",
+    "unit": "Unit",
+    "volume": "Volume per month",
+    "minToday": "Minutes per unit today",
+    "minWith": "Minutes per unit with the system",
+    "hToday": "Hours today",
+    "hWith": "Hours with the system",
+    "hSaved": "Hours saved",
+    "worth": "Worth (RSD)",
+    "screen": "Screen"
   }
 }

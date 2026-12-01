@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "build": "node scripts/check-i18n.mjs && tsc -b && vite build",
+    "build": "node scripts/check-i18n.mjs && node scripts/check-format.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "test:smoke": "playwright test",
     "screenshots": "node scripts/screenshots.mjs"

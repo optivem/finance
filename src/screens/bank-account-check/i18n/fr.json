@@ -221,5 +221,33 @@
         "a": "Les comptes serbes nationaux (banque, compte, chiffres de contrôle) et les IBAN, tous deux avec le contrôle modulo 97. Le message montre ce qui a été constaté et ce qui était attendu."
       }
     ]
+  },
+  "csv": {
+    "title": "Changements de compte fournisseur : paiements retenus et rappels",
+    "changes": "Changements de compte",
+    "audit": "Journal d'audit",
+    "client": "Client",
+    "erp": "ERP",
+    "supplier": "Fournisseur",
+    "registerId": "Numéro du registre",
+    "oldAccount": "Ancien compte",
+    "newAccount": "Nouveau compte",
+    "changedOn": "Modifié le",
+    "changedBy": "Modifié par",
+    "channel": "Canal",
+    "registerCheck": "Contrôle du registre",
+    "risk": "Risque",
+    "held": "Paiements retenus",
+    "heldAmount": "Montant retenu (RSD)",
+    "status": "Statut",
+    "calledBy": "Appelé par",
+    "spokenTo": "Interlocuteur",
+    "number": "Numéro composé",
+    "readBack": "Compte relu",
+    "reason": "Motif du blocage",
+    "time": "Heure",
+    "action": "Action",
+    "by": "Par",
+    "detail": "Détail"
   }
 }

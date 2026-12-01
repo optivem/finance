@@ -198,7 +198,12 @@
     "ledAmt": "Hauptbuch (netto / USt)",
     "type": "Differenztyp",
     "matched": "Zugeordnet",
-    "differs": "Differenzen"
+    "differs": "Differenzen",
+    "sefNet": "SEF netto",
+    "sefVat": "SEF USt.",
+    "ledNet": "Buchhaltung netto",
+    "ledVat": "Buchhaltung USt.",
+    "diffAmt": "Differenz"
   },
   "period": "November 2026",
   "deadlineVal": "15. Dez. 2026",
@@ -489,5 +494,25 @@
     "indivShort": "Einzelaufzeichnung",
     "logSubmit": "USt-Aufzeichnung eingereicht (simuliert)",
     "logWithdraw": "USt-Aufzeichnung zurückgezogen (simuliert)"
+  },
+  "diffNet": "netto {{v}}",
+  "matchAlt": "{{matched}} von {{all}} Belegen abgeglichen, {{open}} nicht abgeglichen",
+  "matchOpen": "Noch nicht abgeglichen",
+  "csv": {
+    "section": "Abschnitt",
+    "party": "Geschäftspartner",
+    "net": "Netto / Bemessungsgrundlage",
+    "vat": "USt.",
+    "payable": "Zahllast (+) / Erstattung (-)",
+    "status": "Status",
+    "note": "Hinweis",
+    "user": "Benutzer",
+    "at": "Zeit",
+    "pending": "Zu prüfen",
+    "diff": "Differenz",
+    "return": "Entwurf der Erklärung",
+    "record": "USt.-Aufzeichnung",
+    "log": "Entscheidungsprotokoll",
+    "draftStatus": "Entwurf zur Prüfung, nie eingereicht"
   }
 }

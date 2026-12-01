@@ -251,5 +251,36 @@
     "note": "You see your own company only: {{name}}."
   },
   "kPortRev": "Revenue, all clients",
-  "kPortCash": "Cash, all clients"
+  "kPortCash": "Cash, all clients",
+  "mx": {
+    "title": "Clients at a glance, November 2026",
+    "lead": "Each figure with its traffic light against budget. Select a figure to jump to that client's card.",
+    "client": "Client",
+    "kpi": {
+      "rev": "Revenue",
+      "gm": "Gross margin",
+      "ebitda": "EBITDA",
+      "cash": "Cash",
+      "dso": "DSO",
+      "dpo": "DPO"
+    },
+    "open": "{{client}}, {{kpi}}: {{value}}, {{light}}. Show the client's card"
+  },
+  "bulkAccept": "Accept {{count}} selected",
+  "printTitle": "CFO management pack",
+  "printAll": "All clients ({{n}})",
+  "csv": {
+    "section": "Section",
+    "client": "Client",
+    "line": "P&L line",
+    "variance": "Variance (RSD)",
+    "variancePct": "Variance %",
+    "confidence": "Confidence %",
+    "status": "Status",
+    "text": "Comment",
+    "decidedAt": "Decided at",
+    "decidedBy": "Decided by",
+    "note": "Pack note",
+    "log": "Decision log"
+  }
 }

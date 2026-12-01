@@ -198,7 +198,12 @@
     "ledAmt": "Ledger (net / VAT)",
     "type": "Difference type",
     "matched": "Matched",
-    "differs": "Differences"
+    "differs": "Differences",
+    "sefNet": "SEF net",
+    "sefVat": "SEF VAT",
+    "ledNet": "Ledger net",
+    "ledVat": "Ledger VAT",
+    "diffAmt": "Difference"
   },
   "period": "November 2026",
   "deadlineVal": "15 Dec 2026",
@@ -489,5 +494,25 @@
     "indivShort": "individual VAT record",
     "logSubmit": "VAT record submitted (simulated)",
     "logWithdraw": "VAT record withdrawn (simulated)"
+  },
+  "diffNet": "net {{v}}",
+  "matchAlt": "{{matched}} of {{all}} documents matched, {{open}} not matched",
+  "matchOpen": "Not matched yet",
+  "csv": {
+    "section": "Section",
+    "party": "Party",
+    "net": "Net / base",
+    "vat": "VAT",
+    "payable": "Payable (+) / refund (-)",
+    "status": "Status",
+    "note": "Note",
+    "user": "User",
+    "at": "Time",
+    "pending": "To review",
+    "diff": "Difference",
+    "return": "Draft return",
+    "record": "VAT record",
+    "log": "Decision log",
+    "draftStatus": "Draft for review, never filed"
   }
 }

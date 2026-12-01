@@ -139,19 +139,19 @@
   "kDecidedR": "Entschiedene Markierungen",
   "kHeld": "Einbehalten (RSD)",
   "kOpenR": "Noch offene Markierungen",
-  "kHours": "Eingesparte Stunden pro Monat",
+  "kHours": "Eingesparte Zeit pro Monat",
   "timeTitle": "Zeit pro Monat, alle Mandanten",
   "timeManual": "Von Hand",
   "timeAuto": "Mit diesen Prüfungen",
   "timeNote": "Von Hand: 12 Min. pro Reiseauftrag. Hier: 1 Min. pro Auftrag plus 2,5 Min. pro Markierung.",
-  "perMonth": "Rund {{h}} Std. pro Monat über alle Mandanten eingespart.",
+  "perMonth": "Rund {{h}} pro Monat über alle Mandanten eingespart.",
   "clientTimeTitle": "Zeitersparnis je Mandant und Monat",
   "tCols": {
     "client": "Mandant",
     "orders": "Aufträge",
-    "manual": "Von Hand (Min.)",
-    "auto": "Hier (Min.)",
-    "saved": "Eingespart (Std.)"
+    "manual": "Von Hand",
+    "auto": "Hier",
+    "saved": "Eingespart"
   },
   "ruleTitle": "Feststellungen nach Regel",
   "rCols": {
@@ -186,7 +186,7 @@
   "ins": {
     "orders": "{{n}} Reiseaufträge von sechs Mandanten, {{o}} Zeilen und {{v}} RSD wurden Zeile für Zeile geprüft.",
     "flags": "{{f}} Markierungen wurden gesetzt. {{d}} sind entschieden und {{o}} noch offen.",
-    "held": "Bisher sind Forderungen über {{v}} RSD einbehalten. Rund {{h}} Stunden pro Monat werden eingespart."
+    "held": "Bisher sind Forderungen über {{v}} RSD einbehalten. Rund {{h}} pro Monat werden eingespart."
   },
   "insLabel": {
     "orders": "Geprüft",
@@ -201,7 +201,7 @@
     "dec": "Entschieden",
     "open": "Offen",
     "held": "Einbehalten (RSD)",
-    "hours": "Eingesparte Stunden pro Monat"
+    "hours": "Eingesparte Zeit pro Monat"
   },
   "help": {
     "title": "So verwenden Sie diese Demo",
@@ -253,5 +253,23 @@
       }
     ]
   },
-  "footer": "Demo mit erfundenen Daten. Das Tagegeld-Limit und der Kilometersatz sind erfunden, nicht die gesetzlichen Werte."
+  "footer": "Demo mit erfundenen Daten. Das Tagegeld-Limit und der Kilometersatz sind erfunden, nicht die gesetzlichen Werte.",
+  "bulkBadge": "Sammelaktion",
+  "bulkNote": "Zeilen, deren offene Markierungen alle KI-Vorschläge mit normaler Konfidenz sind, können ausgewählt und gemeinsam bestätigt werden. Regelmarkierungen und Vorschläge mit niedriger Konfidenz werden einzeln entschieden.",
+  "bulkEntryNote": "Für jede ausgewählte Zeile wird die Kategorie der KI bestätigt. Jede Markierung erhält einen eigenen Eintrag im Prüfprotokoll und kann einzeln rückgängig gemacht werden.",
+  "csv": {
+    "savedMin": "Eingesparte Zeit (Min.)",
+    "from": "Von",
+    "to": "Bis",
+    "date": "Datum",
+    "line": "Zeile",
+    "amount": "Betrag (RSD)",
+    "aiSugg": "KI-Vorschlag",
+    "status": "Status",
+    "note": "Notiz oder Grund",
+    "time": "Zeit",
+    "action": "Aktion",
+    "change": "Änderung",
+    "by": "Entschieden von"
+  }
 }

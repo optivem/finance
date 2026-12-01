@@ -213,5 +213,24 @@
         "a": "No. It is labelled as simplified: only intercompany sales and costs of the month are eliminated."
       }
     ]
+  },
+  "csv": {
+    "company": "Company",
+    "country": "Country",
+    "currency": "Currency",
+    "status": "Status",
+    "section": "Section",
+    "localAccount": "Local account",
+    "localName": "Local account name",
+    "groupLine": "Group line",
+    "partner": "Intercompany partner",
+    "amountLocal": "Amount (local currency)",
+    "rateType": "Rate type",
+    "rate": "Rate per EUR",
+    "amountEur": "Amount (EUR)",
+    "line": "Line",
+    "elim": "Eliminations (EUR)",
+    "group": "Group (EUR)",
+    "eurOf": "{{c}} (EUR)"
   }
 }

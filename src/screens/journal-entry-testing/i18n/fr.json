@@ -52,7 +52,14 @@
     "amount": "Montant (RSD)",
     "accts": "Débit / crédit",
     "user": "Saisie par",
-    "flags": "Alertes"
+    "flags": "Alertes",
+    "risk": "Risque IA",
+    "status": "Statut",
+    "note": "Note ou motif",
+    "time": "Heure",
+    "action": "Action",
+    "change": "Changement",
+    "by": "Décidé par"
   },
   "noFlags": "Aucune alerte",
   "manual": "manuelle",
@@ -227,5 +234,13 @@
       }
     ]
   },
-  "footer": "Démo avec des données inventées. Le contrôle préalable de l’équipe financière ; l’audit lui-même reste indépendant."
+  "footer": "Démo avec des données inventées. Le contrôle préalable de l’équipe financière ; l’audit lui-même reste indépendant.",
+  "highRisk": "risque élevé",
+  "bulkBadge": "En lot",
+  "bulkNote": "Les écritures notées sous {{r}} avec une confiance normale peuvent être sélectionnées et marquées comme expliquées ensemble. Les écritures à risque élevé ou à faible confiance se décident une par une.",
+  "markExplained_one": "Marquer {{count}} comme expliquée",
+  "markExplained_other": "Marquer {{count}} comme expliquées",
+  "flagCount_one": "{{count}} alerte ouverte",
+  "flagCount_other": "{{count}} alertes ouvertes",
+  "bulkEntryNote": "Chaque alerte ouverte de ces écritures est levée avec le motif « {{reason}} ». Chaque alerte a sa propre entrée dans le journal d'audit et peut être annulée séparément."
 }

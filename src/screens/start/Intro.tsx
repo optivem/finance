@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
+import { formatInt } from "@/lib/format";
 import {
   ACCOUNTANT, EXCEPTION_CLIENT, FIRM_CLIENTS, HOURS, LOG_TIME, OVERNIGHT, REVIEWER, SCENES, SCENE_MS, VOLUME, introSeen, markIntroSeen,
   type Scene,
@@ -107,7 +108,7 @@ export function Intro({ onTry }: { onTry: () => void }) {
 function SceneView({ id, n, onTry }: { id: Scene; n: number; onTry: () => void }) {
   const { t } = useTranslation("start");
   const { tx, locale } = useTx();
-  const num = (x: number) => x.toLocaleString(locale);
+  const num = (x: number) => formatInt(x, locale);
   const head = (
     <header className="in-head">
       <span className="in-kick"><span className="in-n">{n}</span>{t(`intro.${id}.kicker`)}</span>

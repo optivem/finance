@@ -122,18 +122,22 @@
     "Odbijanje traži razlog, a svaka odluka ide u dnevnik sa korisnikom i vremenom",
     "AI-ju se šalju samo status zadatka, rok i uloga, bez ličnih podataka"
   ],
-  "csvHead": [
-    "vreme",
-    "klijent",
-    "prepreka",
-    "predlog",
-    "pouzdanost",
-    "odluka",
-    "razlog",
-    "procena_pre",
-    "procena_posle",
-    "korisnik"
-  ],
+  "csv": {
+    "area": "Oblast",
+    "done": "Urađeni zadaci",
+    "total": "Ukupno zadataka",
+    "time": "Vreme",
+    "blocker": "Prepreka",
+    "suggestion": "Predlog",
+    "confidence": "Pouzdanost (%)",
+    "decision": "Odluka",
+    "reason": "Razlog",
+    "fBefore": "Procena pre",
+    "fAfter": "Procena posle",
+    "user": "Korisnik",
+    "clients": "Izvezi klijente (CSV)",
+    "tasks": "Izvezi kontrolnu listu (CSV)"
+  },
   "help": {
     "title": "Kako se koristi",
     "lead": "Četiri koraka kroz demo, kratak podsetnik za štampu i odgovori na česta pitanja.",

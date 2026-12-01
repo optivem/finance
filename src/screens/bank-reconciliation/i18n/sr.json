@@ -435,5 +435,21 @@
     "open": "neproknjiženih stavki: {{n}}",
     "zero": "Izvod i knjige se slažu"
   },
-  "manualOwner": "Zadužen"
+  "manualOwner": "Zadužen",
+  "findLabel": "Pronađi po iznosu ili pozivu na broj",
+  "exportBank": "Izvezi stavke izvoda (CSV)",
+  "exportErp": "Izvezi otvorene stavke (CSV)",
+  "csv": {
+    "source": "Izvor",
+    "matchedTo": "Upareno sa",
+    "srcRule": "Pravilo",
+    "srcAi": "Predlog AI",
+    "srcManual": "Ručno",
+    "auto": "Upareno automatski",
+    "open": "Otvoreno",
+    "time": "Vreme",
+    "action": "Radnja",
+    "change": "Promena",
+    "decidedBy": "Odlučio/la"
+  }
 }

@@ -1,3 +1,19 @@
 /* Journal entry testing only; the shared page parts live in src/styles/template.css. */
 .tag.finding { background: var(--t-danger-bg); color: var(--t-danger); }
 .actions.inline { justify-content: flex-start; margin-top: 8px; }
+
+/* #129: compact rows in the review queue (one bordered list, a line per entry, its flags as short lines under it). */
+.je-compact .ai-row { align-items: flex-start; }
+.je-compact .ai-main { flex: 1 1 280px; min-width: 0; overflow-wrap: anywhere; }
+.je-compact .je-meta { font-size: 13px; color: var(--t-muted); }
+.je-compact .je-amt { font-size: 15px; white-space: nowrap; margin-left: 6px; }
+.je-compact .ai-side { display: grid; gap: 4px; align-content: start; min-width: 180px; }
+.je-compact .flags { gap: 0; margin-top: 4px; }
+.je-compact .fl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 6px 0 0; margin-top: 6px; }
+.je-compact .fl-top { margin: 0; flex: 1 1 260px; min-width: 0; }
+.je-compact .fl-form, .je-compact .fl-res { flex: 1 1 100%; }
+.je-compact .fl-acts { margin-top: 0; }
+@media (max-width: 480px) {
+  .je-compact .ai-side { min-width: 0; width: 100%; }
+  .je-compact .fl-acts { width: 100%; }
+}

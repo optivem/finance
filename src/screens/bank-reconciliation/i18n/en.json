@@ -435,5 +435,21 @@
     "open": "{{n}} lines not yet in the books",
     "zero": "Statement and books agree"
   },
-  "manualOwner": "Owner"
+  "manualOwner": "Owner",
+  "findLabel": "Find by amount or reference",
+  "exportBank": "Export bank lines (CSV)",
+  "exportErp": "Export open items (CSV)",
+  "csv": {
+    "source": "Source",
+    "matchedTo": "Matched to",
+    "srcRule": "Rule",
+    "srcAi": "AI suggestion",
+    "srcManual": "Manual",
+    "auto": "Matched automatically",
+    "open": "Open",
+    "time": "Time",
+    "action": "Action",
+    "change": "Change",
+    "decidedBy": "Decided by"
+  }
 }

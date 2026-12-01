@@ -27,11 +27,21 @@ export type State = Kind | "open";
 export type How = "" | "confirmed" | "changed";
 export interface Dec { kind: Kind; note: string; how: How }
 export type Decs = Record<string, Dec>;
-export interface LogRow { at: Date; id: string; action: Kind | "undone"; before: State; after: State; note: string; how: How }
+export interface LogRow { at: Date; id: string; action: Kind | "undone"; before: State; after: State; note: string; how: How; bulk?: boolean }
 
 export const stOf = (d: Decs, f: Flag): State => d[f.id]?.kind ?? "open";
 /** AI "unclear" maps to the category "ask the employee". */
 export const catOf = (s: string): Kind => (s === "unclear" ? "query" : (s as Kind));
+
+/** Day of November 2026 as an ISO date. */
+export const isoDay = (d: number) => `2026-11-${String(d).padStart(2, "0")}`;
+
+/** Lines of a client that may be confirmed in bulk (#129): every open flag is an AI suggestion with normal confidence. Rule flags need a person's reason. */
+export const pickable = (d: Decs, client: ClientId) =>
+  D.LINES.filter((l) => {
+    const open = l.rflags.filter((f) => stOf(d, f) === "open");
+    return l.client === client && open.length > 0 && open.every((f) => f.rule === "ai" && f.ai && f.ai.conf >= D.AI_LOW);
+  }).map((l) => l.id);
 
 /** Money that a decision holds back from reimbursement. */
 export function held(d: Decs, f: Flag): number {

@@ -221,5 +221,33 @@
         "a": "Serbian domestic accounts (bank, account, check digits) and IBANs, both with the mod-97 check. The message shows what was seen and what was expected."
       }
     ]
+  },
+  "csv": {
+    "title": "Supplier account changes: held payments and call-back checks",
+    "changes": "Account changes",
+    "audit": "Audit log",
+    "client": "Client",
+    "erp": "ERP",
+    "supplier": "Supplier",
+    "registerId": "Register number",
+    "oldAccount": "Old account",
+    "newAccount": "New account",
+    "changedOn": "Changed on",
+    "changedBy": "Changed by",
+    "channel": "Channel",
+    "registerCheck": "Register check",
+    "risk": "Risk",
+    "held": "Held payments",
+    "heldAmount": "Held amount (RSD)",
+    "status": "Status",
+    "calledBy": "Called by",
+    "spokenTo": "Spoken to",
+    "number": "Number dialled",
+    "readBack": "Account read back",
+    "reason": "Block reason",
+    "time": "Time",
+    "action": "Action",
+    "by": "By",
+    "detail": "Detail"
   }
 }

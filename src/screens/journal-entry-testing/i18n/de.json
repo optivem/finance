@@ -52,7 +52,14 @@
     "amount": "Betrag (RSD)",
     "accts": "Soll / Haben",
     "user": "Gebucht von",
-    "flags": "Markierungen"
+    "flags": "Markierungen",
+    "risk": "KI-Risiko",
+    "status": "Status",
+    "note": "Notiz oder Grund",
+    "time": "Zeit",
+    "action": "Aktion",
+    "change": "Änderung",
+    "by": "Entschieden von"
   },
   "noFlags": "Keine Markierungen",
   "manual": "manuell",
@@ -227,5 +234,13 @@
       }
     ]
   },
-  "footer": "Demo mit erfundenen Daten. Die Vorprüfung des Finanzteams; die Abschlussprüfung selbst bleibt unabhängig."
+  "footer": "Demo mit erfundenen Daten. Die Vorprüfung des Finanzteams; die Abschlussprüfung selbst bleibt unabhängig.",
+  "highRisk": "hohes Risiko",
+  "bulkBadge": "Sammelaktion",
+  "bulkNote": "Buchungen mit einem Wert unter {{r}} und normaler Konfidenz können ausgewählt und gemeinsam als erklärt markiert werden. Buchungen mit hohem Risiko oder niedriger Konfidenz werden einzeln entschieden.",
+  "markExplained_one": "{{count}} als erklärt markieren",
+  "markExplained_other": "{{count}} als erklärt markieren",
+  "flagCount_one": "{{count}} offene Markierung",
+  "flagCount_other": "{{count}} offene Markierungen",
+  "bulkEntryNote": "Jede offene Markierung dieser Buchungen wird mit dem Grund „{{reason}}“ aufgehoben. Jede Markierung erhält einen eigenen Eintrag im Prüfprotokoll und kann einzeln rückgängig gemacht werden."
 }

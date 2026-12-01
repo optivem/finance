@@ -72,7 +72,7 @@ const sel = useBulkSelection(open.filter((r) => !r.flag).map((r) => r.id)); // o
 
 ### Numbers, dates and durations (#130)
 
-- Screens format only through `src/lib/format.ts` (`formatMoney`, `formatPct`, `formatDate`, `formatDuration`, or `useFormat()`): never `new Intl.NumberFormat` / `Intl.DateTimeFormat` in `src/screens`; `scripts/check-format.mjs` fails the build on them. Money shows 2 decimals in tables and ledgers; KPI tiles may round (`{ whole: true }`) and show the unit.
+- Screens format only through `src/lib/format.ts` (`formatMoney`, `formatInt`, `formatNumber`, `formatPct`, `formatDate`, `formatMonth`, `formatWeekday`, `formatTime`, `formatDuration`, or `useFormat()`): never `new Intl.NumberFormat` / `Intl.DateTimeFormat` in `src/screens`; `scripts/check-format.mjs` fails the build on them. Money shows 2 decimals in tables and ledgers; KPI tiles may round (`{ whole: true }`) and show the unit.
 
 ### CSV export and print (#131, #132)
 

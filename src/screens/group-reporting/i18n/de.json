@@ -213,5 +213,24 @@
         "a": "Nein. Sie ist als vereinfacht gekennzeichnet: Eliminiert werden nur konzerninterne Umsätze und Aufwendungen des Monats."
       }
     ]
+  },
+  "csv": {
+    "company": "Gesellschaft",
+    "country": "Land",
+    "currency": "Währung",
+    "status": "Status",
+    "section": "Bereich",
+    "localAccount": "Lokales Konto",
+    "localName": "Name des lokalen Kontos",
+    "groupLine": "Konzernposition",
+    "partner": "Konzernpartner",
+    "amountLocal": "Betrag (Landeswährung)",
+    "rateType": "Kursart",
+    "rate": "Kurs je EUR",
+    "amountEur": "Betrag (EUR)",
+    "line": "Position",
+    "elim": "Eliminierungen (EUR)",
+    "group": "Konzern (EUR)",
+    "eurOf": "{{c}} (EUR)"
   }
 }

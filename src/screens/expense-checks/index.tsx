@@ -3,7 +3,6 @@ import { useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useClient } from "@/lib/clientChoice";
 import i18n from "@/i18n";
-import { novDate } from "@/i18n";
 import { useTx } from "@/i18n/useTx";
 import { CLIENTS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,11 @@ import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { InsightLines } from "@/module-template/InsightLines";
 import { KpiTiles } from "@/module-template/KpiTiles";
-import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
+import { CardTop, ModulePage, StepActions, StepHeading, useStepNav, type StepNav } from "@/module-template/ModulePage";
+import { actionClass, pageAction, type Suggested } from "@/module-template/DecisionButtons";
+import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
+import { formatDate, formatDuration, formatInt, formatMoney, formatPct, formatTime } from "@/lib/format";
+import type { CsvColumn } from "@/lib/csv";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
@@ -22,7 +25,7 @@ import { api } from "@/lib/api";
 import type { ExpenseDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { Flag, Order } from "./data";
-import { D, bindData, catOf, stats, stOf, type Dec, type How, type Kind, type LogRow, type State } from "./logic";
+import { D, bindData, catOf, isoDay, pickable, stats, stOf, type Dec, type How, type Kind, type LogRow, type State } from "./logic";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
@@ -32,13 +35,15 @@ type FormKind = "return" | "accept" | "confirm" | "other";
 /** Formatting helpers that follow the display language. */
 function useFmt() {
   const { lang, locale, tx } = useTx();
-  const nf = (d: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
   return {
     lang, locale, tx,
-    money: (n: number) => nf(0).format(n),
-    dec1: (n: number) => nf(1).format(n),
-    dateStr: (d: number) => novDate(d, lang),
-    range: (a: number, b: number) => novDate(`${a}–${b}`, lang),
+    money: (n: number) => formatMoney(n, locale),
+    /** KPI tiles round money to whole units (#130). */
+    whole: (n: number) => formatMoney(n, locale, undefined, { whole: true }),
+    int: (n: number) => formatInt(n, locale),
+    duration: (min: number) => formatDuration(min, locale),
+    dateStr: (d: number) => formatDate(isoDay(d), locale),
+    range: (a: number, b: number) => `${formatDate(isoDay(a), locale, { year: false })} – ${formatDate(isoDay(b), locale)}`,
   };
 }
 
@@ -48,13 +53,13 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
   onOpen: (kind: FormKind) => void; onCancel: () => void; onSave: (kind: Kind, note: string, how: How) => void; onUndo: () => void;
 }) {
   const { t } = useTranslation("expense-checks");
-  const { money, dateStr } = useFmt();
+  const { money, int, dateStr } = useFmt();
   const l = f.line, o = l.order, isAi = f.rule === "ai";
   const stName = (k: State) => t({ open: "tOpen", returned: "tReturned", accepted: "tAccepted", business: "tBusiness", private: "tPrivate", query: "tQuery" }[k]);
 
   const detail = () => {
     if (f.rule === "da") return t("dr.da", { d: l.days, r: money(l.rate!), limit: money(D.ALLOW_LIMIT) });
-    if (f.rule === "km") return t("dr.km", { km: money(l.km!), r: money(l.rate!), limit: money(D.KM_LIMIT) });
+    if (f.rule === "km") return t("dr.km", { km: int(l.km!), r: money(l.rate!), limit: money(D.KM_LIMIT) });
     if (f.rule === "od") return t("dr.od", { d: dateStr(l.d), a: dateStr(o.d0), b: dateStr(o.d1) });
     if (f.rule === "mr") return t("dr.mr");
     if (f.rule === "du") return t("dr.du");
@@ -63,6 +68,8 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
 
   const a = f.ai;
   const low = !!a && a.conf < D.AI_LOW;
+  // One filled action per row (#135): an AI flag fills "Confirm" unless its confidence is low; a rule flag has no suggestion.
+  const sug: Suggested = isAi && !low ? "accept" : "none";
   const cls = d && (d.kind === "accepted" || d.kind === "business") ? "clear" : "dec";
   const how = d?.how === "confirmed" ? t("tConfirmed") : d?.how === "changed" ? t("tChanged") : "";
 
@@ -84,14 +91,14 @@ function FlagItem({ f, d, form, onOpen, onCancel, onSave, onUndo }: {
       ) : form ? (
         <FlagForm f={f} kind={form} onCancel={onCancel} onSave={onSave} />
       ) : isAi ? (
-        <div className="fl-btns">
-          <Button className="cta" data-open={f.id} onClick={() => onOpen("confirm")}>{t("btnConfirm")}</Button>
-          <Button data-open={f.id} onClick={() => onOpen("other")}>{t("btnOther")}</Button>
+        <div className="ai-btns fl-acts">
+          <Button variant="ok" className={actionClass("accept", sug)} data-open={f.id} onClick={() => onOpen("confirm")}>{t("btnConfirm")}</Button>
+          <Button className={actionClass("other", sug)} data-open={f.id} onClick={() => onOpen("other")}>{t("btnOther")}</Button>
         </div>
       ) : (
-        <div className="fl-btns">
-          <Button variant="no" data-open={f.id} onClick={() => onOpen("return")}>{t("btnReturn")}</Button>
-          <Button variant="ok" data-open={f.id} onClick={() => onOpen("accept")}>{t("btnAccept")}</Button>
+        <div className="ai-btns fl-acts">
+          <Button variant="no" className={actionClass("reject", sug)} data-open={f.id} onClick={() => onOpen("return")}>{t("btnReturn")}</Button>
+          <Button variant="ok" className={actionClass("accept", sug)} data-open={f.id} onClick={() => onOpen("accept")}>{t("btnAccept")}</Button>
         </div>
       )}
     </li>
@@ -169,17 +176,25 @@ function FlagForm({ f, kind, onCancel, onSave }: { f: Flag; kind: FormKind; onCa
 function Tracker({ dto }: { dto: ExpenseDto }) {
   bindData(dto.data);
   const { t } = useTranslation("expense-checks");
-  const { lang, locale, tx, money, dec1, dateStr, range } = useFmt();
+  const { lang, locale, tx, money, whole, int, duration, dateStr, range } = useFmt();
   const [cur, setCur] = useClient("c1"); // client being reviewed: the shared client choice (#128)
   const [hideDone, setHideDone] = useState(false);
   const [openForm, setOpenForm] = useState<{ id: string; kind: FormKind } | null>(null);
-  const { decisions: decs, log, decide, undo } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.expenseChecks.save });
+  const { decisions: decs, log, decide, decideMany, undo } = useDecisionStore<Dec, LogRow>({ saved: dto.state, save: api.expenseChecks.save });
+  const sel = useBulkSelection(pickable(decs, cur));
   const focus = (sel: string) => requestAnimationFrame(() => document.querySelector<HTMLElement>(sel)?.focus());
 
   const stName = (k: State) => t({ open: "tOpen", returned: "tReturned", accepted: "tAccepted", business: "tBusiness", private: "tPrivate", query: "tQuery" }[k]);
   const pick = (c: ClientId) => { setCur(c); setOpenForm(null); };
 
   const doSave = (id: string, kind: Kind, note: string, how: How) => { setOpenForm(null); decide(id, { kind, note, how }, (prev) => ({ at: new Date(), id, action: kind, before: prev?.kind ?? "open", after: kind, note, how })); focus(`[data-undo="${id}"]`); };
+  // Bulk confirm (#129): the AI suggestion of every open AI flag on the picked lines is confirmed; one audit entry per flag.
+  const confirmMany = (lineIds: string[]) => {
+    const fs = D.FLAGS.filter((f) => lineIds.includes(f.line.id) && f.rule === "ai" && f.ai && stOf(decs, f) === "open");
+    const byId = new Map(fs.map((f) => [f.id, f]));
+    decideMany(fs.map((f) => f.id), (id) => ({ kind: catOf(byId.get(id)!.ai!.sugg), note: "", how: "confirmed" }),
+      (id, prev) => { const kind = catOf(byId.get(id)!.ai!.sugg); return { at: new Date(), id, action: kind, before: prev?.kind ?? "open", after: kind, note: "", how: "confirmed", bulk: true }; });
+  };
   const doUndo = (id: string) => { undo(id, (prev) => ({ at: new Date(), id, action: "undone", before: prev?.kind ?? "open", after: "open", note: "", how: "" })); focus(`[data-open="${id}"]`); };
 
   const orderTags = (o: Order) => {
@@ -196,28 +211,29 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
     const all = stats(decs, null), k = "cCols.";
     return (
       <>
-        <StepHeading title={t("s0Title")} lead={t("s0Lead")} />
+        <StepHeading title={t("s0Title")} lead={t("s0Lead")} actions={<CsvExportButton variant="default" className={pageAction(false)} filename="expense-checks-clients-2026-11.csv" columns={clientCols} data={[...CLIENTS]} />} />
         <ResponsibleAiNote>{t("frame")}</ResponsibleAiNote>
         <KpiTiles items={[
           { label: t("common:kpi.clients"), value: CLIENTS.length },
-          { label: t("kOrders"), value: all.orders, tone: "good" },
-          { label: t("kFlags"), value: all.flags, tone: "warn" },
-          { label: t("kDecided"), value: `${all.decided} / ${all.flags}`, tone: "ai" },
+          { label: t("kOrders"), value: int(all.orders) },
+          { label: t("kFlags"), value: int(all.flags), state: { done: all.decided, total: all.flags, attention: all.open } },
+          { label: t("kDecided"), value: `${int(all.decided)} / ${int(all.flags)}`, state: { done: all.decided, total: all.flags } },
         ]} />
         <div className="card">
-          <CardTop title={t("clientsTitle")} action={<Button variant="primary" onClick={() => { pick("c1"); go(1); }}>{t("openBtn")}</Button>} />
+          <CardTop title={t("clientsTitle")} action={<Button className={pageAction(true)} onClick={() => { pick("c1"); go(1); }}>{t("openBtn")}</Button>} />
           <StackTable
             columns={[
-              { label: t(k + "client"), role: "party" }, { label: t(k + "orders"), className: "num" }, { label: t(k + "claimed"), role: "amount", className: "num" },
-              { label: t(k + "decided"), role: "status" }, { label: t(k + "saved"), role: "date", className: "num" }, { label: t(k + "flags"), className: "num" }, { label: "", role: "act", className: "cact" },
+              { label: t(k + "client"), role: "party", sortable: "text" }, { label: t(k + "orders"), className: "num", sortable: "number" }, { label: t(k + "claimed"), role: "amount", className: "num", sortable: "number" },
+              { label: t(k + "decided"), role: "status", sortable: "number" }, { label: t(k + "saved"), role: "date", className: "num", sortable: "number" }, { label: t(k + "flags"), className: "num", sortable: "number" }, { label: "", role: "act", className: "cact" },
             ]}
             rows={CLIENTS.map((c) => {
               const s = stats(decs, c.id);
               return {
                 key: c.id,
+                values: [tx(c.name), s.orders, s.claimed, s.flags ? s.decided / s.flags : 0, s.savedMin, s.flags],
                 cells: [
-                  <strong>{tx(c.name)}</strong>, s.orders, money(s.claimed),
-                  <span className={`tag ${s.open === 0 ? "approved" : ""}`}>{s.decided} / {s.flags}</span>, `${dec1(s.savedMin / 60)} h`, s.flags,
+                  <strong>{tx(c.name)}</strong>, int(s.orders), money(s.claimed),
+                  <span className={`tag ${s.open === 0 ? "approved" : ""}`}>{int(s.decided)} / {int(s.flags)}</span>, duration(s.savedMin), int(s.flags),
                   <Button variant="mini" onClick={() => { pick(c.id); go(1); }}>{t("common:actions.open")}</Button>,
                 ],
               };
@@ -235,18 +251,18 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
     const k = "cols.";
     return (
       <>
-        <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
+        <StepHeading title={t("s1Title")} lead={t("s1Lead")} actions={<CsvExportButton variant="default" className={pageAction(false)} filename={`travel-orders-${cur}-2026-11.csv`} columns={orderCols} data={() => D.ORDERS.filter((o) => o.client === cur)} />} />
         <ClientPicker value={cur} onChange={pick} />
         <KpiTiles items={[
-          { label: t("kOrdersC"), value: s.orders }, { label: t("kLines"), value: s.lines, tone: "good" },
-          { label: t("kClaimed"), value: money(s.claimed) }, { label: t("kFlagsC"), value: s.flags, tone: "warn" },
+          { label: t("kOrdersC"), value: int(s.orders) }, { label: t("kLines"), value: int(s.lines) },
+          { label: t("kClaimed"), value: whole(s.claimed) }, { label: t("kFlagsC"), value: int(s.flags), state: { done: s.decided, total: s.flags, attention: s.open } },
         ]} />
         <div className="card">
           <h3>{t("rulesTitle")}</h3>
           <ol className="rules-list">
             {D.RULES.map((r) => (
               <li key={r}>
-                <div className="rl-head"><strong>{t(`rule.${r}`)}</strong><span className="tag warn">{t("ruleCount", { n: mine.filter((f) => f.rule === r).length })}</span></div>
+                <div className="rl-head"><strong>{t(`rule.${r}`)}</strong><span className="tag">{t("ruleCount", { n: mine.filter((f) => f.rule === r).length })}</span></div>
                 <p className="muted small">{desc(r)}</p>
               </li>
             ))}
@@ -255,12 +271,15 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
         <div className="card">
           <h3>{t("popTitle")}</h3>
           <StackTable
+            search defaultSort={{ col: 3, dir: "asc" }}
             columns={[
-              { label: t(k + "no") }, { label: t(k + "who"), role: "party" }, { label: t(k + "trip") }, { label: t(k + "dates"), role: "date" },
-              { label: t(k + "allow"), className: "num" }, { label: t(k + "total"), role: "amount", className: "num" }, { label: t(k + "flags"), role: "status" },
+              { label: t(k + "no"), sortable: "text" }, { label: t(k + "who"), role: "party", sortable: "text" }, { label: t(k + "trip"), sortable: "text" }, { label: t(k + "dates"), role: "date", sortable: "date" },
+              { label: t(k + "allow"), className: "num", sortable: "number" }, { label: t(k + "total"), role: "amount", className: "num", sortable: "number" }, { label: t(k + "flags"), role: "status" },
             ]}
             rows={D.ORDERS.filter((o) => o.client === cur).map((o) => ({
               key: o.id,
+              values: [o.id, tx(o.who), tx(o.city), isoDay(o.d0), o.lines[0].amount, o.lines.reduce((x, l) => x + l.amount, 0)],
+              search: o.lines.flatMap((l) => l.rflags.map((f) => t(`rule.${f.rule}`))).join(" "),
               cells: [
                 <span className="mono">{o.id}</span>, tx(o.who), <>{tx(o.city)} <small className="muted">{t("nights", { count: o.nights })}</small></>, range(o.d0, o.d1),
                 money(o.lines[0].amount), money(o.lines.reduce((x, l) => x + l.amount, 0)), orderTags(o),
@@ -268,7 +287,7 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
             }))}
           />
         </div>
-        <StepActions />
+        <StepActions extra={<NextBtn filled />} />
       </>
     );
   };
@@ -278,9 +297,10 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
     const ls = D.LINES.filter((l) => l.client === cur && l.rflags.length);
     const open = D.FLAGS.filter((f) => f.line.client === cur && stOf(decs, f) === "open").length;
     const list = hideDone ? ls.filter((l) => l.rflags.some((f) => stOf(decs, f) === "open")) : ls;
+    const suggOf = (l: (typeof ls)[number]) => l.rflags.find((f) => f.ai)?.ai;
     return (
       <>
-        <StepHeading title={t("s2Title")} lead={t("s2Lead")} />
+        <StepHeading title={t("s2Title")} lead={t("s2Lead")} actions={<CsvExportButton variant="default" className={pageAction(false)} filename={`expense-flags-${cur}-2026-11.csv`} columns={flagCols} data={() => D.FLAGS.filter((f) => f.line.client === cur)} />} />
         <ResponsibleAiNote>{t("guard")}</ResponsibleAiNote>
         <div className="clientbar">
           <ClientPicker value={cur} onChange={pick} />
@@ -289,19 +309,21 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
         {open === 0 && (
           <div className="done-card"><h3><span aria-hidden="true">✓</span> {t("doneTitle")}</h3><p>{t("doneText")}</p><Button variant="link" onClick={() => go(3)}>{t("doneGo")} →</Button></div>
         )}
-        <div className="je-list">
+        <p className="muted small">{t("bulkNote")}</p>
+        <SelectAll sel={sel} />
+        <div className="ai-list compact je-compact">
           {list.map((l) => {
             const allDone = l.rflags.every((f) => stOf(decs, f) !== "open");
             const low = l.rflags.some((f) => f.rule === "ai" && f.ai!.conf < D.AI_LOW && stOf(decs, f) === "open");
             return (
-              <article key={l.id} className={`je ${low ? "lowc" : ""} ${allDone ? "done" : ""}`}>
-                <div className="je-head">
-                  <div className="je-main">
-                    <span className="mono">{l.order.id}</span> · {dateStr(l.d)} · {tx(l.order.who)}
-                    <div className="je-line"><strong>{tx(l[lang])}</strong></div>
-                    <div className="je-acc">{tx(l.order.city)}, {range(l.order.d0, l.order.d1)}</div>
+              <article key={l.id} className={`ai je-row ${low ? "flag" : ""} ${allDone ? "approved" : ""}`} data-line={l.id}>
+                <div className="ai-row">
+                  <RowPick sel={sel} id={l.id} label={`${l.order.id} · ${tx(l[lang])}`} />
+                  <div className="ai-main">
+                    <div className="je-meta"><span className="mono">{l.order.id}</span> · {dateStr(l.d)} · {tx(l.order.who)}</div>
+                    <div className="ai-line"><strong>{tx(l[lang])}</strong> <span className="je-amt">{money(l.amount)} <small>RSD</small></span></div>
+                    <p className="small">{tx(l.order.city)}, {range(l.order.d0, l.order.d1)}</p>
                   </div>
-                  <div className="je-amt">{money(l.amount)} <small>RSD</small></div>
                 </div>
                 <ul className="flags">
                   {l.rflags.map((f) => (
@@ -318,7 +340,13 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
             );
           })}
         </div>
-        <StepActions />
+        <BulkConfirmBar
+          sel={sel}
+          items={ls.map((l) => { const a = suggOf(l); return { id: l.id, label: <><span className="mono">{l.order.id}</span> · {tx(l[lang])}{a ? ` → ${t(`cat.${catOf(a.sugg)}`)}` : ""}</>, detail: `${money(l.amount)} RSD` }; })}
+          note={t("bulkEntryNote")}
+          onConfirm={confirmMany}
+        />
+        <StepActions extra={<NextBtn filled={sel.pickable.length === 0} />} />
       </>
     );
   };
@@ -327,32 +355,31 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
   const result = () => {
     const s = stats(decs, null);
     const saved = Math.round((s.savedMin / s.manual) * 100);
-    const fmt = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${Math.round(m % 60)} min` : `${Math.round(m)} min`);
     const heldKinds: State[] = ["returned", "private", "query"], okKinds: State[] = ["accepted", "business"];
-    const n0 = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }), h = dec1(s.savedMin / 60);
+    const h = duration(s.savedMin);
     const tc = "tCols.", rc = "rCols.";
     return (
       <>
-        <StepHeading title={t("s3Title")} lead={t("s3Lead")} />
+        <StepHeading title={t("s3Title")} lead={t("s3Lead")} actions={<>{exportFlags()}{exportLog()}</>} />
         <KpiTiles items={[
-          { label: t("kChecked"), value: s.orders }, { label: t("kClaimedR"), value: money(s.claimed), tone: "good" },
-          { label: t("kFlagsR"), value: s.flags, tone: "warn" }, { label: t("kDecidedR"), value: `${s.decided} / ${s.flags}`, tone: "ai" },
-          { label: t("kHeld"), value: money(s.held) }, { label: t("kOpenR"), value: s.open, tone: s.open ? "warn" : "good" },
-          { label: t("common:kpi.timeSaved"), value: `${saved}%`, tone: "good" }, { label: t("kHours"), value: h, tone: "good" },
+          { label: t("kChecked"), value: int(s.orders) }, { label: t("kClaimedR"), value: whole(s.claimed) },
+          { label: t("kFlagsR"), value: int(s.flags), state: { done: s.decided, total: s.flags, attention: s.open } }, { label: t("kDecidedR"), value: `${int(s.decided)} / ${int(s.flags)}`, state: { done: s.decided, total: s.flags } },
+          { label: t("kHeld"), value: whole(s.held) }, { label: t("kOpenR"), value: int(s.open), state: { done: s.decided, total: s.flags, attention: s.open } },
+          { label: t("common:kpi.timeSaved"), value: formatPct(saved, locale) }, { label: t("kHours"), value: h },
         ]} />
         <InsightLines items={[
-          { id: "orders", label: t("insLabel.orders"), text: t("ins.orders", { n: s.orders, o: s.lines, v: n0.format(s.claimed) }),
-            basis: [[t("insBasis.orders"), s.orders], [t("insBasis.lines"), s.lines], [t("insBasis.value"), n0.format(s.claimed)]] },
+          { id: "orders", label: t("insLabel.orders"), text: t("ins.orders", { n: int(s.orders), o: int(s.lines), v: money(s.claimed) }),
+            basis: [[t("insBasis.orders"), int(s.orders)], [t("insBasis.lines"), int(s.lines)], [t("insBasis.value"), money(s.claimed)]] },
           { id: "flags", label: t("insLabel.flags"), text: t("ins.flags", { f: s.flags, d: s.decided, o: s.open }),
             basis: [[t("insBasis.flags"), s.flags], [t("insBasis.dec"), s.decided], [t("insBasis.open"), s.open]] },
-          { id: "held", label: t("insLabel.held"), text: t("ins.held", { v: n0.format(s.held), h }),
-            basis: [[t("insBasis.held"), n0.format(s.held)], [t("insBasis.hours"), h]] },
+          { id: "held", label: t("insLabel.held"), text: t("ins.held", { v: money(s.held), h }),
+            basis: [[t("insBasis.held"), money(s.held)], [t("insBasis.hours"), h]] },
         ]} />
         <div className="card">
           <h3>{t("timeTitle")}</h3>
           <div className="bars">
-            <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(s.manual)}</b></div>
-            <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ "--w": `${(s.auto / s.manual) * 100}%` } as CSSProperties} /></div><b>{fmt(s.auto)}</b></div>
+            <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{duration(s.manual)}</b></div>
+            <div className="bar"><label>{t("timeAuto")}</label><div><span className="b-auto" style={{ "--w": `${(s.auto / s.manual) * 100}%` } as CSSProperties} /></div><b>{duration(s.auto)}</b></div>
             <p className="per-month">{t("perMonth", { h })}</p>
           </div>
           <p className="muted small">{t("timeNote")}</p>
@@ -361,12 +388,12 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
           <h3>{t("clientTimeTitle")}</h3>
           <StackTable
             columns={[
-              { label: t(tc + "client"), role: "party" }, { label: t(tc + "orders"), className: "num" }, { label: t(tc + "manual"), className: "num" },
-              { label: t(tc + "auto"), className: "num" }, { label: t(tc + "saved"), role: "amount", className: "num" },
+              { label: t(tc + "client"), role: "party", sortable: "text" }, { label: t(tc + "orders"), className: "num", sortable: "number" }, { label: t(tc + "manual"), className: "num", sortable: "number" },
+              { label: t(tc + "auto"), className: "num", sortable: "number" }, { label: t(tc + "saved"), role: "amount", className: "num", sortable: "number" },
             ]}
             rows={CLIENTS.map((c) => {
               const x = stats(decs, c.id);
-              return { key: c.id, cells: [<strong>{tx(c.name)}</strong>, x.orders, Math.round(x.manual), Math.round(x.auto), dec1(x.savedMin / 60)] };
+              return { key: c.id, values: [tx(c.name), x.orders, x.manual, x.auto, x.savedMin], cells: [<strong>{tx(c.name)}</strong>, int(x.orders), duration(x.manual), duration(x.auto), duration(x.savedMin)] };
             })}
           />
         </div>
@@ -374,13 +401,13 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
           <h3>{t("ruleTitle")}</h3>
           <StackTable
             columns={[
-              { label: t(rc + "rule"), role: "party" }, { label: t(rc + "flagged"), role: "amount", className: "num" }, { label: t(rc + "held"), className: "num" },
-              { label: t(rc + "accepted"), className: "num" }, { label: t(rc + "open"), role: "status", className: "num" },
+              { label: t(rc + "rule"), role: "party", sortable: "text" }, { label: t(rc + "flagged"), role: "amount", className: "num", sortable: "number" }, { label: t(rc + "held"), className: "num", sortable: "number" },
+              { label: t(rc + "accepted"), className: "num", sortable: "number" }, { label: t(rc + "open"), role: "status", className: "num", sortable: "number" },
             ]}
             rows={D.RULES.map((ru) => {
               const fl = D.FLAGS.filter((f) => f.rule === ru);
               const he = fl.filter((f) => heldKinds.includes(stOf(decs, f))).length, ac = fl.filter((f) => okKinds.includes(stOf(decs, f))).length, op = fl.length - he - ac;
-              return { key: ru, cells: [<strong>{t(`rule.${ru}`)}</strong>, fl.length, he, ac, <span className={`tag ${op ? "warn" : "approved"}`}>{op}</span>] };
+              return { key: ru, values: [t(`rule.${ru}`), fl.length, he, ac, op], cells: [<strong>{t(`rule.${ru}`)}</strong>, int(fl.length), int(he), int(ac), <span className={`tag ${op ? "warn" : "approved"}`}>{int(op)}</span>] };
             })}
           />
         </div>
@@ -388,46 +415,65 @@ function Tracker({ dto }: { dto: ExpenseDto }) {
         <AuditLog rows={log.map((e, n): AuditRow => {
           const f = D.FLAGS.find((x) => x.id === e.id)!, l = f.line;
           return {
-            key: `${n}-${e.id}`, time: e.at.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }),
+            key: `${n}-${e.id}`, time: formatTime(e.at, locale, true), badge: e.bulk ? t("bulkBadge") : undefined,
             action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "undone" ? "" : "dec",
             title: l.order.id, subject: `${t(`rule.${f.rule}`)} · ${tx(clientById(l.client).name)}, ${money(l.amount)} RSD`, by: t("auditUser"),
             change: `${stName(e.before)} → ${stName(e.after)}`, reason: [e.how ? t(`auditHow.${e.how}`) : "", e.note].filter(Boolean).join(" · ") || undefined,
           };
         })} title={t("common:audit.title")} lead={t("auditLead")} empty={t("auditEmpty")} />
 
-        <StepActions extra={<CsvExportButton label={t("common:actions.exportLog")} filename="provera-troskova-2026-11.csv" rows={csvRows} />} />
+        <StepActions />
       </>
     );
   };
 
-  // The CSV is always English, whatever the display language: one row per flag, then one row per audit-log entry.
-  const csvRows = () => {
-    const en = i18n.getFixedT("en", NS);
-    const rows: (string | number)[][] = [["source", "client", "travel_order", "employee", "date", "line", "amount_rsd", "check", "ai_suggestion", "ai_confidence", "status", "note", "decided_at", "decided_by"]];
-    const stamp = (d: Date) => d.toISOString().replace("T", " ").slice(0, 19);
-    const iso = (d: number) => `2026-11-${String(d).padStart(2, "0")}`;
-    const last: Record<string, (typeof log)[number]> = {};
-    log.slice().reverse().forEach((e) => { last[e.id] = e; });
-    const base = (f: Flag): (string | number)[] => {
-      const l = f.line;
-      return [clientById(l.client).name, l.order.id, l.order.who, iso(l.d), l.en, l.amount.toFixed(2), en(`rule.${f.rule}`), f.ai ? f.ai.sugg : "", f.ai ? f.ai.conf : ""];
-    };
-    const how = (h: string) => (h ? en(`auditHow.${h}`) : "");
-    D.FLAGS.forEach((f) => {
-      const d = decs[f.id], a = last[f.id];
-      rows.push(["flag", ...base(f), d ? d.kind : "open", d ? [d.how === "confirmed" ? "AI suggestion confirmed" : d.how === "changed" ? "decided differently" : "", d.note].filter(Boolean).join(": ") : "", d && a ? stamp(a.at) : "", d ? D.USER : ""]);
-    });
-    log.slice().reverse().forEach((x) => {
-      const f = D.FLAGS.find((y) => y.id === x.id)!;
-      rows.push(["audit_log", ...base(f), `${x.action} (${x.before} -> ${x.after})`, [how(x.how), x.note].filter(Boolean).join(": "), stamp(x.at), D.USER]);
-    });
-    // Cells that start with = + - @ would be read as formulas by Excel.
-    return rows.map((r) => r.map((v) => (/^[=+\-@]/.test(String(v)) ? `'${v}` : v)));
-  };
+  // CSV (#131): headers and words in the active language, numbers with its decimal mark, ISO dates.
+  const clientCols: CsvColumn<(typeof CLIENTS)[number]>[] = [
+    { header: t("cCols.client"), value: (c) => tx(c.name) },
+    { header: t("cCols.orders"), value: (c) => stats(decs, c.id).orders, type: "number", decimals: 0 },
+    { header: t("cCols.claimed"), value: (c) => stats(decs, c.id).claimed, type: "number" },
+    { header: t("cCols.decided"), value: (c) => stats(decs, c.id).decided, type: "number", decimals: 0 },
+    { header: t("cCols.flags"), value: (c) => stats(decs, c.id).flags, type: "number", decimals: 0 },
+    { header: t("csv.savedMin"), value: (c) => stats(decs, c.id).savedMin, type: "number", decimals: 0 },
+  ];
+  const orderCols: CsvColumn<Order>[] = [
+    { header: t("cols.no"), value: (o) => o.id }, { header: t("cols.who"), value: (o) => tx(o.who) }, { header: t("cols.trip"), value: (o) => tx(o.city) },
+    { header: t("csv.from"), value: (o) => isoDay(o.d0), type: "date" }, { header: t("csv.to"), value: (o) => isoDay(o.d1), type: "date" },
+    { header: t("cols.allow"), value: (o) => o.lines[0].amount, type: "number" }, { header: t("cols.total"), value: (o) => o.lines.reduce((x, l) => x + l.amount, 0), type: "number" },
+    { header: t("cols.flags"), value: (o) => [...new Set(o.lines.flatMap((l) => l.rflags.map((f) => t(`rule.${f.rule}`))))].join(", ") },
+  ];
+  const flagCols: CsvColumn<Flag>[] = [
+    { header: t("cCols.client"), value: (f) => tx(clientById(f.line.client).name) }, { header: t("cols.no"), value: (f) => f.line.order.id },
+    { header: t("cols.who"), value: (f) => tx(f.line.order.who) }, { header: t("csv.date"), value: (f) => isoDay(f.line.d), type: "date" },
+    { header: t("csv.line"), value: (f) => tx(f.line[lang]) }, { header: t("csv.amount"), value: (f) => f.line.amount, type: "number" },
+    { header: t("rCols.rule"), value: (f) => t(`rule.${f.rule}`) }, { header: t("csv.aiSugg"), value: (f) => (f.ai ? t(`sugg.${f.ai.sugg}`) : "") },
+    { header: t("common:kpi.confidence"), value: (f) => f.ai?.conf, type: "number", decimals: 0 },
+    { header: t("csv.status"), value: (f) => stName(stOf(decs, f)) },
+    { header: t("csv.note"), value: (f) => { const d = decs[f.id]; return d ? [d.how ? t(`auditHow.${d.how}`) : "", d.note].filter(Boolean).join(": ") : ""; } },
+  ];
+  const logCols: CsvColumn<LogRow>[] = [
+    { header: t("csv.time"), value: (x) => x.at, type: "datetime" }, { header: t("csv.action"), value: (x) => `${t(`auditAct.${x.action}`)}${x.bulk ? ` (${t("bulkBadge")})` : ""}` },
+    { header: t("cCols.client"), value: (x) => { const f = D.FLAGS.find((y) => y.id === x.id); return f ? tx(clientById(f.line.client).name) : ""; } },
+    { header: t("cols.no"), value: (x) => D.FLAGS.find((y) => y.id === x.id)?.line.order.id ?? "" },
+    { header: t("rCols.rule"), value: (x) => { const f = D.FLAGS.find((y) => y.id === x.id); return f ? t(`rule.${f.rule}`) : ""; } },
+    { header: t("csv.change"), value: (x) => `${stName(x.before)} → ${stName(x.after)}` },
+    { header: t("csv.note"), value: (x) => [x.how ? t(`auditHow.${x.how}`) : "", x.note].filter(Boolean).join(": ") },
+    { header: t("csv.by"), value: () => t("auditUser") },
+  ];
+  const exportFlags = () => <CsvExportButton variant="default" className={pageAction(false)} filename="expense-checks-flags-2026-11.csv" columns={flagCols} data={D.FLAGS} />;
+  const exportLog = () => <CsvExportButton variant="default" className={pageAction(false)} label={t("common:actions.exportLog")} filename="expense-checks-log-2026-11.csv" columns={logCols} data={() => log.slice().reverse()} />;
 
   const labels = t("steps", { returnObjects: true }) as string[];
   const steps = [overview, rules, review, result].map((render, n) => ({ label: labels[n], render }));
   return <ModulePage title={t("appName")} helpTo="/expense-checks/help/" steps={steps} />;
+}
+
+/** Next as a page button: filled only when the page has no bulk confirm (#135). */
+function NextBtn({ filled }: { filled: boolean }) {
+  const { t } = useTranslation("expense-checks");
+  const { step, count, go } = useStepNav();
+  if (step >= count - 1) return null;
+  return <Button className={pageAction(filled)} onClick={() => go(step + 1)}>{t("common:template.next")}</Button>;
 }
 
 export default function ExpenseChecks() {

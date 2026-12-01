@@ -61,3 +61,23 @@
 .vr-rec td:first-child { white-space: normal; }
 .vr-rec .vr-fix { margin-top: 4px; }
 .vr-rec-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+
+/* Matching per client (#136): the matched part green, the unmatched part in the warn tone; a legend names both. */
+.vr-match .bar > div { display: flex; }
+.vr-match .bar > div > span { border-radius: 0; flex: none; }
+.vr-b-warn { background: var(--t-warn); }
+.vr-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; }
+.vr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+/* VAT differences (#137): SEF and ledger net / VAT in their own columns, the difference last in bold. */
+.vr-diffs td.num, .vr-diffs th.num { white-space: nowrap; }
+.vr-diffs td.vr-dcol strong { font-variant-numeric: tabular-nums; }
+.vr-diffs td.vr-dcol .vr-sub { white-space: nowrap; }
+@media (max-width: 1100px) { .vr-diffs th, .vr-diffs td { padding: 6px 5px; font-size: 13px; } }
+
+/* VAT (POPDV) draft on paper (#132). */
+@media print {
+  .vr-banner { border: 1px solid #000; background: none; color: #000; }
+  .vr-withrules { display: block; }
+  .vr-rules { break-before: auto; }
+}

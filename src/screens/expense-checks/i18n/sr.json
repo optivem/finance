@@ -140,19 +140,19 @@
   "kDecidedR": "Rešenih oznaka",
   "kHeld": "Zadržano (RSD)",
   "kOpenR": "Još otvorenih oznaka",
-  "kHours": "Sati uštede mesečno",
+  "kHours": "Ušteda vremena mesečno",
   "timeTitle": "Vreme mesečno, svi klijenti",
   "timeManual": "Ručno",
   "timeAuto": "Uz ove provere",
   "timeNote": "Ručno: 12 min po putnom nalogu. Ovde: 1 min po nalogu plus 2,5 min po oznaci.",
-  "perMonth": "Oko {{h}} č uštede mesečno za sve klijente.",
+  "perMonth": "Oko {{h}} uštede mesečno za sve klijente.",
   "clientTimeTitle": "Ušteda vremena po klijentu mesečno",
   "tCols": {
     "client": "Klijent",
     "orders": "Naloga",
-    "manual": "Ručno (min)",
-    "auto": "Ovde (min)",
-    "saved": "Ušteda (č)"
+    "manual": "Ručno",
+    "auto": "Ovde",
+    "saved": "Ušteda"
   },
   "ruleTitle": "Nalazi po pravilu",
   "rCols": {
@@ -187,7 +187,7 @@
   "ins": {
     "orders": "Provereno je {{n}} putnih naloga za šest klijenata, {{o}} stavki i {{v}} RSD, stavku po stavku.",
     "flags": "Postavljeno je {{f}} oznaka. Rešeno je {{d}}, a još je otvoreno {{o}}.",
-    "held": "Do sada je zadržano {{v}} RSD zahteva. Mesečno se štedi oko {{h}} sati."
+    "held": "Do sada je zadržano {{v}} RSD zahteva. Mesečno se štedi oko {{h}}."
   },
   "insLabel": {
     "orders": "Provereno",
@@ -202,7 +202,7 @@
     "dec": "Rešeno",
     "open": "Otvoreno",
     "held": "Zadržano (RSD)",
-    "hours": "Sati uštede mesečno"
+    "hours": "Ušteda vremena mesečno"
   },
   "help": {
     "title": "Kako se koristi",
@@ -254,5 +254,23 @@
       }
     ]
   },
-  "footer": "Demo sa izmišljenim podacima. Neoporezivi iznos dnevnice i naknada po kilometru su izmišljeni, a ne zakonski iznosi."
+  "footer": "Demo sa izmišljenim podacima. Neoporezivi iznos dnevnice i naknada po kilometru su izmišljeni, a ne zakonski iznosi.",
+  "bulkBadge": "Grupno",
+  "bulkNote": "Stavke čije su sve otvorene oznake AI predlozi normalne pouzdanosti mogu se izabrati i zajedno potvrditi. Oznake pravila i predlozi niske pouzdanosti odlučuju se jedan po jedan.",
+  "bulkEntryNote": "Za svaku izabranu stavku potvrđuje se kategorija koju predlaže AI. Svaka oznaka dobija svoj unos u dnevniku odluka i može se poništiti posebno.",
+  "csv": {
+    "savedMin": "Ušteda vremena (min)",
+    "from": "Od",
+    "to": "Do",
+    "date": "Datum",
+    "line": "Stavka",
+    "amount": "Iznos (RSD)",
+    "aiSugg": "Predlog AI",
+    "status": "Status",
+    "note": "Napomena ili razlog",
+    "time": "Vreme",
+    "action": "Radnja",
+    "change": "Promena",
+    "by": "Odlučio/la"
+  }
 }

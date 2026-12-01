@@ -139,19 +139,19 @@
   "kDecidedR": "Signalements traités",
   "kHeld": "Retenu (RSD)",
   "kOpenR": "Signalements encore ouverts",
-  "kHours": "Heures gagnées par mois",
+  "kHours": "Temps gagné par mois",
   "timeTitle": "Temps par mois, tous clients",
   "timeManual": "À la main",
   "timeAuto": "Avec ces contrôles",
   "timeNote": "À la main : 12 min par ordre de mission. Ici : 1 min par ordre plus 2,5 min par signalement.",
-  "perMonth": "Environ {{h}} h gagnées par mois pour l’ensemble des clients.",
+  "perMonth": "Gain d’environ {{h}} par mois pour l’ensemble des clients.",
   "clientTimeTitle": "Temps gagné par client et par mois",
   "tCols": {
     "client": "Client",
     "orders": "Ordres",
-    "manual": "À la main (min)",
-    "auto": "Ici (min)",
-    "saved": "Gagné (h)"
+    "manual": "À la main",
+    "auto": "Ici",
+    "saved": "Gagné"
   },
   "ruleTitle": "Constats par règle",
   "rCols": {
@@ -186,7 +186,7 @@
   "ins": {
     "orders": "{{n}} ordres de mission de six clients, {{o}} lignes et {{v}} RSD ont été contrôlés ligne par ligne.",
     "flags": "{{f}} signalements ont été émis. {{d}} sont traités et {{o}} sont encore ouverts.",
-    "held": "{{v}} RSD de demandes sont retenus jusqu’à présent. Environ {{h}} heures par mois sont gagnées."
+    "held": "{{v}} RSD de demandes sont retenus jusqu’à présent. Le gain est d’environ {{h}} par mois."
   },
   "insLabel": {
     "orders": "Contrôlé",
@@ -201,7 +201,7 @@
     "dec": "Traités",
     "open": "Ouverts",
     "held": "Retenu (RSD)",
-    "hours": "Heures gagnées par mois"
+    "hours": "Temps gagné par mois"
   },
   "help": {
     "title": "Mode d’emploi",
@@ -253,5 +253,23 @@
       }
     ]
   },
-  "footer": "Démo avec des données fictives. La limite de l’indemnité et le barème kilométrique sont fictifs, pas les montants légaux."
+  "footer": "Démo avec des données fictives. La limite de l’indemnité et le barème kilométrique sont fictifs, pas les montants légaux.",
+  "bulkBadge": "En lot",
+  "bulkNote": "Les lignes dont tous les signalements ouverts sont des suggestions de l’IA avec une confiance normale peuvent être sélectionnées et confirmées ensemble. Les signalements de règle et les suggestions à faible confiance se décident un par un.",
+  "bulkEntryNote": "La catégorie de l’IA est confirmée pour chaque ligne sélectionnée. Chaque signalement a sa propre entrée dans le journal d’audit et peut être annulé séparément.",
+  "csv": {
+    "savedMin": "Temps gagné (min)",
+    "from": "Du",
+    "to": "Au",
+    "date": "Date",
+    "line": "Ligne",
+    "amount": "Montant (RSD)",
+    "aiSugg": "Suggestion de l’IA",
+    "status": "Statut",
+    "note": "Note ou motif",
+    "time": "Heure",
+    "action": "Action",
+    "change": "Changement",
+    "by": "Décidé par"
+  }
 }

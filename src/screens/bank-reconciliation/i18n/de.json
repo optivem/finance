@@ -435,5 +435,21 @@
     "open": "{{n}} Zeilen noch nicht gebucht",
     "zero": "Auszug und Bücher stimmen überein"
   },
-  "manualOwner": "Zuständig"
+  "manualOwner": "Zuständig",
+  "findLabel": "Nach Betrag oder Referenz suchen",
+  "exportBank": "Bankzeilen exportieren (CSV)",
+  "exportErp": "Offene Posten exportieren (CSV)",
+  "csv": {
+    "source": "Quelle",
+    "matchedTo": "Zugeordnet zu",
+    "srcRule": "Regel",
+    "srcAi": "KI-Vorschlag",
+    "srcManual": "Manuell",
+    "auto": "Automatisch zugeordnet",
+    "open": "Offen",
+    "time": "Zeit",
+    "action": "Aktion",
+    "change": "Änderung",
+    "decidedBy": "Entschieden von"
+  }
 }

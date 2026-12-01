@@ -251,5 +251,36 @@
     "note": "Vous ne voyez que votre propre entreprise : {{name}}."
   },
   "kPortRev": "Chiffre d’affaires, tous clients",
-  "kPortCash": "Trésorerie, tous clients"
+  "kPortCash": "Trésorerie, tous clients",
+  "mx": {
+    "title": "Clients en un coup d'œil, novembre 2026",
+    "lead": "Chaque indicateur avec son feu par rapport au budget. Choisissez un chiffre pour aller à la fiche du client.",
+    "client": "Client",
+    "kpi": {
+      "rev": "Chiffre d'affaires",
+      "gm": "Marge brute",
+      "ebitda": "EBITDA",
+      "cash": "Trésorerie",
+      "dso": "DSO",
+      "dpo": "DPO"
+    },
+    "open": "{{client}}, {{kpi}} : {{value}}, {{light}}. Afficher la fiche du client"
+  },
+  "bulkAccept": "Accepter les {{count}} sélectionnés",
+  "printTitle": "Rapport de gestion pour le DAF",
+  "printAll": "Tous les clients ({{n}})",
+  "csv": {
+    "section": "Section",
+    "client": "Client",
+    "line": "Poste du compte de résultat",
+    "variance": "Écart (RSD)",
+    "variancePct": "Écart %",
+    "confidence": "Confiance %",
+    "status": "Statut",
+    "text": "Commentaire",
+    "decidedAt": "Décidé le",
+    "decidedBy": "Décidé par",
+    "note": "Note du rapport",
+    "log": "Journal des décisions"
+  }
 }

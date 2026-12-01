@@ -21,7 +21,7 @@ import {
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "@/module-template/BulkSelection";
 import { pageAction } from "@/module-template/DecisionButtons";
-import { formatDate, formatInt, formatPct } from "@/lib/format";
+import { formatDate, formatInt, formatMonth, formatWeekday, formatPct, formatTime } from "@/lib/format";
 import type { CsvColumn } from "@/lib/csv";
 import "./style.css";
 
@@ -71,11 +71,9 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
   const [refs, setRefs] = useState<Record<string, string>>({});
   const [bulkMsg, setBulkMsg] = useState<string | null>(null);
 
-  // ---- Formatting (#130): dates through src/lib/format.ts; month and weekday names have no shared helper yet ----
+  // ---- Formatting (#130): dates, months and weekdays through src/lib/format.ts ----
   const date = (iso: string) => formatDate(iso, locale);
-  const nameOf = (iso: string, o: { month?: "long" | "short"; weekday?: "long" | "short"; year?: "numeric" }) =>
-    new Date(iso + "T00:00:00Z").toLocaleDateString(locale, { ...o, timeZone: "UTC" });
-  const monthName = (ym: string) => nameOf(`${ym}-01`, { month: "long", year: "numeric" });
+  const monthName = (ym: string) => formatMonth(`${ym}-01`, locale, { long: true });
   let regions: Intl.DisplayNames | null = null;
   try { regions = new Intl.DisplayNames([locale], { type: "region" }); } catch { /* codes only */ }
   const countryName = (c: string) => regions?.of(c) ?? c;
@@ -149,14 +147,14 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
       <article key={r.d.id} className={`cc-item ${r.risk ? "risk" : ""} ${r.status === "filed" ? "filed" : ""}`} data-id={r.d.id}>
         <div className={`cc-sum ${pick ? "pick" : ""}`}>
           {pick && <div className="cc-pick">{r.status !== "filed" && <RowPick sel={sel} id={r.d.id} label={`${cname(r.d.client)} · ${t(`kind.${r.d.kind}`)} · ${r.d.form}`} />}</div>}
-          <div className="cc-date" aria-hidden="true"><b>{formatInt(+r.d.due.slice(8), locale)}</b><small>{nameOf(r.d.due, { month: "short" })}</small></div>
+          <div className="cc-date" aria-hidden="true"><b>{formatInt(+r.d.due.slice(8), locale)}</b><small>{formatMonth(r.d.due, locale, { year: false })}</small></div>
           <div className="cc-main">
             <strong>{cname(r.d.client)}</strong>
             <p className="small">{obligation(r)} · {period(r)}</p>
             <p className="small cc-tags">
               {statusTag(r.status)}
               {r.risk && showRisk && <span className="tag rejected cc-risk" data-risk={r.risk}>⚠ {t("atRisk")}: {riskText(r)}</span>}
-              <span className="muted">{t("dueOn", { date: `${nameOf(r.d.due, { weekday: "short" })} ${formatDate(r.d.due, locale, { year: false })}` })} · {whenText(r)}</span>
+              <span className="muted">{t("dueOn", { date: `${formatWeekday(r.d.due, locale)} ${formatDate(r.d.due, locale, { year: false })}` })} · {whenText(r)}</span>
             </p>
             <p className="small muted">{t("ownerLine", { name: tx(r.owner) })}</p>
           </div>
@@ -229,7 +227,7 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
     const risky = list.filter((r) => r.risk).sort((a, b) => a.wd - b.wd);
     return (
       <>
-        <StepHeading title={t("s1Title")} lead={t("s1Lead", { date: `${nameOf(TODAY, { weekday: "long" })}, ${date(TODAY)}` })} />
+        <StepHeading title={t("s1Title")} lead={t("s1Lead", { date: `${formatWeekday(TODAY, locale, true)}, ${date(TODAY)}` })} />
         {kpiTiles()}
         <h3 className="sub">{t("riskTitle")}</h3>
         <p className="lead">{t("riskLead")}</p>
@@ -299,7 +297,7 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
 
   const calendar = ({ go }: StepNav) => {
     const mi = months.indexOf(month);
-    const days = Array.from({ length: 7 }, (_, i) => nameOf(addDays(weekOf(TODAY)[0], i), { weekday: "short" }));
+    const days = Array.from({ length: 7 }, (_, i) => formatWeekday(addDays(weekOf(TODAY)[0], i), locale));
     const one = openId ? inMonth.find((r) => r.d.id === openId) : undefined;
     const set = <K extends keyof Filters>(k: K, v: Filters[K]) => { setFilters((f) => ({ ...f, [k]: v })); setOpenId(null); setForm(null); };
     const go_ = (n: number) => { setMonth(months[n]); setOpenId(null); setForm(null); };
@@ -452,7 +450,7 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
       : `"${e.text}"`;
     const tone = e.action === "filed" ? "approved" : e.action === "unfiled" ? "warn" : "prog";
     return {
-      key: String(n), time: new Date(e.at).toLocaleTimeString(locale, { hour12: false }), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: r ? cname(r.d.client) : e.id, subject: r ? `${t(`kind.${r.d.kind}`)} · ${r.d.country === "RS" ? tx(r.d.form) : r.d.form} · ${r.d.period.length === 4 ? t("yearPeriod", { y: r.d.period }) : monthName(r.d.period)}` : undefined,
       by: tx(USER), change,
     };

@@ -435,5 +435,21 @@
     "open": "{{n}} lignes pas encore comptabilisées",
     "zero": "Relevé et comptabilité concordent"
   },
-  "manualOwner": "Responsable"
+  "manualOwner": "Responsable",
+  "findLabel": "Rechercher par montant ou référence",
+  "exportBank": "Exporter les lignes bancaires (CSV)",
+  "exportErp": "Exporter les postes ouverts (CSV)",
+  "csv": {
+    "source": "Source",
+    "matchedTo": "Rapproché de",
+    "srcRule": "Règle",
+    "srcAi": "Suggestion de l'IA",
+    "srcManual": "Manuel",
+    "auto": "Rapproché automatiquement",
+    "open": "Ouvert",
+    "time": "Heure",
+    "action": "Action",
+    "change": "Changement",
+    "decidedBy": "Décidé par"
+  }
 }

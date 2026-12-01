@@ -91,5 +91,20 @@
     "int": "Uneli ste {{value}}; očekuje se ceo broj između {{min}} i {{max}}.",
     "orderAuto": "Uneli ste {{value}} min; sa sistemom ne sme biti više od današnjih {{limit}} min.",
     "orderManual": "Uneli ste {{value}} min; današnji minuti ne smeju biti manji od {{limit}} min sa sistemom."
+  },
+  "csv": {
+    "title": "Procena: vreme koje sistem štedi, na osnovu pretpostavki koje možete menjati",
+    "assumption": "Pretpostavka",
+    "value": "Vrednost",
+    "task": "Posao",
+    "unit": "Jedinica",
+    "volume": "Količina mesečno",
+    "minToday": "Minuta po jedinici danas",
+    "minWith": "Minuta po jedinici sa sistemom",
+    "hToday": "Sati danas",
+    "hWith": "Sati sa sistemom",
+    "hSaved": "Ušteđeni sati",
+    "worth": "Vrednost (RSD)",
+    "screen": "Ekran"
   }
 }

@@ -122,18 +122,22 @@
     "Eine Ablehnung braucht eine Begründung, und jede Entscheidung geht mit Benutzer und Zeit ins Protokoll",
     "An die KI gehen nur Aufgabenstatus, Fälligkeitstag und Rolle, keine personenbezogenen Daten"
   ],
-  "csvHead": [
-    "Zeit",
-    "Mandant",
-    "Blocker",
-    "Vorschlag",
-    "Konfidenz",
-    "Entscheidung",
-    "Begründung",
-    "Prognose_vorher",
-    "Prognose_nachher",
-    "Benutzer"
-  ],
+  "csv": {
+    "area": "Bereich",
+    "done": "Aufgaben erledigt",
+    "total": "Aufgaben gesamt",
+    "time": "Zeit",
+    "blocker": "Blocker",
+    "suggestion": "Vorschlag",
+    "confidence": "Konfidenz (%)",
+    "decision": "Entscheidung",
+    "reason": "Begründung",
+    "fBefore": "Prognose vorher",
+    "fAfter": "Prognose nachher",
+    "user": "Benutzer",
+    "clients": "Mandanten exportieren (CSV)",
+    "tasks": "Checkliste exportieren (CSV)"
+  },
   "help": {
     "title": "So verwenden Sie diese Demo",
     "lead": "Vier Schritte durch die Demo, ein einseitiger Spickzettel und Antworten auf häufige Fragen.",
