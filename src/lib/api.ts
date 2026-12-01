@@ -4,7 +4,7 @@ import type {
   AdminDto, AutomationMapDto, BankDto, CfoDto, ClientViewDto, CloseDto, DecisionRequest, ExpenseDto, InvoiceDto, JournalDto, OnbDto, ReminderDto, RolesDto, SetupDto, VatDto,
 } from "./contracts";
 import type { SefDto } from "./contracts";
-import type { ComplianceDto } from "./contracts";
+import type { ComplianceDto, BankAccountDto } from "./contracts";
 import type { FsDto } from "./contracts";
 import type { IntakeDto } from "./contracts";
 
@@ -65,6 +65,7 @@ export const api = {
   groupReporting: stateful<GroupDto>("group-reporting"),
   firmBilling: stateful<BillingDto>("firm-billing"),
   erpPosting: stateful<ErpDto>("erp-posting"),
+  bankAccountCheck: stateful<BankAccountDto>("bank-account-check"),
   demo: {
     reset: () => request<{ ok: true }>("POST", "/api/demo/reset"),
   },

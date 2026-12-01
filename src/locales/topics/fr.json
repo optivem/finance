@@ -144,6 +144,11 @@
         "does": "Explique où se trouvent les données, qui voit quoi, comment les modifications sont journalisées, comment l'IA est encadrée et comment le RGPD et le droit serbe sont respectés.",
         "ai": "Aucune : une description simple de la conception du produit.",
         "gain": "Les réponses aux questions que posent d'abord les acheteurs financiers, sur une seule page."
+      },
+      "bank-account-check": {
+        "does": "Détecte un compte bancaire de fournisseur modifié dans les données de base de l'ERP du client, le compare au registre du commerce et aux comptes enregistrés, et bloque les paiements jusqu'à ce qu'une personne ait rappelé le fournisseur au numéro du registre.",
+        "ai": "Aucune : la recherche au registre, les contrôles modulo 97 et l'indicateur de risque sont des règles fixes et scriptées.",
+        "gain": "Une fausse modification de coordonnées bancaires est arrêtée avant que l'argent ne parte ; chaque rappel est consigné."
       }
     },
     "hWhy": "Pourquoi automatiser",
@@ -559,6 +564,21 @@
       "value": [
         "La démo garde elle-même ses données dans votre navigateur ; cette page décrit la conception du produit réel.",
         "Résumé en langage clair du RGPD et du droit serbe, pas un conseil juridique."
+      ]
+    },
+    "bank-account-check": {
+      "title": "Contrôle du compte bancaire des fournisseurs",
+      "what": [
+        "Une fraude classique : quelqu'un se fait passer pour un fournisseur, demande un autre compte bancaire, et le paiement suivant part chez le fraudeur. Dans l'ERP, c'est une modification discrète des données de base du fournisseur.",
+        "C'est important parce que l'argent est difficile à récupérer et que personne ne le remarque avant que le vrai fournisseur demande pourquoi il n'a pas été payé."
+      ],
+      "auto": [
+        "Logiciel : repère chaque compte modifié depuis le dernier import, contrôle son format (compte serbe national ou IBAN, avec le contrôle modulo 97), le compare aux comptes enregistrés, pose l'indicateur de risque et bloque les paiements du fournisseur.",
+        "Personne : rappelle le fournisseur au numéro du registre, jamais à celui de l'e-mail, saisit la personne jointe et le compte lu, puis libère les paiements ou bloque le compte."
+      ],
+      "value": [
+        "À la main, une modification est rarement contrôlée, ou seulement d'un coup d'œil à l'e-mail. Ici chaque changement est bloqué jusqu'à ce qu'un rappel soit consigné.",
+        "Rien n'est réellement appelé ni payé : le registre est scripté et les actions sont simulées."
       ]
     }
   },

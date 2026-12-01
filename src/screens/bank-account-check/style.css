@@ -1,0 +1,42 @@
+/* Supplier bank-account check only; shared page parts live in src/styles/template.css. */
+.bc .bc-items { display: grid; gap: 12px; margin-bottom: 16px; }
+.bc .bc-item { background: var(--t-surface); border: 1px solid var(--t-border); border-left: 4px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; display: grid; gap: 8px; }
+.bc .bc-item.risk-high { border-left-color: var(--t-danger); }
+.bc .bc-item.risk-medium { border-left-color: var(--t-warn); }
+.bc .bc-item.risk-low { border-left-color: var(--t-success); }
+.bc .bc-item p { margin: 0; overflow-wrap: anywhere; }
+.bc .bc-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.bc .bc-main { min-width: 0; overflow-wrap: anywhere; }
+.bc .bc-main p { margin: 2px 0 0; }
+.bc .bc-tags { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.bc .bc-open { margin: 0; }
+.bc .bc-acc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.bc .bc-acc dt { color: var(--t-muted); }
+.bc .bc-acc dd { margin: 0; overflow-wrap: anywhere; }
+.bc .bc-bad { color: var(--t-danger); }
+.bc .bc-panel { margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--t-border); display: grid; gap: 10px; min-width: 0; }
+.bc .bc-reg { background: var(--t-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; display: grid; gap: 4px; }
+.bc .bc-strike { text-decoration: line-through; }
+.bc .bc-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 16px; }
+.bc .bc-fields label, .bc .bc-probe label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; min-width: 0; }
+.bc select, .bc input { font: inherit; font-weight: 400; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.bc input[aria-invalid="true"] { border-color: var(--t-danger); }
+.bc .bc-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.bc .bc-btns .mini { margin: 0; min-height: 44px; }
+.bc .bc-check { border: 1px solid var(--t-danger); background: var(--t-danger-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; color: var(--t-ink); display: grid; gap: 8px; }
+.bc .bc-check p { margin: 0 0 6px; color: var(--t-danger); }
+.bc .bc-check dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 14px; }
+.bc .bc-check dt { color: var(--t-muted); }
+.bc .bc-check dd { margin: 0; overflow-wrap: anywhere; }
+.bc .bc-ok { border: 1px solid var(--t-success); background: var(--t-success-bg); border-radius: var(--t-radius-btn); padding: 10px 12px; display: grid; gap: 4px; margin-top: 8px; }
+.bc .bc-ok p { margin: 0; overflow-wrap: anywhere; }
+.bc .bc-done { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: var(--t-bg); border-radius: var(--t-radius-btn); padding: 8px 12px; }
+.bc .bc-done .mini, .bc .bc-done button { margin: 0; }
+.bc .bc-probe { display: grid; gap: 8px; max-width: 560px; }
+.bc .bc-probe h3 { margin: 0; }
+.bc .bc-probe p { margin: 0; }
+.bc .bc-kpi-sub { display: block; font-size: 12px; font-weight: 400; color: var(--t-muted); }
+@media (max-width: 480px) {
+  .bc .bc-sum { grid-template-columns: minmax(0, 1fr); }
+  .bc .bc-open { width: 100%; }
+}

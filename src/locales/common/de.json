@@ -50,7 +50,8 @@
     "group-reporting": "Konzernreporting",
     "firm-billing": "Zeit und Abrechnung der Kanzlei",
     "erp-posting": "Buchen im ERP des Mandanten",
-    "security": "Sicherheit und Daten"
+    "security": "Sicherheit und Daten",
+    "bank-account-check": "Prüfung der Lieferanten-Bankverbindung"
   },
   "clients": {
     "c1": {

@@ -50,7 +50,8 @@
     "group-reporting": "Group reporting",
     "firm-billing": "Firm time and billing",
     "erp-posting": "Posting to the client's ERP",
-    "security": "Security and data"
+    "security": "Security and data",
+    "bank-account-check": "Supplier bank-account check"
   },
   "clients": {
     "c1": {

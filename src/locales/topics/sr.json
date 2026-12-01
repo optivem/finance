@@ -144,6 +144,11 @@
         "does": "Objašnjava gde su podaci, ko šta vidi, kako se beleže izmene, kako se veštačka inteligencija drži pod kontrolom i kako se poštuju GDPR i srpski zakon.",
         "ai": "Nema: jednostavan opis kako je proizvod osmišljen.",
         "gain": "Odgovori na pitanja koja kupci u finansijama postavljaju prva, na jednoj stranici."
+      },
+      "bank-account-check": {
+        "does": "Otkriva promenjen tekući račun dobavljača u matičnim podacima ERP-a klijenta, proverava ga prema registru privrednih subjekata i upisanim računima i zadržava plaćanja dok osoba ne pozove dobavljača nazad na broj iz registra.",
+        "ai": "Nema: pretraga registra, provere mod 97 i oznaka rizika su fiksna, unapred zadata pravila.",
+        "gain": "Lažna promena bankovnih podataka zaustavlja se pre nego što novac ode; svaki povratni poziv je zabeležen."
       }
     },
     "hWhy": "Zašto automatizovati",
@@ -559,6 +564,21 @@
       "value": [
         "Sama demonstracija čuva podatke u Vašem pregledaču; ova stranica opisuje dizajn pravog proizvoda.",
         "Pojednostavljen pregled GDPR-a i srpskog zakona, ne pravni savet."
+      ]
+    },
+    "bank-account-check": {
+      "title": "Provera tekućeg računa dobavljača",
+      "what": [
+        "Klasična prevara: neko se predstavlja kao dobavljač, traži drugi tekući račun, a sledeće plaćanje ode prevarantu. U ERP-u to je neupadljiva promena matičnih podataka dobavljača.",
+        "Važno je jer se novac teško vraća, a niko to ne primeti dok pravi dobavljač ne pita zašto nije plaćen."
+      ],
+      "auto": [
+        "Softver: uočava svaki račun promenjen od poslednjeg uvoza, proverava njegov format (domaći račun ili IBAN, sa proverom mod 97), poredi ga sa upisanim računima, postavlja oznaku rizika i zadržava plaćanja dobavljaču.",
+        "Osoba: zove dobavljača nazad na broj iz registra, nikada na onaj iz e-pošte, unosi s kim je razgovarala i koji račun je pročitan, pa odobrava plaćanja ili blokira račun."
+      ],
+      "value": [
+        "Ručno se promena retko proverava, ili samo pogledom na e-poštu. Ovde je svaka promena zadržana dok povratni poziv nije zabeležen.",
+        "Ništa se zaista ne zove niti plaća: registar je unapred zadat, a radnje su simulirane."
       ]
     }
   },

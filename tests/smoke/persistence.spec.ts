@@ -72,6 +72,9 @@ const modules: { slug: string; key: string; field: string; change: (page: import
     const b = page.locator('button[data-approve]'); await reachStep(page, b); await b.first().click(); } }, // approve the first invoice of the run
   { slug: 'erp-posting', key: 'erp-posting', field: 'decisions', change: async (page) => {
     await page.locator('button[data-approve=p01]').click(); } }, // the reviewer approves an entry prepared by someone else
+  { slug: 'bank-account-check', key: 'bank-account-check', field: 'decisions', change: async (page) => {
+    await page.locator('nav.steps button').nth(1).click(); await page.locator('[data-id=b03] .bc-open').click();
+    await page.locator('[data-id=b03] [data-act=block]').click(); } }, // block the account that belongs to another company
 ];
 
 for (const m of modules) {

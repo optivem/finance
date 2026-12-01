@@ -144,6 +144,11 @@
         "does": "Explains where the data is, who sees what, how changes are logged, how AI is kept under control and how GDPR and Serbian law are met.",
         "ai": "None: a plain description of how the product is designed.",
         "gain": "The answers to the questions finance buyers ask first, on one page."
+      },
+      "bank-account-check": {
+        "does": "Detects a changed supplier bank account in the client's ERP master data, checks it against the business register and the registered accounts, and holds the payments until a person has called the supplier back on the register number.",
+        "ai": "None: the register lookup, the mod-97 checks and the risk flag are fixed, scripted rules.",
+        "gain": "A fake change of bank details is stopped before the money leaves; every call-back is on record."
       }
     },
     "hWhy": "Why automate",
@@ -559,6 +564,21 @@
       "value": [
         "The demo itself keeps its data in your browser; this page describes the real product's design.",
         "Plain-language GDPR and Serbian law summary, not legal advice."
+      ]
+    },
+    "bank-account-check": {
+      "title": "Supplier bank-account check",
+      "what": [
+        "A classic fraud: someone pretending to be a supplier asks to change the bank account, and the next payment goes to the fraudster. In the ERP it is a quiet change in the vendor master data.",
+        "It matters because the money is hard to get back, and nobody notices until the real supplier asks why it was not paid."
+      ],
+      "auto": [
+        "Software: spots each changed account since the last import, checks its format (Serbian domestic account or IBAN, with the mod-97 check), compares it with the registered accounts, flags the risk and holds the supplier's payments.",
+        "Person: calls the supplier back on the number from the register, never the one in the email, enters whom they spoke to and the account they read out, and then releases the payments or blocks the account."
+      ],
+      "value": [
+        "By hand, a change is rarely checked at all, or only by a look at the email. Here every change is held until a call-back is on record.",
+        "Nothing is called or paid for real: the register is scripted and the actions are simulated."
       ]
     }
   },

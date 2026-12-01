@@ -144,6 +144,11 @@
         "does": "Erklärt, wo die Daten liegen, wer was sieht, wie Änderungen protokolliert werden, wie KI kontrolliert wird und wie DSGVO und serbisches Recht erfüllt werden.",
         "ai": "Keine: eine einfache Beschreibung, wie das Produkt konzipiert ist.",
         "gain": "Die Antworten auf die Fragen, die Finanzkäufer zuerst stellen, auf einer Seite."
+      },
+      "bank-account-check": {
+        "does": "Erkennt ein geändertes Lieferantenkonto in den ERP-Stammdaten des Mandanten, prüft es gegen das Handelsregister und die eingetragenen Konten und sperrt die Zahlungen, bis eine Person den Lieferanten unter der Registernummer zurückgerufen hat.",
+        "ai": "Keine: Registerabfrage, Modulo-97-Prüfungen und Risikokennzeichen sind feste, vorgegebene Regeln.",
+        "gain": "Eine gefälschte Änderung der Bankdaten wird gestoppt, bevor das Geld abfließt; jeder Rückruf ist protokolliert."
       }
     },
     "hWhy": "Warum automatisieren",
@@ -559,6 +564,21 @@
       "value": [
         "Die Demo selbst hält ihre Daten in Ihrem Browser; diese Seite beschreibt das Konzept des echten Produkts.",
         "Allgemein verständliche Zusammenfassung zu DSGVO und serbischem Recht, keine Rechtsberatung."
+      ]
+    },
+    "bank-account-check": {
+      "title": "Prüfung der Lieferanten-Bankverbindung",
+      "what": [
+        "Ein klassischer Betrug: Jemand gibt sich als Lieferant aus, bittet um ein anderes Bankkonto, und die nächste Zahlung geht an den Betrüger. Im ERP ist es eine unauffällige Änderung der Lieferantenstammdaten.",
+        "Das ist wichtig, weil sich das Geld kaum zurückholen lässt und niemand es merkt, bis der echte Lieferant fragt, warum nicht bezahlt wurde."
+      ],
+      "auto": [
+        "Software: erkennt jedes seit dem letzten Import geänderte Konto, prüft das Format (serbisches Inlandskonto oder IBAN, mit Modulo-97-Prüfung), vergleicht es mit den eingetragenen Konten, setzt das Risikokennzeichen und sperrt die Zahlungen des Lieferanten.",
+        "Person: ruft den Lieferanten unter der Nummer aus dem Register zurück, nie unter der aus der E-Mail, trägt ein, mit wem gesprochen wurde und welches Konto genannt wurde, und gibt die Zahlungen frei oder sperrt das Konto."
+      ],
+      "value": [
+        "Von Hand wird eine Änderung selten geprüft, oft nur mit einem Blick in die E-Mail. Hier ist jede Änderung gesperrt, bis ein Rückruf protokolliert ist.",
+        "Es wird nichts wirklich angerufen oder bezahlt: Das Register ist vorgegeben und die Aktionen sind simuliert."
       ]
     }
   },

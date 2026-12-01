@@ -1,0 +1,234 @@
+{
+  "appName": "Provera tekućeg računa dobavljača",
+  "steps": [
+    "Pronađene promene",
+    "Povratni poziv",
+    "Dnevnik i izvoz"
+  ],
+  "s1Title": "Promenjeni tekući računi dobavljača",
+  "s1Lead": "Od poslednjeg uvoza iz ERP-a svakog klijenta ({{date}}) ovi dobavljači imaju novi tekući račun u matičnim podacima. Plaćanja njima ostaju zadržana dok osoba ne pozove dobavljača nazad.",
+  "kDetected": "Pronađene promene",
+  "kHeld": "Zadržana plaćanja",
+  "kHigh": "Visok rizik, još zadržano",
+  "kDone": "Odobreno ili blokirano",
+  "toCall": "Idi na povratni poziv →",
+  "probeTitle": "Provera broja računa",
+  "probeLead": "Unesite bilo koji tekući račun, kao 265-1040310000123-77 ili kao IBAN. Kontrolni brojevi (mod 97) i registar proveravaju se dok kucate. Simulirano: registar je unapred zadat.",
+  "probeLabel": "Tekući račun",
+  "probe": {
+    "domestic": "Ispravan domaći broj računa (kontrolni broj je tačan).",
+    "iban": "Ispravan IBAN (kontrolni broj je tačan)."
+  },
+  "probeIban": "Kao IBAN:",
+  "probeOwner": "U registru upisan na {{name}}.",
+  "probeNone": "U probnom registru nije upisan ni na jedno društvo.",
+  "s2Title": "Pozovite dobavljača nazad",
+  "s2Lead": "Otvorite promenu, pozovite broj iz registra (nikada onaj iz e-pošte ili pisma) i unesite s kim ste razgovarali i koji račun je pročitan. Zatim odobrite plaćanja ili blokirajte račun.",
+  "s3Title": "Dnevnik i izvoz",
+  "s3Lead": "Svako odobravanje, blokiranje i poništavanje nalazi se u dnevniku odluka; izvoz ima jedan red po promeni, a ispod njega dnevnik.",
+  "auditTitle": "Dnevnik odluka",
+  "auditLead": "Najnovije prvo. Svaki unos kaže ko je zvao, s kim je razgovarao i koji je račun dobavljač pročitao, ili zašto je račun blokiran.",
+  "auditEmpty": "Još ništa nije odlučeno.",
+  "rulesTitle": "Pravila koja se ovde primenjuju",
+  "rules": [
+    "Promenjeni račun se uvek zadržava, čak i kada se slaže sa registrom: plaćanja čekaju povratni poziv osobe.",
+    "Provera u registru ima tri ishoda: račun je upisan za dobavljača, nije upisan ili pripada drugom društvu.",
+    "Rizik je visok kada račun pripada drugom društvu, kada je neupisan račun traženo e-poštom ili telefonom, ili kada je za neupisan račun zadržano plaćanja od najmanje 1.000.000 RSD (EUR po kursu 117,20).",
+    "Povratni poziv ide na broj iz registra, nikada na broj iz e-pošte ili pisma kojim je promena zatražena.",
+    "Odobravanje traži ime sagovornika, broj iz registra i račun pročitan tokom poziva, koji mora biti jednak novom računu. Za blokiranje je dovoljan razlog."
+  ],
+  "status": {
+    "held": "Zadržano",
+    "released": "Odobreno",
+    "blocked": "Blokirano"
+  },
+  "risk": {
+    "high": "Visok rizik",
+    "medium": "Srednji rizik",
+    "low": "Nizak rizik"
+  },
+  "result": {
+    "match": "Slaže se sa registrom",
+    "mismatch": "Ne slaže se sa registrom",
+    "other": "Pripada drugom društvu"
+  },
+  "channel": {
+    "email": "e-poštom",
+    "phone": "telefonom",
+    "portal": "preko portala dobavljača"
+  },
+  "changedLine": "Promenio {{by}} dana {{date}}, zatraženo {{channel}}.",
+  "src": {
+    "sap": "SAP S/4HANA matični podaci dobavljača (bankovni podaci)",
+    "b1": "SAP Business One matični podaci komitenata (tekući računi)",
+    "nav": "NAV / Business Central kartica dobavljača (tekući računi)",
+    "odoo": "Odoo kontakt (tekući računi)",
+    "pantheon": "Pantheon kartica partnera (tekući računi)",
+    "file": "Excel / CSV datoteka dobavljača"
+  },
+  "oldAccount": "Raniji račun",
+  "newAccount": "Novi račun",
+  "formatBad": "Provera formata nije prošla",
+  "res": {
+    "match": "Novi račun je jedan od {{n}} računa upisanih za {{name}}.",
+    "other": "Novi račun {{account}} upisan je na {{holder}}, a ne na {{name}}.",
+    "mismatch": "Novi račun {{account}} nije među {{n}} računa upisanih za {{name}}."
+  },
+  "registered": "Upisano za {{name}}:",
+  "riskWhyLabel": "Zašto ovaj rizik:",
+  "why": {
+    "other": "račun pripada drugom društvu.",
+    "format": "račun ne prolazi proveru formata, pa ne može biti upisan račun.",
+    "unregistered": "račun nije upisan, iako je promena stigla preko portala dobavljača.",
+    "channel": "račun nije upisan, a promena je zatražena van portala dobavljača.",
+    "amount": "račun nije upisan, a zadržana plaćanja dostižu {{amount}} ili više.",
+    "emailChange": "račun se slaže, ali je promena zatražena e-poštom.",
+    "clean": "račun se slaže, a promena je stigla preko portala dobavljača."
+  },
+  "cols": {
+    "invoice": "Faktura",
+    "due": "Rok plaćanja",
+    "amount": "Iznos"
+  },
+  "heldLine_one": "{{count}} plaćanje je zadržano.",
+  "heldLine_few": "{{count}} plaćanja su zadržana.",
+  "heldLine_other": "{{count}} plaćanja je zadržano.",
+  "releasedLine_one": "{{count}} plaćanje je odobreno.",
+  "releasedLine_few": "{{count}} plaćanja su odobrena.",
+  "releasedLine_other": "{{count}} plaćanja je odobreno.",
+  "blockedLine_one": "{{count}} plaćanje ostaje blokirano.",
+  "blockedLine_few": "{{count}} plaćanja ostaju blokirana.",
+  "blockedLine_other": "{{count}} plaćanja ostaje blokirano.",
+  "doneReleased": "Odobrio {{by}} nakon poziva na {{number}} (sagovornik: {{who}}); pročitani račun: {{account}}.",
+  "doneBlocked": "Blokirao {{by}}: {{reason}}.",
+  "reason": {
+    "denied": "Dobavljač kaže da nije menjao račun",
+    "noAnswer": "Niko se nije javio na broj iz registra",
+    "readBack": "Pročitani račun se razlikuje od novog računa",
+    "other": "Drugi razlog"
+  },
+  "open": "Prikaži",
+  "close": "Zatvori",
+  "openCall": "Povratni poziv",
+  "callTitle": "Povratni poziv",
+  "registerNumber": "Pozovite {{name}} ({{city}}) na broj iz registra:",
+  "letterNumber": "Broj iz e-pošte ili pisma dobavljača:",
+  "letterWarn": "(ne koristiti)",
+  "calledBy": "Pozvao",
+  "spokenTo": "Razgovarao sa",
+  "spokenToPh": "Ime sagovornika",
+  "numberDialled": "Pozvani broj",
+  "readBack": "Račun koji je dobavljač pročitao",
+  "release_one": "Odobri {{count}} plaćanje",
+  "release_few": "Odobri {{count}} plaćanja",
+  "release_other": "Odobri {{count}} plaćanja",
+  "blockReason": "Razlog blokiranja",
+  "block": "Blokiraj račun",
+  "simNote": "Simulirano: nijedan poziv se ne upućuje i nijedan nalog za plaćanje se ne menja. Vi unosite šta je poziv dao; podaci ostaju u vašem pregledaču.",
+  "check": {
+    "seen": "Viđeno",
+    "nothing": "(ništa nije uneto)",
+    "expected": "Očekivano"
+  },
+  "acc": {
+    "empty": "Nije unet broj računa.",
+    "chars": "Broj računa sadrži nedozvoljene znakove: {{bad}}",
+    "length": "Broj računa ima {{n}} znakova; očekivana dužina je {{exp}}.",
+    "control": "Kontrolni broj {{got}} je pogrešan (mod 97).",
+    "country": "Oznaka države IBAN-a {{cc}} nije poznata u ovoj probi."
+  },
+  "accExp": {
+    "empty": "Domaći račun kao 265-1040310000123-77 (banka, račun, kontrolni broj) ili IBAN, na primer RS35265104031000012377.",
+    "chars": "Cifre i crtice za domaći račun, slova i cifre za IBAN.",
+    "length": "{{exp}} znakova za ovu vrstu računa (Srbija: 3 cifre banke, 13 cifara računa, 2 kontrolne cifre).",
+    "control": "Kontrolni broj {{exp}} za ovaj broj.",
+    "country": "RS, DE, AT, HR, FR, BA ili SI."
+  },
+  "p": {
+    "spokenTo_empty": "Nedostaje ime osobe sa kojom ste razgovarali.",
+    "spokenTo_short": "Ime osobe sa kojom ste razgovarali je prekratko ({{n}} znakova).",
+    "spokenTo_long": "Ime osobe sa kojom ste razgovarali je predugo ({{n}} znakova).",
+    "spokenTo_chars": "Ime sadrži nedozvoljene znakove: {{bad}}",
+    "number_empty": "Nedostaje pozvani broj.",
+    "number_format": "Ono što ste uneli nije broj telefona ({{n}} cifara).",
+    "number_fromLetter": "Pozvali ste broj iz e-pošte ili pisma dobavljača. Taj broj kontroliše onaj ko je zatražio promenu.",
+    "number_notRegister": "Pozvani broj nije broj iz registra.",
+    "readBack_empty": "Nedostaje račun koji je dobavljač pročitao.",
+    "readBack_differs": "Račun koji je dobavljač pročitao nije novi račun."
+  },
+  "e": {
+    "spokenTo_empty": "Ime od 3 do 60 znakova.",
+    "spokenTo_short": "Ime od 3 do 60 znakova.",
+    "spokenTo_long": "Ime od 3 do 60 znakova.",
+    "spokenTo_chars": "Slova, razmaci, tačke, crtice i apostrofi.",
+    "number_empty": "Broj iz registra: {{exp}}.",
+    "number_format": "Broj iz registra: {{exp}}.",
+    "number_fromLetter": "Broj iz registra: {{exp}}, a ne onaj iz e-pošte.",
+    "number_notRegister": "Broj iz registra: {{exp}}.",
+    "readBack_empty": "Novi račun: {{acc}}.",
+    "readBack_differs": "{{exp}}, novi račun u ERP-u. Ako dobavljač pročita drugi račun, blokirajte račun."
+  },
+  "audit": {
+    "released": "Odobreno",
+    "blocked": "Blokirano",
+    "undone": "Poništeno"
+  },
+  "help": {
+    "title": "Kako se koristi: provera tekućeg računa dobavljača",
+    "lead": "Tri koraka kroz probnu verziju. Svaki korak otvara odgovarajući ekran.",
+    "steps": [
+      {
+        "t": "Pogledajte promene",
+        "d": "Svaki novi tekući račun dobavljača pronađen u ERP-u klijenata, sa ishodom iz registra, oznakom rizika i zadržanim plaćanjima."
+      },
+      {
+        "t": "Pozovite dobavljača nazad",
+        "d": "Pozovite broj iz registra, unesite s kim ste razgovarali i koji račun je pročitan, pa odobrite plaćanja ili blokirajte račun."
+      },
+      {
+        "t": "Proverite dnevnik i izvezite",
+        "d": "Pogledajte svako odobravanje, blokiranje i poništavanje i kliknite na \"Izvezi u Excel (CSV)\" za datoteku sa tačkom i zarezom."
+      }
+    ],
+    "cheat": [
+      [
+        "Zadržano",
+        "svaki promenjeni račun zadržava plaćanja dobavljaču dok osoba ne obavi povratni poziv"
+      ],
+      [
+        "Broj iz registra",
+        "broj iz registra privrednih subjekata, nikada onaj iz e-pošte ili pisma"
+      ],
+      [
+        "Pročitani račun",
+        "dobavljač pročita račun; mora biti jednak novom računu"
+      ],
+      [
+        "Blokiranje",
+        "traži samo razlog; plaćanja ostaju zadržana"
+      ],
+      [
+        "Poništavanje",
+        "vraća promenu u zadržano stanje; poništavanje se beleži"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Zašto se zadržava i račun koji se slaže?",
+        "a": "Slaganje sa registrom ne dokazuje da je dobavljač zatražio promenu. Povratni poziv je kontrola, pa svaka promena čeka na njega."
+      },
+      {
+        "q": "Zašto ne pozvati broj iz e-pošte?",
+        "a": "Onaj ko šalje e-poštu kontroliše taj broj. Broj iz registra je jedino što ne može da promeni."
+      },
+      {
+        "q": "Da li se zaista zove ili plaća?",
+        "a": "Ne. Pretraga registra je unapred zadata, nijedan poziv se ne upućuje i nijedan nalog za plaćanje se ne menja. Vi unosite šta je poziv dao."
+      },
+      {
+        "q": "Koji se formati računa proveravaju?",
+        "a": "Domaći računi (banka, račun, kontrolni broj) i IBAN, oba sa proverom mod 97. Poruka pokazuje šta je viđeno i šta je očekivano."
+      }
+    ]
+  }
+}

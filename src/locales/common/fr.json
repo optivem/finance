@@ -50,7 +50,8 @@
     "group-reporting": "Reporting de groupe",
     "firm-billing": "Temps et facturation du cabinet",
     "erp-posting": "Comptabilisation dans l'ERP du client",
-    "security": "Sécurité et données"
+    "security": "Sécurité et données",
+    "bank-account-check": "Contrôle du compte bancaire des fournisseurs"
   },
   "clients": {
     "c1": {

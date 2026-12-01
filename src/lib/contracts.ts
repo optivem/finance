@@ -126,3 +126,6 @@ export type BillingDto = ScreenDto<BillingData, DecisionsState<import("@/screens
 /** ERP posting (#97): entries to post into the clients' systems, their charts and cost centres, the scripted replies. */
 export type ErpData = DataOf<typeof import("@/screens/erp-posting/data")>;
 export type ErpDto = ScreenDto<ErpData, DecisionsState<import("@/screens/erp-posting/logic").Dec, import("@/screens/erp-posting/logic").LogRow>>;
+/** Supplier bank-account check (#98): changes found in the clients' ERP supplier master data, the scripted register, the call-back log. */
+export type BankAccountData = DataOf<typeof import("@/screens/bank-account-check/data")>;
+export type BankAccountDto = ScreenDto<BankAccountData, DecisionsState<import("@/screens/bank-account-check/logic").Dec, import("@/screens/bank-account-check/logic").LogRow>>;

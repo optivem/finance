@@ -1,0 +1,230 @@
+{
+  "appName": "Supplier bank-account check",
+  "steps": [
+    "Changes found",
+    "Call-back",
+    "Log and export"
+  ],
+  "s1Title": "Changed supplier bank accounts",
+  "s1Lead": "Since the last import of each client's ERP ({{date}}), these suppliers have a new bank account in the master data. Payments to them are on hold until a person has called the supplier back.",
+  "kDetected": "Changes found",
+  "kHeld": "Payments on hold",
+  "kHigh": "High risk, still on hold",
+  "kDone": "Released or blocked",
+  "toCall": "Go to the call-back →",
+  "probeTitle": "Check an account number",
+  "probeLead": "Type any bank account, as 265-1040310000123-77 or as an IBAN. The check digits (mod 97) and the register are checked as you type. Simulated: the register is scripted.",
+  "probeLabel": "Bank account",
+  "probe": {
+    "domestic": "Valid Serbian account number (check digits correct).",
+    "iban": "Valid IBAN (check digits correct)."
+  },
+  "probeIban": "As IBAN:",
+  "probeOwner": "Registered to {{name}} in the register.",
+  "probeNone": "Not registered to any company in the demo register.",
+  "s2Title": "Call the supplier back",
+  "s2Lead": "Open a change, call the number from the register (never the one in the email or letter), and enter whom you spoke to and the account they read back. Then release the payments or block the account.",
+  "s3Title": "Log and export",
+  "s3Lead": "Every release, block and undo is in the decision log; the export has one row per change and the log below it.",
+  "auditTitle": "Decision log",
+  "auditLead": "Newest first. Each entry says who called, whom they spoke to and which account the supplier read back, or why the account was blocked.",
+  "auditEmpty": "Nothing decided yet.",
+  "rulesTitle": "Rules used here",
+  "rules": [
+    "A changed account is always held, even when the register matches: payments wait for a call-back by a person.",
+    "The register check has three results: the account is registered for the supplier, it is not, or it belongs to another company.",
+    "Risk is high when the account belongs to another company, when an unregistered account was requested by email or phone, or when payments of RSD 1,000,000 or more are on hold for an unregistered account (EUR counted at 117.20).",
+    "The call-back uses the number from the register, never the number in the email or letter that asked for the change.",
+    "Release needs the name of the person spoken to, the register number and the account read back during the call, equal to the new account. Blocking needs only a reason."
+  ],
+  "status": {
+    "held": "On hold",
+    "released": "Released",
+    "blocked": "Blocked"
+  },
+  "risk": {
+    "high": "High risk",
+    "medium": "Medium risk",
+    "low": "Low risk"
+  },
+  "result": {
+    "match": "Matches the register",
+    "mismatch": "Does not match the register",
+    "other": "Belongs to another company"
+  },
+  "channel": {
+    "email": "by email",
+    "phone": "by phone",
+    "portal": "in the supplier portal"
+  },
+  "changedLine": "Changed on {{date}} by {{by}}, requested {{channel}}.",
+  "src": {
+    "sap": "SAP S/4HANA vendor master (bank details)",
+    "b1": "SAP Business One business partner master (bank accounts)",
+    "nav": "NAV / Business Central vendor card (bank accounts)",
+    "odoo": "Odoo contact (bank accounts)",
+    "pantheon": "Pantheon partner card (bank accounts)",
+    "file": "Excel / CSV supplier file"
+  },
+  "oldAccount": "Account before",
+  "newAccount": "New account",
+  "formatBad": "Format check failed",
+  "res": {
+    "match": "The new account is one of the {{n}} accounts registered for {{name}}.",
+    "other": "The new account {{account}} is registered to {{holder}}, not to {{name}}.",
+    "mismatch": "The new account {{account}} is not among the {{n}} accounts registered for {{name}}."
+  },
+  "registered": "Registered for {{name}}:",
+  "riskWhyLabel": "Why this risk:",
+  "why": {
+    "other": "the account belongs to another company.",
+    "format": "the account fails the format check, so it cannot be a registered account.",
+    "unregistered": "the account is not registered, although the change came through the supplier portal.",
+    "channel": "the account is not registered and the change was requested outside the supplier portal.",
+    "amount": "the account is not registered and the payments on hold reach {{amount}} or more.",
+    "emailChange": "the account matches, but the change was requested by email.",
+    "clean": "the account matches and the change came through the supplier portal."
+  },
+  "cols": {
+    "invoice": "Invoice",
+    "due": "Due",
+    "amount": "Amount"
+  },
+  "heldLine_one": "{{count}} payment is on hold.",
+  "heldLine_other": "{{count}} payments are on hold.",
+  "releasedLine_one": "{{count}} payment was released.",
+  "releasedLine_other": "{{count}} payments were released.",
+  "blockedLine_one": "{{count}} payment stays blocked.",
+  "blockedLine_other": "{{count}} payments stay blocked.",
+  "doneReleased": "Released by {{by}} after a call to {{who}} on {{number}}; account read back: {{account}}.",
+  "doneBlocked": "Blocked by {{by}}: {{reason}}.",
+  "reason": {
+    "denied": "The supplier says it did not change the account",
+    "noAnswer": "Nobody answered on the register number",
+    "readBack": "The account read back differs from the new account",
+    "other": "Another reason"
+  },
+  "open": "Show",
+  "close": "Close",
+  "openCall": "Call back",
+  "callTitle": "Call-back",
+  "registerNumber": "Call {{name}} ({{city}}) on the number from the register:",
+  "letterNumber": "Number in the supplier's email or letter:",
+  "letterWarn": "(do not use it)",
+  "calledBy": "Called by",
+  "spokenTo": "Spoke to",
+  "spokenToPh": "Name of the contact",
+  "numberDialled": "Number dialled",
+  "readBack": "Account read back by the supplier",
+  "release_one": "Release {{count}} payment",
+  "release_other": "Release {{count}} payments",
+  "blockReason": "Reason to block",
+  "block": "Block the account",
+  "simNote": "Simulated: no call is placed and no payment run is changed. You enter what the call produced; it stays in your browser.",
+  "check": {
+    "seen": "Seen",
+    "nothing": "(nothing entered)",
+    "expected": "Expected"
+  },
+  "acc": {
+    "empty": "No account number was entered.",
+    "chars": "The account number contains characters that are not allowed: {{bad}}",
+    "length": "The account number has {{n}} characters; the expected length is {{exp}}.",
+    "control": "The check digits {{got}} are wrong (mod 97).",
+    "country": "The IBAN country code {{cc}} is not one this demo knows."
+  },
+  "accExp": {
+    "empty": "A Serbian account as 265-1040310000123-77 (bank, account, check digits) or an IBAN such as RS35265104031000012377.",
+    "chars": "Digits and hyphens for a Serbian account, letters and digits for an IBAN.",
+    "length": "{{exp}} characters for this kind of account (Serbian: 3 bank digits, 13 account digits, 2 check digits).",
+    "control": "Check digits {{exp}} for this number.",
+    "country": "RS, DE, AT, HR, FR, BA or SI."
+  },
+  "p": {
+    "spokenTo_empty": "The name of the person you spoke to is missing.",
+    "spokenTo_short": "The name of the person you spoke to is too short ({{n}} characters).",
+    "spokenTo_long": "The name of the person you spoke to is too long ({{n}} characters).",
+    "spokenTo_chars": "The name contains characters that are not allowed: {{bad}}",
+    "number_empty": "The number you dialled is missing.",
+    "number_format": "What you entered is not a phone number ({{n}} digits).",
+    "number_fromLetter": "You dialled the number from the supplier's email or letter. Whoever asked for the change controls that number.",
+    "number_notRegister": "The number you dialled is not the number in the register.",
+    "readBack_empty": "The account the supplier read back is missing.",
+    "readBack_differs": "The account the supplier read back is not the new account."
+  },
+  "e": {
+    "spokenTo_empty": "A name of 3 to 60 characters.",
+    "spokenTo_short": "A name of 3 to 60 characters.",
+    "spokenTo_long": "A name of 3 to 60 characters.",
+    "spokenTo_chars": "Letters, spaces, dots, hyphens and apostrophes.",
+    "number_empty": "The number from the register: {{exp}}.",
+    "number_format": "The number from the register: {{exp}}.",
+    "number_fromLetter": "The number from the register: {{exp}}, not the one in the email.",
+    "number_notRegister": "The number from the register: {{exp}}.",
+    "readBack_empty": "The new account: {{acc}}.",
+    "readBack_differs": "{{exp}}, the new account in the ERP. If the supplier reads out another account, block the account."
+  },
+  "audit": {
+    "released": "Released",
+    "blocked": "Blocked",
+    "undone": "Undone"
+  },
+  "help": {
+    "title": "How to use this: supplier bank-account check",
+    "lead": "Three steps through the demo. Each step opens the matching screen.",
+    "steps": [
+      {
+        "t": "See the changes",
+        "d": "Every new supplier bank account found in the clients' ERP, with the register result, the risk flag and the payments on hold."
+      },
+      {
+        "t": "Call the supplier back",
+        "d": "Call the number from the register, enter whom you spoke to and the account they read back, then release the payments or block the account."
+      },
+      {
+        "t": "Check the log and export",
+        "d": "See every release, block and undo, and click \"Export to Excel (CSV)\" for a semicolon-separated file."
+      }
+    ],
+    "cheat": [
+      [
+        "Held",
+        "every changed account holds the supplier's payments until a person has called back"
+      ],
+      [
+        "Register number",
+        "the number from the business register, never the one in the email or letter"
+      ],
+      [
+        "Read back",
+        "the supplier reads the account out; it must equal the new account"
+      ],
+      [
+        "Block",
+        "needs only a reason; the payments stay on hold"
+      ],
+      [
+        "Undo",
+        "puts the change back on hold; the undo is logged"
+      ]
+    ],
+    "faq": [
+      {
+        "q": "Why is a matching account held too?",
+        "a": "A match with the register is no proof that the supplier asked for the change. The call-back is the control, so every change waits for it."
+      },
+      {
+        "q": "Why not call the number in the email?",
+        "a": "A fraudster who sends the email controls that number. The register number is the one thing they cannot change."
+      },
+      {
+        "q": "Is anything really called or paid?",
+        "a": "No. The register lookup is scripted, no call is placed and no payment run is changed. You type in what the call produced."
+      },
+      {
+        "q": "Which account formats are checked?",
+        "a": "Serbian domestic accounts (bank, account, check digits) and IBANs, both with the mod-97 check. The message shows what was seen and what was expected."
+      }
+    ]
+  }
+}
