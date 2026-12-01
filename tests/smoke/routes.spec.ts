@@ -1,4 +1,4 @@
-import { test, expect, chromium } from '@playwright/test';
+import { test, expect, chromium, devices } from '@playwright/test';
 
 const BASE = `http://localhost:${process.env.SMOKE_PORT || 4173}`;
 const SKIP_EXT = /\.(css|js|mjs|json|svg|png|jpe?g|ico|woff2?|txt|xml|pdf|zip|csv)$/i;
@@ -42,17 +42,24 @@ async function discoverRoutes(): Promise<string[]> {
 
 const routes = await discoverRoutes();
 
-const viewports = [{ width: 360, height: 800 }, { width: 1280, height: 800 }];
+// Desktop checks the laptop width; the mobile project (Pixel 7, touch) checks the narrowest phone (360px) and phone landscape.
+const pixel = devices['Pixel 7'], pixelLand = devices['Pixel 7 landscape'];
+const strip = ({ defaultBrowserType: _, ...o }: (typeof devices)[string]) => o;
+const VIEWS = {
+  desktop: [{ viewport: { width: 1280, height: 800 } }],
+  mobile: [{ ...strip(pixel), viewport: { width: 360, height: 800 } }, strip(pixelLand)],
+};
 const schemes = ['light', 'dark'] as const;
 const langs = ['en', 'sr'] as const;
 
 for (const route of routes) {
-  test(`smoke ${route}`, async ({ browser }) => {
-    for (const viewport of viewports)
+  test(`smoke ${route}`, async ({ browser }, info) => {
+    const mobile = info.project.name === 'mobile';
+    for (const view of VIEWS[mobile ? 'mobile' : 'desktop'])
       for (const colorScheme of schemes)
         for (const lang of langs) {
-          const label = `${route} ${viewport.width}px ${colorScheme} ${lang}`;
-          const context = await browser.newContext({ viewport, colorScheme });
+          const label = `${route} ${view.viewport.width}px ${colorScheme} ${lang}`;
+          const context = await browser.newContext({ ...view, colorScheme });
           await context.addInitScript(l => { try { localStorage.removeItem('finance-demo:v2'); localStorage.setItem('demo-lang', l); } catch {} }, lang);
           const page = await context.newPage();
           const errors: string[] = [];
@@ -60,10 +67,9 @@ for (const route of routes) {
           page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
           await page.goto(route, { waitUntil: 'networkidle' });
           expect(errors, label).toEqual([]);
-          if (viewport.width === 360) {
-            const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
-            expect(o.sw, `${label} horizontal overflow`).toBeLessThanOrEqual(o.iw);
-          }
+          // Against the device width: on a phone (isMobile) the browser widens the layout viewport to fit wide content.
+          const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+          expect(sw, `${label} horizontal overflow`).toBeLessThanOrEqual(view.viewport.width);
           await context.close();
         }
   });

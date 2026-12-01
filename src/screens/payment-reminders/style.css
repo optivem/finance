@@ -32,7 +32,7 @@
 .pr .pr-mail-body { white-space: pre-line; overflow-wrap: anywhere; padding: 10px 12px 12px; font-size: 14px; color: var(--t-ink); line-height: 1.5; }
 
 @media (max-width: 640px) {
-  .pr .pr-card .ai-side { width: auto; }
+  .pr .pr-card .ai-side { width: 100%; }
   .pr .pr-age .bar { grid-template-columns: 1fr auto; gap: 4px 10px; }
   .pr .pr-age .bar > div { grid-column: 1 / -1; grid-row: 2; }
 }

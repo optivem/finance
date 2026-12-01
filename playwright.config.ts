@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env.SMOKE_PORT || 4173);
 
@@ -13,6 +13,11 @@ export default defineConfig({
     // Locally use installed Chrome; CI uses the browsers baked into the Playwright image.
     ...(process.env.CI ? {} : { channel: 'chrome' }),
   },
+  // Desktop runs every spec; mobile (#101) runs the routes spec on a phone with touch (Pixel 7: 360px portrait and landscape).
+  projects: [
+    { name: 'desktop' },
+    { name: 'mobile', testMatch: 'routes.spec.ts', use: { ...devices['Pixel 7'] } },
+  ],
   webServer: {
     command: 'node tests/smoke/server.mjs',
     port,

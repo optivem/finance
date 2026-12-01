@@ -94,7 +94,8 @@ function TourOverlay({ i }: { i: number }) {
     const bar = document.querySelector(".shell-bar")?.getBoundingClientRect();
     const top = Math.max(0, bar && bar.height ? bar.bottom : 0);
     const p = panel.current?.getBoundingClientRect();
-    const bottom = p ? p.top : window.innerHeight;
+    // A card at the side (phone landscape) leaves almost no room above it: then the area runs to the bottom of the screen.
+    const bottom = p && !(p.left > 8 && p.top - top < 120) ? p.top : window.innerHeight;
     return { top, bottom };
   }, []);
 

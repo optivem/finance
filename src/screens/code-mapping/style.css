@@ -51,7 +51,9 @@
 .cm .cm-imp p { margin: 4px 0; overflow-wrap: anywhere; }
 .cm .cm-sug { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .cm .cm-imp-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
-.cm .cm-imp-act select, .cm .cm-imp-act input { flex: 1 1 220px; width: auto; }
+/* A long option text (their code · our name) must not widen the card past a phone screen (#101). */
+.cm .cm-imp, .cm .cm-imp .ai-main { min-width: 0; }
+.cm .cm-imp-act select, .cm .cm-imp-act input { flex: 1 1 220px; width: auto; min-width: 0; max-width: 100%; }
 .cm .cm-accts { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); margin-bottom: 16px; }
 .cm .cm-acct h3 { margin: 0 0 6px; font-size: 16px; }
 .cm .cm-ok { color: var(--t-success); font-weight: 600; margin: 0; }

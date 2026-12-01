@@ -69,7 +69,8 @@ export function FailedRecords({ records, decisions, list, put, showWho, sysName 
       {records.map((f) => {
         const st = states[f.id], done = !!st?.done, ok = fixed(f), c = connOf(f);
         const flash = said?.id === f.id ? said : null;
-        const hub = f.map ? hubLink(f.map.entity, f.map.target, f.map.type, f.map.code) : null;
+        // The code is theirs and not mapped yet, so the hub lists it under "Unmapped from imports" (step 2).
+        const hub = f.map ? `${hubLink(f.map.entity, f.map.target, f.map.type, f.map.code)}#step-2` : null;
         const who = c && showWho ? `${isAnyClient(c.client) ? tx(clientName(c.client)) : c.client} · ${(TRANSLATED_SYSTEMS as readonly string[]).includes(c.system) ? sysName(c.system) : c.system}` : null;
         return (
           <li key={f.id} className={`fr-card ${done ? "done" : ""}`} data-failed={f.id} data-state={done ? "replayed" : "waiting"}>
