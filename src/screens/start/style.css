@@ -31,3 +31,13 @@
 .st-top-note { margin: 0 0 12px; }
 .st-notice { margin-top: 16px; }
 .st-person .st-areas { font-size: 12px; }
+/* White label (#113): the client choice in the firm's own brand (--brand-* from src/lib/brand.ts); the firm and admin cards keep the product theme. */
+.st-branded { --b: var(--brand-accent, var(--t-success)); --b-on: var(--brand-on, var(--t-surface)); --b-subtle: color-mix(in srgb, var(--b) 12%, var(--t-surface)); }
+@media (prefers-color-scheme: dark) { .st-branded { --b: var(--brand-accent-dark, var(--t-success)); --b-on: var(--brand-on-dark, var(--t-surface)); --b-subtle: color-mix(in srgb, var(--b) 16%, var(--t-surface)); } }
+.st-branded .st-client-logo { background: var(--b); color: var(--b-on); font-size: 14px; }
+.st-card.st-branded.on { border-color: var(--b); }
+.st-branded .st-head:hover, .st-branded .st-person:hover, .st-branded .st-person:focus-visible { background: var(--b-subtle); }
+.st-branded .st-person:hover, .st-branded .st-person:focus-visible { border-color: var(--b); }
+.st-branded .st-cos button.on { border-color: var(--b); background: var(--b-subtle); color: var(--b); }
+.st-branded .st-ini { background: var(--b-subtle); color: var(--b); }
+.st-portal { margin: 10px 0 0; color: var(--b); font-weight: 600; overflow-wrap: anywhere; }

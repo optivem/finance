@@ -3,14 +3,15 @@
 // The overdue customers come from the payment reminders (src/screens/payment-reminders/data.ts), read over /api/payment-reminders.
 // Ids of requests, questions and bills are unique across the companies, so one saved state holds every company's actions.
 import type { ClientId } from "@/lib/clients";
+import { DEFAULT_BRAND } from "@/lib/brand";
 import { COMPANIES as SIGN_IN_COMPANIES, CLIENT_PEOPLE, type CompanyId } from "@/lib/session";
 
 /** The default company (a visitor who has not signed in, and the payment reminders' client chip, #87). */
 export const CLIENT: ClientId = "c1";
 /** The companies that have a client view (the ones a client can sign in for, #88). */
 export const COMPANIES: readonly CompanyId[] = SIGN_IN_COMPANIES;
-/** The made-up accounting firm the client sees in the header, with its own accent colour (light and dark). */
-export const FIRM = { name: "Lastavica Konto", initials: "LK", accent: "#0f766e", accentDark: "#5eead4" };
+/** The made-up accounting firm the client sees in the header: the default brand; the screen shows the brand in force (#113, src/lib/brand.ts). */
+export const FIRM = { name: DEFAULT_BRAND.name, initials: DEFAULT_BRAND.monogram, accent: DEFAULT_BRAND.accent, accentDark: DEFAULT_BRAND.accentDark };
 /** Invented owner of the default company (the client admin). */
 export const CONTACT = CLIENT_PEOPLE.c1.admin;
 /** The day the figures are shown for. */

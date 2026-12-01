@@ -237,5 +237,6 @@
   "countryTitle": "Country rules",
   "feeText": "Plus a flat fee of {{fee}} per overdue invoice.",
   "feeLine": "Flat fee: {{amount}}",
-  "clientApproved": "Client approved"
+  "clientApproved": "Client approved",
+  "from": "From"
 }

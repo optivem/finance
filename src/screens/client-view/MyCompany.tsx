@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -10,6 +9,7 @@ import { connViews, TRANSLATED_SYSTEMS, type ConnStatus } from "@/lib/connectors
 import { CLIENT_PEOPLE, actingWho, useSession, type CompanyId } from "@/lib/session";
 import { usersNow, userKey, type UserChange } from "@/lib/users";
 import { matrixNow, may } from "@/lib/permissions";
+import { brandOf, brandStyle } from "@/lib/brand";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { UsersPanel, type UserEdit } from "@/screens/admin/Users";
 import "@/screens/admin/style.css";
@@ -33,7 +33,8 @@ export function MyCompany({ dto, cv }: { dto: AdminDto; cv: ClientViewDto }) {
   const { state, decisions, update } = useDecisionStore<unknown, AdminLogRow>({ saved: dto.state, save: api.admin.save });
   const [said, setSaid] = useState("");
   const client = clientById(company);
-  const style = { "--cv-accent": cv.data.FIRM.accent, "--cv-accent-dark": cv.data.FIRM.accentDark } as CSSProperties;
+  const brand = brandOf(decisions as Record<string, unknown>);
+  const style = brandStyle(brand);
 
   // Only a role that administers users in the shared matrix (#115) gets this page.
   if (signed && !may(matrixNow(decisions as Record<string, unknown>), `client-${signed.role}`, "users", "administer")) {
@@ -101,7 +102,7 @@ export function MyCompany({ dto, cv }: { dto: AdminDto; cv: ClientViewDto }) {
             <div><dt>{t("company.since")}</dt><dd>{det.since}</dd></div>
             <div><dt>{t("company.staff")}</dt><dd>{det.staff}</dd></div>
             <div><dt>{t("company.period")}</dt><dd>{t(`company.periods.${det.period}`)}</dd></div>
-            <div><dt>{t("company.accountant")}</dt><dd>{tx(client.work.who)}, {tx(cv.data.FIRM.name)}</dd></div>
+            <div><dt>{t("company.accountant")}</dt><dd>{tx(client.work.who)}, {tx(brand.name)}</dd></div>
           </dl>
           <p className="muted small">{t("company.madeUp")}</p>
         </section>

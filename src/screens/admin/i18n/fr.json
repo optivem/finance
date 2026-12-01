@@ -8,7 +8,8 @@
     "Journal d’audit système",
     "Organisation",
     "Droits",
-    "Forfaits"
+    "Forfaits",
+    "Image de marque"
   ],
   "users": {
     "title": "Utilisateurs",
@@ -184,7 +185,9 @@
     "permChanged": "Droit modifié",
     "permRefused": "Modification refusée",
     "teamChanged": "Équipe modifiée",
-    "packageChanged": "Forfait modifié"
+    "packageChanged": "Forfait modifié",
+    "brandChanged": "Image de marque modifiée",
+    "brandReset": "Image de marque rétablie"
   },
   "org": {
     "title": "Organigramme",
@@ -344,5 +347,66 @@
     "errSame": "Non enregistré : au {{got}}, le client a déjà ce forfait ; attendu un autre forfait de base ou une autre option.",
     "denied": "Seuls le super-administrateur et les associés modifient les forfaits. Vous êtes connecté en tant que {{role}}.",
     "fromShort": "à partir du {{date}}"
+  },
+  "brand": {
+    "title": "Image de marque",
+    "lead": "Le nom, les initiales du logo, les couleurs et l’expéditeur des e-mails de votre cabinet sur tout ce que voient vos clients. Défini une seule fois ici.",
+    "appliesTo": "S’applique à ce que voient les clients : le choix client sur l’écran d’accueil, la vue client et les e-mails de relance de paiement. Les écrans du cabinet gardent les couleurs du produit.",
+    "onlyAdmin": "Seul le super administrateur peut modifier l’image de marque ; vous pouvez consulter l’aperçu.",
+    "isDefault": "Marque par défaut utilisée",
+    "isOwn": "Votre propre marque utilisée",
+    "unsaved": "Modifications non enregistrées : visibles seulement dans l’aperçu",
+    "f": {
+      "name": "Nom du cabinet",
+      "short": "Nom court",
+      "monogram": "Initiales du logo",
+      "accent": "Couleur d’accent, mode clair",
+      "accentDark": "Couleur d’accent, mode sombre",
+      "sender": "Nom de l’expéditeur des e-mails",
+      "signature": "Signature des e-mails",
+      "domain": "Adresse personnalisée"
+    },
+    "hint": {
+      "monogram": "Une à trois lettres ou chiffres, p. ex. LK.",
+      "domain": "Affichée comme texte seulement, p. ex. {{example}}."
+    },
+    "err": {
+      "length": "{{field}} : {{seen}} caractères saisis, attendu de {{min}} à {{max}}.",
+      "monogram": "{{field}} : « {{seen}} » saisi, attendu une à trois lettres ou chiffres sans espace.",
+      "hex": "{{field}} : « {{seen}} » saisi, attendu une couleur comme #0f766e.",
+      "domain": "{{field}} : « {{seen}} » saisi, attendu une adresse comme {{example}} (sans https:// ni espace)."
+    },
+    "contrast": {
+      "title": "Couleurs et contraste",
+      "lead": "Le texte et les boutons dans la couleur d’accent doivent avoir un contraste d’au moins {{min}}:1 avec la page et les cartes, en mode clair et en mode sombre.",
+      "sample": "Exemple de texte",
+      "button": "Bouton",
+      "ok": "{{ratio}}:1 avec la page et les cartes, au moins {{min}}:1 requis : réussi.",
+      "failLight": "Constaté : {{seen}} donne {{ratio}}:1 sur la page claire. Attendu : au moins {{min}}:1, pour que le texte et les boutons restent lisibles.",
+      "failDark": "Constaté : {{seen}} donne {{ratio}}:1 sur la page sombre. Attendu : au moins {{min}}:1, pour que le texte et les boutons restent lisibles.",
+      "nearest": "Couleur la plus proche qui réussit : {{near}} ({{ratio}}:1).",
+      "use": "Utiliser {{near}}"
+    },
+    "emails": "E-mails et adresse",
+    "save": "Enregistrer l’image de marque",
+    "discard": "Annuler les modifications",
+    "reset": "Rétablir par défaut",
+    "saved": "Image de marque enregistrée : l’écran d’accueil, la vue client et les e-mails de relance l’affichent désormais. Inscrit au journal d’audit du système.",
+    "resetDone": "Image de marque rétablie par défaut ({{name}}). Inscrit au journal d’audit du système.",
+    "noChange": "Rien n’a changé : l’image de marque est identique à celle enregistrée.",
+    "fix": "Non enregistré : corrigez d’abord les champs signalés (à corriger : {{count}}).",
+    "simulated": "Simulé : l’adresse personnalisée est affichée comme texte seulement ; aucun domaine ni expéditeur d’e-mails n’est configuré et rien n’est envoyé.",
+    "preview": {
+      "title": "Aperçu en direct",
+      "lead": "L’aperçu montre vos modifications tout de suite ; les clients les voient après l’enregistrement.",
+      "phone": "Téléphone, 360 px",
+      "laptop": "Ordinateur portable, 1024 px",
+      "todo": "Vos tâches : 2 documents pour novembre",
+      "button": "Envoyer un document",
+      "link": "Messages de votre comptable",
+      "mail": "Relance de paiement",
+      "from": "De",
+      "mailBody": "Madame, Monsieur, la facture 2026-0412 est toujours ouverte …"
+    }
   }
 }

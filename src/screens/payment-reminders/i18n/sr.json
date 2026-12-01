@@ -239,5 +239,6 @@
   "countryTitle": "Pravila zemlje",
   "feeText": "Uz to paušalna naknada od {{fee}} po fakturi u docnji.",
   "feeLine": "Paušalna naknada: {{amount}}",
-  "clientApproved": "Klijent odobrio"
+  "clientApproved": "Klijent odobrio",
+  "from": "Pošiljalac"
 }

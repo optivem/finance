@@ -92,3 +92,57 @@
 .ad-fs legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
 .ad-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; overflow-wrap: anywhere; cursor: pointer; }
 .ad-opt input { width: 20px; height: 20px; flex: none; margin: 0; }
+
+/* Branding (#113): form, contrast check and a live preview at phone and laptop width. The preview uses the brand's
+   --brand-* properties (src/lib/brand.ts) like the client-facing screens; the rest of the tab keeps the product theme. */
+.ad-br { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1100px) { .ad-br { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .ad-br-preview { position: sticky; top: 12px; } }
+.ad-br .card { min-width: 0; margin: 0; }
+.ad-br .ad-field input[type="text"] { width: 100%; box-sizing: border-box; }
+.ad-br .ad-field input[aria-invalid="true"] { border-color: var(--t-danger); }
+.ad-br .ad-field small { overflow-wrap: anywhere; }
+.ad-br small.ad-err { margin: 0; font-size: 13px; }
+.ad-br-colours { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 0 0 12px; }
+.ad-br-colour { border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); padding: 10px; min-width: 0; display: grid; gap: 8px; }
+.ad-br-colour[data-pass="no"] { border-color: var(--t-danger); }
+.ad-br-pick { display: flex; gap: 8px; align-items: center; }
+.ad-br-pick input[type="color"] { flex: none; width: 48px; height: 44px; padding: 2px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); cursor: pointer; }
+.ad-br-pick input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.ad-br-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 12px; border-radius: var(--t-radius-btn); background: var(--s-bg); border: 1px solid var(--t-border); }
+.ad-br-text { color: var(--s); font-weight: 700; }
+.ad-br-btn { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px; border-radius: var(--t-radius-btn); background: var(--s); color: var(--s-on); font-weight: 600; }
+.ad-br-ok { margin: 0; color: var(--t-success); overflow-wrap: anywhere; }
+.ad-br-colour .ad-msg { margin: 0; }
+.ad-br-colour .ad-msg .ad-mini { margin-top: 6px; }
+.ad-br-form [data-brand-state] { margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ad-bp-devices { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .ad-bp-devices { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); align-items: start; } }
+@media (min-width: 1100px) { .ad-bp-devices { grid-template-columns: minmax(0, 1fr); } .ad-bp-phone { max-width: 300px; } }
+.ad-bp-device { margin: 0; min-width: 0; }
+.ad-bp-device figcaption { margin: 0 0 4px; }
+.ad-bp-screen { position: relative; overflow: hidden; border: 6px solid var(--t-ink-2); border-radius: 18px; background: var(--t-bg); }
+.ad-bp-laptop .ad-bp-screen { border-width: 6px 6px 10px; border-radius: 10px; }
+.ad-bp-inner { transform-origin: 0 0; }
+.ad-bp { --b: var(--brand-accent); --b-on: var(--brand-on); color: var(--t-ink); background: var(--t-bg); font-size: 16px; }
+@media (prefers-color-scheme: dark) { .ad-bp { --b: var(--brand-accent-dark); --b-on: var(--brand-on-dark); } }
+.ad-bp-bar { padding: 6px 12px; font-size: 13px; color: var(--t-muted); background: var(--t-surface); border-bottom: 1px solid var(--t-border); overflow-wrap: anywhere; }
+.ad-bp-page { padding: 14px; display: grid; gap: 12px; }
+.ad-bp-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: var(--t-radius-card); background: var(--b); color: var(--b-on); }
+.ad-bp-head > div { min-width: 0; }
+.ad-bp-head strong { display: block; font-size: 18px; overflow-wrap: anywhere; }
+.ad-bp-head small { display: block; opacity: .9; overflow-wrap: anywhere; }
+.ad-bp-logo { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--b-on); color: var(--b); }
+.ad-bp-mail .ad-bp-logo, .ad-bp-logo.sm { width: 28px; height: 28px; font-size: 11px; background: var(--b); color: var(--b-on); }
+.ad-bp-cols { display: grid; gap: 12px; }
+.ad-bp.wide .ad-bp-cols { grid-template-columns: 1fr 1fr; }
+.ad-bp-card { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); padding: 12px 14px; min-width: 0; }
+.ad-bp-card p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.ad-bp-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: var(--t-radius-btn); background: var(--b); color: var(--b-on); font-weight: 600; }
+.ad-bp-link { margin-top: 10px !important; color: var(--b); font-weight: 600; }
+.ad-bp-mail { border-top: 4px solid var(--b); }
+.ad-bp-sig { display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--t-border); }
+.ad-br-colour { align-content: start; }
+.ad-br button.ad-mini:not(.ghost) { font: inherit; font-weight: 600; padding: 8px 16px; border: 1px solid var(--t-primary); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-primary); cursor: pointer; }
+.ad-br button.ad-mini.primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-fg); }
+.ad-br button.ad-mini:disabled { opacity: .5; cursor: not-allowed; }

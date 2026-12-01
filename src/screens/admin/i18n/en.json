@@ -8,7 +8,8 @@
     "System audit log",
     "Organisation",
     "Permissions",
-    "Packages"
+    "Packages",
+    "Branding"
   ],
   "users": {
     "title": "Users",
@@ -184,7 +185,9 @@
     "permChanged": "Permission changed",
     "permRefused": "Change refused",
     "teamChanged": "Team changed",
-    "packageChanged": "Package changed"
+    "packageChanged": "Package changed",
+    "brandChanged": "Branding changed",
+    "brandReset": "Branding reset"
   },
   "org": {
     "title": "Organisation chart",
@@ -344,5 +347,66 @@
     "errSame": "Not saved: on {{got}} the client already has this package; expected a different base package or add-on.",
     "denied": "Only the super administrator and partners change packages. You are signed in as {{role}}.",
     "fromShort": "from {{date}}"
+  },
+  "brand": {
+    "title": "Branding",
+    "lead": "Your firm's own name, logo initials, colours and email sender on everything your clients see. Set once here.",
+    "appliesTo": "Applies to what clients see: the client choice on the start screen, the client view and the payment reminder emails. The firm's own screens keep the product colours.",
+    "onlyAdmin": "Only the super administrator can change the branding; you can look at the preview.",
+    "isDefault": "Default brand in use",
+    "isOwn": "Your own brand in use",
+    "unsaved": "Unsaved changes: only the preview shows them",
+    "f": {
+      "name": "Firm name",
+      "short": "Short name",
+      "monogram": "Logo initials",
+      "accent": "Accent colour, light mode",
+      "accentDark": "Accent colour, dark mode",
+      "sender": "Email sender name",
+      "signature": "Email signature",
+      "domain": "Custom address"
+    },
+    "hint": {
+      "monogram": "One to three letters or digits, e.g. LK.",
+      "domain": "Shown as text only, e.g. {{example}}."
+    },
+    "err": {
+      "length": "{{field}}: seen {{seen}} characters, expected {{min}} to {{max}}.",
+      "monogram": "{{field}}: seen “{{seen}}”, expected one to three letters or digits without spaces.",
+      "hex": "{{field}}: seen “{{seen}}”, expected a colour such as #0f766e.",
+      "domain": "{{field}}: seen “{{seen}}”, expected an address such as {{example}} (without https:// and spaces)."
+    },
+    "contrast": {
+      "title": "Colours and contrast",
+      "lead": "Text and buttons in the accent colour need a contrast of at least {{min}}:1 against the page and the cards, in light and in dark mode.",
+      "sample": "Sample text",
+      "button": "Button",
+      "ok": "{{ratio}}:1 against the page and the cards, at least {{min}}:1 needed: passes.",
+      "failLight": "Seen: {{seen}} gives {{ratio}}:1 against the light page. Expected: at least {{min}}:1, so that text and buttons stay readable.",
+      "failDark": "Seen: {{seen}} gives {{ratio}}:1 against the dark page. Expected: at least {{min}}:1, so that text and buttons stay readable.",
+      "nearest": "Nearest colour that passes: {{near}} ({{ratio}}:1).",
+      "use": "Use {{near}}"
+    },
+    "emails": "Emails and address",
+    "save": "Save branding",
+    "discard": "Discard changes",
+    "reset": "Reset to default",
+    "saved": "Branding saved: the start screen, the client view and the reminder emails now show it. Written to the system audit log.",
+    "resetDone": "Branding reset to the default ({{name}}). Written to the system audit log.",
+    "noChange": "Nothing changed: the branding is the same as the saved one.",
+    "fix": "Not saved: fix the marked fields first (to fix: {{count}}).",
+    "simulated": "Simulated: the custom address is shown as text only; no domain or email sender is set up and nothing is sent.",
+    "preview": {
+      "title": "Live preview",
+      "lead": "The preview shows your changes at once; clients see them after you save.",
+      "phone": "Phone, 360 px",
+      "laptop": "Laptop, 1024 px",
+      "todo": "Your to-dos: 2 documents for November",
+      "button": "Send a document",
+      "link": "Messages from your accountant",
+      "mail": "Payment reminder",
+      "from": "From",
+      "mailBody": "Dear Sir or Madam, invoice 2026-0412 is still open …"
+    }
   }
 }

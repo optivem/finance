@@ -19,7 +19,8 @@
       "admin": "Gérant (admin client)",
       "cfo": "DAF",
       "user": "Assistante de bureau (utilisateur client)"
-    }
+    },
+    "portal": "Portail client de {{firm}}"
   },
   "admin": {
     "title": "Super-administrateur",

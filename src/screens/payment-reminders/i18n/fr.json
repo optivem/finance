@@ -237,5 +237,6 @@
   "countryTitle": "Règles du pays",
   "feeText": "Plus une indemnité forfaitaire de {{fee}} par facture en retard.",
   "feeLine": "Indemnité forfaitaire : {{amount}}",
-  "clientApproved": "Approuvé par le client"
+  "clientApproved": "Approuvé par le client",
+  "from": "De"
 }

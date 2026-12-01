@@ -8,7 +8,8 @@
     "System-Protokoll",
     "Organigramm",
     "Berechtigungen",
-    "Pakete"
+    "Pakete",
+    "Markenauftritt"
   ],
   "users": {
     "title": "Nutzer",
@@ -184,7 +185,9 @@
     "permChanged": "Berechtigung geändert",
     "permRefused": "Änderung abgelehnt",
     "teamChanged": "Team geändert",
-    "packageChanged": "Paket geändert"
+    "packageChanged": "Paket geändert",
+    "brandChanged": "Markenauftritt geändert",
+    "brandReset": "Markenauftritt zurückgesetzt"
   },
   "org": {
     "title": "Organigramm",
@@ -344,5 +347,66 @@
     "errSame": "Nicht gespeichert: am {{got}} hat der Mandant bereits dieses Paket; erwartet wird ein anderes Basispaket oder eine andere Zusatzleistung.",
     "denied": "Nur der Super-Administrator und die Partner ändern Pakete. Sie sind angemeldet als {{role}}.",
     "fromShort": "ab {{date}}"
+  },
+  "brand": {
+    "title": "Markenauftritt",
+    "lead": "Name, Logo-Initialen, Farben und E-Mail-Absender Ihrer Kanzlei auf allem, was Ihre Mandanten sehen. Einmal hier festgelegt.",
+    "appliesTo": "Gilt für das, was Mandanten sehen: die Mandantenauswahl auf der Startseite, die Mandantenansicht und die Zahlungserinnerungen per E-Mail. Die Bildschirme der Kanzlei behalten die Produktfarben.",
+    "onlyAdmin": "Nur der Super-Administrator kann den Markenauftritt ändern; Sie können die Vorschau ansehen.",
+    "isDefault": "Standardmarke aktiv",
+    "isOwn": "Ihre eigene Marke aktiv",
+    "unsaved": "Nicht gespeicherte Änderungen: nur in der Vorschau sichtbar",
+    "f": {
+      "name": "Name der Kanzlei",
+      "short": "Kurzname",
+      "monogram": "Logo-Initialen",
+      "accent": "Akzentfarbe, heller Modus",
+      "accentDark": "Akzentfarbe, dunkler Modus",
+      "sender": "Absendername der E-Mails",
+      "signature": "E-Mail-Signatur",
+      "domain": "Eigene Adresse"
+    },
+    "hint": {
+      "monogram": "Ein bis drei Buchstaben oder Ziffern, z. B. LK.",
+      "domain": "Nur als Text angezeigt, z. B. {{example}}."
+    },
+    "err": {
+      "length": "{{field}}: {{seen}} Zeichen erhalten, erwartet {{min}} bis {{max}}.",
+      "monogram": "{{field}}: „{{seen}}“ erhalten, erwartet ein bis drei Buchstaben oder Ziffern ohne Leerzeichen.",
+      "hex": "{{field}}: „{{seen}}“ erhalten, erwartet eine Farbe wie #0f766e.",
+      "domain": "{{field}}: „{{seen}}“ erhalten, erwartet eine Adresse wie {{example}} (ohne https:// und Leerzeichen)."
+    },
+    "contrast": {
+      "title": "Farben und Kontrast",
+      "lead": "Text und Schaltflächen in der Akzentfarbe brauchen einen Kontrast von mindestens {{min}}:1 zur Seite und zu den Karten, im hellen und im dunklen Modus.",
+      "sample": "Beispieltext",
+      "button": "Schaltfläche",
+      "ok": "{{ratio}}:1 zur Seite und zu den Karten, mindestens {{min}}:1 nötig: bestanden.",
+      "failLight": "Erhalten: {{seen}} ergibt {{ratio}}:1 zur hellen Seite. Erwartet: mindestens {{min}}:1, damit Text und Schaltflächen lesbar bleiben.",
+      "failDark": "Erhalten: {{seen}} ergibt {{ratio}}:1 zur dunklen Seite. Erwartet: mindestens {{min}}:1, damit Text und Schaltflächen lesbar bleiben.",
+      "nearest": "Nächste Farbe, die besteht: {{near}} ({{ratio}}:1).",
+      "use": "{{near}} verwenden"
+    },
+    "emails": "E-Mails und Adresse",
+    "save": "Markenauftritt speichern",
+    "discard": "Änderungen verwerfen",
+    "reset": "Auf Standard zurücksetzen",
+    "saved": "Markenauftritt gespeichert: Startseite, Mandantenansicht und Erinnerungs-E-Mails zeigen ihn jetzt. Im System-Prüfprotokoll vermerkt.",
+    "resetDone": "Markenauftritt auf den Standard ({{name}}) zurückgesetzt. Im System-Prüfprotokoll vermerkt.",
+    "noChange": "Nichts geändert: der Markenauftritt entspricht dem gespeicherten.",
+    "fix": "Nicht gespeichert: bitte zuerst die markierten Felder korrigieren (zu korrigieren: {{count}}).",
+    "simulated": "Simuliert: die eigene Adresse wird nur als Text angezeigt; es wird keine Domain und kein E-Mail-Absender eingerichtet und nichts versendet.",
+    "preview": {
+      "title": "Live-Vorschau",
+      "lead": "Die Vorschau zeigt Ihre Änderungen sofort; Mandanten sehen sie nach dem Speichern.",
+      "phone": "Smartphone, 360 px",
+      "laptop": "Laptop, 1024 px",
+      "todo": "Ihre Aufgaben: 2 Belege für November",
+      "button": "Beleg senden",
+      "link": "Nachrichten Ihrer Buchhaltung",
+      "mail": "Zahlungserinnerung",
+      "from": "Von",
+      "mailBody": "Sehr geehrte Damen und Herren, die Rechnung 2026-0412 ist noch offen …"
+    }
   }
 }

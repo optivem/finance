@@ -19,7 +19,8 @@
       "admin": "Owner (client admin)",
       "cfo": "CFO",
       "user": "Office assistant (client user)"
-    }
+    },
+    "portal": "Client portal of {{firm}}"
   },
   "admin": {
     "title": "Super administrator",

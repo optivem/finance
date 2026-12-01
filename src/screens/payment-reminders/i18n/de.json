@@ -237,5 +237,6 @@
   "countryTitle": "Länderregeln",
   "feeText": "Zuzüglich einer Pauschale von {{fee}} je überfälliger Rechnung.",
   "feeLine": "Pauschale: {{amount}}",
-  "clientApproved": "Vom Mandanten freigegeben"
+  "clientApproved": "Vom Mandanten freigegeben",
+  "from": "Von"
 }

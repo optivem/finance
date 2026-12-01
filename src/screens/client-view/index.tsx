@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router-dom";
@@ -10,6 +9,7 @@ import { api } from "@/lib/api";
 import type { AdminDto, ClientViewDto, OnbDto, ReminderDto } from "@/lib/contracts";
 import { matrixNow, may, type ModuleId, type PermRole } from "@/lib/permissions";
 import { includes, packageOf, packageWith } from "@/lib/packages";
+import { brandOf, brandStyle as styleOf } from "@/lib/brand";
 import { clientRequests, inOnboarding } from "@/screens/client-onboarding/logic";
 import { filingDeadline, rulesFor } from "@/lib/country-rules";
 import { ApiScreen } from "@/components/ApiScreen";
@@ -58,6 +58,8 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
   // What the client sees follows the role's rights in the shared matrix (#115, with the super administrator's changes)
   // and the modules of the company's package (#112). Without a sign-in the view shows the client admin's view.
   const admDecs = adm.state?.decisions as Record<string, unknown> | undefined;
+  // The firm's own brand (#113), set on the admin page's Branding tab: name, monogram and accent of the client side.
+  const brand = brandOf(admDecs);
   const matrix = matrixNow(admDecs);
   const permRole: PermRole = `client-${role}`;
   const pkg = packageOf(company, admDecs);
@@ -194,13 +196,13 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
     const vatDue = filingDeadline(rulesFor("RS"), D.VAT_PERIOD);
     const late = lateRows(rows);
     const uploads = box.filter((i) => i.dec.kind === "upload");
-    const style = { "--cv-accent": D.FIRM.accent, "--cv-accent-dark": D.FIRM.accentDark } as CSSProperties;
+    const style = styleOf(brand);
     return (
       <div className="cv-client" style={style}>
         <header className="cv-brand">
-          <span className="cv-logo" aria-hidden="true">{D.FIRM.initials}</span>
+          <span className="cv-logo" aria-hidden="true">{brand.monogram}</span>
           <div>
-            <strong>{tx(D.FIRM.name)}</strong>
+            <strong>{tx(brand.name)}</strong>
             <small>{t("brandFor", { client: tx(client.name) })}</small>
           </div>
         </header>
@@ -412,12 +414,12 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
     const reqs = clientRequests(onb, id);
     const open = reqs.filter((r) => r.status !== "done"), got = reqs.filter((r) => r.status === "done");
     const who = NEW_CLIENTS.find((c) => c.id === id)!.contact;
-    const style = { "--cv-accent": D.FIRM.accent, "--cv-accent-dark": D.FIRM.accentDark } as CSSProperties;
+    const style = styleOf(brand);
     return (
       <div className="cv-client" style={style} data-onb-view={id}>
         <header className="cv-brand">
-          <span className="cv-logo" aria-hidden="true">{D.FIRM.initials}</span>
-          <div><strong>{tx(D.FIRM.name)}</strong><small>{t("brandFor", { client: tx(clientName(id)) })}</small></div>
+          <span className="cv-logo" aria-hidden="true">{brand.monogram}</span>
+          <div><strong>{tx(brand.name)}</strong><small>{t("brandFor", { client: tx(clientName(id)) })}</small></div>
         </header>
         <p className="cv-hello"><b>{t("hello", { name: tx(who.split(" ")[0]) })}</b> {t("onb.lead")}</p>
         <section className="card cv-sec" aria-labelledby="cv-onb-h">
@@ -482,7 +484,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
       void logCompanySwitch(by ?? "", id);
     }
   };
-  const brandStyle = { "--cv-accent": D.FIRM.accent, "--cv-accent-dark": D.FIRM.accentDark } as CSSProperties;
+  const brandStyle = styleOf(brand);
 
   return (
     <>

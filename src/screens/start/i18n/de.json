@@ -19,7 +19,8 @@
       "admin": "Inhaber (Mandanten-Admin)",
       "cfo": "CFO",
       "user": "Büroassistenz (Mandanten-Nutzer)"
-    }
+    },
+    "portal": "Mandantenportal von {{firm}}"
   },
   "admin": {
     "title": "Super-Administrator",

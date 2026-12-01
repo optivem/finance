@@ -19,7 +19,8 @@
       "admin": "Vlasnik (administrator klijenta)",
       "cfo": "Finansijski direktor",
       "user": "Administrativni saradnik (korisnik klijenta)"
-    }
+    },
+    "portal": "Portal za klijente agencije {{firm}}"
   },
   "admin": {
     "title": "Glavni administrator",

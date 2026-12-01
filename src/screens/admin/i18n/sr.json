@@ -8,7 +8,8 @@
     "Sistemski dnevnik",
     "Organizacija",
     "Ovlašćenja",
-    "Paketi"
+    "Paketi",
+    "Brend"
   ],
   "users": {
     "title": "Korisnici",
@@ -189,7 +190,9 @@
     "permChanged": "Ovlašćenje promenjeno",
     "permRefused": "Promena odbijena",
     "teamChanged": "Tim promenjen",
-    "packageChanged": "Paket promenjen"
+    "packageChanged": "Paket promenjen",
+    "brandChanged": "Brend izmenjen",
+    "brandReset": "Brend vraćen na podrazumevani"
   },
   "org": {
     "title": "Organizaciona šema",
@@ -351,5 +354,66 @@
     "errSame": "Nije sačuvano: na dan {{got}} klijent već ima ovaj paket; očekuje se drugi osnovni paket ili dodatak.",
     "denied": "Pakete menjaju samo glavni administrator i partneri. Prijavljeni ste kao {{role}}.",
     "fromShort": "od {{date}}"
+  },
+  "brand": {
+    "title": "Brend",
+    "lead": "Naziv vaše agencije, inicijali logotipa, boje i pošiljalac e-pošte na svemu što vaši klijenti vide. Podešava se jednom, ovde.",
+    "appliesTo": "Važi za ono što klijenti vide: izbor klijenta na početnom ekranu, pregled za klijenta i opomene za plaćanje e-poštom. Ekrani agencije zadržavaju boje proizvoda.",
+    "onlyAdmin": "Samo glavni administrator može da menja brend; vi možete da pogledate pregled.",
+    "isDefault": "Koristi se podrazumevani brend",
+    "isOwn": "Koristi se vaš brend",
+    "unsaved": "Nesačuvane izmene: vidljive su samo u pregledu",
+    "f": {
+      "name": "Naziv agencije",
+      "short": "Kratak naziv",
+      "monogram": "Inicijali logotipa",
+      "accent": "Boja isticanja, svetli režim",
+      "accentDark": "Boja isticanja, tamni režim",
+      "sender": "Ime pošiljaoca e-pošte",
+      "signature": "Potpis u e-pošti",
+      "domain": "Sopstvena adresa"
+    },
+    "hint": {
+      "monogram": "Jedno do tri slova ili cifre, npr. LK.",
+      "domain": "Prikazuje se samo kao tekst, npr. {{example}}."
+    },
+    "err": {
+      "length": "{{field}}: uneto je {{seen}} znakova, očekivano od {{min}} do {{max}}.",
+      "monogram": "{{field}}: uneto je „{{seen}}”, očekuje se jedno do tri slova ili cifre bez razmaka.",
+      "hex": "{{field}}: uneto je „{{seen}}”, očekuje se boja kao što je #0f766e.",
+      "domain": "{{field}}: uneto je „{{seen}}”, očekuje se adresa kao što je {{example}} (bez oznake protokola i bez razmaka)."
+    },
+    "contrast": {
+      "title": "Boje i kontrast",
+      "lead": "Tekst i dugmad u boji isticanja moraju imati kontrast od najmanje {{min}}:1 prema stranici i karticama, u svetlom i u tamnom režimu.",
+      "sample": "Primer teksta",
+      "button": "Dugme",
+      "ok": "{{ratio}}:1 prema stranici i karticama, potrebno najmanje {{min}}:1: prolazi.",
+      "failLight": "Uneto: {{seen}} daje {{ratio}}:1 prema svetloj stranici. Očekivano: najmanje {{min}}:1, da bi tekst i dugmad ostali čitljivi.",
+      "failDark": "Uneto: {{seen}} daje {{ratio}}:1 prema tamnoj stranici. Očekivano: najmanje {{min}}:1, da bi tekst i dugmad ostali čitljivi.",
+      "nearest": "Najbliža boja koja prolazi: {{near}} ({{ratio}}:1).",
+      "use": "Koristi {{near}}"
+    },
+    "emails": "E-pošta i adresa",
+    "save": "Sačuvaj brend",
+    "discard": "Odbaci izmene",
+    "reset": "Vrati podrazumevano",
+    "saved": "Brend je sačuvan: početni ekran, pregled za klijenta i opomene sada ga prikazuju. Upisano u sistemski dnevnik revizije.",
+    "resetDone": "Brend je vraćen na podrazumevani ({{name}}). Upisano u sistemski dnevnik revizije.",
+    "noChange": "Ništa nije izmenjeno: brend je isti kao sačuvani.",
+    "fix": "Nije sačuvano: prvo ispravite označena polja (za ispravku: {{count}}).",
+    "simulated": "Simulacija: sopstvena adresa se prikazuje samo kao tekst; domen i pošiljalac e-pošte se ne podešavaju i ništa se ne šalje.",
+    "preview": {
+      "title": "Pregled uživo",
+      "lead": "Pregled odmah prikazuje vaše izmene; klijenti ih vide kada sačuvate.",
+      "phone": "Telefon, 360 px",
+      "laptop": "Prenosni računar, 1024 px",
+      "todo": "Vaše obaveze: 2 dokumenta za novembar",
+      "button": "Pošaljite dokument",
+      "link": "Poruke vašeg računovođe",
+      "mail": "Opomena za plaćanje",
+      "from": "Pošiljalac",
+      "mailBody": "Poštovani, faktura 2026-0412 je još uvek otvorena …"
+    }
   }
 }

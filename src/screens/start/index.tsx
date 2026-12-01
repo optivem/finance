@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import {
-  ADMIN_PERSON, CLIENT_PEOPLE, CLIENT_ROLES, COMPANIES, FIRM_NAME, FIRM_PEOPLE, FIRM_ROLES, actingWho, landingOf, signIn, useSession,
+  ADMIN_PERSON, CLIENT_PEOPLE, CLIENT_ROLES, COMPANIES, FIRM_PEOPLE, FIRM_ROLES, actingWho, landingOf, signIn, useSession,
   type CompanyId, type Who,
 } from "@/lib/session";
 import { MODULES, matrixNow, permRoleOf, useAdminDecisions, visibleModules } from "@/lib/permissions";
+import { brandOf, brandStyle } from "@/lib/brand";
 import { DemoNotice } from "@/shell/DemoNotice";
 import { useWhoText } from "@/shell/SessionChip";
 import "./style.css";
@@ -29,7 +30,10 @@ export function StartScreen() {
   const [open, setOpen] = useState<Card | null>(null);
   const [company, setCompany] = useState<CompanyId>(now?.side === "client" ? now.company : "c1");
   // The roles offered and what each may see come from the shared roles and rights (#115), with the admin's changes.
-  const matrix = matrixNow(useAdminDecisions());
+  const adminDecs = useAdminDecisions();
+  const matrix = matrixNow(adminDecs);
+  // The firm's own brand (#113) on the client choice: monogram, accent and the portal address the clients see.
+  const brand = brandOf(adminDecs);
 
   const go = (w: Who) => { signIn(w); nav(landingOf(w)); };
   const head = (c: Card, title: string, sub: string, logo: string) => (
@@ -61,7 +65,7 @@ export function StartScreen() {
         )}
         <div className="st-cards">
           <section className={`st-card${open === "firm" ? " on" : ""}`} aria-label={t("firm.title")}>
-            {head("firm", t("firm.title"), t("firm.sub", { firm: tx(FIRM_NAME) }), "LK")}
+            {head("firm", t("firm.title"), t("firm.sub", { firm: tx(brand.name) }), brand.monogram)}
             {open === "firm" && (
               <div className="st-panel" id="st-firm">
                 <p className="st-q">{t("firm.pick")}</p>
@@ -72,10 +76,11 @@ export function StartScreen() {
               </div>
             )}
           </section>
-          <section className={`st-card${open === "client" ? " on" : ""}`} aria-label={t("client.title")}>
-            {head("client", t("client.title"), t("client.sub"), "◧")}
+          <section className={`st-card st-branded${open === "client" ? " on" : ""}`} aria-label={t("client.title")} style={brandStyle(brand)} data-brand={brand.accent}>
+            {head("client", t("client.title"), t("client.sub"), brand.monogram)}
             {open === "client" && (
               <div className="st-panel" id="st-client">
+                <p className="st-portal small" data-brand-portal>{t("client.portal", { firm: tx(brand.name) })} · <span translate="no">{brand.domain}</span></p>
                 <p className="st-q" id="st-co-l">{t("client.company")}</p>
                 <div className="st-cos" role="group" aria-labelledby="st-co-l">
                   {COMPANIES.map((c) => (

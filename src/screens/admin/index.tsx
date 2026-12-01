@@ -21,6 +21,7 @@ import { matrixNow, type PermRole } from "@/lib/permissions";
 import { OrganisationTab } from "./Organisation";
 import { PermissionsTab } from "./Permissions";
 import { PackagesTab } from "./Packages";
+import { BrandingTab } from "./Branding";
 import { peopleNow, type Person } from "./org";
 import { roleText } from "./words";
 import "./style.css";
@@ -58,6 +59,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   const orgTab = () => <OrganisationTab people={people} decisions={decisions} matrix={matrix} put={put} words={words} />;
   const permTab = () => <PermissionsTab matrix={matrix} people={people} put={put} onViewAs={viewPerson} words={words} />;
   const pkgTab = () => <PackagesTab decisions={decisions} put={put} who={session?.who ?? null} money={words.money} day={day} />;
+  const brandTab = () => <BrandingTab decisions={decisions} put={put} who={session?.who ?? null} />; // White label (#113)
 
   // ---- Users ----
   const onEdit = (e: UserEdit) => {
@@ -289,7 +291,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   }
 
   const labels = t("tabs", { returnObjects: true }) as string[];
-  const steps = [usersTab, clientsTab, connTab, logTab, orgTab, permTab, pkgTab].map((render, i) => ({ label: labels[i], render }));
+  const steps = [usersTab, clientsTab, connTab, logTab, orgTab, permTab, pkgTab, brandTab].map((render, i) => ({ label: labels[i], render }));
   return <ModulePage title={t("title")} steps={steps} />;
 }
 

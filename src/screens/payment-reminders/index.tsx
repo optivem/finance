@@ -16,8 +16,9 @@ import { StackTable } from "@/module-template/StackTable";
 import { ConfidenceChip, ConfidenceMeter } from "@/module-template/confidence";
 import { ResponsibleAiNote } from "@/module-template/ResponsibleAiNote";
 import { api } from "@/lib/api";
-import type { ClientViewDto, ReminderDto } from "@/lib/contracts";
+import type { AdminDto, ClientViewDto, ReminderDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
+import { brandOf, brandStyle } from "@/lib/brand";
 import {
   COLLECT_14D, DEFAULT_STAGE_DAYS, EUR_RSD, SKIP_REASONS, STAGES, USER,
   type Customer, type CustomerId, type SkipReason, type Stage, type StageDays,
@@ -34,8 +35,10 @@ const NS = "payment-reminders"; // i18n namespace (the same literal is passed to
 const BAR: Record<Bucket, string> = { notDue: "b-auto", d1: "b-ai", d16: "pr-warn", d31: "pr-warn", d61: "b-bad" };
 const TONE: Partial<Record<Status, string>> = { sent: "approved", skipped: "warn", paused: "warn", plan: "warn", dispute: "rejected", pending: "prog" };
 
-function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
+function Tracker({ dto, cv, adm }: { dto: ReminderDto; cv: ClientViewDto; adm: AdminDto }) {
   bindData(dto.data);
+  // The firm's own brand (#113) on the email previews: sender name, address on the custom domain and signature.
+  const brand = brandOf(adm.state?.decisions as Record<string, unknown> | undefined);
   const { t } = useTranslation("payment-reminders");
   const { locale, tx } = useTx();
   const store = useDecisionStore<Dec, LogRow, Extra>({ saved: dto.state, save: api.paymentReminders.save }, { stages: DEFAULT_STAGE_DAYS });
@@ -218,7 +221,7 @@ function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
         )}
         <div className="ai-list">
           {run.map((r, n) => {
-            const mail = reminderMail(r);
+            const mail = reminderMail(r, brand);
             const paused = r.status === "paused";
             return (
               <article key={r.inv.id} className={`ai pr-card ${r.status === "sent" ? "approved" : ""} ${r.inv.note ? "flag" : ""}`} data-inv={r.inv.id}>
@@ -260,13 +263,15 @@ function Tracker({ dto, cv }: { dto: ReminderDto; cv: ClientViewDto }) {
                     </div>
                   </div>
                 )}
-                <details className="pr-mail" open={n === 0}>
+                <details className="pr-mail pr-branded" open={n === 0} style={brandStyle(brand)}>
                   <summary>{t("previewTitle", { lang: t(`langName.${mail.lang}`) })}</summary>
                   <dl className="pr-mail-head">
+                    <dt>{t("from")}</dt><dd data-mail-from><b translate="no">{mail.fromName}</b> <span className="mono">&lt;{mail.fromAddress}&gt;</span></dd>
                     <dt>{t("to")}</dt><dd className="mono">{mail.to}</dd>
                     <dt>{t("subject")}</dt><dd><b>{mail.subject}</b></dd>
                   </dl>
                   <div className="pr-mail-body" lang={mail.lang === "sr" ? "sr-Cyrl" : mail.lang}>{mail.body}</div>
+                  <p className="pr-mail-sig" data-mail-signature><span className="pr-mail-mono" aria-hidden="true">{mail.monogram}</span><span translate="no">{mail.signature}</span></p>
                 </details>
               </article>
             );
@@ -379,6 +384,6 @@ function Actions({ back, extra }: { back: number; extra: React.ReactNode }) {
 }
 
 export default function PaymentReminders() {
-  const load = () => Promise.all([api.paymentReminders.get(), api.clientView.get()]);
-  return moduleRoutes("payment-reminders", <ApiScreen load={load}>{([dto, cv]) => <Tracker dto={dto} cv={cv} />}</ApiScreen>);
+  const load = () => Promise.all([api.paymentReminders.get(), api.clientView.get(), api.admin.get()]);
+  return moduleRoutes("payment-reminders", <ApiScreen load={load}>{([dto, cv, adm]) => <Tracker dto={dto} cv={cv} adm={adm} />}</ApiScreen>);
 }
