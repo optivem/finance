@@ -12,6 +12,7 @@ import { brandOf, brandStyle } from "@/lib/brand";
 import { DemoNotice } from "@/shell/DemoNotice";
 import { TourButton } from "@/shell/Tour";
 import { useWhoText } from "@/shell/SessionChip";
+import { Intro } from "./Intro";
 import "./style.css";
 
 type Card = "firm" | "client" | "admin";
@@ -65,6 +66,7 @@ export function StartScreen() {
             {t("current", { who: whoText(now) })} <button type="button" className="st-cont" onClick={() => nav(landingOf(now))}>{t("continue")}</button>
           </p>
         )}
+        <Intro onTry={() => { setOpen("firm"); requestAnimationFrame(() => document.querySelector(".st-cards")?.scrollIntoView({ block: "start" })); }} />
         <div className="st-cards">
           <section className={`st-card${open === "firm" ? " on" : ""}`} aria-label={t("firm.title")}>
             {head("firm", t("firm.title"), t("firm.sub", { firm: tx(brand.name) }), brand.monogram)}

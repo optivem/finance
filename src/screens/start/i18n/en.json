@@ -41,5 +41,65 @@
     "admin": "users, clients, connections, audit log"
   },
   "areas_one": "Access to {{count}} of {{total}} areas",
-  "areas_other": "Access to {{count}} of {{total}} areas"
+  "areas_other": "Access to {{count}} of {{total}} areas",
+  "intro": {
+    "label": "Intro: an accountant's month-end in 40 seconds",
+    "watch": "Watch the 40-second intro",
+    "watchHint": "An accountant's month-end, before and after",
+    "pause": "Pause",
+    "play": "Play",
+    "skip": "Skip intro",
+    "replay": "Replay",
+    "hide": "Hide intro",
+    "try": "Try it yourself",
+    "of": "Scene {{n}} of {{total}}",
+    "s1": {
+      "kicker": "Month-end",
+      "title": "{{count}} clients, one deadline",
+      "invoices": "{{n}} invoices, on paper and from SEF",
+      "bank": "{{n}} bank statement lines",
+      "docs": "Receipts, contracts and payslips",
+      "deadline": "VAT (POPDV) is due on the 15th:",
+      "left": "3 days left",
+      "caption": "Today all of it is read, typed in and checked by hand."
+    },
+    "s2": {
+      "kicker": "Overnight",
+      "title": "The AI reads and checks everything",
+      "sorted": "Document sorted",
+      "invoice": "Invoice checked",
+      "bank": "Bank line matched",
+      "vat": "VAT rate unclear",
+      "conf": "Confidence",
+      "caption": "Every result comes with a confidence; the unclear ones become exceptions."
+    },
+    "s3": {
+      "kicker": "In the morning",
+      "title": "You review only the exceptions",
+      "issue": "Accommodation invoice: VAT 10% or 20%?",
+      "suggest": "Suggestion: 10% · confidence 62%",
+      "approve": "Approve",
+      "keep": "Keep as finding",
+      "log": "{{who}} approved · logged at {{time}}",
+      "caption": "Approve the suggestion or keep it as a finding. Every decision goes into the audit log."
+    },
+    "s4": {
+      "kicker": "Sign-off",
+      "title": "The VAT draft and statements are ready",
+      "popdv": "POPDV draft: output and input VAT",
+      "pppdv": "PP PDV return draft",
+      "fs": "Balance sheet and income statement",
+      "stamp": "Ready for sign-off",
+      "who": "for {{who}}, reviewer",
+      "caption": "A person signs off; nothing is filed without one."
+    },
+    "s5": {
+      "kicker": "This month",
+      "title": "Time saved",
+      "hours": "{{n}} h",
+      "saved": "saved this month",
+      "from": "Routine work: from {{today}} h down to {{with}} h.",
+      "caption": "An estimate from the Time saved calculator for a firm with {{count}} clients."
+    }
+  }
 }

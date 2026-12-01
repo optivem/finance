@@ -1,0 +1,121 @@
+/* Animated intro (#140): a card above the sign-in. Tokens only. Default styles are each element's final state;
+   the keyframes only bring it in, so with reduced motion (no animation) every scene shows complete. */
+.in { margin: 0 0 14px; background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--t-radius-card); min-width: 0; }
+.in-btn { font: inherit; min-height: 44px; padding: 6px 14px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: transparent; color: var(--t-ink); cursor: pointer; white-space: nowrap; }
+.in-btn:hover, .in-btn:focus-visible { border-color: var(--t-primary); color: var(--t-primary); }
+
+/* Closed: one compact line that replays the intro. */
+.in-closed { border-style: dashed; }
+.in-watch { font: inherit; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 14px; border: 0; background: transparent; color: var(--t-ink); text-align: left; cursor: pointer; border-radius: var(--t-radius-card); }
+.in-watch:hover, .in-watch:focus-visible { background: var(--t-primary-subtle); }
+.in-watch-ico { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--t-primary); color: var(--t-on-primary); font-size: 13px; }
+.in-watch-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.in-watch-txt small { color: var(--t-muted); font-size: 13px; overflow-wrap: anywhere; }
+
+/* Playing. */
+.in-anim { padding: 12px 14px 8px; }
+.in-prog { display: flex; gap: 4px; margin-bottom: 10px; }
+.in-seg { flex: 1 1 0; height: 4px; border-radius: 2px; background: var(--t-border); }
+.in-seg > span { display: block; height: 100%; border-radius: 2px; background: var(--t-primary); transition: width 0.1s linear; }
+/* All scenes share one grid cell, so the card is as tall as the tallest scene and never jumps. */
+.in-stage { display: grid; }
+.in-scene { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.in-scene.on { visibility: visible; }
+.in-ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--t-border); }
+.in-of { margin: 0 auto 0 0; }
+
+/* Reduced motion: the five scenes as static cards. */
+.in-still { padding: 12px 14px 14px; }
+.in-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; }
+.in-h { margin: 0; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.in-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.in-card { min-width: 0; padding: 10px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); }
+@media (max-width: 640px) {
+  .in-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .in-card { flex: 0 0 86%; scroll-snap-align: start; }
+}
+
+/* One scene. */
+.in-sc { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.in-head { min-width: 0; }
+.in-kick { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--t-primary); }
+.in-n { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--t-primary-subtle); font-size: 11px; }
+.in-title { margin: 2px 0 0; font-size: 19px; line-height: 1.25; color: var(--t-ink); overflow-wrap: anywhere; hyphens: auto; }
+.in-cap { margin: 0; font-size: 14px; color: var(--t-muted); overflow-wrap: anywhere; hyphens: auto; }
+.in-vis { margin: 0; min-width: 0; }
+.in-ico { flex: none; width: 20px; height: 20px; }
+.in-sc p { margin: 0; overflow-wrap: anywhere; }
+.in-sc ul { list-style: none; margin: 0; padding: 0; }
+.in-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--t-success-bg); color: var(--t-success); }
+
+/* 1: the pile and the deadline. */
+.in-pile { display: grid; gap: 6px; }
+.in-pile li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-bg); color: var(--t-ink-2); min-width: 0; overflow-wrap: anywhere; }
+.in-due { display: flex; align-items: center; gap: 8px; margin-top: 8px !important; padding: 6px 10px; border-radius: var(--t-radius-btn); background: var(--t-warn-bg); color: var(--t-warn); }
+.in-left { font-weight: 600; }
+
+/* 2: overnight results with a confidence each. */
+.in-rows { display: grid; gap: 4px; }
+.in-rows li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--t-border); min-width: 0; }
+.in-row-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.in-row-t small { color: var(--t-muted); font-size: 13px; }
+.in-conf { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--t-success); }
+.in-rows li.low .in-mark { background: var(--t-warn-bg); color: var(--t-warn); }
+.in-rows li.low .in-conf { color: var(--t-warn); }
+
+/* 3: one exception, the decision, the log line. */
+.in-exc { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--t-warn); border-radius: var(--t-radius-btn); background: var(--t-bg); }
+.in-exc-t { display: flex; flex-direction: column; }
+.in-exc-s { color: var(--t-muted); }
+.in-fake { display: flex; flex-wrap: wrap; gap: 6px; }
+.in-ok, .in-keep { display: inline-block; padding: 4px 10px; border-radius: var(--t-radius-btn); border: 1px solid var(--t-border); font-size: 14px; }
+.in-ok { background: var(--t-primary); border-color: var(--t-primary); color: var(--t-on-primary); font-weight: 600; }
+.in-keep { color: var(--t-ink-2); }
+.in-log { display: flex; align-items: center; gap: 6px; color: var(--t-success); font-weight: 600; }
+
+/* 4: ready for sign-off. */
+.in-ready { display: grid; gap: 10px; }
+.in-list { display: grid; gap: 6px; }
+.in-list li { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.in-stamp { justify-self: start; display: flex; flex-direction: column; padding: 6px 12px; border: 2px solid var(--t-success); border-radius: var(--t-radius-btn); color: var(--t-success); transform: rotate(-2deg); max-width: 100%; }
+.in-stamp strong { text-transform: uppercase; letter-spacing: 0.03em; }
+.in-stamp small { color: var(--t-ink-2); }
+
+/* 5: time saved, then the way in. */
+.in-saved { display: grid; gap: 8px; }
+.in-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.in-big strong { font-size: 34px; line-height: 1.1; color: var(--t-success); }
+.in-bars { display: grid; gap: 4px; }
+.in-bars span { display: block; height: 10px; border-radius: 5px; }
+.in-bar-today { width: 100%; background: var(--t-neutral-bg); border: 1px solid var(--t-border); }
+.in-bar-with { width: var(--w); background: var(--t-primary); }
+.in-try { font: inherit; justify-self: start; min-height: 44px; padding: 8px 18px; border: 0; border-radius: var(--t-radius-btn); background: var(--t-cta); color: var(--t-on-cta); font-weight: 700; cursor: pointer; max-width: 100%; }
+.in-try:hover, .in-try:focus-visible { background: var(--t-cta-hover); }
+
+/* Motion: only in the playing card, only without reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .in-scene.on .in-head { animation: in-up 0.5s ease-out both; }
+  .in-scene.on .in-cap { animation: in-fade 0.6s ease-out 3.2s both; }
+  .in-scene.on .in-pile li, .in-scene.on .in-rows li, .in-scene.on .in-list li { animation: in-drop 0.5s ease-out var(--d, 0s) both; }
+  .in-scene.on .in-due { animation: in-fade 0.5s ease-out 2.1s both, in-pulse 1.2s ease-in-out 2.6s 3; }
+  .in-scene.on .in-hand { transform-origin: 12px 12px; animation: in-spin 2s linear infinite; }
+  .in-scene.on .in-rows li .in-mark, .in-scene.on .in-list li .in-mark { animation: in-pop 0.35s ease-out calc(var(--d, 0s) + 0.4s) both; }
+  .in-scene.on .in-rows li .in-conf { animation: in-fade 0.4s ease-out calc(var(--d, 0s) + 0.5s) both; }
+  .in-scene.on .in-exc { animation: in-up 0.5s ease-out 0.4s both; }
+  .in-scene.on .in-ok { animation: in-press 0.5s ease-in-out 2.2s both; }
+  .in-scene.on .in-log { animation: in-fade 0.5s ease-out 2.8s both; }
+  .in-scene.on .in-stamp { animation: in-stamp 0.45s cubic-bezier(.3, 1.6, .6, 1) 3s both; }
+  .in-scene.on .in-big { animation: in-up 0.6s ease-out 0.4s both; }
+  .in-scene.on .in-bar-with { animation: in-shrink 1.6s ease-in-out 1s both; }
+  .in-scene.on .in-try { animation: in-fade 0.5s ease-out 2.4s both; }
+  .in-anim.paused * { animation-play-state: paused !important; }
+}
+@keyframes in-up { from { opacity: 0; transform: translateY(8px); } }
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes in-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes in-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes in-pulse { 50% { box-shadow: 0 0 0 4px var(--t-warn-bg); } }
+@keyframes in-spin { to { transform: rotate(360deg); } }
+@keyframes in-press { 0% { opacity: 0.5; } 60% { transform: scale(0.92); } 100% { opacity: 1; transform: none; } }
+@keyframes in-stamp { from { opacity: 0; transform: rotate(-2deg) scale(1.8); } }
+@keyframes in-shrink { from { width: 100%; } }

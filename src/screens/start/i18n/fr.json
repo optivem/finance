@@ -41,5 +41,65 @@
     "admin": "utilisateurs, clients, connexions, journal"
   },
   "areas_one": "Accès à {{count}} domaine sur {{total}}",
-  "areas_other": "Accès à {{count}} domaines sur {{total}}"
+  "areas_other": "Accès à {{count}} domaines sur {{total}}",
+  "intro": {
+    "label": "Intro : la clôture mensuelle d'une comptable en 40 secondes",
+    "watch": "Voir l'intro de 40 secondes",
+    "watchHint": "La clôture mensuelle d'une comptable, avant et après",
+    "pause": "Pause",
+    "play": "Lecture",
+    "skip": "Passer l'intro",
+    "replay": "Revoir",
+    "hide": "Masquer l'intro",
+    "try": "Essayez vous-même",
+    "of": "Scène {{n}} sur {{total}}",
+    "s1": {
+      "kicker": "Fin de mois",
+      "title": "{{count}} clients, une échéance",
+      "invoices": "{{n}} factures, papier et SEF",
+      "bank": "{{n}} lignes de relevés bancaires",
+      "docs": "Reçus, contrats et fiches de paie",
+      "deadline": "La TVA (POPDV) est due le 15 :",
+      "left": "plus que 3 jours",
+      "caption": "Aujourd'hui, tout est lu, saisi et vérifié à la main."
+    },
+    "s2": {
+      "kicker": "Pendant la nuit",
+      "title": "L'IA lit et vérifie tout",
+      "sorted": "Document classé",
+      "invoice": "Facture vérifiée",
+      "bank": "Ligne bancaire rapprochée",
+      "vat": "Taux de TVA incertain",
+      "conf": "Confiance",
+      "caption": "Chaque résultat a un niveau de confiance ; les cas incertains deviennent des exceptions."
+    },
+    "s3": {
+      "kicker": "Le matin",
+      "title": "Vous ne traitez que les exceptions",
+      "issue": "Facture d'hébergement : TVA à 10 % ou 20 % ?",
+      "suggest": "Suggestion : 10 % · confiance 62 %",
+      "approve": "Approuver",
+      "keep": "Garder comme constat",
+      "log": "{{who}} a approuvé · journalisé à {{time}}",
+      "caption": "Approuvez la suggestion ou gardez-la comme constat. Chaque décision va dans le journal d'audit."
+    },
+    "s4": {
+      "kicker": "Validation",
+      "title": "Le brouillon de TVA et les états financiers sont prêts",
+      "popdv": "Brouillon POPDV : TVA collectée et déductible",
+      "pppdv": "Brouillon de la déclaration PP PDV",
+      "fs": "Bilan et compte de résultat",
+      "stamp": "Prêt à valider",
+      "who": "pour {{who}}, réviseur",
+      "caption": "Une personne valide ; rien n'est déposé sans elle."
+    },
+    "s5": {
+      "kicker": "Ce mois-ci",
+      "title": "Temps gagné",
+      "hours": "{{n}} h",
+      "saved": "gagnées ce mois-ci",
+      "from": "Travail de routine : de {{today}} h à {{with}} h.",
+      "caption": "Une estimation du calculateur de temps gagné pour un cabinet de {{count}} clients."
+    }
+  }
 }

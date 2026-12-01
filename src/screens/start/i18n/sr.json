@@ -42,5 +42,65 @@
   },
   "areas_one": "Pristup u {{count}} od {{total}} oblasti",
   "areas_few": "Pristup u {{count}} od {{total}} oblasti",
-  "areas_other": "Pristup u {{count}} od {{total}} oblasti"
+  "areas_other": "Pristup u {{count}} od {{total}} oblasti",
+  "intro": {
+    "label": "Uvod: kraj meseca jedne knjigovođe za 40 sekundi",
+    "watch": "Pogledajte uvod od 40 sekundi",
+    "watchHint": "Kraj meseca jedne knjigovođe, pre i posle",
+    "pause": "Pauza",
+    "play": "Pusti",
+    "skip": "Preskoči uvod",
+    "replay": "Pusti ponovo",
+    "hide": "Sakrij uvod",
+    "try": "Isprobajte sami",
+    "of": "Scena {{n}} od {{total}}",
+    "s1": {
+      "kicker": "Kraj meseca",
+      "title": "{{count}} klijenata, jedan rok",
+      "invoices": "{{n}} faktura, papirnih i iz SEF-a",
+      "bank": "{{n}} stavki izvoda",
+      "docs": "Računi, ugovori i platni listići",
+      "deadline": "PDV (POPDV) dospeva 15. u mesecu:",
+      "left": "još 3 dana",
+      "caption": "Danas se sve to ručno čita, unosi i proverava."
+    },
+    "s2": {
+      "kicker": "Preko noći",
+      "title": "Veštačka inteligencija čita i proverava sve",
+      "sorted": "Dokument razvrstan",
+      "invoice": "Faktura proverena",
+      "bank": "Stavka izvoda uparena",
+      "vat": "Stopa PDV-a nejasna",
+      "conf": "Pouzdanost",
+      "caption": "Svaki rezultat ima pouzdanost; nejasni postaju izuzeci."
+    },
+    "s3": {
+      "kicker": "Ujutru",
+      "title": "Pregledate samo izuzetke",
+      "issue": "Račun za smeštaj: PDV 10% ili 20%?",
+      "suggest": "Predlog: 10% · pouzdanost 62%",
+      "approve": "Odobri",
+      "keep": "Zadrži kao nalaz",
+      "log": "{{who}} je odobrila · zabeleženo u {{time}}",
+      "caption": "Odobrite predlog ili ga zadržite kao nalaz. Svaka odluka ulazi u dnevnik."
+    },
+    "s4": {
+      "kicker": "Odobrenje",
+      "title": "Nacrt PDV-a i izveštaji su spremni",
+      "popdv": "Nacrt POPDV-a: izlazni i ulazni PDV",
+      "pppdv": "Nacrt prijave PP PDV",
+      "fs": "Bilans stanja i bilans uspeha",
+      "stamp": "Spremno za odobrenje",
+      "who": "za: {{who}}, kontrolor",
+      "caption": "Odobrava čovek; ništa se ne predaje bez njega."
+    },
+    "s5": {
+      "kicker": "Ovog meseca",
+      "title": "Ušteđeno vreme",
+      "hours": "{{n}} h",
+      "saved": "ušteđeno ovog meseca",
+      "from": "Rutinski posao: sa {{today}} h na {{with}} h.",
+      "caption": "Procena iz kalkulatora ušteđenog vremena za agenciju sa {{count}} klijenata."
+    }
+  }
 }

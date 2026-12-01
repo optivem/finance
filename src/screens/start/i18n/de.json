@@ -41,5 +41,65 @@
     "admin": "Nutzer, Mandanten, Schnittstellen, Protokoll"
   },
   "areas_one": "Zugriff auf {{count}} von {{total}} Bereichen",
-  "areas_other": "Zugriff auf {{count}} von {{total}} Bereichen"
+  "areas_other": "Zugriff auf {{count}} von {{total}} Bereichen",
+  "intro": {
+    "label": "Intro: der Monatsabschluss einer Buchhalterin in 40 Sekunden",
+    "watch": "Das 40-Sekunden-Intro ansehen",
+    "watchHint": "Der Monatsabschluss einer Buchhalterin, vorher und nachher",
+    "pause": "Pause",
+    "play": "Abspielen",
+    "skip": "Intro überspringen",
+    "replay": "Noch einmal",
+    "hide": "Intro ausblenden",
+    "try": "Selbst ausprobieren",
+    "of": "Szene {{n}} von {{total}}",
+    "s1": {
+      "kicker": "Monatsende",
+      "title": "{{count}} Mandanten, eine Frist",
+      "invoices": "{{n}} Rechnungen, auf Papier und aus SEF",
+      "bank": "{{n}} Kontoauszugszeilen",
+      "docs": "Belege, Verträge und Lohnabrechnungen",
+      "deadline": "Die Umsatzsteuer (POPDV) ist am 15. fällig:",
+      "left": "noch 3 Tage",
+      "caption": "Heute wird all das von Hand gelesen, erfasst und geprüft."
+    },
+    "s2": {
+      "kicker": "Über Nacht",
+      "title": "Die KI liest und prüft alles",
+      "sorted": "Beleg zugeordnet",
+      "invoice": "Rechnung geprüft",
+      "bank": "Bankzeile abgeglichen",
+      "vat": "Steuersatz unklar",
+      "conf": "Konfidenz",
+      "caption": "Jedes Ergebnis hat eine Konfidenz; die unklaren werden zu Ausnahmen."
+    },
+    "s3": {
+      "kicker": "Am Morgen",
+      "title": "Sie prüfen nur die Ausnahmen",
+      "issue": "Hotelrechnung: Umsatzsteuer 10 % oder 20 %?",
+      "suggest": "Vorschlag: 10 % · Konfidenz 62 %",
+      "approve": "Freigeben",
+      "keep": "Als Feststellung behalten",
+      "log": "{{who}} hat freigegeben · protokolliert um {{time}}",
+      "caption": "Den Vorschlag freigeben oder als Feststellung behalten. Jede Entscheidung landet im Prüfprotokoll."
+    },
+    "s4": {
+      "kicker": "Freigabe",
+      "title": "Umsatzsteuer-Entwurf und Abschluss sind fertig",
+      "popdv": "POPDV-Entwurf: Umsatz- und Vorsteuer",
+      "pppdv": "Entwurf der PP-PDV-Erklärung",
+      "fs": "Bilanz und Gewinn- und Verlustrechnung",
+      "stamp": "Bereit zur Freigabe",
+      "who": "für {{who}}, Prüfer",
+      "caption": "Ein Mensch gibt frei; ohne ihn wird nichts eingereicht."
+    },
+    "s5": {
+      "kicker": "Diesen Monat",
+      "title": "Gesparte Zeit",
+      "hours": "{{n}} Std.",
+      "saved": "diesen Monat gespart",
+      "from": "Routinearbeit: von {{today}} Std. auf {{with}} Std.",
+      "caption": "Eine Schätzung aus dem Zeitersparnis-Rechner für eine Kanzlei mit {{count}} Mandanten."
+    }
+  }
 }
