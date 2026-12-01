@@ -9,6 +9,11 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Every route runs in every language, so the suite is split into 4 parallel shards to stay well under the timeout.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     # Official image ships Chromium, so no browser download. Keep the tag in sync with @playwright/test.
     container: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
@@ -19,7 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: npm run test:smoke
+      - run: npm run test:smoke -- --shard=${{ matrix.shard }}/4
         env:
           SITE_DIR: dist
           HOME: /root
