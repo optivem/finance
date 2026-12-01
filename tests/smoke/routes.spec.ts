@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect, chromium, devices } from '@playwright/test';
 
 const BASE = `http://localhost:${process.env.SMOKE_PORT || 4173}`;
@@ -50,7 +51,8 @@ const VIEWS = {
   mobile: [{ ...strip(pixel), viewport: { width: 360, height: 800 } }, strip(pixelLand)],
 };
 const themes = ['light', 'dark'] as const;
-const langs = ['en', 'sr'] as const;
+// Same list the language switch offers (src/i18n/index.ts), read as text because importing that module needs Vite and React.
+const langs = [...readFileSync('src/i18n/index.ts', 'utf8').match(/LANGS: Lang\[\] = \[([^\]]+)\]/)![1].matchAll(/"(\w+)"/g)].map((m) => m[1]);
 
 for (const route of routes) {
   test(`smoke ${route}`, async ({ browser }, info) => {
