@@ -200,6 +200,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
     const b = BLOCKERS.find((x) => x.id === e.id)!;
     return {
       key: `${n}-${e.id}`,
+      recordId: e.id,
       time: formatTime(e.at, locale, true),
       action: e.action,
       actionLabel: t(`logAct.${e.action}`),
@@ -250,7 +251,7 @@ function Tracker({ dto }: { dto: CloseDto }) {
         ]} />
         <SuggestionQueue
           items={suggestions()} decisions={dec} rejectReasons={rejectReasons} lowBelow={AI_LOW} lowFlag={t("lowFlag")} empty={t("noBlockers")}
-          onConfirm={(id) => change(id, "confirmed")} onReject={(id, r) => change(id, "rejected", r)} onUndo={(id) => change(id, "undone")}
+          onConfirm={(id) => change(id, "confirmed")} onReject={(id, r) => change(id, "rejected", r)} onUndo={(id) => change(id, "undone")} history={logRows()}
         />
         {auditLog()}
         <StepActions />

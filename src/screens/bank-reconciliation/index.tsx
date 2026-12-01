@@ -6,6 +6,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { BalanceStrip, MatchRow, MatchTabs } from "@/module-template/MatchRow";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
@@ -220,11 +221,24 @@ function Tracker({ dto }: { dto: BankDto }) {
     );
   };
 
+  // Audit rows (#133: `recordId` feeds each match row's History disclosure).
+  const auditRows = () => log.map((e, n): AuditRow => {
+    if (e.kind !== "decision") return sysRow(e, lang, String(n));
+    const a = items.find((x) => x.id === e.id)!;
+    return {
+      key: String(n), recordId: e.id, time: formatTime(e.at, locale, true),
+      action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
+      title: t(`data.ai.${textKey(a.id)}.kind`), subject: `${tx(a.payer)}, ${money(a.amount)} RSD`, by: t("auditUser"),
+      change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
+    };
+  });
+
   // ---- Step 3: AI suggestions + review ----
   const aiStep = ({ go }: StepNav) => {
     const A = (k: string) => t(`ai.${k}`);
     const pct = (n: number) => formatPct((n / AI_TEST.cases) * 100, locale, 1);
     const labels = { approve: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), approved: t("common:status.approved"), rejected: t("common:status.rejected") };
+    const history = auditRows();
     const addSample = () => Q.addSample((id, n) => ({ id, conf: 88, payer: "Papir Plus d.o.o.", amount: 18600, target: `2026-09${n}1 (18.600,00)` }));
     return (
       <>
@@ -302,6 +316,7 @@ function Tracker({ dto }: { dto: BankDto }) {
                         ) : <p>{t("postNone")}</p>}
                       </div>
                     )}
+                    <RecordHistory rows={history} id={a.id} />
                   </MatchRow>
                 );
               })}
@@ -353,16 +368,7 @@ function Tracker({ dto }: { dto: BankDto }) {
         </div>
       );
     };
-    const rowsLog = log.map((e, n): AuditRow => {
-      if (e.kind !== "decision") return sysRow(e, lang, String(n));
-      const a = items.find((x) => x.id === e.id)!;
-      return {
-        key: String(n), time: formatTime(e.at, locale, true),
-        action: e.action, actionLabel: t(`auditAct.${e.action}`), tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
-        title: t(`data.ai.${textKey(a.id)}.kind`), subject: `${tx(a.payer)}, ${money(a.amount)} RSD`, by: t("auditUser"),
-        change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
-      };
-    });
+    const rowsLog = auditRows();
     return (
       <>
         <StepHeading title={t("s5Title")} lead={t("s5Lead")} actions={<>{exportBtn()}{exportLogBtn()}</>} />

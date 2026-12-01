@@ -90,6 +90,17 @@ td.mono { white-space: nowrap; }
 .audit { list-style: none; margin: 0; padding: 0; max-height: 340px; overflow-y: auto; }
 .audit li { padding: 8px 0; border-bottom: 1px solid var(--t-border); font-size: 14px; overflow-wrap: anywhere; }
 .audit li:last-child { border-bottom: 0; }
+.audit li.aud-off { display: none; }
+/* AuditLog filters (#133): User / Action selects and "Showing x of y"; wrap on phones. */
+.aud-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 0 0 10px; }
+.aud-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; flex: 1 1 160px; max-width: 260px; min-width: 0; }
+.aud-filters select { font: inherit; font-weight: 400; min-height: 44px; padding: 8px 12px; border: 1px solid var(--t-border); border-radius: var(--t-radius-btn); background: var(--t-surface); color: var(--t-ink); max-width: 100%; min-width: 0; }
+.aud-filters [role="status"] { flex: 1 1 100%; }
+/* RecordHistory (#133): "History (n)" disclosure on a queue row. */
+.rec-hist { margin: 6px 0 0; min-width: 0; }
+.rec-hist > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--t-primary); font-size: 14px; font-weight: 600; width: fit-content; }
+.rec-hist .audit { max-height: 220px; }
+@media print { .audit li.aud-off { display: list-item; } .rec-hist { display: none; } }
 
 .actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
 .actions button { border: 1px solid var(--t-primary); background: var(--t-surface); color: var(--t-primary); padding: 10px 18px; min-height: 44px; border-radius: var(--t-radius-btn); }

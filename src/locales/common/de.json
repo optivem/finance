@@ -124,7 +124,12 @@
     "clearSelection": "Auswahl aufheben",
     "total": "Summe",
     "decided": "{{confirmed}} bestätigt, {{rejected}} abgelehnt",
-    "nothingHere": "In dieser Ansicht gibt es keine Einträge."
+    "nothingHere": "In dieser Ansicht gibt es keine Einträge.",
+    "history": "Verlauf ({{n}})",
+    "auditUser": "Benutzer",
+    "auditAction": "Aktion",
+    "auditAll": "Alle",
+    "auditShowing": "{{x}} von {{y}} angezeigt"
   },
   "insight": {
     "ai": "KI-Entwurf",

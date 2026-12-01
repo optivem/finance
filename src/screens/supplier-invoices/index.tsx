@@ -7,6 +7,7 @@ import { clientById, CLIENTS } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useQueueDecisions } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { DataAsOf } from "@/module-template/DataAsOf";
@@ -284,6 +285,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     };
     const labels = { approve: t("common:actions.approve"), reject: t("common:template.reject"), undo: t("common:template.undo"), approved: t("common:status.approved"), rejected: t("common:status.rejected") };
     const ch = { sef: t("cols.sef"), email: t("cols.email"), scan: t("cols.scan") };
+    const history = auditRows();
     return (
       <>
         <StepHeading title={t("s4Title")} lead={t("s4Lead")} actions={<>{exportBtn("exceptions", queueCsv)}<RoleSelect role={role} /></>} />
@@ -311,6 +313,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
                     <div className="ai-line"><strong>{cname(a.client)}</strong> · {tx(a.supplier)} · <span className="mono">{a.invoice}</span> · {money2(a)}</div>
                     <p className="ai-sug"><b>{t("suggestion")}:</b> {t(`${k}.suggestion`, nums)}</p>
                     <p>{t(`${k}.reason`, nums)}</p>
+                    <RecordHistory rows={history} id={a.id} />
                   </div>
                   <div className="ai-side">
                     <ConfidenceChip value={a.conf} />
@@ -343,6 +346,17 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
   };
   const reasonText = (why: "role" | "limit") => reasonOf(role, why, lang);
 
+  // Audit rows (#133: `recordId` feeds each queue row's History disclosure).
+  const auditRows = () => log.map((e, n): AuditRow => {
+    if (e.kind !== "decision") return sysRow(e, lang, String(n));
+    const a = items.find((x) => x.id === e.id)!;
+    return {
+      key: String(n), recordId: e.id, time: fmt.date(e.at, { year: false, time: true }), action: e.action, actionLabel: t(e.action),
+      tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
+      title: cname(a.client), subject: a.invoice, by: tx(USER), change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
+    };
+  });
+
   // ---- Step 4: result ----
   const result = () => {
     const manualMin = ALL * 6;
@@ -356,15 +370,7 @@ function Tracker({ dto }: { dto: InvoiceDto }) {
     /** A value of the impact series: hours as a duration, the rest are percentages. */
     const num = (v: number, unit: string, d: number) => (unit === "%" ? fmt.pct(v, d) : fmt.duration(v * 60));
     const caught = items.filter((a) => a.flag);
-    const rows = log.map((e, n): AuditRow => {
-      if (e.kind !== "decision") return sysRow(e, lang, String(n));
-      const a = items.find((x) => x.id === e.id)!;
-      return {
-        key: String(n), time: fmt.date(e.at, { year: false, time: true }), action: e.action, actionLabel: t(e.action),
-        tone: e.action === "undone" ? "" : e.action === "approved" ? "approved" : "rejected",
-        title: cname(a.client), subject: a.invoice, by: tx(USER), change: changeText(e.before, e.after, lang), badge: e.bulk ? q(lang, "bulk") : undefined,
-      };
-    });
+    const rows = auditRows();
     return (
       <>
         <StepHeading title={t("s5Title")} lead={t("s5Lead")} actions={<>

@@ -124,7 +124,12 @@
     "clearSelection": "Effacer la sélection",
     "total": "Total",
     "decided": "{{confirmed}} confirmé(s), {{rejected}} rejeté(s)",
-    "nothingHere": "Rien dans cette vue."
+    "nothingHere": "Rien dans cette vue.",
+    "history": "Historique ({{n}})",
+    "auditUser": "Utilisateur",
+    "auditAction": "Action",
+    "auditAll": "Tous",
+    "auditShowing": "{{x}} sur {{y}} affichés"
   },
   "insight": {
     "ai": "Rédigé par l’IA",

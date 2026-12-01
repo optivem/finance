@@ -7,6 +7,7 @@ import { useTx } from "@/i18n/useTx";
 import { Button } from "@/components/ui/button";
 import { ApiScreen } from "@/components/ApiScreen";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -340,6 +341,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             ) : <Button variant="link" data-undo={e.id} onClick={() => undo(e)}>{t("common:template.undo")}</Button>}
           </div>
         )}
+        <RecordHistory rows={auditRows()} id={e.id} />
       </article>
     );
   };
@@ -474,6 +476,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
             <div className="ai-btns ep-btns"><Button className={pageAction(false)} data-export-again={e.id} onClick={() => downloadCsv(d.doc ?? `${e.id}.csv`, buildCsv(fileRows(e)))}>{t("exportAgain")}</Button></div>
           </>
         )}
+        <RecordHistory rows={auditRows()} id={e.id} />
       </article>
     );
   };
@@ -558,6 +561,7 @@ function ErpPosting({ dto }: { dto: ErpDto }) {
     const e = D.ENTRIES.find((x) => x.id === r.id);
     return {
       key: String(n),
+      recordId: r.id,
       time: formatTime(r.at, locale, true),
       action: r.action,
       actionLabel: t(`audit.${r.action}`),

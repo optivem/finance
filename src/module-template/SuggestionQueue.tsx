@@ -7,6 +7,8 @@ import { EmptyState } from "./EmptyState";
 import { QueueTabs, inView, type QueueView } from "./QueueTabs";
 import { BulkConfirmBar, RowPick, SelectAll, useBulkSelection } from "./BulkSelection";
 import { emphasis } from "./DecisionButtons";
+import { RecordHistory } from "./RecordHistory";
+import type { AuditRow } from "./AuditLog";
 
 export interface Suggestion {
   id: string;
@@ -38,12 +40,14 @@ interface Props {
   onConfirmMany?: (ids: string[]) => void;
   /** Compact rows (one bordered list, no card per row) for long queues such as journal entry testing and expense checks. */
   compact?: boolean;
+  /** The screen's audit rows (with `recordId`): each row gets a "History (n)" disclosure with its own entries (#133). */
+  history?: AuditRow[];
 }
 
 /** AI suggestion queue (#79 item 2): compact rows with status tabs and counts, a checkbox per open row and "Confirm N selected"
  *  with a summary before it acts (`BulkSelection.tsx`, sticky at the bottom on phones). Each row shows reason and confidence; a person confirms, rejects (with a reason) or undoes.
  *  Low-confidence rows are flagged and never bulk-selectable: a person checks them one by one. */
-export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, lowFlag, empty, onConfirm, onReject, onUndo, bulkAction, bulkPreview, onConfirmMany, compact }: Props) {
+export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, lowFlag, empty, onConfirm, onReject, onUndo, bulkAction, bulkPreview, onConfirmMany, compact, history }: Props) {
   const { t } = useTranslation();
   const [rejecting, setRejecting] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
@@ -96,6 +100,7 @@ export function SuggestionQueue({ items, decisions, rejectReasons, lowBelow, low
                 {s.body}
                 {low && <p className="lowflag">{lowFlag}</p>}
                 <p className="impact small">{s.impact}</p>
+                <RecordHistory rows={history} id={s.id} />
               </div>
               <div className="ai-side">
                 <ConfidenceChip value={s.confidence} />

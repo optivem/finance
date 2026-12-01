@@ -124,7 +124,12 @@
     "clearSelection": "Poništi izbor",
     "total": "Ukupno",
     "decided": "potvrđeno: {{confirmed}}, odbijeno: {{rejected}}",
-    "nothingHere": "U ovom prikazu nema ničega."
+    "nothingHere": "U ovom prikazu nema ničega.",
+    "history": "Istorija ({{n}})",
+    "auditUser": "Korisnik",
+    "auditAction": "Radnja",
+    "auditAll": "Sve",
+    "auditShowing": "Prikazano {{x}} od {{y}}"
   },
   "insight": {
     "ai": "AI nacrt",
