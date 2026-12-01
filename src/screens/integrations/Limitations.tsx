@@ -8,6 +8,7 @@ import { SEF_BATCH } from "@/lib/connectors";
 import { Button } from "@/components/ui/button";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { LIMIT_CARDS } from "./data";
+import { fallbackRow } from "./logic";
 
 /**
  * "Limitations and fallbacks" (#100): one card per external system with what it cannot do and what the system does about it.
@@ -21,7 +22,7 @@ export function Limitations({ adm }: { adm: AdminDto }) {
   const [said, setSaid] = useState<{ id: string; text: string } | null>(null);
 
   const simulate = (id: string, key: string) => {
-    update((s) => ({ ...s, log: [{ at: new Date(), by: me, id: `fb:${key}`, action: "fallback", subject: key, detail: id }, ...s.log] }));
+    update((s) => ({ ...s, log: [fallbackRow(me, id, key), ...s.log] }));
     setSaid({ id, text: t("lim.logged") });
   };
 

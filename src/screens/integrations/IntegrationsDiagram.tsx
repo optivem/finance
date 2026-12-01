@@ -6,6 +6,7 @@ import { useTx } from "@/i18n/useTx";
 import { MODULES } from "@/registry/modules";
 import { ModuleLink } from "@/shell/ModuleLink";
 import { CONNECTORS, ENTITIES, EXAMPLES, EXTENSIONS, GROUPS, type SystemGroup } from "./data";
+import { diagramScreens } from "./logic";
 import "./style.css";
 
 const WIDE = "(min-width: 768px)";
@@ -67,7 +68,7 @@ export function IntegrationsDiagram({ onNavigate, idBase = "ig" }: { onNavigate?
   const common = useTranslation().t;
   const { tx } = useTx();
   const wide = useWide();
-  const screens = MODULES.filter((m) => m.slug !== "integrations");
+  const screens = diagramScreens(MODULES);
   return (
     <div className="ig">
       <div className="ig-grid" role="group" aria-label={t("diagramLabel")}>

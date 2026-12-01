@@ -23,6 +23,7 @@ import { api } from "@/lib/api";
 import type { BankDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import type { AiItem } from "./data";
+import { balance, fmtMinutes, textKey, timeSaved, toggled, withSeed } from "./logic";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
 import "./style.css";
 
@@ -42,11 +43,8 @@ function Tracker({ dto }: { dto: BankDto }) {
 
   const money = (n: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
   const arr = (k: string) => t(k, { returnObjects: true }) as string[];
-  const textKey = (id: string) => (id.startsWith("s") ? "sample" : id);
   const reasonText = (why: "role" | "limit") => reasonOf(role, why, lang);
   const rsd = (n: number) => `${money(n)} RSD`;
-  // Saved state from before the match rows (#117) has items without ref / date / ledger: take those from the seed.
-  const withSeed = (a: AiItem): AiItem => ({ ...AI.find((x) => x.id === a.id), ...a });
   // One-tap confirm (#117): the row leaves "To match"; focus goes to the next open row, else to the tab it moved to.
   const decideRow = (id: string, action: "approved" | "rejected" | "undone") => {
     Q.decide(id, action);
@@ -60,17 +58,14 @@ function Tracker({ dto }: { dto: BankDto }) {
     toMatch: c.pending, confirmed: c.approved, rules: AUTO.length, manual: c.rejected + MANUAL.length,
   };
   const balanceItems = () => {
-    const sum = (xs: { amount: number }[]) => xs.reduce((n, x) => n + x.amount, 0);
-    const stmt = OPENING + sum(AUTO) + sum(items) + sum(MANUAL);
-    const books = OPENING + sum(AUTO) + sum(items.filter((a) => decisions[a.id] === "approved"));
-    const diff = stmt - books, n = c.pending + c.rejected + MANUAL.length;
+    const { stmt, books, diff, open: n } = balance(OPENING, AUTO, items, MANUAL, decisions, c);
     return [
       { key: "stmt", label: t("bal.stmt"), value: rsd(stmt) },
       { key: "books", label: t("bal.books"), value: rsd(books) },
       { key: "diff", label: t("bal.diff"), value: rsd(diff), note: diff ? t("bal.open", { n }) : t("bal.zero"), tone: diff ? "warn" as const : "ok" as const },
     ];
   };
-  const togglePost = (id: string) => setOpenPost((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const togglePost = (id: string) => setOpenPost((s) => toggled(s, id));
 
   // ---- Step 0: clients ----
   const overview = ({ go }: StepNav) => {
@@ -266,7 +261,7 @@ function Tracker({ dto }: { dto: BankDto }) {
                 const open = openPost.has(a.id);
                 const k = `data.ai.${textKey(a.id)}`;
                 const st = d ?? "pending";
-                const full = withSeed(a), led = full.ledger, seeded = AI.some((x) => x.id === a.id);
+                const full = withSeed(AI, a), led = full.ledger, seeded = AI.some((x) => x.id === a.id);
                 return (
                   <MatchRow key={a.id} id={a.id} kind={t(`${k}.kind`)} state={d ?? ""} flag={a.flag} confidence={a.conf} why={t(`${k}.reason`)}
                     bank={{ party: tx(a.payer), ref: full.ref, date: full.date, amount: rsd(a.amount) }}
@@ -329,10 +324,7 @@ function Tracker({ dto }: { dto: BankDto }) {
 
   // ---- Step 5: results ----
   const result = () => {
-    const manualMin = STATEMENT_TX * 4;
-    const autoMin = items.length * 2 + MANUAL.length * 4 + 2;
-    const savedPct = Math.round((1 - autoMin / manualMin) * 100);
-    const fmt = (m: number) => (m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
+    const { manualMin, autoMin, savedPct } = timeSaved(STATEMENT_TX, items.length, MANUAL.length);
     const nf = (n: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(n);
     const S = (k: string) => t(`sol.${k}`);
     const I = (k: string) => t(`impact.${k}`);
@@ -372,8 +364,8 @@ function Tracker({ dto }: { dto: BankDto }) {
           <div className="card">
             <h3>{t("timeTitle")}</h3>
             <div className="bars">
-              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmt(manualMin)}</b></div>
-              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmt(autoMin)}</b></div>
+              <div className="bar"><label>{t("timeManual")}</label><div><span className="b-manual" /></div><b>{fmtMinutes(manualMin)}</b></div>
+              <div className="bar"><label>{t("common:time.auto")}</label><div><span className="b-auto" style={{ "--w": `${(autoMin / manualMin) * 100}%` } as CSSProperties} /></div><b>{fmtMinutes(autoMin)}</b></div>
               <p className="per-month">{t("perMonth", { h: Math.round(((manualMin - autoMin) * 22) / 60) })}</p>
             </div>
             <p className="muted small">{t("timeNote")}</p>

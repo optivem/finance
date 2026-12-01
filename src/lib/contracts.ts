@@ -27,7 +27,7 @@ import type { Dec as JournalDec, LogRow as JournalLogRow } from "@/screens/journ
 import type { Process } from "@/screens/automation-map/data";
 import type { Order, Line, Flag as ExpenseFlag } from "@/screens/expense-checks/data";
 import type { Entry, Flag as JournalFlag } from "@/screens/journal-entry-testing/data";
-import type { RoleOrAi, Action as RoleAction } from "@/screens/roles/roles";
+import type { RoleOrAi, Action as RoleAction } from "@/screens/roles/data";
 import type { VatExtra, VatLog } from "@/screens/vat-readiness/logic";
 import type { Dec as ClientViewDec, Extra as ClientViewExtra, LogRow as ClientViewLogRow } from "@/screens/client-view/logic";
 import type { Dec as ReminderDec, Extra as ReminderExtra, LogRow as ReminderLogRow } from "@/screens/payment-reminders/logic";

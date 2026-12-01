@@ -5,7 +5,8 @@ import type {
   AdminData, AutomationMapData, BankData, SetupData, OnbData, CfoData, ClientViewData, ExpenseData, InvoiceData, JournalData, ReminderData, RolesData, VatData,
 } from "@/lib/contracts";
 import type { FsData } from "@/lib/contracts";
-import { LIMIT, PERMS } from "@/screens/roles/roles";
+import { LIMIT } from "@/screens/roles/data";
+import { PERMS } from "@/screens/roles/logic";
 import * as bank from "@/screens/bank-reconciliation/data";
 import * as cfo from "@/screens/cfo-dashboard/data";
 import * as expense from "@/screens/expense-checks/data";

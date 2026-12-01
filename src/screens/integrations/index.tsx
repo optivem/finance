@@ -3,6 +3,7 @@ import { ApiScreen } from "@/components/ApiScreen";
 import { api } from "@/lib/api";
 import { IntegrationsDiagram } from "./IntegrationsDiagram";
 import { Limitations } from "./Limitations";
+import "./style.css";
 import "./limitations.css";
 
 /** Integrations (#81): how the demo plugs into what a client already runs, and (#100) what each system cannot do and how we cope. */

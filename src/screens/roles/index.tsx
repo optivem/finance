@@ -7,7 +7,8 @@ import { api } from "@/lib/api";
 import type { AdminDto, RolesDto } from "@/lib/contracts";
 import { matrixNow } from "@/lib/permissions";
 import { ApiScreen } from "@/components/ApiScreen";
-import { ACTIONS, ALL, ROLES, getRole, permsFrom, setRole, type Action, type Role, type RoleOrAi } from "./roles";
+import { ACTIONS, ALL, ROLES, type Action, type Role, type RoleOrAi } from "./data";
+import { cellOf, getRole, permsFrom, rowClass, setRole } from "./logic";
 import "./style.css";
 
 function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
@@ -22,11 +23,9 @@ function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
 
   const pick = (r: Role) => { setRole(r); setCur(r); };
   const cell = (r: RoleOrAi, a: Action) => {
-    const p = PERMS[r][a];
-    if (a !== "approve") return { ok: !!p, text: t(p ? "yes" : "no") };
-    if (p === null || p === Infinity) return { ok: true, text: t("unlimited") };
-    if (!p) return { ok: false, text: t("no") };
-    return { ok: true, text: t("upTo", { limit: money(p) }), sub: t("second") };
+    const c = cellOf(PERMS[r][a], a);
+    if (c.kind === "upTo") return { ok: true, text: t("upTo", { limit: money(c.limit) }), sub: t("second") };
+    return { ok: c.kind !== "no", text: t(c.kind) };
   };
   const yn = (c: { ok: boolean; text: string; sub?: string }) => (
     <>
@@ -34,7 +33,6 @@ function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
       {c.sub && <small>{c.sub}</small>}
     </>
   );
-  const rowClass = (r: RoleOrAi) => [r === cur ? "cur" : "", r === "ai" ? "ai" : ""].filter(Boolean).join(" ");
 
   return (
     <>
@@ -65,7 +63,7 @@ function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
             <thead><tr><th>{t("role")}</th>{ACTIONS.map((a) => <th key={a}>{t(`acts.${a}`)}</th>)}</tr></thead>
             <tbody>
               {ALL.map((r) => (
-                <tr key={r} className={rowClass(r)}>
+                <tr key={r} className={rowClass(r, cur)}>
                   <th scope="row">{t(`names.${r}`)}<small>{t(`desc.${r}`)}</small></th>
                   {ACTIONS.map((a) => <td key={a}>{yn(cell(r, a))}</td>)}
                 </tr>
@@ -74,7 +72,7 @@ function Roles({ dto, adm }: { dto: RolesDto; adm: AdminDto }) {
           </table>
           <div className="cards">
             {ALL.map((r) => (
-              <article key={r} className={`rcard ${rowClass(r)}`}>
+              <article key={r} className={`rcard ${rowClass(r, cur)}`}>
                 <h3>{t(`names.${r}`)}</h3>
                 <p>{t(`desc.${r}`)}</p>
                 <dl>{ACTIONS.map((a) => <div key={a} className="contents"><dt>{t(`acts.${a}`)}</dt><dd>{yn(cell(r, a))}</dd></div>)}</dl>

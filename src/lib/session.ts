@@ -2,7 +2,8 @@
 // localStorage under "demo-signin" like the language, so a reload keeps it and "Reset demo data" does not touch it.
 // Every person is made up. The super administrator (#89) can "view as" any user; that adds `viewingAs` and a banner.
 import { useSyncExternalStore } from "react";
-import { setRole, type Role } from "@/screens/roles/roles";
+import type { Role } from "@/screens/roles/data";
+import { setRole } from "@/screens/roles/logic";
 import { SIGNIN_CLIENT_ROLES, SIGNIN_FIRM_ROLES } from "./permissions";
 
 export const SIGNIN_KEY = "demo-signin";

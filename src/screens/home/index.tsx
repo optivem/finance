@@ -14,7 +14,8 @@ import { KpiTiles } from "@/module-template/KpiTiles";
 import { AgencyImpact } from "./AgencyImpact";
 import { NeedsAttention } from "@/module-template/NeedsAttention";
 import { IntegrationsInfo } from "./IntegrationsInfo";
-import { DAYS_LEFT } from "./data";
+import { DEADLINE, TODAY } from "./data";
+import { daysLeft } from "./logic";
 import "./style.css";
 
 /** "/": the start screen until somebody signs in (#88); a client goes to their own page; the firm sees today's home. */
@@ -32,7 +33,7 @@ function FirmHome() {
   const who = actingWho(useSession())!;
   const p = whoParts(who, common, tx);
   const topics = useTranslation("topics").t;
-  const facts: [string, string | number][] = [[t("period"), t("periodValue")], [t("deadline"), t("deadlineValue")], [t("daysLeft"), DAYS_LEFT], [t("clients"), CLIENTS.length]];
+  const facts: [string, string | number][] = [[t("period"), t("periodValue")], [t("deadline"), t("deadlineValue")], [t("daysLeft"), daysLeft(TODAY, DEADLINE)], [t("clients"), CLIENTS.length]];
   return (
     <>
       <main>
