@@ -4,6 +4,7 @@ import { useTx } from "@/i18n/useTx";
 import { CLIENT_IDS, clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -208,6 +209,7 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
             )}
           </div>
         )}
+        <RecordHistory rows={auditRows()} id={r.d.id} />
       </article>
     );
   };
@@ -450,7 +452,7 @@ function Tracker({ dto }: { dto: ComplianceDto }) {
       : `"${e.text}"`;
     const tone = e.action === "filed" ? "approved" : e.action === "unfiled" ? "warn" : "prog";
     return {
-      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), recordId: e.id, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: r ? cname(r.d.client) : e.id, subject: r ? `${t(`kind.${r.d.kind}`)} · ${r.d.country === "RS" ? tx(r.d.form) : r.d.form} · ${r.d.period.length === 4 ? t("yearPeriod", { y: r.d.period }) : monthName(r.d.period)}` : undefined,
       by: tx(USER), change,
     };

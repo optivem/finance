@@ -7,6 +7,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById, type ClientId } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { KpiTiles } from "@/module-template/KpiTiles";
@@ -197,6 +198,7 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
             <p className="small muted">{t("simNote")}</p>
           </div>
         )}
+        <RecordHistory rows={auditRows()} id={c.id} />
       </article>
     );
   };
@@ -259,7 +261,7 @@ function Tracker({ dto }: { dto: BankAccountDto }) {
     const tone = e.action === "released" ? "approved" : e.action === "blocked" ? "rejected" : "warn";
     const change = e.action === "blocked" ? t(`reason.${e.text}`) : e.action === "undone" ? `${t(`status.${e.text}`)} → ${t("status.held")}` : e.text;
     return {
-      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), recordId: e.id, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: r ? tx(r.c.supplier) : e.id, subject: r ? cname(r.c.client) : undefined, by: tx(e.by), change,
     };
   });

@@ -289,7 +289,7 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
 
   const myLog = own.log.filter((e) => e.id === logId(client, schema.id));
   const rows: AuditRow[] = myLog.map((e, i) => ({
-    key: String(i), time: stamp(e.at), action: e.action, actionLabel: t(`act.${e.action}`), by: tx(e.by),
+    key: String(i), recordId: e.id, time: stamp(e.at), action: e.action, actionLabel: t(`act.${e.action}`), by: tx(e.by),
     tone: e.result === "ok" || e.action === "renewed" || e.action === "setUp" ? "approved" : e.result ? "rejected" : "",
     title: e.action === "saved" ? (e.changed ?? []).map((c) => (c === "new" ? t("newConn") : c === "schedule" ? t("schedule") : c === "from" ? t("from") : fieldLabel(c))).join(", ") : undefined,
     change: e.result ? (e.result === "ok" ? (e.action === "imported" ? t("res.records", { count: Number(e.detail ?? 0) }) : t("res.okShort")) : t(`res.${e.result}Short`))
@@ -390,7 +390,7 @@ function Config({ dto, adm, client, schema }: { dto: ConnectorsDto; adm: AdminDt
           <h2 id="cn-h-failed">{t("fail.secTitle")}</h2>
           <p className="muted small">{t("fail.secLead")}</p>
           <p className="small" data-waiting-line>{waiting > 0 ? t("fail.waiting", { count: waiting }) : t("fail.allClear")}</p>
-          <FailedRecords records={failedList} decisions={admin.decisions} list={list} put={putFail} sysName={(s) => (s === "bank" || s === "sef" ? t(`sys.${s}`) : s)} />
+          <FailedRecords records={failedList} decisions={admin.decisions} log={admin.log} list={list} put={putFail} sysName={(s) => (s === "bank" || s === "sef" ? t(`sys.${s}`) : s)} />
           <p className="small"><Link to="/admin/#step-9">{t("fail.adminLink")}</Link></p>
         </section>
 

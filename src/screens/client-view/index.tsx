@@ -16,6 +16,7 @@ import { filingDeadline, rulesFor } from "@/lib/country-rules";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { moduleRoutes } from "@/module-template/moduleRoutes";
 import { ModuleLink } from "@/shell/ModuleLink";
@@ -233,6 +234,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
                 {can("supplierInvoices", "approve", b.amount)
                   ? <Button className="cv-btn cv-main" onClick={() => approveBill(b.id)}>{t("common:actions.approve")}</Button>
                   : <p className="small cv-over" data-over-limit>{t("bills.overLimit", { amount: rsd(b.amount), limit: rsd(matrix[permRole].supplierInvoices.limit ?? 0) })}</p>}
+                <RecordHistory rows={auditRows()} id={billKey(b.id)} />
               </li>
             ))}
             {todoNow.reminders.length > 0 && (
@@ -248,6 +250,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
                 <li key={b.id} className="cv-item done">
                   <p><span className="tag approved">{t("bills.ok")}</span> {tx(b.supplier)} · {rsd(b.amount)}</p>
                   <Button variant="link" onClick={() => undoBill(b.id)}>{t("common:template.undo")}</Button>
+                  <RecordHistory rows={auditRows()} id={billKey(b.id)} />
                 </li>
               ))}
             </ul>
@@ -307,6 +310,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
                   <p><span className={`tag ${REM_TONE[st]}`}>{t(`late.status.${st}`)}</span></p>
                   {st === "wait" && sees.lateApprove && <Button className="cv-btn cv-main" onClick={() => approveRem(r)}>{t("late.approve")}</Button>}
                   {st === "ok" && sees.lateApprove && <Button variant="link" onClick={() => undoRem(r)}>{t("common:template.undo")}</Button>}
+                  <RecordHistory rows={auditRows()} id={remKey(r.inv.id)} />
                 </li>
               );
             })}
@@ -449,7 +453,7 @@ function ClientView({ dto, rem, onb, adm }: { dto: ClientViewDto; rem: ReminderD
   // The log of the shown company only (entries saved before #88 belong to the default company).
   const auditRows = (): AuditRow[] => log.map((e, n) => ({ e, n })).filter(({ e }) => (e.client ?? "c1") === CO).map(({ e, n }): AuditRow => {
     const time = stamp(e.at);
-    const base = { key: String(n), time, action: e.action, actionLabel: t(`audit.${e.action}`), by: e.by ? tx(e.by) : whoOf(e.side) };
+    const base = { key: String(n), recordId: e.action === "done" ? e.subject : e.id, time, action: e.action, actionLabel: t(`audit.${e.action}`), by: e.by ? tx(e.by) : whoOf(e.side) };
     if (e.action === "switched") return { ...base, tone: "", title: t("audit.tSwitch"), subject: tx(clientName(e.subject as CompanyId)) };
     const tone: Partial<Record<LogAction, string>> = { approved: "approved", uploaded: "approved", answered: "approved", undone: "warn" };
     return { ...base, tone: tone[e.action] ?? "", title: auditTitle(e), subject: auditSubject(e) };

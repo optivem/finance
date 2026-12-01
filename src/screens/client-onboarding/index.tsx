@@ -10,6 +10,7 @@ import type { OnbDto } from "@/lib/contracts";
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { CardTop, ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
 import { StackTable } from "@/module-template/StackTable";
@@ -132,14 +133,14 @@ function Workflow({ dto }: { dto: OnbDto }) {
   );
 
   // ---- Step 2: the workflow of one client ----
-  const taskRow = (c: OnbClient, task: Task) => {
+  const taskRow = (c: OnbClient, task: Task, history: AuditRow[]) => {
     const st = taskState(c, task, decs), owner = ownerOf(c, task, decs), late = isOverdue(c, task, decs);
     const k = `${c.id}-${task.id}`;
     const owners = task.role === "client" ? ["client", ...D.PEOPLE.map((p) => p.id)] : D.PEOPLE.map((p) => p.id);
     return {
       key: task.id,
       cells: [
-        <span data-task={task.id}><strong>{t(`task.${task.id}`)}</strong>{task.request && <> <span className="tag">{t("clientSees")}</span></>}</span>,
+        <span data-task={task.id}><strong>{t(`task.${task.id}`)}</strong>{task.request && <> <span className="tag">{t("clientSees")}</span></>}<RecordHistory rows={history} id={taskKey(c.id, task.id)} /></span>,
         <span className={late ? "onb-late" : ""}>{day(dueOf(c, task))}{late && <> · {t("late")}</>}</span>,
         <span data-status={task.id} data-st={st.status}><span className={`tag ${TONE[st.status]}`}>{t(`st.${st.status}`)}</span>{st.status === "blocked" && st.reason !== undefined && <small className="muted"> {reasons[st.reason]}</small>}</span>,
         <div className="onb-ctl">
@@ -203,6 +204,7 @@ function Workflow({ dto }: { dto: OnbDto }) {
 
   const workflow = () => {
     const c = clientOf(cur);
+    const history = auditRows();
     return (
       <>
         <StepHeading title={t("s1Title")} lead={t("s1Lead")} />
@@ -231,7 +233,7 @@ function Workflow({ dto }: { dto: OnbDto }) {
               <StackTable
                 className="onb-tasks"
                 columns={[{ label: t("cols.task"), role: "party" }, { label: t("cols.due"), role: "date" }, { label: t("cols.status"), role: "status" }, { label: "", role: "act" }]}
-                rows={tasks.map((task) => taskRow(c, task))}
+                rows={tasks.map((task) => taskRow(c, task, history))}
               />
             </section>
           );
@@ -249,7 +251,7 @@ function Workflow({ dto }: { dto: OnbDto }) {
     return t(`st.${v}`);
   };
   const auditRows = (): AuditRow[] => log.map((e, n) => ({
-    key: String(n), time: stamp(e.at), action: e.action, actionLabel: t(`act.${e.action}`),
+    key: String(n), recordId: e.task ? taskKey(e.client, e.task) : e.client, time: stamp(e.at), action: e.action, actionLabel: t(`act.${e.action}`),
     tone: e.action === "done" || e.action === "onboarded" ? "approved" : e.action === "blocked" ? "rejected" : e.action === "waiting" || e.action === "reopened" ? "warn" : "",
     title: e.task ? t(`task.${e.task}`) : t("onboarded"), subject: cname(e.client),
     change: e.from !== undefined ? `${word(e, e.from)} → ${word(e, e.to)}` : undefined,

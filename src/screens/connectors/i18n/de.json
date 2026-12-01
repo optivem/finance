@@ -320,6 +320,11 @@
   "notFound": "Schnittstelle nicht gefunden",
   "notFoundLead": "Zu [1] gibt es keinen Mandanten oder kein System. Öffnen Sie den Katalog und wählen Sie eines.",
   "fail": {
+    "act": {
+      "fixApplied": "Lösung angewendet",
+      "replayed": "Wiederholt",
+      "replayFailed": "Wiederholung fehlgeschlagen"
+    },
     "none": "Hier gibt es keine fehlgeschlagenen Datensätze. Alles, was importiert wurde, hat gepasst.",
     "empty": "leer",
     "what": "Was schiefgelaufen ist",

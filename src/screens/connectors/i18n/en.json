@@ -320,6 +320,11 @@
   "notFound": "Connection not found",
   "notFoundLead": "There is no client or system for [1]. Open the catalog and pick one.",
   "fail": {
+    "act": {
+      "fixApplied": "Fix applied",
+      "replayed": "Replayed",
+      "replayFailed": "Replay failed"
+    },
     "none": "No failed records here. Everything that was imported fitted.",
     "empty": "empty",
     "what": "What went wrong",

@@ -320,6 +320,11 @@
   "notFound": "Connexion introuvable",
   "notFoundLead": "Il n’y a ni client ni système pour [1]. Ouvrez le catalogue et choisissez-en un.",
   "fail": {
+    "act": {
+      "fixApplied": "Correction appliquée",
+      "replayed": "Rejoué",
+      "replayFailed": "Échec de la relecture"
+    },
     "none": "Aucun enregistrement en échec ici. Tout ce qui a été importé était conforme.",
     "empty": "vide",
     "what": "Ce qui s’est passé",

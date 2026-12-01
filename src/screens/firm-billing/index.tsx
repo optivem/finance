@@ -9,6 +9,7 @@ import { useAdminDecisions } from "@/lib/permissions";
 import { Button } from "@/components/ui/button";
 import { SimulatedNote } from "@/module-template/SimulatedNote";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import { pageAction } from "@/module-template/DecisionButtons";
@@ -200,7 +201,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
             columns={[{ label: t("cols.client"), role: "party" }, { label: t("cols.amount"), role: "amount", className: "num" }, { label: t("cols.state"), role: "status" }, { label: t("cols.due"), role: "date" }, { label: t("cols.reminder"), role: "act" }]}
             rows={rec.map((r) => ({
               key: r.id, cells: [
-                <><strong>{cname(r.client)}</strong><span className="sub-line mono">{r.number}</span></>,
+                <><strong>{cname(r.client)}</strong><span className="sub-line mono">{r.number}</span><RecordHistory rows={auditRows()} id={r.id} /></>,
                 money(r.amount),
                 r.days > 0 ? <span className="tag rejected">{t("overdueDays", { count: r.days })}</span> : <span className="tag">{r.fresh ? t("recFresh") : t("notDue", { count: -r.days })}</span>,
                 date(r.due),
@@ -275,6 +276,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
                         <Button variant="ghost" disabled={!rights.extra} onClick={() => decideExtra(x, "rejected")}>{t("xReject")}</Button>
                       </div>
                     : <div className="fb-btns"><Button variant="ghost" data-xundo={x.id} disabled={!rights.extra} onClick={() => decideExtra(x, null)}>{t("common:template.undo")}</Button></div>}
+                <RecordHistory rows={auditRows()} id={x.id} />
               </article>
             );
           })}
@@ -379,6 +381,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
           </div>
         )}
         {open && <div id={fid("pv")}>{invPreview(inv)}</div>}
+        <RecordHistory rows={auditRows()} id={invKey(inv.client)} />
       </article>
     );
   };
@@ -417,7 +420,7 @@ function Billing({ dto, admin }: { dto: BillingDto; admin: Record<string, unknow
     const tone = /Approved|reminder$/.test(e.action) ? "approved" : /Rejected/.test(e.action) ? "rejected" : /Held|Adjusted/.test(e.action) ? "warn" : "prog";
     const rec = D.RECEIVABLES.find((r) => r.id === e.id);
     return {
-      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), recordId: /^(inv|adj)/.test(e.action) ? invKey(e.client) : e.id, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: cname(e.client), subject: x ? taskOf(x) : rec ? rec.number : e.id.startsWith(D.INVOICE_PREFIX) ? e.id : undefined,
       by: tx(e.by), change: changeTxt, reason: e.reason, badge: e.bulk ? t("bulk") : undefined,
     };

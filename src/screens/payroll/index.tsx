@@ -5,6 +5,7 @@ import { useTx } from "@/i18n/useTx";
 import { clientById } from "@/lib/clients";
 import { Button } from "@/components/ui/button";
 import { AuditLog, type AuditRow } from "@/module-template/AuditLog";
+import { RecordHistory } from "@/module-template/RecordHistory";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { CsvExportButton } from "@/module-template/CsvExportButton";
 import type { CsvColumn } from "@/lib/csv";
@@ -180,7 +181,7 @@ function Run({ dto }: { dto: PayrollDto }) {
                 rows={ls.map((l) => ({
                   key: l.e.id,
                   cells: [
-                    <><span data-emp={l.e.id}>{tx(l.e.name)}</span><span className="sub-line">{t(`data.jobs.${l.e.job}`)}</span></>,
+                    <><span data-emp={l.e.id}>{tx(l.e.name)}</span><span className="sub-line">{t(`data.jobs.${l.e.job}`)}</span><RecordHistory rows={auditRows()} id={empKey(l.e.id)} /></>,
                     num(l.i.base, 0),
                     l.i.hours === null ? <span className="pr-miss">{t("noTimesheet")}</span> : t("hoursLine", { h: pct(l.i.hours), s: pct(l.i.sick), o: pct(l.i.overtime) }),
                     <span className="pr-tags">
@@ -460,7 +461,7 @@ function Run({ dto }: { dto: PayrollDto }) {
       : `${countryName(e.before ?? "")} → ${countryName(e.after ?? "")}`;
     const tone = e.action === "approved" || e.action === "confirmed" ? "approved" : e.action === "rejected" ? "rejected" : e.action === "reopened" ? "warn" : "prog";
     return {
-      key: String(n), time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
+      key: String(n), recordId: e.id, time: formatTime(e.at, locale, true), action: e.action, actionLabel: t(`audit.${e.action}`), tone,
       title: cname(e.client), subject: who ? tx(who.name) : undefined, by: tx(USER), change,
     };
   });

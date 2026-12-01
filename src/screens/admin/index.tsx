@@ -12,6 +12,8 @@ import { usersNow, userKey, whoOf, type User, type UserChange } from "@/lib/user
 import { ApiScreen } from "@/components/ApiScreen";
 import { Button } from "@/components/ui/button";
 import { SimulatedNote } from "@/module-template/SimulatedNote";
+import { RecordHistory } from "@/module-template/RecordHistory";
+import type { AuditRow } from "@/module-template/AuditLog";
 import { useDecisionStore } from "@/module-template/useDecisions";
 import { KpiTiles } from "@/module-template/KpiTiles";
 import { ModulePage, StepActions, StepHeading, type StepNav } from "@/module-template/ModulePage";
@@ -179,7 +181,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
           </div>
         </div>
         {flash}
-        <FailedRecords records={recs} decisions={decisions} list={list} showWho sysName={sysName} put={(key, value, entry) => put(key, value, entry)} />
+        <FailedRecords records={recs} decisions={decisions} log={log} list={list} showWho sysName={sysName} put={(key, value, entry) => put(key, value, entry)} />
         <StepActions />
       </>
     );
@@ -188,6 +190,10 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
   // ---- Tab 3: connectors ----
   const [fc, setFc] = useState(""), [fs, setFs] = useState(""), [fst, setFst] = useState("");
   const connTab = ({ go }: StepNav) => {
+    // #143: each connection's own retry / pause / resume entries, for its History disclosure.
+    const connHist = log.filter((e) => ["retried", "paused", "resumed"].includes(e.action)).map((e, i): AuditRow => ({
+      key: String(i), recordId: e.id, time: stamp(e.at), action: e.action, actionLabel: actLabel(e.action), by: tx(e.by), tone: e.action === "paused" ? "warn" : "",
+    }));
     const shown = views.filter((v) => (!fc || v.client === fc) && (!fs || v.system === fs) && (!fst || v.state === fst));
     const n = (s: ConnStatus) => views.filter((v) => v.state === s).length;
     const systems = [...new Set(views.map((v) => v.system))];
@@ -261,6 +267,7 @@ function Admin({ dto, logs }: { dto: AdminDto; logs: SysRow[] }) {
                       </tbody>
                     </table>
                   </div>
+                  <RecordHistory rows={connHist} id={v.id} />
                 </div>
               </details>
             </li>

@@ -10,6 +10,8 @@ import { cellKey, cellOf, entityOf, hubLink, useMappingBook, type Book } from "@
 import { Button } from "@/components/ui/button";
 import { Named } from "@/module-template/MappingUsed";
 import { ValidationIssue } from "@/module-template/ValidationIssue";
+import { RecordHistory } from "@/module-template/RecordHistory";
+import type { AuditRow } from "@/module-template/AuditLog";
 import "./failed.css";
 
 // Failed imports (#99): the list of records that did not fit, shared by the admin page's "Failed records" tab and the
@@ -33,9 +35,13 @@ interface Props {
   /** The admin tab names client and system on every card; the per-connector view already is one. */
   showWho?: boolean;
   sysName: (system: string) => string;
+  /** The admin log (#143): each card gets a "History (n)" disclosure with that record's fix and replay entries. */
+  log?: AdminLogRow[];
 }
 
-export function FailedRecords({ records, decisions, list, put, showWho, sysName }: Props) {
+const FAIL_ACTS = ["fixApplied", "replayed", "replayFailed"];
+
+export function FailedRecords({ records, decisions, list, put, showWho, sysName, log }: Props) {
   const { t } = useTranslation("connectors");
   const { tx, locale } = useTx();
   const book = useMappingBook();
@@ -58,6 +64,11 @@ export function FailedRecords({ records, decisions, list, put, showWho, sysName 
       { id: f.id, action: ok ? "replayed" : "replayFailed", subject: subjectOf(f), client: connOf(f)?.client, detail: String(f.count) });
     setSaid({ id: f.id, text: ok ? t("fail.replayOk", { count: f.count }) : "", tone: ok ? "ok" : "err" });
   };
+
+  const history = (log ?? []).filter((e) => FAIL_ACTS.includes(e.action)).map((e, n): AuditRow => ({
+    key: String(n), recordId: e.id, time: formatDate(e.at, locale, { year: false, time: true }), action: e.action, actionLabel: t(`fail.act.${e.action}`),
+    tone: e.action === "replayFailed" ? "rejected" : "approved", by: tx(e.by),
+  }));
 
   const seenText = (f: FailedRecord) => (f.seen === "" ? t("fail.empty") : f.seen);
   const names = (f: FailedRecord) => [f.ref, seenText(f), f.expected ?? "", f.map ? f.map.code : ""];
@@ -101,6 +112,7 @@ export function FailedRecords({ records, decisions, list, put, showWho, sysName 
               </div>
             )}
             {done && <p className="small" data-replayed={f.id}>{t("fail.replayedAt", { at: stamp(st!.done!), count: f.count })}</p>}
+            <RecordHistory rows={history} id={f.id} />
             <p className="fr-flash small" role="status" aria-live="polite">{flash?.tone === "ok" ? flash.text : ""}</p>
           </li>
         );

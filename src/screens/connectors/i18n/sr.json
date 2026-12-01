@@ -325,6 +325,11 @@
   "notFound": "Veza nije pronađena",
   "notFoundLead": "Za [1] ne postoji klijent ili sistem. Otvorite katalog i izaberite jedan.",
   "fail": {
+    "act": {
+      "fixApplied": "Rešenje primenjeno",
+      "replayed": "Ponovljeno",
+      "replayFailed": "Ponovni uvoz nije uspeo"
+    },
     "none": "Ovde nema neuspelih zapisa. Sve što je uvezeno bilo je u redu.",
     "empty": "prazno",
     "what": "Šta nije uspelo",
