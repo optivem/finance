@@ -1,6 +1,6 @@
 # Finance
 
-[![CI](https://github.com/optivem/finance/actions/workflows/ci.yml/badge.svg)](https://github.com/optivem/finance/actions/workflows/ci.yml)
+[![pipeline](https://github.com/optivem/finance/actions/workflows/pipeline.yml/badge.svg)](https://github.com/optivem/finance/actions/workflows/pipeline.yml)
 
 One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
@@ -16,7 +16,7 @@ The site is **Vite + React + TypeScript + Tailwind + shadcn/ui** (`src/`). `npm 
 - `src/screens/<screen>/`: a screen (`index.tsx`, typed `data.ts`, `i18n/en.json` + `sr.json`); routes and translations are picked up automatically.
   - Exceptions to the standard file set (`index.tsx`, `data.ts`, `logic.ts`, `style.css`, `i18n/`): `security` has no `logic.ts` (a static page with no rules); `start` has no `data.ts` or `logic.ts` (its people, roles and brand come from `src/lib/session.ts`, `src/lib/permissions.ts` and `src/lib/brand.ts`).
 - `scripts/check-i18n.mjs`: fails the build on a missing English or Serbian key.
-- `tests/smoke/` + `.github/workflows/ci.yml`: Playwright smoke test of every linked page (360/1280px, light/dark, every language in `LANGS`) on every push to `main`.
+- `tests/smoke/` + `.github/workflows/pipeline.yml`: Playwright smoke test of every linked page (360/1280px, light/dark, every language in `LANGS`) on every push to `main`.
 
 | Path | What it is |
 |---|---|
