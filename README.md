@@ -1,5 +1,7 @@
 # Finance
 
+[![CI](https://github.com/optivem/finance/actions/workflows/ci.yml/badge.svg)](https://github.com/optivem/finance/actions/workflows/ci.yml)
+
 One application for finance teams: bookkeeping, tax, month-end close, review and controlling in a single workspace, with invented data and a Serbian (Cyrillic) switch. Live at **https://finance.optivem.com**.
 
 Part of [Optivem demos](https://demo.optivem.com). This repo follows the [demo-app standard](https://github.com/optivem/demo#the-demo-app-standard).
